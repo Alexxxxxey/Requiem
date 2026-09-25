@@ -1,0 +1,10 @@
+Morrowind Requiem v0.96z81dc material/model audit validation
+
+Expected invariants:
+- Requiem.omwscripts registers equipment_material_model_audit_global.lua exactly once.
+- Existing equipment material/crafting/tempering metadata is unchanged from v0.96z81db.
+- Audit is development-only and writes [Requiem:MaterialModelAudit] lines on player load.
+- It scans both Weapon.records and Armor.records.
+- It includes old materialState=not_required + Basic records in the physical-material audit.
+- Technical helper/projectile/VFX records are tagged technical=true instead of being silently treated as real equipment.
+- Exact model suggestions never alter gameplay data; they are log output only.

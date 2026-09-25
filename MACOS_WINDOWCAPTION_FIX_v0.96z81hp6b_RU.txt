@@ -1,0 +1,20 @@
+Morrowind Requiem v0.96z81hp6b — macOS WindowCaption compatibility fix
+
+Причина фатального запуска без Interface Reimagined:
+Requiem поставлял mygui/openmw_windows.skin.xml со старыми caption-скинами,
+в которых дочерний Client был объявлен как TextBox. В OpenMW 0.51
+Gui::WindowCaption требует именно EditBox Client и аварийно завершает запуск,
+если такой Client отсутствует.
+
+Исправлено:
+- MW_Caption_T: Client TextBox -> EditBox
+- MW_Caption_T_RightCentered: Client TextBox -> EditBox
+- MW_Caption_B: Client TextBox -> EditBox
+- MW_Caption: Client TextBox -> EditBox
+
+Диалоговый layout и визуальная геометрия не менялись.
+Interface Reimagined не требуется для исправления и не должен быть обязательной
+зависимостью Requiem.
+
+Статическая проверка: все четыре ResourceSkin, переопределяемые Requiem и
+используемые как WindowCaption skin, теперь содержат EditBox Client.

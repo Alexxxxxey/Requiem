@@ -1,0 +1,10 @@
+Morrowind Requiem v0.96z81cu validation
+- Based on v0.96z81ct NPC_CRAFT_VISIBLE_CONFIRMATION.
+- Smithing success notice lasts 3 seconds after the latest successful craft.
+- Consecutive identical recipe crafts accumulate output count in the same notice.
+- NPC service streaks also accumulate paid gold.
+- Different recipe, timeout, window reopen, or failure resets the streak.
+- Failure notice lasts 4 seconds.
+- Native ui.showMessage is suppressed while the Requiem crafting window is open, preventing delayed post-close message spam.
+- Notification durations live in balance_config.lua.
+- No recipes, perks, materials, armor classes, weights, or prices changed.

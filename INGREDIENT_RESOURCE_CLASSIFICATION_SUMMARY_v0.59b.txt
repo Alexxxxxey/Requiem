@@ -1,0 +1,58 @@
+Morrowind Requiem v0.59b — Ingredient resource classification summary
+
+Category: smithingResource
+Count: 37
+
+All explicit records:
+- ingred_adamantium_ore_01 | Tribunal | base
+- ingred_alit_hide_01 | Morrowind | base [v0.59b hide/pelt pass]
+- ingred_bear_pelt | Bloodmoon | base
+- ingred_boar_leather | Bloodmoon | base [v0.59b hide/pelt pass]
+- ingred_guar_hide_01 | Morrowind | base [v0.59b hide/pelt pass]
+- ingred_guar_hide_girith | Morrowind | base [v0.59b hide/pelt pass]
+- ingred_guar_hide_marsus | Morrowind | base [v0.59b hide/pelt pass]
+- ingred_kagouti_hide_01 | Morrowind | base [v0.59b hide/pelt pass]
+- ingred_netch_leather_01 | Morrowind | base
+- ingred_raw_ebony_01 | Morrowind | base
+- ingred_raw_glass_01 | Morrowind | base
+- ingred_raw_stalhrim_01 | Bloodmoon | base
+- ingred_scrap_metal_01 | Morrowind | base
+- ingred_snowbear_pelt_unique | Bloodmoon | base
+- ingred_snowwolf_pelt_unique | Bloodmoon | base
+- ingred_wolf_pelt | Bloodmoon | base
+- t_ingcrea_armunhide_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_bearpeltblack_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_donkeyhide_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_durzoghide_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_frosttrollpelt_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_goatpelt_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_hirvhide_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_horkerpuppelt_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_horkerpuppelt_02 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_horkerpuppelt_03 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_irontoadhide | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_muskratfur_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingcrea_wormmouthhide_01 | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingfood_tguarhide | Tamriel Data | td [v0.59b hide/pelt pass]
+- t_ingmine_coal_01 | Tamriel Data | td
+- t_ingmine_orecopper_01 | Tamriel Data | td
+- t_ingmine_oregold_01 | Tamriel Data | td
+- t_ingmine_oreiron_01 | Tamriel Data | td
+- t_ingmine_oreorichalcum_01 | Tamriel Data | td
+- t_ingmine_oreorichalcum_02 | Tamriel Data | td
+- t_ingmine_oresilver_01 | Tamriel Data | td
+
+v0.59b additions: 20
+- Morrowind: 5
+- Bloodmoon: 1
+- Tamriel Data: 14
+
+UI: all smithingResource records route to Inventory Extender Misc / Разное.
+Engine type: INGR retained.
+Alchemy effects: suppressed.
+Classification method: explicit record IDs only; no runtime prefix/name heuristics.
+
+Intentional hide/skin exclusions:
+- ingred_daedra_skin_01 — remains alchemy.
+- ingred_scamp_skin_01 — remains alchemy.
+- t_ingflor_ancestmushskin_01 — remains alchemy.

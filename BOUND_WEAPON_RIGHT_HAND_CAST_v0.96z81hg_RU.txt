@@ -1,0 +1,23 @@
+Morrowind Requiem v0.96z81hg — Bound Weapon right-hand prepared cast
+
+Изменения:
+- Все 12 заклинаний призванного оружия используют отдельный animationProfile='boundWeapon'.
+- Для профиля создана отдельная группа rqbwcj.
+- Группа основана на OSSC qcconj, но L/R arm controllers зеркально переназначены,
+  поэтому жест подготовки должен выполняться правой рукой.
+- Исходные quickcast/quickbuff/qcconj OSSC не переопределяются: все текстовые
+  группы внутри копии переименованы, чтобы не менять обычные заклинания.
+- Добавлены отдельные KF для third person, first person и female animation set.
+- Логика материализации/автоэкипировки/перехода в Weapon stance из v0.96z81hf сохранена.
+
+Тест:
+1. Перейти в режим подготовленной магии.
+2. Выбрать любое Requiem Bound Weapon.
+3. Удержать кнопку до READY: вверх должна идти правая рука.
+4. Отпустить: оружие должно материализоваться в правой руке и персонаж должен
+   перейти в оружейную стойку.
+
+Происхождение анимации:
+- derivative of OSSC xquickcast/qcconj animation set supplied by the user;
+- OSSC archive contains GNU AGPL v3 LICENSE; a copy is included under
+  licenses/OSSC_AGPL-3.0.txt for this modified animation derivative.

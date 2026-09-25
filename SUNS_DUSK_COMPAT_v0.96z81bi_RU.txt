@@ -1,0 +1,17 @@
+Morrowind Requiem v0.96z81bi — опциональная совместимость с Sun's Dusk 1.9.8
+
+Патч НЕ является зависимостью:
+- если I.SunsDusk отсутствует, compat-слой ничего не меняет;
+- если Sun's Dusk найден, требуется API >= 6;
+- Requiem не require-ит ни одного файла Sun's Dusk.
+
+При активном Sun's Dusk:
+- Hunger/Thirst/Sleep: только дебаффы стадий;
+- Sun's Dusk raw-meat disease/toxicity отключены, пищевое отравление остаётся Requiem;
+- расовые food-модификаторы/Nourishment/food healing Sun's Dusk отключены;
+- Sun's Dusk Cooking world interaction и Publican cooking UI отключены;
+- классификатор cooking stations Sun's Dusk используется для открытия Requiem Cooking через общий context-action;
+- 8 Requiem cooked records регистрируются в Sun's Dusk с Hunger-value исходного продукта;
+- в Food tooltip от Sun's Dusk оставляется только Hunger restore;
+- Raw Meat помечается красным в стиле Sun's Dusk, но определяется ТОЛЬКО Requiem food_effects_data;
+- Food теперь употребляется через native onConsume с inert marker effect, поэтому Sun's Dusk видит факт поедания.

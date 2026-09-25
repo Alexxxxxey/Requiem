@@ -1,0 +1,308 @@
+Morrowind Requiem v0.58 — INGR -> MISC conversion audit
+
+TOTAL CONVERTED CATALOG ENTRIES: 272
+  Food: 194
+  Gemstones: 78
+
+Food by first source:
+  Morrowind: 8
+  Tribunal: 1
+  Bloodmoon: 0
+  Tamriel Data: 168
+  OAAB Data: 17
+
+Gemstones by first source:
+  Morrowind: 4
+  Tribunal: 0
+  Bloodmoon: 0
+  Tamriel Data: 61
+  OAAB Data: 13
+
+Architecture:
+  Selected INGR record is removed in LOAD context.
+  A new MISC record is created under the SAME record ID.
+  Name/model/icon/weight/value/mwscript are copied from the active INGR record.
+  Because this happens before ESMStore::setUp, existing references resolve to the new record type.
+
+Explicit exclusions / deferred:
+  t_ingfood_parastylussac_01 = Parastylus Venom Sac (alchemy/creature part)
+  t_ingfood_tguarhide = Tiger Guar Hide (crafting/creature resource)
+  ingred_dae_cursed_* = cursed/quest gems deferred
+  ingred_raw_ebony_01 / ingred_raw_glass_01 = crafting-resource pass deferred
+  all other ambiguous plants/creature parts/mining materials deferred
+
+FOOD IDS:
+  ab_ingfood_bread01a
+  ab_ingfood_bread01b
+  ab_ingfood_bread02
+  ab_ingfood_comjam
+  ab_ingfood_doughlump
+  ab_ingfood_doughrolled
+  ab_ingfood_kwamaeggcentcut
+  ab_ingfood_kwamaeggcentwrap
+  ab_ingfood_kwamaeggspoillarge
+  ab_ingfood_kwamaeggspoilsmall
+  ab_ingfood_kwamaloaf
+  ab_ingfood_kwamaloafslice
+  ab_ingfood_saltricebread
+  ab_ingfood_saltriceporridge
+  ab_ingfood_scuttlepie
+  ab_ingfood_sweetroll
+  ab_ingfood_wickwheatdumpling
+  food_kwama_egg_01
+  food_kwama_egg_02
+  ingred_bread_01
+  ingred_bread_01_uni2
+  ingred_bread_01_uni3
+  ingred_crab_meat_01
+  ingred_durzog_meat_01
+  ingred_hound_meat_01
+  ingred_rat_meat_01
+  t_ingfood_almond_01
+  t_ingfood_altachipear_01
+  t_ingfood_apple_01
+  t_ingfood_appleskyrim_01
+  t_ingfood_ashfowlmeat
+  t_ingfood_blackberry_01
+  t_ingfood_blueberry_01
+  t_ingfood_bread_01
+  t_ingfood_bread_02
+  t_ingfood_bread_03
+  t_ingfood_breadaltmer_01
+  t_ingfood_breadaltmer_02
+  t_ingfood_breadarg_01
+  t_ingfood_breadarg_02
+  t_ingfood_breadarg_03
+  t_ingfood_breadbretonlong_01
+  t_ingfood_breadbretonlong_02
+  t_ingfood_breadbretonlong_03
+  t_ingfood_breadcolovian_01
+  t_ingfood_breadcolovian_02
+  t_ingfood_breadcolovian_03
+  t_ingfood_breadcolovian_04
+  t_ingfood_breaddeshaan_01
+  t_ingfood_breaddeshaan_02
+  t_ingfood_breaddeshaan_03
+  t_ingfood_breaddeshaan_04
+  t_ingfood_breaddeshaan_05
+  t_ingfood_breadflat_01
+  t_ingfood_breadflat_02
+  t_ingfood_breadflat_03
+  t_ingfood_breadkeptu_01
+  t_ingfood_breadkeptu_02
+  t_ingfood_breadkeptu_03
+  t_ingfood_breadkeptu_04
+  t_ingfood_breadnordrye_01
+  t_ingfood_breadnordrye_02
+  t_ingfood_breadnordrye_03
+  t_ingfood_breadorc_01
+  t_ingfood_breadorc_02
+  t_ingfood_breadorc_03
+  t_ingfood_breadredguard_01
+  t_ingfood_breadredguard_02
+  t_ingfood_breadredguard_03
+  t_ingfood_bridethornberry_01
+  t_ingfood_cake_01
+  t_ingfood_cakealtmerpetit_01
+  t_ingfood_cakealtmerpetit_02
+  t_ingfood_cakealtmerpetit_03
+  t_ingfood_cakealtmerpetit_04
+  t_ingfood_cakemango_01
+  t_ingfood_cakeraspberry_01
+  t_ingfood_cakesugar_01
+  t_ingfood_canbretonfish_01
+  t_ingfood_canbretonfruit_01
+  t_ingfood_canbretonmeat_01
+  t_ingfood_canbretonveg_01
+  t_ingfood_carrot_01
+  t_ingfood_cheesebreton_01
+  t_ingfood_cheesebreton_02
+  t_ingfood_cheesecolovian_01
+  t_ingfood_cheesenord_01
+  t_ingfood_cheeseredguard_01
+  t_ingfood_cloudycorn_01
+  t_ingfood_cookie_01
+  t_ingfood_cookie_02
+  t_ingfood_cracker_01
+  t_ingfood_custtartredguard_01
+  t_ingfood_eggchicken_01
+  t_ingfood_eggmolecrab_01
+  t_ingfood_eggornada_01
+  t_ingfood_eggseagull_01
+  t_ingfood_fig_01
+  t_ingfood_fig_dried_01
+  t_ingfood_fishbrowntrout_01
+  t_ingfood_fishchrysophant_01
+  t_ingfood_fishcod_01
+  t_ingfood_fishcoddried_01
+  t_ingfood_fishleapertail_01
+  t_ingfood_fishlongfinfilet_01
+  t_ingfood_fishpike_01
+  t_ingfood_fishpikeperch_01
+  t_ingfood_fishsalmon_01
+  t_ingfood_fishslaughterdried_01
+  t_ingfood_fishslaughterdried_02
+  t_ingfood_fishslaughterdried_03
+  t_ingfood_fishslaughterdried_04
+  t_ingfood_fishspr_01
+  t_ingfood_fishstrid_01
+  t_ingfood_flour_01
+  t_ingfood_garlic_01
+  t_ingfood_gooseb01
+  t_ingfood_gorapple_01
+  t_ingfood_grape_01
+  t_ingfood_grape_02
+  t_ingfood_grapewrothgarian_01
+  t_ingfood_hardtack_01
+  t_ingfood_honey_01
+  t_ingfood_indureta_01
+  t_ingfood_ironrye_01
+  t_ingfood_juniperberry_01
+  t_ingfood_leek_01
+  t_ingfood_lottefruit_01
+  t_ingfood_lyco_01
+  t_ingfood_mango_01
+  t_ingfood_marmongpaste_01
+  t_ingfood_meatalit_01
+  t_ingfood_meatarenthjerky_01
+  t_ingfood_meatbeef_01
+  t_ingfood_meatboar_02
+  t_ingfood_meatchicken_01
+  t_ingfood_meatcliffracer_01
+  t_ingfood_meatdolphin_01
+  t_ingfood_meatgoat_01
+  t_ingfood_meatguar_01
+  t_ingfood_meatham_01
+  t_ingfood_meathorker_01
+  t_ingfood_meathorse_01
+  t_ingfood_meatkagouti_01
+  t_ingfood_meatkwama_01
+  t_ingfood_meatmutton_01
+  t_ingfood_meatornada_01
+  t_ingfood_meatparastylus_01
+  t_ingfood_meatpork_01
+  t_ingfood_meatsqrl_01
+  t_ingfood_meatvenison_01
+  t_ingfood_meringue_01
+  t_ingfood_meringuefruit_01
+  t_ingfood_mokre_01
+  t_ingfood_noodlesesriwheat_01
+  t_ingfood_noodlesynesairice_01
+  t_ingfood_olives_01
+  t_ingfood_onion_01
+  t_ingfood_passionfruit_01
+  t_ingfood_pastryfrredguard_01
+  t_ingfood_pie_01
+  t_ingfood_pie_02
+  t_ingfood_plum_01
+  t_ingfood_polyppear_01
+  t_ingfood_pomegranate_01
+  t_ingfood_poppadgourd_01
+  t_ingfood_porridgepalm_01
+  t_ingfood_potato_01
+  t_ingfood_pyultaro_01
+  t_ingfood_radish_01
+  t_ingfood_rice_01
+  t_ingfood_ricecake_01
+  t_ingfood_riverstrideregg_01
+  t_ingfood_scone_01
+  t_ingfood_scribpie_01
+  t_ingfood_sfiha_01
+  t_ingfood_sfiha_02
+  t_ingfood_silverpalmfruit_01
+  t_ingfood_siyat_02
+  t_ingfood_snowberry_01
+  t_ingfood_spikefruit_01
+  t_ingfood_strawberry_01
+  t_ingfood_sweetbun_01
+  t_ingfood_sweetroll_01
+  t_ingfood_tartredguard_01
+  t_ingfood_teaaltmer_01
+  t_ingfood_teaaltmer_02
+  t_ingfood_tomato_01
+  t_ingfood_trinityfruit_01
+  t_ingfood_uni_chocomuffin
+  t_ingfood_vinegar_01
+  t_ingfood_wasabiroot_01
+  t_ingfood_wheat_01
+  t_ingfood_yogurt_01
+
+GEMSTONE IDS:
+  ab_ingmine_amber_01
+  ab_ingmine_amethyst_01
+  ab_ingmine_blackpearl_01
+  ab_ingmine_blacktourmaline_01
+  ab_ingmine_bluediamond
+  ab_ingmine_firejade_01
+  ab_ingmine_garnet_01
+  ab_ingmine_goldpearl_01
+  ab_ingmine_peridot_01
+  ab_ingmine_reddiamond
+  ab_ingmine_sapphire_01
+  ab_ingmine_topaz_01
+  ab_ingmine_tourmaline_01
+  ingred_diamond_01
+  ingred_emerald_01
+  ingred_pearl_01
+  ingred_ruby_01
+  t_ingmine_agate_01
+  t_ingmine_agate_02
+  t_ingmine_agate_03
+  t_ingmine_agate_04
+  t_ingmine_amber_01
+  t_ingmine_amberdae_01
+  t_ingmine_amethyst_01
+  t_ingmine_amethystdae_01
+  t_ingmine_ametrine_01
+  t_ingmine_aquamarine_01
+  t_ingmine_aquamarinedae_01
+  t_ingmine_bloodstone_01
+  t_ingmine_bloodstonedae_01
+  t_ingmine_citrine_01
+  t_ingmine_diamondblue_01
+  t_ingmine_diamonddetomb_01
+  t_ingmine_diamondred_01
+  t_ingmine_diamondrgacrypt_01
+  t_ingmine_emeralddetomb_01
+  t_ingmine_emeraldrgacrypt_01
+  t_ingmine_fireopal_01
+  t_ingmine_garnet_01
+  t_ingmine_garnetdae_01
+  t_ingmine_jade_01
+  t_ingmine_jet_01
+  t_ingmine_jetdae_01
+  t_ingmine_khajiiteye_01
+  t_ingmine_khajiiteyedae_01
+  t_ingmine_lapislazuli_01
+  t_ingmine_malouchite_01
+  t_ingmine_moonstone_01
+  t_ingmine_moonstonedae_01
+  t_ingmine_onyx_01
+  t_ingmine_opal_01
+  t_ingmine_opaldae_01
+  t_ingmine_pearlblack_01
+  t_ingmine_pearlblackdae_01
+  t_ingmine_pearlblue_01
+  t_ingmine_pearlbluedae_01
+  t_ingmine_pearldetomb_01
+  t_ingmine_pearlkardesh_01
+  t_ingmine_pearlpink_01
+  t_ingmine_pearlpinkdae_01
+  t_ingmine_pearlrgacrypt_01
+  t_ingmine_peridot_01
+  t_ingmine_peridotdae_01
+  t_ingmine_rockcrystal_01
+  t_ingmine_rockcrystaldae_01
+  t_ingmine_rosequartz_01
+  t_ingmine_sapphire_01
+  t_ingmine_sapphiredae_01
+  t_ingmine_smokyquartz_01
+  t_ingmine_spinel_01
+  t_ingmine_spineldae_01
+  t_ingmine_tektite_01
+  t_ingmine_tektitedae_01
+  t_ingmine_topaz_01
+  t_ingmine_topazblue_01
+  t_ingmine_topazdae_01
+  t_ingmine_turquoise_01
+  t_ingmine_turquoisedae_01

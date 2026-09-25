@@ -1,0 +1,33 @@
+Morrowind Requiem v0.96z79e — Base Alchemy Ingredient Pool Audit
+
+Scope: Morrowind + Tribunal + Bloodmoon only. Tamriel Data and OAAB Data are excluded from Alchemy by policy.
+
+Base INGR records: 126
+Excluded non-alchemy records: 47
+  - food: 21
+  - gemstones: 8
+  - smithing resources: 18
+  - general crafting resources: 0
+Canonical Alchemy candidate pool: 79
+  - Morrowind: 56
+  - Tribunal: 9
+  - Bloodmoon: 14
+
+New v0.96z79e exclusions:
+- ingred_6th_corprusmeat_01 -> food
+- ingred_6th_corprusmeat_02 -> food
+- ingred_6th_corprusmeat_03 -> food
+- ingred_6th_corprusmeat_04 -> food
+- ingred_6th_corprusmeat_05 -> food
+- ingred_6th_corprusmeat_06 -> food
+- ingred_6th_corprusmeat_07 -> food
+
+Existing v0.96z79d exclusion retained:
+- ingred_human_meat_01 -> food
+
+Coverage after removal:
+- canonical effects: 37
+- effects with >=2 Morrowind.esm carriers: 37
+- Morrowind-only coverage gaps: 0
+
+Result: corprus meat can be Food without making Tribunal or Bloodmoon mandatory for any potion effect.

@@ -1,0 +1,34 @@
+Morrowind Requiem v0.95h — CURRENT ARMOR BASELINE AUDIT
+No balance changes in this report. Values are current active/native baseArmor snapshots for supported ordinary armor.
+Supported ordinary armor records: 164; missing catalog entries: 0
+Current per-piece formula before slot weighting/tempering/perks: 17.4 * baseArmor^0.441 * classMultiplier (Light .75 / Medium 1.00 / Heavy 1.20).
+
+material | count | classes | baseArmor min/median/max | normalized per-piece AR median
+adamantium |   8 | {'medium': 8} | 40/40/70 | 88.5
+bonemold   |  22 | {'medium': 22} | 15/16/18 | 59.1
+chitin     |  12 | {'light': 12} | 10/10/12 | 36.0
+daedric    |  12 | {'heavy': 12} | 65/80/80 | 144.2
+dwemer     |   9 | {'heavy': 9} | 20/20/20 | 78.3
+ebony      |  10 | {'heavy': 10} | 60/60/60 | 127.0
+glass      |  10 | {'light': 10} | 50/50/55 | 73.3
+iron       |  12 | {'heavy': 12} | 10/10/12 | 57.6
+netch      |  12 | {'light': 12} | 5/5/7 | 26.5
+nordic     |   9 | {'heavy': 9} | 66/66/66 | 132.5
+orcish     |   9 | {'medium': 9} | 30/30/32 | 78.0
+silver     |   2 | {'heavy': 2} | 17/17.5/18 | 73.8
+stalhrim   |   9 | {'medium': 9} | 50/50/50 | 97.7
+steel      |  28 | {'heavy': 28} | 15/16/19 | 70.9
+
+Largest same-material baseArmor spreads (potential rebalance candidates):
+adamantium: adamantium_bracer_left=40 (medium) -> adamantium_helm=70 (medium)
+daedric: daedric_fountain_helm=65 (heavy) -> daedric_gauntlet_left=80 (heavy)
+glass: glass_bracer_left=50 (light) -> glass_towershield=55 (light)
+steel: steel_gauntlet_left=15 (heavy) -> steel_towershield_ancient=19 (heavy)
+bonemold: bonemold_bracer_left=15 (medium) -> bonemold_helm=18 (medium)
+iron: iron_gauntlet_left=10 (heavy) -> iron_towershield=12 (heavy)
+netch: netch_leather_gauntlet_left=5 (light) -> netch_leather_boiled_helm=7 (light)
+chitin: chitin guantlet - left=10 (light) -> chitin_towershield=12 (light)
+orcish: orcish_bracer_left=30 (medium) -> orcish_towershield=32 (medium)
+silver: silver_helm=17 (heavy) -> silver_cuirass=18 (heavy)
+dwemer: dwemer_bracer_left=20 (heavy) -> dwemer_bracer_left=20 (heavy)
+ebony: ebony_bracer_left=60 (heavy) -> ebony_bracer_left=60 (heavy)

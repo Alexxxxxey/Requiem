@@ -1,0 +1,25 @@
+Morrowind Requiem v0.96z81ga — Precast Magicka Reservation
+
+Что проверять:
+1. Quick Cast, профилированный призыв:
+   - в момент начала подготовки полная стоимость Magicka сразу списывается;
+   - если отпустить ДО READY, списанная Magicka возвращается;
+   - после READY отпускание сразу создаёт призыв и повторно Magicka не проверяется/не списывается.
+
+2. Ready / Empowered Cast:
+   - обычный Ready резервирует обычную итоговую стоимость;
+   - Empowered резервирует стоимость с множителем x1.5;
+   - при нехватке полной стоимости подготовка и анимация не должны начинаться;
+   - ранняя отмена возвращает резерв;
+   - после READY отпускание гарантированно применяет заклинание.
+
+Ключевые строки лога:
+[Requiem:MagicCost] RESERVE
+[Requiem:MagicCost] RESERVE REJECT
+[Requiem:MagicCost] RESERVE REFUND
+[Requiem:MagicCost] RESERVE COMMIT
+[Requiem:CastingController] MAGIC COST RESERVED
+[Requiem:CastingController] PROFILE PREPARE BLOCKED
+[Requiem:CastingController] READY PREPARE BLOCKED
+
+Для Golden Saint текущая базовая тестовая стоимость 320 Magicka; при Empowered Casting ожидается 480 Magicka (x1.5), если остальные модификаторы стоимости не меняют итог.

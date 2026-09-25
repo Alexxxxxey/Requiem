@@ -1,0 +1,27 @@
+Morrowind Requiem v0.96z81di — завершение физической классификации экипировки
+
+Цель сборки:
+- закрыть физический material для всех ранее оставшихся реальных предметов Morrowind/Tribunal/Bloodmoon и нашего явного внешнего allowlist;
+- НЕ выполнять численный ребаланс урона/брони/веса/цены/прочности на этом шаге.
+
+Новые физические категории:
+- wood
+- corkbulb
+- flesh
+
+Важно:
+- новые категории пока не получают собственных численных коэффициентов; там, где существующая механика уже требует коэффициент материала, используется прежний Basic fallback;
+- azura_star_unique оставлен materialState=not_required как техническая/cut weapon-form запись;
+- long bow / short bow физически wood, но улучшение остаётся leather + requiem.smithing.basic;
+- Morag Tong: chitin, found-only, chitin temper;
+- Goblin weapon/shields: bone, craftable=false, upgradeable=false;
+- Huntsman: wood, craftable=false, upgradeable=false;
+- Slave bracers и Gondolier helm: материал определён, но craftable=false и upgradeable=false;
+- High Ordinator / Her Hand: physical material=chitin, craftable=false, upgradeable=true, temperMaterial=ebony, perk=requiem.smithing.ebony;
+- Royal Guard: physical material=adamantium;
+- Dark Brotherhood: physical material=leather;
+- Riekling metal weapons: iron; Riekling shield: wood;
+- Horny Fist gauntlets: chitin.
+
+Итог предыдущего unresolved-аудита:
+- 74 записей закрыты полностью: 73 реальных material=known + 1 technical materialState=not_required.

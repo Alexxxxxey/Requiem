@@ -1,0 +1,28 @@
+Morrowind Requiem v0.96z81dx - Channel Animation Hold
+
+Implemented:
+- Generic PLAYER interface: RequiemChannelAnimation.
+- Reflect starts/stops the channel animation only when Reflect is actually active.
+- Default Reflect animation group: OSSC quickbuff.
+- Hold method: start->release windup, freeze near release, watchdog/reassert, release->stop on channel end.
+- Fallback: vanilla/OpenMW spellcast self start/self release/self stop.
+- All animation tuning in balance_config.lua -> magicCasting.channelAnimation.
+
+Reference implementation studied:
+- User-provided Jim's Channeled Magic v1.1 archive.
+- JCM uses spellcast self start -> self release, freezes at startPoint 0.92 with speed 0,
+  periodically reasserts the pose, then plays self release -> self stop.
+- Requiem adopts the technique, not JCM assets/dependency, and applies it to OSSC quickbuff.
+
+Static validation:
+- Parenthesis/braces balanced in new/modified Lua scripts.
+- Requiem.omwscripts registers channel_animation_player.lua exactly once before Reflect.
+- No Lua interpreter/compiler was available in the build container, so runtime validation is required in OpenMW 0.51.
+
+Expected log sequence while holding Reflect through OSSC Quick Cast:
+[Requiem:ChannelAnimation] START | profile=reflect | group=quickbuff | fallback=false
+[Requiem:ChannelAnimation] WINDUP | group=quickbuff
+[Requiem:ChannelAnimation] HOLD | group=quickbuff | point=0.920
+...
+[Requiem:ChannelAnimation] STOP | profile=reflect | reason=ossc-quickcast-up
+[Requiem:ChannelAnimation] RELEASE | group=quickbuff

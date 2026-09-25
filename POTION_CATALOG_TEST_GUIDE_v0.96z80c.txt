@@ -1,0 +1,40 @@
+Morrowind Requiem v0.96z80c — Canonical Potion Catalog test
+
+This build keeps the working v0.96z80a Alchemy MVP and replaces its private potion records
+with the canonical world-facing catalog.
+
+Automatic startup fixture:
+- Alchemy = 100
+- Apprentice Mortar
+- Restore Health potency ingredients
+- one Restore Health potion of every quality tier
+- Standard Fortify Block
+- Standard Lockpicking Precision
+- Standard Pickpocket Expertise
+- Standard Spell Cost Reduction
+
+CHECK 1 — visuals
+Open Inventory and compare the five Restore Health potions.
+They must visibly use five different quality models/icons:
+Bargain / Cheap / Standard / Quality / Exclusive.
+
+CHECK 2 — canonical crafting
+Use the mortar and craft Restore Health.
+The result must be one of the vanilla/canonical IDs (for example p_restore_health_*),
+not an old `requiem_alchemy_restoreHealth_*` record.
+
+CHECK 3 — four newly functional positive effects
+- Fortify Block: ordinary Guard absorption increases; Perfect Parry is unchanged.
+- Lockpicking Precision: pressure/mistake wear is reduced; lock difficulty/gates are unchanged.
+- Pickpocket Expertise: only the target-level skill surcharge is reduced.
+- Spell Cost Reduction: supported spell costs decrease while the potion is active.
+
+CHECK 4 — log
+Expected startup markers:
+[Requiem:PotionCatalog] v0.96z80c READY | positiveLines=30 | records=150 | reused=129 | created=21 | models=5 | failures=0
+[Requiem:AlchemyMVP] APPARATUS USE OVERRIDE READY
+[Requiem:AlchemyMVPTest] READY | v0.96z80c
+
+IMPORTANT
+Unique/quest potions, alcohol and skooma are intentionally untouched.
+Poisons are still deferred.

@@ -1,0 +1,16 @@
+Morrowind Requiem v0.96z81gy — Actor Inspector
+
+Console usage:
+1. Open the OpenMW console.
+2. Click an NPC or creature.
+3. Run: lua rqq
+
+The report contains identity/record metadata, tags, Requiem NPC perks, level,
+resources, attributes, skills, AI parameters, factions, equipment, known magic,
+active spell sources with remaining durations, aggregate active magic effects,
+movement/carry state, barter gold, and inventory.
+
+`lua requieminspect` remains available as a compatibility alias for the full report.
+`lua requiemtags` remains available as a compact tag-only alias.
+
+Developer/debug feature only. No gameplay/balance changes.

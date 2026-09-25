@@ -1,0 +1,13 @@
+Requiem v0.96z81en — Reflect world-space aura for OpenMW 0.51
+
+- Исправлена реальная причина, по которой изменение Z-offset не работало: OpenMW 0.51.0 не поддерживает transform/autoTransform в animation.addVfx.
+- Большая 3P-аура теперь создаётся через world.vfx.spawn с точной world-space позицией.
+- Начальная высота: +65 world units от позиции игрока; scale 0.85.
+- Аура looped и удаляется по уникальному vfxId.
+- При значимом перемещении игрока (>48 units) аура перепривязывается к новой позиции.
+- Sustain рук, раннее подавление входящего SFP hit-VFX и механика отражения не менялись.
+
+В логе искать: WORLD AURA SPAWN.
+
+
+v0.96z81en: 3P world aura lowered to Z=-60. 1P gets a separate compact world-space aura in front of the camera (forward=70, dz=-80, scale=0.34).

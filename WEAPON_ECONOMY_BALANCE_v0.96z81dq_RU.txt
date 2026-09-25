@@ -1,0 +1,67 @@
+Morrowind Requiem v0.96z81dq — обычное оружие: вес + RequiemValue
+
+ПРИНЦИП
+- Steel = эталон материала.
+- Конструкция оружия задаёт основную массу и базовую стоимость.
+- Материал умножает массу по плотности/конструкции и стоимость по редкости.
+- Condition/прочность не влияет на стоимость.
+- Торговая цена по-прежнему рассчитывается поверх RequiemValue через Speechcraft.
+- Урон, AP, directional-профили и smithing policy этим проходом не меняются.
+- Артефакты/именованные уникальные предметы этим слоем намеренно не балансируются.
+
+STEEL — БАЗОВЫЕ ВЕС / VALUE
+Dagger              1.5 / 45
+Tanto               2.0 / 55
+Shortsword          3.5 / 70
+Wakizashi           4.0 / 80
+Straight Sword      7.5 / 120
+Broadsword          8.5 / 130
+Sabre               6.5 / 125
+Katana              7.0 / 150
+War Axe             9.0 / 140
+Club                6.0 / 60
+Mace               10.0 / 160
+Claymore           15.0 / 240
+Dai-katana         14.0 / 280
+Battleaxe          18.0 / 260
+Warhammer          22.0 / 300
+Staff               8.0 / 180
+Spear               7.0 / 160
+Halberd            12.0 / 220
+Light Bow           5.0 / 140
+Heavy Bow           8.0 / 200
+Light Crossbow     10.0 / 220
+Heavy Crossbow     14.0 / 300
+Thrown              0.35 / 20
+Arrow               0.10 / 2
+Bolt                0.15 / 3
+
+МНОЖИТЕЛИ ВЕСА МАТЕРИАЛА
+Flesh 0.70; Corkbulb 0.35; Wood 0.55; Netch 0.50; Chitin 0.55;
+Bone 0.70; Bonemold 0.75; Iron 1.10; Dreugh 0.80; Silver 1.15;
+Steel 1.00; Nordic 0.95; Dwemer 1.25; Orcish 1.15; Glass 0.65;
+Adamantium 0.85; Ebony 1.15; Stalhrim 0.90; Daedric 1.25.
+
+МНОЖИТЕЛИ REQUIEMVALUE МАТЕРИАЛА
+Flesh 0.08; Corkbulb 0.10; Wood 0.20; Netch 0.25; Chitin 0.35;
+Bone 0.35; Bonemold 0.50; Iron 0.65; Dreugh 1.20; Silver 1.40;
+Steel 1.00; Nordic 2.00; Dwemer 2.30; Orcish 3.50; Glass 9.00;
+Adamantium 6.00; Ebony 12.00; Stalhrim 11.00; Daedric 22.00.
+
+ПРИМЕРЫ
+Iron Dagger          1.65 / 30
+Steel Longsword      7.50 / 120
+Dwemer Warhammer    27.50 / 690
+Glass Longsword      4.90 / 1080
+Ebony Longsword      8.65 / 1440
+Daedric Longsword    9.40 / 2640
+Wood Long/Short Bow  2.75 / 30  (Light compatibility preserved)
+Huntsman Longsword   4.15 / 25
+Goblin Club          4.20 / 20
+Steel Arrow          0.10 / 2
+Daedric Arrow        0.15 / 44
+
+SCOPE
+Источник: equipment_set_manifest.lua, supported=true, kind=weapon.
+В текущем manifest: 266 записей обычного оружия. Runtime-аудит
+[Requiem:WeaponEconomyTest] дополнительно проверяет missingRecord/profile/config.

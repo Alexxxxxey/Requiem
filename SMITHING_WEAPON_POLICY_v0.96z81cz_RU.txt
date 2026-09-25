@@ -1,0 +1,33 @@
+v0.96z81cz — оставшаяся политика базового оружия/щитов
+
+Крафт + улучшение:
+- chitin short bow -> Chitin, перк Панцири насекомых (25)
+- dreugh club / dreugh staff -> Dreugh Shell, перк Сложные панцири (50)
+
+Только улучшение:
+- short bow / long bow -> кожа, Основы (5)
+- imperial broadsword / imperial shortsword -> сталь, Основы (5)
+- imperial netch blade -> сталь для tempering, но intrinsic material остаётся Netch
+- silver_helm_uvenim -> сталь для tempering, intrinsic material остаётся Silver
+- addamantium_helm -> как Adamantium, без второго рецепта
+- dreugh_cuirass_ttrm -> как Dreugh, без второго рецепта
+
+Ни крафта, ни улучшения:
+- gondolier_helm
+- bm_ice minion_shield1
+- wooden staff / herder_crook
+- iron fork / miner's pick / spiked club / bm nordic pick
+- goblin_club / goblin_sword
+- Tribunal darts (ordinary/fine/special)
+- Bloodmoon Huntsman weapons/ammo
+- Riekling weapons/ammo
+- corkbulb arrow / corkbulb bolt: крафт запрещён, tempering для ammo и так невозможен
+
+Зачарованные варианты:
+- Только base-game (Morrowind + Tribunal + Bloodmoon).
+- Если предмет зачарован, не имеет mwscript и его точная model + Weapon.TYPE совпадают с поддерживаемым незачарованным стандартным оружием, он наследует его tempering policy.
+- Крафт при этом НЕ наследуется.
+- Явный запрет в manifest имеет приоритет.
+- Артефакты остаются на своей Legendary-политике.
+- TD/OAAB автоматическим наследованием не охватываются.
+- Если одна и та же модель неоднозначно связана с разными материалами, автонаследование отключается для этой модели.

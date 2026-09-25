@@ -1,0 +1,175 @@
+begin CharGenClassNPC
+
+; Morrowind Requiem v0.38
+; Standard native class hub + post-chargen Requiem mechanics editor.
+
+short state
+Short NoLore
+short rwbutton
+short rwspec
+short rwattr1
+short rwattr2
+short rwm1
+short rwm2
+short rwm3
+short rwn1
+short rwn2
+short rwn3
+short rwdone
+float timer
+
+; Localized information window shown before the native class hub.
+if ( State == 9 )
+    set rwbutton to GetButtonPressed
+    if ( rwbutton == -1 )
+        return
+    endif
+    set rwdone to 1
+    set State to 11
+    return
+endif
+
+; GLOBAL/PLAYER bridge owns the standard ChargenClass UI while held here.
+if ( State == 11 )
+    return
+endif
+
+if ( menumode == 1 )
+    return
+endif
+
+if ( state == -1 )
+    if ( OnActivate == 1 )
+        Activate
+    endif
+endif
+
+if ( GetHealth == 0 )
+    return
+endif
+
+if ( "CharGen Captain".state == -1 )
+    SetHello 30
+    return
+endif
+
+if ( State == 0 )
+    "CharGen StatsSheet"->Disable
+    "CharGen Boat"->Disable
+    "CharGen Boat Guard 1"->disable
+    "CharGen Boat Guard 2"->disable
+    "CharGen Dock Guard"->disable
+    "CharGen_cabindoor"->disable
+    "CharGen_chest_02_empty"->disable
+    "CharGen_crate_01"->disable
+    "CharGen_crate_01_empty"->disable
+    "CharGen_crate_01_misc01"->disable
+    "CharGen_crate_02"->disable
+    "CharGen_lantern_03_sway"->disable
+    "CharGen_ship_trapdoor"->disable
+    "CharGen_barrel_01"->disable
+    "CharGen_barrel_02"->disable
+    "CharGenbarrel_01_drinks"->disable
+    "CharGen_plank"->disable
+
+    if ( GetDistance, Player < 100 )
+        if ( State == 0 )
+            Say "vo\Misc\CharGen Class1.wav", ""
+            DisablePlayerControls
+            set state to 10
+        endif
+    endif
+
+    if ( OnActivate == 1 )
+        if ( State == 0 )
+            Say "vo\Misc\CharGen Class1.wav", ""
+            DisablePlayerControls
+            set state to 10
+        endif
+    endif
+
+elseif ( State == 10 )
+    if ( SayDone == 1 )
+        MessageBox "Morrowind Requiem использует стандартное меню класса для совместимости с игрой и диалогами. Вы можете выбрать готовый класс, создать свой или ответить на вопросы. Готовый класс станет стартовым шаблоном для редактора Requiem. В стандартном окне используются обычные 5+5 навыков, но позже редактор Morrowind Requiem использует настроенное количество основных и второстепенных навыков. Если создаёте свой класс, окончательно важнее всего его название: специализацию, основные характеристики и навыки можно будет изменить позже." "Продолжить"
+        set rwbutton to -1
+        set State to 9
+    endif
+
+elseif ( State == 12 )
+    if ( SayDone == 1 )
+        set timer to timer + GetSecondsPassed
+        if ( timer > 0.25 )
+            ; Native Birthsign is intentionally skipped; Requiem applies it later.
+            set State to 14
+            set timer to 0
+        endif
+    endif
+
+elseif ( State == 14 )
+    if ( SayDone == 1 )
+        set State to 15
+    endif
+
+elseif ( State == 15 )
+    if ( SayDone == 1 )
+        set timer to timer + GetSecondsPassed
+        if ( timer > 1 )
+            set timer to 0
+            EnableStatsMenu
+            EnablePlayerControls
+            StartScript RaceCheck
+            MessageBox "Теперь у вас есть меню Параметров, где вы всегда можете просмотреть информацию, касающуюся вас." "Продолжить"
+            set state to 18
+        endif
+    endif
+
+elseif ( State == 18 )
+    if ( Xbox == 1 )
+        MessageBox "Press B to use your menus. When you are done with them, press B again to close them." "Продолжить"
+    else
+        MessageBox "Щелкните правой кнопкой, чтобы воспользоваться вашими меню. Когда закончите, нажмите ее еще раз, чтобы убрать меню." "Продолжить"
+    endif
+    set state to 20
+
+elseif ( State == 20 )
+    Say "vo\Misc\CharGen Class3.wav", "Когда выйдете отсюда, покажите ваши бумаги капитану, чтобы получить пособие."
+    "CharGen StatsSheet"->Enable
+    set State to 30
+
+elseif ( State == 30 )
+    if ( SayDone == 1 )
+        set timer to timer + GetSecondsPassed
+        if ( timer > 1 )
+            set timer to 0
+            if ( Xbox == 1 )
+                MessageBox "Read your papers by pressing A while looking at them. Then select 'Take' to pick them up." "Продолжить"
+            else
+                MessageBox "Чтобы прочитать бумаги, наведитесь на их изображение и нажмите ^ActionActivate . Чтобы забрать их, выберите 'Взять'." "Продолжить"
+            endif
+            EnablePlayerViewSwitch
+            EnableVanityMode
+            set State to -1
+        endif
+    endif
+
+elseif ( State == -1 )
+    if ( CharGenState != -1 )
+        if ( OnActivate == 1 )
+            Activate
+        endif
+
+        if ( GetDistance, Player < 180 )
+            if ( Player->GetItemCount "CharGen StatsSheet" == 0 )
+                if ( SayDone == 1)
+                    set timer to timer + GetSecondsPassed
+                    if ( timer > 5 )
+                        set timer to 0
+                        say, "vo\Misc\CharGen Class4.wav", "Возьмите ваши бумаги со стола и идите к капитану Гравиусу."
+                    endif
+                endif
+            endif
+        endif
+    endif
+endif
+
+end CharGenClassNPC

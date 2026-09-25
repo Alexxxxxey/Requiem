@@ -1,0 +1,15 @@
+Morrowind Requiem v0.58a ingredient classification summary
+
+Explicit non-alchemy categories currently active:
+- Food: 194 INGR records
+- Gemstones: 78 INGR records
+- Total: 272 INGR records
+
+Compatibility policy:
+- Never infer category at runtime from record ID or name.
+- Keep original engine record type when possible.
+- Use Requiem explicit record-ID metadata for gameplay/UI category.
+- Non-alchemy INGR entries receive effects = {} at LOAD time.
+- Unclassified ingredient records remain untouched.
+
+This replaces the v0.58 INGR->MISC experiment as the preferred architecture.

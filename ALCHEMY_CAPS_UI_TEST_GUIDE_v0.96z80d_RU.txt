@@ -1,0 +1,60 @@
+Morrowind Requiem v0.96z80d — Alchemy Caps + Workbench UI
+Тестовая инструкция
+
+ЧТО ИЗМЕНИЛОСЬ
+- Новое центрированное окно «Алхимическая лаборатория».
+- FinalTier = min(IngredientCap, ApparatusCap, PerkCap).
+- Ступка теперь реально ограничивает максимальное качество.
+- Добавлена ветка Алхимии из 4 последовательных перков.
+- Реторта / перегонный куб / кальцинатор уже отображаются в лабораторном блоке; их будущие роли подписаны, но в этой версии они не меняют результат.
+- Каталог 150 canonical potions из v0.96z80c не менялся.
+
+АВТОМАТИЧЕСКИЙ TEST START
+После старта персонажу выставляется Алхимия 100 и выдаются:
+- Apprentice Mortar & Pestle
+- Journeyman Mortar & Pestle
+- Master Mortar & Pestle
+- Grandmaster Mortar & Pestle
+- Apprentice Retort / Alembic / Calcinator
+- тестовые ингредиенты Restore Health
+- не менее 4 свободных Requiem perk points
+
+APPARATUS CAP
+Используй одну и ту же пару с IngredientCap = Exclusive:
+  Wickwheat (P2 Restore Health) + Corkbulb Root (P3 Restore Health)
+
+При купленном Master Alchemist ожидается:
+- Apprentice mortar -> Cheap
+- Journeyman mortar -> Standard
+- Master mortar -> Quality
+- Grandmaster mortar -> Exclusive
+
+PERK CAP
+Используй Grandmaster mortar и ту же пару P2+P3.
+Покупай ранги ветки Алхимии по одному и каждый раз снова открывай ступку:
+- без алхимического перка -> Bargain
+- «Основы алхимии» (Alchemy 5) -> Cheap
+- «Практическая алхимия» (25) -> Standard
+- «Продвинутая алхимия» (50) -> Quality
+- «Мастер-алхимик» (75) -> Exclusive
+
+МЕНЮ
+Проверь:
+1. Слева видны ингредиенты, их иконки, количество и 4 иконки эффектов.
+2. На доступном эффекте отображается potency; закрытый слот помечен ×.
+3. Выбранные ингредиенты помечаются A/B.
+4. Справа сверху видны 4 аппарата и текущий предел ступки.
+5. Ниже показываются только общие доступные эффекты пары.
+6. В карточке результата до варки видны canonical potion, характеристики и строка:
+   Ингредиенты / Ступка / Перки -> Итог.
+7. После варки в инвентарь добавляется canonical POTN ID, а не requiem_alchemy_*.
+
+ПОЛЕЗНЫЕ LOG MARKERS
+[Requiem:PerkTreeUI] Registered constellation | Alchemy
+[Requiem:AlchemyPerks] ADD/REMOVE
+[Requiem:AlchemyMVP] PERK CAP
+[Requiem:AlchemyMVP] APPARATUS USE OVERRIDE READY
+[Requiem:AlchemyUI] OPEN
+[Requiem:AlchemyMVP] CRAFT
+
+Если окно визуально съехало или какой-либо cap не совпал — пришли openmw.log и, желательно, скриншот окна.

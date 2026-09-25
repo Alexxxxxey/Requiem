@@ -1,0 +1,19 @@
+Morrowind Requiem v0.96z81du — Reflect Channel test caster fix
+
+Изменения относительно v0.96z81dt:
+- Исправлен автоматический тест: краб больше не пытается кастовать SFP projectile в тот же кадр, когда был создан/телепортирован.
+- После появления тестового существа есть задержка активации 0.40 с.
+- При неудачном actor-launch выполняются повторные попытки (до 6).
+- Начиная со второй попытки доступен fallback через SFP emitProjectileFromObject с отдельным невидимым/утопленным test-emitter object.
+- В лог пишутся attempt/mode/spellExists/cell/return для точной диагностики.
+- В debug-режиме при каждом новом удержании Reflect Magicka восстанавливается до максимума, чтобы тест не ломался из-за предыдущих неудачных попыток.
+- Clean startup из v0.96z81dt сохранён: экипировка/крафтовые материалы/золото/перки автоматически не выдаются.
+
+Ожидаемая цепочка лога:
+TEST CASTER SPAWN
+TEST CASTER ARMED
+AUTO TEST BOLT ... launched=true
+INCOMING HIT
+REFLECT ... launch=true
+REFLECTED COLLISION / REFLECTED HIT EVENT
+DAMAGE CHECK ... DAMAGE_CONFIRMED

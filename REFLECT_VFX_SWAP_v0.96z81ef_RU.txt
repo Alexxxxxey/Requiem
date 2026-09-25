@@ -1,0 +1,9 @@
+Morrowind Requiem v0.96z81ef — Reflect VFX swap
+
+Изменения:
+- Полностью удалён Mark castStatic / красно-оранжевый body VFX.
+- Большой фиолетовый vfx_mysticismhit теперь является постоянной 3rd-person аурой во время удержания Reflect.
+- Аура привязана к Bip01 Spine2, чтобы визуально находиться ближе к голове.
+- При успешном отражении world-space mysticism hit больше не создаётся.
+- Вместо него проигрывается короткий one-shot старых hand particles Reflect + лёгкий Mysticism secondary слой.
+- Вся механика отражения, OSSC channel animation и блок атаки не менялись.

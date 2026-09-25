@@ -1,0 +1,10 @@
+v0.96z81dg static validation
+
+[OK] Inventory Extender tooltip modifier now appends smithing debug rows for Weapon/Armor.
+[OK] Craftable state derives from canonical filtered recipe catalogue, not duplicate policy logic.
+[OK] Craft perk resolves recipe.perkKey through smithing_perk_common.
+[OK] Upgradeable state + required perks derive from smithing_upgrade_rules.resolve().
+[OK] Multiple upgrade perks are preserved (e.g. material perk + Legendary Smith).
+[OK] Debug display is gated by balance_config.developerEquipmentTooltip.enabled.
+[OK] RU/EN localization added.
+[OK] Existing equipment material/source/class/weight tooltip code retained.

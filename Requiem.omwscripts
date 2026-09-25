@@ -1,0 +1,155 @@
+# Morrowind Requiem v0.96z81hb BOUND WEAPON SPELL LINEUP
+MENU: scripts/Requiem/settings_menu.lua
+LOAD: scripts/Requiem/content.lua
+LOAD: scripts/Requiem/detect_life_content.lua
+LOAD: scripts/Requiem/potion_catalog_content.lua
+LOAD: scripts/Requiem/alcohol_content.lua
+LOAD: scripts/Requiem/cooking_content.lua
+LOAD: scripts/Requiem/pure_bonus_migration.lua
+LOAD: scripts/Requiem/reflect_channel_content.lua
+LOAD: scripts/Requiem/random_teleport_content.lua
+LOAD: scripts/Requiem/aimed_teleport_content.lua
+LOAD: scripts/Requiem/telekinesis_content.lua
+LOAD: scripts/Requiem/ingredient_effect_suppression.lua
+LOAD: scripts/Requiem/food_effects_content.lua
+LOAD: scripts/Requiem/security_lock_tier_tooltip_load.lua
+GLOBAL: scripts/Requiem/debug_settings_global.lua
+GLOBAL: scripts/Requiem/equipment_material_model_audit_global.lua
+GLOBAL: scripts/Requiem/developer_test_chest_global.lua
+GLOBAL: scripts/Requiem/reflect_channel_global.lua
+GLOBAL: scripts/Requiem/random_teleport_global.lua
+GLOBAL: scripts/Requiem/aimed_teleport_global.lua
+GLOBAL: scripts/Requiem/armor_balance_test_starter_global.lua
+GLOBAL: scripts/Requiem/armor_economy_balance_test_starter_global.lua
+GLOBAL: scripts/Requiem/weapon_blade_balance_test_starter_global.lua
+GLOBAL: scripts/Requiem/weapon_construction_balance_test_starter_global.lua
+GLOBAL: scripts/Requiem/weapon_material_balance_test_starter_global.lua
+GLOBAL: scripts/Requiem/weapon_economy_balance_test_starter_global.lua
+GLOBAL: scripts/Requiem/weapon_unique_balance_test_starter_global.lua
+GLOBAL: scripts/Requiem/alch_audit_global.lua
+GLOBAL: scripts/Requiem/alchemy_mvp_global.lua
+# DISABLED v0.96z81dt clean startup: GLOBAL: scripts/Requiem/alchemy_mutations_test_starter_global.lua
+GLOBAL: scripts/Requiem/alchemy_ingredient_usage_global.lua
+GLOBAL: scripts/Requiem/food_usage_global.lua
+GLOBAL: scripts/Requiem/cooking_global.lua
+# DISABLED v0.96z81dt clean startup: GLOBAL: scripts/Requiem/cooking_test_starter_global.lua
+GLOBAL: scripts/Requiem/economy_restock_global.lua
+GLOBAL: scripts/Requiem/economy_haggling_global.lua
+GLOBAL: scripts/Requiem/economy_trade_ownership_global.lua
+GLOBAL: scripts/Requiem/pickpocket_global.lua
+GLOBAL: scripts/Requiem/speechcraft_global.lua
+GLOBAL: scripts/Requiem/chargen_bridge.lua
+GLOBAL: scripts/Requiem/smithing_book_usage_global.lua
+# DISABLED v0.96z81dt clean startup: GLOBAL: scripts/Requiem/smithing_tree_v2_test_starter_global.lua
+GLOBAL: scripts/Requiem/smithing_upgrade_global.lua
+GLOBAL: scripts/Requiem/guard_global.lua
+GLOBAL: scripts/Requiem/melee_perk_bridge_global.lua
+GLOBAL: scripts/Requiem/marksman_perk_bridge_global.lua
+GLOBAL: scripts/Requiem/stealth_profile_bridge_global.lua
+GLOBAL: scripts/Requiem/stealth_group_alert_global.lua
+GLOBAL: scripts/Requiem/conjuration_global.lua
+GLOBAL: scripts/Requiem/bound_weapons_global.lua
+GLOBAL: scripts/Requiem/bound_armor_global.lua
+GLOBAL: scripts/Requiem/bound_shield_global.lua
+# DISABLED v0.96z81hp6 clean startup: GLOBAL: scripts/Requiem/npc_magic_test_starter_global.lua
+# DISABLED z81gg accepted cast timing fixture: GLOBAL: scripts/Requiem/casting_animation_sync_test_starter_global.lua
+GLOBAL: scripts/Requiem/alteration_test_starter_global.lua
+# DISABLED v0.96z81hp6 clean startup: GLOBAL: scripts/Requiem/conjuration_binding_test_starter_global.lua
+GLOBAL: scripts/Requiem/enchanting_global.lua
+# DISABLED v0.96z81dt clean startup: GLOBAL: scripts/Requiem/npc_craft_service_test_starter_global.lua
+GLOBAL: scripts/Requiem/security_hidden_traps_global.lua
+GLOBAL: scripts/Requiem/security_lockpicking_global.lua
+PLAYER: scripts/Requiem/debug_settings_player.lua
+PLAYER: scripts/Requiem/chargen_post_editor.lua
+PLAYER: scripts/Requiem/alchemy_mvp_player.lua
+PLAYER: scripts/Requiem/potion_effect_priority_player.lua
+PLAYER: scripts/Requiem/alcohol_player.lua
+PLAYER: scripts/Requiem/speechcraft.lua
+PLAYER: scripts/Requiem/economy_barter_probe.lua
+PLAYER: scripts/Requiem/dialogue_service_redirect.lua
+# DISABLED v0.96z81dt clean startup: PLAYER: scripts/Requiem/npc_craft_service_test_starter_player.lua
+BOOK: scripts/Requiem/smithing_book_listener.lua
+WEAPON, ARMOR, CLOTHING, POTION, INGREDIENT, MISC_ITEM, BOOK, APPARATUS, LOCKPICK, PROBE, REPAIR, LIGHT: scripts/Requiem/telekinesis_item.lua
+PLAYER: scripts/Requiem/perk_framework_integration.lua
+PLAYER: scripts/Requiem/alteration_test_starter_player.lua
+PLAYER, NPC, CREATURE: scripts/Requiem/actor_tags.lua
+PLAYER, NPC, CREATURE: scripts/Requiem/actor_inspector.lua
+PLAYER: scripts/Requiem/actor_tags_console.lua
+PLAYER, NPC: scripts/Requiem/actor_perks.lua
+# DISABLED v0.96z81dt clean startup: PLAYER: scripts/Requiem/smithing_test_starter_player.lua
+PLAYER: scripts/Requiem/magic_cost.lua
+PLAYER: scripts/Requiem/magic_cost_api.lua
+PLAYER: scripts/Requiem/ability_system.lua
+PLAYER: scripts/Requiem/channel_animation_player.lua
+PLAYER: scripts/Requiem/casting_controller_player.lua
+NPC: scripts/Requiem/casting_controller_npc.lua
+PLAYER: scripts/Requiem/reflect_channel_player.lua
+PLAYER: scripts/Requiem/random_teleport_player.lua
+PLAYER: scripts/Requiem/aimed_teleport_player.lua
+# DISABLED v0.96z81fr creature visual review: PLAYER: scripts/Requiem/aimed_teleport_test_starter_player.lua
+PLAYER: scripts/Requiem/telekinesis_player.lua
+PLAYER: scripts/Requiem/ward_power_hud.lua
+PLAYER: scripts/Requiem/alchemy_mutations_player.lua
+PLAYER, NPC: scripts/Requiem/racial_effects.lua
+PLAYER: scripts/Requiem/detect_channel_player.lua
+# DISABLED v0.96z81fr creature visual review: PLAYER: scripts/Requiem/detect_channel_test_starter_player.lua
+PLAYER: scripts/Requiem/detect_life_player.lua
+PLAYER: scripts/Requiem/detect_objects_player.lua
+PLAYER: scripts/Requiem/enchanting_player.lua
+PLAYER: scripts/Requiem/cooking_player.lua
+PLAYER: scripts/Requiem/food_effects_player.lua
+PLAYER: scripts/Requiem/suns_dusk_compat_player.lua
+PLAYER: scripts/Requiem/magic_window_extender_integration.lua
+PLAYER, NPC: scripts/Requiem/conjuration.lua
+PLAYER, NPC, CREATURE: scripts/Requiem/conjuration_daedra_control.lua
+PLAYER, NPC: scripts/Requiem/bound_weapons.lua
+PLAYER: scripts/Requiem/bound_armor.lua
+PLAYER: scripts/Requiem/bound_shield.lua
+PLAYER: scripts/requiem_crafting/player.lua
+PLAYER: scripts/Requiem/smithing_upgrade.lua
+PLAYER: scripts/Requiem/context_actions_player.lua
+PLAYER: scripts/Requiem/sprint_input.lua
+PLAYER: scripts/Requiem/spell_noise_player.lua
+PLAYER: scripts/Requiem/weapon_noise_player.lua
+PLAYER: scripts/Requiem/stealth_player.lua
+PLAYER: scripts/Requiem/threat_state.lua
+PLAYER: scripts/Requiem/pickpocket_player.lua
+PLAYER: scripts/Requiem/resource_regen_state.lua
+PLAYER: scripts/Requiem/sneak_eye_hud.lua
+PLAYER: scripts/Requiem/armor_bull_rush.lua
+PLAYER: scripts/Requiem/armor_perk_effects.lua
+PLAYER: scripts/Requiem/evasion_perk_effects.lua
+PLAYER: scripts/Requiem/melee_perk_effects.lua
+PLAYER, NPC: scripts/Requiem/marksman_perk_effects.lua
+PLAYER: scripts/Requiem/marksman_aim_player.lua
+PLAYER: scripts/Requiem/backpedal_player.lua
+PLAYER: scripts/Requiem/attack_tempo.lua
+PLAYER, NPC: scripts/Requiem/ranged_handling.lua
+PLAYER: scripts/Requiem/power_attack_walk_player.lua
+NPC: scripts/Requiem/backpedal_npc.lua
+PLAYER, NPC: scripts/Requiem/movement.lua
+PLAYER: scripts/Requiem/block_shield_charge.lua
+PLAYER: scripts/Requiem/charge_contact_assist.lua
+PLAYER: scripts/Requiem/weapon_swap_sheath.lua
+PLAYER: scripts/Requiem/equipment_compatibility.lua
+PLAYER, NPC, CREATURE: scripts/Requiem/fall_damage.lua
+NPC, CREATURE: scripts/Requiem/stealth_observer.lua
+CREATURE: scripts/Requiem/conjuration_summon_ai.lua
+PLAYER, NPC, CREATURE: scripts/Requiem/guard.lua
+PLAYER, NPC, CREATURE: scripts/Requiem/combat.lua
+PLAYER, NPC, CREATURE: scripts/Requiem/combat_accuracy.lua
+PLAYER, NPC: scripts/Requiem/combat_stamina.lua
+PLAYER: scripts/Requiem/security_hidden_traps_player.lua
+PLAYER: scripts/Requiem/security_lockpicking_player.lua
+PLAYER, NPC: scripts/Requiem/attribute_effects.lua
+PLAYER: scripts/Requiem/leveling.lua
+PLAYER, NPC: scripts/Requiem/health_regen.lua
+PLAYER, NPC: scripts/Requiem/magicka_regen.lua
+PLAYER: scripts/Requiem/stats_window_integration.lua
+PLAYER: scripts/Requiem/perk_stats_autopen.lua
+PLAYER: scripts/Requiem/class_profile_ui.lua
+PLAYER: scripts/Requiem/levelup_ui.lua
+PLAYER: scripts/Requiem/skill_progress_hud.lua
+PLAYER: scripts/Requiem/inventory_extender_integration.lua
+# DISABLED v0.96z81ft lineup accepted: GLOBAL: scripts/Requiem/conjuration_visual_test_starter_global.lua
+# DISABLED v0.96z81ft lineup accepted: CREATURE: scripts/Requiem/conjuration_visual_test_creature.lua

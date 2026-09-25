@@ -1,0 +1,56 @@
+Morrowind Requiem v0.96z81dt — Reflect Channel hit verification + clean startup
+
+Что изменено относительно v0.96z81ds:
+
+1. Автотест больше не запускает входящий SFP projectile от самого Player.
+   SFP не должен использовать кастера как обычную цель своего же projectile, поэтому
+   прежний тест мог визуально пролетать через игрока без MagExp collision event.
+
+2. При начале Reflect Channel создаётся временный тестовый актёр перед игроком:
+   mudcrab -> rat -> scrib (первый доступный record).
+   Именно он выпускает requiem_reflect_channel_test_bolt в игрока.
+
+3. Ожидаемая цепочка логов:
+   TEST CASTER SPAWN
+   AUTO TEST BOLT
+   INCOMING HIT
+   REFLECT
+   REFLECTED COLLISION
+   REFLECTED HIT EVENT
+   DAMAGE CHECK ... result=DAMAGE_CONFIRMED
+
+4. Только для requiem_reflect_channel_test_bolt отражённая копия получает debug Area=8 ft,
+   чтобы было легко проверить урон даже при небольшом промахе. Это НЕ правило будущего
+   Reflect и НЕ применяется к обычным отражаемым заклинаниям.
+
+5. Через 1.25 сек после collision сравнивается здоровье цели до/после. Результат
+   DAMAGE_CONFIRMED / NO_DAMAGE_DETECTED печатается напрямую в openmw.log.
+
+6. Тестовый актёр автоматически удаляется через 8 секунд.
+
+7. Стартовый тест очищен. Отключены старые автоматические fixtures:
+   - Alchemy mutation test bootstrap;
+   - Cooking test bootstrap;
+   - Smithing tree test kit;
+   - Smithing skill/perk starter;
+   - NPC craft-service inventory fixture.
+
+   Они больше не выдают игроку сотни предметов, материалы, золото и тестовую экипировку.
+   Оставлены только баланс-аудиты, которые ничего не добавляют в инвентарь, Developer Test
+   Chest и текущий Reflect test starter.
+
+8. Reflect starter выдаёт/выбирает только «Отражение [ТЕСТ]» и восстанавливает Magicka
+   до текущего максимума. Экипировка/материалы/золото/перки/навыки не выдаются.
+
+Как тестировать:
+- начать новую игру/загрузить чистый тестовый старт;
+- перейти в Magic stance;
+- удерживать обычную кнопку Cast/Use;
+- не уводить камеру с появившейся тестовой цели;
+- входящий bolt должен попасть в Reflect и вернуться примерно туда же;
+- прислать openmw.log; ключевой результат — строка DAMAGE CHECK.
+
+Примечание:
+уже выданные старыми test starters предметы из существующего сохранения намеренно не
+удаляются автоматически, потому что многие из них — обычные игровые Steel/Iron/etc.
+предметы и Requiem не может безопасно отличить их от честно полученных игроком.

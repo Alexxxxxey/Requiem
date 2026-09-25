@@ -1,0 +1,51 @@
+Morrowind Requiem v0.96z81dp — Weapon physical-material damage balance
+
+Этот проход меняет только материальную шкалу сырого урона оружия и
+явно закрывает новые physical materials. Профили оружия, направления атак,
+AP, перки, вес, стоимость и smithing policy этим проходом не меняются.
+
+MELEE / THROWN MATERIAL MULTIPLIERS
+flesh       0.50
+corkbulb    0.55
+wood        0.65
+netch       0.75
+chitin      0.80
+bone        0.80
+bonemold    0.85
+iron        0.90
+dreugh      0.95
+silver      0.95
+steel       1.00
+nordic      1.05
+dwemer      1.10
+orcish      1.15
+glass       1.25
+adamantium  1.30
+ebony       1.40
+stalhrim    1.50
+daedric     1.60
+basic       0.90 (only unknown/future records)
+
+Examples, maximum favored-direction raw damage before attributes/perks:
+Steel dagger       24.0
+Daedric dagger     38.4
+Steel 1H sword     48.0
+Wood 1H sword      31.2
+Iron 1H sword      43.2
+Ebony 1H sword     67.2
+Daedric 1H sword   76.8
+Steel warhammer   120.0
+Daedric warhammer 192.0
+
+RANGED
+- Wood is now an explicit launcher material instead of missing-table fallback.
+- Corkbulb ammo is explicit:
+  Arrow: 7.0 damage, 2% base AP
+  Bolt:  8.5 damage, 3% base AP
+- Light/Heavy launcher construction classes are NOT changed in this pass.
+
+Important:
+- Material still does NOT grant melee Armor Penetration.
+- Weapon construction/profile remains the primary damage axis.
+- Silver remains slightly below Steel in raw damage; its identity can be handled
+  separately from raw material damage if/when creature-specific rules are revised.

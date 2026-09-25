@@ -1,0 +1,38 @@
+Morrowind Requiem v0.57b Equipment Catalog Summary
+
+Source: v0.57a export from active load order
+Weapons: 2357
+Armor: 2027
+Total: 4384
+
+Material counts:
+  adamantium: 43
+  basic: 2070
+  bonemold: 226
+  chitin: 118
+  daedric: 113
+  dwemer: 98
+  ebony: 148
+  glass: 171
+  iron: 330
+  netch: 38
+  nordic: 147
+  orcish: 65
+  silver: 274
+  stalhrim: 15
+  steel: 528
+
+Explicit Basic/unclassified records: 2070
+  weapons: 994
+  armor: 1076
+
+Important:
+- 'basic' is a deliberate safe low-tier material value, not a runtime guess.
+- v0.57b has no substring-based material inference at runtime.
+- Curated equipment_database.lua overrides always win over this generated catalog.
+- Future unknown records not in the catalog also receive Basic material.
+
+Armor class counts frozen from native weight thresholds:
+  light: 709
+  medium: 616
+  heavy: 702

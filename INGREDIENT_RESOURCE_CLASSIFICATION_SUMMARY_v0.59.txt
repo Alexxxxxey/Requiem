@@ -1,0 +1,24 @@
+Morrowind Requiem v0.59 — Ingredient resource classification summary
+
+New category: smithingResource
+Count: 13
+
+Records:
+- ingred_adamantium_ore_01 | Tribunal | base
+- ingred_netch_leather_01 | Morrowind | base
+- ingred_raw_ebony_01 | Morrowind | base
+- ingred_raw_glass_01 | Morrowind | base
+- ingred_raw_stalhrim_01 | Bloodmoon | base
+- ingred_scrap_metal_01 | Morrowind | base
+- t_ingmine_coal_01 | Tamriel Data | td
+- t_ingmine_orecopper_01 | Tamriel Data | td
+- t_ingmine_oregold_01 | Tamriel Data | td
+- t_ingmine_oreiron_01 | Tamriel Data | td
+- t_ingmine_oreorichalcum_01 | Tamriel Data | td
+- t_ingmine_oreorichalcum_02 | Tamriel Data | td
+- t_ingmine_oresilver_01 | Tamriel Data | td
+
+UI: all smithingResource records route to Inventory Extender Misc.
+Engine type: INGR retained.
+Alchemy effects: suppressed.
+Classification method: explicit record IDs only; no runtime prefix/name heuristics.

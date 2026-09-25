@@ -1,0 +1,41 @@
+Morrowind Requiem v0.96z81hp4 — Bound Armor perk strengthening + Bound Shield
+
+Основа: v0.96z81hp3d.
+
+1. Призванная броня
+- По-прежнему один Adept-каст полного комплекта без щита.
+- Medium Armor для Requiem-навыка «Броня» и его перков.
+- Mystic Maelstrom (50): использует усиленный tier защиты и +2% длительности за каждый пункт Колдовства.
+- Mystic Banishment (75): ЗАЧАРОВАНИЕ находится только на призванной кирасе:
+  +15% Resist Fire, +15% Resist Frost, +15% Resist Shock.
+- Mystic Disruption (100): на той же кирасе дополнительно +10% Resist Magicka.
+- Ванильные Bound Armor enchantments не наследуются.
+
+2. Призванный щит
+- Новое отдельное Adept-заклинание: requiem_conj_bound_shield.
+- Cost 50, base duration 120 sec.
+- Quick Cast разрешён; правое оружие не убирается в ножны.
+- Можно призвать только при одноручном оружии в правой руке. При несовместимом оружии каст отклоняется и Magicka не тратится.
+- Щит считается Medium Armor и использует навык/перки «Броня».
+- Вес: 1.0.
+- Base protection tier использует тот же authored baseArmor, что и Bound Armor.
+- Mystic Maelstrom (50): усиливает protection tier и включает +2% duration per Conjuration point.
+- Mystic Banishment (75): enchantment щита даёт +10% Fire/Frost/Shock Resistance.
+- Mystic Disruption (100): дополнительно +5% Magic Resistance.
+- Ванильное зачарование Bound Shield не наследуется.
+
+3. Суммарная защита при броне + щите
+- На 75: 25% Resist Fire/Frost/Shock (15% кираса + 10% щит).
+- На 100: сверху 15% Resist Magicka (10% кираса + 5% щит).
+
+4. UI
+- Tooltip длительности Bound Shield учитывает Mystic Maelstrom так же, как Bound Armor.
+- Описания Mystic Maelstrom/Banishment/Disruption обновлены RU/EN.
+
+DEBUG markers:
+[Requiem:BoundArmor]
+[Requiem:BoundArmorGlobal]
+[Requiem:BoundShield]
+[Requiem:BoundShieldGlobal]
+
+Примечание: Lua compiler в build-среде недоступен; выполнена структурная проверка скобок/строк и проверка связности изменённых файлов. Финальная проверка — OpenMW log/runtime.

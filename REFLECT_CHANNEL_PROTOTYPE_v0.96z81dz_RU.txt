@@ -1,0 +1,13 @@
+Requiem v0.96z81dz — channel input hard-block pass
+
+Изменения:
+- Reflect selector теперь Spell TYPE.Power. OSSC 4.x не quick-cast'ит Powers, поэтому его обычная Mysticism/qcsnap ветка не должна стартовать для Reflect.
+- Requiem по-прежнему распознаёт выбранный Reflect по record ID и запускает maintained channel через OSSC Quick Cast action.
+- Пока Reflect requested/active, built-in input action Use принудительно возвращает false.
+- Дополнительно self.controls.use каждый кадр ставится в NoAttack.
+- Старый Player.CONTROL_SWITCH.Fighting оставлен резервным слоем.
+
+Ожидаемый лог:
+[Requiem:ReflectChannel] USE ACTION BLOCK BOUND
+При старте Reflect НЕ должно быть [OSSC] Casting: requiem_reflect_channel_test.
+Во время удержания при нажатии атаки НЕ должно быть AttackTempo:WINDUP/STRIKE.

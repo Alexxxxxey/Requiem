@@ -1,0 +1,15 @@
+Morrowind Requiem v0.96z81eg — Reflect VFX center / clean impact
+
+Изменения относительно v0.96z81ef:
+- постоянный большой Mysticism VFX перенесён с Bip01 Spine2 на Bip01 Pelvis;
+  он больше не должен уезжать влево из-за поворота верхней части тела quickbuff;
+- при успешном отражении полностью удалён дополнительный Mark/vfx_star02 burst;
+- на SFP collision входящий projectile отменяется через I.MagExp.cancelSpell до
+  штатного impact presentation, затем создаётся отражённая копия;
+- target filter и 100% guard сохранены как защита payload;
+- hit feedback Requiem теперь только короткий Reflect particle burst на руках.
+
+Диагностика:
+VFX SUSTAIN AURA ... bone=Bip01 Pelvis
+INCOMING CANCEL ... pcall=true
+VFX HIT HANDS ... secondary=false

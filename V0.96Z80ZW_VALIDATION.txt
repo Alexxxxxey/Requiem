@@ -1,0 +1,43 @@
+Morrowind Requiem v0.96z80zw — Generic Active Ability Framework
+STATIC VALIDATION ONLY — RUNTIME UNTESTED
+
+Base:
+- Requiem_v0.96z80zv_POTION_STRONGEST_EFFECT_PRIORITY_RU_DEBUG.zip
+- z80zv itself remains part of the post-"пока не могу тестить" untested backlog.
+
+Validated statically:
+- Requiem.omwscripts references existing script paths.
+- RU and EN Requiem YAML localization files parse successfully.
+- New ability localization keys exist in both RU and EN.
+- Ability IDs / selector spell IDs are shared through ability_catalog.lua.
+- Ability tunables live in scripts/Requiem/balance_config.lua.
+- Existing OpenMW API patterns were reused for:
+  * custom input actions;
+  * Actor.getSelectedSpell / Actor.setSelectedSpell;
+  * Actor.activeEffects(...):modify(...);
+  * self.controls.use = self.ATTACK_TYPE.NoAttack;
+  * self:sendEvent(...).
+- No existing source files were removed.
+
+Runtime tests still REQUIRED:
+1. Bind Settings -> Scripts -> Morrowind Requiem -> Abilities -> Ability key.
+2. Confirm both [TEST] selector spells are granted automatically after chargen.
+3. Select Stamina Pulse [TEST] and press Ability:
+   - Fatigue restores instantly;
+   - Magicka is unchanged;
+   - no spell-cast animation plays;
+   - immediate retry reports cooldown;
+   - it becomes usable again after ~5 seconds.
+4. Select Night Vision [TEST] and press Ability repeatedly:
+   - Night Eye toggles on/off instantly;
+   - no cooldown;
+   - Magicka unchanged;
+   - no spell-cast animation.
+5. With a [TEST] ability selected, press the ordinary Cast/Use key:
+   - selector must NOT cast as a normal spell.
+6. Save/load with Night Vision enabled and with Stamina Pulse cooling down:
+   - verify state/cooldown behavior remains correct.
+7. Verify normal spells still cast normally when a non-Requiem ability spell is selected.
+
+NOTE:
+- No Lua compiler/runtime is available in the artifact environment, so Lua validation here is structural/API-pattern review only. OpenMW runtime testing remains authoritative.

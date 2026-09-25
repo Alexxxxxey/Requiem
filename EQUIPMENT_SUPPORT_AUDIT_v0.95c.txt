@@ -1,0 +1,80 @@
+Morrowind Requiem v0.95c — EQUIPMENT SUPPORT POLICY AUDIT
+
+Selected ordinary records: 387
+  armor: 164
+  weapon/ammunition: 223
+Craftable: 378
+Upgradeable/temperable: 365
+Craftable + upgradeable: 356
+Craftable but not upgradeable (ammunition): 22
+Upgradeable but not craftable (Ancient Steel): 9
+
+Source groups from equipment_catalog.lua:
+  base/DLC: 299
+  OAAB: 45
+  Tamriel Data: 43
+
+Family summary:
+  iron       total= 32 armor= 12 weapon= 20 craftable= 32 upgradeable= 30
+  steel      total= 54 armor= 28 weapon= 26 craftable= 45 upgradeable= 52
+  netch      total= 12 armor= 12 weapon=  0 craftable= 12 upgradeable= 12
+  silver     total= 22 armor=  2 weapon= 20 craftable= 22 upgradeable= 20
+  chitin     total= 27 armor= 12 weapon= 15 craftable= 27 upgradeable= 26
+  bonemold   total= 27 armor= 22 weapon=  5 craftable= 27 upgradeable= 25
+  dwemer     total= 28 armor=  9 weapon= 19 craftable= 28 upgradeable= 26
+  orcish     total= 23 armor=  9 weapon= 14 craftable= 23 upgradeable= 21
+  adamantium total= 26 armor=  8 weapon= 18 craftable= 26 upgradeable= 24
+  glass      total= 32 armor= 10 weapon= 22 craftable= 32 upgradeable= 30
+  ebony      total= 33 armor= 10 weapon= 23 craftable= 33 upgradeable= 31
+  daedric    total= 36 armor= 12 weapon= 24 craftable= 36 upgradeable= 34
+  nordic     total= 12 armor=  9 weapon=  3 craftable= 12 upgradeable= 12
+  stalhrim   total= 23 armor=  9 weapon= 14 craftable= 23 upgradeable= 22
+
+Non-craftable but upgradeable: Ancient Steel (found-only identity)
+  - steel_gauntlet_left_ancient
+  - steel_gauntlet_right_ancient
+  - steel_pauldron_left_ancient
+  - steel_pauldron_right_ancient
+  - steel_helm_ancient
+  - steel_boots_ancient
+  - steel_greaves_ancient
+  - steel_cuirass_ancient
+  - steel_towershield_ancient
+
+Craftable but not upgradeable: ammunition
+  - iron arrow
+  - iron bolt
+  - steel arrow
+  - steel bolt
+  - silver arrow
+  - silver bolt
+  - chitin arrow
+  - bonemold arrow
+  - bonemold bolt
+  - t_dwe_regular_arrow_01
+  - ab_w_dwrvbolt
+  - orcish bolt
+  - ab_w_orcisharrow
+  - t_com_adamant_arrow_01
+  - t_com_adamant_bolt_01
+  - glass arrow
+  - t_de_glass_bolt_01
+  - ebony arrow
+  - ab_w_ebonybolt
+  - daedric arrow
+  - t_dae_regular_bolt_01
+  - ab_w_stalhrimarrow
+
+WEP selected/planned (assets/record IDs NOT bundled in v0.95c):
+  - Imperial Longbow: steel, craftable=yes, upgradeable=yes, awaiting real WEP record audit
+  - Nordic Longbow: nordic, craftable=yes, upgradeable=yes, awaiting real WEP record audit
+  - Orcish Longbow: orcish, craftable=yes, upgradeable=yes, awaiting real WEP record audit
+  - Dreugh Longbow: deferred until a real Dreugh material/resource policy exists
+  - Dwemer/Glass/Ebony Longbows: visual comparison only; do not add duplicate gameplay records if current TD/OAAB choice is retained
+
+Runtime policy:
+  - equipment_set_manifest.lua is now authoritative for ordinary supported/material/upgradeable/craftable policy.
+  - equipment_stats.lua merges this policy after generated catalog + curated artifact overrides.
+  - ordinary records outside the supported manifest are not temperable.
+  - formal artifact overrides remain temperable according to their existing explicit material/Legendary Smith rules.
+  - crafting_recipe_data.lua filters craftable=false and asserts all craftable=true items have exactly one recipe.

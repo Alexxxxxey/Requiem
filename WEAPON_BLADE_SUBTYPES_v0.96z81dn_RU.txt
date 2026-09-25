@@ -1,0 +1,48 @@
+Morrowind Requiem v0.96z81dn — 1H BLADE SUBTYPES
+
+Цель прохода:
+- разделить Dagger/Tanto/Shortsword/Wakizashi;
+- разделить Straight Sword/Broadsword/Sabre/Katana;
+- не менять Armor Penetration policy: Short Blade и 1H Sword получают AP только на Thrust;
+- не менять material multipliers, weight/value, crafting/tempering.
+
+STEEL BASE MAX DAMAGE:
+Dagger       24
+Tanto        28
+Shortsword   30
+Wakizashi    30
+Straight     48
+Broadsword   48
+Sabre        48
+Katana       48
+
+DIRECTIONAL MULTIPLIERS:
+Dagger       Chop 0.65 | Slash 0.80 | Thrust 1.00
+Tanto        Chop 0.60 | Slash 0.75 | Thrust 1.00
+Shortsword   Chop 0.75 | Slash 0.90 | Thrust 1.00
+Wakizashi    Chop 0.75 | Slash 1.00 | Thrust 0.90
+Straight     Chop 0.90 | Slash 0.95 | Thrust 1.00
+Broadsword   Chop 1.00 | Slash 0.95 | Thrust 0.80
+Sabre        Chop 0.90 | Slash 1.00 | Thrust 0.70
+Katana       Chop 0.90 | Slash 1.00 | Thrust 0.85
+
+Explicit managed record profiles: 167
+- dagger1H: 41
+- tanto1H: 5
+- shortsword1H: 49
+- wakizashi1H: 5
+- straightSword1H: 46
+- broadsword1H: 9
+- sabre1H: 5
+- katana1H: 7
+
+Fallback policy:
+- unlisted ShortBladeOneHand -> shortsword1H
+- unlisted LongBladeOneHand -> straightSword1H
+
+Test:
+1. coc "Character Stuff Wonderland"
+2. Compare Steel Dagger / Tanto / Shortsword / Wakizashi.
+3. Compare Steel Longsword / Broadsword / Saber / Katana.
+4. Inventory Extender tooltip must show different Chop/Slash/Thrust rows.
+5. AP must remain visible only for Thrust on all these blade families.

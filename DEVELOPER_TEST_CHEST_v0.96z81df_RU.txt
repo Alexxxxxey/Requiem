@@ -1,0 +1,23 @@
+Morrowind Requiem v0.96z81df — общий тестовый сундук
+
+Локация:
+  coc "Character Stuff Wonderland"
+
+При первом входе в ячейку рядом с персонажем автоматически появляется:
+  Requiem Test Chest
+
+Содержимое:
+- экипировка: по 1 экземпляру каждого реального Weapon/Armor из
+  Morrowind.esm + Tribunal.esm + Bloodmoon.esm;
+- внешняя OAAB/Tamriel Data экипировка только если она явно отмечена
+  supported=true в equipment_set_manifest.lua;
+- еда: только записи, реально подключенные к Requiem food/cooking system;
+- алкоголь: все напитки из balance_config.alcohol.drinks;
+- обычные зелья: весь potion_catalog Requiem;
+- расходники кладутся по 5 экземпляров.
+
+Сундук автоматически дозаполняется при каждом новом входе в Character Stuff Wonderland.
+Уже лежащие предметы не дублируются сверх целевого количества.
+Технические VFX/служебные Weapon records в сундук не добавляются.
+
+Настройки сундука находятся в developerTestChest внутри balance_config.lua.

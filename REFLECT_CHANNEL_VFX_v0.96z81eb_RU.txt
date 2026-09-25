@@ -1,0 +1,11 @@
+Morrowind Requiem v0.96z81eb — enhanced Reflect VFX
+
+Изменения относительно v0.96z81ea:
+- постоянные Reflect particles на руках сохранены;
+- в третьем лице добавлена постоянная аура на Spine2/Spine1;
+- каждые 0.70 с в районе груди проигрывается мягкий Mysticism pulse;
+- при успешном отражении hit VFX увеличен и дополнен body burst;
+- в первом лице body aura / ambient body pulse не создаются, чтобы не закрывать обзор;
+- переключение 1st/3rd person во время channeling пересобирает body-layer автоматически.
+
+Все численные параметры находятся в scripts/Requiem/balance_config.lua -> reflectChannel.visuals.

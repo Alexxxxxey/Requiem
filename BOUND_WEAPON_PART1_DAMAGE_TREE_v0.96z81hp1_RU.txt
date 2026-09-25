@@ -1,0 +1,17 @@
+Morrowind Requiem v0.96z81hp1 — Bound Weapon, часть 1
+
+1. Ветка Mystic теперь самостоятельная:
+   Mystic Binding (25) -> Mystic Maelstrom (50) -> Mystic Banishment (75) -> Mystic Disruption (100).
+   Дополнительные требования Apprentice/Adept/Expert/Master удалены.
+
+2. Урон призванного оружия:
+   - без Mystic Maelstrom: уровень орочьего материала;
+   - с Mystic Maelstrom: уровень эбонитового материала.
+   Это относится и к тяжёлому призванному луку/арбалету как к launcher-tier.
+
+3. В интерфейсе материал runtime Bound Weapon отображается как «Призванный»,
+   а не «Базовый». Физический шаблон Daedric используется только как модель/record template.
+
+4. Soul Trap / Banishment / Disruption не менялись.
+5. Длительность Mystic Binding пока оставлена старой (x2). Новый skill-scaled duration — следующая отдельная часть.
+6. Bound ammunition в этой части отдельно не ребалансировались.

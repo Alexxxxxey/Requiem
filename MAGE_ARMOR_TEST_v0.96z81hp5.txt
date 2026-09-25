@@ -1,0 +1,36 @@
+Morrowind Requiem v0.96z81hp5 — Mage Armor vertical slice
+
+Implemented spells
+- requiem_alt_mage_armor_1 — Mage Armor I — Novice — 40 AR — 120 sec
+- requiem_alt_mage_armor_2 — Mage Armor II — Adept — 80 AR — 120 sec
+- requiem_alt_mage_armor_3 — Mage Armor III — Master — 120 AR + 50% Less Physical Damage — 20 sec
+
+Only the strongest active Mage Armor rank contributes AR. Mage Armor III's 50% Less Physical Damage is a separate multiplicative post-armor layer and is not reduced by Armor Penetration.
+
+Alteration perks
+- Novice / Apprentice / Adept / Expert / Master Alteration: matching-rank spell cost x0.45 (-55%).
+- Improved Mage Armor (Alteration 25, requires Novice Alteration):
+  * wearing any Armor item, including a shield: AR bonus scales linearly +10% at Alteration 25 -> +30% at 100;
+  * wearing no Armor items at all: AR bonus scales linearly +25% at Alteration 25 -> +75% at 100.
+  * it modifies Mage Armor AR only; it never increases Mage Armor III's 50% Less Physical Damage.
+
+Expected Improved Mage Armor AR
+Alteration 25:
+- armored: I 44 / II 88 / III 132
+- no armor: I 50 / II 100 / III 150
+
+Alteration 100:
+- armored: I 52 / II 104 / III 156
+- no armor: I 70 / II 140 / III 210
+
+Debug setup
+The currently enabled magic test bootstrap grants all three Mage Armor spells and sets Alteration to 100. Existing Requiem perk-point bootstrap provides enough points to buy the new branch.
+
+Provisional spell costs for this test build
+- I: 40
+- II: 100
+- III: 300
+These costs are centralized in balance_config.lua and are NOT treated as final balance yet.
+
+Not included yet
+- Stability / duration perk. Duration stays exactly 120 / 120 / 20 sec before any future duration system.

@@ -1,0 +1,11 @@
+Morrowind Requiem v0.96z81de VALIDATION
+
+PASS: equipment_physical_material.lua exists.
+PASS: 112 safe entries generated from v0.96z81dd filtered audit.
+PASS: weapon assignments = 53.
+PASS: armor assignments = 59.
+PASS: resolver merges physical material after equipment_set_manifest.
+PASS: physical material entries contain no craftable/upgradeable/smithingPolicy fields.
+PASS: audit remains filtered to base ESMs + explicitly supported OAAB/TD.
+PASS: ambiguous/no-model records were not assigned.
+EXPECTED after runtime load: 74 real unresolved records remain (31 weapon + 43 armor).

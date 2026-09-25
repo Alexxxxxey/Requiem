@@ -1,0 +1,41 @@
+Morrowind Requiem v0.96z80a — Alchemy MVP static audit
+
+ACCEPTED DATA
+- Alchemy ingredient pool: 79 records.
+- Source policy: Morrowind + Tribunal + Bloodmoon only.
+- Human Meat and all seven Corprus Meat records are Food, not Alchemy.
+- Ingredient effect matrix: DRAFT v5.
+- Potency matrix: DRAFT v6 / Potency v1.
+
+MVP RUNTIME
+- Supported positive effects: 26.
+- Potion quality tiers: 5.
+- Expected dynamic potion records: 130.
+- Slot requirements: 0 / 25 / 50 / 75.
+- Effect knowledge: unlocked for MVP.
+- Perk cap: ignored for MVP.
+- Apparatus cap: ignored for MVP.
+
+DEFERRED
+- Damage Health / Magicka / Stamina poisons.
+- Lingering Damage Health / Magicka / Stamina poisons.
+- Paralysis poison.
+- Fortify Block runtime consumer.
+- Lockpicking Precision runtime consumer.
+- Pickpocket Expertise runtime consumer.
+- Spell Cost Reduction runtime consumer.
+
+RESTORE HEALTH QUALITY FIXTURE
+- Marshmerrow(P1) + Saltrice(P1) => Bargain.
+- Marshmerrow(P1) + Resin(P2) => Cheap.
+- Resin(P2) + Wickwheat(P2) => Standard.
+- Marshmerrow(P1) + Corkbulb Root(P3) => Quality.
+- Resin(P2) + Corkbulb Root(P3) => Exclusive.
+
+STATIC API CHECK
+- Uses OpenMW ItemUsage global interface to override inventory apparatus use.
+- Uses openmw.content PotionContent mutable records in LOAD context.
+- Uses GLOBAL world.createObject/moveInto/remove for authoritative inventory mutation.
+
+RUNTIME TEST STILL REQUIRED
+- OpenMW itself is not available in the build container, so final engine validation must be done from the provided OpenMW test build/log.

@@ -1,0 +1,85 @@
+Morrowind Requiem v0.96z81de — REMAINING PHYSICAL MATERIAL REVIEW
+
+В список входят только Morrowind.esm / Tribunal.esm / Bloodmoon.esm
+и разрешённые внешние записи (в данном остатке внешних записей нет).
+Всего реальных unresolved: 74 = 31 weapon + 43 armor.
+
+AMBIGUOUS EXACT MODEL MATCH
+------------------------------------------------------------------------------------------
+weapon | devil_tanto_tgamg | Танто Черт Анаререна | model=meshes/w/w_tanto.nif | candidates=iron,steel | bases=iron tanto,steel tanto
+armor | right gauntlet of horny fist | Правая перчатка рогового кулака | model=meshes/a/a_m_chitin_gauntlet_gnd.nif | candidates=bonemold,chitin | bases=bonedancer gauntlet,chitin guantlet - right
+armor | left gauntlet of the horny fist | Левая перчатка рогового кулака | model=meshes/a/a_m_chitin_gauntlet_gnd.nif | candidates=bonemold,chitin | bases=boneweave gauntlet,chitin guantlet - left
+
+NO DIRECT KNOWN MODEL MATCH
+------------------------------------------------------------------------------------------
+weapon | spiked club | Дубина с шипами | model=meshes/w/w_club00.nif | source=Morrowind.esm | state=not_required | smithing=excluded
+weapon | long bow | Длинный лук | model=meshes/w/w_longbow.nif | source=Morrowind.esm | state=pending | smithing=temper_only
+weapon | short bow | Короткий лук | model=meshes/w/w_shortbow_steel.nif | source=Morrowind.esm | state=pending | smithing=temper_only
+weapon | wooden staff | Деревянный посох | model=meshes/w/w_wooden_staff.nif | source=Morrowind.esm | state=not_required | smithing=excluded
+weapon | 6th bell hammer | Молот колокол шестого дома | model=meshes/w/w_6th_hammer.nif | source=Morrowind.esm | state=unknown | smithing=unclassified
+weapon | corkbulb arrow | Пробковая стрела | model=meshes/w/w_corkbulb_arrow.nif | source=Morrowind.esm | state=not_required | smithing=excluded
+weapon | corkbulb bolt | Пробковый болт | model=meshes/w/w_bolt_corkbulb.nif | source=Morrowind.esm | state=not_required | smithing=excluded
+weapon | wooden staff of peace | Деревянный посох мира | model=meshes/w/w_wooden_staff.nif | source=Morrowind.esm | state=unknown | smithing=unclassified
+weapon | wooden staff of war | Деревянный посох войны | model=meshes/w/w_wooden_staff.nif | source=Morrowind.esm | state=unknown | smithing=unclassified
+weapon | wooden staff of shaming | Деревянный посох стыда | model=meshes/w/w_wooden_staff.nif | source=Morrowind.esm | state=unknown | smithing=unclassified
+weapon | wooden staff of chastening | Деревянный посох усмирения | model=meshes/w/w_wooden_staff.nif | source=Morrowind.esm | state=unknown | smithing=unclassified
+weapon | wooden staff of divine | Деревянный посох правосудия | model=meshes/w/w_wooden_staff.nif | source=Morrowind.esm | state=unknown | smithing=unclassified
+weapon | shortbow of sanguine sureflight | Кор. лук уст. полета Сангвина | model=meshes/w/w_shortbow_steel.nif | source=Morrowind.esm | state=known | smithing=temper_only
+weapon | miner's pick | Кирка шахтера | model=meshes/w/w_miner_pick.nif | source=Morrowind.esm | state=not_required | smithing=excluded
+weapon | azura_star_unique | Звезда Азуры | model=meshes/w/w_art_azurastar .nif | source=Morrowind.esm | state=unknown | smithing=unclassified
+weapon | staff_of_llevule | Посох Ллевуле | model=meshes/w/w_wooden_staff.nif | source=Morrowind.esm | state=unknown | smithing=unclassified
+weapon | goblin_club | Дубинка гоблинов | model=meshes/w/w_goblin_club.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+weapon | goblin_sword | Меч гоблинов | model=meshes/w/w_goblin_sword.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+weapon | bm huntsman axe | Топор егеря | model=meshes/w/w_huntsman_waraxe.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+weapon | bm huntsman longsword | Длинный меч егеря | model=meshes/w/w_huntsman_longsword.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+weapon | bm huntsman spear | Копье егеря | model=meshes/w/w_huntsman_spear.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+weapon | bm huntsman crossbow | Арбалет егеря | model=meshes/w/w_huntsman_crossbow.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+weapon | bm huntsman war axe | Боевой топор егеря | model=meshes/w/w_huntsman_waraxem.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+weapon | bm huntsmanbolt | Болт егеря | model=meshes/w/w_huntsman_bolt.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+weapon | bm_ice_minion_lance | Пика рьеклингов | model=meshes/w/icemspear.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+weapon | bm riekling lance | Пика рьеклингов | model=meshes/w/icemspear.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+weapon | bm riekling sword | Клинок рьеклингов | model=meshes/w/w_icemsword2.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+weapon | bm nord leg | Оторванная нога нордлинга | model=meshes/w/w_nord_leg.nif | source=Bloodmoon.esm | state=unknown | smithing=unclassified
+weapon | bm frostgore | Морозная кровь | model=meshes/w/icemspear.nif | source=Bloodmoon.esm | state=unknown | smithing=unclassified
+weapon | bm riekling sword_rusted | Ржавый клинок рьеклингов | model=meshes/w/w_icemsword2.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded
+armor | slave_bracer_left | Рабский левый наруч | model=meshes/c/c_slave_bracer.nif | source=Morrowind.esm | state=not_required | smithing=excluded
+armor | slave_bracer_right | Рабский правый наруч | model=meshes/c/c_slave_bracer.nif | source=Morrowind.esm | state=not_required | smithing=excluded
+armor | morag_tong_helm | Шлем Мораг Тонга | model=meshes/a/a_moragtong_helm.nif | source=Morrowind.esm | state=not_required | smithing=excluded
+armor | gondolier_helm | Гондольерский шлем | model=meshes/a/a_gondolier_m_helmet.nif | source=Morrowind.esm | state=not_required | smithing=excluded
+armor | indoril_almalexia_helmet | Шлем Руки | model=meshes/a/a_almindoril_helmet.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_almalexia_boots | Сапоги Руки | model=meshes/a/a_almindoril_boot_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_almalexia_cuirass | Кираса Руки | model=meshes/a/a_almindoril_cuirass_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_almalexia_greaves | Поножи Руки | model=meshes/a/a_almindoril_greaves_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_almalexia_pauldron_l | Левый наплечник Руки | model=meshes/a/a_almindoril_pauldron_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_almalexia_pauldron_r | Правый наплечник Руки | model=meshes/a/a_almindoril_pauldron_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_almalexia_gauntlet_r | Правая перчатка Руки | model=meshes/a/a_almindoril_gauntlet_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_almalexia_gauntlet_l | Левая перчатка Руки | model=meshes/a/a_almindoril_gauntlet_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | helsethguard_helmet | Шлем королевской стражи | model=meshes/a/a_helsethguard_helm.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | helsethguard_boots | Сапоги королевской стражи | model=meshes/a/a_helsethguard_boots_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | helsethguard_cuirass | Кираса королевской стражи | model=meshes/a/a_helsethguard_cur_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | helsethguard_greaves | Поножи королевской стражи | model=meshes/a/a_helsethguard_greave_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | helsethguard_gauntlet_left | Левая перчатка корол. стражи | model=meshes/a/a_helsethguard_gauntl_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | helsethguard_gauntlet_right | Правая перчатка корол. стражи | model=meshes/a/a_helsethguard_gauntl_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | helsethguard_pauldron_left | Левый наплечник корол. стражи | model=meshes/a/a_helsethguard_pauld_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | helsethguard_pauldron_right | Правый наплечник корол. стражи | model=meshes/a/a_helsethguard_pauld_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | darkbrotherhood helm | Шлем Темного Братства | model=meshes/a/a_darkbrotherhood_helmet.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | darkbrotherhood cuirass | Кираса Темного Братства | model=meshes/a/a_darkbrotherhood_c_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | darkbrotherhood greaves | Поножи Темного Братства | model=meshes/a/a_darkbrotherhood_gr_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | darkbrotherhood pauldron_l | Лев. наплечник Темного Братства | model=meshes/a/a_darkbrotherhood_pa_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | darkbrotherhood pauldron_r | Прав.наплечник Темного Братства | model=meshes/a/a_darkbrotherhood_pa_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | darkbrotherhood gauntlet_l | Левая перчатка Темного Братства | model=meshes/a/a_darkbrotherhood_gau_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | darkbrotherhood gauntlet_r | Прав. перчатка Темного Братства | model=meshes/a/a_darkbrotherhood_gau_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | darkbrotherhood boots | Сапоги Темного Братства | model=meshes/a/a_darkbrotherhood_b_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | goblin_shield | Гоблинский щит | model=meshes/w/w_goblin_shield.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_almalexia_shield | Щит Руки | model=meshes/a/shield_amindoril.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_mh_guard_boots | Сапоги Руки | model=meshes/a/a_almindoril_boot_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_mh_guard_cuirass | Кираса Руки | model=meshes/a/a_almindoril_cuirass_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_mh_guard_gauntlet_l | Левая перчатка Руки | model=meshes/a/a_almindoril_gauntlet_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_mh_guard_gauntlet_r | Правая перчатка Руки | model=meshes/a/a_almindoril_gauntlet_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_mh_guard_greaves | Поножи Руки | model=meshes/a/a_almindoril_greaves_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_mh_guard_helmet | Шлем Руки | model=meshes/a/a_almindoril_helmet.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_mh_guard_pauldron_l | Левый наплечник Руки | model=meshes/a/a_almindoril_pauldron_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_mh_guard_pauldron_r | Правый наплечник Руки | model=meshes/a/a_almindoril_pauldron_gnd.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | indoril_mh_guard_shield | Щит Руки | model=meshes/a/shield_amindoril.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | goblin_shield_durgok_uni | Гоблинский щит | model=meshes/w/w_goblin_shield.nif | source=Tribunal.esm | state=not_required | smithing=excluded
+armor | bm_ice minion_shield1 | Щит Рьеклингов | model=meshes/a/a_ice minions_shield1.nif | source=Bloodmoon.esm | state=not_required | smithing=excluded

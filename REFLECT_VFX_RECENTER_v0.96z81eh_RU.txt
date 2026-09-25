@@ -1,0 +1,11 @@
+Morrowind Requiem v0.96z81eh — Reflect VFX recenter
+
+- Sustain Mysticism VFX remains actor-bound and looped.
+- It is now attached to Bip01 root rather than an animated torso bone.
+- animation.addVfx transform compensates magic_hit_myst.nif visual origin.
+- Initial tuning: X +95, Y 0, Z +78, scale 1.00.
+- Red/orange incoming test impact suppression from v0.96z81eg is retained.
+- On successful reflect only the small crystalline hand burst is used.
+
+Expected debug line:
+VFX SUSTAIN AURA ... bone=Bip01 | offset=(95.0,0.0,78.0) | scale=1.00 ...

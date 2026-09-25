@@ -1,0 +1,30 @@
+Morrowind Requiem v0.96z81dw validation
+
+Changed/added:
+- scripts/Requiem/casting_controller_player.lua
+- scripts/Requiem/reflect_channel_player.lua
+- scripts/Requiem/reflect_channel_global.lua (version tag only; working v0.96z81dv SFP veto/reflect path retained)
+- scripts/Requiem/reflect_channel_content.lua (version tag)
+- scripts/Requiem/reflect_channel_test_starter_player.lua
+- scripts/Requiem/balance_config.lua
+- Requiem.omwscripts
+- l10n/Requiem/ru.yaml
+- l10n/Requiem/en.yaml
+- README.md
+- CASTING_CONTROLLER_OSSC_v0.96z81dw_RU.txt
+
+Static checks:
+- all modified Lua delimiter balances checked: (), {}, [] = 0
+- casting_controller_player.lua registered before reflect_channel_player.lua
+- legacy ordinary Use/Cast / Spell-stance Reflect input removed from reflect_channel_player.lua
+- clean Reflect startup retained; no equipment grants restored
+- OSSC/SFP treated as mandatory architecture dependencies
+
+Runtime expectations:
+1. [Requiem:CastingController] ACTION BOUND | key=<OSSC action>
+2. Reflect selected + OSSC Quick Cast DOWN -> Reflect START without Spell stance
+3. OSSC Quick Cast UP -> Reflect STOP
+4. ordinary spell quick tap -> UP | kind=normal -> OSSC TRIGGER | mode=normal
+5. ordinary spell hold >=0.45s -> POWER READY -> UP | kind=power -> OSSC TRIGGER | mode=power
+
+Power mode in this build is routing/state only; spell magnitude/cost/area are intentionally unchanged until input behavior is validated.

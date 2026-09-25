@@ -1,0 +1,22 @@
+Morrowind Requiem v0.96z81ay — Alcohol + Intoxication validation
+
+Base: Requiem_v0.96z81ax_ARROW_PAGED_BLANK_CLASS_PROFILE_RU_DEBUG.zip
+
+Static validation:
+- All 196 Lua files compile successfully with Lua 5.4 parser (liblua5.4).
+- Requiem.omwscripts registers alcohol_content.lua (LOAD), alcohol_test_starter_global.lua (GLOBAL), and alcohol_player.lua (PLAYER).
+- Exactly the 9 explicit base-game/Bloodmoon alcohol records are redesigned; OAAB/Tamriel Data drinks are not included in this pass.
+- Native Fortify/Drain Attribute effects are replaced by focused Requiem effects.
+- Ancient Dagoth Brandy has an empty positive-effect list and forces Alcohol Level to maximum on consume.
+- Alcohol Level is saved/loaded and decays over time.
+- Intoxication penalties are integrated into existing spell cost, attack/block Fatigue, movement/sprint, stealth-noise, and ranged-camera systems.
+- All tunable numbers are centralized under balance_config.lua -> alcohol.
+- Dedicated startup tester grants 3 copies of every redesigned base alcohol record.
+
+Runtime test focus:
+1. Shein x1 -> Light intoxication, no gameplay penalty.
+2. Shein x2 -> Drunk stage; verify +5% spell cost, +10% stealth noise, mild bow/crossbow sway.
+3. Sujamma x1 -> Strong stage; verify melee bonus, +15% spell cost, +10% attack/block Fatigue cost, -5% movement.
+4. Ancient Dagoth Brandy -> Severe stage immediately; verify NO positive active effect from the drink itself.
+5. Severe stage -> verify +30% spell cost, +25% attack/block Fatigue cost, +50% stealth noise, movement/sprint penalties, ranged sway, occasional movement stumble.
+6. Wait without drinking -> verify Alcohol Level decays and stage transition messages occur down to sober.

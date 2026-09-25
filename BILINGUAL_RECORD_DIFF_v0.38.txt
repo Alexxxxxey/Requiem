@@ -1,0 +1,10 @@
+Requiem v0.38 bilingual/addon validation
+
+Derived attributes are implemented in shared Lua and are identical for RU/EN.
+The localized addons are inherited from v0.37; their RACE/RADT payloads were not modified in v0.38.
+
+Binary comparison against v0.37:
+- Requiem.omwaddon: 1 changed byte (ASCII version 7 -> 8).
+- Requiem_RU.omwaddon: 2 changed bytes (ASCII version 7 -> 8).
+- Requiem_EN.omwaddon: 2 changed bytes (ASCII version 7 -> 8).
+No RACE/RADT data changed.

@@ -1,0 +1,33 @@
+Morrowind Requiem v0.96z81dr — unique/artifact weapon pass
+
+Scope:
+- all formal weapon artifacts already curated in equipment_database.lua;
+- all named unique weapon records from Morrowind.esm + Tribunal.esm + Bloodmoon.esm (sourceGroup=base, unique/uni/uniq IDs);
+- external OAAB/Tamriel Data uniques are NOT auto-managed.
+
+Rules:
+- ordinary named unique: physical damage x1.05 over construction+material base; objective value x2;
+- formal artifact: physical damage x1.15 over construction+material base; objective value x4, minimum 1000;
+- major artifacts receive explicit physical multipliers/value overrides in balance_config.lua;
+- enchantment damage/effects are untouched;
+- AP direction/amount, material, craft/temper policy are untouched;
+- ammo/thrown raw damage remains owned by the existing ammo/ranged layer; unique layer still normalizes weight/value.
+
+Major physical tiers:
+- Sunder x1.25
+- Keening x1.25
+- Trueflame x1.30
+- Hopesfire x1.25
+- Goldbrand x1.20
+- Eltonbrand x1.30
+- Chrysamere x1.20
+- Umbra x1.20
+- Volendrung x1.20
+- Skull Crusher x1.15, logical weight 16
+- Spear of Bitter Mercy x1.15
+- Stendarr's Hammer x1.25, logical weight 100 (intentional gimmick/heavy artifact)
+- Fork of Horripilation x0.25, logical weight 0.5
+- broken Trueflame bladepiece x0.70
+
+All tunable numeric constants live in balance_config.lua -> economy.weaponUniqueBalance.
+Runtime validation tag: [Requiem:UniqueWeaponTest]

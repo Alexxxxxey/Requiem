@@ -1,0 +1,24 @@
+Morrowind Requiem v0.96z81gu — Actor Tags Foundation
+
+База: v0.96z81gt_PERK_MENU_HOTKEY_FIX_RU_DEBUG.
+
+Добавлено:
+- scripts/Requiem/actor_tag_rules.lua — единые чистые правила классификации.
+- scripts/Requiem/actor_tags.lua — локальный runtime-интерфейс RequiemActorTags v1 для Player/NPC/Creature.
+- actor_database_dump_global.lua теперь заполняет canonical `tags` при экспорте базы актёров.
+- Runtime-теги можно добавлять/снимать через RequiemActorTagsSet; изменения сохраняются в save.
+
+Архитектура:
+- теги независимы и могут пересекаться;
+- теги сами по себе не дают эффектов и не являются перками;
+- расовые Ability остаются отдельной системой;
+- NPC-перки остаются отдельным явным набором без проверки дерева prerequisites.
+
+Foundation tags первого прохода:
+actor, npc, creature, humanoid,
+human, mer, beastfolk,
+altmer, bosmer, dunmer, orc, breton, imperial, nord, redguard, argonian, khajiit,
+undead, vampire, ghost, spirit, daedra, dremora, atronach, aureal, mazken,
+construct, animal, werewolf, dragon.
+
+Важно: это foundation-классификация. Боевые эффекты к тегам пока не подключены.

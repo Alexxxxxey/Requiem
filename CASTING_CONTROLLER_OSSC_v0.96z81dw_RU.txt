@@ -1,0 +1,23 @@
+Morrowind Requiem v0.96z81dy — Requiem Casting Controller / OSSC integration
+
+Зависимости Requiem для новой магической архитектуры:
+- Spell Framework Plus
+- Oblivion Style Spellcasting Quickcasting (OSSC)
+
+Управление OSSC Quick Cast:
+- короткое нажатие (< 0.45 c): обычный каст через OSSC;
+- удержание >= 0.45 c: POWER READY; при отпускании пока выполняется тот же spell через OSSC, но Requiem публикует mode=power для следующего шага балансировки;
+- Отражение [ТЕСТ]: нажатие сразу включает channel, удержание поддерживает, отпускание выключает; Spell stance не нужен.
+
+Технически Requiem динамически находит зарегистрированный Boolean action OSSC Quick Cast и оборачивает его через OpenMW input.bindAction. Сырой input остаётся доступен Requiem, а OSSC получает каст только тогда, когда Casting Controller вызывает OSSC.triggerQuickCast().
+
+Диагностика:
+[Requiem:CastingController] ACTION CANDIDATES
+[Requiem:CastingController] ACTION BOUND
+[Requiem:CastingController] DOWN
+[Requiem:CastingController] POWER READY
+[Requiem:CastingController] UP
+[Requiem:CastingController] OSSC TRIGGER
+[Requiem:ReflectChannel] REQUEST / START / STOP
+
+Важно: в v0.96z81dy power-cast уже различается как состояние управления, но его magnitude/cost/area ещё намеренно не усилены. Сначала проверяется маршрутизация tap/hold/channel без вмешательства в баланс заклинаний.

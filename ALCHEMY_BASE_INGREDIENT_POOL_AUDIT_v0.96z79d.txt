@@ -1,0 +1,155 @@
+Morrowind Requiem v0.96z79d — Base Alchemy Ingredient Pool Audit
+
+Scope: Morrowind + Tribunal + Bloodmoon only. Tamriel Data and OAAB Data are excluded from Alchemy by policy.
+
+Base INGR records: 126
+Excluded non-alchemy records: 40
+  - food: 14
+  - gemstones: 8
+  - smithing resources: 18
+  - general crafting resources: 0
+Canonical Alchemy candidate pool: 86
+  - Morrowind: 63
+  - Tribunal: 9
+  - Bloodmoon: 14
+
+Newly resolved deferred exclusions carried from v0.96z79c:
+- ingred_dae_cursed_diamond_01 -> gemstone
+- ingred_dae_cursed_emerald_01 -> gemstone
+- ingred_dae_cursed_pearl_01 -> gemstone
+- ingred_dae_cursed_ruby_01 -> gemstone
+- ingred_dae_cursed_raw_ebony_01 -> smithingResource
+- ingred_raw_glass_tinos -> smithingResource
+
+Canonical Alchemy candidates (86):
+- ingred_belladonna_01 | Bloodmoon
+- ingred_belladonna_02 | Bloodmoon
+- ingred_blood_innocent_unique | Bloodmoon
+- ingred_emerald_pinetear | Bloodmoon
+- ingred_eyeball | Bloodmoon
+- ingred_eyeball_unique | Bloodmoon
+- ingred_gravetar_01 | Bloodmoon
+- ingred_heartwood_01 | Bloodmoon
+- ingred_holly_01 | Bloodmoon
+- ingred_horker_tusk_01 | Bloodmoon
+- ingred_innocent_heart | Bloodmoon
+- ingred_udyrfrykte_heart | Bloodmoon
+- ingred_wolf_heart | Bloodmoon
+- ingred_wolfsbane_01 | Bloodmoon
+- ingred_6th_corprusmeat_01 | Morrowind
+- ingred_6th_corprusmeat_02 | Morrowind
+- ingred_6th_corprusmeat_03 | Morrowind
+- ingred_6th_corprusmeat_04 | Morrowind
+- ingred_6th_corprusmeat_05 | Morrowind
+- ingred_6th_corprusmeat_06 | Morrowind
+- ingred_6th_corprusmeat_07 | Morrowind
+- ingred_ash_salts_01 | Morrowind
+- ingred_bc_ampoule_pod | Morrowind
+- ingred_bc_bungler's_bane | Morrowind
+- ingred_bc_coda_flower | Morrowind
+- ingred_bc_hypha_facia | Morrowind
+- ingred_bc_spore_pod | Morrowind
+- ingred_bittergreen_petals_01 | Morrowind
+- ingred_black_anther_01 | Morrowind
+- ingred_black_lichen_01 | Morrowind
+- ingred_bloat_01 | Morrowind
+- ingred_bonemeal_01 | Morrowind
+- ingred_chokeweed_01 | Morrowind
+- ingred_comberry_01 | Morrowind
+- ingred_coprinus_01 | Morrowind
+- ingred_corkbulb_root_01 | Morrowind
+- ingred_corprus_weepings_01 | Morrowind
+- ingred_cursed_daedras_heart_01 | Morrowind
+- ingred_daedra_skin_01 | Morrowind
+- ingred_daedras_heart_01 | Morrowind
+- ingred_dreugh_wax_01 | Morrowind
+- ingred_ectoplasm_01 | Morrowind
+- ingred_fire_petal_01 | Morrowind
+- ingred_fire_salts_01 | Morrowind
+- ingred_frost_salts_01 | Morrowind
+- ingred_ghoul_heart_01 | Morrowind
+- ingred_gold_kanet_01 | Morrowind
+- ingred_gold_kanet_unique | Morrowind
+- ingred_gravedust_01 | Morrowind
+- ingred_green_lichen_01 | Morrowind
+- ingred_hackle-lo_leaf_01 | Morrowind
+- ingred_heather_01 | Morrowind
+- ingred_kresh_fiber_01 | Morrowind
+- ingred_kwama_cuttle_01 | Morrowind
+- ingred_marshmerrow_01 | Morrowind
+- ingred_moon_sugar_01 | Morrowind
+- ingred_muck_01 | Morrowind
+- ingred_racer_plumes_01 | Morrowind
+- ingred_red_lichen_01 | Morrowind
+- ingred_resin_01 | Morrowind
+- ingred_roobrush_01 | Morrowind
+- ingred_russula_01 | Morrowind
+- ingred_saltrice_01 | Morrowind
+- ingred_scales_01 | Morrowind
+- ingred_scamp_skin_01 | Morrowind
+- ingred_scathecraw_01 | Morrowind
+- ingred_scrib_jelly_02 | Morrowind
+- ingred_shalk_resin_01 | Morrowind
+- ingred_sload_soap_01 | Morrowind
+- ingred_stoneflower_petals_01 | Morrowind
+- ingred_trama_root_01 | Morrowind
+- ingred_treated_bittergreen_uniq | Morrowind
+- ingred_vampire_dust_01 | Morrowind
+- ingred_void_salts_01 | Morrowind
+- ingred_wickwheat_01 | Morrowind
+- ingred_willow_anther_01 | Morrowind
+- poison_goop00 | Morrowind
+- ingred_golden_sedge_01 | Tribunal
+- ingred_horn_lily_bulb_01 | Tribunal
+- ingred_lloramor_spines_01 | Tribunal
+- ingred_meadow_rye_01 | Tribunal
+- ingred_nirthfly_stalks_01 | Tribunal
+- ingred_noble_sedge_01 | Tribunal
+- ingred_scrib_cabbage_01 | Tribunal
+- ingred_sweetpulp_01 | Tribunal
+- ingred_timsa-come-by_01 | Tribunal
+
+Excluded base records (40):
+- food_kwama_egg_01 | food | Morrowind
+- food_kwama_egg_02 | food | Morrowind
+- ingred_ash_yam_01 | food | Morrowind
+- ingred_bread_01 | food | Morrowind
+- ingred_bread_01_uni2 | food | Morrowind
+- ingred_bread_01_uni3 | food | Morrowind
+- ingred_crab_meat_01 | food | Morrowind
+- ingred_durzog_meat_01 | food | Tribunal
+- ingred_hound_meat_01 | food | Morrowind
+- ingred_human_meat_01 | food | Morrowind
+- ingred_rat_meat_01 | food | Morrowind
+- ingred_scrib_jelly_01 | food | Morrowind
+- ingred_scrib_jerky_01 | food | Morrowind
+- ingred_scuttle_01 | food | Morrowind
+- ingred_dae_cursed_diamond_01 | gemstone | Morrowind
+- ingred_dae_cursed_emerald_01 | gemstone | Morrowind
+- ingred_dae_cursed_pearl_01 | gemstone | Morrowind
+- ingred_dae_cursed_ruby_01 | gemstone | Morrowind
+- ingred_diamond_01 | gemstone | Morrowind
+- ingred_emerald_01 | gemstone | Morrowind
+- ingred_pearl_01 | gemstone | Morrowind
+- ingred_ruby_01 | gemstone | Morrowind
+- ingred_adamantium_ore_01 | smithingResource | Tribunal
+- ingred_alit_hide_01 | smithingResource | Morrowind
+- ingred_bear_pelt | smithingResource | Bloodmoon
+- ingred_boar_leather | smithingResource | Bloodmoon
+- ingred_dae_cursed_raw_ebony_01 | smithingResource | Morrowind
+- ingred_guar_hide_01 | smithingResource | Morrowind
+- ingred_guar_hide_girith | smithingResource | Morrowind
+- ingred_guar_hide_marsus | smithingResource | Morrowind
+- ingred_kagouti_hide_01 | smithingResource | Morrowind
+- ingred_netch_leather_01 | smithingResource | Morrowind
+- ingred_raw_ebony_01 | smithingResource | Morrowind
+- ingred_raw_glass_01 | smithingResource | Morrowind
+- ingred_raw_glass_tinos | smithingResource | Morrowind
+- ingred_raw_stalhrim_01 | smithingResource | Bloodmoon
+- ingred_scrap_metal_01 | smithingResource | Morrowind
+- ingred_snowbear_pelt_unique | smithingResource | Bloodmoon
+- ingred_snowwolf_pelt_unique | smithingResource | Bloodmoon
+- ingred_wolf_pelt | smithingResource | Bloodmoon
+
+Additional v0.96z79d classification:
+- ingred_human_meat_01 -> food

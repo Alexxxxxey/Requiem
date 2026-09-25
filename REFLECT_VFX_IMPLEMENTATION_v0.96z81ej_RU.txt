@@ -1,0 +1,9 @@
+Requiem v0.96z81ej — Reflect generic incoming hit-VFX suppression
+
+- Generic SFP path: any incoming SFP spell vetoed by active Reflect must not display its native hitStatic on the player.
+- Requiem observes SFP MagExp_Local_MagicHit, then removes the following anonymous AddVfx hitStatic immediately.
+- Requiem sustain/pulse VFX use explicit IDs and are not removed by this suppression.
+- The reflected projectile still keeps its normal spell impact VFX when it later hits an enemy.
+- Test projectile is Fire Damage again on purpose: the player must NOT display fire-hit VFX while Reflect is active.
+- Third-person sustain aura moved substantially down: Z offset -105.
+- First-person sustained hand VFX stays enabled and enlarged.

@@ -1,0 +1,16 @@
+Morrowind Requiem v0.96z81gh — исправление тестового стартера Колдовства
+
+Причина тормозов в z81gg:
+- строка диагностики использовала string.format с текстом "-25%";
+- одиночный % интерпретировался как формат-спецификатор и вызывал ошибку каждый кадр;
+- pending не очищался, поэтому каждый кадр повторно отправлялся RequiemConjurationTestSetup;
+- повторно выдавались заклинания и повторно применялся requiem_test_conjuration_magicka.
+
+Исправление:
+- pending очищается ДО любых sendEvent/print;
+- player-side setup имеет дополнительный one-shot guard;
+- тестовый ActiveSpell больше не применяется;
+- тестовая Magicka задаётся напрямую через DynamicStat;
+- при загрузке старого тестового сейва удаляются все legacy ActiveSpell с id requiem_test_conjuration_magicka;
+- тестовый spell удаляется из spellbook;
+- в логе ожидается ровно одна строка ConjurationBindingTest READY и одна ConjurationTest READY.

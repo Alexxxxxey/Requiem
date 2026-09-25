@@ -1,0 +1,9 @@
+Requiem v0.96z81hp4g — idle polling / GC pressure pass
+
+Changes from hp4f:
+- class_profile_ui.lua: dormant profile/legacy migration polling runs at 0.5 s instead of every frame; active UI remains per-frame.
+- levelup_ui.lua: dormant fallback/state polling runs at 0.2 s instead of every frame; actual level-up requests/UI remain per-frame.
+- leveling.lua: passive engine/display/resource synchronization runs at 10 Hz; skill/level events remain immediate.
+- movement.lua: NPC movement adapter work uses an accumulated 0.25 s tick; player movement stays per-frame while moving/guarding/dodging/sprinting and uses a 0.10 s idle refresh while motionless.
+
+No gameplay balance values were changed.

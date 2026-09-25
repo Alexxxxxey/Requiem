@@ -1,0 +1,29 @@
+Morrowind Requiem v0.57f — Ingredient Catalog Summary
+
+Unique INGR record IDs: 925
+Base manual scope (Morrowind + Tribunal + Bloodmoon): 126
+Tamriel Data: 722
+OAAB Data: 77
+
+First-source counts:
+- Morrowind: 95 (raw dump records: 95)
+- Tribunal: 11 (raw dump records: 12)
+- Bloodmoon: 20 (raw dump records: 26)
+- Tamriel Data: 722 (raw dump records: 722)
+- OAAB Data: 77 (raw dump records: 77)
+
+Duplicate IDs across supplied ESM dumps: 7
+- ingred_ash_yam_01: Morrowind -> Bloodmoon
+- ingred_bread_01: Morrowind -> Bloodmoon
+- ingred_emerald_01: Morrowind -> Bloodmoon
+- ingred_human_meat_01: Morrowind -> Bloodmoon
+- ingred_moon_sugar_01: Morrowind -> Bloodmoon
+- ingred_russula_01: Morrowind -> Tribunal
+- ingred_saltrice_01: Morrowind -> Bloodmoon
+
+Policy:
+- record ID is normalized to lowercase and is the authoritative key.
+- source/sourceGroup follow the first ESM in which the ID appears, matching v0.57e equipment provenance.
+- later duplicate appearances are retained in seenIn metadata for auditability.
+- v0.57f does not classify food, alchemy reagents or smithing resources yet.
+- v0.57f does not alter any native ingredient record or gameplay system.

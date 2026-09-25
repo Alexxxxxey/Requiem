@@ -1,0 +1,11 @@
+Morrowind Requiem v0.96z81da static validation
+
+- Runtime same-model inheritance removed from smithing_upgrade_rules.lua.
+- equipment_stats.lua merges generated equipment_static_classification.lua.
+- Current generated table intentionally contains zero items pending OpenMW export.
+- Development exporter is registered as GLOBAL and does not modify gameplay policy.
+- Export is limited to base sourceGroup weapons and exact model + WeaponRecord.type.
+- Explicit manifest policy and artifacts are excluded from automatic candidates.
+- Ambiguous model/type keys are logged instead of classified.
+- Craftable is always false in generated same-model variant entries.
+- Scripted matches are marked preserveRecordId=true by the offline generator.

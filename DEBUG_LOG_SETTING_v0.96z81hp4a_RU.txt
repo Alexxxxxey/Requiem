@@ -1,0 +1,13 @@
+Morrowind Requiem v0.96z81hp4a — единый переключатель отладочных логов
+
+Добавлено:
+- Morrowind Requiem -> Отладка -> «Отладочные логи Requiem».
+- По умолчанию настройка ВЫКЛЮЧЕНА.
+- Все вызовы print() из скриптов Requiem теперь проходят через единый master-gate.
+- Переключение применяется во время игры сразу через подписку на Settings storage; перезапуск не нужен.
+- Глобальные, player/NPC/creature и compatibility/VFS override-логи Requiem используют тот же gate.
+
+Важно:
+- Ошибки Lua/OpenMW (строки E/W, stack traceback и т.п.) не скрываются: это не отладочные print-логи Requiem и они нужны для диагностики поломок.
+- Внутренние subsystem debugLogging-флаги сохранены; master-переключатель является дополнительным обязательным условием вывода.
+- При выключенной настройке частый MovementNPC/Marksman/Stealth debug-вывод больше не записывается в openmw.log.

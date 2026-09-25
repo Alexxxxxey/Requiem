@@ -1,0 +1,48 @@
+Morrowind Requiem v0.96z41 - AMMUNITION AUDIT / BALANCE PASS
+
+Scope
+- Canonical supported ammunition: 22 records = 12 arrows + 10 bolts.
+- Sources: Morrowind + Tamriel Data + OAAB Data only. WEP remains excluded.
+- All 22 records are craftable and non-temperable; Smithing batch remains 20.
+- Combat ammo damage/AP is now centralized in balance_config.lua -> combat.rangedAmmo.
+- Weight/value are NOT changed in z41. The Marksman startup audit logs their resolved runtime values so the next pass can rebalance them from the actual load order instead of guessing.
+
+Balance principles
+- Material quality matters more for Armor Penetration than raw damage.
+- Bolts retain an AP/damage advantage, but the old AP gap versus arrows is reduced.
+- Silver deliberately has slightly higher AP than Steel despite slightly lower raw damage.
+- Penetrating Shot still multiplies ammunition AP; final armor penetration remains subject to the global 80% cap.
+
+Material    Type  Target      AP    Native  Record ID                      Source
+-----------------------------------------------------------------------------------------------
+Chitin      Arrow   10.0    8.0%       1,2  chitin arrow                   Morrowind.esm
+Bonemold    Arrow   10.5   10.0%       1,4  bonemold arrow                 Morrowind.esm
+Bonemold    Bolt    12.5   14.0%       3,4  bonemold bolt                  Morrowind.esm
+Iron        Arrow   11.0   12.0%       1,3  iron arrow                     Morrowind.esm
+Iron        Bolt    13.0   18.0%       2,3  iron bolt                      Morrowind.esm
+Silver      Arrow   11.5   18.0%       1,3  silver arrow                   Morrowind.esm
+Silver      Bolt    13.5   24.0%       3,3  silver bolt                    Morrowind.esm
+Steel       Arrow   12.0   16.0%       1,4  steel arrow                    Morrowind.esm
+Steel       Bolt    14.0   22.0%       2,4  steel bolt                     Morrowind.esm
+Dwemer      Arrow   12.5   22.0%       1,5  t_dwe_regular_arrow_01         Tamriel_Data.esm
+Dwemer      Bolt    15.0   28.0%       2,5  ab_w_dwrvbolt                  OAAB_Data.esm
+Orcish      Arrow   13.0   24.0%       3,5  ab_w_orcisharrow               OAAB_Data.esm
+Orcish      Bolt    16.0   30.0%       1,6  orcish bolt                    Morrowind.esm
+Glass       Arrow   13.5   28.0%       1,6  glass arrow                    Morrowind.esm
+Glass       Bolt    17.0   34.0%       4,6  t_de_glass_bolt_01             Tamriel_Data.esm
+Adamantium  Arrow   14.0   30.0%       2,8  t_com_adamant_arrow_01         Tamriel_Data.esm
+Adamantium  Bolt    18.0   36.0%       5,8  t_com_adamant_bolt_01          Tamriel_Data.esm
+Ebony       Arrow   15.0   34.0%      5,10  ebony arrow                    Morrowind.esm
+Ebony       Bolt    19.0   40.0%      4,11  ab_w_ebonybolt                 OAAB_Data.esm
+Stalhrim    Arrow   16.0   36.0%      9,16  ab_w_stalhrimarrow             OAAB_Data.esm
+Daedric     Arrow   17.0   40.0%     10,15  daedric arrow                  Morrowind.esm
+Daedric     Bolt    21.0   46.0%     12,15  t_dae_regular_bolt_01          Tamriel_Data.esm
+
+Crafting
+- Existing material recipes remain in place and were verified: every canonical craftable ammo record has exactly one Smithing recipe.
+- Current resource policy still uses the projectile material only because Requiem does not yet own a wood/firewood resource.
+- Daedric ammunition remains 1 Ebony Ingot + 1 Daedra Heart per 20; Glass uses 2 Raw Glass; Bonemold uses Bone Meal + Shalk Resin.
+
+Test bootstrap
+- Grants all 22 canonical ammunition records x40 each plus the existing ranged weapon lineup.
+- Logs: id, arrow/bolt type, material, native damage, Requiem target max damage, nominal AP, runtime weight, runtime value, and craftable flag.

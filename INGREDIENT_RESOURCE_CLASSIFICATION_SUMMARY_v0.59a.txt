@@ -1,0 +1,34 @@
+Morrowind Requiem v0.59a — Ingredient resource classification summary
+
+Category: smithingResource
+Count: 17
+
+Records:
+- ingred_adamantium_ore_01 | Tribunal | base
+- ingred_bear_pelt | Bloodmoon | base
+- ingred_netch_leather_01 | Morrowind | base
+- ingred_raw_ebony_01 | Morrowind | base
+- ingred_raw_glass_01 | Morrowind | base
+- ingred_raw_stalhrim_01 | Bloodmoon | base
+- ingred_scrap_metal_01 | Morrowind | base
+- ingred_snowbear_pelt_unique | Bloodmoon | base
+- ingred_snowwolf_pelt_unique | Bloodmoon | base
+- ingred_wolf_pelt | Bloodmoon | base
+- t_ingmine_coal_01 | Tamriel Data | td
+- t_ingmine_orecopper_01 | Tamriel Data | td
+- t_ingmine_oregold_01 | Tamriel Data | td
+- t_ingmine_oreiron_01 | Tamriel Data | td
+- t_ingmine_oreorichalcum_01 | Tamriel Data | td
+- t_ingmine_oreorichalcum_02 | Tamriel Data | td
+- t_ingmine_oresilver_01 | Tamriel Data | td
+
+Bloodmoon pelt pass added in v0.59a:
+- ingred_bear_pelt
+- ingred_wolf_pelt
+- ingred_snowbear_pelt_unique
+- ingred_snowwolf_pelt_unique
+
+UI: all smithingResource records route to Inventory Extender Misc / Разное.
+Engine type: INGR retained.
+Alchemy effects: suppressed.
+Classification method: explicit record IDs only; no runtime prefix/name heuristics.

@@ -1,0 +1,20 @@
+Morrowind Requiem v0.96z81do — Weapon Construction Profiles
+
+Новый проход не меняет Armor Penetration policy. AP по-прежнему определяется семейством оружия:
+- Club/Mace (Blunt 1H): только Chop.
+- Claymore/Dai-katana (Long Blade 2H): только Thrust.
+
+Steel reference:
+- Club:       base max 48; Chop 100%, Slash 85%, Thrust 45%.
+- Mace:       base max 60; Chop 100%, Slash 95%, Thrust 65%.
+- Claymore:   base max 102; Chop 95%, Slash 100%, Thrust 90%.
+- Dai-katana: base max 102; Chop 95%, Slash 100%, Thrust 75%.
+
+Смысл:
+- Club больше не равен mace по сырому урону. Это более простое и слабое дробящее оружие.
+- Mace сохраняет прежний Steel-anchor 60.
+- Claymore и Dai-katana имеют одинаковый общий damage tier, но claymore лучше колет.
+- Dai-katana сильнее специализирована на рубяще-режущем применении; Thrust остаётся менее эффективным, хотя только он получает sword AP.
+
+Классификация выполняется заранее и хранится в equipment_weapon_profile_balance.lua.
+Runtime не определяет подтип по локализованному имени.

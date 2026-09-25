@@ -1,0 +1,16 @@
+Morrowind Requiem v0.96z81ds REFLECT CHANNEL PROTOTYPE validation
+
+Implemented:
+- LOAD reflect_channel_content.lua after pure_bonus_migration.lua so native Spell Absorption 100% guard is not converted into pooled Requiem absorption.
+- PLAYER reflect_channel_player.lua: selected spell + held ordinary Use/Cast, continuous Magicka drain, camera-direction publishing, native cast suppression.
+- GLOBAL reflect_channel_global.lua: SFP impact bridge + OpenMW Projectiles vanilla hit bridge, reflected SFP launch, AoE rejection, debug incoming bolt.
+- PLAYER reflect_channel_test_starter_player.lua: auto-grants/selects test spell.
+- balance_config.reflectChannel contains all tunables.
+
+First-prototype limitations:
+- AoE projectiles skipped.
+- Vanilla native impact cannot be directly cancelled in OpenMW 0.51; suppression uses transient native Spell Absorption 100%.
+- SFP target filter is disabled by default so MagExp impact events remain observable; can be enabled in balance_config if needed.
+- If vanilla SpellCastInfo source fields differ, log prints VANILLA SpellCastInfo UNKNOWN for follow-up adaptation.
+
+Static Lua syntax check: PASS via LuaTeX loadfile for all new scripts and balance_config.lua.

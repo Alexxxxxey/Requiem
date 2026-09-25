@@ -1,0 +1,24 @@
+Morrowind Requiem v0.96z81ha — Mystic Banishment / supernatural weapon enchantments
+
+Implemented:
+- Learnable weapon enchantment archetype: Turn Undead / Отпугивание нежити.
+  School: Restoration.
+  Effect: extra magic damage against actors tagged undead; if target level <= effect power,
+  applies temporary native Demoralize behavior for 6 seconds.
+- Learnable weapon enchantment archetype: Banish Daedra / Изгнание даэдра.
+  School: Conjuration.
+  Effect: extra magic damage against actors tagged daedra. If target is also tagged summoned
+  and its level <= effect power, a Requiem-owned summon is despawned through ConjurationGlobal.
+- Added Conjuration 75 perk Mystic Banishment / Мистическое изгнание.
+  Parent: Conjuration Expert. Bound weapons use BOTH effects at configured power 30.
+- Bound weapon IDs include vanilla bound dagger/longsword/mace/spear/battle axe/longbow and
+  Tamriel_Data bound weapon variants already present in the equipment catalogue.
+- Ordinary enchantment and bound-perk paths share weapon_supernatural_effects.lua.
+- Ash Vampire remains unaffected by Turn Undead because actor tags explicitly remove undead/vampire.
+- All tuning values are in balance_config.lua -> perks.conjuration.mysticBanishment.
+- Ordinary weapon enchantment runtime checks current enchantment charge and does not fire at 0 charge.
+
+Notes:
+- The two enchantment archetypes are fully registered as learnable weapon effects in the Requiem
+  enchanting catalogue. Actual authored loot/vendor source items that teach them can be added in a later
+  content-distribution pass without changing the mechanic.

@@ -1,0 +1,31 @@
+Morrowind Requiem v0.96z81gr — проверка частиц каста PLAYER/NPC
+
+Что исправлено
+---------------
+Наш direct/profiled cast раньше запускал анимацию и звук, но не просил ванильный spellcaster выполнить заклинание. Поэтому OpenMW не создавал обычные VFX каста.
+
+Теперь общий scripts/Requiem/casting_vfx.lua для PLAYER и NPC:
+- берет первый визуальный MagicEffect выбранного заклинания;
+- ставит VFX_Hands на Bip01 L Hand и Bip01 R Hand;
+- подменяет texture на effect.particle;
+- проигрывает effect.castStatic;
+- держит частицы рук на протяжении PREPARING/READY;
+- снимает их при release/cancel/reset.
+
+Проверка
+--------
+1. Дождаться тестового NPC Fargoth из NPC magic fixture.
+2. На его Quick Cast скампа должны быть видны магические частицы Колдовства на руках до release.
+3. На втором Empowered Cast частицы также должны быть видны во время подготовки.
+4. После release частицы должны исчезнуть, не оставаясь на NPC.
+5. Игроком сделать Quick Cast и Ready/Empowered того же summon spell — визуал должен быть тем же.
+6. Начать Ready/Quick и отменить раньше READY — частицы должны сняться.
+
+Лог
+---
+Искать:
+  [Requiem:NpcCasting] CAST VFX START ... left=true | right=true ...
+  [Requiem:CastingController] CAST VFX START ... left=true | right=true ...
+  [Requiem:CastingController] CAST VFX STOP ...
+
+Если left/right=false или particle пустой — прислать лог.

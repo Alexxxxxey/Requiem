@@ -1,0 +1,24 @@
+Morrowind Requiem v0.96z81az — очистка стартовых тестов
+
+Текущая автоматическая подготовка персонажа:
+- оставлен только scripts/Requiem/alcohol_test_starter_global.lua;
+- выдаётся по 3 экземпляра каждого базового алкогольного напитка;
+- Ancient Dagoth Brandy остаётся тестом мгновенного максимального опьянения.
+
+Убраны из Requiem.omwscripts старые startup/test harness:
+- Alchemy MVP;
+- Context Actions / Security tools;
+- Enchanting;
+- старый test inventory cleanup;
+- Marksman;
+- Threat/Stealth fixture;
+- Racial Effects;
+- Ability test;
+- Detect Life / Detect Key / Detect Enchantment;
+- Pickpocket;
+- Alchemy effect foundation;
+- Health Regen;
+- Smithing.
+
+Соответствующие testBootstrap-флаги в balance_config.lua отключены.
+Игровые системы не отключались — удалена только автоматическая тестовая подготовка старых механик.

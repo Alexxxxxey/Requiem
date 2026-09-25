@@ -1,0 +1,33 @@
+Morrowind Requiem v0.96z75a — быстрая проверка perk-gated skill scaling
+
+На новом тесте bootstrap сам выставляет:
+One-Handed 100 / Two-Handed 100 / Block 100 / Armor 100 / Evasion 100 / Speechcraft 100
+и даёт 12 perk points.
+
+1) ONE-HANDED
+До Weapon Mastery: обычная атака не должна получать skill-based скидку Fatigue.
+После Weapon Mastery: SkillDiag должен показать x0.25 при skill 100.
+Power Attack не должен получать этот x0.25.
+Проверь текст Weapon Mastery: должен явно упоминать 0.75% за пункт / максимум 75%.
+
+2) TWO-HANDED
+То же с Great Weapon Mastery: NORMAL x0.25 при skill 100 после перка, POWER без этого skill-scaling.
+
+3) BLOCK
+До Improved Blocking: Block 100 сам по себе не усиливает Guard.
+После Improved Blocking: базовый x1.25 + skill-множитель x1.30 при Block 100.
+Проверь описание: +0.3% за пункт / максимум +30%.
+
+4) EVASION / ARMOR
+До Agility/Conditioning: trainingResistance от уровня навыка должен быть 0; остаются только физические coverage/mass компоненты брони.
+После Agility: Evasion 100 даёт до 6.6 п.п. training resistance при полном Light-комплекте.
+После Conditioning: Armor 100 даёт до 13.4 п.п. в полном Medium или 20.0 п.п. в полном Heavy-комплекте.
+Проверь тексты обоих перков — эти эффекты должны быть прямо описаны.
+
+5) SPEECHCRAFT
+До Silver Tongue при Speechcraft 100: в debug social check должно быть base=100, active=0.
+После Silver Tongue: active=100 и silver=15 (effective=115 без магических бонусов).
+Persuade / Intimidate / Bribe должны использовать этот active Speechcraft только после Silver Tongue.
+Haggling/торговлю эта правка не меняет.
+
+Если всё соответствует, следующая сборка должна удалить этот тестовый bootstrap и зафиксировать механику.

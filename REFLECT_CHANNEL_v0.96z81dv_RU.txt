@@ -1,0 +1,19 @@
+Morrowind Requiem v0.96z81dv — Reflect Channel SFP pre-hit veto fix
+
+Что исправлено:
+- SFP projectile теперь отражается на сыром MagExp_ProjectileCollision через data.hitObject.
+- Пока Reflect Channel активен, I.MagExp.addTargetFilter запрещает SFP применять исходное заклинание к PLAYER до activeSpells:add().
+- Native Spell Absorption guard сохранён только как резерв для обычных engine projectile.
+- Добавлена проверка PLAYER PROTECTION CHECK: BLOCKED/LEAKED.
+- Отражённый projectile по-прежнему наносит исходный spell payload цели.
+
+Ожидаемый debug flow:
+SFP TARGET FILTER installed
+INCOMING HIT | source=collision ... sfpVeto=true
+REFLECT | ... launch=true
+PLAYER PROTECTION CHECK ... result=BLOCKED
+REFLECTED HIT EVENT ...
+DAMAGE CHECK ... DAMAGE_CONFIRMED
+
+Ограничение прототипа:
+- AoE отражение всё ещё не реализовано. SFP-hit по PLAYER при активном канале будет заблокирован фильтром, но AoE spell пока может быть отмечен как aoe-unsupported и не переизлучён.

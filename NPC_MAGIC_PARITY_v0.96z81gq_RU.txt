@@ -1,0 +1,106 @@
+Morrowind Requiem v0.96z81gq — NPC perks + actor-symmetric magic
+================================================================
+
+ЦЕЛЬ
+----
+Игрок и NPC используют одну и ту же игровую математику магии Requiem:
+профиль заклинания, стоимость, время подготовки, Empowered-множители и
+release-executor общие. Отличается только источник решения:
+- PLAYER: ввод игрока;
+- NPC: RequiemNpcCasting (в дальнейшем Combat Brain).
+
+NPC-ПЕРКИ
+---------
+`scripts/Requiem/npcs.lua` — канонические developer-facing листы NPC.
+`perks = {...}` — плоский список активных perk ID.
+Связи/пререквизиты дерева НЕ проверяются намеренно.
+
+Для конкретного экземпляра NPC можно отправить:
+  RequiemNpcPerksSet { replace={...} }
+  RequiemNpcPerksSet { add={...}, remove={...} }
+  RequiemNpcPerksSet { clear=true }
+
+Runtime override сохраняется вместе с экземпляром NPC.
+Игрок по-прежнему читает перки из существующего RequiemPerks/ErnPerkFramework.
+
+NPC CAST CONTROLLER
+-------------------
+`scripts/Requiem/casting_controller_npc.lua`
+Public local interface: RequiemNpcCasting v1.
+
+Запрос:
+  RequiemNpcMagicCastRequest {
+      spellId='requiem_conj_summon_scamp',
+      mode='quick' | 'ready' | 'empowered' | 'auto',
+      target=<optional actor>,
+      readyHoldSeconds=<optional>,
+  }
+
+Правила:
+- стоимость берётся из того же `magic_cost_rules.lua`, что и у игрока;
+- Magicka резервируется в момент начала подготовки;
+- при отмене/ошибке executor возвращается;
+- gameplay release определяется таймером `prepareTime`, а не кадром анимации;
+- Quick использует профильный prepareTime;
+- Ready достигает READY через тот же prepareTime и может удерживаться заданное время;
+- Empowered требует тот же perk, применяет тот же x1.5 Magicka/x2 duration;
+- подготовка использует quickbuff при наличии, иначе spellcast;
+- PREPARING: school cast loop; RELEASE: school hit one-shot.
+
+ТЕКУЩЕЕ ПОКРЫТИЕ
+-----------------
+В этой сборке direct executor реализован для `conjuration-direct`, т.е. для
+18 уже реализованных Requiem summon-профилей. Архитектура controller/executor
+сделана общей: следующие школы должны подключаться через новые releaseExecutor,
+а не получать отдельную player-only реализацию.
+
+Важно: эта сборка НЕ пытается угадывать/подменять внутреннее решение ванильного
+Morrowind AI о том, когда нажать cast. Владение профилированным cast-запросом
+передано Requiem: сейчас его демонстрирует fixture, дальше этот же public
+interface должен вызывать Combat Brain. Это специально избегает второй,
+параллельной механики кастов.
+
+КОЛДОВСТВО
+----------
+`scripts/Requiem/conjuration.lua` теперь PLAYER,NPC.
+- лимит summons считается по перкам конкретного caster;
+- variant/rank выбирается по перкам конкретного caster;
+- instance ID включает конкретного actor;
+- spawn payload передаёт `caster=self`.
+
+`scripts/Requiem/conjuration_global.lua` теперь хранит owner для каждого summon.
+Призыв следует своему NPC-caster, не игроку. Смерть/исчезновение owner очищает
+его призывы. Лимиты разных NPC и игрока независимы.
+
+АВТО-ТЕСТ
+---------
+Debug fixture включён в balance_config.magicCasting.npc.testBootstrap.
+Он создаёт runtime-only Fargoth рядом с игроком, даёт ему:
+- Conjuration 100;
+- Magicka 1500;
+- Scamp summon;
+- плоский список Conjuration perks, включая Empowered Casting.
+
+Затем NPC делает:
+1) normal Quick Cast;
+2) Empowered Cast.
+
+Ожидаемые строки лога:
+[Requiem:NpcMagicTest] READY
+[Requiem:ActorPerks] NPC SET
+[Requiem:NpcCasting] NPC CAST START ... mode=quick
+[Requiem:NpcCasting] NPC CAST RELEASE ... mode=quick
+[Requiem:Conjuration] SUMMON CAST ... source=npc-quick
+[Requiem:ConjurationGlobal] SPAWN ... owner=<NPC>
+[Requiem:NpcCasting] NPC CAST START ... mode=empowered
+[Requiem:NpcCasting] NPC CAST RELEASE ... mode=empowered
+
+ПРОВЕРКА
+--------
+1. Запустить игру/загрузить тестовый save.
+2. Убедиться, что рядом появился тестовый NPC.
+3. Первый скамп должен появиться после профильного Quick prepareTime.
+4. Скамп должен следовать NPC, а не PLAYER.
+5. Второй cast должен быть Empowered: x1.5 cost и x2 summon duration.
+6. При cap=1 второй summon должен удалить первый.
+7. Ни NPC, ни его summon не должны нападать друг на друга/на владельца.

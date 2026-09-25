@@ -1,0 +1,21 @@
+Morrowind Requiem v0.96z81dt validation
+
+Changed Lua parsed successfully with texlua loadfile():
+- scripts/Requiem/reflect_channel_global.lua
+- scripts/Requiem/reflect_channel_player.lua
+- scripts/Requiem/reflect_channel_content.lua
+- scripts/Requiem/reflect_channel_test_starter_player.lua
+- scripts/Requiem/balance_config.lua
+
+Clean-start registrations disabled in Requiem.omwscripts:
+- alchemy_mutations_test_starter_global.lua
+- cooking_test_starter_global.lua
+- smithing_tree_v2_test_starter_global.lua
+- npc_craft_service_test_starter_global.lua
+- npc_craft_service_test_starter_player.lua
+- smithing_test_starter_player.lua
+
+Remaining armor/weapon *_test_starter_global scripts were checked: they contain no inventory()/moveInto/world.createObject calls and are log-only balance audits.
+
+Reflect test now uses a separate temporary actor as the incoming projectile attacker,
+logs outgoing reflected collisions/hits, and performs delayed target HP comparison.

@@ -1,0 +1,72 @@
+Morrowind Requiem v0.96z30 — WEAPON DAMAGE BALANCE AUDIT
+
+All numbers below are normalized raw damage before attributes, tempering, armor/AP and sneak.
+Ranged totals use Steel arrow/bolt. Ranged perks: RCT x1.20; RCT+Precise Aim x1.44.
+
+CANONICAL BOWS / CROSSBOWS
+ID                                 TYPE     CLASS MAT        LAUNCHER     SHOT      RCT     BOTH
+ab_w_ironlongbow                   bow      heavy iron           40.0     51.8     62.1     74.5
+bonemold long bow                  bow      light bonemold       24.0     35.8     42.9     51.5
+t_nor_ancient_longbow_01           bow      heavy nordic         50.0     61.8     74.1     88.9
+t_dwe_regular_longbow_01           bow      heavy dwemer         60.0     71.8     86.1    103.3
+t_orc_regular_bow_01             bow      heavy orcish         65.0     76.8     92.1    110.5
+t_com_adamant_bow_01               bow      heavy adamantium     70.0     81.8     98.1    117.7
+ab_w_ebonybow                      bow      heavy ebony          75.0     86.8    104.1    124.9
+ebony_bow_auriel                   bow      heavy ebony          75.0     86.8    104.1    124.9
+longbow_shadows_unique             bow      light ebony          37.0     48.8     58.5     70.2
+ab_w_stalhrimbow                   bow      heavy stalhrim       85.0     96.8    116.1    139.3
+daedric long bow                   bow      heavy daedric       100.0    111.8    134.1    160.9
+ab_w_chitinlongbow                 bow      light chitin         20.0     31.8     38.1     45.7
+ab_w_silverlongbow                 bow      light silver         25.0     36.8     44.1     52.9
+steel longbow                      bow      light steel          25.0     36.8     44.1     52.9
+t_de_glass_bow_01                  bow      light glass          33.0     44.8     53.7     64.5
+dwarven crossbow                   crossbow heavy dwemer         72.0     85.7    102.9    123.4
+t_orc_regular_crossbow_01          crossbow heavy orcish         78.0     91.7    110.1    132.1
+t_com_adamant_crossbow_01          crossbow heavy adamantium     84.0     97.7    117.3    140.7
+t_de_ebony_crossbow_01             crossbow heavy ebony          90.0    103.7    124.5    149.4
+t_dae_regular_crossbow_01          crossbow heavy daedric       120.0    133.7    160.5    192.6
+t_de_chitin_crossbow               crossbow light chitin         26.0     39.7     47.7     57.2
+steel crossbow                     crossbow light steel          31.0     44.7     53.7     64.4
+
+RANGED HANDLING
+Bow light: animation x1.10, Fatigue x0.80
+Bow heavy: animation x0.80, Fatigue x1.25
+Crossbow light: animation x1.00, Fatigue x0.90
+Crossbow heavy: animation x0.75, Fatigue x1.35
+Ranged Combat Training at Marksman 100 then multiplies the above Fatigue by x0.60.
+
+MELEE MATERIAL PROGRESSION
+Steel anchors remain unchanged. Values are optimal-direction Normal attacks; Mastery II is x1.40.
+MATERIAL     MULT      Dagger       Sword     War Axe        Mace  Greatsword   Battleaxe   Warhammer
+chitin       0.85        25.5        40.8        45.9        51.0        86.7        91.8       102.0
+iron         0.90        27.0        43.2        48.6        54.0        91.8        97.2       108.0
+bonemold     0.95        28.5        45.6        51.3        57.0        96.9       102.6       114.0
+silver       0.95        28.5        45.6        51.3        57.0        96.9       102.6       114.0
+steel        1.00        30.0        48.0        54.0        60.0       102.0       108.0       120.0
+nordic       1.05        31.5        50.4        56.7        63.0       107.1       113.4       126.0
+dwemer       1.10        33.0        52.8        59.4        66.0       112.2       118.8       132.0
+orcish       1.15        34.5        55.2        62.1        69.0       117.3       124.2       138.0
+glass        1.20        36.0        57.6        64.8        72.0       122.4       129.6       144.0
+adamantium   1.25        37.5        60.0        67.5        75.0       127.5       135.0       150.0
+ebony        1.30        39.0        62.4        70.2        78.0       132.6       140.4       156.0
+stalhrim     1.35        40.5        64.8        72.9        81.0       137.7       145.8       162.0
+daedric      1.40        42.0        67.2        75.6        84.0       142.8       151.2       168.0
+
+REFERENCE COMPARISONS
+REFERENCE                                       BASE  MAIN DMG PERKS
+Steel Light Bow + Steel Arrow                   36.8            52.9
+Iron Heavy Bow + Steel Arrow                    51.8            74.5
+Dwemer Heavy Bow + Steel Arrow                  71.8           103.3
+Orcish Heavy Bow + Steel Arrow                 76.8           110.5
+Bonemold Light Bow + Steel Arrow                35.8            51.5
+Bow of Shadows (Light) + Steel Arrow             48.8            70.2
+Daedric Heavy Bow + Steel Arrow                111.8           160.9
+Steel Light Crossbow + Steel Bolt               44.7            64.4
+Dwemer Heavy Crossbow + Steel Bolt              85.7           123.4
+Daedric Heavy Crossbow + Steel Bolt            133.7           192.6
+Steel Sword                                     48.0            67.2
+Steel Greatsword                               102.0           142.8
+Steel Warhammer                                120.0           168.0
+Daedric Sword                                   67.2            94.1
+Daedric Greatsword                             142.8           199.9
+Daedric Warhammer                              168.0           235.2

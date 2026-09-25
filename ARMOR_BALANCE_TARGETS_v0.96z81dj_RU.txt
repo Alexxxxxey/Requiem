@@ -1,0 +1,32 @@
+Morrowind Requiem v0.96z81dj — ARMOR BALANCE TARGET VALIDATION
+
+Formula: itemAR = 17.4 * baseArmor^0.441 * classMultiplier
+Full standard set without shield uses slot-weight total 0.90.
+Damage reduction: 0.5% per AR, capped at 80% after penetration.
+
+Family                 Class   Target     DR%   baseArmor   pieceAR records
+----------------------------------------------------------------------------------
+netch                  light       60    30.0      40.376    66.667      12
+nordic_fur             light       60    30.0      40.376    66.667      12
+chitin                 light       70    35.0      57.270    77.778      12
+morag_tong             light       75    37.5      66.968    83.333       8
+wolf_armor             light       80    40.0      77.522    88.889       9
+dark_brotherhood       light       85    42.5      88.947    94.444       8
+snow_wolf_armor        light       90    45.0     101.255   100.000       8
+dreugh                 light      100    50.0     128.581   111.111      11
+glass                  light      110    55.0     159.602   122.222      10
+bear_armor             medium      80    40.0      40.376    88.889       9
+bonemold               medium      90    45.0      52.736   100.000      22
+orcish                 medium     105    52.5      74.803   116.667       9
+snow_bear_armor        medium     115    57.5      91.940   127.778       8
+adamantium             medium     125    62.5     111.076   138.889       9
+indoril                medium     135    67.5     132.254   150.000       9
+stalhrim               medium     145    72.5     155.519   161.111       9
+royal_guard            medium     160    80.0     194.413   177.778       8
+iron                   heavy      100    50.0      44.291   111.111      12
+steel                  heavy      110    55.0      54.977   122.222      19
+dwemer                 heavy      125    62.5      73.463   138.889       9
+nordic                 heavy      125    62.5      73.463   138.889       9
+ebony                  heavy      150    75.0     111.076   166.667      10
+her_hand               heavy      180    90.0     167.946   200.000      18
+daedric                heavy      240   120.0     322.461   266.667      12

@@ -1,0 +1,13 @@
+Morrowind Requiem v0.96z81db static validation
+
+Expected invariants:
+- Requiem.omwscripts does NOT register equipment_static_classifier_export_global.lua.
+- equipment_static_classification.lua contains 279 generated staticModelMatch entries.
+- Every generated staticModelMatch entry is craftable=false, upgradeable=true,
+  policyReviewed=true, materialState='known', smithingPolicy='temper_only'.
+- equipment_set_manifest.lua contains 81 explicit materialState='not_required'
+  reviewed exclusions.
+- Vanilla short bow and long bow are policyReviewed=true,
+  materialState='pending', smithingPolicy='temper_only'.
+- equipment_stats.lua normalizes classification metadata without performing any
+  runtime model matching.

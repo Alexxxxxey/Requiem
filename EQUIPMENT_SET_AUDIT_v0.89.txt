@@ -1,0 +1,92 @@
+Morrowind Requiem v0.89 — EQUIPMENT SET / CRAFTING AUDIT
+
+Scope
+-----
+This pass freezes the ordinary (non-artifact, non-enchanted) equipment catalogue that
+Requiem currently wants to support through Smithing. It uses the active guaranteed
+dependencies: Morrowind + Tribunal + Bloodmoon + Tamriel_Data + OAAB_Data.
+
+Canonical manifest
+------------------
+Machine-readable source: scripts/Requiem/equipment_set_manifest.lua
+World/vendor distribution is explicitly marked TODO in the manifest.
+
+Validated craftable catalogue:
+- 387 unique equipment recipes
+- 164 armor records
+- 223 weapon/ammunition records
+- source split: 299 base/expansion, 45 OAAB_Data, 43 Tamriel_Data
+- every recipe result exists in scripts/Requiem/equipment_catalog.lua
+- every manifest item has exactly one Smithing recipe
+
+Important fixes
+---------------
+1. Removed the broken recipe target "ebony dagger" (no such loaded record).
+   Canonical ordinary Ebony dagger is now OAAB "ab_w_ebonydagger".
+2. Chitin Short Bow is no longer the canonical Chitin bow recipe.
+   OAAB "ab_w_chitinlongbow" is used instead.
+3. Bloodmoon Stalhrim/Ice armor and ordinary weapons are explicitly classified
+   as stalhrim instead of falling back to Basic.
+4. Nordic and Stalhrim now have tempering/material rules.
+   - Nordic: Basic Smithing path, tempered with Steel.
+   - Stalhrim: provisional Ebony-Smithing knowledge gate, tempered with Raw Stalhrim.
+5. Added Raw Stalhrim to the central crafting material registry.
+6. v0.89 test bootstrap sets Armorer/Smithing to 100 and ensures large stacks of
+   every required crafting material. Existing debug behavior still grants all
+   Smithing knowledge books.
+
+Notable ordinary gap-fillers from already-required OAAB/Tamriel_Data
+--------------------------------------------------------------------
+- Iron Longbow (OAAB)
+- Chitin Longbow, Greatmace, Longspear, Longsword, Mace, Halberd, Dart (OAAB)
+- Chitin Crossbow (TD)
+- Silver Longbow + Warhammer (OAAB)
+- Dwarven Long Bow + Great Mace (TD), Dwarven Arbalest/Dagger/Longspear/etc. (OAAB)
+- Orcish Crossbow and broad ordinary weapon family (TD), Orcish Mace/Arrow (OAAB)
+- Adamantium Long Bow/Crossbow/Warhammer/Arrow/Bolt and weapon gap-fillers (TD)
+- Glass Long Bow (TD), Glass Warhammer/Mace/Battle Axe/etc. (OAAB)
+- Ebony Longbow/Warhammer/Dagger/etc. (OAAB), Ebony Crossbow (TD)
+- Daedric Crossbow + Daedric Bolt (TD)
+- Stalhrim Longbow/Arrow (OAAB) + broad TD Stalhrim weapon family
+
+Vanilla / Tribunal / Bloodmoon findings
+---------------------------------------
+Now covered by crafting in v0.89:
+- Imperial Steel armor set.
+- Bloodmoon Ancient Steel armor set.
+- Bloodmoon Nordic Mail full armor set.
+- Bloodmoon Stalhrim/Ice full armor set + ordinary base weapons.
+- Nordic Silver ordinary weapon family.
+- Silver cuirass + helmet.
+- Plain throwing weapons that were missing from several material tiers.
+- Bonemold Great House/style armor pieces included as ordinary visual variants.
+
+Deliberately NOT treated as complete canonical sets yet:
+- Imperial Silver Armor: vanilla has only cuirass + helmet.
+- Adamantium Armor: Tribunal body set has no shield.
+- Nordic Iron Armor: cuirass + helmet only.
+- Nordic Ringmail: cuirass only.
+- Imperial chain/studded/templar families are mixed/partial and need a dedicated
+  armor-style/material policy.
+- Bear/Wolf/Snow Bear/Snow Wolf armor is deferred to a future leather/fur branch.
+- Utility/odd weapons (e.g. Iron Fork) are not promoted into the canonical combat set.
+- Artifacts, unique quest gear and the large enchanted-variant catalogue are outside
+  this pass by design.
+
+WEP follow-up
+-------------
+Weapons Expansion Project is NOT made a dependency in v0.89.
+Future selective asset imports are tracked for:
+- Imperial Longbow
+- Nordic Longbow
+- Dreugh Longbow
+- Orcish Longbow
+- visual comparison of WEP Dwarven / Glass / Ebony bows with the TD/OAAB records
+  already available in the load order.
+
+Distribution follow-up
+----------------------
+No new vendor, leveled-list or placed-world distribution is performed in v0.89.
+This is intentional and recorded in the manifest as worldDistribution='todo'.
+The later distribution pass should consume the same manifest so these items are not
+forgotten when shops/world placement are implemented.

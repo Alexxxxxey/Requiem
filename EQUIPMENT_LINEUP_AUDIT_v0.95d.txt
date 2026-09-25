@@ -1,0 +1,99 @@
+NOTE (current build): this is a historical v0.95d audit. OAAB Dwarven Arbalest was removed from the canonical supported/craftable set in v0.95g; the vanilla Dwarven Crossbow remains.
+
+Morrowind Requiem v0.95d — CANONICAL EQUIPMENT LINEUP AUDIT
+
+SOURCE POLICY
+-------------
+Canonical ordinary equipment may come only from:
+- Morrowind.esm / Tribunal.esm / Bloodmoon.esm
+- OAAB_Data.esm
+- Tamriel_Data.esm
+
+Weapons Expansion Project (WEP) is no longer a source of records or assets.
+No selective WEP imports are planned.
+
+TOTAL CANONICAL SET
+-------------------
+- 392 supported ordinary equipment records
+- 164 armor
+- 228 weapon/ammunition
+- Source split: 299 base/official expansions, 47 OAAB, 46 Tamriel Data
+- 382 craftable
+- 370 upgradeable/temperable
+- 22 ammunition records are craftable but intentionally not temperable
+- 10 found-only records are supported/temperable but not craftable
+  (9 Ancient Steel armor pieces + Ancient Nordic Long Bow)
+
+V0.95D ADDITIONS
+----------------
+1. AB_w_NordicMace (OAAB)
+   family/material: nordic
+   craftable: yes
+   upgradeable: yes
+   role: missing Nordic one-handed blunt option.
+
+2. AB_w_NordicLongAxe (OAAB)
+   family/material: nordic
+   craftable: yes
+   upgradeable: yes
+   role: Nordic polearm; explicitly treated as halberd-like for directional damage.
+
+3. T_Nor_Ancient_Longbow_01 (Tamriel Data)
+   family/material: nordic
+   craftable: NO
+   upgradeable: yes
+   role: full-size Nordic bow; ancient/found-only item.
+
+4. T_Orc_Regular_Waraxe_01 (Tamriel Data)
+   family/material: orcish
+   craftable: yes
+   upgradeable: yes
+   role: fills the missing Orcish one-handed axe slot.
+
+5. T_De_Ebony_Battleaxe_01 (Tamriel Data)
+   family/material: ebony
+   craftable: yes
+   upgradeable: yes
+   role: fills the missing Ebony two-handed axe slot.
+
+EXPLICITLY REJECTED / NOT NEEDED
+--------------------------------
+- OAAB Imperial Shortbow: rejected. Steel already has a proper longbow/crossbow line;
+  this would be a style duplicate rather than a gameplay gap-filler.
+- TD Orcish Short Bow: rejected. We do not add a shortbow merely to make the
+  material matrix symmetrical. Orcish keeps Crossbow as its supported ranged weapon.
+- WEP Imperial/Nordic/Orcish/Dreugh/Dwemer/Glass/Ebony bows: all old WEP TODOs removed.
+- OAAB Nordic Silver Longbow: not added because Silver already has OAAB Silver Longbow.
+- Additional Ancient Nordic melee family: not added. The ancient long bow is selected
+  specifically because it fills the full-size Nordic ranged gap without creating a
+  second ordinary Nordic melee set.
+
+MATERIAL-LINE STATUS
+--------------------
+Iron:       complete broad low-tier weapon/armor family; OAAB full-size Longbow.
+Steel:      complete broad family + Imperial style armor; no extra Imperial shortbow.
+Netch:      armor-focused material by design.
+Silver:     broad anti-supernatural weapon family + OAAB full-size Longbow/Warhammer.
+Chitin:     broad light weapon family + OAAB full-size Longbow + TD Crossbow.
+Bonemold:   armor-focused; ranged/projectile support only, no forced melee family.
+Dwemer:     broad complete family incl. Long Bow/Crossbow/Arbalest.
+Orcish:     broad family + new 1H War Axe + Crossbow; no shortbow.
+Adamantium: broad complete family incl. Bow/Crossbow.
+Glass:      broad complete family + TD full-size Bow; no forced Crossbow.
+Ebony:      broad complete family + new Battle Axe + Bow/Crossbow.
+Daedric:    broad complete family + Bow/Crossbow.
+Nordic:     Nordic Mail + Broadsword/Claymore/Battle Axe + OAAB Mace/Long Axe;
+            Ancient Nordic Long Bow is found-only.
+Stalhrim:   broad Bloodmoon/TD/OAAB family + full-size Bow; no forced Crossbow.
+
+ARMOR
+-----
+No armor records were added or removed in v0.95d. The existing v0.95c armor selection
+remains authoritative. Mixed/partial cultural sets (Imperial chain/studded/templar,
+Nordic Iron, Nordic Ringmail, fur/animal armor, etc.) remain deferred to their own pass.
+
+WORLD DISTRIBUTION
+------------------
+Still TODO. Craftable additions are reachable through Smithing. The Ancient Nordic
+Long Bow is deliberately not craftable and therefore needs later world/vendor/loot
+placement before release; the debug startup script grants one copy only for testing.

@@ -1,0 +1,31 @@
+Morrowind Requiem v0.96z80c — Canonical Potion Catalog Audit
+
+Source: openmw(20260914-234223).log pre-Requiem LOAD migration dump.
+Runtime dump summary: total potions=1280, dumped=251, genericTier=244, genericSingleton=1, otherP=6.
+
+Canonical positive catalog:
+  effects: 30
+  tiers/effect: 5
+  total records: 150
+  existing generic IDs reused: 129
+  new Requiem IDs: 21
+
+Quality visuals confirmed by runtime dump:
+  bargain: meshes/m/misc_potion_bargain_01.nif | icons/m/tx_potion_bargain_01.dds
+  cheap: meshes/m/misc_potion_cheap_01.nif | icons/m/tx_potion_cheap_01.dds
+  standard: meshes/m/misc_potion_standard_01.nif | icons/m/tx_potion_standard_01.dds
+  quality: meshes/m/misc_potion_quality_01.nif | icons/m/tx_potion_quality_01.dds
+  exclusive: meshes/m/misc_potion_exclusive_01.nif | icons/m/tx_potion_exclusive_01.dds
+
+Policy:
+  - ordinary generic POTN records may be repurposed into canonical Requiem effects;
+  - unique/quest potions are NOT mass-migrated;
+  - alcohol and skooma are NOT mass-migrated;
+  - poisons/harmful potion lines are deferred to a dedicated weapon-poison pass;
+  - unused generic POTN lines remain reserved, not deleted.
+
+Special exact-ID notes confirmed by dump:
+  - Standard Fire Resistance ID is `p_fire resistance_s` (contains a space).
+  - Cheap Frost Shield exists as `p_frost_shield_c`; previous web-only audit was wrong.
+  - Feather has B/C/Q/E but no Standard record.
+  - Swift Swim has B/C/Q/E but no Standard record.

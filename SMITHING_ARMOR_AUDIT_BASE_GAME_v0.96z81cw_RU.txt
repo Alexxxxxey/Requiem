@@ -1,0 +1,149 @@
+Morrowind Requiem v0.96z81cw
+Аудит обычных комплектов брони Morrowind + Tribunal + Bloodmoon
+
+Состояние после v0.96z81cw:
+- Indoril/Ordinator: ВРЕМЕННО material=bonemold, perk=Костяная броня (25), craftable=true,
+  отдельная книга Indoril; комплект дополнен единственным TD gap-filler t_de_ordinator_greaves_01.
+- Imperial Legion armor: material=steel, upgradeable=true, craftable=false.
+- Iron/Steel/Netch/Chitin/Dreugh/Bonemold/Dwemer/Orcish/Adamantium/Glass/Ebony/Daedric/Nordic Mail/Stalhrim: уже классифицированы.
+- Ancient Steel: steel, upgradeable=true, craftable=false.
+
+Ниже только семейства, для которых политика material/craftable еще НЕ зафиксирована.
+Уникальные артефакты, зачарованные квестовые предметы и явные дубликаты записей не считаются отдельными комплектами.
+
+=== MORROWIND ===
+
+1) Nordic Fur / Северный меховой комплект (Light)
+  fur_boots
+  fur_bracer_left
+  fur_bracer_right
+  fur_cuirass
+  fur_gauntlet_left
+  fur_gauntlet_right
+  fur_greaves
+  fur_helm
+  fur_pauldron_left
+  fur_pauldron_right
+  fur_bearskin_cuirass      -- альтернативная кираса из медвежьей шкуры
+  Связанный отдельный щит: nordic_leather_shield
+  Не определено: material, craftable.
+
+2) Trollbone / Северная броня из кости тролля (Heavy)
+  trollbone_cuirass
+  trollbone_helm
+  trollbone_shield
+  Не определено: material, craftable.
+
+3) Nordic Iron / Северная железная броня (Heavy, неполный ванильный набор)
+  nordic_iron_cuirass
+  nordic_iron_helm
+  Не определено: material, craftable.
+
+4) Nordic Ringmail / Северная байданная броня (Medium, ваниль содержит только кирасу)
+  nordic_ringmail_cuirass
+  Не определено: material, craftable.
+
+=== TRIBUNAL ===
+
+5) Dark Brotherhood / Темное Братство (Light)
+  darkbrotherhood boots
+  darkbrotherhood cuirass
+  darkbrotherhood gauntlet_l
+  darkbrotherhood gauntlet_r
+  darkbrotherhood greaves
+  darkbrotherhood helm
+  darkbrotherhood pauldron_l
+  darkbrotherhood pauldron_r
+  Не определено: material, craftable.
+
+6) Royal Guard / Королевская стража (Medium)
+  helsethguard_boots
+  helsethguard_cuirass
+  helsethguard_gauntlet_left
+  helsethguard_gauntlet_right
+  helsethguard_greaves
+  helsethguard_helmet
+  helsethguard_pauldron_left
+  helsethguard_pauldron_right
+  Не определено: material, craftable.
+
+7) Her Hand / Рука Альмалексии (Heavy)
+  В Tribunal существуют две параллельные семьи записей с теми же видимыми частями:
+  indoril_almalexia_boots / indoril_mh_guard_boots
+  indoril_almalexia_cuirass / indoril_mh_guard_cuirass
+  indoril_almalexia_gauntlet_l / indoril_mh_guard_gauntlet_l
+  indoril_almalexia_gauntlet_r / indoril_mh_guard_gauntlet_r
+  indoril_almalexia_greaves / indoril_mh_guard_greaves
+  indoril_almalexia_helmet / indoril_mh_guard_helmet
+  indoril_almalexia_pauldron_l / indoril_mh_guard_pauldron_l
+  indoril_almalexia_pauldron_r / indoril_mh_guard_pauldron_r
+  indoril_almalexia_shield / indoril_mh_guard_shield
+  Не определено: material, craftable.
+
+=== BLOODMOON ===
+
+8) Bear Armor / Медвежья броня (Medium)
+  bm bear boots
+  bm bear cuirass
+  bm bear greaves
+  bm bear helmet
+  bm bear left gauntlet
+  bm bear left pauldron
+  bm bear right gauntlet
+  bm bear right pauldron
+  bm bear shield
+  Особые варианты шлема (не базовые рецепты без отдельного решения):
+  bm bear helmet eddard
+  bm bear helmet_ber
+  Не определено: material, craftable.
+
+9) Wolf Armor / Волчья броня (Light)
+  bm wolf boots
+  bm wolf cuirass
+  bm wolf greaves
+  bm wolf helmet
+  bm wolf left gauntlet
+  bm wolf left pauldron
+  bm wolf right gauntlet
+  bm wolf right pauldron
+  bm wolf shield
+  Особый вариант шлема:
+  bm wolf helmet_heartfang
+  Не определено: material, craftable.
+
+10) Snow Bear / Броня из снежного медведя (Medium)
+  bm_bear_boots_snow
+  bm_bear_cuirass_snow
+  bm_bear_greaves_snow
+  bm_bear_helmet_snow
+  bm_bear_left_gauntlet_snow
+  bm_bear_left_pauldron_snow
+  bm_bear_right_gauntlet_snow
+  bm_bear_right_pauldron_snow
+  В ванильном Bloodmoon отдельного Snow Bear shield нет.
+  Не определено: material, craftable.
+
+11) Snow Wolf / Броня из снежного волка (Light)
+  bm_wolf_boots_snow
+  bm_wolf_cuirass_snow
+  bm_wolf_greaves_snow
+  bm_wolf_helmet_snow
+  bm_wolf_left_gauntlet_snow
+  bm_wolf_left_pauldron_snow
+  bm_wolf_right_gauntlet_snow
+  bm_wolf_right_pauldron_snow
+  В ванильном Bloodmoon отдельного Snow Wolf shield нет.
+  Не определено: material, craftable.
+
+=== НЕПОЛНЫЕ СЕМЕЙСТВА / ОДИНОЧНЫЕ ОБЫЧНЫЕ ЧАСТИ ===
+Эти предметы тоже пока не имеют финальной Smithing policy, но не образуют полноценного стандартного комплекта:
+- cloth bracer left / cloth bracer right
+- left leather bracer / right leather bracer / heavy_leather_boots
+- fur_colovian_helm (+ красный/белый варианты Bloodmoon)
+- cephalopod_helm, mole_crab_helm и другие Telvanni creature-helms
+- velothian_helm + несколько velothian/veloth shields
+- morag_tong_helm
+- goblin_shield (Tribunal)
+- slave_bracer_left / slave_bracer_right
+
+Отдельно не включены артефакты, уникальные именные доспехи, Bound Armor и квестовые/зачарованные вариации.

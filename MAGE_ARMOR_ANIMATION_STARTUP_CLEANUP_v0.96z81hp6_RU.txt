@@ -1,0 +1,9 @@
+Morrowind Requiem v0.96z81hp6 — Mage Armor animation + startup cleanup
+
+- Mage Armor I/II/III теперь используют тот же Requiem prepared-cast animation authority, что и заклинания Колдовства (quickbuff upper-body profile).
+- Release прямой: после достижения READY эффект применяется без второго native/OSSC cast animation.
+- Mage Armor одного семейства заменяет предыдущий ранг/перекаст, поэтому AR и 50% Less Physical Damage не стакаются сами с собой.
+- Отключен старый startup Conjuration fixture, выдававший весь набор заклинаний Колдовства.
+- Отключен NPC magic fixture, создававший/телепортировавший Фаргота и заставлявший его призывать скампа.
+- Conjuration testBootstrap и magicCasting.npc.testBootstrap также выключены в balance_config.
+- Для текущего теста оставлен отдельный чистый Alteration bootstrap: Alteration 100 + три Mage Armor + тестовые perk points.

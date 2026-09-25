@@ -1,0 +1,20 @@
+Morrowind Requiem v0.96z81gw — Actor Tags activation test
+
+Временная DEBUG-проверка системы тегов.
+
+Как тестировать:
+1. Подойдите к NPC или существу.
+2. Активируйте его обычной клавишей Activate.
+3. На экране появится строка [Requiem Tags] с Record ID и итоговыми тегами.
+4. Та же строка пишется в openmw.log как [Requiem:ActorTags:TEST].
+
+Минимальный набор для проверки:
+- Ash Vampire: должен иметь ashcreature; НЕ должен иметь vampire или undead.
+- Обычный NPC-вампир: должен иметь npc, humanoid, vampire, undead (+ race/mer/human/beastfolk).
+- Golden Saint: creature, daedra, humanoid, aureal.
+- Dremora: creature, daedra, humanoid, dremora.
+- Dwemer Centurion: creature, construct, dwemerconstruct.
+- Обычное животное (guar/kagouti): creature, animal.
+- Призванное Requiem существо: дополнительно summoned.
+
+Это диагностическая сборка: вывод тегов при активации будет удалён после проверки.

@@ -1,0 +1,17 @@
+Morrowind Requiem v0.96z81ds — Reflect Channel prototype
+
+Тест:
+1. Стартовый PLAYER-скрипт автоматически выдаёт и выбирает «Отражение [ТЕСТ]».
+2. Перейти в стойку магии.
+3. Удерживать обычную кнопку Cast/Use.
+4. Через ~1 секунду debug-сборка сама запускает тестовый огненный projectile спереди в игрока.
+5. Пока канал удерживается, исходный projectile должен быть подавлен 100% Spell Absorption guard, а его копия — улететь из игрока по направлению центра камеры.
+
+Ограничения прототипа:
+- AoE intentionally unsupported; такие снаряды логируются как SKIP.
+- Для ванильных OpenMW projectile suppression используется временный Spell Absorption 100%; это workaround до появления прямого cancel native impact.
+- SFP projectiles дополнительно veto'ятся через addTargetFilter, если интерфейс доступен.
+- Если OpenMW SpellCastInfo для vanilla projectile не удастся автоматически распознать, лог один раз выведет VANILLA SpellCastInfo UNKNOWN со всеми доступными полями.
+- Magicka drain: 8/сек, настраивается в balance_config.reflectChannel.
+
+Логи: [Requiem:ReflectChannel] и [Requiem:ReflectChannelTest].

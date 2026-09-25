@@ -1,0 +1,23 @@
+Morrowind Requiem v0.96z81bk — Sun's Dusk Food Authority / Tooltip Footer
+
+Изменения относительно v0.96z81bj:
+
+1. Requiem Food-классификация стала единственным источником истины для Hunger от INGR.
+   - Если ingredientDb.isFood(recordId) == false, Sun's Dusk больше не считает этот INGR едой.
+   - Исправлен также встроенный fallback Sun's Dusk, который иначе давал произвольному INGR небольшое насыщение.
+
+2. Не-еда Requiem больше не получает food-tooltip Sun's Dusk.
+   - Нет Restores X hunger.
+   - Нет Toxic / Raw Meat / Green Pact Safe.
+   - Нет Can be used as ... for cooking.
+   - Удаляется и пустой survival-разделитель, если tooltip уже был построен до активации compat.
+
+3. Для Requiem Food от Sun's Dusk оставлен только Hunger-value.
+   - Restores X hunger остаётся в нижнем survival-блоке под горизонтальной чертой.
+   - Thirst/Tiredness/Warmth, Toxic, Green Pact и cooking-class от Sun's Dusk для еды подавлены.
+
+4. Метка «Сырое мясо» определяется только food_effects_data Requiem.
+   При активном Sun's Dusk она отображается красным в том же нижнем блоке под чертой.
+
+5. Все изменения Sun's Dusk по-прежнему полностью условные:
+   без I.SunsDusk compat остаётся пассивным и standalone-поведение Requiem не меняется.

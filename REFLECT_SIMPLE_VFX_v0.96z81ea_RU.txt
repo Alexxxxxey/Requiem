@@ -1,0 +1,14 @@
+Morrowind Requiem v0.96z81ea — простой VFX поддерживаемого Reflect
+
+Что добавлено:
+1. Пока Reflect поддерживается, на обеих руках циклически проигрываются частицы ванильного magic effect Reflect.
+2. Если запись Reflect недоступна, используются визуальные данные Spell Absorption, затем Mark.
+3. При каждом реально успешном отражении запускается короткий дополнительный burst на обеих руках.
+4. Если у ванильного Reflect есть usable hitStatic/castStatic, дополнительно вызывается одноразовый world VFX в точке столкновения снаряда.
+5. Новых meshes/textures в этой версии нет.
+
+Что смотреть в логе:
+[Requiem:ReflectChannel] VFX START | effect=reflect | particle=...
+[Requiem:ReflectChannel] VFX PULSE | effect=reflect | static=... | model=... | world=...
+
+Это первый визуальный прототип. Его задача — понять, нравится ли сам ванильный Mysticism/Reflect visual language перед созданием более сложного барьера.

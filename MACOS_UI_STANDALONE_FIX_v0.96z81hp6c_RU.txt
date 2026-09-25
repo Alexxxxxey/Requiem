@@ -1,0 +1,9 @@
+Morrowind Requiem v0.96z81hp6c — standalone OpenMW UI compatibility
+
+- Removed Requiem's bundled mygui/openmw_windows.skin.xml. It was derived from an Interface Reimagined setup and referenced resources that are not present in clean OpenMW, including MW_Caption_Pin_B and multiple custom border skins.
+- Dialogue layout no longer requires Interface Reimagined-only skins.
+- MW_Window_Transparent_Lower_Caption -> stock MW_Window.
+- MW_Box_Fade -> stock MW_Box.
+- MW_VScroll_Thin -> stock MW_VScroll.
+- Requiem dialogue layout, hidden disposition widgets, clipped persuasion row, topic list and Goodbye button remain.
+- Interface Reimagined remains optional: when installed it may restyle the stock skin names normally, but Requiem no longer requires it to boot.

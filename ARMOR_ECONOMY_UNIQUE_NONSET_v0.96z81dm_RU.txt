@@ -1,0 +1,31 @@
+Morrowind Requiem v0.96z81dm — вес и RequiemValue всей поддерживаемой брони
+
+Принцип:
+- подтвержденные ранее цены стандартных комплектов не изменены;
+- прочность/condition ничего не меняет;
+- обычные некомплектные семейства получают эквивалент цены/массы полного комплекта и затем обычное распределение по слотам;
+- артефакты и явно необычные одиночные вещи имеют прямые weight/value overrides;
+- щиты теперь получают и цену, и логический вес (buckler 12%, shield 20%, tower 28% от массы семейства);
+- зачарованные варианты с явным modelMatchBase наследуют вес/цену базовой вещи, если для них нет собственного artifact override.
+
+Ключевые артефакты (цена / вес конкретной вещи):
+- Boots of the Apostle: 2500 / 2.0
+- Ten Pace Boots: 3500 / 2.0
+- Savior's Hide: 6000 / 7.0
+- Boots of Blinding Speed: 3000 / 1.0
+- Conoon Chodala's Boots: 750 / 1.5
+- Ebony Mail: 12000 / 20.0
+- Dragonbone Cuirass: 10000 / 20.0
+- Lord's Mail: 12000 / 19.0
+- Fists of Randagulf: 4500 / 3.0 каждая
+- Wraithguard: 15000 / 4.0
+- Helm of Oreyn Bearclaw: 6000 / 6.0
+- Masque of Clavicus Vile: 8000 / 9.0
+- Auriel's Shield: 8000 / 18.0
+- Eleidon's Ward: 10000 / 16.5
+- Spell Breaker: 7500 / 17.5
+- Bloodworm Helm: 2500 / 5.0
+- Azura's Servant: 10000 / 18.0
+- Saint's Shield: 5000 / 15.0
+
+Некомплектные обычные семейства представлены в balance_config.lua -> economy.armorSpecialEconomy.

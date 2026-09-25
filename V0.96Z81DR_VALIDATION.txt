@@ -1,0 +1,13 @@
+Requiem v0.96z81dr static validation
+
+- dedicated module: scripts/Requiem/equipment_weapon_unique_balance.lua
+- final resolver overlay: equipment_stats.lua after ordinary weapon economy
+- scope: formal artifact weapons + sourceGroup=base named unique IDs
+- external OAAB/Tamriel Data uniques: excluded from automatic scope
+- technical physical-material records with materialState=not_required: skipped
+- damage: construction/material baseline plus unique/artifact quality multiplier
+- ammo/thrown raw damage remains owned by existing ranged/ammo balance
+- logical weight and RequiemValue: normalized through current weapon economy ladder
+- all tuning numbers centralized in balance_config.lua -> economy.weaponUniqueBalance
+- durability/condition remains irrelevant to value and physical damage
+- runtime confirmation tag: [Requiem:UniqueWeaponTest]

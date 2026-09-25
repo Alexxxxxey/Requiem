@@ -1,0 +1,33 @@
+Morrowind Requiem v0.96z81dk — UNIQUE / NON-SET ARMOR BALANCE
+
+Число «эквивалентный AR» использует ту же шкалу, что целевой AR полного стандартного комплекта без щита. Фактический вклад одиночной вещи дополнительно умножается на вес её слота.
+
+Ключевые артефакты:
+- Кираса из шкуры Спасителя: class=light, equivalentTarget=150, вклад слота=50.0 AR (~25.0% физ. снижения до cap/AP).
+- Ботинки Апостола: class=light, equivalentTarget=130, вклад слота=14.4 AR (~7.2% физ. снижения до cap/AP).
+- Ботинки легкой походки: class=light, equivalentTarget=130, вклад слота=14.4 AR (~7.2% физ. снижения до cap/AP).
+- Сапоги ослепляющей скорости: class=light, equivalentTarget=60, вклад слота=6.7 AR (~3.3% физ. снижения до cap/AP).
+- Ботинки Конун Чодала: class=light, equivalentTarget=100, вклад слота=11.1 AR (~5.6% физ. снижения до cap/AP).
+- Эбонитовая кольчуга: class=medium, equivalentTarget=200, вклад слота=66.7 AR (~33.3% физ. снижения до cap/AP).
+- Кираса кости Дракона: class=heavy, equivalentTarget=300, вклад слота=100.0 AR (~50.0% физ. снижения до cap/AP).
+- Кольчуга Повелителя: class=heavy, equivalentTarget=300, вклад слота=100.0 AR (~50.0% физ. снижения до cap/AP).
+- Кулаки Рандагульфа: class=heavy, equivalentTarget=270, вклад слота=15.0 AR (~7.5% физ. снижения до cap/AP).
+- Призрачный страж: class=heavy, equivalentTarget=240, вклад слота=13.3 AR (~6.7% физ. снижения до cap/AP).
+- Шлем Орейна Медвежьего Когтя: class=heavy, equivalentTarget=270, вклад слота=30.0 AR (~15.0% физ. снижения до cap/AP).
+- Маска Клавикуса Вайла: class=heavy, equivalentTarget=240, вклад слота=26.7 AR (~13.3% физ. снижения до cap/AP).
+- Щит Ауриэля: class=heavy, equivalentTarget=150, вклад слота=16.7 AR (~8.3% физ. снижения до cap/AP).
+- Символ Элеидона: class=heavy, equivalentTarget=300, вклад слота=33.3 AR (~16.7% физ. снижения до cap/AP).
+- Разрушитель заклятий: class=heavy, equivalentTarget=210, вклад слота=23.3 AR (~11.7% физ. снижения до cap/AP).
+- Шлем Дождевого Червя: class=heavy, equivalentTarget=115, вклад слота=12.8 AR (~6.4% физ. снижения до cap/AP).
+- Слуга Азуры: class=heavy, equivalentTarget=240, вклад слота=26.7 AR (~13.3% физ. снижения до cap/AP).
+- Щит Святого: class=heavy, equivalentTarget=150, вклад слота=16.7 AR (~8.3% физ. снижения до cap/AP).
+
+Прочие группы:
+- Imperial Steel 110 Heavy; Imperial Chain 85 Medium; Studded 65 Light; Newtscale 70 Light; Imperial Silver 120 Heavy; Dragonscale 100 Medium; Templar 120 Heavy.
+- Trollbone 115 Heavy; Nordic Iron 105 Heavy; Nordic Ringmail 85 Medium.
+- Basic Leather / Colovian Fur 60 Light; Telvanni Mole Crab 65 Light; Telvanni Cephalopod 70 Light.
+- Velothian variants follow their actual construction: Chitin 70 Light, Steel-looking 75 Light, Netch tower shield 60 Light.
+- Goblin shield 75 Light; Slave bracers 50 Heavy; Duke Guard cuirass 120 Heavy; Redoran Master helm 120 Medium; Dust Adept helm 70 Light; Gondolier helm 20 Medium; Riekling shield 60 Light.
+- Named same-model variants inherit the balanced base item through static modelMatchBase metadata; no runtime model inference is used.
+
+Coverage: 408/408 armor records from Morrowind.esm + Tribunal.esm + Bloodmoon.esm are assigned to the new AR scale; all supported manifest armor records are assigned as well.

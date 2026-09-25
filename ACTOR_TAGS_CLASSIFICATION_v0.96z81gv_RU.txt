@@ -1,0 +1,25 @@
+Morrowind Requiem v0.96z81gv — Actor Tags Classification
+=========================================================
+
+База: v0.96z81gu Actor Tags Foundation.
+
+Что добавлено:
+- Creature.TYPE теперь корректно нормализуется в runtime для creature/daedra/humanoid/undead.
+- Добавлены Morrowind-специфические независимые теги:
+  dwemerconstruct, ashcreature, corprus.
+- Добавлены точные семейства официальных существ Morrowind / Tribunal / Bloodmoon:
+  undead/ghost/spirit, daedra + dremora/atronach/aureal/mazken,
+  constructs + dwemer constructs/fabricants, animals, humanoid monsters,
+  werewolves, spriggans.
+- Beast races получают оба совместимых тега: beastfolk и beastrace.
+- Все Requiem-created summons теперь получают runtime-тег summoned через
+  RequiemActorTagsSet. Он не зависит от record id и пересекается с любыми
+  расовыми/видовыми тегами.
+- reanimated остаётся зарезервированным runtime-тегом для будущей механики
+  поднятия мёртвых; текущей reanimation-системы в Requiem ещё нет.
+- Существо, не попавшее ни в одну известную gameplay-family, получает
+  диагностический тег unclassified. Это не даёт никаких эффектов и нужно для
+  последующего аудита редких/нестандартных записей.
+
+Теги не дают бонусов, перков, иммунитетов или урона сами по себе.
+Расовые Ability и NPC perks остаются отдельными слоями.

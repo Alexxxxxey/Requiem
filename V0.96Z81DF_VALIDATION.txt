@@ -1,0 +1,27 @@
+Morrowind Requiem v0.96z81df validation
+
+Feature: consolidated developer test chest in Character Stuff Wonderland.
+
+Static source audit:
+- developer_test_chest_global.lua registered exactly once in Requiem.omwscripts
+- developerTestChest developer config centralized in balance_config.lua
+- equipment scope: Morrowind.esm + Tribunal.esm + Bloodmoon.esm, plus only equipment_set_manifest supported=true external records
+- technical VFX/service weapon records excluded
+- expected equipment targets from current catalog/manifest: 1123
+  - 686 weapon records
+  - 437 armor records
+  - source split: Morrowind 744 / Tribunal 121 / Bloodmoon 136 / Tamriel Data allowlist 69 / OAAB allowlist 53
+- food targets from current Requiem food_effects_data/cooking results: 29
+- alcohol targets from balance_config.alcohol.drinks: 9
+- ordinary potion targets from potion_catalog: 150
+- expected unique target records: 1311
+- equipment target count: 1 each
+- consumable target count: 5 each
+- chest refill is triggered only when entering Character Stuff Wonderland
+- refill is batched (40 target records/update) and only adds missing quantities
+- existing same-named Requiem Test Chest is reused instead of duplicating it
+- custom container capacity: 1,000,000
+
+Gameplay scope:
+- developer/debug convenience only; no combat/economy/material formulas changed
+- existing v0.96z81de physical material assignments retained

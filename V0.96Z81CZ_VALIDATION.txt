@@ -1,0 +1,18 @@
+Morrowind Requiem v0.96z81cz static validation
+
+Lua syntax (texluac -p): PASS (213 files)
+Recipe catalogue load/manifest gate: PASS
+recipes=427;chitin short bow=1;dreugh club=1;dreugh staff=1;
+Same-model enchanted inheritance mock: PASS
+flame	true	steel	steel shortsword;goblin	false	explicit_deny;
+
+Critical policy checks:
+- chitin short bow: craftable + upgradeable, Chitin
+- dreugh club/staff: craftable + upgradeable, Dreugh
+- short bow/long bow: no craft, leather temper, Basic perk
+- Imperial broadsword/shortsword: no craft, Steel temper
+- Imperial Netch Blade: intrinsic Netch + Steel temper override
+- silver_helm_uvenim: intrinsic Silver + Steel temper override
+- addamantium_helm / dreugh_cuirass_ttrm: temperable duplicates, no duplicate recipes
+- explicit no-temper groups: gondolier, Riekling shield, wooden staff/crook, improvised tools, Goblin, Tribunal darts, Huntsman, Riekling/Nordic pick
+- enchanted fallback: base-game only, enchanted, no mwscript, exact model+Weapon.TYPE, explicit denies win, ambiguous models rejected, never craftable
