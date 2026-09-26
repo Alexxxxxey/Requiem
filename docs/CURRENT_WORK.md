@@ -76,7 +76,10 @@ not from this list.
 
 Static audit of `762b63c` completed on 2026-09-26: see [Documentation Status](DOCUMENTATION_STATUS.md).
 Manual user review reconciled D1, I1, I2, I3, I4 and I7 at documentation/design-status level.
-I5 remains open; I6 needs implementation-path verification; I8 remains a possible smelting XP regression.
+I6 is resolved after static path verification of `a448627` and explicit user acceptance:
+Adamantium crafting/tempering requires Complex Metals (`requiem.smithing.dwemer`), not Fundamentals alone.
+I6 is `DECIDED` + `IMPLEMENTED`; runtime remains `UNTESTED` in this review.
+I5 remains open; I8 remains a possible smelting XP regression.
 Other unresolved audit items are unchanged. No gameplay fixes or new runtime tests were performed.
 
 ## Testing rule

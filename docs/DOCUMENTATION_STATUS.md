@@ -4,13 +4,15 @@
 
 Исходный аудит выполнен 2026-09-26 для состояния `762b63c`. Полностью прочитаны `AGENTS.md` и все 20 существовавших Markdown-файлов в `docs/`, включая 15 subsystem docs. Исходный код проверялся выборочно для определения implementation status и расхождений; полный code review, запуск OpenMW и тестирование gameplay не проводились. Бинарные `.omwaddon` не разбирались.
 
-После ручного review пользователя 2026-09-26 документация согласована с актуальными решениями. Эти решения имеют приоритет над устаревшими формулировками первоначальной миграции. Reconciliation изменяет только документацию: новых code-path исследований, исправлений gameplay или runtime-тестов не выполнялось.
+После ручного review пользователя 2026-09-26 документация согласована с актуальными решениями. Эти решения имеют приоритет над устаревшими формулировками первоначальной миграции. Reconciliation в `a448627` изменил только документацию: на этом этапе новых code-path исследований, исправлений gameplay или runtime-тестов не выполнялось.
+
+Затем отдельно статически прослежены crafting/tempering paths Adamantium в `a448627`. Пользователь явно принял текущую реализацию как правильную и заменил соглашение I6 на Complex Metals (`requiem.smithing.dwemer`). I6 согласован с кодом; gameplay не изменялся, runtime-тесты не проводились.
 
 Knowledge base охватывает все основные подсистемы, но пока преимущественно описывает решения и исторические checkpoints. Не везде указаны версия реализации, источник подтверждения теста и граница между принятой механикой и экспериментом. `FINAL` / `CURRENT DECISION` относятся к дизайну; наличие runtime-кода означает только статическое свидетельство реализации, а не `TESTED`.
 
 На момент исходного аудита в Git были доступны исходный импорт `d44d5fc` и четыре последующих документационных коммита, без версионных tags. Последовательность импортированных частей (`25fc1fd`, `6d330be`, `762b63c`) сама по себе не доказывает, что каждое описанное в позднем файле решение новее игрового решения из раннего файла. Комментарии с номерами версий в коде также не переопределяют канонический дизайн.
 
-После ручного review D1, I1, I2, I3, I4 и I7 закрыты на уровне документации / design status. I5 остаётся `needs review`; I6 — `NEEDS IMPLEMENTATION-PATH VERIFICATION`; I8 — подтверждённый дизайн с `POSSIBLE REGRESSION` в implementation. Статусы I9–I11 и остальных открытых вопросов не изменены. Закрытие устаревшей формулировки не означает `TESTED` или исправление игрового бага.
+После ручного review D1, I1, I2, I3, I4 и I7 закрыты на уровне документации / design status. I6 также `RESOLVED` после отдельной проверки путей и явного принятия реализации пользователем: `DECIDED` + `IMPLEMENTED`, runtime `UNTESTED`. I5 остаётся `needs review`; I8 — подтверждённый дизайн с `POSSIBLE REGRESSION` в implementation. Статусы I9–I11 и остальных открытых вопросов не изменены. Закрытие устаревшей формулировки не означает `TESTED` или исправление игрового бага.
 
 В исходной документации проверены 19 относительных Markdown-ссылок: битых ссылок нет; все 15 subsystem docs перечислены в [Project Overview](PROJECT_OVERVIEW.md). Добавлен краткий [documentation index](README.md). Упоминание архивного ZIP в описании lockpicking — историческая ссылка в тексте, а не доступный в репозитории тестовый артефакт.
 
@@ -32,7 +34,7 @@ Knowledge base охватывает все основные подсистемы
 - Stealth / NPC AI: согласованы локальный поиск и отсутствие бесконечного relay, но не описаны контракт Awareness API, текущие переходы состояний и границы владения NPC movement между adapter и search behavior.
 - Pickpocket / Lockpicking / Traps: есть рабочий checkpoint и основные правила, но не полный interaction flow и не матрица проверок сохранения состояния, UI и анимаций.
 - Economy: v0.95b обозначен стабильным, однако мало сведений о текущих pricing / haggling / restock / ownership системах; skill pricing и восстановление денег остаются `OPEN`.
-- Crafting / Items: I5 по дереву остаётся открытым; для Adamantium требуется узкая проверка полного runtime path (I6), а для smelting XP сохраняется возможная регрессия (I8). Разделение perk acquisition и recipe knowledge подтверждено (I7). Отсутствуют перенесённый перечень неизвестных materials и проверенная привязка всех policy flags к данным.
+- Crafting / Items: I5 по дереву остаётся открытым; Adamantium gate Complex Metals принят после статического прослеживания путей (I6 закрыт), а для smelting XP сохраняется возможная регрессия (I8). Разделение perk acquisition и recipe knowledge подтверждено (I7). Отсутствуют перенесённый перечень неизвестных materials и проверенная привязка всех policy flags к данным.
 - UI / Compatibility: flow, hotkey и extenders описаны; отсутствуют утверждённая таблица рас, полный перечень версий внешних API и результаты проверок macOS / Interface Reimagined.
 
 ## Needs migration / clarification
@@ -119,11 +121,17 @@ Knowledge base охватывает все основные подсистемы
 
 ### I6 — Adamantium capability gate
 
-**Design:** [Crafting](DESIGN/CRAFTING.md): отдельного Adamantium perk быть не должно. Current intended rule: Adamantium capability = Smithing Fundamentals + required high Smithing skill.
+**Design:** `DECIDED` — после проверки пользователь явно принял реализацию как правильную. Для самостоятельного crafting/tempering Adamantium требуется Complex Metals / «Сложные металлы» (`requiem.smithing.dwemer`, capability `complex_metals`); отдельного Adamantium perk нет. Прежнее соглашение Fundamentals + high Smithing skill заменено. Детали — в [Crafting](DESIGN/CRAFTING.md#adamantium--current-decision).
 
-**Current implementation evidence:** низкоуровневые mappings в [crafting_recipe_data.lua](../scripts/Requiem/crafting_recipe_data.lua#L21) и [smithing_upgrade_rules.lua](../scripts/Requiem/smithing_upgrade_rules.lua#L30) используют `complex_metals` / `requiem.smithing.dwemer`. По сообщению пользователя при ручном review, runtime diagnostics поздней реализации явно сообщали `adamantium=fundamentals+skill`. Эти диагностические данные не воспроизводились в documentation reconciliation; один data tag не доказывает фактический конечный gate.
+**Current implementation evidence:** статически прослежены обе цепочки в `a448627`, включая проверки допуска:
 
-**Status:** `NEEDS IMPLEMENTATION-PATH VERIFICATION` — намеренный gate уже определён; требуется отдельно проследить полный runtime path от data mapping до конечной проверки crafting/upgrading и сопоставить его с diagnostics. I6 не закрыт и не классифицирован как доказанная regression.
+- Crafting: [recipe data](../scripts/Requiem/crafting_recipe_data.lua#L21) назначает `complex_metals`, [catalog](../scripts/Requiem/crafting_recipe_catalog.lua#L25) сохраняет `perkKey`, [perk metadata](../scripts/Requiem/smithing_perk_common.lua#L60) связывает его с `requiem.smithing.dwemer`. В [recipeUnlocked](../scripts/Requiem/smithing_crafting_ui.lua#L135) наличие перка проверяется через `isActive` вместе с knowledge `adamantium_smithing`. [recipeStatus](../scripts/Requiem/smithing_crafting_ui.lua#L252) проверяет skill, materials и tool; skill requirements 75/80/85 получаются из [balance config](../scripts/Requiem/balance_config.lua#L1452). Compatibility gate Crafting Framework также проверяет `activeByPerk[rule.perkKey]` в [smithing_recipe_gate.lua](../scripts/Requiem/smithing_recipe_gate.lua#L55).
+- Tempering: [material mapping](../scripts/Requiem/smithing_upgrade_rules.lua#L33) и [rules.resolve](../scripts/Requiem/smithing_upgrade_rules.lua#L108) формируют `requiredPerks` с `requiem.smithing.dwemer`; подмены на Fundamentals для обычных Adamantium items нет. [statusFor](../scripts/Requiem/smithing_upgrade.lua#L360) блокирует действие без required perks, а [improve](../scripts/Requiem/smithing_upgrade.lua#L857) повторно вызывает эту проверку. Навык определяет общую quality tier по [config](../scripts/Requiem/balance_config.lua#L1191); отдельного Adamantium gate 75 здесь нет. Item policy и дополнительные artifact gates продолжают применяться.
+- [RequiemPerks.isActive](../scripts/Requiem/perk_framework_integration.lua#L4790) читает состояние именно соответствующей smithing group; Fundamentals не заменяет Complex Metals. Global handlers [craft](../scripts/Requiem/smithing_upgrade_global.lua#L510) и [temper](../scripts/Requiem/smithing_upgrade_global.lua#L315) исполняют запросы локального пути и не переназначают required perk. Платные NPC services обходят проверки перков/навыка игрока; crafting также обходит knowledge игрока.
+
+**Earlier evidence:** точная строка `adamantium=fundamentals+skill` в текущих Lua-исходниках не найдена; сообщённые ранее runtime diagnostics не воспроизводились. Правило Fundamentals сохранилось в историческом [changelog v0.95h](../CHANGELOG.txt#L3575), комментарии config и старом cleanup test, но не определяет текущие проверки допуска. Новое явное решение пользователя имеет приоритет.
+
+**Status:** `RESOLVED` — соглашение I6 приведено к принятой реализации; расхождение дизайна и кода закрыто решением пользователя. `DECIDED` + `IMPLEMENTED` по статическому прослеживанию; runtime `UNTESTED` в рамках этой проверки. Изменений кода и нового подтверждённого игрового теста нет. I5 и другие audit items этим решением не пересматриваются.
 
 ### I7 — Smithing books в текущем проходе
 
@@ -189,13 +197,13 @@ Knowledge base охватывает все основные подсистемы
 | Player channels / NPC quick release | I9 | Частично реализовано; full NPC continuous support не подтверждён. |
 | Bound enchantment mitigation / Mystic Disruption | I11 | `KNOWN ISSUE` сохраняется; закрывающего теста нет. |
 | Perk hotkey / Stats / Inventory / class / dialogue UI | UI integration files | Текущие сценарии macOS / Interface Reimagined не подтверждены; прежний тест 1 Major имеет только узкую историческую область. |
-| Crafting branches / Adamantium / smelting | I5, I6, I8 | I5 остаётся открытым; I6 требует полного path verification; I8 остаётся possible regression. Runtime tests не выполнялись. |
+| Crafting branches / Adamantium / smelting | I5, I6, I8 | I5 остаётся открытым; I6 закрыт после статического прослеживания и принятия реализации пользователем, runtime `UNTESTED`; I8 остаётся possible regression. Runtime tests не выполнялись. |
 | Smithing perk / recipe gates | I7 | Разделение gates подтверждено, вопрос документации закрыт; нового runtime test result нет. |
 | OOC regen / WIL MR / raw armor skill | I1–I3 | Design acceptance подтверждён ручным review; I2 — `FINAL` + `IMPLEMENTED`. Закрытие статусов не даёт `TESTED`. |
 
 ## Open design questions
 
-Только сохраняющиеся вопросы из канонической документации. D1 и дизайн I1–I4/I7 уточнены ручным review; I6 требует проверки implementation path, а не нового выбора gameplay gate.
+Только сохраняющиеся вопросы из канонической документации. D1 и дизайн I1–I4/I7 уточнены ручным review; I6 закрыт после проверки implementation paths и явного принятия пользователем gate Complex Metals.
 
 - [Attributes](DESIGN/ATTRIBUTES.md): Personality → trade/speechcraft и Luck → thieving остаются `DEFERRED`.
 - [Magic](DESIGN/MAGIC.md): формула spell amplification, взаимодействие со стоимостью, школами, perks, NPC и channelled spells; окончательная формула Mage Armor scaling не дополняется догадками.
@@ -223,7 +231,7 @@ Knowledge base охватывает все основные подсистемы
 | [Stealth](DESIGN/STEALTH.md) | PARTIAL | Направление ясно; state/API details и tests неполны. |
 | [Pickpocket/Lockpicking/Traps](DESIGN/PICKPOCKET_AND_LOCKPICKING.md) | PARTIAL | Есть checkpoint и правила; не полный flow/test record. |
 | [Economy](DESIGN/ECONOMY.md) | PARTIAL | Stable checkpoint указан; pricing/restock design требует переноса и уточнения. |
-| [Crafting](DESIGN/CRAFTING.md) | NEEDS REVIEW | I5 открыт; I6 требует path verification; I8 — possible regression. I7 закрыт; special hammer identity не привязана к record ID. |
+| [Crafting](DESIGN/CRAFTING.md) | NEEDS REVIEW | I5 открыт; I6 и I7 закрыты на уровне соглашений; I8 — possible regression. Runtime test evidence неполон; special hammer identity не привязана к record ID. |
 | [Items](DESIGN/ITEMS.md) | PARTIAL | Sources/material policy ясны; unresolved material list и актуальный audit snapshot отсутствуют. |
 | [UI](DESIGN/UI.md) | PARTIAL | Configurable class baseline подтверждён (I4); не хватает race table и compatibility results. |
 | [NPC AI](DESIGN/NPC_AI.md) | PARTIAL | Общие ограничения есть; частичный casting runtime и awareness API не описаны полно. |

@@ -109,15 +109,25 @@ Medium Armor и Heavy Armor crafting branches
 
 Отдельного Adamantium perk быть не должно.
 
-Current intended rule:
+По решению пользователя после проверки I6 текущая реализация принята как правильная.
+Для самостоятельного crafting и tempering Adamantium требуется perk
+«Сложные металлы» / Complex Metals: `requiem.smithing.dwemer`, capability key `complex_metals`.
+Прежнее правило Fundamentals + high Smithing skill заменено этим решением;
+одних Smithing Fundamentals даже при высоком навыке недостаточно.
 
-Adamantium capability = Smithing Fundamentals + required high Smithing skill.
+Crafting дополнительно требует recipe knowledge `adamantium_smithing`
+и базовый Smithing / Armorer 75 / 80 / 85 для simple / normal / complex recipes.
+Значения берутся из централизованного balance config.
 
-Implementation status: `NEEDS IMPLEMENTATION-PATH VERIFICATION`.
-Низкоуровневые mappings `complex_metals` / `requiem.smithing.dwemer`
-нельзя считать доказательством фактического конечного gate.
-По ручному review пользователя, runtime diagnostics поздней реализации
-сообщали `adamantium=fundamentals+skill`; полный runtime path требует отдельной проверки.
+Tempering использует общие ступени качества по базовому Armorer;
+отдельного Adamantium skill gate 75 в этом пути нет.
+Остальные item policy, tool/material requirements и дополнительные artifact gates сохраняются.
+Платные NPC services обходят требования к перкам и навыку игрока;
+при crafting также обходят требования к recipe knowledge игрока.
+
+Design status: `DECIDED`. Implementation status: `IMPLEMENTED` — обе цепочки
+статически прослежены до проверок допуска в коде `a448627`.
+Runtime test status: `UNTESTED` в рамках этой проверки; нового игрового теста не проводилось.
 См. [audit item I6](../DOCUMENTATION_STATUS.md#i6--adamantium-capability-gate).
 
 ## Smithing books — FINAL
