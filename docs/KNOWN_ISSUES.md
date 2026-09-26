@@ -2,7 +2,9 @@
 
 Здесь собраны известные проблемы (`KNOWN ISSUE`) и пункты, требующие проверки или уточнения дизайна.
 Непроверенные изменения сохраняют статус `UNTESTED`.
-Не помечать их `RESOLVED` без подтверждённого теста.
+Не помечать gameplay-проблемы `RESOLVED` без подтверждённого теста.
+Устаревшие формулировки документации могут быть закрыты по явному решению пользователя;
+это не присваивает реализации статус `TESTED`.
 
 ## Conjuration
 
@@ -35,5 +37,8 @@
 
 ## Documentation / implementation review
 
-- [Documentation Status](DOCUMENTATION_STATUS.md) фиксирует неуточнённую область действия правила Intelligence и расхождения дизайна с кодом, включая OOC regen, WIL MR, armor skill, class defaults и crafting.
-- Это результаты статического аудита; исходные gameplay issues не исправлены и не помечены `RESOLVED`.
+- В [Documentation Status](DOCUMENTATION_STATUS.md) D1, I1, I2, I3, I4 и I7 закрыты на уровне документации / design status после ручного review пользователя. Это не подтверждение новых runtime-тестов.
+- I5 (Medium/Heavy crafting branches) остаётся открытым без изменения решения.
+- I6 (Adamantium) — `NEEDS IMPLEMENTATION-PATH VERIFICATION`: намеренный gate — Fundamentals + required high Smithing skill; низкоуровневые data tags не доказывают конечное поведение runtime.
+- I8 (smelting XP) — `POSSIBLE REGRESSION / needs runtime or code-path fix`. Дизайн `FINAL`: smelting не даёт Smithing XP; найденный путь `awardXp` не исправлен этой документационной задачей.
+- Остальные unresolved audit items и gameplay issues сохранены без изменений.

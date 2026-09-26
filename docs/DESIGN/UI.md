@@ -15,14 +15,13 @@ Requiem имеет собственные UI extensions
 
 Gameplay class profile определяется custom system.
 
-Основной custom class setup:
+Custom class setup — CURRENT BASELINE:
 
 - 3 Major skills;
-- 3 Minor skills.
+- 1 Minor skill.
 
-Количество Major/Minor skills должно быть настраиваемым
-через соответствующие developer/settings mechanisms,
-если система это поддерживает.
+Количество Major/Minor skills configurable через соответствующие developer/settings mechanisms.
+Прежние 3 Major + 3 Minor не являются обязательным canonical setup.
 
 В тестах вариант с 1 Major skill также работал.
 

@@ -17,11 +17,14 @@ Skyrim Requiem используется как источник идей и ор
 
 ## Intelligence — FINAL
 
-Intelligence влияет только на Spell Cost Reduction.
+В обычном gameplay scaling Intelligence влияет только на Spell Cost Reduction.
+
+При создании персонажа Intelligence может участвовать в расчёте стартовой Max Magicka.
+После создания персонажа Intelligence не увеличивает Max Magicka.
 
 Он НЕ влияет на:
 
-- Max Magicka;
+- Max Magicka после создания персонажа;
 - spell magnitude;
 - spell damage;
 - cast chance;
@@ -30,20 +33,22 @@ Intelligence влияет только на Spell Cost Reduction.
 
 Основное описание находится в ATTRIBUTES.md.
 
-## Willpower — current FINAL design
+## Willpower — FINAL
 
-Основная функция Willpower — Magicka regeneration.
+Willpower влияет на Magicka regeneration и увеличивает Magic Resistance.
 
 Основное описание и формулы находятся в ATTRIBUTES.md.
 
-Out-of-combat ×2 regen не используется.
+Вне боя Magicka и Stamina восстанавливаются в 2 раза быстрее.
+Текущий `outOfCombatMultiplier = 2.0` является намеренным поведением (`FINAL`).
 
 NPC могут иметь более высокий magicka regeneration, чем игрок.
 
-PLANNED:
-Willpower в будущем также предполагается использовать для Magic Resistance.
+Magic Resistance от Willpower рассчитывается Requiem derived attribute system
+и применяется как обычный Resist Magicka.
 
-Не считать это реализованным автоматически.
+Design decision: `FINAL`. Implementation status: `IMPLEMENTED`.
+Статус `TESTED` автоматически не присваивается; требуется отдельное подтверждение теста.
 
 ## Mage Armor — FINAL first balance version
 

@@ -89,11 +89,14 @@ Inventory weight не участвует в movement penalty.
 
 ## Intelligence — FINAL
 
-Intelligence влияет ТОЛЬКО на Spell Cost Reduction.
+В обычном gameplay scaling Intelligence влияет ТОЛЬКО на Spell Cost Reduction.
+
+При создании персонажа Intelligence может участвовать в расчёте стартовой Max Magicka.
+После создания персонажа Intelligence не увеличивает Max Magicka.
 
 Intelligence НЕ влияет на:
 
-- Max Magicka;
+- Max Magicka после создания персонажа;
 - spell magnitude;
 - spell damage;
 - cast chance;
@@ -108,9 +111,9 @@ Intelligence НЕ влияет на:
 
 ---
 
-## Willpower — FINAL for current design
+## Willpower — FINAL
 
-Willpower отвечает прежде всего за Magicka regeneration.
+Willpower отвечает за Magicka regeneration и увеличивает Magic Resistance.
 
 Planning equivalence:
 
@@ -129,17 +132,17 @@ Magicka-equivalent = 6 × Willpower − 80
 Целевой endgame combat regen:
 примерно 4–5% с топовым снаряжением.
 
-Out-of-combat ×2 regen НЕ используется.
-
-Отдельный OOC detector не требуется.
+Вне боя Magicka и Stamina восстанавливаются в 2 раза быстрее.
+Текущий `outOfCombatMultiplier = 2.0` является намеренным поведением (`FINAL`).
 
 NPC не обязаны иметь ту же нормализацию Willpower, что игрок:
 NPC могут иметь более высокий magicka regeneration.
 
-Future / planned:
-Willpower также предполагается использовать для Magic Resistance по аналогии с идеями Skyrim Requiem.
+Magic Resistance рассчитывается Requiem derived attribute system
+и применяется как обычный Resist Magicka.
 
-Это ещё не следует считать реализованным, если код этого не делает.
+Design decision: `FINAL`. Implementation status: `IMPLEMENTED`.
+Не считать эту реализацию `TESTED` без отдельного подтверждения теста.
 
 ---
 

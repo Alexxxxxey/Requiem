@@ -2,21 +2,23 @@
 
 ## Overall status
 
-Аудит выполнен 2026-09-26 для состояния `762b63c`. Полностью прочитаны `AGENTS.md` и все 20 существовавших Markdown-файлов в `docs/`, включая 15 subsystem docs. Исходный код проверялся выборочно для определения implementation status и расхождений; полный code review, запуск OpenMW и тестирование gameplay не проводились. Бинарные `.omwaddon` не разбирались.
+Исходный аудит выполнен 2026-09-26 для состояния `762b63c`. Полностью прочитаны `AGENTS.md` и все 20 существовавших Markdown-файлов в `docs/`, включая 15 subsystem docs. Исходный код проверялся выборочно для определения implementation status и расхождений; полный code review, запуск OpenMW и тестирование gameplay не проводились. Бинарные `.omwaddon` не разбирались.
+
+После ручного review пользователя 2026-09-26 документация согласована с актуальными решениями. Эти решения имеют приоритет над устаревшими формулировками первоначальной миграции. Reconciliation изменяет только документацию: новых code-path исследований, исправлений gameplay или runtime-тестов не выполнялось.
 
 Knowledge base охватывает все основные подсистемы, но пока преимущественно описывает решения и исторические checkpoints. Не везде указаны версия реализации, источник подтверждения теста и граница между принятой механикой и экспериментом. `FINAL` / `CURRENT DECISION` относятся к дизайну; наличие runtime-кода означает только статическое свидетельство реализации, а не `TESTED`.
 
-В Git доступны исходный импорт `d44d5fc` и четыре последующих документационных коммита. Версионных tags нет. Последовательность импортированных частей (`25fc1fd`, `6d330be`, `762b63c`) сама по себе не доказывает, что каждое описанное в позднем файле решение новее игрового решения из раннего файла. Комментарии с номерами версий в коде также не переопределяют канонический дизайн.
+На момент исходного аудита в Git были доступны исходный импорт `d44d5fc` и четыре последующих документационных коммита, без версионных tags. Последовательность импортированных частей (`25fc1fd`, `6d330be`, `762b63c`) сама по себе не доказывает, что каждое описанное в позднем файле решение новее игрового решения из раннего файла. Комментарии с номерами версий в коде также не переопределяют канонический дизайн.
 
-Прямых взаимоисключающих решений между документами не найдено. Сохраняется одна неоднозначность области действия правила Intelligence (D1), восемь расхождений design / implementation (I1–I8) и три области с неполным отражением implementation status (I9–I11). Ни один из этих пунктов не закрыт этим аудитом.
+После ручного review D1, I1, I2, I3, I4 и I7 закрыты на уровне документации / design status. I5 остаётся `needs review`; I6 — `NEEDS IMPLEMENTATION-PATH VERIFICATION`; I8 — подтверждённый дизайн с `POSSIBLE REGRESSION` в implementation. Статусы I9–I11 и остальных открытых вопросов не изменены. Закрытие устаревшей формулировки не означает `TESTED` или исправление игрового бага.
 
 В исходной документации проверены 19 относительных Markdown-ссылок: битых ссылок нет; все 15 subsystem docs перечислены в [Project Overview](PROJECT_OVERVIEW.md). Добавлен краткий [documentation index](README.md). Упоминание архивного ZIP в описании lockpicking — историческая ссылка в тексте, а не доступный в репозитории тестовый артефакт.
 
 ## Well documented
 
 - [Food / Alcohol](DESIGN/FOOD_AND_ALCOHOL.md): разделение систем, замена эффектов внутри категории, общий Alcohol Level, тяжёлая стадия 75+, исключение Skooma и закрытие текущего прохода описаны согласованно.
-- Основные межсистемные ограничения в [Decisions](DECISIONS.md), [Attributes](DESIGN/ATTRIBUTES.md), [Combat](DESIGN/COMBAT.md) и [Magic](DESIGN/MAGIC.md): Short Blade → Agility, остальные применимые melee weapons → Strength; характеристики не дают AP; Intelligence не усиливает spell magnitude. Уточнение для стартовой Magicka остаётся в D1.
-- Числовой land/swim baseline в [Movement](DESIGN/MOVEMENT.md): v0.47l, 0.30% / EAW с cap 20%, swimming 0.875% / EAW, worn armor вместо inventory weight. Взаимодействие с armor skill требует отдельного review по I3.
+- Основные межсистемные ограничения в [Decisions](DECISIONS.md), [Attributes](DESIGN/ATTRIBUTES.md), [Combat](DESIGN/COMBAT.md) и [Magic](DESIGN/MAGIC.md): Short Blade → Agility, остальные применимые melee weapons → Strength; характеристики не дают AP; Intelligence не усиливает spell magnitude. D1 уточнён: INT может участвовать в стартовой Magicka, но не увеличивает её после создания персонажа.
+- Числовой land/swim baseline в [Movement](DESIGN/MOVEMENT.md): v0.47l, 0.30% / EAW с cap 20%, swimming 0.875% / EAW, worn armor вместо inventory weight. I3 закрыт: raw armor skill нейтрален, scaling возможен только через явно полученный perk/effect.
 - Mage Armor I/II/III в [Magic](DESIGN/MAGIC.md): 40/80/120 AR, отдельные multiplicative 50% Less Physical Damage у III, усиление перком только AR. Незаданная окончательная формула scaling не подменена новой.
 - Equipment source policy одинакова в [Decisions](DECISIONS.md), [Items](DESIGN/ITEMS.md) и [Compatibility](DESIGN/COMPATIBILITY.md): MW / Tribunal / Bloodmoon / OAAB Data / Tamriel Data; WEP и Community Equipment Integration исключены. N'Garde 1.4.3 остаётся внешней зависимостью.
 
@@ -30,7 +32,7 @@ Knowledge base охватывает все основные подсистемы
 - Stealth / NPC AI: согласованы локальный поиск и отсутствие бесконечного relay, но не описаны контракт Awareness API, текущие переходы состояний и границы владения NPC movement между adapter и search behavior.
 - Pickpocket / Lockpicking / Traps: есть рабочий checkpoint и основные правила, но не полный interaction flow и не матрица проверок сохранения состояния, UI и анимаций.
 - Economy: v0.95b обозначен стабильным, однако мало сведений о текущих pricing / haggling / restock / ownership системах; skill pricing и восстановление денег остаются `OPEN`.
-- Crafting / Items: архитектурные правила есть, но дерево, книги и Adamantine расходятся с кодом; отсутствуют перенесённый перечень неизвестных materials и проверенная привязка всех policy flags к данным.
+- Crafting / Items: I5 по дереву остаётся открытым; для Adamantium требуется узкая проверка полного runtime path (I6), а для smelting XP сохраняется возможная регрессия (I8). Разделение perk acquisition и recipe knowledge подтверждено (I7). Отсутствуют перенесённый перечень неизвестных materials и проверенная привязка всех policy flags к данным.
 - UI / Compatibility: flow, hotkey и extenders описаны; отсутствуют утверждённая таблица рас, полный перечень версий внешних API и результаты проверок macOS / Interface Reimagined.
 
 ## Needs migration / clarification
@@ -47,19 +49,19 @@ Knowledge base охватывает все основные подсистемы
 
 ## Documentation conflicts
 
-### D1 — Intelligence и стартовая Max Magicka: область действия не уточнена
+### D1 — Intelligence и стартовая Max Magicka — RESOLVED
 
 - File A: [DECISIONS.md — Character progression](DECISIONS.md#character-progression--final).
 - File B: [ATTRIBUTES.md — Intelligence](DESIGN/ATTRIBUTES.md#intelligence--final); правило повторено в [MAGIC.md](DESIGN/MAGIC.md#intelligence--final).
-- Conflicting statements: A разрешает характеристикам влиять на стартовые H/M/S, запрещая последующий автоматический рост. B без отдельной оговорки говорит, что Intelligence влияет **только** на Spell Cost Reduction и не влияет на Max Magicka. A не уточняет, какие характеристики формируют каждый стартовый ресурс, поэтому это неоднозначность, а не доказанное логическое противоречие.
-- Likely newer decision: определить нельзя; A и B внесены одним bootstrap-коммитом `25fc1fd`, а следующий документ повторил запрет. Код не используется для выбора приоритетного дизайна.
-- Action required: подтвердить, распространяется ли запрет Intelligence → Max Magicka на создание персонажа. До этого не менять ни одно правило. В реализации стартовая Magicka использует Intelligence и затем фиксируется: [balance_config.lua](../scripts/Requiem/balance_config.lua#L2277), [leveling.lua](../scripts/Requiem/leveling.lua#L1130).
+- Resolution: Intelligence может участвовать в расчёте стартовой Max Magicka при создании персонажа. После создания персонажа Intelligence не увеличивает Max Magicka; в обычном gameplay scaling он влияет только на Spell Cost Reduction.
+- Newer decision: явное уточнение пользователя при ручном review 2026-09-26; прежняя неоднозначность первоначальной миграции устранена в A и B.
+- Status: `RESOLVED` на уровне документации. Статическое наблюдение исходного аудита согласуется с уточнением: [balance_config.lua](../scripts/Requiem/balance_config.lua#L2277), [leveling.lua](../scripts/Requiem/leveling.lua#L1130). Новый runtime-тест не проводился.
 
 ### Повторы и сочетания статусов, которые не являются противоречиями
 
 | Повторяющееся правило | Документы | Результат |
 | --- | --- | --- |
-| INT → cost only; WIL → regen / planned MR | Attributes, Magic | Смысл совпадает; `PLANNED` MR не становится `FINAL` из-за заголовка всего раздела Willpower. |
+| INT → cost после создания; WIL → regen / MR | Attributes, Magic, Decisions | Стартовая Magicka оговорена отдельно; WIL → MR — `FINAL` + `IMPLEMENTED` по ручному review, без автоматического `TESTED`. |
 | STR / AGI / Short Blade / запрет attribute AP | Decisions, Attributes, Combat | Согласованы; позднего отменяющего решения в `docs/` нет. |
 | Только worn armor для weight penalties | Decisions, Attributes, Movement | Согласованы в контексте веса. Не делают иные штрафы, например опьянение, запрещёнными. |
 | Equipment sources и исключение WEP | Decisions, Items, Compatibility | Согласованы. Material sourcing из Simply Mining в Crafting не является расширением equipment pool. |
@@ -69,43 +71,43 @@ Knowledge base охватывает все основные подсистемы
 
 Повторы сохранены: массовое удаление сократило бы контекст отдельных subsystem docs. В частности, `FINAL first balance version` Mage Armor не утверждает отсутствующую окончательную формулу scaling; `CURRENT IMPLEMENTATION BASELINE` potion catalog не утверждает непрерывную шкалу зелий. Отменённые объединение melee branches, отдельный Adamantine perk, dismantling и прежний perk menu action не представлены в документах как действующий дизайн.
 
-Смешение DESIGN / IMPLEMENTATION STATUS остаётся в формулировках вроде «Food tooltip — IMPLEMENTED direction», «Stats Window Extender уже используется», «Crafting UI поддерживает…» и общих заголовках `PLANNED` у систем с частичным runtime. Их нельзя читать как `TESTED` или автоматически заменять на `FINAL`. Статическая проверка наличия реализации приведена ниже; неоднозначные статусы исходных DESIGN-файлов не переписаны.
+Смешение DESIGN / IMPLEMENTATION STATUS остаётся в формулировках вроде «Food tooltip — IMPLEMENTED direction», «Stats Window Extender уже используется», «Crafting UI поддерживает…» и общих заголовках `PLANNED` у систем с частичным runtime. Их нельзя читать как `TESTED` или автоматически заменять на `FINAL`. Статическая проверка наличия реализации приведена ниже; остальные неоднозначные статусы вне подтверждённых ручным review решений не переписаны.
 
 ## Design / implementation discrepancies
 
-Все ссылки на код относятся к `762b63c`. Статусы `needs review`, `expected unfinished` и `possible regression` ниже — результаты статического аудита; они не означают воспроизведённый игровой баг или новое решение.
+Все ссылки на код относятся к статическому просмотру `762b63c`. Ниже отдельно указаны актуальный дизайн после ручного review и прежние implementation observations. `RESOLVED` означает закрытие вопроса документации / design status по явному решению пользователя. `needs review`, `expected unfinished`, `NEEDS IMPLEMENTATION-PATH VERIFICATION` и `POSSIBLE REGRESSION` не означают воспроизведённый игровой баг. Никакой статус в этом разделе автоматически не означает `TESTED`.
 
-### I1 — Out-of-combat Magicka regeneration
+### I1 — Out-of-combat Magicka / Stamina regeneration
 
-**Design:** [Attributes](DESIGN/ATTRIBUTES.md) и [Magic](DESIGN/MAGIC.md) прямо исключают OOC ×2 regen и необходимость отдельного OOC detector.
+**Design:** `FINAL` — вне боя Magicka и Stamina восстанавливаются в 2 раза быстрее. `outOfCombatMultiplier = 2.0` является намеренным поведением; см. [Decisions](DECISIONS.md), [Attributes](DESIGN/ATTRIBUTES.md) и [Magic](DESIGN/MAGIC.md).
 
 **Current implementation:** [resource_regen_state.lua](../scripts/Requiem/resource_regen_state.lua) выбирает combat/OOC multiplier; `resourceRegeneration.outOfCombatMultiplier=2.0` в [config](../scripts/Requiem/balance_config.lua#L4221). [magicka_regen.lua](../scripts/Requiem/magicka_regen.lua#L54) применяет этот multiplier после расчёта процентного regen; оба скрипта подключены в manifest. При этом внешний regen bonus добавляется к WIL bonus перед умножением на base rate, то есть отдельного повторного умножения attribute component предметным бонусом здесь не обнаружено.
 
-**Status:** `needs review` — явное расхождение с запретом; код и дизайн оставлены без изменений. Версия в комментарии к коду не разрешает считать запрет отменённым.
+**Status:** `RESOLVED — documentation was stale`. Актуальное поведение подтверждено ручным review пользователя; это не regression. Исправлена документация, новый runtime-тест не проводился.
 
 ### I2 — Willpower → Magic Resistance
 
-**Design:** MR от Willpower остаётся `PLANNED` в [Attributes](DESIGN/ATTRIBUTES.md) и [Magic](DESIGN/MAGIC.md).
+**Design:** `FINAL` — Willpower увеличивает Magic Resistance через обычный Resist Magicka, рассчитываемый Requiem derived attribute system. См. [Attributes](DESIGN/ATTRIBUTES.md) и [Magic](DESIGN/MAGIC.md).
 
 **Current implementation:** [derived_attributes.lua](../scripts/Requiem/derived_attributes.lua#L111) вычисляет `willpowerMagicResistancePercent`; [attribute_effects.lua](../scripts/Requiem/attribute_effects.lua#L416) применяет результат как Resist Magicka. Threshold и anchor настроены в [config](../scripts/Requiem/balance_config.lua#L2604).
 
-**Status:** `needs review` — механизм выглядит `IMPLEMENTED`, подтверждения `TESTED` и более нового канонического утверждения дизайна в `docs/` нет. `PLANNED` не повышен до `FINAL`.
+**Status:** `RESOLVED` на уровне design/status: `FINAL` + `IMPLEMENTED`, подтверждено ручным review пользователя. `TESTED` не присвоен; для него требуется отдельное подтверждение теста.
 
 ### I3 — Armor skill и Effective Armor Weight
 
-**Design:** [Movement](DESIGN/MOVEMENT.md) требует фактического игнорирования Light Armor weight при skill 100, снижения Heavy Armor penalties высоким skill и уменьшения fatigue drain skill-ом.
+**Design:** [Movement](DESIGN/MOVEMENT.md), `FINAL architecture`: само значение armor skill никогда не даёт Requiem bonus автоматически. Skill может быть только scaling input для явно полученного perk/effect; без него не уменьшаются EAW, movement penalty или fatigue penalty.
 
-**Current implementation:** [armor_weight.lua](../scripts/Requiem/armor_weight.lua#L90) возвращает `1.0` из `skillWeightMultiplier`; рабочий расчёт использует `explicitArmorWeightMultiplier` через perks. В [config](../scripts/Requiem/balance_config.lua#L2855) raw skill curves нейтрализованы. Уровень skill сам по себе не обеспечивает описанное поведение. Land/swim коэффициенты 0.30 / 20 / 0.875 при этом совпадают с документацией.
+**Current implementation:** [armor_weight.lua](../scripts/Requiem/armor_weight.lua#L90) возвращает `1.0` из `skillWeightMultiplier`; рабочий расчёт использует `explicitArmorWeightMultiplier` через perks. В [config](../scripts/Requiem/balance_config.lua#L2855) raw skill curves нейтрализованы. Это намеренное поведение. Land/swim коэффициенты 0.30 / 20 / 0.875 совпадают с документацией.
 
-**Status:** `needs review` — согласовать документированное взаимодействие skill и perks; не заменять принятое правило автоматически текущей perk-моделью.
+**Status:** `RESOLVED — documentation was stale`. Raw-skill neutralization подтверждена ручным review пользователя; утверждение об автоматическом бонусе высокого skill удалено. Новый runtime-тест не проводился.
 
 ### I4 — Class selection defaults
 
-**Design:** [UI](DESIGN/UI.md) описывает основной setup 3 Major + 3 Minor с возможностью настройки.
+**Design:** [UI](DESIGN/UI.md): количество Major / Minor skills configurable; `CURRENT BASELINE` — 3 Major + 1 Minor.
 
 **Current implementation:** [config](../scripts/Requiem/balance_config.lua#L2239) задаёт 3 Major + 1 Minor; [chargen_post_editor.lua](../scripts/Requiem/chargen_post_editor.lua#L41) и [class_profile_ui.lua](../scripts/Requiem/class_profile_ui.lua#L26) читают эти значения.
 
-**Status:** `needs review` — возможно временное тестовое значение, но документация этого не подтверждает. Упоминание теста с 1 Major не подтверждает намеренность 1 Minor.
+**Status:** `RESOLVED` — текущий configurable baseline 3 Major + 1 Minor подтверждён пользователем. Прежний setup не является обязательным каноническим значением. Это решение не является новым test confirmation.
 
 ### I5 — Medium / Heavy crafting branches
 
@@ -115,29 +117,29 @@ Knowledge base охватывает все основные подсистемы
 
 **Status:** `needs review` — текущая структура расходится с зафиксированным разделением. Новое решение об объединении из комментариев к коду не выводится.
 
-### I6 — Adamantine capability gate
+### I6 — Adamantium capability gate
 
-**Design:** [Crafting](DESIGN/CRAFTING.md): отдельный Adamantine perk удалён; нужны первый foundational perk и высокий Smithing/Armorer skill.
+**Design:** [Crafting](DESIGN/CRAFTING.md): отдельного Adamantium perk быть не должно. Current intended rule: Adamantium capability = Smithing Fundamentals + required high Smithing skill.
 
-**Current implementation:** удаление отдельного perk отражено в migration-коде, но [crafting_recipe_data.lua](../scripts/Requiem/crafting_recipe_data.lua#L21) связывает Adamantium с `complex_metals`; [smithing_upgrade_rules.lua](../scripts/Requiem/smithing_upgrade_rules.lua#L30) — с `requiem.smithing.dwemer`, нынешним Complex Metals. Высокий skill gate присутствует в данных, но capability gate не ограничен foundational perk.
+**Current implementation evidence:** низкоуровневые mappings в [crafting_recipe_data.lua](../scripts/Requiem/crafting_recipe_data.lua#L21) и [smithing_upgrade_rules.lua](../scripts/Requiem/smithing_upgrade_rules.lua#L30) используют `complex_metals` / `requiem.smithing.dwemer`. По сообщению пользователя при ручном review, runtime diagnostics поздней реализации явно сообщали `adamantium=fundamentals+skill`. Эти диагностические данные не воспроизводились в documentation reconciliation; один data tag не доказывает фактический конечный gate.
 
-**Status:** `needs review` — уточнить принятый gate; отсутствие отдельного Adamantine perk само по себе не означает соответствия всего правила.
+**Status:** `NEEDS IMPLEMENTATION-PATH VERIFICATION` — намеренный gate уже определён; требуется отдельно проследить полный runtime path от data mapping до конечной проверки crafting/upgrading и сопоставить его с diagnostics. I6 не закрыт и не классифицирован как доказанная regression.
 
 ### I7 — Smithing books в текущем проходе
 
-**Design:** [Crafting](DESIGN/CRAFTING.md) не требует обязательного чтения книг для текущего тестирования progression и откладывает knowledge-book integration.
+**Design:** [Crafting](DESIGN/CRAFTING.md), `FINAL`: кузнечные perks можно получать без обязательного чтения smithing books; книги служат knowledge gate для соответствующих recipes. Perk acquisition != recipe knowledge.
 
 **Current implementation:** [smithing_crafting_ui.lua](../scripts/Requiem/smithing_crafting_ui.lua#L140) блокирует обычные smithing recipes без `hasSmithingKnowledge`; [perk_framework_integration.lua](../scripts/Requiem/perk_framework_integration.lua#L244) проверяет сохранённый knowledge flag. `requireKnowledgeBooks=false` касается покупки perks, а не этого recipe gate. Smelting и paid NPC service имеют исключения. Автовыдача книг выключена, что соответствует второй части документированного правила.
 
-**Status:** `needs review` — разделить запрет book gate для покупки perks и для доступа к рецептам; не считать весь текущий проход bookless на основании одного config flag.
+**Status:** `RESOLVED` — perk acquisition и recipe knowledge являются отдельными gates. `hasSmithingKnowledge` для рецептов соответствует правилу; документация уточнена по ручному review пользователя. Это не новый runtime test result.
 
 ### I8 — Smelting XP
 
-**Design:** [Crafting](DESIGN/CRAFTING.md) запрещает Smithing XP от smelting.
+**Design:** `FINAL`, подтверждено ручным review: [Crafting](DESIGN/CRAFTING.md) запрещает Smithing XP от smelting. Темп роста Smithing будет балансироваться отдельно позже.
 
 **Current implementation:** [crafting_recipe_catalog.lua](../scripts/Requiem/crafting_recipe_catalog.lua#L40) включает smelting recipes в native UI. Успешный `onCraftResult` вызывает `awardXp` для любого не-service craft без проверки profession в [smithing_crafting_ui.lua](../scripts/Requiem/smithing_crafting_ui.lua#L621). `awardXp` передаёт action `crafting` в [smithing_xp.lua](../scripts/Requiem/smithing_xp.lua#L93), где рассчитывается положительный XP. Runtime-проверка не проводилась.
 
-**Status:** `possible regression` — статически найден путь начисления XP, противоречащий правилу; требует отдельной проверки в игре, не исправлен в этом аудите.
+**Status:** `POSSIBLE REGRESSION / needs runtime or code-path fix` — дизайн подтверждён, возможная implementation regression остаётся открытой. Статически найденный путь `awardXp` требует отдельной runtime-проверки или исправления code path. В этой documentation task код не исправлялся.
 
 ### I9 — Continuous / quick casting: частичная реализация
 
@@ -187,14 +189,15 @@ Knowledge base охватывает все основные подсистемы
 | Player channels / NPC quick release | I9 | Частично реализовано; full NPC continuous support не подтверждён. |
 | Bound enchantment mitigation / Mystic Disruption | I11 | `KNOWN ISSUE` сохраняется; закрывающего теста нет. |
 | Perk hotkey / Stats / Inventory / class / dialogue UI | UI integration files | Текущие сценарии macOS / Interface Reimagined не подтверждены; прежний тест 1 Major имеет только узкую историческую область. |
-| Crafting branches / knowledge / smelting / gates | I5–I8 | Нужны проверки после согласования discrepancies; текущий аудит их не выполнял. |
-| OOC regen / WIL MR / raw armor skill | I1–I3 | Пути в коде найдены; design acceptance и runtime tests не установлены. |
+| Crafting branches / Adamantium / smelting | I5, I6, I8 | I5 остаётся открытым; I6 требует полного path verification; I8 остаётся possible regression. Runtime tests не выполнялись. |
+| Smithing perk / recipe gates | I7 | Разделение gates подтверждено, вопрос документации закрыт; нового runtime test result нет. |
+| OOC regen / WIL MR / raw armor skill | I1–I3 | Design acceptance подтверждён ручным review; I2 — `FINAL` + `IMPLEMENTED`. Закрытие статусов не даёт `TESTED`. |
 
 ## Open design questions
 
-Только вопросы, уже присутствующие в канонической документации; D1 отдельно фиксирует необходимость уточнить формулировку.
+Только сохраняющиеся вопросы из канонической документации. D1 и дизайн I1–I4/I7 уточнены ручным review; I6 требует проверки implementation path, а не нового выбора gameplay gate.
 
-- [Attributes](DESIGN/ATTRIBUTES.md): Personality → trade/speechcraft и Luck → thieving остаются `DEFERRED`; Willpower → MR — `PLANNED` до отдельного решения.
+- [Attributes](DESIGN/ATTRIBUTES.md): Personality → trade/speechcraft и Luck → thieving остаются `DEFERRED`.
 - [Magic](DESIGN/MAGIC.md): формула spell amplification, взаимодействие со стоимостью, школами, perks, NPC и channelled spells; окончательная формула Mage Armor scaling не дополняется догадками.
 - [Conjuration](DESIGN/CONJURATION.md): смысл/tooltip/школа Mystic Disruption, обычные или изменённые bound base stats, duration review, дальнейший perk/spell/summon pass.
 - [Alchemy](DESIGN/ALCHEMY.md): специальные apparatus roles, непрерывная сила зелий и вклад ингредиентов в magnitude/duration, planned transformations и их data-defined ingredient costs.
@@ -202,7 +205,7 @@ Knowledge base охватывает все основные подсистемы
 - [UI](DESIGN/UI.md): predefined classes, birthsign descriptions/icons, дальнейшее расширение Stats и review disposition bar / Interface Reimagined.
 - [Pickpocket / Lockpicking / Traps](DESIGN/PICKPOCKET_AND_LOCKPICKING.md): requested tool-use animation при совместимости с OpenMW.
 - [NPC AI](DESIGN/NPC_AI.md): полноценное использование maintained/quick casting. [Stealth](DESIGN/STEALTH.md): дальнейшие lighting/surface passes. Ни один старый prototype threshold не утверждён этим аудитом.
-- [Crafting](DESIGN/CRAFTING.md): отложенные world placement / knowledge-book integration. Наличие спорного gate в коде не означает принятия нового решения.
+- [Crafting](DESIGN/CRAFTING.md): world placement книг остаётся отложенным; knowledge gate для рецептов подтверждён. I5 по разделению Medium/Heavy branches остаётся открытым без изменения решения.
 
 ## Documentation coverage
 
@@ -210,9 +213,9 @@ Knowledge base охватывает все основные подсистемы
 
 | Subsystem | Status | Основание |
 | --- | --- | --- |
-| [Attributes](DESIGN/ATTRIBUTES.md) | NEEDS REVIEW | D1, OOC и WIL MR; происхождение формул. |
+| [Attributes](DESIGN/ATTRIBUTES.md) | PARTIAL | D1/I1/I2 закрыты на уровне дизайна и документации; происхождение формул и test evidence ещё неполны. |
 | [Combat](DESIGN/COMBAT.md) | PARTIAL | Основные scaling/AP правила согласованы; полный pipeline и perk details не перенесены. |
-| [Movement](DESIGN/MOVEMENT.md) | NEEDS REVIEW | Baseline ясен; skill/perk interaction расходится с кодом. |
+| [Movement](DESIGN/MOVEMENT.md) | PARTIAL | Baseline и skill/perk architecture согласованы (I3); test evidence текущей реализации неполон. |
 | [Magic](DESIGN/MAGIC.md) | PARTIAL | Mage Armor описан; casting/amplification и статусы неполны. |
 | [Conjuration](DESIGN/CONJURATION.md) | PARTIAL | Незавершённость правильно отмечена; нужны решения по уже открытым вопросам и test evidence. |
 | [Alchemy](DESIGN/ALCHEMY.md) | PARTIAL | Gating описан; mutations/apparatus implementation и планы не разделены полностью. |
@@ -220,8 +223,8 @@ Knowledge base охватывает все основные подсистемы
 | [Stealth](DESIGN/STEALTH.md) | PARTIAL | Направление ясно; state/API details и tests неполны. |
 | [Pickpocket/Lockpicking/Traps](DESIGN/PICKPOCKET_AND_LOCKPICKING.md) | PARTIAL | Есть checkpoint и правила; не полный flow/test record. |
 | [Economy](DESIGN/ECONOMY.md) | PARTIAL | Stable checkpoint указан; pricing/restock design требует переноса и уточнения. |
-| [Crafting](DESIGN/CRAFTING.md) | NEEDS REVIEW | I5–I8; special hammer identity не привязана к record ID. |
+| [Crafting](DESIGN/CRAFTING.md) | NEEDS REVIEW | I5 открыт; I6 требует path verification; I8 — possible regression. I7 закрыт; special hammer identity не привязана к record ID. |
 | [Items](DESIGN/ITEMS.md) | PARTIAL | Sources/material policy ясны; unresolved material list и актуальный audit snapshot отсутствуют. |
-| [UI](DESIGN/UI.md) | NEEDS REVIEW | Class defaults расходятся; не хватает race table и compatibility results. |
+| [UI](DESIGN/UI.md) | PARTIAL | Configurable class baseline подтверждён (I4); не хватает race table и compatibility results. |
 | [NPC AI](DESIGN/NPC_AI.md) | PARTIAL | Общие ограничения есть; частичный casting runtime и awareness API не описаны полно. |
 | [Compatibility](DESIGN/COMPATIBILITY.md) | PARTIAL | Политика зависимостей ясна; version/API/test matrix отсутствует. |

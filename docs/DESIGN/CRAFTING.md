@@ -48,7 +48,13 @@ Dismantling не является частью текущего crafting design.
 Smelting:
 
 - не требует Armorer skill;
-- не даёт Smithing XP.
+- не даёт Smithing XP — `FINAL`.
+
+Темп роста Smithing будет балансироваться отдельно позже.
+
+Implementation status: статически найденный путь `awardXp` после smelting
+остаётся `POSSIBLE REGRESSION`; требуется runtime-проверка или отдельное исправление code path.
+См. [audit item I8](../DOCUMENTATION_STATUS.md#i8--smelting-xp).
 
 Материальные ratios и конкретные recipes должны браться
 из canonical recipe data.
@@ -99,25 +105,32 @@ Medium Armor и Heavy Armor crafting branches
 
 Держать их отдельными branches.
 
-## Adamantine — CURRENT DECISION
+## Adamantium — CURRENT DECISION
 
-Отдельный Adamantine perk был удалён.
+Отдельного Adamantium perk быть не должно.
 
-Adamantine crafting/upgrading должен требовать:
+Current intended rule:
 
-- первый соответствующий foundational perk;
-- высокий Smithing/Armorer skill.
+Adamantium capability = Smithing Fundamentals + required high Smithing skill.
 
-Не возвращать отдельный Adamantine perk без нового решения.
+Implementation status: `NEEDS IMPLEMENTATION-PATH VERIFICATION`.
+Низкоуровневые mappings `complex_metals` / `requiem.smithing.dwemer`
+нельзя считать доказательством фактического конечного gate.
+По ручному review пользователя, runtime diagnostics поздней реализации
+сообщали `adamantium=fundamentals+skill`; полный runtime path требует отдельной проверки.
+См. [audit item I6](../DOCUMENTATION_STATUS.md#i6--adamantium-capability-gate).
 
-## Smithing books — CURRENT POLICY
+## Smithing books — FINAL
 
-На текущем этапе не требовать обязательного чтения smithing books
-для тестирования crafting progression.
+Кузнечные perks можно получать без обязательного чтения smithing books.
+Smithing books используются как knowledge gate для открытия соответствующих recipes.
+
+Perk acquisition != recipe knowledge.
+Recipe `hasSmithingKnowledge` gate соответствует этому правилу.
 
 Не выдавать эти книги автоматически игроку на старте.
 
-World placement / knowledge-book integration можно вернуть отдельным проходом.
+World placement книг остаётся отдельным отложенным проходом.
 
 ## Smithing tools — CURRENT DECISION
 

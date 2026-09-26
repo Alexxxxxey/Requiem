@@ -33,13 +33,18 @@ Swimming сильнее зависит от worn armor weight.
 
 0.875% за 1 EAW.
 
-## Armor skill interaction — FINAL direction
+## Armor skill interaction — FINAL architecture
 
-Light Armor при skill 100:
-вес Light Armor должен фактически игнорироваться для соответствующей weight penalty.
+Само значение armor skill никогда не даёт Requiem bonus автоматически.
+Skill может использоваться только как scaling input для явно полученного perk/effect.
 
-Heavy Armor:
-высокий skill частично снижает effective weight / связанные penalties.
+Без соответствующего perk/effect высокий armor skill сам по себе:
+
+- не уменьшает EAW;
+- не уменьшает movement penalty;
+- не уменьшает fatigue penalty.
+
+Это правило действует и при skill 100. Текущая raw-skill neutralization является намеренной.
 
 Точные числовые коэффициенты должны оставаться в balance config.
 
@@ -47,7 +52,8 @@ Heavy Armor:
 
 Fatigue drain увеличивается с worn armor weight.
 
-Armor skill уменьшает этот drain.
+Снижение этого drain требует соответствующего perk/effect.
+Armor skill может быть scaling input такого бонуса, но сам по себе его не даёт.
 
 ## Sprint
 
