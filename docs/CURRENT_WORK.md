@@ -52,15 +52,17 @@ Do not assume every experimental v0.96 build is a stable baseline.
 
 Current or recently active development includes:
 
-- Conjuration / bound weapons;
+- Conjuration / bound weapons — IN PROGRESS;
+- magic school redesign — IN PROGRESS;
 - spell casting systems;
-- perk UI;
+- continuous / quick spell casting compatibility — PLANNED / future work;
+- perk UI — separate configurable perk menu hotkey is a current UI requirement;
 - stealth / theft / lockpicking;
 - alchemy;
 - food and alcohol;
 - magic effects and UI presentation;
 - equipment balancing;
-- macOS / Interface Reimagined compatibility.
+- macOS / Interface Reimagined UI compatibility — verification required; see KNOWN_ISSUES.md.
 
 Exact immediate task should come from the user's current instruction,
 not from this list.
