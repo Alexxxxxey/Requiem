@@ -1,0 +1,153 @@
+# Crafting and Smithing
+
+Smithing / crafting является собственной Requiem system.
+
+Crafting Framework может использоваться как compatibility/data foundation,
+но основной пользовательский crafting runtime/UI Requiem
+не обязан использовать стандартное Framework window.
+
+## Crafting UI — CURRENT DECISION
+
+Requiem использует собственный crafting UI.
+
+Preview результата должен быть виден постоянно,
+а не исчезать из-за выбора отдельных controls.
+
+UI должен явно разделять:
+
+- required ingredients/materials;
+- result;
+- tool requirements;
+- perk/skill requirements.
+
+## Crafting data
+
+Native crafting использует canonical recipe data,
+включая `crafting_recipe_data.lua` или его актуальный successor.
+
+Craft execution, material deduction и Smithing XP
+контролируются Requiem system.
+
+## Smithing skill role — FINAL direction
+
+Armorer / Smithing используется для:
+
+- crafting;
+- tempering / upgrading.
+
+Обычный repair XP не должен засчитываться как Smithing progression.
+
+## Dismantling — REMOVED
+
+Dismantling не является частью текущего crafting design.
+
+Не добавлять его обратно без отдельного решения.
+
+## Smelting — CURRENT DECISION
+
+Smelting:
+
+- не требует Armorer skill;
+- не даёт Smithing XP.
+
+Материальные ratios и конкретные recipes должны браться
+из canonical recipe data.
+
+## Material vs perk — FINAL architecture
+
+Physical material и required smithing perk —
+это разные понятия.
+
+Количество реальных materials может быть больше,
+чем количество perk branches.
+
+Не использовать material name как автоматический substitute
+для smithing perk.
+
+## Upgrade rules — FINAL architecture
+
+Item upgrade rules должны уметь хранить:
+
+- smithing.allowed;
+- requiredPerks;
+- requiredMaterials.
+
+Поддерживаются несколько required perks/materials,
+если предмет этого требует.
+
+Artifacts могут требовать больше одного perk.
+
+## Non-upgradeable items
+
+Некоторые предметы могут быть явно запрещены для upgrading/crafting.
+
+Например bound weapons:
+
+- material identity может быть Daedric;
+- bound = true;
+- smithing.allowed = false.
+
+Physical/material classification не означает автоматически,
+что предмет можно ковать или улучшать.
+
+## Perk tree structure — CURRENT DECISION
+
+Medium Armor и Heavy Armor crafting branches
+не должны быть слиты в одну огромную ветку.
+
+Ранее объединение было опробовано и отменено.
+
+Держать их отдельными branches.
+
+## Adamantine — CURRENT DECISION
+
+Отдельный Adamantine perk был удалён.
+
+Adamantine crafting/upgrading должен требовать:
+
+- первый соответствующий foundational perk;
+- высокий Smithing/Armorer skill.
+
+Не возвращать отдельный Adamantine perk без нового решения.
+
+## Smithing books — CURRENT POLICY
+
+На текущем этапе не требовать обязательного чтения smithing books
+для тестирования crafting progression.
+
+Не выдавать эти книги автоматически игроку на старте.
+
+World placement / knowledge-book integration можно вернуть отдельным проходом.
+
+## Smithing tools — CURRENT DECISION
+
+Crafting UI поддерживает selectable smithing tools.
+
+Tool является technical gate,
+а не случайным bonus/chance modifier.
+
+Принятая progression idea:
+
+- novice → 0;
+- mercenary → 25;
+- master → 50;
+- grandmaster → 75;
+
+Cyrodiil hammer:
+- universal / special case.
+
+Tool charges не должны расходоваться только из-за проверки gate.
+
+## Material sourcing
+
+По возможности использовать существующие материалы из:
+
+- vanilla;
+- Simply Mining;
+- Tamriel Data;
+- OAAB;
+
+вместо создания лишних новых material records/models.
+
+Не добавлять новый ресурс только потому,
+что можно было бы сделать отдельную модель.

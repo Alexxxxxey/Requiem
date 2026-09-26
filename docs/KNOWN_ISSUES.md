@@ -1,6 +1,7 @@
 # Known Issues
 
-Статус перечисленных проблем: `KNOWN ISSUE`.
+Здесь собраны известные проблемы (`KNOWN ISSUE`) и пункты, требующие проверки или уточнения дизайна.
+Непроверенные изменения сохраняют статус `UNTESTED`.
 Не помечать их `RESOLVED` без подтверждённого теста.
 
 ## Conjuration
@@ -13,3 +14,21 @@
 
 - Interface Reimagined compatibility необходимо проверять после изменений dialogue/UI XML/layout.
 - Некоторые UI изменения ранее приводили к тому, что Interface Reimagined переставал визуально применяться.
+
+## Alchemy
+
+- Часть potion non-stacking changes остаётся `UNTESTED`, если после них не было отдельного подтверждения.
+- Некоторые apparatus roles ещё требуют design/review.
+
+## Items
+
+- Существует остаточный список equipment items с неизвестным / неоднозначным physical material.
+- Material нельзя назначать наугад.
+
+## Stealth
+
+- Часть hearing-memory / slow-creep balance старых prototypes остаётся `UNTESTED` без отдельного подтверждения.
+
+## Crafting
+
+- Не путать debug/testing setup с final world distribution.

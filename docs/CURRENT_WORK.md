@@ -42,6 +42,9 @@ v0.47l:
 v0.95b:
 - confirmed working economy/trade checkpoint.
 
+v0.96z77a:
+- working pickpocket checkpoint; current pass closed.
+
 ## Current development branch
 
 Current development is in the v0.96... series.
@@ -55,13 +58,15 @@ Current or recently active development includes:
 - Conjuration / bound weapons — IN PROGRESS;
 - magic school redesign — IN PROGRESS;
 - spell casting systems;
-- continuous / quick spell casting compatibility — PLANNED / future work;
+- continuous / quick spell casting compatibility, including NPC usage — PLANNED / future work;
 - perk UI — separate configurable perk menu hotkey is a current UI requirement;
-- stealth / theft / lockpicking;
-- alchemy;
-- food and alcohol;
+- stealth awareness / search — IN PROGRESS;
+- lockpicking / traps;
+- canonical alchemy / potion systems exist; further design questions remain, with some changes UNTESTED;
+- food and alcohol — main current pass closed;
 - magic effects and UI presentation;
 - equipment balancing;
+- equipment physical material audit — incomplete;
 - macOS / Interface Reimagined UI compatibility — verification required; see KNOWN_ISSUES.md.
 
 Exact immediate task should come from the user's current instruction,

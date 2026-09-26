@@ -47,3 +47,28 @@ Skyrim Requiem используется как важная точка срав�
 - некоторые системы могут быть временными;
 - некоторые могут быть незавершёнными;
 - некоторые решения могут быть приняты, но ещё не реализованы.
+
+## Documentation index
+
+- [Current Work](CURRENT_WORK.md)
+- [Canonical Decisions](DECISIONS.md)
+- [Known Issues](KNOWN_ISSUES.md)
+- [Development Changelog](CHANGELOG_DEV.md)
+
+### System design
+
+- [Attributes](DESIGN/ATTRIBUTES.md)
+- [Combat](DESIGN/COMBAT.md)
+- [Movement and Armor Weight](DESIGN/MOVEMENT.md)
+- [Magic](DESIGN/MAGIC.md)
+- [Conjuration](DESIGN/CONJURATION.md)
+- [Alchemy](DESIGN/ALCHEMY.md)
+- [Food and Alcohol](DESIGN/FOOD_AND_ALCOHOL.md)
+- [Stealth](DESIGN/STEALTH.md)
+- [Pickpocket, Lockpicking and Traps](DESIGN/PICKPOCKET_AND_LOCKPICKING.md)
+- [Economy and Trading](DESIGN/ECONOMY.md)
+- [Crafting and Smithing](DESIGN/CRAFTING.md)
+- [Items and Equipment Database](DESIGN/ITEMS.md)
+- [User Interface](DESIGN/UI.md)
+- [NPC AI](DESIGN/NPC_AI.md)
+- [Compatibility and External Dependencies](DESIGN/COMPATIBILITY.md)
