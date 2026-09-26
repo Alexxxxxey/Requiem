@@ -50,6 +50,8 @@ Skyrim Requiem используется как важная точка срав�
 
 ## Documentation index
 
+- [Documentation index](README.md)
+- [Documentation status and audit](DOCUMENTATION_STATUS.md)
 - [Current Work](CURRENT_WORK.md)
 - [Canonical Decisions](DECISIONS.md)
 - [Known Issues](KNOWN_ISSUES.md)

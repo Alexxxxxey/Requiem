@@ -72,6 +72,11 @@ Current or recently active development includes:
 Exact immediate task should come from the user's current instruction,
 not from this list.
 
+## Documentation audit
+
+Static audit of `762b63c` completed on 2026-09-26: see [Documentation Status](DOCUMENTATION_STATUS.md).
+Design / implementation discrepancies remain open; no gameplay fixes or runtime tests were performed by this audit.
+
 ## Testing rule
 
 A feature is not TESTED just because it was implemented.

@@ -32,3 +32,8 @@
 ## Crafting
 
 - Не путать debug/testing setup с final world distribution.
+
+## Documentation / implementation review
+
+- [Documentation Status](DOCUMENTATION_STATUS.md) фиксирует неуточнённую область действия правила Intelligence и расхождения дизайна с кодом, включая OOC regen, WIL MR, armor skill, class defaults и crafting.
+- Это результаты статического аудита; исходные gameplay issues не исправлены и не помечены `RESOLVED`.
