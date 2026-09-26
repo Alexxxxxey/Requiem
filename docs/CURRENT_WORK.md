@@ -1,0 +1,72 @@
+# Current Work
+
+Этот файл должен оставаться коротким и отражать именно текущее состояние разработки.
+
+## Stable / important checkpoints
+
+v0.35:
+- Willpower / magicka regen base system;
+- custom level-up menu;
+- class/race starts adjustments;
+- initial Stats Window Extender.
+
+v0.36:
+- rename to Requiem;
+- race start consolidation;
+- class selection UI improvements.
+
+v0.37:
+- race baseline used for subsequent derived attribute work.
+
+v0.38:
+- derived attributes pass:
+  STR / END / AGI / Speed;
+- carry/feather;
+- H2H flat bonus;
+- disease/poison resist;
+- fatigue rework;
+- ranged and Short Blade via Agility.
+
+v0.39:
+- sprint and movement-speed pass;
+- armor-weight effects;
+- inventory displays;
+- swimming/stamina adjustments.
+
+v0.47j:
+- stable NPC movement adapter / activation cache.
+
+v0.47l:
+- accepted land mobility balance.
+
+v0.95b:
+- confirmed working economy/trade checkpoint.
+
+## Current development branch
+
+Current development is in the v0.96... series.
+
+Do not assume every experimental v0.96 build is a stable baseline.
+
+## Active / recent areas
+
+Current or recently active development includes:
+
+- Conjuration / bound weapons;
+- spell casting systems;
+- perk UI;
+- stealth / theft / lockpicking;
+- alchemy;
+- food and alcohol;
+- magic effects and UI presentation;
+- equipment balancing;
+- macOS / Interface Reimagined compatibility.
+
+Exact immediate task should come from the user's current instruction,
+not from this list.
+
+## Testing rule
+
+A feature is not TESTED just because it was implemented.
+
+Only mark TESTED after explicit user confirmation or an actual documented test result.
