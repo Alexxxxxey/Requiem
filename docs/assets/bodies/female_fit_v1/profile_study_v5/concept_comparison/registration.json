@@ -1,0 +1,167 @@
+{
+  "date": "2026-11-18",
+  "scope": "Explicit approximate concept landmark registration for silhouette audit. No geometry change. All coordinates original image pixels.",
+  "method": "Uniform sole/deltoid-top scale and translation. Front/back use body midline; side uses ankle axis. Head excluded from anchors. No pose or contour fitting.",
+  "references": [
+    {
+      "id": "t",
+      "file": "body_turnaround_t_pose.png",
+      "pose": "t",
+      "title": "Т-поза · модель поверх концепта",
+      "views": {
+        "front": {
+          "label": "Спереди",
+          "axisX": 472,
+          "floorY": 665,
+          "shoulderY": 175,
+          "shoulderYUncertainty": 5,
+          "floorYUncertainty": 2,
+          "axisXUncertainty": 3,
+          "plotCrop": [
+            282,
+            55,
+            662,
+            680
+          ],
+          "waistYBand": [
+            250,
+            300
+          ],
+          "legMeasureBands": {
+            "calf": [
+              535,
+              551
+            ],
+            "ankleStance": [
+              620,
+              635
+            ]
+          },
+          "legMeasureHalfWidth": 100,
+          "armSpanEndpointsX": [
+            178,
+            767
+          ],
+          "modelWaistYBand": [
+            225,
+            300
+          ],
+          "fullArmPlotCrop": [
+            160,
+            55,
+            790,
+            680
+          ]
+        },
+        "profile": {
+          "label": "Справа",
+          "axisX": 1060,
+          "floorY": 665,
+          "shoulderY": 175,
+          "shoulderYUncertainty": 5,
+          "floorYUncertainty": 2,
+          "axisXUncertainty": 3,
+          "plotCrop": [
+            995,
+            55,
+            1155,
+            680
+          ]
+        },
+        "back": {
+          "label": "Сзади",
+          "axisX": 1696,
+          "floorY": 665,
+          "shoulderY": 175,
+          "shoulderYUncertainty": 5,
+          "floorYUncertainty": 2,
+          "axisXUncertainty": 3,
+          "plotCrop": [
+            1506,
+            55,
+            1886,
+            680
+          ],
+          "fullArmPlotCrop": [
+            1380,
+            55,
+            2020,
+            680
+          ]
+        }
+      }
+    },
+    {
+      "id": "original",
+      "file": "body_turnaround.png",
+      "pose": "a",
+      "title": "Исходный концепт · модель поверх рисунка",
+      "views": {
+        "front": {
+          "label": "Спереди",
+          "axisX": 295,
+          "floorY": 873,
+          "shoulderY": 225,
+          "shoulderYUncertainty": 5,
+          "floorYUncertainty": 2,
+          "axisXUncertainty": 3,
+          "plotCrop": [
+            90,
+            65,
+            500,
+            890
+          ],
+          "waistYBand": [
+            335,
+            390
+          ],
+          "legMeasureBands": {
+            "calf": [
+              700,
+              720
+            ],
+            "ankleStance": [
+              805,
+              820
+            ]
+          },
+          "legMeasureHalfWidth": 120,
+          "modelWaistYBand": [
+            300,
+            390
+          ]
+        },
+        "profile": {
+          "label": "Справа",
+          "axisX": 551,
+          "floorY": 870,
+          "shoulderY": 220,
+          "shoulderYUncertainty": 5,
+          "floorYUncertainty": 2,
+          "axisXUncertainty": 3,
+          "plotCrop": [
+            475,
+            65,
+            665,
+            890
+          ]
+        },
+        "back": {
+          "label": "Сзади",
+          "axisX": 905,
+          "floorY": 872,
+          "shoulderY": 225,
+          "shoulderYUncertainty": 5,
+          "floorYUncertainty": 2,
+          "axisXUncertainty": 3,
+          "plotCrop": [
+            700,
+            65,
+            1100,
+            890
+          ]
+        }
+      }
+    }
+  ]
+}

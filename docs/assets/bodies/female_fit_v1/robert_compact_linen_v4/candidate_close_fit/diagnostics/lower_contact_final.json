@@ -1,0 +1,496 @@
+{
+  "status": "READ-ONLY representative closest-source contact audit; assess signs perpart",
+  "lowerConfig": {
+    "sourceMesh": "Tri Groin 0",
+    "waistTopZ": 83.0,
+    "frontDip": 0.7,
+    "clearance": 0.008,
+    "thickness": 0.007,
+    "waistClearance": {
+      "amount": 0.09,
+      "startZ": 80.0,
+      "endZ": 82.0
+    },
+    "binding": {
+      "sourceThighScale": 0.99,
+      "frontGateCosine": [
+        0.1,
+        0.7
+      ],
+      "lateralFadeX": [
+        5.0,
+        9.0
+      ],
+      "upperFadeZ": [
+        78.0,
+        81.0
+      ],
+      "targetBone": "Bip01 Pelvis",
+      "leftThighBone": "Bip01 L Thigh",
+      "rightThighBone": "Bip01 R Thigh",
+      "reason": "Small static front-crotch cloth mass transfer toward pelvis prevents native skin folds from piercing linen."
+    }
+  },
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "sourceKfSha256": "35e7fb21040b6576cb718127a2a3e089883a6ed32a1d34a3c339975b12ff1016",
+  "bodyFileAndDictionaryUnchanged": true,
+  "lowerConfigUnchanged": true,
+  "excludedZeroVolumeOppositeSourceFlapFaces": [
+    384,
+    816
+  ],
+  "nearUpperLegContactRadius": 0.2,
+  "scope": "31loop samples plus representativeentry/rise/start/stop from4groups; exactclosestpelvis triangle and anyclosestUpperLegsurface within.2native; no global containment claim",
+  "groups": [
+    {
+      "group": "requiembedsouth",
+      "representativePoseSamples": 37,
+      "loopSamples": 31,
+      "surfaceVerticesPerSample": 521,
+      "surfaces": {
+        "inner": {
+          "pelvis": {
+            "samples": 19277,
+            "minimumSignedGap": -0.024731086221765116,
+            "negativeBeyond1e-5": 258,
+            "signedGapPercentiles": [
+              -0.024731086221765116,
+              -0.001945915746417856,
+              0.00557779144403284,
+              0.00796382306801613,
+              0.0968953764043813,
+              0.1117255381624297
+            ],
+            "limiting": {
+              "signedGap": -0.024731086221765116,
+              "timeFromStart": 10.519999885559082,
+              "baseVertex": 40,
+              "closestSourceFace": 35,
+              "euclideanGap": 0.024731086221765116,
+              "restSourcePoint": [
+                4.9398353814122435,
+                6.909757614135742,
+                74.04766082763672
+              ]
+            }
+          },
+          "near_upper_leg": {
+            "samples": 4425,
+            "minimumSignedGap": -0.17747516519287523,
+            "negativeBeyond1e-5": 378,
+            "signedGapPercentiles": [
+              -0.17747516519287523,
+              -0.013806887967664765,
+              -0.002884813652295726,
+              0.00724381987974251,
+              0.010861610437913024,
+              0.19936766883438034
+            ],
+            "limiting": {
+              "signedGap": -0.17747516519287523,
+              "timeFromStart": 4.9666665,
+              "baseVertex": 184,
+              "closestSourceFace": 125,
+              "euclideanGap": 0.1774751651928752,
+              "restSourcePoint": [
+                10.280810813903809,
+                -3.8278751373291016,
+                73.63121032714844
+              ]
+            }
+          }
+        },
+        "outer": {
+          "pelvis": {
+            "samples": 19277,
+            "minimumSignedGap": -0.02564312341509402,
+            "negativeBeyond1e-5": 250,
+            "signedGapPercentiles": [
+              -0.02564312341509402,
+              -0.006190212074465563,
+              0.01044778286686503,
+              0.014755788374313244,
+              0.1037272114885345,
+              0.11809289536845181
+            ],
+            "limiting": {
+              "signedGap": -0.02564312341509402,
+              "timeFromStart": 7.08666672706604,
+              "baseVertex": 40,
+              "closestSourceFace": 35,
+              "euclideanGap": 0.025660506515391035,
+              "restSourcePoint": [
+                4.9398353814122435,
+                6.909757614135742,
+                74.04766082763672
+              ]
+            }
+          },
+          "near_upper_leg": {
+            "samples": 4431,
+            "minimumSignedGap": -0.17544410111304395,
+            "negativeBeyond1e-5": 357,
+            "signedGapPercentiles": [
+              -0.17544410111304395,
+              -0.020260412549412476,
+              -0.007866506124186108,
+              0.013511832997065152,
+              0.016688678368447243,
+              0.19979777586330308
+            ],
+            "limiting": {
+              "signedGap": -0.17544410111304395,
+              "timeFromStart": 4.9666665,
+              "baseVertex": 184,
+              "closestSourceFace": 125,
+              "euclideanGap": 0.17544410111304395,
+              "restSourcePoint": [
+                10.280810813903809,
+                -3.8278751373291016,
+                73.63121032714844
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "representativePoseSamples": 37,
+      "loopSamples": 31,
+      "surfaceVerticesPerSample": 521,
+      "surfaces": {
+        "inner": {
+          "pelvis": {
+            "samples": 19277,
+            "minimumSignedGap": -0.016781759831384788,
+            "negativeBeyond1e-5": 46,
+            "signedGapPercentiles": [
+              -0.016781759831384788,
+              0.005330489952994612,
+              0.007092047545305828,
+              0.007969074880725895,
+              0.09806130994489318,
+              0.10924454783205154
+            ],
+            "limiting": {
+              "signedGap": -0.016781759831384788,
+              "timeFromStart": 2.3999999999999986,
+              "baseVertex": 475,
+              "closestSourceFace": 466,
+              "euclideanGap": 0.016781759831384788,
+              "restSourcePoint": [
+                -5.232939936434785,
+                6.857456684112549,
+                76.23301696777344
+              ]
+            }
+          },
+          "near_upper_leg": {
+            "samples": 4316,
+            "minimumSignedGap": -0.14831221373321107,
+            "negativeBeyond1e-5": 68,
+            "signedGapPercentiles": [
+              -0.14831221373321107,
+              -0.005647782796437816,
+              0.006772432264704538,
+              0.007898285696698457,
+              0.009676995725812727,
+              0.17321587370146052
+            ],
+            "limiting": {
+              "signedGap": -0.14831221373321107,
+              "timeFromStart": 2.3999999999999986,
+              "baseVertex": 245,
+              "closestSourceFace": 65,
+              "euclideanGap": 0.14831221373321105,
+              "restSourcePoint": [
+                6.277811068562316,
+                7.07455587387085,
+                80.71431732177734
+              ]
+            }
+          }
+        },
+        "outer": {
+          "pelvis": {
+            "samples": 19277,
+            "minimumSignedGap": -0.01770998358411005,
+            "negativeBeyond1e-5": 46,
+            "signedGapPercentiles": [
+              -0.01770998358411005,
+              0.010162563487706116,
+              0.013290381278810357,
+              0.014935066515396792,
+              0.10502553645511577,
+              0.11622583220693791
+            ],
+            "limiting": {
+              "signedGap": -0.01770998358411005,
+              "timeFromStart": 2.3999999999999986,
+              "baseVertex": 40,
+              "closestSourceFace": 35,
+              "euclideanGap": 0.017709983584110047,
+              "restSourcePoint": [
+                4.9398353814122435,
+                6.909757614135742,
+                74.04766082763672
+              ]
+            }
+          },
+          "near_upper_leg": {
+            "samples": 4318,
+            "minimumSignedGap": -0.15195584756034514,
+            "negativeBeyond1e-5": 64,
+            "signedGapPercentiles": [
+              -0.15195584756034514,
+              -0.00752811023222634,
+              0.011274105854266265,
+              0.014803882365466557,
+              0.01662283085675008,
+              0.19979777586330308
+            ],
+            "limiting": {
+              "signedGap": -0.15195584756034514,
+              "timeFromStart": 2.3999999999999986,
+              "baseVertex": 245,
+              "closestSourceFace": 65,
+              "euclideanGap": 0.1519558475603451,
+              "restSourcePoint": [
+                6.277811068562316,
+                7.07455587387085,
+                80.71431732177734
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "requiembednorth",
+      "representativePoseSamples": 37,
+      "loopSamples": 31,
+      "surfaceVerticesPerSample": 521,
+      "surfaces": {
+        "inner": {
+          "pelvis": {
+            "samples": 19277,
+            "minimumSignedGap": -0.024731068313287488,
+            "negativeBeyond1e-5": 260,
+            "signedGapPercentiles": [
+              -0.024731068313287488,
+              -0.0019505053835354362,
+              0.005774071485523501,
+              0.007965379900600278,
+              0.09687463010607764,
+              0.1117256818341401
+            ],
+            "limiting": {
+              "signedGap": -0.024731068313287488,
+              "timeFromStart": 10.520000457763672,
+              "baseVertex": 303,
+              "closestSourceFace": 466,
+              "euclideanGap": 0.024731068313287488,
+              "restSourcePoint": [
+                -4.939835900628224,
+                6.9097580909729,
+                74.04765319824219
+              ]
+            }
+          },
+          "near_upper_leg": {
+            "samples": 4405,
+            "minimumSignedGap": -0.1774688430483906,
+            "negativeBeyond1e-5": 371,
+            "signedGapPercentiles": [
+              -0.1774688430483906,
+              -0.013485521495659417,
+              -0.0027181368446351226,
+              0.007243824699661273,
+              0.01028026341481365,
+              0.19935506589760038
+            ],
+            "limiting": {
+              "signedGap": -0.1774688430483906,
+              "timeFromStart": 4.966666500000002,
+              "baseVertex": 441,
+              "closestSourceFace": 666,
+              "euclideanGap": 0.1774688430483906,
+              "restSourcePoint": [
+                -10.280810813903809,
+                -3.8278753757476807,
+                73.63121032714844
+              ]
+            }
+          }
+        },
+        "outer": {
+          "pelvis": {
+            "samples": 19277,
+            "minimumSignedGap": -0.02564303288198344,
+            "negativeBeyond1e-5": 254,
+            "signedGapPercentiles": [
+              -0.02564303288198344,
+              -0.006218720122746498,
+              0.010680002865155986,
+              0.014755309912282868,
+              0.1037272114885345,
+              0.11807549318702151
+            ],
+            "limiting": {
+              "signedGap": -0.02564303288198344,
+              "timeFromStart": 7.086668014526367,
+              "baseVertex": 303,
+              "closestSourceFace": 466,
+              "euclideanGap": 0.025660415344883687,
+              "restSourcePoint": [
+                -4.939835900628224,
+                6.9097580909729,
+                74.04765319824219
+              ]
+            }
+          },
+          "near_upper_leg": {
+            "samples": 4410,
+            "minimumSignedGap": -0.17543779383433175,
+            "negativeBeyond1e-5": 349,
+            "signedGapPercentiles": [
+              -0.17543779383433175,
+              -0.019500994047390356,
+              -0.007707703395663892,
+              0.013509176416702625,
+              0.016673263762925605,
+              0.1998379241158059
+            ],
+            "limiting": {
+              "signedGap": -0.17543779383433175,
+              "timeFromStart": 4.966666500000002,
+              "baseVertex": 441,
+              "closestSourceFace": 666,
+              "euclideanGap": 0.17543779383433175,
+              "restSourcePoint": [
+                -10.280810813903809,
+                -3.8278753757476807,
+                73.63121032714844
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "representativePoseSamples": 37,
+      "loopSamples": 31,
+      "surfaceVerticesPerSample": 521,
+      "surfaces": {
+        "inner": {
+          "pelvis": {
+            "samples": 19277,
+            "minimumSignedGap": -0.01677698332769888,
+            "negativeBeyond1e-5": 44,
+            "signedGapPercentiles": [
+              -0.01677698332769888,
+              0.005330490123638881,
+              0.0070785880454303195,
+              0.007967880798573378,
+              0.09806202085235911,
+              0.10924129670251541
+            ],
+            "limiting": {
+              "signedGap": -0.01677698332769888,
+              "timeFromStart": 2.4000000000000057,
+              "baseVertex": 219,
+              "closestSourceFace": 35,
+              "euclideanGap": 0.01677698332769888,
+              "restSourcePoint": [
+                5.232939936434785,
+                6.857456684112549,
+                76.23301696777344
+              ]
+            }
+          },
+          "near_upper_leg": {
+            "samples": 4316,
+            "minimumSignedGap": -0.14834965437974754,
+            "negativeBeyond1e-5": 68,
+            "signedGapPercentiles": [
+              -0.14834965437974754,
+              -0.005650228087266243,
+              0.006772348452986412,
+              0.007899598116051901,
+              0.009677082505709913,
+              0.17318720988215333
+            ],
+            "limiting": {
+              "signedGap": -0.14834965437974754,
+              "timeFromStart": 2.4000000000000057,
+              "baseVertex": 499,
+              "closestSourceFace": 606,
+              "euclideanGap": 0.14834965437974754,
+              "restSourcePoint": [
+                -6.277811068562316,
+                7.07455587387085,
+                80.71431732177734
+              ]
+            }
+          }
+        },
+        "outer": {
+          "pelvis": {
+            "samples": 19277,
+            "minimumSignedGap": -0.01770989439387771,
+            "negativeBeyond1e-5": 44,
+            "signedGapPercentiles": [
+              -0.01770989439387771,
+              0.010158812997444158,
+              0.013271390635583333,
+              0.014931522534976763,
+              0.10502954688649152,
+              0.11622234884146057
+            ],
+            "limiting": {
+              "signedGap": -0.01770989439387771,
+              "timeFromStart": 2.4000000000000057,
+              "baseVertex": 303,
+              "closestSourceFace": 466,
+              "euclideanGap": 0.017709894393877712,
+              "restSourcePoint": [
+                -4.939835900628224,
+                6.9097580909729,
+                74.04765319824219
+              ]
+            }
+          },
+          "near_upper_leg": {
+            "samples": 4318,
+            "minimumSignedGap": -0.15199332340685473,
+            "negativeBeyond1e-5": 64,
+            "signedGapPercentiles": [
+              -0.15199332340685473,
+              -0.007526713971065368,
+              0.011297469552409331,
+              0.014804144609660456,
+              0.016622625010169163,
+              0.19976687138953717
+            ],
+            "limiting": {
+              "signedGap": -0.15199332340685473,
+              "timeFromStart": 2.4000000000000057,
+              "baseVertex": 499,
+              "closestSourceFace": 606,
+              "euclideanGap": 0.15199332340685473,
+              "restSourcePoint": [
+                -6.277811068562316,
+                7.07455587387085,
+                80.71431732177734
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "candidateStatus": "REJECTED: superseded thick-shell candidate; retained for failure diagnosis, not final thin-paired acceptance",
+  "currentAcceptance": false
+}

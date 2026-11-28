@@ -1,0 +1,74 @@
+{
+  "status": "VISUALLY REVIEWED",
+  "nativeGameScreenshot": false,
+  "nativeModelSha256": "478ed4c208d86b9a1f26066331e9456a996962f080cf04aed8e76dd290a134e9",
+  "bankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "cases": [
+    {
+      "name": "prone_side_entry65",
+      "time": 4.160000061988831,
+      "views": [
+        "oblique",
+        "underhem"
+      ],
+      "beforeAfterSheet": "prone_side_entry65.png"
+    },
+    {
+      "name": "prone_side_loop_mid",
+      "time": 9.833333253860474,
+      "views": [
+        "oblique",
+        "underhem"
+      ],
+      "beforeAfterSheet": "prone_side_loop_mid.png"
+    },
+    {
+      "name": "prone_side_rise65",
+      "time": 17.426666164398192,
+      "views": [
+        "oblique",
+        "underhem"
+      ],
+      "beforeAfterSheet": "prone_side_rise65.png"
+    },
+    {
+      "name": "supine_entry65",
+      "time": 45.11999950408936,
+      "views": [
+        "oblique",
+        "underhem"
+      ],
+      "beforeAfterSheet": "supine_entry65.png"
+    },
+    {
+      "name": "supine_loop_mid",
+      "time": 47.64999961853027,
+      "views": [
+        "oblique",
+        "underhem"
+      ],
+      "beforeAfterSheet": "supine_loop_mid.png"
+    },
+    {
+      "name": "supine_rise65",
+      "time": 51.61999950408936,
+      "views": [
+        "oblique",
+        "underhem"
+      ],
+      "beforeAfterSheet": "supine_rise65.png"
+    }
+  ],
+  "afterBedViewsReviewed": 12,
+  "findings": [
+    "The compact lower garment stays visually closed in the twelve reviewed current-bank bed views; the previous protruding open skirt hem is absent.",
+    "The earlier layered black crotch cavity is absent after native thin-paired construction; a softer cloth fold remains beside the thigh in prone entry.",
+    "Small dark marks remain on the upper cloth overlap in entry poses. A current-bank material-ID probe at the supine-entry sternum mark is uniformly Chest1 cloth, not exposed Chest0 skin; see upper_overlap_detail.png. This is a shading/contact limitation, not a claim of perfect cloth clearance.",
+    "Before/after skin and skin-to-skin contacts share the same unchanged 15-part body; a contact-free whole-body claim is not made."
+  ],
+  "limitations": [
+    "Blender authoring render using exact actual native geometry and installed bed KF matrices; native OpenMW appearance remains untested.",
+    "Native coplanar reverse pairs are verified and displayed as the equivalent unchanged front sheet with two-sided material. Original native outer normals are retained; no pose-specific normals or body pruning.",
+    "Animation bank changed during the task from35e7 to7698. These images use7698, so old-bank numerical coverage/winding receipts alone do not validate the current bank."
+  ]
+}

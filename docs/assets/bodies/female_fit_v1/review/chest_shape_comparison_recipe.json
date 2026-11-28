@@ -1,0 +1,75 @@
+{
+  "beforeRevision": 7,
+  "afterRevision": 8,
+  "output": "docs/assets/bodies/female_fit_v1/review/chest_shape_before_after.png",
+  "outputSha256": "c4140b584136b36bff523f94ffa232340252a3ce085de4a2950ce66669fb3ad0",
+  "pageSize": [
+    1680,
+    1880
+  ],
+  "inputs": [
+    {
+      "view": "front",
+      "crop": [
+        80,
+        300,
+        820,
+        850
+      ],
+      "displayHeightPixels": 450,
+      "pair": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/revision7_reference/matched_r7_detail_chest_clay_front.png",
+          "sha256": "194670fe78e869201b596b86d8900bf2de1e64ac632bc52389a28bab863309d9"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/review/detail_chest_clay_front.png",
+          "sha256": "89dd09f6a3716382ecd1031eeb465d01929b63ae3e079affaf58dcdca35d4e86"
+        }
+      ]
+    },
+    {
+      "view": "oblique",
+      "crop": [
+        80,
+        300,
+        880,
+        850
+      ],
+      "displayHeightPixels": 450,
+      "pair": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/revision7_reference/matched_r7_detail_chest_clay_oblique.png",
+          "sha256": "5f120d5d58131c28ac6eacfb096d23f3fe97ad2dfd6a7a172314b98fd054314f"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/review/detail_chest_clay_oblique.png",
+          "sha256": "4757fd22592699296ccb00316569bdc568b44ab951bfdb0119a9732d78955da4"
+        }
+      ]
+    },
+    {
+      "view": "profile",
+      "crop": [
+        280,
+        300,
+        850,
+        850
+      ],
+      "displayHeightPixels": 450,
+      "pair": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/revision7_reference/matched_r7_detail_chest_clay_profile.png",
+          "sha256": "1520d3aac641ae5821292314cebc8ebd0dcbb1994ede377cd5ca068d7de62d0d"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/review/detail_chest_clay_profile.png",
+          "sha256": "01bb4a4c8f4d77cc1cd38edaddc7985c79929a408ea2398017bdde4eb68d0f51"
+        }
+      ]
+    }
+  ],
+  "matchedBaselineReceipt": "docs/assets/bodies/female_fit_v1/revision7_reference/chest_clay_matched_r7_receipt.json",
+  "method": "Actual matched-camera clay renders, identical per-pair crop and uniform resize only; no anatomy redraw, inpainting or image cleanup",
+  "scope": "R7 to R8 mesh-shape review, no user acceptance or final anatomical accuracy claim"
+}

@@ -1,0 +1,830 @@
+{
+  "date": "2026-11-18",
+  "status": "TESTED / reproducible pixel and actual-section evidence only",
+  "sourceHashes": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/proportion_study_v4/body.json": "069b247af2fe591b2a0334abfb334e84d8d0fd9ec1e5158120fe7647b5484f31",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/profile_study_v5/body.json": "fb3899a9cbc52cba6c4d690eec371127dd01496c95043a11709af9a7502f83c0",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/proportion_study_v4/concept_comparison/registration.json": "07e043be851813d24a9e5233c4354701a8fb17215f7ac31de4b7a68c04396adf",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/proportion_study_v4/concept_comparison/model_projections.json": "1bf61d4d98190052ad687691150c3a60bc4d7f0ad96555e2f9580aa3e7416765",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround.png": "ce103d90fda8e202abe05fe88f9fd76a7c204af215e3e06eca61f515195c20a2",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround_t_pose.png": "72f47c4d0bebd2a9d514a00cff9923b73f21f5a41b3d77a37e619f843c59a46f",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/female_fit_profile_study_v5.json": "381320bb5f475b14f4928d7b3710e182bc5498840fa8cc4eea245dfcea678cc9"
+  },
+  "toolSha256": "b533285efc23350ee4125f78a83293d36235f7a115e7d6eff3660bc4c3ca19d3",
+  "inputsModified": false,
+  "geometryOrPoseEdited": false,
+  "scope": "Translation-invariant sagittal depths, not calibrated anatomy or native-motion proof",
+  "registration": "Existing isotropic sole/deltoid scale; ankle-surface axis for horizontal overlay. No per-part warp.",
+  "measurementUncertaintyNativeApprox": [
+    1,
+    2
+  ],
+  "uncertaintyLimits": [
+    "Each drawn edge about2pixels; floor/shoulder anchors approximate",
+    "Different knee height and posture shift anatomical correspondence",
+    "Original A-profile arm partly occludes torso; T-profile preferred",
+    "Opaque chest/hip cloth cannot establish bare surface",
+    "Model proxy head excluded; no whole-figure anatomical diagnosis"
+  ],
+  "policy": "Do not infer a corrective whole-torso Y translation from ankle-aligned outline offsets",
+  "references": [
+    {
+      "id": "t",
+      "file": "docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround_t_pose.png",
+      "sha256": "72f47c4d0bebd2a9d514a00cff9923b73f21f5a41b3d77a37e619f843c59a46f",
+      "role": "primary T-profile",
+      "registrationPose": "t",
+      "pixelsPerNativeUnit": 4.257360401611725,
+      "profileScanCropX": [
+        995,
+        1155
+      ],
+      "floorY": 665,
+      "shoulderY": 175,
+      "ankleAnchorPixelX": 1060,
+      "modelAnkleSurfaceAxisNativeY": 2.7107414416968822,
+      "modelSoleNativeZ": -0.17764966934919357,
+      "modelShoulderCrestNativeZ": 114.91714000701904,
+      "regions": [
+        {
+          "region": "bareAbdomen",
+          "records": [
+            {
+              "nativeZ": 84,
+              "modelParts": [
+                "Tri Chest 0",
+                "Tri Groin 0"
+              ],
+              "drawnInterval": {
+                "rowY": 307,
+                "backPixelX": 1043,
+                "frontPixelX": 1113,
+                "substantialChromaRuns": [
+                  [
+                    1043,
+                    1113
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 16.442112810909748,
+              "referenceDepthEdgeUncertaintyNative": 0.939549303480557,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [],
+              "before": {
+                "backY": -4.752022556162093,
+                "frontY": 9.680514535826376,
+                "depthY": 14.432537091988468,
+                "sectionCenterY": 2.4642459898321416,
+                "edgeIntersections": 296
+              },
+              "after": {
+                "backY": -4.90730178738199,
+                "frontY": 9.815743360563372,
+                "depthY": 14.723045147945363,
+                "sectionCenterY": 2.454220786590691,
+                "edgeIntersections": 296
+              },
+              "beforeDepthMinusReferencePercent": -12.222125842536958,
+              "afterDepthMinusReferencePercent": -10.455272279993977,
+              "actualDepthChangePercent": 2.012868937077994
+            },
+            {
+              "nativeZ": 88,
+              "modelParts": [
+                "Tri Chest 0",
+                "Tri Groin 0"
+              ],
+              "drawnInterval": {
+                "rowY": 290,
+                "backPixelX": 1052,
+                "frontPixelX": 1112,
+                "substantialChromaRuns": [
+                  [
+                    1052,
+                    1112
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 14.093239552208354,
+              "referenceDepthEdgeUncertaintyNative": 0.939549303480557,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [],
+              "before": {
+                "backY": -3.1531757271663885,
+                "frontY": 9.8778204548072,
+                "depthY": 13.030996181973588,
+                "sectionCenterY": 3.3623223638204056,
+                "edgeIntersections": 204
+              },
+              "after": {
+                "backY": -3.5898909744300775,
+                "frontY": 10.364278151115633,
+                "depthY": 13.954169125545711,
+                "sectionCenterY": 3.3871935883427775,
+                "edgeIntersections": 204
+              },
+              "beforeDepthMinusReferencePercent": -7.5372547688534635,
+              "afterDepthMinusReferencePercent": -0.9867882125146443,
+              "actualDepthChangePercent": 7.084438754185141
+            },
+            {
+              "nativeZ": 92,
+              "modelParts": [
+                "Tri Chest 0",
+                "Tri Groin 0"
+              ],
+              "drawnInterval": {
+                "rowY": 273,
+                "backPixelX": 1051,
+                "frontPixelX": 1112,
+                "substantialChromaRuns": [
+                  [
+                    1051,
+                    1112
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 14.328126878078493,
+              "referenceDepthEdgeUncertaintyNative": 0.939549303480557,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [],
+              "before": {
+                "backY": -2.8657870298391193,
+                "frontY": 9.999546892535532,
+                "depthY": 12.865333922374651,
+                "sectionCenterY": 3.5668799313482067,
+                "edgeIntersections": 180
+              },
+              "after": {
+                "backY": -3.543421516243206,
+                "frontY": 10.832033602130863,
+                "depthY": 14.37545511837407,
+                "sectionCenterY": 3.6443060429438288,
+                "edgeIntersections": 180
+              },
+              "beforeDepthMinusReferencePercent": -10.209240664541163,
+              "afterDepthMinusReferencePercent": 0.3303170100202646,
+              "actualDepthChangePercent": 11.73790905942289
+            },
+            {
+              "nativeZ": 96,
+              "modelParts": [
+                "Tri Chest 0",
+                "Tri Groin 0"
+              ],
+              "drawnInterval": {
+                "rowY": 256,
+                "backPixelX": 1044,
+                "frontPixelX": 1113,
+                "substantialChromaRuns": [
+                  [
+                    1044,
+                    1113
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 16.207225485039608,
+              "referenceDepthEdgeUncertaintyNative": 0.939549303480557,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [],
+              "before": {
+                "backY": -3.54635221884267,
+                "frontY": 9.6525844646807,
+                "depthY": 13.198936683523371,
+                "sectionCenterY": 3.053116122919015,
+                "edgeIntersections": 196
+              },
+              "after": {
+                "backY": -3.9852192968513167,
+                "frontY": 10.097667817978923,
+                "depthY": 14.082887114830239,
+                "sectionCenterY": 3.0562242605638033,
+                "edgeIntersections": 196
+              },
+              "beforeDepthMinusReferencePercent": -18.561405246648143,
+              "afterDepthMinusReferencePercent": -13.107353705730073,
+              "actualDepthChangePercent": 6.697133659337351
+            }
+          ]
+        },
+        {
+          "region": "bareThigh",
+          "records": [
+            {
+              "nativeZ": 50,
+              "modelParts": [
+                "Tri Right Upper Leg",
+                "Tri Right Knee"
+              ],
+              "drawnInterval": {
+                "rowY": 451,
+                "backPixelX": 1038,
+                "frontPixelX": 1097,
+                "substantialChromaRuns": [
+                  [
+                    1038,
+                    1097
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 13.858352226338216,
+              "referenceDepthEdgeUncertaintyNative": 0.939549303480557,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [],
+              "before": {
+                "backY": -0.9052203757914747,
+                "frontY": 7.516603143296321,
+                "depthY": 8.421823519087797,
+                "sectionCenterY": 3.305691383752423,
+                "edgeIntersections": 180
+              },
+              "after": {
+                "backY": -1.1008113075058752,
+                "frontY": 7.742531633509059,
+                "depthY": 8.843342941014935,
+                "sectionCenterY": 3.320860163001592,
+                "edgeIntersections": 180
+              },
+              "beforeDepthMinusReferencePercent": -39.22925769571748,
+              "afterDepthMinusReferencePercent": -36.18763041533975,
+              "actualDepthChangePercent": 5.0050849554348575
+            },
+            {
+              "nativeZ": 55,
+              "modelParts": [
+                "Tri Right Upper Leg",
+                "Tri Right Knee"
+              ],
+              "drawnInterval": {
+                "rowY": 430,
+                "backPixelX": 1035,
+                "frontPixelX": 1104,
+                "substantialChromaRuns": [
+                  [
+                    1035,
+                    1104
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 16.207225485039608,
+              "referenceDepthEdgeUncertaintyNative": 0.939549303480557,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [],
+              "before": {
+                "backY": -2.177960893030133,
+                "frontY": 8.162052710574729,
+                "depthY": 10.340013603604863,
+                "sectionCenterY": 2.992045908772298,
+                "edgeIntersections": 188
+              },
+              "after": {
+                "backY": -2.7700308009197725,
+                "frontY": 8.764216860704916,
+                "depthY": 11.53424766162469,
+                "sectionCenterY": 2.997093029892572,
+                "edgeIntersections": 188
+              },
+              "beforeDepthMinusReferencePercent": -36.20121091577697,
+              "afterDepthMinusReferencePercent": -28.83268223625568,
+              "actualDepthChangePercent": 11.5496372036056
+            },
+            {
+              "nativeZ": 58,
+              "modelParts": [
+                "Tri Right Upper Leg",
+                "Tri Right Knee"
+              ],
+              "drawnInterval": {
+                "rowY": 417,
+                "backPixelX": 1033,
+                "frontPixelX": 1108,
+                "substantialChromaRuns": [
+                  [
+                    1033,
+                    1108
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 17.616549440260442,
+              "referenceDepthEdgeUncertaintyNative": 0.939549303480557,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [],
+              "before": {
+                "backY": -3.0066457737915058,
+                "frontY": 8.690353188597646,
+                "depthY": 11.696998962389152,
+                "sectionCenterY": 2.84185370740307,
+                "edgeIntersections": 160
+              },
+              "after": {
+                "backY": -3.714947958760748,
+                "frontY": 9.372479853527864,
+                "depthY": 13.087427812288611,
+                "sectionCenterY": 2.828765947383558,
+                "edgeIntersections": 160
+              },
+              "beforeDepthMinusReferencePercent": -33.60221306644132,
+              "afterDepthMinusReferencePercent": -25.709470764014007,
+              "actualDepthChangePercent": 11.887056281446906
+            },
+            {
+              "nativeZ": 60,
+              "modelParts": [
+                "Tri Right Upper Leg",
+                "Tri Right Knee"
+              ],
+              "drawnInterval": {
+                "rowY": 409,
+                "backPixelX": 1033,
+                "frontPixelX": 1109,
+                "substantialChromaRuns": [
+                  [
+                    1033,
+                    1109
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 17.851436766130583,
+              "referenceDepthEdgeUncertaintyNative": 0.939549303480557,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [],
+              "before": {
+                "backY": -3.4755832700383653,
+                "frontY": 8.845437949261601,
+                "depthY": 12.321021219299967,
+                "sectionCenterY": 2.684927339611618,
+                "edgeIntersections": 164
+              },
+              "after": {
+                "backY": -4.201938842712006,
+                "frontY": 9.47207482451486,
+                "depthY": 13.674013667226866,
+                "sectionCenterY": 2.6350679909014265,
+                "edgeIntersections": 164
+              },
+              "beforeDepthMinusReferencePercent": -30.980226517808575,
+              "afterDepthMinusReferencePercent": -23.401046950066874,
+              "actualDepthChangePercent": 10.98117131563361
+            }
+          ]
+        }
+      ],
+      "horizontalAnchorSensitivity": {
+        "atNativeZ": 92,
+        "ankleAlignedEdgeOffsetNative": {
+          "back": 3.4625425387047484,
+          "front": 4.925335494408591
+        },
+        "constantShiftCancellingMeanOffsetNative": 4.193939016556669,
+        "hypotheticalDrawnPelvisAxisPixelX": 1071,
+        "drawnPelvisGuessUncertaintyPixels": 6,
+        "modelPelvisBoneNativeY": 1.1918079853057861,
+        "pelvisAnchoredRelativeShiftNative": 4.102694040962628,
+        "scope": "Pelvis axis is an inference through opaque cloth; demonstrates registration/posture sensitivity, not measured joint position or recommended torso displacement"
+      }
+    },
+    {
+      "id": "original",
+      "file": "docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround.png",
+      "sha256": "ce103d90fda8e202abe05fe88f9fd76a7c204af215e3e06eca61f515195c20a2",
+      "role": "secondary A-profile with occlusion caution",
+      "registrationPose": "a",
+      "pixelsPerNativeUnit": 5.706194735293195,
+      "profileScanCropX": [
+        495,
+        665
+      ],
+      "floorY": 870,
+      "shoulderY": 220,
+      "ankleAnchorPixelX": 551,
+      "modelAnkleSurfaceAxisNativeY": 2.7107414975762367,
+      "modelSoleNativeZ": -0.17764970660209656,
+      "modelShoulderCrestNativeZ": 113.73363971710205,
+      "regions": [
+        {
+          "region": "bareAbdomen",
+          "records": [
+            {
+              "nativeZ": 84,
+              "modelParts": [
+                "Tri Chest 0",
+                "Tri Groin 0"
+              ],
+              "drawnInterval": {
+                "rowY": 390,
+                "backPixelX": 549,
+                "frontPixelX": 629,
+                "substantialChromaRuns": [
+                  [
+                    549,
+                    629
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 14.019851005994356,
+              "referenceDepthEdgeUncertaintyNative": 0.7009925502997177,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [
+                "Arm may obscure true posterior torso edge in the A drawing"
+              ],
+              "before": {
+                "backY": -4.752022556162093,
+                "frontY": 9.680514535826376,
+                "depthY": 14.432537091988468,
+                "sectionCenterY": 2.4642459898321416,
+                "edgeIntersections": 296
+              },
+              "after": {
+                "backY": -4.90730178738199,
+                "frontY": 9.815743360563372,
+                "depthY": 14.723045147945363,
+                "sectionCenterY": 2.454220786590691,
+                "edgeIntersections": 296
+              },
+              "beforeDepthMinusReferencePercent": 2.9435839640354455,
+              "afterDepthMinusReferencePercent": 5.015703388362325,
+              "actualDepthChangePercent": 2.012868937077994
+            },
+            {
+              "nativeZ": 88,
+              "modelParts": [
+                "Tri Chest 0",
+                "Tri Groin 0"
+              ],
+              "drawnInterval": {
+                "rowY": 367,
+                "backPixelX": 548,
+                "frontPixelX": 628,
+                "substantialChromaRuns": [
+                  [
+                    548,
+                    628
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 14.019851005994356,
+              "referenceDepthEdgeUncertaintyNative": 0.7009925502997177,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [
+                "Arm may obscure true posterior torso edge in the A drawing"
+              ],
+              "before": {
+                "backY": -3.1531757271663885,
+                "frontY": 9.8778204548072,
+                "depthY": 13.030996181973588,
+                "sectionCenterY": 3.3623223638204056,
+                "edgeIntersections": 204
+              },
+              "after": {
+                "backY": -3.5898909744300775,
+                "frontY": 10.364278151115633,
+                "depthY": 13.954169125545711,
+                "sectionCenterY": 3.3871935883427775,
+                "edgeIntersections": 204
+              },
+              "beforeDepthMinusReferencePercent": -7.0532477384957275,
+              "afterDepthMinusReferencePercent": -0.46849200052526685,
+              "actualDepthChangePercent": 7.084438754185141
+            },
+            {
+              "nativeZ": 92,
+              "modelParts": [
+                "Tri Chest 0",
+                "Tri Groin 0"
+              ],
+              "drawnInterval": {
+                "rowY": 344,
+                "backPixelX": 545,
+                "frontPixelX": 630,
+                "substantialChromaRuns": [
+                  [
+                    545,
+                    630
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 14.896091693869003,
+              "referenceDepthEdgeUncertaintyNative": 0.7009925502997177,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [
+                "Arm may obscure true posterior torso edge in the A drawing"
+              ],
+              "before": {
+                "backY": -2.8657870298391193,
+                "frontY": 9.999546892535532,
+                "depthY": 12.865333922374651,
+                "sectionCenterY": 3.5668799313482067,
+                "edgeIntersections": 180
+              },
+              "after": {
+                "backY": -3.543421516243206,
+                "frontY": 10.832033602130863,
+                "depthY": 14.37545511837407,
+                "sectionCenterY": 3.6443060429438288,
+                "edgeIntersections": 180
+              },
+              "beforeDepthMinusReferencePercent": -13.63282271100802,
+              "afterDepthMinusReferencePercent": -3.4951219836356073,
+              "actualDepthChangePercent": 11.73790905942289
+            },
+            {
+              "nativeZ": 96,
+              "modelParts": [
+                "Tri Chest 0",
+                "Tri Groin 0"
+              ],
+              "drawnInterval": {
+                "rowY": 321,
+                "backPixelX": 539,
+                "frontPixelX": 634,
+                "substantialChromaRuns": [
+                  [
+                    539,
+                    634
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 16.648573069618298,
+              "referenceDepthEdgeUncertaintyNative": 0.7009925502997177,
+              "useAsBareSurfaceEvidence": false,
+              "cautions": [
+                "Arm may obscure true posterior torso edge in the A drawing",
+                "Near/inside chest-wrap lower boundary: retained for transparency but excluded as bare target"
+              ],
+              "before": {
+                "backY": -3.54635221884267,
+                "frontY": 9.6525844646807,
+                "depthY": 13.198936683523371,
+                "sectionCenterY": 3.053116122919015,
+                "edgeIntersections": 196
+              },
+              "after": {
+                "backY": -3.9852192968513167,
+                "frontY": 10.097667817978923,
+                "depthY": 14.082887114830239,
+                "sectionCenterY": 3.0562242605638033,
+                "edgeIntersections": 196
+              },
+              "beforeDepthMinusReferencePercent": -20.72031261580075,
+              "afterDepthMinusReferencePercent": -15.410845986976119,
+              "actualDepthChangePercent": 6.697133659337351
+            }
+          ]
+        },
+        {
+          "region": "bareThigh",
+          "records": [
+            {
+              "nativeZ": 50,
+              "modelParts": [
+                "Tri Right Upper Leg",
+                "Tri Right Knee"
+              ],
+              "drawnInterval": {
+                "rowY": 584,
+                "backPixelX": 538,
+                "frontPixelX": 609,
+                "substantialChromaRuns": [
+                  [
+                    538,
+                    609
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 12.442617767819991,
+              "referenceDepthEdgeUncertaintyNative": 0.7009925502997177,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [
+                "Arm may obscure true posterior torso edge in the A drawing"
+              ],
+              "before": {
+                "backY": -0.9052203757914747,
+                "frontY": 7.516603143296321,
+                "depthY": 8.421823519087797,
+                "sectionCenterY": 3.305691383752423,
+                "edgeIntersections": 180
+              },
+              "after": {
+                "backY": -1.1008113075058752,
+                "frontY": 7.742531633509059,
+                "depthY": 8.843342941014935,
+                "sectionCenterY": 3.320860163001592,
+                "edgeIntersections": 180
+              },
+              "beforeDepthMinusReferencePercent": -32.314697146215224,
+              "afterDepthMinusReferencePercent": -28.926990236039906,
+              "actualDepthChangePercent": 5.0050849554348575
+            },
+            {
+              "nativeZ": 55,
+              "modelParts": [
+                "Tri Right Upper Leg",
+                "Tri Right Knee"
+              ],
+              "drawnInterval": {
+                "rowY": 555,
+                "backPixelX": 534,
+                "frontPixelX": 618,
+                "substantialChromaRuns": [
+                  [
+                    534,
+                    618
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 14.720843556294074,
+              "referenceDepthEdgeUncertaintyNative": 0.7009925502997177,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [
+                "Arm may obscure true posterior torso edge in the A drawing"
+              ],
+              "before": {
+                "backY": -2.177960893030133,
+                "frontY": 8.162052710574729,
+                "depthY": 10.340013603604863,
+                "sectionCenterY": 2.992045908772298,
+                "edgeIntersections": 188
+              },
+              "after": {
+                "backY": -2.7700308009197725,
+                "frontY": 8.764216860704916,
+                "depthY": 11.53424766162469,
+                "sectionCenterY": 2.997093029892572,
+                "edgeIntersections": 188
+              },
+              "beforeDepthMinusReferencePercent": -29.759367633630852,
+              "afterDepthMinusReferencePercent": -21.64682942579684,
+              "actualDepthChangePercent": 11.5496372036056
+            },
+            {
+              "nativeZ": 58,
+              "modelParts": [
+                "Tri Right Upper Leg",
+                "Tri Right Knee"
+              ],
+              "drawnInterval": {
+                "rowY": 538,
+                "backPixelX": 532,
+                "frontPixelX": 622,
+                "substantialChromaRuns": [
+                  [
+                    532,
+                    622
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 15.77233238174365,
+              "referenceDepthEdgeUncertaintyNative": 0.7009925502997177,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [
+                "Arm may obscure true posterior torso edge in the A drawing"
+              ],
+              "before": {
+                "backY": -3.0066457737915058,
+                "frontY": 8.690353188597646,
+                "depthY": 11.696998962389152,
+                "sectionCenterY": 2.84185370740307,
+                "edgeIntersections": 160
+              },
+              "after": {
+                "backY": -3.714947958760748,
+                "frontY": 9.372479853527864,
+                "depthY": 13.087427812288611,
+                "sectionCenterY": 2.828765947383558,
+                "edgeIntersections": 160
+              },
+              "beforeDepthMinusReferencePercent": -25.8384956689834,
+              "afterDepthMinusReferencePercent": -17.022875909987768,
+              "actualDepthChangePercent": 11.887056281446906
+            },
+            {
+              "nativeZ": 60,
+              "modelParts": [
+                "Tri Right Upper Leg",
+                "Tri Right Knee"
+              ],
+              "drawnInterval": {
+                "rowY": 527,
+                "backPixelX": 530,
+                "frontPixelX": 624,
+                "substantialChromaRuns": [
+                  [
+                    530,
+                    624
+                  ]
+                ],
+                "edgeUncertaintyPixelsEach": 2,
+                "method": "R-G>6,R>70; bridge isolated single highlight pixels; runs>=4; explicit visibility flags govern use"
+              },
+              "referenceDepthNative": 16.47332493204337,
+              "referenceDepthEdgeUncertaintyNative": 0.7009925502997177,
+              "useAsBareSurfaceEvidence": true,
+              "cautions": [
+                "Arm may obscure true posterior torso edge in the A drawing",
+                "Near hip-wrap hem; lower confidence thanZ50–58"
+              ],
+              "before": {
+                "backY": -3.4755832700383653,
+                "frontY": 8.845437949261601,
+                "depthY": 12.321021219299967,
+                "sectionCenterY": 2.684927339611618,
+                "edgeIntersections": 164
+              },
+              "after": {
+                "backY": -4.201938842712006,
+                "frontY": 9.47207482451486,
+                "depthY": 13.674013667226866,
+                "sectionCenterY": 2.6350679909014265,
+                "edgeIntersections": 164
+              },
+              "beforeDepthMinusReferencePercent": -25.206227218079558,
+              "afterDepthMinusReferencePercent": -16.992994895471124,
+              "actualDepthChangePercent": 10.98117131563361
+            }
+          ]
+        }
+      ],
+      "horizontalAnchorSensitivity": {
+        "atNativeZ": 92,
+        "ankleAlignedEdgeOffsetNative": {
+          "back": 4.525039701965779,
+          "front": 6.555797473460133
+        },
+        "constantShiftCancellingMeanOffsetNative": 5.540418587712956,
+        "hypotheticalDrawnPelvisAxisPixelX": 576,
+        "drawnPelvisGuessUncertaintyPixels": 8,
+        "modelPelvisBoneNativeY": 1.1918079853057861,
+        "pelvisAnchoredRelativeShiftNative": 5.900136951643687,
+        "scope": "Pelvis axis is an inference through opaque cloth; demonstrates registration/posture sensitivity, not measured joint position or recommended torso displacement"
+      }
+    }
+  ],
+  "finalCandidateReview": {
+    "source": "Parent final-candidate selection following actual render inspection",
+    "scope": "Review annotation; core pixel/section values remain reproducible with recorded tool",
+    "abdomenGainY": [
+      0,
+      0,
+      0.02,
+      0.05,
+      0.07,
+      0.1,
+      0.12,
+      0.1,
+      0.07,
+      0.025,
+      0,
+      0
+    ],
+    "abdomenZ": [
+      80,
+      82,
+      84,
+      86,
+      88,
+      90,
+      92,
+      94,
+      96,
+      98,
+      100,
+      102
+    ],
+    "limits": [
+      "Upper-abdomenZ96 is deliberately not forced to match the drawing.",
+      "A sharper earlier upper-abdomen candidate caused a small visible bulge and was rejected; final curve peaks12%nearZ92 with a broader taper.",
+      "A lower reference-depth residual at one slice is not sufficient for surface acceptance; evaluate smooth neighboring sections and actual profile renders.",
+      "Thigh depth remains a conservative partial improvement, not full matching to covered or pose-shifted concept contours."
+    ]
+  }
+}

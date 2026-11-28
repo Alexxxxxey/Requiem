@@ -1,0 +1,575 @@
+{
+  "id": "requiem_female_fit_v1",
+  "status": "WORKING 3D / mesh-derived rounded chest revision 8; native acceptance pending",
+  "revision": 8,
+  "selectedBuild": 3,
+  "concept": "docs/assets/dark_seducer/body_proportions_a/body_builds_five.png",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "description": "Moderately fit female base derived from Robert 0.3. Shared body without Dark Seducer equipment or race texture. Authoring parameters, not gameplay balance.",
+  "torso": {
+    "lateralFade": [
+      8.5,
+      11.5
+    ],
+    "axisY": 3.0,
+    "widthLobes": [
+      [
+        90.5,
+        9.0,
+        0.24
+      ],
+      [
+        105.0,
+        7.0,
+        0.025
+      ]
+    ],
+    "depthLobes": [
+      [
+        90.5,
+        8.0,
+        0.045
+      ],
+      [
+        105.0,
+        6.0,
+        0.035
+      ]
+    ],
+    "frontSoftness": [
+      89.0,
+      6.0,
+      0.22
+    ],
+    "backVolume": [
+      105.0,
+      7.0,
+      0.22
+    ],
+    "verticalFade": [
+      79.0,
+      84.0,
+      111.0,
+      116.0
+    ]
+  },
+  "frame": {
+    "shoulders": {
+      "spreadPerSide": 3.0,
+      "verticalFade": [
+        97.0,
+        106.0,
+        116.0,
+        122.0
+      ],
+      "medialFade": [
+        5.5,
+        11.5
+      ],
+      "armEndFade": [
+        29.0,
+        44.0
+      ]
+    },
+    "pelvis": {
+      "widthGain": 0.25,
+      "depthGain": 0.08,
+      "axisY": 1.2,
+      "verticalFade": [
+        43.509,
+        66.0,
+        78.0,
+        92.0
+      ]
+    }
+  },
+  "arms": [
+    {
+      "range": [
+        9.5,
+        31.0
+      ],
+      "axisStart": [
+        11.688,
+        1.134,
+        112.112
+      ],
+      "axisEnd": [
+        29.65,
+        0.155,
+        111.169
+      ],
+      "radialGain": 0.26
+    },
+    {
+      "range": [
+        28.5,
+        45.0
+      ],
+      "axisStart": [
+        29.65,
+        0.155,
+        111.169
+      ],
+      "axisEnd": [
+        46.553,
+        0.724,
+        110.28
+      ],
+      "radialGain": 0.2
+    },
+    {
+      "range": [
+        22.0,
+        37.5
+      ],
+      "axisStart": [
+        29.65,
+        0.155,
+        111.169
+      ],
+      "axisEnd": [
+        46.553,
+        0.724,
+        110.28
+      ],
+      "radialGain": 0.12
+    }
+  ],
+  "legs": [
+    {
+      "range": [
+        43.509,
+        79.8
+      ],
+      "axisStart": [
+        8.661,
+        2.175,
+        43.509
+      ],
+      "axisEnd": [
+        6.619,
+        1.192,
+        76.059
+      ],
+      "radialGain": 0.055
+    },
+    {
+      "range": [
+        11.5,
+        43.509
+      ],
+      "axisStart": [
+        10.978,
+        0.404,
+        6.486
+      ],
+      "axisEnd": [
+        8.661,
+        2.175,
+        43.509
+      ],
+      "radialGain": 0.09
+    }
+  ],
+  "lowerLeg": {
+    "axisStart": [
+      10.978,
+      0.404,
+      6.486
+    ],
+    "axisEnd": [
+      8.661,
+      2.175,
+      43.509
+    ],
+    "verticalFade": [
+      11.5,
+      16.0,
+      51.0,
+      60.0
+    ],
+    "widthLobes": [
+      [
+        43.5,
+        10.0,
+        0.22
+      ],
+      [
+        31.0,
+        17.0,
+        0.32
+      ],
+      [
+        14.0,
+        8.0,
+        0.1
+      ]
+    ],
+    "depthLobes": [
+      [
+        43.5,
+        9.0,
+        0.1
+      ],
+      [
+        31.0,
+        17.0,
+        0.12
+      ],
+      [
+        14.0,
+        8.0,
+        0.06
+      ]
+    ],
+    "backVolume": [
+      31.0,
+      17.0,
+      0.45
+    ]
+  },
+  "upperTransition": {
+    "headJoinFade": [
+      120.5,
+      122.5
+    ],
+    "neckBase": {
+      "verticalFade": [
+        112.0,
+        114.0,
+        118.2,
+        121.5
+      ],
+      "lateralFade": [
+        4.5,
+        7.5
+      ],
+      "axisY": 1.0,
+      "widthGain": 0.08,
+      "depthGain": 0.04
+    },
+    "trapezius": {
+      "xLobe": [
+        7.0,
+        5.2
+      ],
+      "zLobe": [
+        113.8,
+        5.5
+      ],
+      "lift": 0.75
+    },
+    "deltoid": {
+      "xLobe": [
+        14.8,
+        6.0
+      ],
+      "zLobe": [
+        112.0,
+        4.5
+      ],
+      "lift": 0.32,
+      "frontVolume": 0.24,
+      "backVolume": 0.18,
+      "frontGate": [
+        1.0,
+        3.0
+      ],
+      "backGate": [
+        -2.0,
+        0.0
+      ]
+    },
+    "frontArmFold": {
+      "xLobe": [
+        14.2,
+        5.5
+      ],
+      "zLobe": [
+        109.5,
+        6.5
+      ],
+      "frontGate": [
+        0.5,
+        3.0
+      ],
+      "volume": 0.95
+    }
+  },
+  "chestContour": {
+    "verticalFade": [
+      93.0,
+      100.0,
+      106.5,
+      112.0
+    ],
+    "lateralFade": [
+      8.5,
+      12.0
+    ],
+    "frontGate": [
+      4.5,
+      8.5
+    ],
+    "projectionPlaneY": 6.5,
+    "projectionScale": 0.84,
+    "lowering": 1.5,
+    "midlineSetback": 0.6,
+    "midlineRadius": 2.5
+  },
+  "anatomyProtection": {
+    "neckFadeZ": [
+      111.8,
+      112.75
+    ],
+    "neckFadeAbsX": [
+      5.37,
+      5.65
+    ]
+  },
+  "anatomy": [
+    {
+      "name": "Patella soft prominence",
+      "frame": "absolute",
+      "surface": "front",
+      "surfaceGate": [
+        4.5,
+        6.5
+      ],
+      "center": [
+        6.75,
+        44.3
+      ],
+      "radius": [
+        2.3,
+        3.1
+      ],
+      "amount": 0.55
+    },
+    {
+      "name": "Patella shallow surrounding contour",
+      "frame": "absolute",
+      "surface": "front",
+      "surfaceGate": [
+        4.5,
+        6.5
+      ],
+      "center": [
+        6.75,
+        44.3
+      ],
+      "radius": [
+        3.8,
+        4.7
+      ],
+      "amount": -0.1
+    },
+    {
+      "name": "Tibial front ridge",
+      "frame": "leg",
+      "surface": "front",
+      "surfaceGate": [
+        2.3,
+        4.5
+      ],
+      "center": [
+        -0.7,
+        30.5
+      ],
+      "radius": [
+        1.3,
+        12.0
+      ],
+      "amount": 0.14
+    },
+    {
+      "name": "Medial calf head",
+      "frame": "leg",
+      "surface": "back",
+      "surfaceGate": [
+        -0.2,
+        1.8
+      ],
+      "center": [
+        -1.6,
+        33.5
+      ],
+      "radius": [
+        2.5,
+        8.0
+      ],
+      "amount": -0.22
+    },
+    {
+      "name": "Lateral calf head",
+      "frame": "leg",
+      "surface": "back",
+      "surfaceGate": [
+        -0.2,
+        1.8
+      ],
+      "center": [
+        1.6,
+        35.5
+      ],
+      "radius": [
+        2.5,
+        7.0
+      ],
+      "amount": -0.18
+    },
+    {
+      "name": "Achilles soft tendon",
+      "frame": "leg",
+      "surface": "back",
+      "surfaceGate": [
+        -0.5,
+        1.0
+      ],
+      "center": [
+        0.0,
+        19.0
+      ],
+      "radius": [
+        1.15,
+        7.5
+      ],
+      "amount": -0.18
+    },
+    {
+      "name": "Elbow posterior tip",
+      "frame": "absolute",
+      "surface": "back",
+      "surfaceGate": [
+        -2.2,
+        -0.5
+      ],
+      "center": [
+        29.0,
+        110.5
+      ],
+      "radius": [
+        3.5,
+        2.6
+      ],
+      "amount": -0.24
+    },
+    {
+      "name": "Elbow anterior fold",
+      "frame": "absolute",
+      "surface": "front",
+      "surfaceGate": [
+        1.0,
+        2.5
+      ],
+      "center": [
+        29.0,
+        110.5
+      ],
+      "radius": [
+        2.5,
+        2.4
+      ],
+      "amount": -0.1
+    },
+    {
+      "name": "Lateral clavicle hint",
+      "frame": "absolute",
+      "surface": "front",
+      "surfaceGate": [
+        3.0,
+        5.0
+      ],
+      "center": [
+        8.5,
+        114.2
+      ],
+      "radius": [
+        3.0,
+        1.4
+      ],
+      "amount": 0.14
+    },
+    {
+      "name": "Scapula soft contour",
+      "frame": "absolute",
+      "surface": "back",
+      "surfaceGate": [
+        -4.0,
+        -2.0
+      ],
+      "center": [
+        7.3,
+        110.3
+      ],
+      "radius": [
+        3.5,
+        5.5
+      ],
+      "amount": -0.1
+    },
+    {
+      "name": "Upper back shallow midline",
+      "frame": "absolute",
+      "surface": "back",
+      "surfaceGate": [
+        -5.0,
+        -3.0
+      ],
+      "center": [
+        0.0,
+        105.0
+      ],
+      "radius": [
+        1.6,
+        10.0
+      ],
+      "amount": 0.08
+    }
+  ],
+  "surfaceNormals": {
+    "enabled": true,
+    "parts": [
+      "Tri Chest 0",
+      "Tri Left Upper Arm",
+      "Tri Right Upper Arm"
+    ],
+    "positionTolerance": 0.0001,
+    "hardSplitDegrees": 45.0,
+    "lateralFade": [
+      7.0,
+      11.0,
+      20.0,
+      24.0
+    ],
+    "verticalFade": [
+      103.0,
+      107.0,
+      116.0,
+      119.0
+    ],
+    "strength": 0.65
+  },
+  "preview": {
+    "clothClearance": 0.45,
+    "legAdductionDegrees": 6.0,
+    "skinRGBA": [
+      113,
+      103,
+      120,
+      255
+    ],
+    "clothRGBA": [
+      29,
+      30,
+      35,
+      255
+    ]
+  },
+  "chestRounding": {
+    "enabled": true,
+    "guideFile": "female_fit_chest_rounding_v1.json",
+    "guideSha256": "94fa89e7c6544eee59838e6266688725bf92e7eecb34f8042021fb481897a917"
+  }
+}

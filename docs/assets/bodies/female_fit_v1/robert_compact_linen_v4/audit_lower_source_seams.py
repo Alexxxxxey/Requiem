@@ -1,0 +1,17 @@
+from pathlib import Path
+import hashlib,json,numpy as np
+from body_study_wraps import make_pelvic_linen_shell,SkinSurface
+from bake_furniture_contacts import rig_fk
+from test_sleep_variants import sampler
+from review_requiem_linen_wraps import pose_points
+root=Path.cwd();pp=root/'tools/body_assets/robert_compact_linen_v4.json';p=json.loads(pp.read_text());bp=root/p['compactFit']['bodyJson'];raw=bp.read_bytes();body=json.loads(raw);before=json.dumps(body);m=make_pelvic_linen_shell(body,p);n=m['sourceSurfaceVertexCount'];skin={name:next(x for x in body['meshes']if x['name']==name)for name in ['Tri Groin 0','Tri Right Upper Leg']};sf=np.array(skin['Tri Groin 0']['faces']);lf=np.array(skin['Tri Right Upper Leg']['faces']);keep=np.array([i for i in range(len(sf))if i not in m['sourceTopologyCleanup']['removedOppositeDuplicateFlapFaces']]);fk=rig_fk(body['bones']);inverse={name:np.linalg.inv(np.array(x['world']))for name,x in body['bones'].items()};kf=root/'Animations/xbase_anim/requiem_bed.kf';kr=kf.read_bytes();ch,keys,at=sampler(kr);report=json.loads((root/'docs/assets/bodies/female_fit_v1/robert_compact_linen_v4/lower_contact_final.json').read_text());out=[]
+for group in report['groups']:
+ for sheet,parts in group['surfaces'].items():
+  for part,stats in parts.items():
+   case=stats['limiting'];t=keys[group['group']+': start']+case['timeFromStart'];world=fk({name:[at(name,c,t)for c in [0,1]]for name in ch});matrices={name:world[name]@inverse[name]for name in inverse};sp=pose_points(skin['Tri Groin 0'],matrices);lp=pose_points(skin['Tri Right Upper Leg'],matrices);i=case['baseVertex'];ref=m['sourceSurfaceLineage'][i];baseline=np.array(ref['barycentric'])@sp[sf[ref['face']]];posed=pose_points(m,matrices);q=posed[i+(n if sheet=='inner'else 0)];tri=sp[sf[keep]]if part=='pelvis'else lp[lf];cross=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]);normals=cross/np.linalg.norm(cross,axis=1)[:,None]
+   def closest(point):
+    near,bary,dist=SkinSurface.closest_on_triangles(point,tri);j=int(np.argmin(dist));return float((point-near[j])@normals[j]),int(keep[j])if part=='pelvis'else j
+   base_gap,bf=closest(baseline);cloth_gap,cf=closest(q);extra=max(0.,max(0.,-cloth_gap)-max(0.,-base_gap));out.append({'group':group['group'],'sheet':sheet,'part':part,'secondsFromStart':case['timeFromStart'],'baseVertex':i,'baselineSourcePoint':ref['sourcePoint'],'sourceGroin0SignedGap':base_gap,'sourceGroin0ClosestFace':bf,'clothSignedGap':cloth_gap,'clothClosestFace':cf,'extraNegativeGapBeyondSource':extra})
+assert bp.read_bytes()==raw and json.dumps(body)==before and kf.read_bytes()==kr
+result={'status':'READ-ONLY limiting-case baseline comparison','scope':'Each minimumsigned-contact case from representative audit; nakedactualGroin0point vsclothpoint againstsameactualposedGroin0/UpperLeg part. Signedclosestface gaps do not establish camera visibility or global bodycontainment.','sourceBodySha256':hashlib.sha256(raw).hexdigest(),'sourceKfSha256':hashlib.sha256(kr).hexdigest(),'lowerConfig':p['lowerLoincloth'],'bodyFileAndDictionaryUnchanged':True,'cases':out};path=root/'docs/assets/bodies/female_fit_v1/robert_compact_linen_v4/lower_source_seam_comparison.json';path.write_text(json.dumps(result,indent=2)+'\n')
+for x in out:print(x['group'],x['sheet'],x['part'],'source',round(x['sourceGroin0SignedGap'],6),'cloth',round(x['clothSignedGap'],6),'extra',round(x['extraNegativeGapBeyondSource'],6))

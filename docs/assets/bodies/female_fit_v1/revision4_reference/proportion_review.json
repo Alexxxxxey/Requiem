@@ -1,0 +1,80 @@
+{
+  "revision": 4,
+  "scope": "Rest-mesh cross-section bands; not a posed or illustrated measurement",
+  "beforeSha256": "5106542f88a5fa9329ec177dea8bc2cde18a40231a6ffb21c3382cae21a968d9",
+  "currentSha256": "e0b65d0df699a969f019cb5f04c942b135648dcf6d10c4c6b2774e6fef560da0",
+  "regions": [
+    {
+      "region": "knee",
+      "nativeZ": [
+        42,
+        45
+      ],
+      "previousWidthDepth": [
+        7.280850648880005,
+        8.171095252037048
+      ],
+      "currentWidthDepth": [
+        9.186511993408203,
+        9.413018703460693
+      ],
+      "widthRatioToRevision2": 1.2617360850303037
+    },
+    {
+      "region": "calf",
+      "nativeZ": [
+        29,
+        33
+      ],
+      "previousWidthDepth": [
+        8.457744121551514,
+        9.042830228805542
+      ],
+      "currentWidthDepth": [
+        10.932776927947998,
+        10.73046064376831
+      ],
+      "widthRatioToRevision2": 1.292635101136455
+    },
+    {
+      "region": "ankle transition",
+      "nativeZ": [
+        14,
+        18
+      ],
+      "previousWidthDepth": [
+        4.752891540527344,
+        5.755232751369476
+      ],
+      "currentWidthDepth": [
+        5.25068998336792,
+        6.236627578735352
+      ],
+      "widthRatioToRevision2": 1.1047359146733957
+    },
+    {
+      "region": "lower thigh",
+      "nativeZ": [
+        50,
+        54
+      ],
+      "previousWidthDepth": [
+        9.71937608718872,
+        9.55263340473175
+      ],
+      "currentWidthDepth": [
+        9.723583698272705,
+        9.55263340473175
+      ],
+      "widthRatioToRevision2": 1.0004329095866071
+    }
+  ],
+  "wholeFigureAudit": {
+    "shouldersPelvisWaist": "Keep revision2 shape; no further frame growth",
+    "arms": "Modestly fuller upper arm/forearm plus elbow bridge; source hand remains fixed",
+    "legs": "Fill knee/calf/ankle; upper-thigh form retained apart from continuous knee transition",
+    "neckHandsFeet": "Fixed endpoints/parts for current prototype; final shape/detail not accepted",
+    "head": "Separate placeholder; not final body sculpt",
+    "anatomy": "Soft Y-only landmarks; see anatomy_review.json; widths/heights retained from revision3"
+  }
+}

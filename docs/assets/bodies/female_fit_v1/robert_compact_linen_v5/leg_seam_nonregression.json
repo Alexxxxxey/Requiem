@@ -1,0 +1,471 @@
+{
+  "status": "PASS exact V4 leg-seam coordinates/weights/posed coordinates and positive parent-normal agreement",
+  "scope": "Verify the frozen V4 leg-seam triangles survive V5's bounded refinement. Helper doubles and12selected actualKF poses; native-float, broad visibility and final art remain separate.",
+  "profileSha256": "d0a9cf88647429f4b837d7af5c63e40683489edfd854575b0f5c87c57c08c360",
+  "bodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "bankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "lowerConfig": {
+    "sourceMesh": "Tri Groin 0",
+    "waistTopZ": 83.0,
+    "frontDip": 0.7,
+    "clearance": 0.022,
+    "thickness": 0.0,
+    "waistClearance": {
+      "amount": 0.09,
+      "startZ": 80.0,
+      "endZ": 82.0
+    },
+    "binding": {
+      "sourceThighScale": 0.99,
+      "frontGateCosine": [
+        0.1,
+        0.7
+      ],
+      "lateralFadeX": [
+        5.0,
+        9.0
+      ],
+      "upperFadeZ": [
+        78.0,
+        81.0
+      ],
+      "targetBone": "Bip01 Pelvis",
+      "leftThighBone": "Bip01 L Thigh",
+      "rightThighBone": "Bip01 R Thigh",
+      "reason": "Small static front-crotch cloth mass transfer toward pelvis prevents native skin folds from piercing linen."
+    },
+    "mode": "thin_paired",
+    "rearBridge": {
+      "strength": 0.95,
+      "lowerFadeZ": [
+        70.5,
+        73.5
+      ],
+      "upperFadeZ": [
+        81.5,
+        83.0
+      ],
+      "lateralFadeX": [
+        3.5,
+        7.5
+      ],
+      "rearGateCosine": [
+        0.15,
+        0.8
+      ],
+      "loft": 0.1
+    },
+    "wrapUV": {
+      "radiusNative": 10.0,
+      "seam": "left"
+    },
+    "wrapRelief": {
+      "lowerFadeZ": [
+        77.0,
+        78.0
+      ],
+      "folds": [
+        {
+          "kind": "lap",
+          "height": 79.4,
+          "frontSlant": 3.4,
+          "rearSlant": -1.4,
+          "width": 0.3,
+          "heightNative": 0.28
+        },
+        {
+          "kind": "crease",
+          "height": 81.0,
+          "frontSlant": 2.5,
+          "rearSlant": -1.0,
+          "width": 0.55,
+          "heightNative": 0.1
+        }
+      ],
+      "waistRoll": {
+        "belowTop": 0.4,
+        "width": 0.4,
+        "heightNative": 0.08
+      },
+      "loftNative": 0.06,
+      "lateralFadeX": [
+        9.5,
+        11.0
+      ]
+    },
+    "refine": {
+      "aboveZ": 77.0,
+      "maxEdge": 0.65,
+      "levels": 2,
+      "maxAbsX": 10.5
+    }
+  },
+  "geometry": {
+    "status": "PASS bounded geometry, UV, declared surface construction and source-transfer checks",
+    "scope": "Own emitted garment geometry only; no assertion of pose clearance, native animation/contact or final visual acceptance",
+    "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "meshes": [
+      {
+        "mesh": "Pelvic linen full coverage",
+        "vertices": 4132,
+        "faces": 7848,
+        "minimumTriangleDoubleArea": 0.0012680343197569348,
+        "minimumUVDoubleArea": 7.223006465102078e-06,
+        "surfaceMode": "thin_paired",
+        "pairedFaceCount": 3924,
+        "exactCoincidentBackfaces": true,
+        "zeroThicknessIntentional": true,
+        "logicalOpeningCount": 3,
+        "logicalBoundaryEdges": 194,
+        "signedSurfaceVolume": 6.366462912410498e-12,
+        "maximumSourceBarycentricPointError": 2.8435583831733384e-14,
+        "maximumRawTransferredWeightError": 2.220446049250313e-16,
+        "maximumFinalWeightTotalError": 2.220446049250313e-16
+      }
+    ]
+  },
+  "preservation": [
+    {
+      "sourceFace": 413,
+      "v4OwnFace": 407,
+      "v5OwnFace": 1941,
+      "exactRestCoordinates": true,
+      "exactFinalCornerWeights": true,
+      "triangleCount": 1
+    },
+    {
+      "sourceFace": 844,
+      "v4OwnFace": 832,
+      "v5OwnFace": 3906,
+      "exactRestCoordinates": true,
+      "exactFinalCornerWeights": true,
+      "triangleCount": 1
+    }
+  ],
+  "poses": [
+    {
+      "group": "requiembedsouth",
+      "phase": "entry2.4",
+      "nativeTime": 2.4,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999290894070748,
+          "shaderGeometricNormalCosine": -0.8498801537594526,
+          "v4ShaderGeometricNormalCosine": -0.849965477996811,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.021116349971078308
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999730151498,
+          "shaderGeometricNormalCosine": 0.8908986657765591,
+          "v4ShaderGeometricNormalCosine": 0.8909395417659696,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.02890971106231568
+        }
+      ]
+    },
+    {
+      "group": "requiembedsouth",
+      "phase": "entry70",
+      "nativeTime": 4.480000066757202,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999995466742436,
+          "shaderGeometricNormalCosine": 0.360606272500559,
+          "v4ShaderGeometricNormalCosine": 0.3594279459722945,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.35411515538779786
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.999990071561399,
+          "shaderGeometricNormalCosine": -0.5387804386249895,
+          "v4ShaderGeometricNormalCosine": -0.539309304445281,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.09059488878675503
+        }
+      ]
+    },
+    {
+      "group": "requiembedsouth",
+      "phase": "rise_mid",
+      "nativeTime": 16.466666221618652,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999944270447,
+          "shaderGeometricNormalCosine": 0.999072470868645,
+          "v4ShaderGeometricNormalCosine": 0.9990675814567311,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.3056935930622532
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999952433074,
+          "shaderGeometricNormalCosine": 0.9997647223214892,
+          "v4ShaderGeometricNormalCosine": 0.9997752913650265,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.3712252208439715
+        }
+      ]
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "phase": "entry2.4",
+      "nativeTime": 44.4,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999290892708644,
+          "shaderGeometricNormalCosine": -0.8498813188211621,
+          "v4ShaderGeometricNormalCosine": -0.8499666413977263,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.021115796225106735
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999730098119,
+          "shaderGeometricNormalCosine": 0.8908987746566834,
+          "v4ShaderGeometricNormalCosine": 0.8909396503410358,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.028909787237521082
+        }
+      ]
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "phase": "entry70",
+      "nativeTime": 45.35999946594238,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999963220378,
+          "shaderGeometricNormalCosine": 0.9998018991908061,
+          "v4ShaderGeometricNormalCosine": 0.9998116484302128,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.28558674314005206
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999971604804,
+          "shaderGeometricNormalCosine": 0.9996515679025513,
+          "v4ShaderGeometricNormalCosine": 0.999662614690757,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.3733028769343883
+        }
+      ]
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "phase": "rise_mid",
+      "nativeTime": 50.89999961853027,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999290874333887,
+          "shaderGeometricNormalCosine": -0.8498784809352345,
+          "v4ShaderGeometricNormalCosine": -0.8499638077824505,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.02111680626216802
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999730238601,
+          "shaderGeometricNormalCosine": 0.8908986409858964,
+          "v4ShaderGeometricNormalCosine": 0.8909395175331902,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.028909722289168237
+        }
+      ]
+    },
+    {
+      "group": "requiembednorth",
+      "phase": "entry2.4",
+      "nativeTime": 86.4,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.999999971954171,
+          "shaderGeometricNormalCosine": 0.8908996023695644,
+          "v4ShaderGeometricNormalCosine": 0.8909411187547579,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.02891066935327317
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999275567669005,
+          "shaderGeometricNormalCosine": -0.8499044209845821,
+          "v4ShaderGeometricNormalCosine": -0.849988403038874,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.021118516688870412
+        }
+      ]
+    },
+    {
+      "group": "requiembednorth",
+      "phase": "entry70",
+      "nativeTime": 88.48000106811523,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999899090176154,
+          "shaderGeometricNormalCosine": -0.5388183433329293,
+          "v4ShaderGeometricNormalCosine": -0.5393554858951867,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.09059875704050895
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999995280791838,
+          "shaderGeometricNormalCosine": 0.36057182599536336,
+          "v4ShaderGeometricNormalCosine": 0.3594116909897169,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.3541043477769382
+        }
+      ]
+    },
+    {
+      "group": "requiembednorth",
+      "phase": "rise_mid",
+      "nativeTime": 100.46666717529297,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.999999995333736,
+          "shaderGeometricNormalCosine": 0.9997645030381164,
+          "v4ShaderGeometricNormalCosine": 0.9997752410228555,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.37123045013334705
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999941956847,
+          "shaderGeometricNormalCosine": 0.9990723217216255,
+          "v4ShaderGeometricNormalCosine": 0.9990675043689138,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.30568619083043647
+        }
+      ]
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "phase": "entry2.4",
+      "nativeTime": 128.4,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999719872292,
+          "shaderGeometricNormalCosine": 0.8908994302572313,
+          "v4ShaderGeometricNormalCosine": 0.8909409487197746,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.02891064031668
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999275504213405,
+          "shaderGeometricNormalCosine": -0.8498980768831879,
+          "v4ShaderGeometricNormalCosine": -0.8499820685532083,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.021120449374294734
+        }
+      ]
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "phase": "entry70",
+      "nativeTime": 129.36000213623046,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999971915091,
+          "shaderGeometricNormalCosine": 0.9996513383172688,
+          "v4ShaderGeometricNormalCosine": 0.9996625615981434,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.37330908629105997
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999962846474,
+          "shaderGeometricNormalCosine": 0.9998020894104866,
+          "v4ShaderGeometricNormalCosine": 0.9998116852181569,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.2855810313095019
+        }
+      ]
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "phase": "rise_mid",
+      "nativeTime": 134.9000015258789,
+      "facets": [
+        {
+          "sourceFace": 413,
+          "ownFace": 1941,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.9999999719309464,
+          "shaderGeometricNormalCosine": 0.890900066792013,
+          "v4ShaderGeometricNormalCosine": 0.8909415818554147,
+          "maximumRestNormalDifferenceFromV4": 0.001508866848356446,
+          "posedTriangleArea": 0.028910994273443666
+        },
+        {
+          "sourceFace": 844,
+          "ownFace": 3906,
+          "exactV4PosedCoordinates": true,
+          "sourceRelativeNormalCosine": 0.999927556191038,
+          "shaderGeometricNormalCosine": -0.8499093893864407,
+          "v4ShaderGeometricNormalCosine": -0.8499933644660589,
+          "maximumRestNormalDifferenceFromV4": 0.0014855654813398346,
+          "posedTriangleArea": 0.021116154292289146
+        }
+      ]
+    }
+  ]
+}

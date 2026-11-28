@@ -1,0 +1,1546 @@
+{
+  "date": "2026-11-18",
+  "scope": "Illustrative silhouette comparison only; no model change or anatomical certification",
+  "projectionSha256": "eb48bbaf56d4a6886e2d1e0259f7499df36ebab3a2d4bf309bd8a1774d9a15e7",
+  "registrationSha256": "07e043be851813d24a9e5233c4354701a8fb17215f7ac31de4b7a68c04396adf",
+  "alignment": "One isotropic scale from sole to outer deltoid top, followed by translation only",
+  "perPartWarping": false,
+  "legReposing": false,
+  "results": [
+    {
+      "reference": "docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround_t_pose.png",
+      "sha256": "72f47c4d0bebd2a9d514a00cff9923b73f21f5a41b3d77a37e619f843c59a46f",
+      "pose": "t",
+      "views": [
+        {
+          "view": "front",
+          "modelAnchors": {
+            "floorY": 1357.91601,
+            "shoulderY": 278.90241,
+            "axisX": 749.99937
+          },
+          "conceptAnchors": {
+            "label": "Спереди",
+            "axisX": 472,
+            "floorY": 665,
+            "shoulderY": 175,
+            "shoulderYUncertainty": 5,
+            "floorYUncertainty": 2,
+            "axisXUncertainty": 3,
+            "plotCrop": [
+              282,
+              55,
+              662,
+              680
+            ],
+            "waistYBand": [
+              250,
+              300
+            ],
+            "legMeasureBands": {
+              "calf": [
+                535,
+                551
+              ],
+              "ankleStance": [
+                620,
+                635
+              ]
+            },
+            "legMeasureHalfWidth": 100,
+            "armSpanEndpointsX": [
+              178,
+              767
+            ],
+            "modelWaistYBand": [
+              225,
+              300
+            ],
+            "fullArmPlotCrop": [
+              160,
+              55,
+              790,
+              680
+            ]
+          },
+          "scaleXY": [
+            0.45411846523528526,
+            0.45411846523528526
+          ],
+          "translationXY": [
+            131.41143716816913,
+            48.345265620377745
+          ],
+          "plotCrop": [
+            282,
+            55,
+            662,
+            680
+          ],
+          "plotUniformScale": 1.36,
+          "waist": {
+            "concept": {
+              "width": 74.0,
+              "selectedRows": [
+                {
+                  "y": 269,
+                  "left": 436,
+                  "right": 509,
+                  "width": 74
+                },
+                {
+                  "y": 270,
+                  "left": 436,
+                  "right": 509,
+                  "width": 74
+                },
+                {
+                  "y": 271,
+                  "left": 436,
+                  "right": 509,
+                  "width": 74
+                },
+                {
+                  "y": 272,
+                  "left": 436,
+                  "right": 509,
+                  "width": 74
+                },
+                {
+                  "y": 273,
+                  "left": 435,
+                  "right": 509,
+                  "width": 75
+                }
+              ],
+              "edgeUncertaintyPixels": 2,
+              "method": "central visible skin, five narrowest rows in explicit waist band"
+            },
+            "model": {
+              "width": 74.0,
+              "selectedRows": [
+                {
+                  "y": 270,
+                  "left": 435,
+                  "right": 508,
+                  "width": 74
+                },
+                {
+                  "y": 271,
+                  "left": 435,
+                  "right": 508,
+                  "width": 74
+                },
+                {
+                  "y": 272,
+                  "left": 435,
+                  "right": 508,
+                  "width": 74
+                },
+                {
+                  "y": 273,
+                  "left": 435,
+                  "right": 508,
+                  "width": 74
+                },
+                {
+                  "y": 274,
+                  "left": 435,
+                  "right": 508,
+                  "width": 74
+                }
+              ]
+            },
+            "modelMinusConceptPercent": 0.0,
+            "registrationShoulderUncertaintyPixels": 5,
+            "quantizedNarrowestRowDeltaPixels": -1.0,
+            "minimumHeightScope": "Quantized five-row raster statistic only; a broad near-flat waist has no stable anatomical minimum here. Use exact mesh sections before reshaping."
+          },
+          "calf": {
+            "concept": {
+              "rows": [
+                {
+                  "y": 535,
+                  "widths": [
+                    44,
+                    43
+                  ],
+                  "centerSeparation": 52.5
+                },
+                {
+                  "y": 536,
+                  "widths": [
+                    44,
+                    42
+                  ],
+                  "centerSeparation": 52.0
+                },
+                {
+                  "y": 537,
+                  "widths": [
+                    44,
+                    42
+                  ],
+                  "centerSeparation": 52.0
+                },
+                {
+                  "y": 538,
+                  "widths": [
+                    44,
+                    42
+                  ],
+                  "centerSeparation": 52.0
+                },
+                {
+                  "y": 539,
+                  "widths": [
+                    44,
+                    42
+                  ],
+                  "centerSeparation": 52.0
+                },
+                {
+                  "y": 540,
+                  "widths": [
+                    44,
+                    43
+                  ],
+                  "centerSeparation": 51.5
+                },
+                {
+                  "y": 541,
+                  "widths": [
+                    44,
+                    43
+                  ],
+                  "centerSeparation": 51.5
+                },
+                {
+                  "y": 542,
+                  "widths": [
+                    44,
+                    43
+                  ],
+                  "centerSeparation": 51.5
+                },
+                {
+                  "y": 543,
+                  "widths": [
+                    44,
+                    43
+                  ],
+                  "centerSeparation": 51.5
+                },
+                {
+                  "y": 544,
+                  "widths": [
+                    43,
+                    42
+                  ],
+                  "centerSeparation": 50.5
+                },
+                {
+                  "y": 545,
+                  "widths": [
+                    43,
+                    42
+                  ],
+                  "centerSeparation": 50.5
+                },
+                {
+                  "y": 546,
+                  "widths": [
+                    43,
+                    42
+                  ],
+                  "centerSeparation": 50.5
+                },
+                {
+                  "y": 547,
+                  "widths": [
+                    43,
+                    42
+                  ],
+                  "centerSeparation": 50.5
+                },
+                {
+                  "y": 548,
+                  "widths": [
+                    42,
+                    41
+                  ],
+                  "centerSeparation": 50.5
+                },
+                {
+                  "y": 549,
+                  "widths": [
+                    42,
+                    41
+                  ],
+                  "centerSeparation": 50.5
+                },
+                {
+                  "y": 550,
+                  "widths": [
+                    42,
+                    41
+                  ],
+                  "centerSeparation": 50.5
+                }
+              ],
+              "meanIndividualWidth": 43.0,
+              "centerSeparation": 51.5
+            },
+            "model": {
+              "rows": [
+                {
+                  "y": 535,
+                  "widths": [
+                    42,
+                    42
+                  ],
+                  "centerSeparation": 76.0
+                },
+                {
+                  "y": 536,
+                  "widths": [
+                    41,
+                    41
+                  ],
+                  "centerSeparation": 77.0
+                },
+                {
+                  "y": 537,
+                  "widths": [
+                    41,
+                    41
+                  ],
+                  "centerSeparation": 77.0
+                },
+                {
+                  "y": 538,
+                  "widths": [
+                    41,
+                    41
+                  ],
+                  "centerSeparation": 77.0
+                },
+                {
+                  "y": 539,
+                  "widths": [
+                    41,
+                    41
+                  ],
+                  "centerSeparation": 77.0
+                },
+                {
+                  "y": 540,
+                  "widths": [
+                    41,
+                    41
+                  ],
+                  "centerSeparation": 77.0
+                },
+                {
+                  "y": 541,
+                  "widths": [
+                    41,
+                    41
+                  ],
+                  "centerSeparation": 77.0
+                },
+                {
+                  "y": 542,
+                  "widths": [
+                    41,
+                    41
+                  ],
+                  "centerSeparation": 77.0
+                },
+                {
+                  "y": 543,
+                  "widths": [
+                    41,
+                    41
+                  ],
+                  "centerSeparation": 77.0
+                },
+                {
+                  "y": 544,
+                  "widths": [
+                    41,
+                    41
+                  ],
+                  "centerSeparation": 77.0
+                },
+                {
+                  "y": 545,
+                  "widths": [
+                    40,
+                    40
+                  ],
+                  "centerSeparation": 78.0
+                },
+                {
+                  "y": 546,
+                  "widths": [
+                    40,
+                    40
+                  ],
+                  "centerSeparation": 78.0
+                },
+                {
+                  "y": 547,
+                  "widths": [
+                    40,
+                    40
+                  ],
+                  "centerSeparation": 78.0
+                },
+                {
+                  "y": 548,
+                  "widths": [
+                    40,
+                    40
+                  ],
+                  "centerSeparation": 78.0
+                },
+                {
+                  "y": 549,
+                  "widths": [
+                    40,
+                    40
+                  ],
+                  "centerSeparation": 78.0
+                },
+                {
+                  "y": 550,
+                  "widths": [
+                    40,
+                    40
+                  ],
+                  "centerSeparation": 78.0
+                }
+              ],
+              "meanIndividualWidth": 41.0,
+              "centerSeparation": 77.0
+            },
+            "individualWidthDeltaPercent": -4.651162790697672,
+            "centerSeparationRatio": 1.4951456310679612
+          },
+          "ankleStance": {
+            "concept": {
+              "rows": [
+                {
+                  "y": 620,
+                  "widths": [
+                    24,
+                    24
+                  ],
+                  "centerSeparation": 39.0
+                },
+                {
+                  "y": 621,
+                  "widths": [
+                    24,
+                    24
+                  ],
+                  "centerSeparation": 39.0
+                },
+                {
+                  "y": 622,
+                  "widths": [
+                    24,
+                    25
+                  ],
+                  "centerSeparation": 38.5
+                },
+                {
+                  "y": 623,
+                  "widths": [
+                    25,
+                    25
+                  ],
+                  "centerSeparation": 38.0
+                },
+                {
+                  "y": 624,
+                  "widths": [
+                    26,
+                    25
+                  ],
+                  "centerSeparation": 38.5
+                },
+                {
+                  "y": 625,
+                  "widths": [
+                    26,
+                    25
+                  ],
+                  "centerSeparation": 38.5
+                },
+                {
+                  "y": 626,
+                  "widths": [
+                    27,
+                    26
+                  ],
+                  "centerSeparation": 37.5
+                },
+                {
+                  "y": 627,
+                  "widths": [
+                    27,
+                    26
+                  ],
+                  "centerSeparation": 37.5
+                },
+                {
+                  "y": 628,
+                  "widths": [
+                    27,
+                    26
+                  ],
+                  "centerSeparation": 37.5
+                },
+                {
+                  "y": 629,
+                  "widths": [
+                    27,
+                    27
+                  ],
+                  "centerSeparation": 38.0
+                },
+                {
+                  "y": 630,
+                  "widths": [
+                    26,
+                    26
+                  ],
+                  "centerSeparation": 39.0
+                },
+                {
+                  "y": 631,
+                  "widths": [
+                    26,
+                    26
+                  ],
+                  "centerSeparation": 39.0
+                },
+                {
+                  "y": 632,
+                  "widths": [
+                    26,
+                    26
+                  ],
+                  "centerSeparation": 39.0
+                },
+                {
+                  "y": 633,
+                  "widths": [
+                    26,
+                    25
+                  ],
+                  "centerSeparation": 38.5
+                },
+                {
+                  "y": 634,
+                  "widths": [
+                    26,
+                    25
+                  ],
+                  "centerSeparation": 38.5
+                }
+              ],
+              "meanIndividualWidth": 25.5,
+              "centerSeparation": 38.5
+            },
+            "model": {
+              "rows": [
+                {
+                  "y": 620,
+                  "widths": [
+                    17,
+                    17
+                  ],
+                  "centerSeparation": 89.0
+                },
+                {
+                  "y": 621,
+                  "widths": [
+                    17,
+                    17
+                  ],
+                  "centerSeparation": 89.0
+                },
+                {
+                  "y": 622,
+                  "widths": [
+                    17,
+                    17
+                  ],
+                  "centerSeparation": 89.0
+                },
+                {
+                  "y": 623,
+                  "widths": [
+                    17,
+                    17
+                  ],
+                  "centerSeparation": 89.0
+                },
+                {
+                  "y": 624,
+                  "widths": [
+                    17,
+                    17
+                  ],
+                  "centerSeparation": 89.0
+                },
+                {
+                  "y": 625,
+                  "widths": [
+                    17,
+                    17
+                  ],
+                  "centerSeparation": 89.0
+                },
+                {
+                  "y": 626,
+                  "widths": [
+                    17,
+                    17
+                  ],
+                  "centerSeparation": 89.0
+                },
+                {
+                  "y": 627,
+                  "widths": [
+                    18,
+                    18
+                  ],
+                  "centerSeparation": 90.0
+                },
+                {
+                  "y": 628,
+                  "widths": [
+                    18,
+                    18
+                  ],
+                  "centerSeparation": 90.0
+                },
+                {
+                  "y": 629,
+                  "widths": [
+                    18,
+                    18
+                  ],
+                  "centerSeparation": 90.0
+                },
+                {
+                  "y": 630,
+                  "widths": [
+                    18,
+                    18
+                  ],
+                  "centerSeparation": 90.0
+                },
+                {
+                  "y": 631,
+                  "widths": [
+                    18,
+                    18
+                  ],
+                  "centerSeparation": 90.0
+                },
+                {
+                  "y": 632,
+                  "widths": [
+                    18,
+                    18
+                  ],
+                  "centerSeparation": 90.0
+                },
+                {
+                  "y": 633,
+                  "widths": [
+                    18,
+                    18
+                  ],
+                  "centerSeparation": 90.0
+                },
+                {
+                  "y": 634,
+                  "widths": [
+                    18,
+                    18
+                  ],
+                  "centerSeparation": 90.0
+                }
+              ],
+              "meanIndividualWidth": 18.0,
+              "centerSeparation": 90.0
+            },
+            "individualWidthDeltaPercent": -29.411764705882348,
+            "centerSeparationRatio": 2.3376623376623376
+          },
+          "armSpan": {
+            "conceptPixels": 589,
+            "modelPixels": 514,
+            "deltaPercent": -12.733446519524616,
+            "conceptEndpointUncertaintyPixels": 3
+          }
+        },
+        {
+          "view": "profile",
+          "modelAnchors": {
+            "floorY": 1357.91556,
+            "shoulderY": 278.90191,
+            "axisX": 766.03845
+          },
+          "conceptAnchors": {
+            "label": "Справа",
+            "axisX": 1060,
+            "floorY": 665,
+            "shoulderY": 175,
+            "shoulderYUncertainty": 5,
+            "floorYUncertainty": 2,
+            "axisXUncertainty": 3,
+            "plotCrop": [
+              995,
+              55,
+              1155,
+              680
+            ]
+          },
+          "scaleXY": [
+            0.4541184441920638,
+            0.4541184441920638
+          ],
+          "translationXY": [
+            712.1278108946999,
+            48.34549854860495
+          ],
+          "plotCrop": [
+            995,
+            55,
+            1155,
+            680
+          ],
+          "plotUniformScale": 1.36
+        },
+        {
+          "view": "back",
+          "modelAnchors": {
+            "floorY": 1357.91601,
+            "shoulderY": 278.90241,
+            "axisX": 750.0
+          },
+          "conceptAnchors": {
+            "label": "Сзади",
+            "axisX": 1696,
+            "floorY": 665,
+            "shoulderY": 175,
+            "shoulderYUncertainty": 5,
+            "floorYUncertainty": 2,
+            "axisXUncertainty": 3,
+            "plotCrop": [
+              1506,
+              55,
+              1886,
+              680
+            ],
+            "fullArmPlotCrop": [
+              1380,
+              55,
+              2020,
+              680
+            ]
+          },
+          "scaleXY": [
+            0.45411846523528526,
+            0.45411846523528526
+          ],
+          "translationXY": [
+            1355.411151073536,
+            48.345265620377745
+          ],
+          "plotCrop": [
+            1506,
+            55,
+            1886,
+            680
+          ],
+          "plotUniformScale": 1.36
+        }
+      ],
+      "output": "overlay_t.png",
+      "outputSha256": "b6e6421f1b2f307da03827983c3415a3580e38d8f01b8d1bf3971b82e7d9eb11",
+      "fullArmOutput": "overlay_t_full_arms.png",
+      "fullArmOutputSha256": "4280abd771365218bb4634e1f479c8aaadfffe22d50765ff19975620f3f72b1d"
+    },
+    {
+      "reference": "docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround.png",
+      "sha256": "ce103d90fda8e202abe05fe88f9fd76a7c204af215e3e06eca61f515195c20a2",
+      "pose": "a",
+      "views": [
+        {
+          "view": "front",
+          "modelAnchors": {
+            "floorY": 1357.91601,
+            "shoulderY": 289.99763,
+            "axisX": 749.99937
+          },
+          "conceptAnchors": {
+            "label": "Спереди",
+            "axisX": 295,
+            "floorY": 873,
+            "shoulderY": 225,
+            "shoulderYUncertainty": 5,
+            "floorYUncertainty": 2,
+            "axisXUncertainty": 3,
+            "plotCrop": [
+              90,
+              65,
+              500,
+              890
+            ],
+            "waistYBand": [
+              335,
+              390
+            ],
+            "legMeasureBands": {
+              "calf": [
+                700,
+                720
+              ],
+              "ankleStance": [
+                805,
+                820
+              ]
+            },
+            "legMeasureHalfWidth": 120,
+            "modelWaistYBand": [
+              300,
+              390
+            ]
+          },
+          "scaleXY": [
+            0.6067879457229681,
+            0.6067879457229681
+          ],
+          "translationXY": [
+            -160.09057701582032,
+            49.03293382777065
+          ],
+          "plotCrop": [
+            90,
+            65,
+            500,
+            890
+          ],
+          "plotUniformScale": 1.0303030303030303,
+          "waist": {
+            "concept": {
+              "width": 95.0,
+              "selectedRows": [
+                {
+                  "y": 358,
+                  "left": 249,
+                  "right": 342,
+                  "width": 94
+                },
+                {
+                  "y": 350,
+                  "left": 248,
+                  "right": 342,
+                  "width": 95
+                },
+                {
+                  "y": 351,
+                  "left": 248,
+                  "right": 342,
+                  "width": 95
+                },
+                {
+                  "y": 352,
+                  "left": 248,
+                  "right": 342,
+                  "width": 95
+                },
+                {
+                  "y": 353,
+                  "left": 248,
+                  "right": 342,
+                  "width": 95
+                }
+              ],
+              "edgeUncertaintyPixels": 2,
+              "method": "central visible skin, five narrowest rows in explicit waist band"
+            },
+            "model": {
+              "width": 100.0,
+              "selectedRows": [
+                {
+                  "y": 340,
+                  "left": 245,
+                  "right": 344,
+                  "width": 100
+                },
+                {
+                  "y": 341,
+                  "left": 245,
+                  "right": 344,
+                  "width": 100
+                },
+                {
+                  "y": 342,
+                  "left": 245,
+                  "right": 344,
+                  "width": 100
+                },
+                {
+                  "y": 343,
+                  "left": 245,
+                  "right": 344,
+                  "width": 100
+                },
+                {
+                  "y": 344,
+                  "left": 245,
+                  "right": 344,
+                  "width": 100
+                }
+              ]
+            },
+            "modelMinusConceptPercent": 5.263157894736836,
+            "registrationShoulderUncertaintyPixels": 5,
+            "quantizedNarrowestRowDeltaPixels": 10.0,
+            "minimumHeightScope": "Quantized five-row raster statistic only; a broad near-flat waist has no stable anatomical minimum here. Use exact mesh sections before reshaping."
+          },
+          "calf": {
+            "concept": {
+              "rows": [
+                {
+                  "y": 700,
+                  "widths": [
+                    56,
+                    54
+                  ],
+                  "centerSeparation": 58.0
+                },
+                {
+                  "y": 701,
+                  "widths": [
+                    55,
+                    54
+                  ],
+                  "centerSeparation": 57.5
+                },
+                {
+                  "y": 702,
+                  "widths": [
+                    55,
+                    54
+                  ],
+                  "centerSeparation": 57.5
+                },
+                {
+                  "y": 703,
+                  "widths": [
+                    55,
+                    54
+                  ],
+                  "centerSeparation": 57.5
+                },
+                {
+                  "y": 704,
+                  "widths": [
+                    55,
+                    53
+                  ],
+                  "centerSeparation": 57.0
+                },
+                {
+                  "y": 705,
+                  "widths": [
+                    55,
+                    54
+                  ],
+                  "centerSeparation": 56.5
+                },
+                {
+                  "y": 706,
+                  "widths": [
+                    55,
+                    54
+                  ],
+                  "centerSeparation": 56.5
+                },
+                {
+                  "y": 707,
+                  "widths": [
+                    55,
+                    54
+                  ],
+                  "centerSeparation": 56.5
+                },
+                {
+                  "y": 708,
+                  "widths": [
+                    54,
+                    53
+                  ],
+                  "centerSeparation": 56.5
+                },
+                {
+                  "y": 709,
+                  "widths": [
+                    54,
+                    53
+                  ],
+                  "centerSeparation": 56.5
+                },
+                {
+                  "y": 710,
+                  "widths": [
+                    54,
+                    53
+                  ],
+                  "centerSeparation": 56.5
+                },
+                {
+                  "y": 711,
+                  "widths": [
+                    54,
+                    52
+                  ],
+                  "centerSeparation": 56.0
+                },
+                {
+                  "y": 712,
+                  "widths": [
+                    54,
+                    52
+                  ],
+                  "centerSeparation": 56.0
+                },
+                {
+                  "y": 713,
+                  "widths": [
+                    53,
+                    52
+                  ],
+                  "centerSeparation": 55.5
+                },
+                {
+                  "y": 714,
+                  "widths": [
+                    53,
+                    52
+                  ],
+                  "centerSeparation": 55.5
+                },
+                {
+                  "y": 715,
+                  "widths": [
+                    53,
+                    52
+                  ],
+                  "centerSeparation": 55.5
+                },
+                {
+                  "y": 716,
+                  "widths": [
+                    53,
+                    52
+                  ],
+                  "centerSeparation": 55.5
+                },
+                {
+                  "y": 717,
+                  "widths": [
+                    52,
+                    52
+                  ],
+                  "centerSeparation": 55.0
+                },
+                {
+                  "y": 718,
+                  "widths": [
+                    52,
+                    51
+                  ],
+                  "centerSeparation": 54.5
+                },
+                {
+                  "y": 719,
+                  "widths": [
+                    52,
+                    51
+                  ],
+                  "centerSeparation": 54.5
+                }
+              ],
+              "meanIndividualWidth": 53.5,
+              "centerSeparation": 56.5
+            },
+            "model": {
+              "rows": [
+                {
+                  "y": 700,
+                  "widths": [
+                    56,
+                    56
+                  ],
+                  "centerSeparation": 102.0
+                },
+                {
+                  "y": 701,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 702,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 703,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 704,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 705,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 706,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 707,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 708,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 709,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 710,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 711,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 712,
+                  "widths": [
+                    55,
+                    55
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 713,
+                  "widths": [
+                    54,
+                    54
+                  ],
+                  "centerSeparation": 104.0
+                },
+                {
+                  "y": 714,
+                  "widths": [
+                    54,
+                    54
+                  ],
+                  "centerSeparation": 104.0
+                },
+                {
+                  "y": 715,
+                  "widths": [
+                    54,
+                    54
+                  ],
+                  "centerSeparation": 104.0
+                },
+                {
+                  "y": 716,
+                  "widths": [
+                    53,
+                    53
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 717,
+                  "widths": [
+                    53,
+                    53
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 718,
+                  "widths": [
+                    53,
+                    53
+                  ],
+                  "centerSeparation": 103.0
+                },
+                {
+                  "y": 719,
+                  "widths": [
+                    53,
+                    53
+                  ],
+                  "centerSeparation": 103.0
+                }
+              ],
+              "meanIndividualWidth": 55.0,
+              "centerSeparation": 103.0
+            },
+            "individualWidthDeltaPercent": 2.8037383177569986,
+            "centerSeparationRatio": 1.823008849557522
+          },
+          "ankleStance": {
+            "concept": {
+              "rows": [
+                {
+                  "y": 805,
+                  "widths": [
+                    31,
+                    29
+                  ],
+                  "centerSeparation": 38.0
+                },
+                {
+                  "y": 806,
+                  "widths": [
+                    31,
+                    30
+                  ],
+                  "centerSeparation": 37.5
+                },
+                {
+                  "y": 807,
+                  "widths": [
+                    32,
+                    30
+                  ],
+                  "centerSeparation": 37.0
+                },
+                {
+                  "y": 808,
+                  "widths": [
+                    32,
+                    31
+                  ],
+                  "centerSeparation": 36.5
+                },
+                {
+                  "y": 809,
+                  "widths": [
+                    32,
+                    31
+                  ],
+                  "centerSeparation": 35.5
+                },
+                {
+                  "y": 810,
+                  "widths": [
+                    32,
+                    32
+                  ],
+                  "centerSeparation": 35.0
+                },
+                {
+                  "y": 811,
+                  "widths": [
+                    34,
+                    32
+                  ],
+                  "centerSeparation": 35.0
+                },
+                {
+                  "y": 812,
+                  "widths": [
+                    34,
+                    32
+                  ],
+                  "centerSeparation": 35.0
+                }
+              ],
+              "meanIndividualWidth": 31.5,
+              "centerSeparation": 36.0
+            },
+            "model": {
+              "rows": [
+                {
+                  "y": 805,
+                  "widths": [
+                    23,
+                    23
+                  ],
+                  "centerSeparation": 117.0
+                },
+                {
+                  "y": 806,
+                  "widths": [
+                    23,
+                    23
+                  ],
+                  "centerSeparation": 117.0
+                },
+                {
+                  "y": 807,
+                  "widths": [
+                    22,
+                    22
+                  ],
+                  "centerSeparation": 118.0
+                },
+                {
+                  "y": 808,
+                  "widths": [
+                    22,
+                    22
+                  ],
+                  "centerSeparation": 118.0
+                },
+                {
+                  "y": 809,
+                  "widths": [
+                    22,
+                    22
+                  ],
+                  "centerSeparation": 118.0
+                },
+                {
+                  "y": 810,
+                  "widths": [
+                    22,
+                    22
+                  ],
+                  "centerSeparation": 118.0
+                },
+                {
+                  "y": 811,
+                  "widths": [
+                    21,
+                    21
+                  ],
+                  "centerSeparation": 119.0
+                },
+                {
+                  "y": 812,
+                  "widths": [
+                    21,
+                    21
+                  ],
+                  "centerSeparation": 119.0
+                },
+                {
+                  "y": 813,
+                  "widths": [
+                    21,
+                    21
+                  ],
+                  "centerSeparation": 119.0
+                },
+                {
+                  "y": 814,
+                  "widths": [
+                    21,
+                    21
+                  ],
+                  "centerSeparation": 119.0
+                },
+                {
+                  "y": 815,
+                  "widths": [
+                    21,
+                    21
+                  ],
+                  "centerSeparation": 119.0
+                },
+                {
+                  "y": 816,
+                  "widths": [
+                    21,
+                    21
+                  ],
+                  "centerSeparation": 119.0
+                },
+                {
+                  "y": 817,
+                  "widths": [
+                    21,
+                    21
+                  ],
+                  "centerSeparation": 119.0
+                },
+                {
+                  "y": 818,
+                  "widths": [
+                    22,
+                    22
+                  ],
+                  "centerSeparation": 120.0
+                },
+                {
+                  "y": 819,
+                  "widths": [
+                    22,
+                    22
+                  ],
+                  "centerSeparation": 120.0
+                }
+              ],
+              "meanIndividualWidth": 22.0,
+              "centerSeparation": 119.0
+            },
+            "individualWidthDeltaPercent": -30.15873015873016,
+            "centerSeparationRatio": 3.3055555555555554
+          }
+        },
+        {
+          "view": "profile",
+          "modelAnchors": {
+            "floorY": 1357.91556,
+            "shoulderY": 289.99721,
+            "axisX": 766.03845
+          },
+          "conceptAnchors": {
+            "label": "Справа",
+            "axisX": 551,
+            "floorY": 870,
+            "shoulderY": 220,
+            "shoulderYUncertainty": 5,
+            "floorYUncertainty": 2,
+            "axisXUncertainty": 3,
+            "plotCrop": [
+              475,
+              65,
+              665,
+              890
+            ]
+          },
+          "scaleXY": [
+            0.6086607651231014,
+            0.6086607651231014
+          ],
+          "translationXY": [
+            84.74245090928531,
+            43.49007627783533
+          ],
+          "plotCrop": [
+            475,
+            65,
+            665,
+            890
+          ],
+          "plotUniformScale": 1.0303030303030303
+        },
+        {
+          "view": "back",
+          "modelAnchors": {
+            "floorY": 1357.91601,
+            "shoulderY": 289.99763,
+            "axisX": 750.0
+          },
+          "conceptAnchors": {
+            "label": "Сзади",
+            "axisX": 905,
+            "floorY": 872,
+            "shoulderY": 225,
+            "shoulderYUncertainty": 5,
+            "floorYUncertainty": 2,
+            "axisXUncertainty": 3,
+            "plotCrop": [
+              700,
+              65,
+              1100,
+              890
+            ]
+          },
+          "scaleXY": [
+            0.6058515445721612,
+            0.6058515445721612
+          ],
+          "translationXY": [
+            450.6113415708791,
+            49.30448794223378
+          ],
+          "plotCrop": [
+            700,
+            65,
+            1100,
+            890
+          ],
+          "plotUniformScale": 1.0303030303030303
+        }
+      ],
+      "output": "overlay_original.png",
+      "outputSha256": "cba386db8f6d6d07beffc6f39df86a0867ae841c8d1f21a42d9792f2ea63d353"
+    }
+  ],
+  "limits": [
+    "AI drawings are not calibrated projections",
+    "Different leg stance remains visible",
+    "Head is a placeholder and excluded from registration",
+    "Breast volume is intentionally absent",
+    "Linen covers the pelvis; cloth contour is not bare-body volume"
+  ]
+}

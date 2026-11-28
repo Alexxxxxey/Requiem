@@ -1,0 +1,85 @@
+{
+  "scope": "Actual matched-camera render crops; uniform resizing only, no silhouette/body redraw or retouch",
+  "previousBodySha256": "069b247af2fe591b2a0334abfb334e84d8d0fd9ec1e5158120fe7647b5484f31",
+  "currentBodySha256": "fb3899a9cbc52cba6c4d690eec371127dd01496c95043a11709af9a7502f83c0",
+  "pages": [
+    {
+      "output": "profile_before_after.png",
+      "sha256": "361c72bf609df80531c244ea0e514255201517cc19502b8123ddfe1d2acb02a5",
+      "inputs": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/proportion_study_v4/full_body/body_t_profile.png",
+          "sha256": "a8ac8e6c8cc80498e921460a54123b2c909d152885fdb5cd4c5f0c577498bc0e",
+          "crop": [
+            600,
+            18,
+            940,
+            1382
+          ],
+          "uniformScale": 0.9530791788856305
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/profile_study_v5/full_body/body_t_profile.png",
+          "sha256": "fb918710530d708910cd547fdfdf37cc25919207eb6ed095213897fe10fc3b9f",
+          "crop": [
+            600,
+            18,
+            940,
+            1382
+          ],
+          "uniformScale": 0.9530791788856305
+        }
+      ]
+    },
+    {
+      "output": "profile_detail_before_after.png",
+      "sha256": "496cfc8bfac057ca1d70ab5dd39d388e24ad4d4e2a60b25d52aecccbd87ac736",
+      "inputs": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/proportion_study_v4/full_body/body_t_profile.png",
+          "sha256": "a8ac8e6c8cc80498e921460a54123b2c909d152885fdb5cd4c5f0c577498bc0e",
+          "crop": [
+            615,
+            350,
+            900,
+            640
+          ],
+          "uniformScale": 1.6551724137931034
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/profile_study_v5/full_body/body_t_profile.png",
+          "sha256": "fb918710530d708910cd547fdfdf37cc25919207eb6ed095213897fe10fc3b9f",
+          "crop": [
+            615,
+            350,
+            900,
+            640
+          ],
+          "uniformScale": 1.6551724137931034
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/proportion_study_v4/full_body/body_t_profile.png",
+          "sha256": "a8ac8e6c8cc80498e921460a54123b2c909d152885fdb5cd4c5f0c577498bc0e",
+          "crop": [
+            585,
+            655,
+            930,
+            1020
+          ],
+          "uniformScale": 1.36986301369863
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/profile_study_v5/full_body/body_t_profile.png",
+          "sha256": "fb918710530d708910cd547fdfdf37cc25919207eb6ed095213897fe10fc3b9f",
+          "crop": [
+            585,
+            655,
+            930,
+            1020
+          ],
+          "uniformScale": 1.36986301369863
+        }
+      ]
+    }
+  ]
+}

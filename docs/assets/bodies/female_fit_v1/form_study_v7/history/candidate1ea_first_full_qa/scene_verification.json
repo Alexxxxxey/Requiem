@@ -1,0 +1,121 @@
+{
+  "status": "PASS / geometry, weights, UV, reference bone heads and editable pose readback",
+  "bodyJsonSha256": "1ea6b06a1b5dd275c114877254279b35652890efc7dcbcfe4519dd2d918ab6c5",
+  "maximumStoredPositionErrorNative": 4.767807894268117e-06,
+  "maximumWeightError": 2.979043389750302e-08,
+  "maximumUVError": 0.0,
+  "maximumReferenceBoneHeadErrorNative": 4.539080109111637e-06,
+  "normalReadbackExceptions": [
+    {
+      "mesh": "Tri Groin 0",
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015,
+      "zeroLengthReadbackNormals": 0,
+      "scope": "Explicit readback exception; not a normal PASS"
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "full_body/anatomy_a_pose.blend",
+      "sha256": "b7fbeae75320e056d09f93a608da7a799d3c9a19c7d7e70e3be9205ebcabe145",
+      "pose": "a",
+      "maximumEvaluatedMovementNative": 44.67765808105469,
+      "handDropNative": [
+        39.191433082710404,
+        39.191421803769416
+      ]
+    },
+    {
+      "scene": "full_body/anatomy_t_pose.blend",
+      "sha256": "3c79ecb65d04c7b7690db5f7c327449807fa2aa7a778d812d2df13906cbb2394",
+      "pose": "t",
+      "maximumEvaluatedMovementNative": 0.0,
+      "handDropNative": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "form_review/form_a_pose.blend",
+      "sha256": "9f1e4c54f27a8574d525aa3b136575be9111fd87286872481687b12905514230",
+      "pose": "a",
+      "maximumEvaluatedMovementNative": 44.67764854431152,
+      "handDropNative": [
+        39.19142816159818,
+        39.19142135509381
+      ]
+    },
+    {
+      "scene": "form_review/form_closefeet_pose.blend",
+      "sha256": "ea4bfb051f2a960c0e7d1663830ee89988b17306255230aacafc954b9a78bbd3",
+      "pose": "closefeet",
+      "maximumEvaluatedMovementNative": 44.67764854431152,
+      "handDropNative": [
+        39.19142816159818,
+        39.19142135509381
+      ]
+    },
+    {
+      "scene": "form_review/form_down_pose.blend",
+      "sha256": "3ce5ced0e369cb09a2abd4ec2fc44cc71a4a6176d9259066a7ecddefb06e4b99",
+      "pose": "down",
+      "maximumEvaluatedMovementNative": 51.75605297088623,
+      "handDropNative": [
+        39.98504734612085,
+        39.98503675928583
+      ]
+    },
+    {
+      "scene": "form_review/form_raised_pose.blend",
+      "sha256": "ec8b4d68d1de43ff50da40335b54230750f1f3c7bfd309686986d9a8d9e6242f",
+      "pose": "raised",
+      "maximumEvaluatedMovementNative": 35.2426815032959,
+      "handDropNative": [
+        -30.804779694245028,
+        -30.804763436914072
+      ]
+    },
+    {
+      "scene": "form_review/form_sit_pose.blend",
+      "sha256": "9073093e222181e20f1cc7158e7dc9740cb4da450c5dfd2b680ad2cf4ecee46a",
+      "pose": "sit",
+      "maximumEvaluatedMovementNative": 39.11388874053955,
+      "handDropNative": [
+        23.832712918072502,
+        23.832772047789362
+      ]
+    },
+    {
+      "scene": "form_review/form_squat_pose.blend",
+      "sha256": "1a689a195cc1b46a030638725944d32ecfaec7a74e2d3d56ea6013ae505afdd7",
+      "pose": "squat",
+      "maximumEvaluatedMovementNative": 30.570392608642578,
+      "handDropNative": [
+        26.84946495968778,
+        26.84943598669929
+      ]
+    },
+    {
+      "scene": "form_review/form_stride_pose.blend",
+      "sha256": "dc01ad5d91fcc05e5f8a35bd9f2ee522187867a542c20cc18f7acbef4042a6a6",
+      "pose": "stride",
+      "maximumEvaluatedMovementNative": 45.785261392593384,
+      "handDropNative": [
+        39.77863958051374,
+        39.778644983713576
+      ]
+    },
+    {
+      "scene": "form_review/form_t_pose.blend",
+      "sha256": "894ceceb19a5e393b4a90e8bf2e5a8c2281b2b1de61969b8963b7285f7ec415d",
+      "pose": "t",
+      "maximumEvaluatedMovementNative": 1.9073486328125e-05,
+      "handDropNative": [
+        -1.1388723308414228e-05,
+        7.255180065612876e-07
+      ]
+    }
+  ],
+  "sourceFilesModified": false,
+  "nativeAnimationAndEquipment": "UNTESTED",
+  "finalAnatomyAndUserAcceptance": "UNTESTED"
+}

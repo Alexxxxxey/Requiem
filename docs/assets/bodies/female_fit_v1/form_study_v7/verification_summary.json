@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS bounded authoring verification; final user/anatomical acceptance and native motion separate",
+  "bodyJsonSha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7",
+  "centralArtProfileSha256": "18f7e87b18d01db2cd3987a7452f6280295fb7896b10a3c5889649bc27105a8b",
+  "sourceNifSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "focusedReports": [
+    {
+      "report": "form_review.json",
+      "sha256": "a99963babd20f6e0c3a1f6207819929778bb4ad81c6ff2660820e5db17c172d9",
+      "suites": 7,
+      "status": "PASS bounded authoring checks"
+    },
+    {
+      "report": "knee_surface_review.json",
+      "sha256": "d21523e933db06a33dbedf4082f37cfdc34eb57a8036647c65c271c38b27579d",
+      "suites": 5,
+      "status": "PASS / bounded checks only"
+    },
+    {
+      "report": "knee_joint_review.json",
+      "sha256": "c10e3460083e519e078366dd9ad5ea25984c8a2fcf55e0df24ca636ecf720ddf",
+      "suites": 3,
+      "status": "PASS bounded weight/surface probes"
+    },
+    {
+      "report": "elbow_visibility_review.json",
+      "sha256": "50b69108397dda3a21050fdb62e2af0dbcb6c525457944bdb853c6fed3d242fc",
+      "suites": 3,
+      "status": "PASS bounded source-weight/posed-union probes; native and anatomical acceptance separate"
+    }
+  ],
+  "additionalExecutedRegressionSuites": [
+    {
+      "tool": "tools/test_requiem_body.py",
+      "suites": 14,
+      "result": "PASS source/body/native resource regression, no new study native export"
+    },
+    {
+      "tool": "tools/test_requiem_anatomy_study.py",
+      "suites": 3,
+      "result": "PASS prior authoring consumer"
+    }
+  ],
+  "frozenStudy6Sha256": "1cc620914c6ed53b40cf213d2c04c5f9ac03484593ff1310785495e758d168af",
+  "frozenStudy6ByteRebuild": "PASS after shared-helper cleanup",
+  "shoulderSurface": "PASS zero strict hits before/after at0/45/75/−45 degrees; see pose_surface_review.json",
+  "renderedPngs": 77,
+  "savedFileReadbacks": 12,
+  "receiptHashes": {
+    "render_verification.json": "fb17bfab3c1b51021fab174afc8b6a95f9d0ec8ab5ebcf8478158741ca9d1aa4",
+    "scene_verification.json": "b6cbf2d0dd12aec88fe1fe6698a9202c7b8aca2b032a8b27417ea7706696967c",
+    "viewer_receipt.json": "5abfed72ba316876deefb27320c8eae0d1da3e1545a90ec16d15ba985ac009e3",
+    "form_comparison_recipe.json": "e339562188123d296f1f3da2cc32218c830633062998320a90666a288dde2ba6",
+    "concept_comparison/comparison_receipt.json": "f9a88b762459840425c913eb86f32727665758e6384a4b5f9db0114bf6fe7a0b"
+  },
+  "normalReadbackExceptions": [
+    {
+      "mesh": "Tri Groin 0",
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015,
+      "zeroLengthReadbackNormals": 0,
+      "scope": "Explicit readback exception; not a normal PASS"
+    }
+  ],
+  "referenceMethod": "Exact fixed registration from study6, one isotropic sole/deltoid scale and translation; no part warps or drawing/model edits",
+  "bodyDataPoseScope": "Eight weighted authoring poses and additional native-axis110 elbow, not game KF playback/contact",
+  "visualFindings": [
+    "New breast volume and actual Chest0 normals reviewed from front/profile/oblique and arm poses.",
+    "Anterior knee prominence agrees with calf/foot frame; deep rear-knee cusp corrected.",
+    "Bare thigh sections gain8.5–9.5% depth with fixed upper-thigh X/Z.",
+    "Source elbow weights retained; source forearm axial spacing restored; hidden inner fold samples covered.",
+    "Natural inner-elbow crease and source coarse facets remain.",
+    "Drawn armspan/stance and opaque cloth prevent an exact all-body anatomical comparison."
+  ],
+  "nativeOwnWeightExport": "UNIMPLEMENTED; optional native R8 resource unchanged",
+  "head": "DEFERRED by user",
+  "gameplayBalanceSaveEngineOrDependencyChanges": false,
+  "userArtAcceptance": "UNTESTED",
+  "totalUnitChecks": 35,
+  "independentVisualReview": {
+    "status": "ACCEPT current prototype; final user shape acceptance separate",
+    "reviewed": [
+      "Eight final T/A views",
+      "Four final overview/detail/comparison sheets",
+      "Both final literal contour overlays",
+      "Same-geometry65/110-degree elbow front/oblique closeups"
+    ],
+    "findings": "No new visible holes, double bands or lower-body regression; natural creases/coarse facets remain; no further geometric correction required in this pass"
+  }
+}

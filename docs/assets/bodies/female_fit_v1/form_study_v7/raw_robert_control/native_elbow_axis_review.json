@@ -1,0 +1,58 @@
+{
+  "source": "/private/tmp/furniture-natural-20261116/source/xbase_anim.kf",
+  "sha": "be084c4814b951f50d34c0e41787dd920cb945ad4da149c9a64390d989ec635b",
+  "result": {
+    "R": {
+      "samples": 2976,
+      "parentLocalAxisPca": [
+        1.0882693768468415e-08,
+        4.774527107009874e-09,
+        0.9999999999999999
+      ],
+      "singularValues": [
+        14.846690071496663,
+        1.7664576681225283e-06,
+        1.4783066989586393e-06
+      ],
+      "worldRestAxisPca": [
+        -0.052481012237083145,
+        -0.00022485358277466165,
+        -0.9986222326694332
+      ],
+      "nativeWorldRestZ": [
+        -0.05248147003061871,
+        -0.0002248639702362973,
+        -0.9986219101738733
+      ],
+      "absoluteDot": 1.0000003727628137
+    },
+    "L": {
+      "samples": 3233,
+      "parentLocalAxisPca": [
+        -9.596869338238935e-09,
+        4.960765132011602e-11,
+        0.9999999999999999
+      ],
+      "singularValues": [
+        13.571432509791157,
+        2.006851354208781e-06,
+        1.7316909066025669e-06
+      ],
+      "worldRestAxisPca": [
+        -0.05248102835707485,
+        0.00022457582690729662,
+        0.9986221788386532
+      ],
+      "nativeWorldRestZ": [
+        -0.052481028519644965,
+        0.00022457484973713938,
+        0.9986219997695812
+      ],
+      "absoluteDot": 1.0000003860261428
+    }
+  },
+  "bodySource": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/de_f.nif",
+  "bodySourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "method": "Read unchanged vanilla KF local Forearm quaternion tracks. For adjacent keys with >0.5 degree shortest rotation, take q_next * inverse(q_previous), obtain its normalized parent-local axis, and weighted PCA by rotation angle. Map its principal axis through the unchanged source UpperArm world rotation and compare to source Forearm world Z. Singular values below 2.1e-6 versus 13.6..14.8 confirm local Z articulation. Native node matrices include single-precision orthogonality error, so unnormalized raw dot can slightly exceed 1.",
+  "scope": "Confirms native KF hinge direction. Does not approve authoring pose shape, all-animation deformation, contact or game export."
+}

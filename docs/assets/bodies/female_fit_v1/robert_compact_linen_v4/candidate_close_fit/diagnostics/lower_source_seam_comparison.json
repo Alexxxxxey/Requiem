@@ -1,0 +1,312 @@
+{
+  "status": "READ-ONLY limiting-case baseline comparison",
+  "scope": "Each minimumsigned-contact case from representative audit; nakedactualGroin0point vsclothpoint againstsameactualposedGroin0/UpperLeg part. Signedclosestface gaps do not establish camera visibility or global bodycontainment.",
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "sourceKfSha256": "35e7fb21040b6576cb718127a2a3e089883a6ed32a1d34a3c339975b12ff1016",
+  "lowerConfig": {
+    "sourceMesh": "Tri Groin 0",
+    "waistTopZ": 83.0,
+    "frontDip": 0.7,
+    "clearance": 0.008,
+    "thickness": 0.007,
+    "waistClearance": {
+      "amount": 0.09,
+      "startZ": 80.0,
+      "endZ": 82.0
+    },
+    "binding": {
+      "sourceThighScale": 0.99,
+      "frontGateCosine": [
+        0.1,
+        0.7
+      ],
+      "lateralFadeX": [
+        5.0,
+        9.0
+      ],
+      "upperFadeZ": [
+        78.0,
+        81.0
+      ],
+      "targetBone": "Bip01 Pelvis",
+      "leftThighBone": "Bip01 L Thigh",
+      "rightThighBone": "Bip01 R Thigh",
+      "reason": "Small static front-crotch cloth mass transfer toward pelvis prevents native skin folds from piercing linen."
+    }
+  },
+  "bodyFileAndDictionaryUnchanged": true,
+  "cases": [
+    {
+      "group": "requiembedsouth",
+      "sheet": "inner",
+      "part": "pelvis",
+      "secondsFromStart": 10.519999885559082,
+      "baseVertex": 40,
+      "baselineSourcePoint": [
+        4.9398353814122435,
+        6.909757614135742,
+        74.04766082763672
+      ],
+      "sourceGroin0SignedGap": 0.0,
+      "sourceGroin0ClosestFace": 35,
+      "clothSignedGap": -0.024731086221765116,
+      "clothClosestFace": 35,
+      "extraNegativeGapBeyondSource": 0.024731086221765116
+    },
+    {
+      "group": "requiembedsouth",
+      "sheet": "inner",
+      "part": "near_upper_leg",
+      "secondsFromStart": 4.9666665,
+      "baseVertex": 184,
+      "baselineSourcePoint": [
+        10.280810813903809,
+        -3.8278751373291016,
+        73.63121032714844
+      ],
+      "sourceGroin0SignedGap": -0.17979638128411424,
+      "sourceGroin0ClosestFace": 125,
+      "clothSignedGap": -0.17747516519287523,
+      "clothClosestFace": 125,
+      "extraNegativeGapBeyondSource": 0.0
+    },
+    {
+      "group": "requiembedsouth",
+      "sheet": "outer",
+      "part": "pelvis",
+      "secondsFromStart": 7.08666672706604,
+      "baseVertex": 40,
+      "baselineSourcePoint": [
+        4.9398353814122435,
+        6.909757614135742,
+        74.04766082763672
+      ],
+      "sourceGroin0SignedGap": 0.0,
+      "sourceGroin0ClosestFace": 35,
+      "clothSignedGap": -0.02564312341509402,
+      "clothClosestFace": 35,
+      "extraNegativeGapBeyondSource": 0.02564312341509402
+    },
+    {
+      "group": "requiembedsouth",
+      "sheet": "outer",
+      "part": "near_upper_leg",
+      "secondsFromStart": 4.9666665,
+      "baseVertex": 184,
+      "baselineSourcePoint": [
+        10.280810813903809,
+        -3.8278751373291016,
+        73.63121032714844
+      ],
+      "sourceGroin0SignedGap": -0.17979638128411424,
+      "sourceGroin0ClosestFace": 125,
+      "clothSignedGap": -0.17544410111304395,
+      "clothClosestFace": 125,
+      "extraNegativeGapBeyondSource": 0.0
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "sheet": "inner",
+      "part": "pelvis",
+      "secondsFromStart": 2.3999999999999986,
+      "baseVertex": 475,
+      "baselineSourcePoint": [
+        -5.232939936434785,
+        6.857456684112549,
+        76.23301696777344
+      ],
+      "sourceGroin0SignedGap": 0.0,
+      "sourceGroin0ClosestFace": 719,
+      "clothSignedGap": -0.016781759831384788,
+      "clothClosestFace": 466,
+      "extraNegativeGapBeyondSource": 0.016781759831384788
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "sheet": "inner",
+      "part": "near_upper_leg",
+      "secondsFromStart": 2.3999999999999986,
+      "baseVertex": 245,
+      "baselineSourcePoint": [
+        6.277811068562316,
+        7.07455587387085,
+        80.71431732177734
+      ],
+      "sourceGroin0SignedGap": -0.13035433783827366,
+      "sourceGroin0ClosestFace": 65,
+      "clothSignedGap": -0.14831221373321107,
+      "clothClosestFace": 65,
+      "extraNegativeGapBeyondSource": 0.017957875894937414
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "sheet": "outer",
+      "part": "pelvis",
+      "secondsFromStart": 2.3999999999999986,
+      "baseVertex": 40,
+      "baselineSourcePoint": [
+        4.9398353814122435,
+        6.909757614135742,
+        74.04766082763672
+      ],
+      "sourceGroin0SignedGap": 0.0,
+      "sourceGroin0ClosestFace": 35,
+      "clothSignedGap": -0.01770998358411005,
+      "clothClosestFace": 35,
+      "extraNegativeGapBeyondSource": 0.01770998358411005
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "sheet": "outer",
+      "part": "near_upper_leg",
+      "secondsFromStart": 2.3999999999999986,
+      "baseVertex": 245,
+      "baselineSourcePoint": [
+        6.277811068562316,
+        7.07455587387085,
+        80.71431732177734
+      ],
+      "sourceGroin0SignedGap": -0.13035433783827366,
+      "sourceGroin0ClosestFace": 65,
+      "clothSignedGap": -0.15195584756034514,
+      "clothClosestFace": 65,
+      "extraNegativeGapBeyondSource": 0.021601509722071477
+    },
+    {
+      "group": "requiembednorth",
+      "sheet": "inner",
+      "part": "pelvis",
+      "secondsFromStart": 10.520000457763672,
+      "baseVertex": 303,
+      "baselineSourcePoint": [
+        -4.939835900628224,
+        6.9097580909729,
+        74.04765319824219
+      ],
+      "sourceGroin0SignedGap": 0.0,
+      "sourceGroin0ClosestFace": 466,
+      "clothSignedGap": -0.024731068313287488,
+      "clothClosestFace": 466,
+      "extraNegativeGapBeyondSource": 0.024731068313287488
+    },
+    {
+      "group": "requiembednorth",
+      "sheet": "inner",
+      "part": "near_upper_leg",
+      "secondsFromStart": 4.966666500000002,
+      "baseVertex": 441,
+      "baselineSourcePoint": [
+        -10.280810813903809,
+        -3.8278753757476807,
+        73.63121032714844
+      ],
+      "sourceGroin0SignedGap": -0.17979004215017427,
+      "sourceGroin0ClosestFace": 666,
+      "clothSignedGap": -0.1774688430483906,
+      "clothClosestFace": 666,
+      "extraNegativeGapBeyondSource": 0.0
+    },
+    {
+      "group": "requiembednorth",
+      "sheet": "outer",
+      "part": "pelvis",
+      "secondsFromStart": 7.086668014526367,
+      "baseVertex": 303,
+      "baselineSourcePoint": [
+        -4.939835900628224,
+        6.9097580909729,
+        74.04765319824219
+      ],
+      "sourceGroin0SignedGap": 0.0,
+      "sourceGroin0ClosestFace": 466,
+      "clothSignedGap": -0.02564303288198344,
+      "clothClosestFace": 466,
+      "extraNegativeGapBeyondSource": 0.02564303288198344
+    },
+    {
+      "group": "requiembednorth",
+      "sheet": "outer",
+      "part": "near_upper_leg",
+      "secondsFromStart": 4.966666500000002,
+      "baseVertex": 441,
+      "baselineSourcePoint": [
+        -10.280810813903809,
+        -3.8278753757476807,
+        73.63121032714844
+      ],
+      "sourceGroin0SignedGap": -0.17979004215017427,
+      "sourceGroin0ClosestFace": 666,
+      "clothSignedGap": -0.17543779383433175,
+      "clothClosestFace": 666,
+      "extraNegativeGapBeyondSource": 0.0
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "sheet": "inner",
+      "part": "pelvis",
+      "secondsFromStart": 2.4000000000000057,
+      "baseVertex": 219,
+      "baselineSourcePoint": [
+        5.232939936434785,
+        6.857456684112549,
+        76.23301696777344
+      ],
+      "sourceGroin0SignedGap": 0.0,
+      "sourceGroin0ClosestFace": 288,
+      "clothSignedGap": -0.01677698332769888,
+      "clothClosestFace": 35,
+      "extraNegativeGapBeyondSource": 0.01677698332769888
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "sheet": "inner",
+      "part": "near_upper_leg",
+      "secondsFromStart": 2.4000000000000057,
+      "baseVertex": 499,
+      "baselineSourcePoint": [
+        -6.277811068562316,
+        7.07455587387085,
+        80.71431732177734
+      ],
+      "sourceGroin0SignedGap": -0.13039160498821098,
+      "sourceGroin0ClosestFace": 606,
+      "clothSignedGap": -0.14834965437974754,
+      "clothClosestFace": 606,
+      "extraNegativeGapBeyondSource": 0.017958049391536557
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "sheet": "outer",
+      "part": "pelvis",
+      "secondsFromStart": 2.4000000000000057,
+      "baseVertex": 303,
+      "baselineSourcePoint": [
+        -4.939835900628224,
+        6.9097580909729,
+        74.04765319824219
+      ],
+      "sourceGroin0SignedGap": 0.0,
+      "sourceGroin0ClosestFace": 466,
+      "clothSignedGap": -0.01770989439387771,
+      "clothClosestFace": 466,
+      "extraNegativeGapBeyondSource": 0.01770989439387771
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "sheet": "outer",
+      "part": "near_upper_leg",
+      "secondsFromStart": 2.4000000000000057,
+      "baseVertex": 499,
+      "baselineSourcePoint": [
+        -6.277811068562316,
+        7.07455587387085,
+        80.71431732177734
+      ],
+      "sourceGroin0SignedGap": -0.13039160498821098,
+      "sourceGroin0ClosestFace": 606,
+      "clothSignedGap": -0.15199332340685473,
+      "clothClosestFace": 606,
+      "extraNegativeGapBeyondSource": 0.02160171841864375
+    }
+  ]
+}

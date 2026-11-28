@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-18",
+  "scope": "Actual target mesh/weight readback, authoring-pose views and low-back surface inspection; no native/anatomical certification",
+  "canonicalBodyJsonSha256": "1cc620914c6ed53b40cf213d2c04c5f9ac03484593ff1310785495e758d168af",
+  "fullBodyViews": 8,
+  "shoulderViews": 6,
+  "matchedLowBackViews": 2,
+  "maximumDirectPositionErrorNativeUnits": 4.767343696698845e-06,
+  "maximumSuppliedWeightReadbackError": 2.979043389750302e-08,
+  "directNormalReadbackExceptions": [
+    {
+      "mesh": "Tri Groin 0",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    }
+  ],
+  "fullBodyRestorationErrorNativeUnits": 0.0,
+  "shoulderRestorationErrorNativeUnits": 0.0,
+  "viewerSha256": "f5d7c0e61e5b99a22d6dc4a91524e1977fdd7e1c988144a08fc4f5d3929d04a7",
+  "previousStudyAndSourceFilesUnchanged": true,
+  "visualReview": "Inspected actual matched whole profile, profile/back/oblique pelvic closeups, current A-oblique and before/after low-back under-glute views. Final posterior bypass removes the broad concave dark band present in rejected symmetric-radial candidate. Outer pelvic profile is modestly fuller, no new obvious under-glute ledge or hole in inspected views. Interior crotch remains visually similar to baseline. Front silhouette/frame retained, source small facets and Groin0 normal readback exception remain.",
+  "rejectedCandidateEvidence": "history/rejected_symmetric_radial_f89 and root-preserved history/symmetric_inner_protection",
+  "lightingOrMaterialsChangedToHideSurface": false,
+  "bodyGameOrDependenciesModifiedByRenderer": false,
+  "nativeOwnedWeightExport": "UNIMPLEMENTED",
+  "nativeAnimationAndFinalAnatomyUserAcceptance": "UNTESTED"
+}

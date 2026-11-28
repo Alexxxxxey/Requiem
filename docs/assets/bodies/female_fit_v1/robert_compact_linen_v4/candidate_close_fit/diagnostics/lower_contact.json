@@ -1,0 +1,222 @@
+{
+  "status": "READ-ONLY source-relative closest-triangle contact audit",
+  "config": {
+    "sourceMesh": "Tri Groin 0",
+    "waistTopZ": 83.0,
+    "frontDip": 0.7,
+    "clearance": 0.01,
+    "thickness": 0.01
+  },
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "sourceKf": "Animations/xbase_anim/requiem_bed.kf",
+  "sourceKfSha256": "35e7fb21040b6576cb718127a2a3e089883a6ed32a1d34a3c339975b12ff1016",
+  "bodyFileAndDictionaryUnchanged": true,
+  "excludedZeroVolumeOppositeSourceFlapFaces": [
+    384,
+    816
+  ],
+  "scope": "31actualsamples per4bedloops, inner/outer sheets, exactclosestsource-envelope triangle via AABB upperbound refinement; not continuous/contact proof or nativeart acceptance",
+  "geometry": {
+    "status": "PASS bounded geometry, UV, closed-thickness and source-transfer checks",
+    "scope": "Own emitted garment geometry only; no assertion of pose clearance, native animation/contact or final visual acceptance",
+    "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "meshes": [
+      {
+        "mesh": "Pelvic linen full coverage",
+        "vertices": 1666,
+        "faces": 2012,
+        "minimumTriangleDoubleArea": 0.0001793075874263603,
+        "minimumUVDoubleArea": 9.16607124978426e-07,
+        "positiveShellVolume": 6.716733160241347,
+        "geometricBoundaryEdges": 0,
+        "maximumSourceBarycentricPointError": 0.0,
+        "maximumRawTransferredWeightError": 2.220446049250313e-16,
+        "maximumFinalWeightTotalError": 2.220446049250313e-16
+      }
+    ]
+  },
+  "groups": [
+    {
+      "group": "requiembedsouth",
+      "loopSamples": 31,
+      "surfaceVerticesPerSample": 521,
+      "surfaces": {
+        "inner": {
+          "minimumSignedGap": -0.04932594528958773,
+          "negativeBeyond1e-5": 855,
+          "signedGapPercentiles": [
+            -0.04932594528958773,
+            -0.017368411611572848,
+            -0.0005107160259408172,
+            0.00937631314043879,
+            0.012126800802911102,
+            0.021506305071234605
+          ],
+          "limiting": {
+            "signedGap": -0.04932594528958773,
+            "loopSeconds": 6.408888562520346,
+            "baseVertex": 472,
+            "closestSourceFace": 718,
+            "euclideanGap": 0.049325945289587725
+          }
+        },
+        "outer": {
+          "minimumSignedGap": -0.039955816951539866,
+          "negativeBeyond1e-5": 577,
+          "signedGapPercentiles": [
+            -0.039955816951539866,
+            -0.016486421014441158,
+            0.005951329718538852,
+            0.01875829066758628,
+            0.021684408062335778,
+            0.031048785024048953
+          ],
+          "limiting": {
+            "signedGap": -0.039955816951539866,
+            "loopSeconds": 6.408888562520346,
+            "baseVertex": 472,
+            "closestSourceFace": 718,
+            "euclideanGap": 0.03995581695153986
+          }
+        }
+      }
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "loopSamples": 31,
+      "surfaceVerticesPerSample": 521,
+      "surfaces": {
+        "inner": {
+          "minimumSignedGap": 0.006281582973664187,
+          "negativeBeyond1e-5": 0,
+          "signedGapPercentiles": [
+            0.006281582973664187,
+            0.006878473941773327,
+            0.008865504434748425,
+            0.009888858404921635,
+            0.010706124718592636,
+            0.021479829976344435
+          ],
+          "limiting": {
+            "signedGap": 0.006281582973664187,
+            "loopSeconds": 0.9066670735677071,
+            "baseVertex": 60,
+            "closestSourceFace": 496,
+            "euclideanGap": 0.006281582973664186
+          }
+        },
+        "outer": {
+          "minimumSignedGap": 0.012563165947329473,
+          "negativeBeyond1e-5": 0,
+          "signedGapPercentiles": [
+            0.012563165947329473,
+            0.013756947883536649,
+            0.018093889918477272,
+            0.019782179020988243,
+            0.020592723182123615,
+            0.03145309336903925
+          ],
+          "limiting": {
+            "signedGap": 0.012563165947329473,
+            "loopSeconds": 0.9066670735677071,
+            "baseVertex": 60,
+            "closestSourceFace": 496,
+            "euclideanGap": 0.012563165947329471
+          }
+        }
+      }
+    },
+    {
+      "group": "requiembednorth",
+      "loopSamples": 31,
+      "surfaceVerticesPerSample": 521,
+      "surfaces": {
+        "inner": {
+          "minimumSignedGap": -0.049326899114602654,
+          "negativeBeyond1e-5": 863,
+          "signedGapPercentiles": [
+            -0.049326899114602654,
+            -0.01736840935886969,
+            -0.0004957180730885506,
+            0.009402450091159155,
+            0.012163161595354254,
+            0.021506304872479544
+          ],
+          "limiting": {
+            "signedGap": -0.049326899114602654,
+            "loopSeconds": 6.4088872273763045,
+            "baseVertex": 216,
+            "closestSourceFace": 287,
+            "euclideanGap": 0.049326899114602654
+          }
+        },
+        "outer": {
+          "minimumSignedGap": -0.039957724892220645,
+          "negativeBeyond1e-5": 585,
+          "signedGapPercentiles": [
+            -0.039957724892220645,
+            -0.016520772375755867,
+            0.005782365613140918,
+            0.01880833027257929,
+            0.021619816202789553,
+            0.031051739386149968
+          ],
+          "limiting": {
+            "signedGap": -0.039957724892220645,
+            "loopSeconds": 6.4088872273763045,
+            "baseVertex": 216,
+            "closestSourceFace": 287,
+            "euclideanGap": 0.039957724892220645
+          }
+        }
+      }
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "loopSamples": 31,
+      "surfaceVerticesPerSample": 521,
+      "surfaces": {
+        "inner": {
+          "minimumSignedGap": 0.006280687064348763,
+          "negativeBeyond1e-5": 0,
+          "signedGapPercentiles": [
+            0.006280687064348763,
+            0.006878480236223062,
+            0.008848482057034842,
+            0.009889833968052182,
+            0.010711710042633138,
+            0.021479498384380378
+          ],
+          "limiting": {
+            "signedGap": 0.006280687064348763,
+            "loopSeconds": 0.9066650390625028,
+            "baseVertex": 60,
+            "closestSourceFace": 65,
+            "euclideanGap": 0.0062806870643487625
+          }
+        },
+        "outer": {
+          "minimumSignedGap": 0.012561374128700193,
+          "negativeBeyond1e-5": 0,
+          "signedGapPercentiles": [
+            0.012561374128700193,
+            0.013756960472441165,
+            0.017926282862630462,
+            0.019783382614957233,
+            0.020597879313958706,
+            0.03145243001143831
+          ],
+          "limiting": {
+            "signedGap": 0.012561374128700193,
+            "loopSeconds": 0.9066650390625028,
+            "baseVertex": 60,
+            "closestSourceFace": 65,
+            "euclideanGap": 0.012561374128700193
+          }
+        }
+      }
+    }
+  ],
+  "candidateStatus": "REJECTED: superseded thick-shell candidate; retained for failure diagnosis, not final thin-paired acceptance",
+  "currentAcceptance": false
+}

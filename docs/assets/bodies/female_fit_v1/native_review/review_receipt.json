@@ -1,0 +1,59 @@
+{
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "fitSha256": "765291ad6cd4eec639d671494d9a52d4d7cdb1973928d08d6f795e4a304f13c1",
+  "master": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm",
+  "npcTemplate": "farusea salas",
+  "privateRaces": 1,
+  "bodyPartsPerRace": 11,
+  "sourceModified": false,
+  "profileModified": false,
+  "nativeTestStatus": "PARTIAL TESTED",
+  "engine": "/private/tmp/requiem-body-race-review8-final-20261118/Requiem Body Study.app/Contents/MacOS/requiem-body-study",
+  "deliveredTestRace": "req_visual_fit",
+  "deliveredAddon": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_visuals/Requiem_Visuals_Test_RU.omwaddon",
+  "date": "2026-11-18",
+  "revision": 8,
+  "status": "PARTIAL TESTED / SHAPE REJECTED BY USER",
+  "designAcceptance": "REJECTED by user 2026-11-18; ribcage-first rebuild requested",
+  "scope": "Observed native front idle, profile idle, and held Self cast .55 only",
+  "captureMethod": "Native F12; original PNGs copied without resizing or retouching",
+  "checks": [
+    "delivered test-race front idle",
+    "delivered test-race profile idle",
+    "held raised-arm Self cast .55"
+  ],
+  "observations": [
+    "Lower-pole rounding is visible, but the chest shape was rejected by the user",
+    "Coarse source caps and side-junction artifacts remain"
+  ],
+  "fullMotion": "UNTESTED",
+  "globalPositiveJacobian": "NOT ESTABLISHED by these static/native checks",
+  "nextRequestedStage": "Remove breast volume to zero; validate ribcage first, then reconstruct from concepts; staged study only",
+  "privateProcess": "Closed after captures",
+  "evidence": {
+    "chest_front.png": {
+      "sha256": "75440ace0e6fd1716bcfd7b35aea9e219a0016d1dc2a748782a7226fc8b18757",
+      "bytes": 187893,
+      "pixels": [
+        1500,
+        1000
+      ]
+    },
+    "chest_held_cast.png": {
+      "sha256": "e9de1294b48420441a5c54bbdf8e923c350c6397edcb21bd5200ea6d28d12a82",
+      "bytes": 226119,
+      "pixels": [
+        1500,
+        1000
+      ]
+    },
+    "chest_profile.png": {
+      "sha256": "c30e7ad428fc85e4f1471f1a19fa3f5074c0a894cafe83eef51b232cf6596736",
+      "bytes": 54969,
+      "pixels": [
+        750,
+        500
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "nativeModel": "/private/tmp/requiem-linen-v4-stage/meshes/Requiem/bodies/robert_frame/im_f.nif",
+  "nativeSha256": "8ca8bdb88286b71b71fbf4fac6b1aa4b19f5acd65250d1ce7c581989b026e8df",
+  "bankSha256": "35e7fb21040b6576cb718127a2a3e089883a6ed32a1d34a3c339975b12ff1016",
+  "case": "prone_side_entry65",
+  "group": "requiembedsouth",
+  "time": 4.160000061988831,
+  "camera": {
+    "eye": [
+      -51.56149826486832,
+      -120.74108953589639,
+      224.93175891981005
+    ],
+    "target": [
+      0.5833829010186022,
+      0.8430347861710921,
+      12.803938771128067
+    ],
+    "orthoScale": 76.0
+  },
+  "partColors": {
+    "Tri Groin 0": [
+      1,
+      0.05,
+      0.8,
+      1
+    ],
+    "Tri Right Upper Leg": [
+      0.05,
+      0.8,
+      1,
+      1
+    ],
+    "Tri Groin 1": [
+      1,
+      0.8,
+      0.05,
+      1
+    ],
+    "Tri Chest 0": [
+      0.1,
+      1,
+      0.1,
+      1
+    ],
+    "Tri Chest 1": [
+      0.1,
+      0.3,
+      1,
+      1
+    ]
+  },
+  "status": "REJECTED visible sourceGroin0 intrusion, not opacity or contact PASS",
+  "visibleEmissionPixels": 742,
+  "mainComponent": {
+    "pixels": 628,
+    "bbox": [
+      475,
+      523,
+      520,
+      550
+    ]
+  },
+  "secondaryComponents": [
+    {
+      "pixels": 109,
+      "bbox": [
+        520,
+        515,
+        529,
+        531
+      ]
+    },
+    {
+      "pixels": 5,
+      "bbox": [
+        542,
+        521,
+        543,
+        523
+      ]
+    }
+  ],
+  "pixelCentreVisibleSourceFaceCounts": {
+    "61": 105,
+    "62": 3,
+    "248": 4,
+    "57": 80,
+    "58": 11,
+    "59": 46,
+    "56": 42,
+    "55": 61,
+    "259": 71,
+    "51": 46,
+    "36": 79,
+    "260": 55,
+    "35": 74,
+    "288": 46,
+    "294": 13
+  },
+  "centralPixel": {
+    "pixel": [
+      510,
+      539
+    ],
+    "part": "Tri Groin 0",
+    "sourceFace": 259,
+    "normalDotCameraRay": -0.49872051924467087
+  },
+  "sourceFlaps384816Visible": false,
+  "mechanism": "Source-derived cloth faces are present. Positive rest outer-centroid offsets (~+.0148) reverse sign in the posed frame (259:-.002311;260:-.007578;35:-.006915;36:-.004237). Existing LBS deformed-offset behaviour; not omitted body flap or a missing garment face.",
+  "limitations": "FaceIDs are camera-ray-centre results filtered by exact native-culling emission part-ID mask;736centre hits for742visible pixels due antialiasing edge samples. This is actual3D data, not a native game screenshot.",
+  "files": {
+    "color_crop.png": "d764cd7843ee5e911da1b2ed8157849afd4832d166fd388688092f18a0c0609f",
+    "part_ids_crop.png": "ae32900e4331f5782ed263b7242da33964995443030a141da484fbdc88323cce",
+    "posed_color.png": "fbfe3608eb2ff6d0c3b5451677df1f743581078ce1ea8dce21a58a4331e439d7",
+    "visible_intrusion_faces.json": "cd5a241092b207a61ee65376b3e26f668ada321260b4e64c8227a9de18d44a19",
+    "part_ids.png": "d38890eca82ac68a869b6f894d870714cd8ff93256236f8e3f907bee9607e5d6"
+  }
+}

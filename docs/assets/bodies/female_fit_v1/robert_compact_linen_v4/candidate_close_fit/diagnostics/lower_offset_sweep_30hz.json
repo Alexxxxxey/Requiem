@@ -1,0 +1,147 @@
+{
+  "status": "READ-ONLY full fourgroup30Hz geometric orientation sweep",
+  "scope": "Actual current bedKF entry/loop/rise; one actual source-relative outertriangle orientation per face; not bodycontact/visual acceptance",
+  "groups": [
+    {
+      "group": "requiembedsouth",
+      "start": 0.0,
+      "loopStart": 6.400000095367432,
+      "loopStop": 13.266666412353516,
+      "stop": 19.66666603088379,
+      "samples30Hz": 593,
+      "baseZeroOffsetFlips": 0,
+      "maximumFlipsByOuterOffset": {
+        "0.01": 0,
+        "0.015": 0,
+        "0.02": 0,
+        "0.025": 1,
+        "0.03": 2,
+        "0.035": 2,
+        "0.04": 2,
+        "0.045": 2,
+        "0.06": 2,
+        "0.1": 2,
+        "0.135": 2
+      },
+      "limitingCase": {
+        "group": "requiembedsouth",
+        "timeFromStart": 4.96666650610455,
+        "absoluteTime": 4.96666650610455,
+        "outerFace": 484,
+        "sourceFace": 500,
+        "safeOuterOffsetBoundary": 0.024797941654220272,
+        "sourceDoubleArea": 0.018569694431458197
+      }
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "start": 21.0,
+      "loopStart": 25.799999237060547,
+      "loopStop": 27.5,
+      "stop": 32.29999923706055,
+      "samples30Hz": 342,
+      "baseZeroOffsetFlips": 0,
+      "maximumFlipsByOuterOffset": {
+        "0.01": 0,
+        "0.015": 0,
+        "0.02": 0,
+        "0.025": 0,
+        "0.03": 0,
+        "0.035": 0,
+        "0.04": 1,
+        "0.045": 1,
+        "0.06": 1,
+        "0.1": 1,
+        "0.135": 1
+      },
+      "limitingCase": {
+        "group": "requiembedsouthsleep2",
+        "timeFromStart": 8.899999399100786,
+        "absoluteTime": 29.899999399100786,
+        "outerFace": 40,
+        "sourceFace": 50,
+        "safeOuterOffsetBoundary": 0.0374279640234287,
+        "sourceDoubleArea": 0.013757969848323252
+      }
+    },
+    {
+      "group": "requiembednorth",
+      "start": 42.0,
+      "loopStart": 48.400001525878906,
+      "loopStop": 55.266666412353516,
+      "stop": 61.66666793823242,
+      "samples30Hz": 594,
+      "baseZeroOffsetFlips": 0,
+      "maximumFlipsByOuterOffset": {
+        "0.01": 0,
+        "0.015": 0,
+        "0.02": 0,
+        "0.025": 0,
+        "0.03": 0,
+        "0.035": 0,
+        "0.04": 0,
+        "0.045": 0,
+        "0.06": 0,
+        "0.1": 1,
+        "0.135": 1
+      },
+      "limitingCase": {
+        "group": "requiembednorth",
+        "timeFromStart": 2.36266230730034,
+        "absoluteTime": 44.36266230730034,
+        "outerFace": 40,
+        "sourceFace": 50,
+        "safeOuterOffsetBoundary": 0.07612072913377577,
+        "sourceDoubleArea": 0.01981074813556979
+      }
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "start": 63.0,
+      "loopStart": 67.80000305175781,
+      "loopStop": 69.5,
+      "stop": 74.30000305175781,
+      "samples30Hz": 343,
+      "baseZeroOffsetFlips": 0,
+      "maximumFlipsByOuterOffset": {
+        "0.01": 0,
+        "0.015": 0,
+        "0.02": 0,
+        "0.025": 0,
+        "0.03": 0,
+        "0.035": 0,
+        "0.04": 0,
+        "0.045": 0,
+        "0.06": 0,
+        "0.1": 1,
+        "0.135": 1
+      },
+      "limitingCase": {
+        "group": "requiembednorthsleep2",
+        "timeFromStart": 2.3597065196317715,
+        "absoluteTime": 65.35970651963177,
+        "outerFace": 40,
+        "sourceFace": 50,
+        "safeOuterOffsetBoundary": 0.07932312178201756,
+        "sourceDoubleArea": 0.02104934933114778
+      }
+    }
+  ],
+  "globalLimit": {
+    "group": "requiembedsouth",
+    "timeFromStart": 4.96666650610455,
+    "absoluteTime": 4.96666650610455,
+    "outerFace": 484,
+    "sourceFace": 500,
+    "safeOuterOffsetBoundary": 0.024797941654220272,
+    "sourceDoubleArea": 0.018569694431458197
+  },
+  "sourceKf": "Animations/xbase_anim/requiem_bed.kf",
+  "sourceKfSha256": "35e7fb21040b6576cb718127a2a3e089883a6ed32a1d34a3c339975b12ff1016",
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "sourceInputsUnchanged": true,
+  "requestedTrialClearance": 0.01,
+  "requestedTrialThickness": 0.01,
+  "requestedTrialOuterOffset": 0.02,
+  "requestedTrialOrientationPass": true
+}

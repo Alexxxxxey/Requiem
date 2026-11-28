@@ -1,0 +1,154 @@
+Final V3 lower-hem checks — scoped asset validation, not global collision or native visual acceptance.
+Recorded UTC: 2026-11-20T15:03:23.213834+00:00
+Component: /private/tmp/requiem-linen-v3-stage
+Art profile SHA256: 63219a1e74fd25889129079c340499b7f413aac9aaddc8c96593405a746076bb
+Garments SHA256: cb6ec5987176b358d504aecf27aea588133e71d894bf15ad4ad68edd03b2d92a
+All twenty focused checks exited0; eight changed TP NIF parser checks exited0.
+Design correction: require level rear edge in neutral A only. Raised arm-follow is retained/reported naturally. The prior rigid all-pose-flat attempt was rejected after34negative raised rear/side samples and visible cuts.
+Final A rear span0.0000431845 at centerback104.8. Hip lower clearance.34 fades away before the tighter upperwaist. Skin/oldDDS/linen/FP/addon and all coverage gates are preserved.
+
+8 garment checks
+docs/assets/bodies/female_fit_v1/robert_compact_linen_v3/test_log.txt
+test_all_skin_native_records_and_fp_assets_are_exact (__main__.UnderwearChecks.test_all_skin_native_records_and_fp_assets_are_exact) ... ok
+test_chest_and_pelvis_stay_covered_in_five_existing_poses (__main__.UnderwearChecks.test_chest_and_pelvis_stay_covered_in_five_existing_poses) ... ok
+test_chest_clearance_samples_do_not_cut_skin_in_a_and_raised (__main__.UnderwearChecks.test_chest_clearance_samples_do_not_cut_skin_in_a_and_raised) ... ok
+test_clothes_have_the_selected_compact_shape_and_new_texture (__main__.UnderwearChecks.test_clothes_have_the_selected_compact_shape_and_new_texture) ... ok
+test_concept_front_back_heights_and_raised_hip_edge (__main__.UnderwearChecks.test_concept_front_back_heights_and_raised_hip_edge) ... ok
+test_inner_strip_is_hidden_by_outer_wrap_in_rest (__main__.UnderwearChecks.test_inner_strip_is_hidden_by_outer_wrap_in_rest) ... ok
+test_native_clothes_match_all_authored_pieces_and_complete_weights (__main__.UnderwearChecks.test_native_clothes_match_all_authored_pieces_and_complete_weights) ... ok
+test_posterior_upper_edge_is_level_in_neutral_a_pose (__main__.UnderwearChecks.test_posterior_upper_edge_is_level_in_neutral_a_pose) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.336s
+
+OK
+
+
+6 Visuals component checks
+docs/assets/bodies/female_fit_v1/robert_compact_linen_v3/component_test_log.txt
+test_all_races_use_exact_approved_body_and_native_skeleton (__main__.VisualsChecks.test_all_races_use_exact_approved_body_and_native_skeleton) ... ok
+test_first_person_hands_retain_original_geometry_and_binding (__main__.VisualsChecks.test_first_person_hands_retain_original_geometry_and_binding) ... ok
+test_native_bounds_enclose_actual_weighted_vertices (__main__.VisualsChecks.test_native_bounds_enclose_actual_weighted_vertices) ... ok
+test_only_expected_ordinary_female_body_records (__main__.VisualsChecks.test_only_expected_ordinary_female_body_records) ... ok
+test_owned_manifest_and_failed_runtime_removed (__main__.VisualsChecks.test_owned_manifest_and_failed_runtime_removed) ... ok
+test_texture_pixels_and_readonly_sources_retained (__main__.VisualsChecks.test_texture_pixels_and_readonly_sources_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.987s
+
+OK
+
+
+3 V1 skin DDS checks
+docs/assets/bodies/female_fit_v1/robert_compact_linen_v3/skin_test_log.txt
+test_first_person_uses_the_same_local_repaint (__main__.LocalTextureChecks.test_first_person_uses_the_same_local_repaint) ... ok
+test_only_hand_and_foot_compression_blocks_change (__main__.LocalTextureChecks.test_only_hand_and_foot_compression_blocks_change) ... ok
+test_original_sources_and_underwear_remain_exact (__main__.LocalTextureChecks.test_original_sources_and_underwear_remain_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.958s
+
+OK
+
+
+3 first-person checks
+docs/assets/bodies/female_fit_v1/robert_compact_linen_v3/fp_test_log.txt
+test_all_ten_actual_nail_islands_refined_and_point_toward_free_edge (__main__.FPChecks.test_all_ten_actual_nail_islands_refined_and_point_toward_free_edge) ... ok
+test_each_fp_resource_uses_native_dxt1_full_mips (__main__.FPChecks.test_each_fp_resource_uses_native_dxt1_full_mips) ... ok
+test_third_person_and_underwear_dds_remain_exact_v1 (__main__.FPChecks.test_third_person_and_underwear_dds_remain_exact_v1) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.126s
+
+OK
+
+
+Native OpenMW parser
+{
+  "status": "PASS native OpenMW parser; visual acceptance separate",
+  "files": {
+    "br_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "6be43712c864ae9cae14aa8e33d22281df5fbb84190cff438ba8890b000b770e"
+    },
+    "de_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "1fc919adab722cec7130fe8f2ae22fc4e614e95fc793b5e5aecdcb8b510a0097"
+    },
+    "he_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "5a7a018018dbc08d89b769ce3bb537bb7bd83ddb3431a5514c7d480ddf0dca6c"
+    },
+    "im_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "b16d06ad533fd4d503a4cd87035b5ca36253c5ae5d9075905f08405a58a96aa2"
+    },
+    "no_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "bad7b736c00692d78b2068a9d49c069238706d480d57e580b8c641eee8290a3b"
+    },
+    "or_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "5e5489e9c19d0b9cb690bc1367a33c97ea9c7d50267ecaae3fdc944100ab6c0e"
+    },
+    "rg_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "379c81599e11f5746c8e6f44d1f35ea972d129342a5ced51bbbad249c27dfd18"
+    },
+    "we_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "83ad3e9e30a77935749b0d33d4feb408b82460b0fc8f4350fb45f767f37f6e78"
+    }
+  }
+}
+
+Chest contact regression gate
+{
+  "scope": "Bounded144nativeinner-core samples perA/raisedpose; no global cloth/skin collision claim",
+  "minimumAllowedSignedNormalGap": -0.01,
+  "negativeControlCount": 32,
+  "negativeControlMinimumSignedGap": -0.42276802337561015
+}
+
+Additional diagnostic only — all five poses,144innercore samples perregion:
+beforeV2
+chest_t: medianDistance=0.565759821251705, minSignedNormalGap=0.3380008905608102, samplesBelowMinus0.01=0
+chest_a: medianDistance=0.5928286287046876, minSignedNormalGap=0.288849688613001, samplesBelowMinus0.01=0
+chest_raised: medianDistance=0.546190462267662, minSignedNormalGap=0.3380008905608102, samplesBelowMinus0.01=0
+chest_stride: medianDistance=0.5939490459011638, minSignedNormalGap=0.27730498337361986, samplesBelowMinus0.01=0
+chest_sit: medianDistance=0.5928286287046876, minSignedNormalGap=0.288849688613001, samplesBelowMinus0.01=0
+hips_t: medianDistance=0.4231646107628595, minSignedNormalGap=0.19356270757167557, samplesBelowMinus0.01=0
+hips_a: medianDistance=0.4231646107628595, minSignedNormalGap=0.19356270757167557, samplesBelowMinus0.01=0
+hips_raised: medianDistance=0.4231646107628595, minSignedNormalGap=0.19356270757167557, samplesBelowMinus0.01=0
+hips_stride: medianDistance=0.4157128451519086, minSignedNormalGap=0.07557696240257437, samplesBelowMinus0.01=0
+hips_sit: medianDistance=0.4167805165812012, minSignedNormalGap=-1.29353585349156, samplesBelowMinus0.01=14
+current
+chest_t: medianDistance=0.21330300585770157, minSignedNormalGap=0.11377459963015202, samplesBelowMinus0.01=0
+chest_a: medianDistance=0.25525405750169444, minSignedNormalGap=0.09343996154741835, samplesBelowMinus0.01=0
+chest_raised: medianDistance=0.20884192359635878, minSignedNormalGap=0.04825274609860701, samplesBelowMinus0.01=0
+chest_stride: medianDistance=0.2555081619051244, minSignedNormalGap=0.09123672559951893, samplesBelowMinus0.01=0
+chest_sit: medianDistance=0.25525405750169444, minSignedNormalGap=0.09343996154741835, samplesBelowMinus0.01=0
+hips_t: medianDistance=0.32540147703091615, minSignedNormalGap=0.11448440818881823, samplesBelowMinus0.01=0
+hips_a: medianDistance=0.32540147703091615, minSignedNormalGap=0.11448440818881823, samplesBelowMinus0.01=0
+hips_raised: medianDistance=0.32540147703091615, minSignedNormalGap=0.11448440818881823, samplesBelowMinus0.01=0
+hips_stride: medianDistance=0.3385168883171888, minSignedNormalGap=-0.006952514826075158, samplesBelowMinus0.01=0
+hips_sit: medianDistance=0.34604024619782614, minSignedNormalGap=-1.288490673293952, samplesBelowMinus0.01=16
+Optional all-pose path default outputs exactly match the main eight-test contact diagnostics; syntax passed.
+All sampled chest poses have positive signed gaps. Seated hips retain an existing contact warning: V2 14negative/min−1.293536; current16/min−1.288491. Current stride hip raw minimum−0.006953 has no sample below−0.01. This remains a limited nearest-surface diagnostic, not global containment proof.
+These automated asset checks do not establish native animation/material/equipment/race/light parity or final art acceptance; separate native review is required.

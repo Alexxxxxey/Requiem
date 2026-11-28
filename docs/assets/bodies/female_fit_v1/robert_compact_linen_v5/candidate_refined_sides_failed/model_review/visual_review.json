@@ -1,0 +1,48 @@
+{
+  "status": "REJECTED: two new lower skin specks in actual bed pose",
+  "nativeModelSha256": "c971d4d1c865c46c1e315ad7b2451d74731439076972ab67d772e14707362a35",
+  "bankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "all24BeforeAfterBedViewPairsReviewed": true,
+  "savedSceneReadback": "PASS (source fidelity, not visual acceptance)",
+  "defect": {
+    "case": "prone_side_loop_mid",
+    "view": "rear_underhem",
+    "knownPixels": [
+      [
+        393,
+        401
+      ],
+      [
+        403,
+        406
+      ]
+    ],
+    "partID": "Tri Groin 0 visible within Tri Groin 1 cloth",
+    "sourceFaces": [
+      791,
+      591
+    ],
+    "restCoordinates": [
+      [
+        -11.3268416018,
+        0.1778428621,
+        78.1156745854
+      ],
+      [
+        -11.1396775629,
+        -1.0715959723,
+        77.3170362672
+      ]
+    ],
+    "belowWaist83": true,
+    "diagnostics": "diagnostics/waist_speck_faces.json"
+  },
+  "otherFindings": [
+    "Wrapped edge/modest volume and rear bridge approved in A-pose; lower clothed silhouette otherwise improved.",
+    "New posterior cameras reveal pre-existing upper-band back intersections in both unchanged V4-before and V5-after. These are not caused by lower-only V5.",
+    "No body, upper, DDS, rig, or animation edits were made by the renderer."
+  ],
+  "nativeGameplay": "UNTESTED",
+  "candidateStatus": "REJECTED c971 candidate; mechanical/readback successes here do not constitute final V5 acceptance",
+  "acceptedFinalCandidate": false
+}

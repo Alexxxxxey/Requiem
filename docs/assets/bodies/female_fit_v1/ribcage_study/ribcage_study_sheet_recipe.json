@@ -1,0 +1,53 @@
+{
+  "output": "docs/assets/bodies/female_fit_v1/ribcage_study/ribcage_study_four_views.png",
+  "pageSize": [
+    1600,
+    2075
+  ],
+  "outputSha256": "03fb62d39f6f10c3050fae610fb1041b86509ef54cf75c9abb2c997f5b02b18d",
+  "inputs": [
+    {
+      "view": "front",
+      "file": "docs/assets/bodies/female_fit_v1/ribcage_study/ribcage_clay_front.png",
+      "sha256": "7d9b2e7061c42b12450856815386367e45881d4605945a3bbb3aa0c40d1450d1",
+      "displaySize": [
+        720,
+        880
+      ],
+      "crop": null
+    },
+    {
+      "view": "oblique",
+      "file": "docs/assets/bodies/female_fit_v1/ribcage_study/ribcage_clay_oblique.png",
+      "sha256": "afb89e85d6ce46584ed1a0b2058e408223809420525d167a70ff4b13e9346344",
+      "displaySize": [
+        720,
+        880
+      ],
+      "crop": null
+    },
+    {
+      "view": "profile",
+      "file": "docs/assets/bodies/female_fit_v1/ribcage_study/ribcage_clay_profile.png",
+      "sha256": "c28993040c5a6a42da65461af88e52039eb45cc7f3aaab0b2331a16c99f4590a",
+      "displaySize": [
+        720,
+        880
+      ],
+      "crop": null
+    },
+    {
+      "view": "back",
+      "file": "docs/assets/bodies/female_fit_v1/ribcage_study/ribcage_clay_back.png",
+      "sha256": "42d747344d3094b691d7f98665b7f68ef5a7fd327de129a9b1519fdbfa0a2ffe",
+      "displaySize": [
+        720,
+        880
+      ],
+      "crop": null
+    }
+  ],
+  "renderReport": "docs/assets/bodies/female_fit_v1/ribcage_study/ribcage_study_report.json",
+  "method": "Actual four-view study renders with uniform resizing and labels only; no anatomy redraw, crop, inpainting or cleanup",
+  "scope": "Separate ribcage study, not production or final anatomical acceptance; nearest arm hidden only in profile, no source geometry deleted"
+}

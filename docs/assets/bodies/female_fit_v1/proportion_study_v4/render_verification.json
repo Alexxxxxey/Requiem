@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS / bounded actual-mesh render checks",
+  "scope": "Direct geometry/weights, same baseline cameras/materials, diagnostic authoring T/A/raised poses; not final anatomy/native acceptance",
+  "bodyJsonSha256": "069b247af2fe591b2a0334abfb334e84d8d0fd9ec1e5158120fe7647b5484f31",
+  "fullBodyViews": 8,
+  "shoulderViews": 6,
+  "sourceAndPriorStudyFilesModified": false,
+  "maximumPositionReadbackErrorNativeUnits": 4.767343696698845e-06,
+  "maximumSuppliedWeightReadbackError": 2.979043389750302e-08,
+  "normalReadbackExceptions": [
+    {
+      "mesh": "Tri Groin 0",
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015
+    },
+    {
+      "mesh": "Tri Groin 0",
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015
+    }
+  ],
+  "restRestorationErrorNativeUnits": 0.0,
+  "AActualHandDescentNativeUnits": [
+    {
+      "mesh": "Requiem Fit / Tri Left hand",
+      "meanHandDropNativeUnits": 39.191433082710404,
+      "maximumCoordinateChangeNativeUnits": 44.67765808105469
+    },
+    {
+      "mesh": "Requiem Fit / Tri Right Hand",
+      "meanHandDropNativeUnits": 39.191421803769416,
+      "maximumCoordinateChangeNativeUnits": 44.677629470825195
+    }
+  ],
+  "viewerSha256": "5629460a26ea745411c81504fd3e4d118b65ee38dc8088d454c9dbdc5710b5dd",
+  "visualInspection": "Inspected actual fullT front, A front/back, Tfront/back/profile matched waist sheet, shoulder A-back and raised-back. Waist modestly narrows/lowerminimum; no new obvious discontinuity in inspected views. Profile unchanged as intended by X-only field. Existing small axillary indentation/innerarm outline and source facets remain.",
+  "nativeAnimation": "UNTESTED",
+  "nativeWeightExport": "UNIMPLEMENTED",
+  "userShapeAcceptance": "UNTESTED"
+}

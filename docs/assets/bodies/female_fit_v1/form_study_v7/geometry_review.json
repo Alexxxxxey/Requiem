@@ -1,0 +1,1707 @@
+{
+  "meshes": {
+    "Tri Chest 1": {
+      "verticesChangedFromNonChestBase": 317,
+      "maximumDisplacementNativeUnits": 5.021812669297302,
+      "minimumAffectedTriangleAreaRatio": 0.20061637035223448
+    },
+    "Tri Groin 1": {
+      "verticesChangedFromNonChestBase": 14,
+      "maximumDisplacementNativeUnits": 0.030085800448468092,
+      "minimumAffectedTriangleAreaRatio": 0.9804674530255343
+    },
+    "Tri Left hand": {
+      "verticesChangedFromNonChestBase": 0,
+      "maximumDisplacementNativeUnits": 0.0,
+      "minimumAffectedTriangleAreaRatio": 1.0
+    },
+    "Tri Left Wrist": {
+      "verticesChangedFromNonChestBase": 0,
+      "maximumDisplacementNativeUnits": 0.0,
+      "minimumAffectedTriangleAreaRatio": 1.0
+    },
+    "Tri Left Forearm": {
+      "verticesChangedFromNonChestBase": 0,
+      "maximumDisplacementNativeUnits": 0.0,
+      "minimumAffectedTriangleAreaRatio": 1.0
+    },
+    "Tri Left Upper Arm": {
+      "verticesChangedFromNonChestBase": 379,
+      "maximumDisplacementNativeUnits": 0.5969668279858775,
+      "minimumAffectedTriangleAreaRatio": 0.4641020707620807
+    },
+    "Tri Right Hand": {
+      "verticesChangedFromNonChestBase": 0,
+      "maximumDisplacementNativeUnits": 0.0,
+      "minimumAffectedTriangleAreaRatio": 1.0
+    },
+    "Tri Right Wrist": {
+      "verticesChangedFromNonChestBase": 0,
+      "maximumDisplacementNativeUnits": 0.0,
+      "minimumAffectedTriangleAreaRatio": 1.0
+    },
+    "Tri Right Forearm": {
+      "verticesChangedFromNonChestBase": 0,
+      "maximumDisplacementNativeUnits": 0.0,
+      "minimumAffectedTriangleAreaRatio": 1.0
+    },
+    "Tri Right Upper Arm": {
+      "verticesChangedFromNonChestBase": 379,
+      "maximumDisplacementNativeUnits": 0.5969688350762907,
+      "minimumAffectedTriangleAreaRatio": 0.4641018279458126
+    },
+    "Tri Neck": {
+      "verticesChangedFromNonChestBase": 25,
+      "maximumDisplacementNativeUnits": 0.059516170826843656,
+      "minimumAffectedTriangleAreaRatio": 0.9258979281069033
+    },
+    "Tri Chest 0": {
+      "verticesChangedFromNonChestBase": 824,
+      "maximumDisplacementNativeUnits": 4.978255164439333,
+      "minimumAffectedTriangleAreaRatio": 0.24382140310933753
+    },
+    "Tri Groin 0": {
+      "verticesChangedFromNonChestBase": 160,
+      "maximumDisplacementNativeUnits": 1.141983498329516,
+      "minimumAffectedTriangleAreaRatio": 0.6534407203424085
+    },
+    "Tri Right Upper Leg": {
+      "verticesChangedFromNonChestBase": 106,
+      "maximumDisplacementNativeUnits": 1.4561561739228688,
+      "minimumAffectedTriangleAreaRatio": 0.4422777691724304
+    },
+    "Tri Right Knee": {
+      "verticesChangedFromNonChestBase": 0,
+      "maximumDisplacementNativeUnits": 0.0,
+      "minimumAffectedTriangleAreaRatio": 1.0
+    },
+    "Tri Right Ankle": {
+      "verticesChangedFromNonChestBase": 0,
+      "maximumDisplacementNativeUnits": 0.0,
+      "minimumAffectedTriangleAreaRatio": 1.0
+    },
+    "Tri Right Foot": {
+      "verticesChangedFromNonChestBase": 0,
+      "maximumDisplacementNativeUnits": 0.0,
+      "minimumAffectedTriangleAreaRatio": 1.0
+    }
+  },
+  "topologyUVWeightsBonesPreserved": false,
+  "topologyUVBonesPreserved": true,
+  "sourceWeightsPreserved": false,
+  "coincidentSourceSeamSpreadMaximum": 7.62939453125e-06,
+  "unaffectedNormalsRetainedExactly": true,
+  "fullCoreTriangles": 642,
+  "strictChartOverlaps": 0,
+  "broadPhaseChartPairs": 2148,
+  "anteriorMirroredVertexError": 1.2370941547611983e-05,
+  "centroidEllipseDeviationNativeUnits": {
+    "maximum": 0.1425432989139591,
+    "p95": 0.048305358385348274,
+    "median": 0.007888183645150891
+  },
+  "status": "TESTED / static geometry checks only; visual acceptance and native animation UNTESTED",
+  "fieldJacobian": "Not applicable to surface reconstruction; normal-direction volume is deliberately projected",
+  "installedGameModified": false,
+  "nativeResourcesWritten": false,
+  "posteriorSurfaceValidation": {
+    "fullCoreUniquePosteriorFaces": 124,
+    "fullCorePosteriorOrientationPreserved": true,
+    "strictXZChartOverlaps": 0,
+    "broadPhasePairs": 384,
+    "coincidentPointSpreadMaximum": 7.62939453125e-06,
+    "duplicateTrianglesExcludedFromReviewOnly": 12,
+    "sourceGeometryDeleted": false,
+    "scope": "Actual posterior surface projection, chart and seam checks; not a volume-Jacobian or anatomy/animation acceptance claim"
+  },
+  "surfaceReviewScope": "Anterior/posterior reconstruction and joint metrics precede the separately reviewed final waist/profile/breast/knee fields",
+  "proportionFit": {
+    "status": "IMPLEMENTED / bounded field and rest-facing checks TESTED; visual/native acceptance pending",
+    "minimumSampledJacobian": 0.9052154283050899,
+    "maximumDisplacementNativeUnits": 0.9643143996766526,
+    "coordinateAxesChanged": [
+      "X"
+    ],
+    "skeletonWeightsUVTopologyPreserved": true,
+    "scope": "Final bounded waist field only; no breast construction or joint/stance changes",
+    "parts": {
+      "Tri Chest 1": {
+        "verticesChanged": 148,
+        "maximumDisplacementNativeUnits": 0.10680810819215214,
+        "minimumTriangleAreaRatio": 0.9705040514608197
+      },
+      "Tri Groin 1": {
+        "verticesChanged": 136,
+        "maximumDisplacementNativeUnits": 0.508324263840537,
+        "minimumTriangleAreaRatio": 0.8802052535297691
+      },
+      "Tri Left hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Neck": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Chest 0": {
+        "verticesChanged": 678,
+        "maximumDisplacementNativeUnits": 0.9643143996766526,
+        "minimumTriangleAreaRatio": 0.8947280417187488
+      },
+      "Tri Groin 0": {
+        "verticesChanged": 150,
+        "maximumDisplacementNativeUnits": 0.15992761781707543,
+        "minimumTriangleAreaRatio": 0.9766863093020778
+      },
+      "Tri Right Upper Leg": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Knee": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Ankle": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Foot": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      }
+    }
+  },
+  "profileFit": {
+    "status": "IMPLEMENTED / bounded field and rest-facing checks TESTED; visual/native acceptance pending",
+    "minimumSampledJacobian": 0.9999999999970051,
+    "maximumDisplacementNativeUnits": 1.2669346707853877,
+    "coordinateAxesChanged": [
+      "Y"
+    ],
+    "skeletonWeightsUVTopologyPreserved": true,
+    "scope": "Centered sagittal abdomen/thigh/pelvic depth; additional modest bare-thigh fullness from Body3 contour review; no X/Z, rig or endpoints change",
+    "parts": {
+      "Tri Chest 1": {
+        "verticesChanged": 10,
+        "maximumDisplacementNativeUnits": 0.016005829774684344,
+        "minimumTriangleAreaRatio": 0.9976396719156816
+      },
+      "Tri Groin 1": {
+        "verticesChanged": 313,
+        "maximumDisplacementNativeUnits": 0.7680330597675988,
+        "minimumTriangleAreaRatio": 0.4699724995974914
+      },
+      "Tri Left hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Neck": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Chest 0": {
+        "verticesChanged": 647,
+        "maximumDisplacementNativeUnits": 0.8391219852973251,
+        "minimumTriangleAreaRatio": 0.9670885154660398
+      },
+      "Tri Groin 0": {
+        "verticesChanged": 491,
+        "maximumDisplacementNativeUnits": 0.8020680092955041,
+        "minimumTriangleAreaRatio": 0.976163842576264
+      },
+      "Tri Right Upper Leg": {
+        "verticesChanged": 548,
+        "maximumDisplacementNativeUnits": 1.2669346707853877,
+        "minimumTriangleAreaRatio": 0.9602397354281615
+      },
+      "Tri Right Knee": {
+        "verticesChanged": 312,
+        "maximumDisplacementNativeUnits": 0.6765592813655532,
+        "minimumTriangleAreaRatio": 0.9646767332856664
+      },
+      "Tri Right Ankle": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Foot": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      }
+    }
+  },
+  "breastFit": {
+    "status": "IMPLEMENTED / bounded field and rest-facing checks TESTED; visual/native acceptance pending",
+    "minimumSampledJacobian": 0.999999999996561,
+    "maximumDisplacementNativeUnits": 3.7706077208463604,
+    "coordinateAxesChanged": [
+      "Y"
+    ],
+    "skeletonWeightsUVTopologyPreserved": true,
+    "scope": "New paired breast volume on reviewed ribcage; longer upper slope, lower apex; no old-breast resurrection, back/rig/stance/weights unchanged",
+    "parts": {
+      "Tri Chest 1": {
+        "verticesChanged": 254,
+        "maximumDisplacementNativeUnits": 3.7706077208463604,
+        "minimumTriangleAreaRatio": 0.9488964765188229
+      },
+      "Tri Groin 1": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Neck": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Chest 0": {
+        "verticesChanged": 268,
+        "maximumDisplacementNativeUnits": 3.765850228985375,
+        "minimumTriangleAreaRatio": 0.8928248621234133
+      },
+      "Tri Groin 0": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Upper Leg": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Knee": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Ankle": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Foot": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      }
+    },
+    "normalFinish": {
+      "method": "Angle-weighted actual final triangles, compatible coincident lanes",
+      "verticesAdjusted": 260,
+      "maximumAngleFromTransportedNormalsDegrees": 15.237021043554718,
+      "geometryWeightsOrUnchangedNormalsModified": false
+    }
+  },
+  "kneeFit": {
+    "status": "IMPLEMENTED / bounded field and rest-facing checks TESTED; visual/native acceptance pending",
+    "minimumSampledJacobian": 0.8777991755559948,
+    "maximumDisplacementNativeUnits": 0.8015197290605158,
+    "coordinateAxesChanged": [
+      "X"
+    ],
+    "skeletonWeightsUVTopologyPreserved": true,
+    "scope": "Bounded anterior knee alignment with the unchanged native calf/foot frame; no leg rotation, Y/Z, bones/binds, weights or foot changes",
+    "parts": {
+      "Tri Chest 1": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Groin 1": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Left Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Neck": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Chest 0": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Groin 0": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Upper Leg": {
+        "verticesChanged": 114,
+        "maximumDisplacementNativeUnits": 0.492225610388342,
+        "minimumTriangleAreaRatio": 0.9316534702756964
+      },
+      "Tri Right Knee": {
+        "verticesChanged": 290,
+        "maximumDisplacementNativeUnits": 0.8015197290605158,
+        "minimumTriangleAreaRatio": 0.9061369724812446
+      },
+      "Tri Right Ankle": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      },
+      "Tri Right Foot": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "minimumTriangleAreaRatio": 1.0
+      }
+    }
+  },
+  "legJointFit": {
+    "status": "IMPLEMENTED / bounded joint fitting; actual pose renders and native acceptance require separate review",
+    "scope": "Shared welded harmonic/oriented solver, calf versus existing thigh/pelvis groups; no geometry/normal/rig changes",
+    "parts": [
+      "Tri Right Upper Leg",
+      "Tri Right Knee"
+    ],
+    "topologySha256": "ac1d4fb0d018a3d686612cae23ae19230bcfc26a40357ee1bf093bf35ef79389",
+    "closedCapFacesExcludedFromFit": 0,
+    "weightVerticesChangedByPart": {
+      "Tri Right Upper Leg": 72,
+      "Tri Right Knee": 490
+    },
+    "maximumNormalizedCalfFractionDelta": 0.2672915101637175,
+    "protectedWeightsOutsideSupportRetainedExactly": true,
+    "supportZ": [
+      32,
+      56
+    ],
+    "rigidFractionEndpoints": [
+      0.01,
+      0.99
+    ],
+    "sourceWeightsStored": true,
+    "sourceProvenancePreserved": true,
+    "existingBonePaletteOnly": true,
+    "geometryNormalsRigUVTopologyRetainedExactly": true,
+    "before": {
+      "-30": {
+        "minimumAreaRatio": 0.5657514169785982,
+        "p01AreaRatio": 0.6477865358536455,
+        "p10AreaRatio": 0.944884555889237,
+        "medianAreaRatio": 1.0302075829136284,
+        "minimumOrientedAreaRatio": 0.5548996375888069,
+        "inwardOrientedFaces": 0
+      },
+      "-60": {
+        "minimumAreaRatio": 0.135905636977187,
+        "p01AreaRatio": 0.32427882077498754,
+        "p10AreaRatio": 0.8574099076766345,
+        "medianAreaRatio": 1.0495102899368485,
+        "minimumOrientedAreaRatio": 0.06827596917788667,
+        "inwardOrientedFaces": 0
+      },
+      "-85": {
+        "minimumAreaRatio": 0.17198846185193697,
+        "p01AreaRatio": 0.31881742525134266,
+        "p10AreaRatio": 0.783445145821332,
+        "medianAreaRatio": 1.051800127527489,
+        "minimumOrientedAreaRatio": -0.34207494888868634,
+        "inwardOrientedFaces": 18
+      },
+      "-95": {
+        "minimumAreaRatio": 0.23104621148291768,
+        "p01AreaRatio": 0.3542965757809747,
+        "p10AreaRatio": 0.7655976118168579,
+        "medianAreaRatio": 1.0447035198554246,
+        "minimumOrientedAreaRatio": -0.5023882886171696,
+        "inwardOrientedFaces": 26
+      }
+    },
+    "after": {
+      "-30": {
+        "minimumAreaRatio": 0.7982546894550193,
+        "p01AreaRatio": 0.8295461817951197,
+        "p10AreaRatio": 0.9062016338771048,
+        "medianAreaRatio": 1.0347798913801882,
+        "minimumOrientedAreaRatio": 0.7742345578881624,
+        "inwardOrientedFaces": 0
+      },
+      "-60": {
+        "minimumAreaRatio": 0.6314650930100199,
+        "p01AreaRatio": 0.6392595378298014,
+        "p10AreaRatio": 0.7557633786108714,
+        "medianAreaRatio": 1.0298248581856897,
+        "minimumOrientedAreaRatio": 0.5471833729488704,
+        "inwardOrientedFaces": 0
+      },
+      "-85": {
+        "minimumAreaRatio": 0.43479656886718615,
+        "p01AreaRatio": 0.4465075476945221,
+        "p10AreaRatio": 0.5961226368558447,
+        "medianAreaRatio": 1.0131036695133493,
+        "minimumOrientedAreaRatio": 0.39425011271327853,
+        "inwardOrientedFaces": 0
+      },
+      "-95": {
+        "minimumAreaRatio": 0.3501774149952627,
+        "p01AreaRatio": 0.3619561254689307,
+        "p10AreaRatio": 0.5369071710321692,
+        "medianAreaRatio": 1.0056978020236185,
+        "minimumOrientedAreaRatio": 0.3499711404323527,
+        "inwardOrientedFaces": 0
+      }
+    },
+    "nativeWeightsExport": "UNIMPLEMENTED; do not discard owned joint weights through the old native copier"
+  },
+  "wholeBodyRefinement": {
+    "status": "TESTED / sampled field only, not anatomical or native acceptance",
+    "minimumSampledJacobian": 0.7885316421577625,
+    "parts": {
+      "Tri Chest 1": {
+        "verticesChanged": 378,
+        "maximumDisplacementNativeUnits": 0.7048557993914523
+      },
+      "Tri Groin 1": {
+        "verticesChanged": 230,
+        "maximumDisplacementNativeUnits": 0.372582467935632
+      },
+      "Tri Left hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0
+      },
+      "Tri Left Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0
+      },
+      "Tri Left Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0
+      },
+      "Tri Left Upper Arm": {
+        "verticesChanged": 273,
+        "maximumDisplacementNativeUnits": 0.9714418990329167
+      },
+      "Tri Right Hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0
+      },
+      "Tri Right Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0
+      },
+      "Tri Right Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0
+      },
+      "Tri Right Upper Arm": {
+        "verticesChanged": 273,
+        "maximumDisplacementNativeUnits": 0.9714418915231486
+      },
+      "Tri Neck": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0
+      },
+      "Tri Chest 0": {
+        "verticesChanged": 1235,
+        "maximumDisplacementNativeUnits": 0.8103839489209637
+      },
+      "Tri Groin 0": {
+        "verticesChanged": 410,
+        "maximumDisplacementNativeUnits": 1.1278948098557562
+      },
+      "Tri Right Upper Leg": {
+        "verticesChanged": 386,
+        "maximumDisplacementNativeUnits": 0.6938953367449159
+      },
+      "Tri Right Knee": {
+        "verticesChanged": 576,
+        "maximumDisplacementNativeUnits": 0.6485251404340003
+      },
+      "Tri Right Ankle": {
+        "verticesChanged": 202,
+        "maximumDisplacementNativeUnits": 0.6485169738851491
+      },
+      "Tri Right Foot": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0
+      }
+    },
+    "scope": "Whole-body refinement before anterior ribcage projection"
+  },
+  "posteriorReconstruction": {
+    "method": "Shared prescribed posterior surface with exterior-envelope gate",
+    "parts": {
+      "Tri Chest 1": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Groin 1": {
+        "verticesChanged": 14,
+        "maximumDisplacementNativeUnits": 0.030085800448468092,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Left hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Left Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Left Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Left Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Right Hand": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Right Wrist": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Right Forearm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Right Upper Arm": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Neck": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Chest 0": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Groin 0": {
+        "verticesChanged": 160,
+        "maximumDisplacementNativeUnits": 1.141983498329516,
+        "fullSurfaceCoreVertices": 58
+      },
+      "Tri Right Upper Leg": {
+        "verticesChanged": 106,
+        "maximumDisplacementNativeUnits": 1.4561561739228688,
+        "fullSurfaceCoreVertices": 50
+      },
+      "Tri Right Knee": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Right Ankle": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      },
+      "Tri Right Foot": {
+        "verticesChanged": 0,
+        "maximumDisplacementNativeUnits": 0.0,
+        "fullSurfaceCoreVertices": 0
+      }
+    },
+    "scope": "Surface reconstruction; no volume-field Jacobian claim"
+  },
+  "shoulderJointFit": {
+    "status": "IMPLEMENTED / owned study weights; native export/animation UNTESTED",
+    "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+    "topologySha256": "70e63786a724efb13926863516b7ba91998bf087aa03c69bb6a05128c25e2527",
+    "scope": "Optional welded outer-surface geometry fairing, then re-solved harmonic arm fraction and oriented posed-area constraints",
+    "geometryFit": {
+      "pairs": 8,
+      "positionsChanged": true,
+      "maximumDisplacement": 0.5969688350762907,
+      "minimumRestTriangleAreaRatio": 0.4917391579356961,
+      "minimumOldRestNormalCosine": 0.146417729395932,
+      "normalFit": "Geometric outer angle-weighted normals across welded skin seam; source cap lanes separate",
+      "capsRetained": true
+    },
+    "capsRetained": true,
+    "capFaceCount": 62,
+    "capFacesExcludedFromOuterFit": true,
+    "capsInsetOrDeleted": false,
+    "coincidentSeamDiagnosis": "Original weights already match; no source seam mismatch",
+    "weightsRetained": false,
+    "sourceWeightsStored": true,
+    "weightVerticesChangedByPart": {
+      "Tri Left Upper Arm": 291,
+      "Tri Right Upper Arm": 291,
+      "Tri Chest 0": 404
+    },
+    "maximumArmWeightDelta": 0.2201594116142258,
+    "existingBonePaletteOnly": true,
+    "positionsChanged": true,
+    "topologyUVSkeletonBindUnchanged": true,
+    "protectedWeightsOutsideSupportRetainedExactly": true,
+    "sourceRigidArmFractionsRetainedExactlyAtOrAbove": 0.98,
+    "weightDeltaBoundsFollowC1Support": true,
+    "supportAbsX": [
+      7,
+      28
+    ],
+    "supportZ": [
+      99,
+      122
+    ],
+    "poseMetricScope": "Outer root triangles only; oriented area uses the local positive-determinant blended rotation frame, not old folded normals",
+    "outerRootTriangles": 2596,
+    "before": {
+      "0": {
+        "minimumAreaRatio": 0.9999999999999987,
+        "p01AreaRatio": 0.9999999999999996,
+        "p10AreaRatio": 1.0,
+        "medianAreaRatio": 1.0,
+        "minimumOrientedAreaRatio": 0.9999999999999987,
+        "inwardOrientedFaces": 0
+      },
+      "45": {
+        "minimumAreaRatio": 0.2689275873884423,
+        "p01AreaRatio": 0.3853263008543051,
+        "p10AreaRatio": 0.734262899195808,
+        "medianAreaRatio": 0.9999999999999996,
+        "minimumOrientedAreaRatio": 0.21785596590211,
+        "inwardOrientedFaces": 0
+      },
+      "75": {
+        "minimumAreaRatio": 0.055763866756170045,
+        "p01AreaRatio": 0.1912103793737834,
+        "p10AreaRatio": 0.6131278087361127,
+        "medianAreaRatio": 1.0000000638046909,
+        "minimumOrientedAreaRatio": -0.32040752198343425,
+        "inwardOrientedFaces": 42
+      },
+      "-45": {
+        "minimumAreaRatio": 0.5771761397745934,
+        "p01AreaRatio": 0.6893849340313116,
+        "p10AreaRatio": 0.8931076717423606,
+        "medianAreaRatio": 1.0000003260607362,
+        "minimumOrientedAreaRatio": 0.52607306889252,
+        "inwardOrientedFaces": 0
+      }
+    },
+    "after": {
+      "0": {
+        "minimumAreaRatio": 0.9999999999999992,
+        "p01AreaRatio": 0.9999999999999996,
+        "p10AreaRatio": 0.9999999999999999,
+        "medianAreaRatio": 1.0,
+        "minimumOrientedAreaRatio": 0.9999999999999994,
+        "inwardOrientedFaces": 0
+      },
+      "45": {
+        "minimumAreaRatio": 0.5515342417979894,
+        "p01AreaRatio": 0.5733584560900321,
+        "p10AreaRatio": 0.7471541648435673,
+        "medianAreaRatio": 0.9999999999999973,
+        "minimumOrientedAreaRatio": 0.5344134506200122,
+        "inwardOrientedFaces": 0
+      },
+      "75": {
+        "minimumAreaRatio": 0.22524904339239968,
+        "p01AreaRatio": 0.2684875268220317,
+        "p10AreaRatio": 0.6195057561443599,
+        "medianAreaRatio": 1.0000000000000007,
+        "minimumOrientedAreaRatio": 0.2196577514910448,
+        "inwardOrientedFaces": 0
+      },
+      "-45": {
+        "minimumAreaRatio": 0.658884631157635,
+        "p01AreaRatio": 0.7314732356147233,
+        "p10AreaRatio": 0.83691705875214,
+        "medianAreaRatio": 1.00000028614176,
+        "minimumOrientedAreaRatio": 0.6197793074510088,
+        "inwardOrientedFaces": 0
+      }
+    },
+    "nativeWeightsExport": "UNIMPLEMENTED; do not call the old source-weight NIF copier"
+  },
+  "provenance": {
+    "stage": "whole-figure-form-study",
+    "production": false,
+    "nativeInstalled": false,
+    "geometry": "reviewed ribcage with new paired smooth anterior volumes; whole-body form review",
+    "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+    "baseProfileSha256": "c292b67473ff3cdf549c27ade73c810ed70dfb62920e71c913c05d0eb74fcdbf",
+    "effectiveNonChestBaseProfileSha256": "e3d4bfa07e15fb25d77280436983ebeb127a89dd3eabbbf4ec7972c0ec13ffc3",
+    "studyProfileSha256": "276c60a2ad12c850e2ce38069c0d5355350542da0d6483356757e1d077c931a7",
+    "normalRevision": 3,
+    "normalEstimation": {
+      "analyticCoreVertices": 625,
+      "unaffectedNormalsRetainedExactly": true,
+      "method": "analytic actual elliptic surface core; welded angleweighted affected transition"
+    },
+    "studyRenderDirectGeometry": true,
+    "finalBreastCreated": false,
+    "wholeBodyRefinement": {
+      "status": "TESTED / sampled field only, not anatomical or native acceptance",
+      "minimumSampledJacobian": 0.7885316421577625,
+      "parts": {
+        "Tri Chest 1": {
+          "verticesChanged": 378,
+          "maximumDisplacementNativeUnits": 0.7048557993914523
+        },
+        "Tri Groin 1": {
+          "verticesChanged": 230,
+          "maximumDisplacementNativeUnits": 0.372582467935632
+        },
+        "Tri Left hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0
+        },
+        "Tri Left Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0
+        },
+        "Tri Left Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0
+        },
+        "Tri Left Upper Arm": {
+          "verticesChanged": 273,
+          "maximumDisplacementNativeUnits": 0.9714418990329167
+        },
+        "Tri Right Hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0
+        },
+        "Tri Right Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0
+        },
+        "Tri Right Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0
+        },
+        "Tri Right Upper Arm": {
+          "verticesChanged": 273,
+          "maximumDisplacementNativeUnits": 0.9714418915231486
+        },
+        "Tri Neck": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0
+        },
+        "Tri Chest 0": {
+          "verticesChanged": 1235,
+          "maximumDisplacementNativeUnits": 0.8103839489209637
+        },
+        "Tri Groin 0": {
+          "verticesChanged": 410,
+          "maximumDisplacementNativeUnits": 1.1278948098557562
+        },
+        "Tri Right Upper Leg": {
+          "verticesChanged": 386,
+          "maximumDisplacementNativeUnits": 0.6938953367449159
+        },
+        "Tri Right Knee": {
+          "verticesChanged": 576,
+          "maximumDisplacementNativeUnits": 0.6485251404340003
+        },
+        "Tri Right Ankle": {
+          "verticesChanged": 202,
+          "maximumDisplacementNativeUnits": 0.6485169738851491
+        },
+        "Tri Right Foot": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0
+        }
+      },
+      "scope": "Whole-body refinement before anterior ribcage projection"
+    },
+    "posteriorReconstruction": {
+      "method": "Shared prescribed posterior surface with exterior-envelope gate",
+      "parts": {
+        "Tri Chest 1": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Groin 1": {
+          "verticesChanged": 14,
+          "maximumDisplacementNativeUnits": 0.030085800448468092,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Left hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Left Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Left Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Left Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Right Hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Right Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Right Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Right Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Neck": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Chest 0": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Groin 0": {
+          "verticesChanged": 160,
+          "maximumDisplacementNativeUnits": 1.141983498329516,
+          "fullSurfaceCoreVertices": 58
+        },
+        "Tri Right Upper Leg": {
+          "verticesChanged": 106,
+          "maximumDisplacementNativeUnits": 1.4561561739228688,
+          "fullSurfaceCoreVertices": 50
+        },
+        "Tri Right Knee": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Right Ankle": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        },
+        "Tri Right Foot": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "fullSurfaceCoreVertices": 0
+        }
+      },
+      "scope": "Surface reconstruction; no volume-field Jacobian claim"
+    },
+    "shoulderJointFit": {
+      "status": "IMPLEMENTED / owned study weights; native export/animation UNTESTED",
+      "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+      "topologySha256": "70e63786a724efb13926863516b7ba91998bf087aa03c69bb6a05128c25e2527",
+      "scope": "Optional welded outer-surface geometry fairing, then re-solved harmonic arm fraction and oriented posed-area constraints",
+      "geometryFit": {
+        "pairs": 8,
+        "positionsChanged": true,
+        "maximumDisplacement": 0.5969688350762907,
+        "minimumRestTriangleAreaRatio": 0.4917391579356961,
+        "minimumOldRestNormalCosine": 0.146417729395932,
+        "normalFit": "Geometric outer angle-weighted normals across welded skin seam; source cap lanes separate",
+        "capsRetained": true
+      },
+      "capsRetained": true,
+      "capFaceCount": 62,
+      "capFacesExcludedFromOuterFit": true,
+      "capsInsetOrDeleted": false,
+      "coincidentSeamDiagnosis": "Original weights already match; no source seam mismatch",
+      "weightsRetained": false,
+      "sourceWeightsStored": true,
+      "weightVerticesChangedByPart": {
+        "Tri Left Upper Arm": 291,
+        "Tri Right Upper Arm": 291,
+        "Tri Chest 0": 404
+      },
+      "maximumArmWeightDelta": 0.2201594116142258,
+      "existingBonePaletteOnly": true,
+      "positionsChanged": true,
+      "topologyUVSkeletonBindUnchanged": true,
+      "protectedWeightsOutsideSupportRetainedExactly": true,
+      "sourceRigidArmFractionsRetainedExactlyAtOrAbove": 0.98,
+      "weightDeltaBoundsFollowC1Support": true,
+      "supportAbsX": [
+        7,
+        28
+      ],
+      "supportZ": [
+        99,
+        122
+      ],
+      "poseMetricScope": "Outer root triangles only; oriented area uses the local positive-determinant blended rotation frame, not old folded normals",
+      "outerRootTriangles": 2596,
+      "before": {
+        "0": {
+          "minimumAreaRatio": 0.9999999999999987,
+          "p01AreaRatio": 0.9999999999999996,
+          "p10AreaRatio": 1.0,
+          "medianAreaRatio": 1.0,
+          "minimumOrientedAreaRatio": 0.9999999999999987,
+          "inwardOrientedFaces": 0
+        },
+        "45": {
+          "minimumAreaRatio": 0.2689275873884423,
+          "p01AreaRatio": 0.3853263008543051,
+          "p10AreaRatio": 0.734262899195808,
+          "medianAreaRatio": 0.9999999999999996,
+          "minimumOrientedAreaRatio": 0.21785596590211,
+          "inwardOrientedFaces": 0
+        },
+        "75": {
+          "minimumAreaRatio": 0.055763866756170045,
+          "p01AreaRatio": 0.1912103793737834,
+          "p10AreaRatio": 0.6131278087361127,
+          "medianAreaRatio": 1.0000000638046909,
+          "minimumOrientedAreaRatio": -0.32040752198343425,
+          "inwardOrientedFaces": 42
+        },
+        "-45": {
+          "minimumAreaRatio": 0.5771761397745934,
+          "p01AreaRatio": 0.6893849340313116,
+          "p10AreaRatio": 0.8931076717423606,
+          "medianAreaRatio": 1.0000003260607362,
+          "minimumOrientedAreaRatio": 0.52607306889252,
+          "inwardOrientedFaces": 0
+        }
+      },
+      "after": {
+        "0": {
+          "minimumAreaRatio": 0.9999999999999992,
+          "p01AreaRatio": 0.9999999999999996,
+          "p10AreaRatio": 0.9999999999999999,
+          "medianAreaRatio": 1.0,
+          "minimumOrientedAreaRatio": 0.9999999999999994,
+          "inwardOrientedFaces": 0
+        },
+        "45": {
+          "minimumAreaRatio": 0.5515342417979894,
+          "p01AreaRatio": 0.5733584560900321,
+          "p10AreaRatio": 0.7471541648435673,
+          "medianAreaRatio": 0.9999999999999973,
+          "minimumOrientedAreaRatio": 0.5344134506200122,
+          "inwardOrientedFaces": 0
+        },
+        "75": {
+          "minimumAreaRatio": 0.22524904339239968,
+          "p01AreaRatio": 0.2684875268220317,
+          "p10AreaRatio": 0.6195057561443599,
+          "medianAreaRatio": 1.0000000000000007,
+          "minimumOrientedAreaRatio": 0.2196577514910448,
+          "inwardOrientedFaces": 0
+        },
+        "-45": {
+          "minimumAreaRatio": 0.658884631157635,
+          "p01AreaRatio": 0.7314732356147233,
+          "p10AreaRatio": 0.83691705875214,
+          "medianAreaRatio": 1.00000028614176,
+          "minimumOrientedAreaRatio": 0.6197793074510088,
+          "inwardOrientedFaces": 0
+        }
+      },
+      "nativeWeightsExport": "UNIMPLEMENTED; do not call the old source-weight NIF copier"
+    },
+    "proportionFit": {
+      "status": "IMPLEMENTED / bounded field and rest-facing checks TESTED; visual/native acceptance pending",
+      "minimumSampledJacobian": 0.9052154283050899,
+      "maximumDisplacementNativeUnits": 0.9643143996766526,
+      "coordinateAxesChanged": [
+        "X"
+      ],
+      "skeletonWeightsUVTopologyPreserved": true,
+      "scope": "Final bounded waist field only; no breast construction or joint/stance changes",
+      "parts": {
+        "Tri Chest 1": {
+          "verticesChanged": 148,
+          "maximumDisplacementNativeUnits": 0.10680810819215214,
+          "minimumTriangleAreaRatio": 0.9705040514608197
+        },
+        "Tri Groin 1": {
+          "verticesChanged": 136,
+          "maximumDisplacementNativeUnits": 0.508324263840537,
+          "minimumTriangleAreaRatio": 0.8802052535297691
+        },
+        "Tri Left hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Neck": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Chest 0": {
+          "verticesChanged": 678,
+          "maximumDisplacementNativeUnits": 0.9643143996766526,
+          "minimumTriangleAreaRatio": 0.8947280417187488
+        },
+        "Tri Groin 0": {
+          "verticesChanged": 150,
+          "maximumDisplacementNativeUnits": 0.15992761781707543,
+          "minimumTriangleAreaRatio": 0.9766863093020778
+        },
+        "Tri Right Upper Leg": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Knee": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Ankle": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Foot": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        }
+      }
+    },
+    "profileFit": {
+      "status": "IMPLEMENTED / bounded field and rest-facing checks TESTED; visual/native acceptance pending",
+      "minimumSampledJacobian": 0.9999999999970051,
+      "maximumDisplacementNativeUnits": 1.2669346707853877,
+      "coordinateAxesChanged": [
+        "Y"
+      ],
+      "skeletonWeightsUVTopologyPreserved": true,
+      "scope": "Centered sagittal abdomen/thigh/pelvic depth; additional modest bare-thigh fullness from Body3 contour review; no X/Z, rig or endpoints change",
+      "parts": {
+        "Tri Chest 1": {
+          "verticesChanged": 10,
+          "maximumDisplacementNativeUnits": 0.016005829774684344,
+          "minimumTriangleAreaRatio": 0.9976396719156816
+        },
+        "Tri Groin 1": {
+          "verticesChanged": 313,
+          "maximumDisplacementNativeUnits": 0.7680330597675988,
+          "minimumTriangleAreaRatio": 0.4699724995974914
+        },
+        "Tri Left hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Neck": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Chest 0": {
+          "verticesChanged": 647,
+          "maximumDisplacementNativeUnits": 0.8391219852973251,
+          "minimumTriangleAreaRatio": 0.9670885154660398
+        },
+        "Tri Groin 0": {
+          "verticesChanged": 491,
+          "maximumDisplacementNativeUnits": 0.8020680092955041,
+          "minimumTriangleAreaRatio": 0.976163842576264
+        },
+        "Tri Right Upper Leg": {
+          "verticesChanged": 548,
+          "maximumDisplacementNativeUnits": 1.2669346707853877,
+          "minimumTriangleAreaRatio": 0.9602397354281615
+        },
+        "Tri Right Knee": {
+          "verticesChanged": 312,
+          "maximumDisplacementNativeUnits": 0.6765592813655532,
+          "minimumTriangleAreaRatio": 0.9646767332856664
+        },
+        "Tri Right Ankle": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Foot": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        }
+      }
+    },
+    "breastVolumeCreated": true,
+    "breastFit": {
+      "status": "IMPLEMENTED / bounded field and rest-facing checks TESTED; visual/native acceptance pending",
+      "minimumSampledJacobian": 0.999999999996561,
+      "maximumDisplacementNativeUnits": 3.7706077208463604,
+      "coordinateAxesChanged": [
+        "Y"
+      ],
+      "skeletonWeightsUVTopologyPreserved": true,
+      "scope": "New paired breast volume on reviewed ribcage; longer upper slope, lower apex; no old-breast resurrection, back/rig/stance/weights unchanged",
+      "parts": {
+        "Tri Chest 1": {
+          "verticesChanged": 254,
+          "maximumDisplacementNativeUnits": 3.7706077208463604,
+          "minimumTriangleAreaRatio": 0.9488964765188229
+        },
+        "Tri Groin 1": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Neck": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Chest 0": {
+          "verticesChanged": 268,
+          "maximumDisplacementNativeUnits": 3.765850228985375,
+          "minimumTriangleAreaRatio": 0.8928248621234133
+        },
+        "Tri Groin 0": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Upper Leg": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Knee": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Ankle": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Foot": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        }
+      },
+      "normalFinish": {
+        "method": "Angle-weighted actual final triangles, compatible coincident lanes",
+        "verticesAdjusted": 260,
+        "maximumAngleFromTransportedNormalsDegrees": 15.237021043554718,
+        "geometryWeightsOrUnchangedNormalsModified": false
+      }
+    },
+    "kneeFit": {
+      "status": "IMPLEMENTED / bounded field and rest-facing checks TESTED; visual/native acceptance pending",
+      "minimumSampledJacobian": 0.8777991755559948,
+      "maximumDisplacementNativeUnits": 0.8015197290605158,
+      "coordinateAxesChanged": [
+        "X"
+      ],
+      "skeletonWeightsUVTopologyPreserved": true,
+      "scope": "Bounded anterior knee alignment with the unchanged native calf/foot frame; no leg rotation, Y/Z, bones/binds, weights or foot changes",
+      "parts": {
+        "Tri Chest 1": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Groin 1": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Left Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Hand": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Wrist": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Forearm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Upper Arm": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Neck": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Chest 0": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Groin 0": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Upper Leg": {
+          "verticesChanged": 114,
+          "maximumDisplacementNativeUnits": 0.492225610388342,
+          "minimumTriangleAreaRatio": 0.9316534702756964
+        },
+        "Tri Right Knee": {
+          "verticesChanged": 290,
+          "maximumDisplacementNativeUnits": 0.8015197290605158,
+          "minimumTriangleAreaRatio": 0.9061369724812446
+        },
+        "Tri Right Ankle": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        },
+        "Tri Right Foot": {
+          "verticesChanged": 0,
+          "maximumDisplacementNativeUnits": 0.0,
+          "minimumTriangleAreaRatio": 1.0
+        }
+      }
+    },
+    "legJointFit": {
+      "status": "IMPLEMENTED / bounded joint fitting; actual pose renders and native acceptance require separate review",
+      "scope": "Shared welded harmonic/oriented solver, calf versus existing thigh/pelvis groups; no geometry/normal/rig changes",
+      "parts": [
+        "Tri Right Upper Leg",
+        "Tri Right Knee"
+      ],
+      "topologySha256": "ac1d4fb0d018a3d686612cae23ae19230bcfc26a40357ee1bf093bf35ef79389",
+      "closedCapFacesExcludedFromFit": 0,
+      "weightVerticesChangedByPart": {
+        "Tri Right Upper Leg": 72,
+        "Tri Right Knee": 490
+      },
+      "maximumNormalizedCalfFractionDelta": 0.2672915101637175,
+      "protectedWeightsOutsideSupportRetainedExactly": true,
+      "supportZ": [
+        32,
+        56
+      ],
+      "rigidFractionEndpoints": [
+        0.01,
+        0.99
+      ],
+      "sourceWeightsStored": true,
+      "sourceProvenancePreserved": true,
+      "existingBonePaletteOnly": true,
+      "geometryNormalsRigUVTopologyRetainedExactly": true,
+      "before": {
+        "-30": {
+          "minimumAreaRatio": 0.5657514169785982,
+          "p01AreaRatio": 0.6477865358536455,
+          "p10AreaRatio": 0.944884555889237,
+          "medianAreaRatio": 1.0302075829136284,
+          "minimumOrientedAreaRatio": 0.5548996375888069,
+          "inwardOrientedFaces": 0
+        },
+        "-60": {
+          "minimumAreaRatio": 0.135905636977187,
+          "p01AreaRatio": 0.32427882077498754,
+          "p10AreaRatio": 0.8574099076766345,
+          "medianAreaRatio": 1.0495102899368485,
+          "minimumOrientedAreaRatio": 0.06827596917788667,
+          "inwardOrientedFaces": 0
+        },
+        "-85": {
+          "minimumAreaRatio": 0.17198846185193697,
+          "p01AreaRatio": 0.31881742525134266,
+          "p10AreaRatio": 0.783445145821332,
+          "medianAreaRatio": 1.051800127527489,
+          "minimumOrientedAreaRatio": -0.34207494888868634,
+          "inwardOrientedFaces": 18
+        },
+        "-95": {
+          "minimumAreaRatio": 0.23104621148291768,
+          "p01AreaRatio": 0.3542965757809747,
+          "p10AreaRatio": 0.7655976118168579,
+          "medianAreaRatio": 1.0447035198554246,
+          "minimumOrientedAreaRatio": -0.5023882886171696,
+          "inwardOrientedFaces": 26
+        }
+      },
+      "after": {
+        "-30": {
+          "minimumAreaRatio": 0.7982546894550193,
+          "p01AreaRatio": 0.8295461817951197,
+          "p10AreaRatio": 0.9062016338771048,
+          "medianAreaRatio": 1.0347798913801882,
+          "minimumOrientedAreaRatio": 0.7742345578881624,
+          "inwardOrientedFaces": 0
+        },
+        "-60": {
+          "minimumAreaRatio": 0.6314650930100199,
+          "p01AreaRatio": 0.6392595378298014,
+          "p10AreaRatio": 0.7557633786108714,
+          "medianAreaRatio": 1.0298248581856897,
+          "minimumOrientedAreaRatio": 0.5471833729488704,
+          "inwardOrientedFaces": 0
+        },
+        "-85": {
+          "minimumAreaRatio": 0.43479656886718615,
+          "p01AreaRatio": 0.4465075476945221,
+          "p10AreaRatio": 0.5961226368558447,
+          "medianAreaRatio": 1.0131036695133493,
+          "minimumOrientedAreaRatio": 0.39425011271327853,
+          "inwardOrientedFaces": 0
+        },
+        "-95": {
+          "minimumAreaRatio": 0.3501774149952627,
+          "p01AreaRatio": 0.3619561254689307,
+          "p10AreaRatio": 0.5369071710321692,
+          "medianAreaRatio": 1.0056978020236185,
+          "minimumOrientedAreaRatio": 0.3499711404323527,
+          "inwardOrientedFaces": 0
+        }
+      },
+      "nativeWeightsExport": "UNIMPLEMENTED; do not discard owned joint weights through the old native copier"
+    },
+    "nonChestBaseMetrics": {
+      "movedVerticesByPart": {
+        "Tri Chest 1": 467,
+        "Tri Groin 1": 323,
+        "Tri Left hand": 0,
+        "Tri Left Wrist": 188,
+        "Tri Left Forearm": 375,
+        "Tri Left Upper Arm": 591,
+        "Tri Right Hand": 0,
+        "Tri Right Wrist": 188,
+        "Tri Right Forearm": 375,
+        "Tri Right Upper Arm": 591,
+        "Tri Neck": 321,
+        "Tri Chest 0": 1774,
+        "Tri Groin 0": 551,
+        "Tri Right Upper Leg": 622,
+        "Tri Right Knee": 576,
+        "Tri Right Ankle": 202,
+        "Tri Right Foot": 0
+      },
+      "maxDisplacementNativeUnits": 3.2433620538113885,
+      "minimumFieldJacobianDeterminant": 0.7492250408199015,
+      "surfaceNormals": {
+        "status": "IMPLEMENTED / native review pending",
+        "normalVerticesChanged": 988,
+        "maximumNormalAngleDegrees": 6.193254049912708,
+        "coordinatesChanged": false,
+        "sourceHardSplitsPreserved": true
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "scope": "Actual matched-camera render crops; uniform scaling only, no redraw or retouch",
+  "previousBodySha256": "fb3899a9cbc52cba6c4d690eec371127dd01496c95043a11709af9a7502f83c0",
+  "currentBodySha256": "f89cddc58c5059104e4fbd6d6fe2ab1b9063483fbb34f66fbc4d4428de7bb095",
+  "pages": [
+    {
+      "output": "pelvis_before_after.png",
+      "sha256": "4dcb3e9474118cff6e9ece54ed981df972c3946c12ab4c522d5ad16ce62d742f",
+      "inputs": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/profile_study_v5/full_body/body_t_profile.png",
+          "sha256": "fb918710530d708910cd547fdfdf37cc25919207eb6ed095213897fe10fc3b9f",
+          "crop": [
+            600,
+            18,
+            940,
+            1382
+          ],
+          "uniformScale": 0.9530791788856305
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/pelvis_study_v6/full_body/body_t_profile.png",
+          "sha256": "dfd31793446000227bfce755dc8ea0536059bb0dfaf0b49903987964bbab246f",
+          "crop": [
+            600,
+            18,
+            940,
+            1382
+          ],
+          "uniformScale": 0.9530791788856305
+        }
+      ]
+    },
+    {
+      "output": "pelvis_detail_before_after.png",
+      "sha256": "11ca3acd3aa06e8ec22f85089c57bafeadbb3c42fa49da7ce8b442b7419370ae",
+      "inputs": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/profile_study_v5/full_body/body_t_profile.png",
+          "sha256": "fb918710530d708910cd547fdfdf37cc25919207eb6ed095213897fe10fc3b9f",
+          "crop": [
+            580,
+            560,
+            940,
+            920
+          ],
+          "uniformScale": 1.3333333333333333
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/pelvis_study_v6/full_body/body_t_profile.png",
+          "sha256": "dfd31793446000227bfce755dc8ea0536059bb0dfaf0b49903987964bbab246f",
+          "crop": [
+            580,
+            560,
+            940,
+            920
+          ],
+          "uniformScale": 1.3333333333333333
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/profile_study_v5/full_body/body_t_back.png",
+          "sha256": "3271e164b319521e594aca3b217f31c58e68eae3fb13525a9a90b2de76901f45",
+          "crop": [
+            560,
+            560,
+            940,
+            920
+          ],
+          "uniformScale": 1.3333333333333333
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/pelvis_study_v6/full_body/body_t_back.png",
+          "sha256": "68f96256cb290fc3fb3f11aafcb6324bf6c204a72c2049926e337587df0c0970",
+          "crop": [
+            560,
+            560,
+            940,
+            920
+          ],
+          "uniformScale": 1.3333333333333333
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/profile_study_v5/full_body/body_t_oblique.png",
+          "sha256": "f0b5a23a3f0419dfd3be0a2cb609517d9874511abac6c59ca85137256f0ccb52",
+          "crop": [
+            550,
+            560,
+            980,
+            920
+          ],
+          "uniformScale": 1.3333333333333333
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/pelvis_study_v6/full_body/body_t_oblique.png",
+          "sha256": "03ed9fe700439006782d94b2e1f046e7b02487ae5a892a6bebc3e05f75aed1d5",
+          "crop": [
+            550,
+            560,
+            980,
+            920
+          ],
+          "uniformScale": 1.3333333333333333
+        }
+      ]
+    }
+  ]
+}

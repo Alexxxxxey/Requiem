@@ -1,0 +1,117 @@
+Final V2 checks — scoped asset validation, not native visual acceptance.
+Recorded UTC: 2026-11-20T07:09:30.599552+00:00
+Component: /private/tmp/requiem-linen-v2-stage
+Art profile SHA256: 1e821ee90ac2b0e49fe32b05df2ffca7ab7b7405e8a8f4d9a7a3eba4dfc342b1
+Garments SHA256: ff388c497edae405efe7f4c8899f86e12b321dfac0f24bf4f5b4d50b359ad844
+All eighteen focused checks exited0; eight changed TP NIF parser checks exited0.
+Earlier rejected candidate: raising hidden liner endpoints to81.8/82.2 exposed1pelvic sample in stride/sit and90rear endpoint vertices at rest. Restoring77.8/78.2 corrected both without changing coverage thresholds.
+
+6 garment checks
+docs/assets/bodies/female_fit_v1/robert_compact_linen_v2/test_log.txt
+test_all_skin_native_records_and_fp_assets_are_exact (__main__.UnderwearChecks.test_all_skin_native_records_and_fp_assets_are_exact) ... ok
+test_chest_and_pelvis_stay_covered_in_five_existing_poses (__main__.UnderwearChecks.test_chest_and_pelvis_stay_covered_in_five_existing_poses) ... ok
+test_clothes_have_the_selected_compact_shape_and_new_texture (__main__.UnderwearChecks.test_clothes_have_the_selected_compact_shape_and_new_texture) ... ok
+test_concept_front_back_heights_and_raised_hip_edge (__main__.UnderwearChecks.test_concept_front_back_heights_and_raised_hip_edge) ... ok
+test_inner_strip_is_hidden_by_outer_wrap_in_rest (__main__.UnderwearChecks.test_inner_strip_is_hidden_by_outer_wrap_in_rest) ... ok
+test_native_clothes_match_all_authored_pieces_and_complete_weights (__main__.UnderwearChecks.test_native_clothes_match_all_authored_pieces_and_complete_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.963s
+
+OK
+
+
+6 Visuals component checks
+docs/assets/bodies/female_fit_v1/robert_compact_linen_v2/component_test_log.txt
+test_all_races_use_exact_approved_body_and_native_skeleton (__main__.VisualsChecks.test_all_races_use_exact_approved_body_and_native_skeleton) ... ok
+test_first_person_hands_retain_original_geometry_and_binding (__main__.VisualsChecks.test_first_person_hands_retain_original_geometry_and_binding) ... ok
+test_native_bounds_enclose_actual_weighted_vertices (__main__.VisualsChecks.test_native_bounds_enclose_actual_weighted_vertices) ... ok
+test_only_expected_ordinary_female_body_records (__main__.VisualsChecks.test_only_expected_ordinary_female_body_records) ... ok
+test_owned_manifest_and_failed_runtime_removed (__main__.VisualsChecks.test_owned_manifest_and_failed_runtime_removed) ... ok
+test_texture_pixels_and_readonly_sources_retained (__main__.VisualsChecks.test_texture_pixels_and_readonly_sources_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.762s
+
+OK
+
+
+3 V1 skin DDS checks
+docs/assets/bodies/female_fit_v1/robert_compact_linen_v2/skin_test_log.txt
+test_first_person_uses_the_same_local_repaint (__main__.LocalTextureChecks.test_first_person_uses_the_same_local_repaint) ... ok
+test_only_hand_and_foot_compression_blocks_change (__main__.LocalTextureChecks.test_only_hand_and_foot_compression_blocks_change) ... ok
+test_original_sources_and_underwear_remain_exact (__main__.LocalTextureChecks.test_original_sources_and_underwear_remain_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.450s
+
+OK
+
+
+3 first-person checks
+docs/assets/bodies/female_fit_v1/robert_compact_linen_v2/fp_test_log.txt
+test_all_ten_actual_nail_islands_refined_and_point_toward_free_edge (__main__.FPChecks.test_all_ten_actual_nail_islands_refined_and_point_toward_free_edge) ... ok
+test_each_fp_resource_uses_native_dxt1_full_mips (__main__.FPChecks.test_each_fp_resource_uses_native_dxt1_full_mips) ... ok
+test_third_person_and_underwear_dds_remain_exact_v1 (__main__.FPChecks.test_third_person_and_underwear_dds_remain_exact_v1) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.517s
+
+OK
+
+
+Native OpenMW parser
+{
+  "status": "PASS native OpenMW parser; visual acceptance separate",
+  "files": {
+    "br_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "1df0dc8ae99fdce4d01e77497ffd641999b167278c2930daf2335989d2fdbc4f"
+    },
+    "de_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "fbd7a0d38651abdd875e85d0b702efe13062881d2847630166dee91ae0833215"
+    },
+    "he_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "189117b8296ee6a62d43e40272f6815b01b51a2896ba934873487cb672653aa6"
+    },
+    "im_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "d57d31fc299eaa1559a4a50f136b27cb7768b8ffa80e9192c5ff372ec4a84a91"
+    },
+    "no_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "645b57cc363c375606cfa583312b02d76df8d095d5deeacbc1b97e35ff680c87"
+    },
+    "or_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "6bf95567afd00a983e4e7157b048cccaa3f9e5b031f25401547c3f0ed93ebc43"
+    },
+    "rg_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "1d078c5c65227dc3f9a2bd43e7dcc42b82475a3e3a4b291d2722c223fc46c2f8"
+    },
+    "we_f.nif": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "6cfb540814d94bc1c954e1c38b84f52e07b73d131d4fb26eb7f052c16b873a7c"
+    }
+  }
+}
+Native animation/material/equipment/race/light parity and final art acceptance remain UNTESTED. No new native screenshots were produced by these checks.

@@ -1,0 +1,17 @@
+import hashlib,json
+from pathlib import Path
+import numpy as np
+from body_study_wraps import make_pelvic_linen_shell,review_geometry
+from bake_furniture_contacts import rig_fk
+from test_sleep_variants import sampler
+from review_requiem_linen_wraps import pose_points
+root=Path.cwd();profile_path=root/'tools/body_assets/robert_compact_linen_v4.json';profile_raw=profile_path.read_bytes();p=json.loads(profile_raw);bp=root/p['compactFit']['bodyJson'];body_raw=bp.read_bytes();b=json.loads(body_raw);body_before=json.dumps(b);m=make_pelvic_linen_shell(b,p);s=next(x for x in b['meshes']if x['name']==p['lowerLoincloth']['sourceMesh']);geometry=review_geometry({'sourceBodySha256':hashlib.sha256(body_raw).hexdigest(),'meshes':[m]},b);N=m['sourceSurfaceVertexCount'];row=dict(m,vertices=m['vertices'][:N]);row['weights']={bone:[[i,w]for i,w in e if i<N]for bone,e in m['weights'].items()};f=np.array(m['faces'][:m['outerFaceCount']]);sf=np.array(s['faces'])[m['sourceSurfaceFaceIndices']];fk=rig_fk(b['bones']);inverse={name:np.linalg.inv(np.array(x['world']))for name,x in b['bones'].items()};kf=root/'Animations/xbase_anim/requiem_bed.kf';kf_raw=kf.read_bytes();ch,keys,at=sampler(kf_raw);groups=[]
+for side in ['south','north']:
+ for suffix in ['','sleep2']:
+  group='requiembed'+side+suffix;start,a,z,stop=[keys[group+': '+x]for x in ['start','loop start','loop stop','stop']];times=np.unique(np.r_[np.linspace(start,stop,int(np.ceil((stop-start)*60))+1),start,a,z,stop]);peak=0;minimum=1.;worst=None
+  for t in times:
+   w=fk({name:[at(name,c,float(t))for c in [0,1]]for name in ch});matrices={name:w[name]@inverse[name]for name in inverse};q=pose_points(row,matrices);sq=pose_points(s,matrices);tri=q[f];st=sq[sf];cn=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]);sn=np.cross(st[:,1]-st[:,0],st[:,2]-st[:,0]);cos=np.einsum('ij,ij->i',cn,sn)/(np.linalg.norm(cn,axis=1)*np.linalg.norm(sn,axis=1));assert np.isfinite(cos).all();peak=max(peak,int((cos<0).sum()));i=int(np.argmin(cos))
+   if cos[i]<minimum:minimum=float(cos[i]);worst={'secondsFromStart':float(t-start),'outerFace':i,'sourceFace':m['sourceSurfaceFaceIndices'][i],'normalCosine':minimum}
+  r={'group':group,'samples60Hz':len(times),'sourceRelativeFlippedOuterTriangles':peak,'minimumSourceRelativeNormalCosine':minimum,'limitingCase':worst};groups.append(r);print(json.dumps(r),flush=True)
+assert bp.read_bytes()==body_raw and json.dumps(b)==body_before and kf.read_bytes()==kf_raw;assert json.loads(profile_path.read_text())['lowerLoincloth']==p['lowerLoincloth']
+report={'status':'PASS bounded60Hz actualbedKF source-relative outer-face orientation'if all(x['sourceRelativeFlippedOuterTriangles']==0 for x in groups)else'FAIL source-relative face inversion','lowerConfig':p['lowerLoincloth'],'sourceBodySha256':hashlib.sha256(body_raw).hexdigest(),'sourceKfSha256':hashlib.sha256(kf_raw).hexdigest(),'profileAtReadSha256':hashlib.sha256(profile_raw).hexdigest(),'bodyFileAndDictionaryUnchanged':True,'lowerConfigUnchanged':True,'geometry':geometry,'groups':groups,'totalSampledPoses':sum(x['samples60Hz']for x in groups),'scope':'Full entry/loop/rise bothdirections×bothstyles; source-relative per-outerface winding against actual posedGroin0 parent triangle; authoring geometry, not native art or continuous proof'};out=root/'docs/assets/bodies/female_fit_v1/robert_compact_linen_v4/lower_bed_orientation_60hz.json';out.write_text(json.dumps(report,indent=2)+'\n');print(report['status'],out,flush=True)

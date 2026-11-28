@@ -1,0 +1,779 @@
+{
+  "scope": "Diagnostic only;144actual inner-core samples perregion/pose; signednearestnormalmeasure notglobalcollisionproof",
+  "beforeV2": {
+    "chest_t": {
+      "samples": 144,
+      "minimumDistance": 0.3388139219005119,
+      "medianDistance": 0.565759821251705,
+      "percentile90Distance": 0.8654264258690036,
+      "maximumDistance": 2.609210775642579,
+      "minimumSignedNormalGap": 0.3380008905608102,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "chest_a": {
+      "samples": 144,
+      "minimumDistance": 0.3333098664768299,
+      "medianDistance": 0.5928286287046876,
+      "percentile90Distance": 0.8654264258690036,
+      "maximumDistance": 2.609210775642579,
+      "minimumSignedNormalGap": 0.288849688613001,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "chest_raised": {
+      "samples": 144,
+      "minimumDistance": 0.3388139219005119,
+      "medianDistance": 0.546190462267662,
+      "percentile90Distance": 0.8654264258690036,
+      "maximumDistance": 2.609210775642579,
+      "minimumSignedNormalGap": 0.3380008905608102,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "chest_stride": {
+      "samples": 144,
+      "minimumDistance": 0.3235036126633423,
+      "medianDistance": 0.5939490459011638,
+      "percentile90Distance": 0.8654264258690036,
+      "maximumDistance": 2.609210775642579,
+      "minimumSignedNormalGap": 0.27730498337361986,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "chest_sit": {
+      "samples": 144,
+      "minimumDistance": 0.3333098664768299,
+      "medianDistance": 0.5928286287046876,
+      "percentile90Distance": 0.8654264258690036,
+      "maximumDistance": 2.609210775642579,
+      "minimumSignedNormalGap": 0.288849688613001,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_t": {
+      "samples": 144,
+      "minimumDistance": 0.19489584660693896,
+      "medianDistance": 0.4231646107628595,
+      "percentile90Distance": 1.5162384343250321,
+      "maximumDistance": 4.467496177117758,
+      "minimumSignedNormalGap": 0.19356270757167557,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_a": {
+      "samples": 144,
+      "minimumDistance": 0.19489584660693896,
+      "medianDistance": 0.4231646107628595,
+      "percentile90Distance": 1.5162384343250321,
+      "maximumDistance": 4.467496177117758,
+      "minimumSignedNormalGap": 0.19356270757167557,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_raised": {
+      "samples": 144,
+      "minimumDistance": 0.19489584660693896,
+      "medianDistance": 0.4231646107628595,
+      "percentile90Distance": 1.5162384343250321,
+      "maximumDistance": 4.467496177117758,
+      "minimumSignedNormalGap": 0.19356270757167557,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_stride": {
+      "samples": 144,
+      "minimumDistance": 0.08044231076940818,
+      "medianDistance": 0.4157128451519086,
+      "percentile90Distance": 1.4886970642023427,
+      "maximumDistance": 3.19535528051511,
+      "minimumSignedNormalGap": 0.07557696240257437,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_sit": {
+      "samples": 144,
+      "minimumDistance": 0.00619542546291408,
+      "medianDistance": 0.4167805165812012,
+      "percentile90Distance": 1.501556771045564,
+      "maximumDistance": 2.636883020109659,
+      "minimumSignedNormalGap": -1.29353585349156,
+      "signedGapBelowMinus0_01": 14,
+      "negativeSamples": [
+        {
+          "nativeCoreVertex": 6890,
+          "restPoint": [
+            -4.513835906982422,
+            8.280879974365234,
+            73.60444641113281
+          ],
+          "posedPoint": [
+            -4.513835906982422,
+            7.1218165208143205,
+            76.63943936176524
+          ],
+          "nearestSkinPoint": [
+            -3.506429131632978,
+            7.067516483541991,
+            77.11231016565407
+          ],
+          "signedNormalGap": -0.932758469411131
+        },
+        {
+          "nativeCoreVertex": 6896,
+          "restPoint": [
+            -1.9258038997650146,
+            8.438240051269531,
+            73.54058837890625
+          ],
+          "posedPoint": [
+            -1.9258038997650146,
+            7.795246341258265,
+            75.23010855663547
+          ],
+          "nearestSkinPoint": [
+            -1.7723983300081023,
+            7.78417651939752,
+            75.34627231588226
+          ],
+          "signedNormalGap": -0.18010002310734408
+        },
+        {
+          "nativeCoreVertex": 6906,
+          "restPoint": [
+            1.9139885902404785,
+            8.391070365905762,
+            73.54058837890625
+          ],
+          "posedPoint": [
+            1.9139885902404785,
+            7.75642833429397,
+            75.21840152804842
+          ],
+          "nearestSkinPoint": [
+            1.7642324660146464,
+            7.745622098503863,
+            75.33180140939136
+          ],
+          "signedNormalGap": -0.17566280949659502
+        },
+        {
+          "nativeCoreVertex": 6912,
+          "restPoint": [
+            4.5503950119018555,
+            8.341875076293945,
+            73.60444641113281
+          ],
+          "posedPoint": [
+            4.5503950119018555,
+            7.1542185181395475,
+            76.68984172104936
+          ],
+          "nearestSkinPoint": [
+            3.531019908755874,
+            7.099275469236506,
+            77.16833039309178
+          ],
+          "signedNormalGap": -0.9438688526704695
+        },
+        {
+          "nativeCoreVertex": 7525,
+          "restPoint": [
+            -9.960453987121582,
+            6.720066547393799,
+            76.01707458496094
+          ],
+          "posedPoint": [
+            -9.960453987121582,
+            5.4232508730603035,
+            77.58658276632848
+          ],
+          "nearestSkinPoint": [
+            -10.234860586253873,
+            5.273691405216655,
+            78.48927273680737
+          ],
+          "signedNormalGap": -0.7424155528705693
+        },
+        {
+          "nativeCoreVertex": 7530,
+          "restPoint": [
+            -6.915775775909424,
+            7.665775775909424,
+            75.92082977294922
+          ],
+          "posedPoint": [
+            -6.915775775909424,
+            6.926262168969011,
+            76.84134561592066
+          ],
+          "nearestSkinPoint": [
+            -6.506912766084718,
+            6.229725296916993,
+            78.67615199978285
+          ],
+          "signedNormalGap": -1.2886763481526964
+        },
+        {
+          "nativeCoreVertex": 7535,
+          "restPoint": [
+            -4.3266072273254395,
+            7.968508243560791,
+            75.82459259033203
+          ],
+          "posedPoint": [
+            -4.3266072273254395,
+            7.867024861891999,
+            75.95439722598833
+          ],
+          "nearestSkinPoint": [
+            -3.2408364030443453,
+            7.331131672894201,
+            76.80442097072219
+          ],
+          "signedNormalGap": -1.06026068971187
+        },
+        {
+          "nativeCoreVertex": 7557,
+          "restPoint": [
+            4.40069580078125,
+            8.092117309570312,
+            75.82459259033203
+          ],
+          "posedPoint": [
+            4.40069580078125,
+            7.977000156165996,
+            75.97164776883578
+          ],
+          "nearestSkinPoint": [
+            3.2530644268274203,
+            7.410570694190172,
+            76.8701068178868
+          ],
+          "signedNormalGap": -1.134031591260205
+        },
+        {
+          "nativeCoreVertex": 7562,
+          "restPoint": [
+            6.96723747253418,
+            7.71723747253418,
+            75.92082977294922
+          ],
+          "posedPoint": [
+            6.96723747253418,
+            6.954143999368097,
+            76.8703666813645
+          ],
+          "nearestSkinPoint": [
+            6.559676059900473,
+            6.259831485051608,
+            78.69932699132411
+          ],
+          "signedNormalGap": -1.29353585349156
+        },
+        {
+          "nativeCoreVertex": 7567,
+          "restPoint": [
+            10.178861618041992,
+            6.8509745597839355,
+            76.01707458496094
+          ],
+          "posedPoint": [
+            10.178861618041992,
+            5.518997715054375,
+            77.62855587730273
+          ],
+          "nearestSkinPoint": [
+            10.799846795417825,
+            5.486270435252583,
+            78.22139128236323
+          ],
+          "signedNormalGap": -0.8294789051190303
+        },
+        {
+          "nativeCoreVertex": 8299,
+          "restPoint": [
+            -9.350619316101074,
+            6.354545593261719,
+            78.73624420166016
+          ],
+          "posedPoint": [
+            -9.350619316101074,
+            6.133794680337342,
+            78.82808954852572
+          ],
+          "nearestSkinPoint": [
+            -9.344782503691238,
+            6.128588237445218,
+            78.88021318431132
+          ],
+          "signedNormalGap": -0.03970649325690044
+        },
+        {
+          "nativeCoreVertex": 8304,
+          "restPoint": [
+            -6.475007057189941,
+            7.225007057189941,
+            78.61250305175781
+          ],
+          "posedPoint": [
+            -6.475007057189941,
+            7.225007057189941,
+            78.61250305175781
+          ],
+          "nearestSkinPoint": [
+            -6.374917198450862,
+            7.077492576763969,
+            78.97633511959991
+          ],
+          "signedNormalGap": -0.30158886954678205
+        },
+        {
+          "nativeCoreVertex": 8336,
+          "restPoint": [
+            6.543590545654297,
+            7.293590545654297,
+            78.61250305175781
+          ],
+          "posedPoint": [
+            6.543590545654297,
+            7.293590545654297,
+            78.61250305175781
+          ],
+          "nearestSkinPoint": [
+            6.43314971790089,
+            7.130821542331183,
+            79.01396253141668
+          ],
+          "signedNormalGap": -0.33666650373471535
+        },
+        {
+          "nativeCoreVertex": 8341,
+          "restPoint": [
+            9.495948791503906,
+            6.441652774810791,
+            78.73624420166016
+          ],
+          "posedPoint": [
+            9.495948791503906,
+            6.21798049927025,
+            78.83109483728053
+          ],
+          "nearestSkinPoint": [
+            9.506244142376254,
+            6.214224317127925,
+            78.86193889322755
+          ],
+          "signedNormalGap": -0.029396004153898245
+        }
+      ]
+    }
+  },
+  "current": {
+    "chest_t": {
+      "samples": 144,
+      "minimumDistance": 0.11408057607692533,
+      "medianDistance": 0.21330300585770157,
+      "percentile90Distance": 0.7198625689807353,
+      "maximumDistance": 2.3584961982923676,
+      "minimumSignedNormalGap": 0.11377459963015202,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "chest_a": {
+      "samples": 144,
+      "minimumDistance": 0.10574663690642061,
+      "medianDistance": 0.25525405750169444,
+      "percentile90Distance": 0.7198625689807353,
+      "maximumDistance": 2.3584961982923676,
+      "minimumSignedNormalGap": 0.09343996154741835,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "chest_raised": {
+      "samples": 144,
+      "minimumDistance": 0.04858171850751871,
+      "medianDistance": 0.20884192359635878,
+      "percentile90Distance": 0.7198625689807353,
+      "maximumDistance": 2.3584961982923676,
+      "minimumSignedNormalGap": 0.04825274609860701,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "chest_stride": {
+      "samples": 144,
+      "minimumDistance": 0.10400049547545197,
+      "medianDistance": 0.2555081619051244,
+      "percentile90Distance": 0.7198625689807353,
+      "maximumDistance": 2.3584961982923676,
+      "minimumSignedNormalGap": 0.09123672559951893,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "chest_sit": {
+      "samples": 144,
+      "minimumDistance": 0.10574663690642061,
+      "medianDistance": 0.25525405750169444,
+      "percentile90Distance": 0.7198625689807353,
+      "maximumDistance": 2.3584961982923676,
+      "minimumSignedNormalGap": 0.09343996154741835,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_t": {
+      "samples": 144,
+      "minimumDistance": 0.11453831306585087,
+      "medianDistance": 0.32540147703091615,
+      "percentile90Distance": 1.473470617856236,
+      "maximumDistance": 4.496309184588769,
+      "minimumSignedNormalGap": 0.11448440818881823,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_a": {
+      "samples": 144,
+      "minimumDistance": 0.11453831306585087,
+      "medianDistance": 0.32540147703091615,
+      "percentile90Distance": 1.473470617856236,
+      "maximumDistance": 4.496309184588769,
+      "minimumSignedNormalGap": 0.11448440818881823,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_raised": {
+      "samples": 144,
+      "minimumDistance": 0.11453831306585087,
+      "medianDistance": 0.32540147703091615,
+      "percentile90Distance": 1.473470617856236,
+      "maximumDistance": 4.496309184588769,
+      "minimumSignedNormalGap": 0.11448440818881823,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_stride": {
+      "samples": 144,
+      "minimumDistance": 0.006998800093161059,
+      "medianDistance": 0.3385168883171888,
+      "percentile90Distance": 1.487563404256325,
+      "maximumDistance": 3.2118708361083654,
+      "minimumSignedNormalGap": -0.006952514826075158,
+      "signedGapBelowMinus0_01": 0,
+      "negativeSamples": []
+    },
+    "hips_sit": {
+      "samples": 144,
+      "minimumDistance": 0.0024077977132763665,
+      "medianDistance": 0.34604024619782614,
+      "percentile90Distance": 1.4547621768577614,
+      "maximumDistance": 2.64466230709401,
+      "minimumSignedNormalGap": -1.288490673293952,
+      "signedGapBelowMinus0_01": 16,
+      "negativeSamples": [
+        {
+          "nativeCoreVertex": 6885,
+          "restPoint": [
+            -7.251561164855957,
+            8.001561164855957,
+            73.67778015136719
+          ],
+          "posedPoint": [
+            -7.251561164855956,
+            6.092052608400649,
+            78.72411764467813
+          ],
+          "nearestSkinPoint": [
+            -7.250276140120546,
+            6.06492236834011,
+            78.773475399377
+          ],
+          "signedNormalGap": -0.02965697682461494
+        },
+        {
+          "nativeCoreVertex": 6890,
+          "restPoint": [
+            -4.48513126373291,
+            8.232989311218262,
+            73.60444641113281
+          ],
+          "posedPoint": [
+            -4.48513126373291,
+            7.099251906814751,
+            76.59194406558495
+          ],
+          "nearestSkinPoint": [
+            -3.4839594922663366,
+            7.045287941277809,
+            77.06188819539288
+          ],
+          "signedNormalGap": -0.9275292770883183
+        },
+        {
+          "nativeCoreVertex": 6896,
+          "restPoint": [
+            -1.9122371673583984,
+            8.384078979492188,
+            73.54058837890625
+          ],
+          "posedPoint": [
+            -1.9122371673583984,
+            7.751161438448355,
+            75.21537681441907
+          ],
+          "nearestSkinPoint": [
+            -1.7623743112837122,
+            7.7403472605608235,
+            75.32885791396897
+          ],
+          "signedNormalGap": -0.17575941201131254
+        },
+        {
+          "nativeCoreVertex": 6906,
+          "restPoint": [
+            1.9004219770431519,
+            8.336909294128418,
+            73.54058837890625
+          ],
+          "posedPoint": [
+            1.9004219770431519,
+            7.712284633467896,
+            75.20377245970448
+          ],
+          "nearestSkinPoint": [
+            1.7542604191083413,
+            7.701737777593667,
+            75.31445042638121
+          ],
+          "signedNormalGap": -0.1712670841853302
+        },
+        {
+          "nativeCoreVertex": 6912,
+          "restPoint": [
+            4.521690368652344,
+            8.293984413146973,
+            73.60444641113281
+          ],
+          "posedPoint": [
+            4.521690368652344,
+            7.132034375118135,
+            76.64179202028578
+          ],
+          "nearestSkinPoint": [
+            3.5083207254755484,
+            7.077415013030431,
+            77.11746176477463
+          ],
+          "signedNormalGap": -0.938975706151028
+        },
+        {
+          "nativeCoreVertex": 7519,
+          "restPoint": [
+            -11.70750904083252,
+            3.6825783252716064,
+            76.10089111328125
+          ],
+          "posedPoint": [
+            -11.707509040832521,
+            2.8231108445333466,
+            77.0908718060148
+          ],
+          "nearestSkinPoint": [
+            -11.75380861872227,
+            2.8213956581115918,
+            77.11541780827949
+          ],
+          "signedNormalGap": -0.05119764006578201
+        },
+        {
+          "nativeCoreVertex": 7525,
+          "restPoint": [
+            -9.835925102233887,
+            6.645426273345947,
+            76.01707458496094
+          ],
+          "posedPoint": [
+            -9.835925102233887,
+            5.370485347334948,
+            77.56043446418278
+          ],
+          "nearestSkinPoint": [
+            -10.125332461654724,
+            5.212750034839242,
+            78.51247104624042
+          ],
+          "signedNormalGap": -0.7823430784325969
+        },
+        {
+          "nativeCoreVertex": 7530,
+          "restPoint": [
+            -6.813114643096924,
+            7.563114643096924,
+            75.92082977294922
+          ],
+          "posedPoint": [
+            -6.813114643096924,
+            6.874434596877523,
+            76.77867389471129
+          ],
+          "nearestSkinPoint": [
+            -6.400495900015733,
+            6.171499477412872,
+            78.63033444045531
+          ],
+          "signedNormalGap": -1.2825848973593443
+        },
+        {
+          "nativeCoreVertex": 7535,
+          "restPoint": [
+            -4.251967430114746,
+            7.8439788818359375,
+            75.82459259033203
+          ],
+          "posedPoint": [
+            -4.251967430114746,
+            7.75653852824968,
+            75.93658436628947
+          ],
+          "nearestSkinPoint": [
+            -3.228263088982169,
+            7.251278880732755,
+            76.73801776097106
+          ],
+          "signedNormalGap": -0.987673406815561
+        },
+        {
+          "nativeCoreVertex": 7557,
+          "restPoint": [
+            4.326055526733398,
+            7.967587947845459,
+            75.82459259033203
+          ],
+          "posedPoint": [
+            4.326055526733398,
+            7.867741550358826,
+            75.95230430444188
+          ],
+          "nearestSkinPoint": [
+            3.239518812558523,
+            7.331466209343433,
+            76.80293349176826
+          ],
+          "signedNormalGap": -1.0613704011084195
+        },
+        {
+          "nativeCoreVertex": 7562,
+          "restPoint": [
+            6.8645758628845215,
+            7.6145758628845215,
+            75.92082977294922
+          ],
+          "posedPoint": [
+            6.8645758628845215,
+            6.902965890901123,
+            76.8069181423399
+          ],
+          "nearestSkinPoint": [
+            6.453067676373138,
+            6.201929740809746,
+            78.65358987578293
+          ],
+          "signedNormalGap": -1.288490673293952
+        },
+        {
+          "nativeCoreVertex": 7567,
+          "restPoint": [
+            10.05433177947998,
+            6.776334762573242,
+            76.01707458496094
+          ],
+          "posedPoint": [
+            10.05433177947998,
+            5.464753066548398,
+            77.60420092074297
+          ],
+          "nearestSkinPoint": [
+            10.318073640099662,
+            5.321009466375601,
+            78.47180266436253
+          ],
+          "signedNormalGap": -0.7132906487740455
+        },
+        {
+          "nativeCoreVertex": 8299,
+          "restPoint": [
+            -9.213382720947266,
+            6.272289276123047,
+            78.73624420166016
+          ],
+          "posedPoint": [
+            -9.213382720947266,
+            6.0543570389719275,
+            78.82523561823992
+          ],
+          "nearestSkinPoint": [
+            -9.209785319585794,
+            6.051148153122351,
+            78.85736096768991
+          ],
+          "signedNormalGap": -0.024541044875130112
+        },
+        {
+          "nativeCoreVertex": 8304,
+          "restPoint": [
+            -6.361869812011719,
+            7.111869812011719,
+            78.61250305175781
+          ],
+          "posedPoint": [
+            -6.361869812011719,
+            7.111869812011719,
+            78.61250305175781
+          ],
+          "nearestSkinPoint": [
+            -6.278860706580263,
+            6.989529295074163,
+            78.91424565444827
+          ],
+          "signedNormalGap": -0.24514994583738198
+        },
+        {
+          "nativeCoreVertex": 8336,
+          "restPoint": [
+            6.430453300476074,
+            7.180453300476074,
+            78.61250305175781
+          ],
+          "posedPoint": [
+            6.430453300476074,
+            7.180453300476074,
+            78.61250305175781
+          ],
+          "nearestSkinPoint": [
+            6.337093119220346,
+            7.042857956777724,
+            78.95187328783997
+          ],
+          "signedNormalGap": -0.27913513425253844
+        },
+        {
+          "nativeCoreVertex": 8341,
+          "restPoint": [
+            9.358712196350098,
+            6.359396457672119,
+            78.73624420166016
+          ],
+          "posedPoint": [
+            9.358712196350098,
+            6.13855568828118,
+            78.82822561916497
+          ],
+          "nearestSkinPoint": [
+            9.352740643456535,
+            6.133228871585438,
+            78.88155338046369
+          ],
+          "signedNormalGap": -0.04061782572544789
+        }
+      ]
+    }
+  }
+}

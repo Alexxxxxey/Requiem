@@ -1,0 +1,93 @@
+{
+  "status": "3D BLOCKOUT; NOT GAME READY",
+  "nativeAnimation": "UNTESTED",
+  "head": "Neutral authored proxy; final face not modeled",
+  "bodyAsset": {
+    "id": "requiem_female_fit_v1",
+    "selectedBuild": 3,
+    "derivativeOf": "Robert's Bodies 0.3 female / Moranar adaptation",
+    "profileSha256": "6234ba89bb86a229fdc85bed7d90ec697e191c8a46ac764ad71876c91941f561",
+    "unchanged": [
+      "topology",
+      "UV",
+      "skin weights",
+      "bone hierarchy",
+      "bind transforms"
+    ],
+    "movedVerticesByPart": {
+      "Tri Chest 1": 467,
+      "Tri Groin 1": 323,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 188,
+      "Tri Left Forearm": 375,
+      "Tri Left Upper Arm": 591,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 188,
+      "Tri Right Forearm": 375,
+      "Tri Right Upper Arm": 591,
+      "Tri Neck": 0,
+      "Tri Chest 0": 1414,
+      "Tri Groin 0": 551,
+      "Tri Right Upper Leg": 622,
+      "Tri Right Knee": 576,
+      "Tri Right Ankle": 202,
+      "Tri Right Foot": 0
+    },
+    "maxDisplacementNativeUnits": 3.2433620538113885,
+    "minimumFieldJacobianDeterminant": 0.9174133901754618,
+    "gameplayStatus": "UNTESTED",
+    "nativeScale": "unchanged",
+    "preview": {
+      "clothClearance": 0.45,
+      "legAdductionDegrees": 6.0,
+      "skinRGBA": [
+        113,
+        103,
+        120,
+        255
+      ],
+      "clothRGBA": [
+        29,
+        30,
+        35,
+        255
+      ]
+    }
+  },
+  "referenceGeometry": "Robert-derived shape; original coordinates retained in Basis shape keys",
+  "previewClothing": "Own opaque material mask/second review UV; source underwear hidden only in offline review; native BODY is unchanged",
+  "bodySurfaceDisplay": "Native one-sided skin; reverse seam/cap faces culled, not deleted",
+  "bodySelfShadows": "Disabled only for offline diagnostic review, matching native fixture; cap self-shadow cleanup remains unaccepted",
+  "armPoseDegreesFromSourceT": 75,
+  "legReviewAdductionDegrees": 6.0,
+  "reviewPose": "together; authoring pose, not native animation",
+  "sourceBody": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/de_f.nif",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "sourceMeshes": 17,
+  "sourceVertices": 10730,
+  "sourceBones": 39,
+  "sceneScaleMetersPerGameUnit": 0.0125,
+  "installedGameModified": false,
+  "externalFilesModified": false,
+  "evaluatedStaticReview": {
+    "objects": 17,
+    "vertices": 11160,
+    "triangles": 19446,
+    "zeroAreaTriangles": 0
+  },
+  "glb": "Static evaluated review pose; no game rig/animation compatibility is implied",
+  "limitations": [
+    "Rough geometry and placeholder materials; no final UV/textures/ornament pass",
+    "Neutral proxy head and swept hair volume; face and finished hair not modeled",
+    "Rigid reference bone groups on armor; skirt/shoulder articulation not production skinned",
+    "Final body surface quality and armor layering need native visual acceptance",
+    "Native body preview NIF exists separately; see separate native review receipt; no installed replacement",
+    "Native skin/cloth sidedness is preserved; source duplicate pelvis face remains in the native resource"
+  ],
+  "renders": [
+    "body_front.png",
+    "body_side.png",
+    "body_back.png",
+    "body_threequarter.png"
+  ]
+}

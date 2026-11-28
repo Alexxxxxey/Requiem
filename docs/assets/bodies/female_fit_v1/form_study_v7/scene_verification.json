@@ -1,0 +1,141 @@
+{
+  "status": "PASS / geometry, weights, UV, reference bone heads and editable pose readback",
+  "bodyJsonSha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7",
+  "maximumStoredPositionErrorNative": 4.767343696698845e-06,
+  "maximumWeightError": 2.9797704415024384e-08,
+  "maximumUVError": 0.0,
+  "maximumReferenceBoneHeadErrorNative": 4.539080109111637e-06,
+  "normalReadbackExceptions": [
+    {
+      "mesh": "Tri Groin 0",
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015,
+      "zeroLengthReadbackNormals": 0,
+      "scope": "Explicit readback exception; not a normal PASS"
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "full_body/anatomy_a_pose.blend",
+      "sha256": "55020de3bc064a2198b12b911ad88acace1ce535db60ac27492449d4f1a1e742",
+      "pose": "a",
+      "maximumEvaluatedMovementNative": 44.67765808105469,
+      "handDropNative": [
+        39.191433082710404,
+        39.191421803769416
+      ]
+    },
+    {
+      "scene": "full_body/anatomy_t_pose.blend",
+      "sha256": "ed969be3d6ae72878e127f67b8bff97ce6ff2a70b2c75968cb51ec8032e54213",
+      "pose": "t",
+      "maximumEvaluatedMovementNative": 0.0,
+      "handDropNative": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "form_review/form_a_pose.blend",
+      "sha256": "9f8da00e5bb5a214f81efefa4e0c957721c356aaeb9274aa87947ec66ab6419a",
+      "pose": "a",
+      "maximumEvaluatedMovementNative": 44.67764854431152,
+      "handDropNative": [
+        39.19142816159818,
+        39.19142135509381
+      ]
+    },
+    {
+      "scene": "form_review/form_closefeet_pose.blend",
+      "sha256": "fe4a8fa169d01648ccea76c3019aaa53757e07a86055ccb1055dd7205fdf944f",
+      "pose": "closefeet",
+      "maximumEvaluatedMovementNative": 44.67764854431152,
+      "handDropNative": [
+        39.19142816159818,
+        39.19142135509381
+      ]
+    },
+    {
+      "scene": "form_review/form_down_pose.blend",
+      "sha256": "991e23d678a5a164a352e7c2becb8818d4f13010651bc2f94429bcc389e1201b",
+      "pose": "down",
+      "maximumEvaluatedMovementNative": 51.75605297088623,
+      "handDropNative": [
+        39.98504734612085,
+        39.98503675928583
+      ]
+    },
+    {
+      "scene": "form_review/form_raised_pose.blend",
+      "sha256": "fe9cfa40eab405bb8a17ef0ee977375df446be1fa25b3316370c23726e766e14",
+      "pose": "raised",
+      "maximumEvaluatedMovementNative": 35.2426815032959,
+      "handDropNative": [
+        -30.804779694245028,
+        -30.804763436914072
+      ]
+    },
+    {
+      "scene": "form_review/form_sit_pose.blend",
+      "sha256": "4b44701c3f4ed32108b494575564e7648061ed3ab472fae3191560c5dc55da4b",
+      "pose": "sit",
+      "maximumEvaluatedMovementNative": 43.09774875640869,
+      "handDropNative": [
+        23.90037956657831,
+        23.90042533148994
+      ]
+    },
+    {
+      "scene": "form_review/form_squat_pose.blend",
+      "sha256": "77fff77aef87cbed57005f6cf209fb39d20e308b78bdc7e091d9bf3e034e2806",
+      "pose": "squat",
+      "maximumEvaluatedMovementNative": 30.570392608642578,
+      "handDropNative": [
+        26.84946495968778,
+        26.84943598669929
+      ]
+    },
+    {
+      "scene": "form_review/form_stride_pose.blend",
+      "sha256": "4c27e72063186a3857e2ea3febae6b5214b7918885f4b8058148adfe33bc3f4c",
+      "pose": "stride",
+      "maximumEvaluatedMovementNative": 45.785261392593384,
+      "handDropNative": [
+        39.77863958051374,
+        39.778644983713576
+      ]
+    },
+    {
+      "scene": "form_review/form_t_pose.blend",
+      "sha256": "81af535ef5d7bad2aa563d130e5b28dc2a1341f25584bcb885044ca2ffc7a14f",
+      "pose": "t",
+      "maximumEvaluatedMovementNative": 1.9073486328125e-05,
+      "handDropNative": [
+        -1.1388723308414228e-05,
+        7.255180065612876e-07
+      ]
+    },
+    {
+      "scene": "deep_elbow_review/form_deep_elbow_pose.blend",
+      "sha256": "f627789ba4b2fb697d7dc2687861e81fe75ba9c20dfe27344c7788b0b54c4852",
+      "pose": "deep_elbow",
+      "maximumEvaluatedMovementNative": 47.97171115875244,
+      "handDropNative": [
+        5.446635552712749,
+        5.446706233439869
+      ]
+    },
+    {
+      "scene": "form_full_body_view.blend",
+      "sha256": "9f8da00e5bb5a214f81efefa4e0c957721c356aaeb9274aa87947ec66ab6419a",
+      "pose": "a",
+      "maximumEvaluatedMovementNative": 44.67764854431152,
+      "handDropNative": [
+        39.19142816159818,
+        39.19142135509381
+      ]
+    }
+  ],
+  "sourceFilesModified": false,
+  "nativeAnimationAndEquipment": "UNTESTED",
+  "finalAnatomyAndUserAcceptance": "UNTESTED"
+}

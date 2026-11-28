@@ -1,0 +1,48 @@
+{
+  "status": "TESTED bounded automated trial; native in-game/art acceptance remains UNTESTED",
+  "garmentTestsPassed": 10,
+  "otherFocusedTestsPassed": 12,
+  "totalFocusedTestsPassed": 22,
+  "nativeParserFilesPassed": 8,
+  "stage": "/private/tmp/requiem-linen-v4-stage",
+  "imFemaleNativeSha256": "478ed4c208d86b9a1f26066331e9456a996962f080cf04aed8e76dd290a134e9",
+  "profileSha256": "a12268f1dea8a19bc6e93b0ab06e9740b2a666217a2e98e22f83b26cd5678a95",
+  "garmentsSha256": "fc074b0b801606840e8d12aa7515b189012514bf611f3a3dc8ff3db4d559375e",
+  "testFileSha256": "6f26b58b084c0e8a2c45f9d48fe75e41ec14c4fdbc5db9799ece7d30444b8df6",
+  "animationBankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "historicalCameraReferenceBankSha256": "35e7fb21040b6576cb718127a2a3e089883a6ed32a1d34a3c339975b12ff1016",
+  "preserved": "15 skin part record sets per eight race variants; shared native properties2..5; all previous DDS/FP/addon resources byte-exact",
+  "bedCoverage": {
+    "actualKFPoses": 44,
+    "upperROISamplesPerPose": 38,
+    "maximumUpperUncovered": 0,
+    "pelvicInteriorSamplesPerPose": 33,
+    "maximumExternallyVisibleInteriorUncovered": 0,
+    "undefinedSourceVertex": 252,
+    "maximumUndefinedEightViewExposures": 0,
+    "sourceRelativeOuterFaceFlips": 0,
+    "sourceRelativeCollapsedFaces": 0
+  },
+  "cameraPatch": {
+    "views": 12,
+    "sourceFaces": 15,
+    "samplesPerFacePerView": 29,
+    "visibleUncovered": 0,
+    "removedLowerNegativeControlUncovered": 16
+  },
+  "all850SourceFacetContactDiagnostics": {
+    "certifiedZeroContact": false,
+    "actualBedPosesWithUncoveredNormalRays": 12,
+    "maximumBedUncoveredNormalRays": 5,
+    "ordinaryPosesWithUncoveredNormalRays": [
+      "sit"
+    ],
+    "identitiesIn": "actual_bed_kf.json and posed_coverage.json"
+  },
+  "limits": [
+    "44 static actual-KF samples and five ordinary poses do not certify every animation placement or continuous motion.",
+    "Four exact source leg-rim vertices are boundary diagnostics; opposed zero-volume source flap252 has no defined outward geometric normal and uses explicit eight-view depth coverage.",
+    "Raw 38-point smooth-normal and all850 source-facet ray misses remain recorded; no global cloth/body/mattress intersection-free claim.",
+    "Earlier thick-shell contact_final files are explicitly REJECTED candidate evidence, not final acceptance."
+  ]
+}

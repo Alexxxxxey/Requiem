@@ -1,0 +1,310 @@
+{
+  "date": "2026-11-18",
+  "scope": "Bounded rest mesh/sections/authoring LBS checks; not native KF, collision or anatomical acceptance",
+  "beforeBodySha256": "fb3899a9cbc52cba6c4d690eec371127dd01496c95043a11709af9a7502f83c0",
+  "afterBodySha256": "1cc620914c6ed53b40cf213d2c04c5f9ac03484593ff1310785495e758d168af",
+  "sections": [
+    {
+      "z": 68,
+      "before": {
+        "depth": 14.27897527861691,
+        "centerY": 1.5166614332337742,
+        "width": 30.369749984257624
+      },
+      "after": {
+        "depth": 14.934779519108435,
+        "centerY": 1.5569745170094573,
+        "width": 30.369749984257624
+      },
+      "depthGainPercent": 4.592796245495334,
+      "centerYDelta": 0.0403130837756831
+    },
+    {
+      "z": 70,
+      "before": {
+        "depth": 14.556540641959177,
+        "centerY": 1.0721376511549683,
+        "width": 30.044099535902326
+      },
+      "after": {
+        "depth": 15.618809794573622,
+        "centerY": 1.082013310484367,
+        "width": 30.044099535902326
+      },
+      "depthGainPercent": 7.297538465646558,
+      "centerYDelta": 0.009875659329398712
+    },
+    {
+      "z": 72,
+      "before": {
+        "depth": 14.818882119140623,
+        "centerY": 0.6251577926270739,
+        "width": 29.487501411469385
+      },
+      "after": {
+        "depth": 16.207640034377313,
+        "centerY": 0.6103037178952011,
+        "width": 29.487501411469385
+      },
+      "depthGainPercent": 9.37154303591441,
+      "centerYDelta": -0.014854074731872835
+    },
+    {
+      "z": 74,
+      "before": {
+        "depth": 14.875916649283411,
+        "centerY": 0.3385059846137666,
+        "width": 28.833199862418788
+      },
+      "after": {
+        "depth": 16.358837123029936,
+        "centerY": 0.29708782308579273,
+        "width": 28.833199862418788
+      },
+      "depthGainPercent": 9.968598969112662,
+      "centerYDelta": -0.04141816152797384
+    },
+    {
+      "z": 76,
+      "before": {
+        "depth": 15.200646494695864,
+        "centerY": 0.3378307007709238,
+        "width": 27.99627986898673
+      },
+      "after": {
+        "depth": 16.70948680924008,
+        "centerY": 0.2964004917445635,
+        "width": 27.99627986898673
+      },
+      "depthGainPercent": 9.926158831933307,
+      "centerYDelta": -0.0414302090263603
+    },
+    {
+      "z": 78,
+      "before": {
+        "depth": 15.243764103052325,
+        "centerY": 0.6028433428948072,
+        "width": 26.999056960801788
+      },
+      "after": {
+        "depth": 16.598719390350126,
+        "centerY": 0.5834110576273299,
+        "width": 26.999056960801788
+      },
+      "depthGainPercent": 8.888587347179522,
+      "centerYDelta": -0.01943228526747731
+    },
+    {
+      "z": 80,
+      "before": {
+        "depth": 15.203761121268904,
+        "centerY": 1.088059860989668,
+        "width": 25.623032932874164
+      },
+      "after": {
+        "depth": 16.186500400355655,
+        "centerY": 1.1073053030000573,
+        "width": 25.623032932874164
+      },
+      "depthGainPercent": 6.463790579503215,
+      "centerYDelta": 0.019245442010389358
+    },
+    {
+      "z": 82,
+      "before": {
+        "depth": 14.887742565318622,
+        "centerY": 1.8038392784165116,
+        "width": 23.735647827706426
+      },
+      "after": {
+        "depth": 15.41197708090758,
+        "centerY": 1.839829722681547,
+        "width": 23.735647827706426
+      },
+      "depthGainPercent": 3.521249197377818,
+      "centerYDelta": 0.03599044426503539
+    },
+    {
+      "z": 84,
+      "before": {
+        "depth": 14.723045147945363,
+        "centerY": 2.454220786590691,
+        "width": 21.98893890899082
+      },
+      "after": {
+        "depth": 14.86893102200849,
+        "centerY": 2.4719302772326053,
+        "width": 21.98893890899082
+      },
+      "depthGainPercent": 0.9908675317991777,
+      "centerYDelta": 0.017709490641914183
+    }
+  ],
+  "legPoses": [
+    {
+      "hipDegrees": 15,
+      "kneeDegrees": 0,
+      "changedFacesChecked": 1790,
+      "beforeMinimumAreaRatio": 0.4346872703668326,
+      "afterMinimumAreaRatio": 0.5592448389507397,
+      "beforeP01AreaRatio": 0.8045800052539347,
+      "afterP01AreaRatio": 0.8046849474182862,
+      "inheritedRestRelativeFacingFailures": {
+        "Tri Groin 0": [
+          384,
+          816
+        ]
+      },
+      "afterRestRelativeFacingFailures": {
+        "Tri Groin 0": [
+          384,
+          816
+        ]
+      },
+      "worstLocalNormalizedAreaChange": {
+        "mesh": "Tri Right Upper Leg",
+        "face": 24,
+        "restCentroidNative": [
+          4.15084046863019,
+          6.519156694816917,
+          72.31255849202473
+        ],
+        "beforePosedRestAreaRatio": 0.8415073189819282,
+        "afterPosedRestAreaRatio": 0.8173256481231517,
+        "relativeNormalizedArea": 0.971263861509806
+      }
+    },
+    {
+      "hipDegrees": 0,
+      "kneeDegrees": -45,
+      "changedFacesChecked": 1790,
+      "beforeMinimumAreaRatio": 0.999999999999999,
+      "afterMinimumAreaRatio": 0.9999999999999989,
+      "beforeP01AreaRatio": 0.9999999999999998,
+      "afterP01AreaRatio": 0.9999999999999998,
+      "inheritedRestRelativeFacingFailures": {},
+      "afterRestRelativeFacingFailures": {},
+      "worstLocalNormalizedAreaChange": {
+        "mesh": "Tri Right Upper Leg",
+        "face": 45,
+        "restCentroidNative": [
+          4.06421962164799,
+          -4.815268761424029,
+          67.88651021321614
+        ],
+        "beforePosedRestAreaRatio": 1.0000000000000002,
+        "afterPosedRestAreaRatio": 0.9999999999999993,
+        "relativeNormalizedArea": 0.9999999999999991
+      }
+    },
+    {
+      "hipDegrees": 15,
+      "kneeDegrees": -45,
+      "changedFacesChecked": 1790,
+      "beforeMinimumAreaRatio": 0.4346872703668326,
+      "afterMinimumAreaRatio": 0.5592448389507397,
+      "beforeP01AreaRatio": 0.8045800052539347,
+      "afterP01AreaRatio": 0.8046849474182862,
+      "inheritedRestRelativeFacingFailures": {
+        "Tri Groin 0": [
+          384,
+          816
+        ]
+      },
+      "afterRestRelativeFacingFailures": {
+        "Tri Groin 0": [
+          384,
+          816
+        ]
+      },
+      "worstLocalNormalizedAreaChange": {
+        "mesh": "Tri Right Upper Leg",
+        "face": 24,
+        "restCentroidNative": [
+          4.15084046863019,
+          6.519156694816917,
+          72.31255849202473
+        ],
+        "beforePosedRestAreaRatio": 0.8415073189819282,
+        "afterPosedRestAreaRatio": 0.8173256481231517,
+        "relativeNormalizedArea": 0.971263861509806
+      }
+    }
+  ],
+  "transition": {
+    "nativeZBand": [
+      62,
+      84
+    ],
+    "samplingStep": 0.125,
+    "maximumAddedPosteriorSlope": 0.1485079279954249,
+    "maximumAddedAnteriorSlope": 0.11253103198853864,
+    "scope": "Section-extrema slope increment only; visual contour and contact review remain required"
+  },
+  "localPosteriorSurface": {
+    "absoluteXBand": [
+      2,
+      12
+    ],
+    "nativeZBand": [
+      62,
+      80
+    ],
+    "xStep": 0.5,
+    "zStep": 0.25,
+    "curvatureStencil": 2,
+    "rays": 3066,
+    "maximumAddedVerticalSlope": 0.18895570245424764,
+    "maximumAddedFiniteScaleCurvature": 0.037492956895396556,
+    "maximumInterpolatedNormalChangeDegrees": 6.485796321353693,
+    "scope": "Actual posterior triangle/skin-normal samples; preserves broad lower-glute continuity, not anatomical acceptance"
+  },
+  "maximumProtectedSectionInterpolationDelta": 0.000146878724069488,
+  "minimumRestAreaRatio": 0.4699724995974914,
+  "worstRestAreaChange": {
+    "mesh": "Tri Groin 1",
+    "face": 248,
+    "restCentroidNative": [
+      -4.7148572966377464e-11,
+      -6.754284766499008,
+      76.00101725260417
+    ],
+    "beforeArea": 0.002695669369552362,
+    "afterArea": 0.0012668904716969173,
+    "relativeArea": 0.4699724995974914
+  },
+  "changedVertices": 1115,
+  "boneCountUnchanged": 39,
+  "meshCountUnchanged": 17,
+  "status": "PASS / bounded checks only",
+  "suites": 7,
+  "knownLimits": [
+    "Clothed concept silhouettes are not bare pelvic measurements",
+    "Local hip/knee-pose compression is bounded against the source; native motion may pose a different limit",
+    "An inherited tiny Groin 1 face shrinks in rest area; it remains nondegenerate and keeps its facing",
+    "Inherited rest-relative Groin facing issues remain; no new indices in tested probes",
+    "No native KF, all-contact or final anatomical acceptance"
+  ],
+  "rejectedSymmetricProtectionProbe": {
+    "afterBodySha256": "f89cddc58c5059104e4fbd6d6fe2ab1b9063483fbb34f66fbc4d4428de7bb095",
+    "expectedResult": "FAIL local posterior surface bound",
+    "metrics": {
+      "absoluteXBand": [
+        2,
+        12
+      ],
+      "nativeZBand": [
+        62,
+        80
+      ],
+      "xStep": 0.5,
+      "zStep": 0.25,
+      "curvatureStencil": 2,
+      "rays": 3066,
+      "maximumAddedVerticalSlope": 0.2779563394292417,
+      "maximumAddedFiniteScaleCurvature": 0.11071149547045511,
+      "maximumInterpolatedNormalChangeDegrees": 12.906648208380119,
+      "scope": "Actual posterior triangle/skin-normal samples; preserves broad lower-glute continuity, not anatomical acceptance"
+    }
+  }
+}

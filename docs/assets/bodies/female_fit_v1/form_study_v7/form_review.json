@@ -1,0 +1,205 @@
+{
+  "scope": "Actual surface/asset/arm-pose checks; not calibrated anatomy or native KF",
+  "beforeSha256": "1cc620914c6ed53b40cf213d2c04c5f9ac03484593ff1310785495e758d168af",
+  "afterSha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7",
+  "thighProfile": {
+    "sections": [
+      {
+        "z": 50,
+        "before": {
+          "depth": 8.671594549402679,
+          "centerY": 3.406733031146533,
+          "width": 9.041000255788685
+        },
+        "after": {
+          "depth": 9.49721350564672,
+          "centerY": 3.4453785528598773,
+          "width": 9.031810701153166
+        },
+        "relativeDepthGain": 0.09520958937141621
+      },
+      {
+        "z": 55,
+        "before": {
+          "depth": 11.534243651411728,
+          "centerY": 2.99709389117457,
+          "width": 10.557965333425733
+        },
+        "after": {
+          "depth": 12.567713707226481,
+          "centerY": 2.996564040268035,
+          "width": 10.556735034484248
+        },
+        "relativeDepthGain": 0.08960015819401068
+      },
+      {
+        "z": 58,
+        "before": {
+          "depth": 13.087437057405559,
+          "centerY": 2.8287728096922717,
+          "width": 11.848465845940332
+        },
+        "after": {
+          "depth": 14.196201219750758,
+          "centerY": 2.8261003503497992,
+          "width": 11.848465845940332
+        },
+        "relativeDepthGain": 0.08471973217382556
+      }
+    ],
+    "poses": [
+      {
+        "hipDegrees": 20,
+        "kneeDegrees": -40,
+        "normalizedAreaRatioRangeVersusStudy6": [
+          0.9920857378113034,
+          1.005498278181325
+        ]
+      },
+      {
+        "hipDegrees": 70,
+        "kneeDegrees": -85,
+        "normalizedAreaRatioRangeVersusStudy6": [
+          0.9936805784669821,
+          1.0159767845437582
+        ]
+      },
+      {
+        "hipDegrees": 80,
+        "kneeDegrees": -95,
+        "normalizedAreaRatioRangeVersusStudy6": [
+          0.9936322557039783,
+          1.017239481018945
+        ]
+      }
+    ],
+    "scope": "Modest bare-thigh fullness with fixed X/Z above knee; drawings remain qualitative"
+  },
+  "breastPoseRetention": {
+    "focalVertices": 26,
+    "focalFaces": 24,
+    "broadFaces": 556,
+    "focalArmWeightFractionMaximum": 0.0,
+    "broadArmWeightFractionMaximum": 0.15608480071634528,
+    "restSignedYPrismProxy": 297.21650598718327,
+    "scope": "Actual study7-minus-study6 mesh/weight/pose comparison; projected triangle proxy, not closed volume or native KF acceptance",
+    "poses": [
+      {
+        "armDegrees": 0,
+        "signedYPrismProxyRetention": 1.0,
+        "focalAreaRatioRange": [
+          1.0,
+          1.0
+        ],
+        "normalProjectionRetentionMinimum": 1.0,
+        "normalProjectionRetentionP05": 1.0,
+        "normalProjectionRetentionMedian": 1.0,
+        "maximumAddedDeltaXZChange": 0.0,
+        "newOrientedFacingFailures": []
+      },
+      {
+        "armDegrees": 45,
+        "signedYPrismProxyRetention": 0.9547483599862298,
+        "focalAreaRatioRange": [
+          1.0,
+          1.0
+        ],
+        "normalProjectionRetentionMinimum": -0.20628988439925985,
+        "normalProjectionRetentionP05": 0.8784906401175476,
+        "normalProjectionRetentionMedian": 1.0,
+        "maximumAddedDeltaXZChange": 0.007108714064591489,
+        "newOrientedFacingFailures": []
+      },
+      {
+        "armDegrees": 75,
+        "signedYPrismProxyRetention": 0.9446400420395227,
+        "focalAreaRatioRange": [
+          1.0,
+          1.0
+        ],
+        "normalProjectionRetentionMinimum": -0.5744954580445703,
+        "normalProjectionRetentionP05": 0.7806762878700174,
+        "normalProjectionRetentionMedian": 1.0,
+        "maximumAddedDeltaXZChange": 0.011308331028664962,
+        "newOrientedFacingFailures": []
+      },
+      {
+        "armDegrees": 90,
+        "signedYPrismProxyRetention": 0.9470904682755521,
+        "focalAreaRatioRange": [
+          1.0,
+          1.0
+        ],
+        "normalProjectionRetentionMinimum": -0.7539112596478843,
+        "normalProjectionRetentionP05": 0.7498832650804975,
+        "normalProjectionRetentionMedian": 1.0,
+        "maximumAddedDeltaXZChange": 0.013135190853496393,
+        "newOrientedFacingFailures": []
+      }
+    ]
+  },
+  "distanceSeamProbes": [
+    {
+      "armsElbowHipKneeDegrees": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceCoherentGroups": 1609,
+      "maximumNewSpreadNative": 0.00016417194047413375
+    },
+    {
+      "armsElbowHipKneeDegrees": [
+        75,
+        65,
+        80,
+        -85
+      ],
+      "sourceCoherentGroups": 1609,
+      "maximumNewSpreadNative": 0.00016178535576649722
+    },
+    {
+      "armsElbowHipKneeDegrees": [
+        90,
+        0,
+        65,
+        -95
+      ],
+      "sourceCoherentGroups": 1609,
+      "maximumNewSpreadNative": 0.00016109162012067912
+    },
+    {
+      "armsElbowHipKneeDegrees": [
+        -45,
+        0,
+        15,
+        -45
+      ],
+      "sourceCoherentGroups": 1609,
+      "maximumNewSpreadNative": 0.00016373030189242854
+    }
+  ],
+  "breastSurface": {
+    "sampleX": [
+      -8.0,
+      -5.7,
+      -3.0,
+      0.0,
+      3.0,
+      5.7,
+      8.0
+    ],
+    "sampleZBand": [
+      96,
+      112
+    ],
+    "maximumAddedDepthNative": 3.760040593343531,
+    "apexZ": 102.75,
+    "maximumAddedSagittalSlope": 1.4462290495531676,
+    "maximumSternumChange": 0.0,
+    "scope": "Artistic bounded volume/transition probes; cloth drawings do not define exact bare breast size"
+  },
+  "suites": 7,
+  "status": "PASS bounded authoring checks"
+}

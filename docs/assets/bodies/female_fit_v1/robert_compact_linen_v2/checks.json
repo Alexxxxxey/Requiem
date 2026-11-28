@@ -1,0 +1,37 @@
+{
+  "status": "PASS bounded checks; native appearance/full motion UNTESTED",
+  "suites": [
+    {
+      "file": "tools/test_robert_underwear.py",
+      "tests": 6,
+      "log": "test_log.txt",
+      "result": "PASS"
+    },
+    {
+      "file": "tools/test_requiem_visuals.py",
+      "tests": 6,
+      "log": "component_test_log.txt",
+      "result": "PASS"
+    },
+    {
+      "file": "tools/test_robert_texture_detail.py",
+      "tests": 3,
+      "log": "skin_test_log.txt",
+      "result": "PASS"
+    },
+    {
+      "file": "tools/test_robert_fp_textures.py",
+      "tests": 3,
+      "log": "fp_test_log.txt",
+      "result": "PASS"
+    }
+  ],
+  "totalFocusedTests": 18,
+  "nativeParser": "PASS 8 changed TP NIFs",
+  "sceneReadback": "PASS17 current A-pose parts; textures packed; finite positions/normals",
+  "priorV1Generator": "PASS byte-identical output",
+  "installation": "Hash-identical to tested/rendered stage",
+  "syntax": "PASS four touched/consumed Python modules",
+  "gameAppearance": "UNTESTED",
+  "fullMotionGearRaceLightingAndUserAcceptance": "UNTESTED"
+}

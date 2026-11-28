@@ -1,0 +1,366 @@
+{
+  "beforeBodySha256": "1cc620914c6ed53b40cf213d2c04c5f9ac03484593ff1310785495e758d168af",
+  "afterBodySha256": "1ea6b06a1b5dd275c114877254279b35652890efc7dcbcfe4519dd2d918ab6c5",
+  "fieldBaselineSha256": "a0568599ab191d8a784ba3ea0847b12419baa7d48b00a9b9dd8fec8b1c04fa8f",
+  "scope": "Rest skin alignment and bounded authoring LBS probes; not anatomical/native KF/contact acceptance",
+  "directions": [
+    {
+      "side": "R",
+      "z": 42,
+      "beforeKneeOutwardDegrees": -7.900388405624375,
+      "afterKneeOutwardDegrees": -0.05420167348253,
+      "unchangedToeOutwardDegrees": 1.2370864586093893
+    },
+    {
+      "side": "R",
+      "z": 43.5,
+      "beforeKneeOutwardDegrees": -7.215842504169665,
+      "afterKneeOutwardDegrees": 0.7314266650507394,
+      "unchangedToeOutwardDegrees": 1.2370864586093893
+    },
+    {
+      "side": "R",
+      "z": 44.3,
+      "beforeKneeOutwardDegrees": -6.68132172297872,
+      "afterKneeOutwardDegrees": 1.1798157035275432,
+      "unchangedToeOutwardDegrees": 1.2370864586093893
+    },
+    {
+      "side": "R",
+      "z": 45,
+      "beforeKneeOutwardDegrees": -6.19245271518849,
+      "afterKneeOutwardDegrees": 1.580202660640931,
+      "unchangedToeOutwardDegrees": 1.2370864586093893
+    },
+    {
+      "side": "R",
+      "z": 46,
+      "beforeKneeOutwardDegrees": -5.253873998312155,
+      "afterKneeOutwardDegrees": 2.2990718482775923,
+      "unchangedToeOutwardDegrees": 1.2370864586093893
+    },
+    {
+      "side": "L",
+      "z": 42,
+      "beforeKneeOutwardDegrees": -7.90050763038421,
+      "afterKneeOutwardDegrees": -0.05419600489077434,
+      "unchangedToeOutwardDegrees": 1.2373631432107022
+    },
+    {
+      "side": "L",
+      "z": 43.5,
+      "beforeKneeOutwardDegrees": -7.215944966180342,
+      "afterKneeOutwardDegrees": 0.7314429480493347,
+      "unchangedToeOutwardDegrees": 1.2373631432107022
+    },
+    {
+      "side": "L",
+      "z": 44.3,
+      "beforeKneeOutwardDegrees": -6.681414928888172,
+      "afterKneeOutwardDegrees": 1.179838022773026,
+      "unchangedToeOutwardDegrees": 1.2373631432107022
+    },
+    {
+      "side": "L",
+      "z": 45,
+      "beforeKneeOutwardDegrees": -6.1925378851386705,
+      "afterKneeOutwardDegrees": 1.5802308124536093,
+      "unchangedToeOutwardDegrees": 1.2373631432107022
+    },
+    {
+      "side": "L",
+      "z": 46,
+      "beforeKneeOutwardDegrees": -5.2539364761314,
+      "afterKneeOutwardDegrees": 2.2991194739245455,
+      "unchangedToeOutwardDegrees": 1.2373631432107022
+    }
+  ],
+  "poses": [
+    {
+      "axisMode": "world-X",
+      "hipDegrees": 15,
+      "kneeDegrees": 0,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Upper Leg",
+        "face": 257,
+        "relativeNormalizedArea": 0.9996500477063313,
+        "beforePosedRestAreaRatio": 0.9974150564030356,
+        "afterPosedRestAreaRatio": 0.9970660087163077
+      },
+      "localAreaBound": 0.95,
+      "seamSpread": 3.814697265625e-05,
+      "inheritedRestRelativeFacingIndices": {}
+    },
+    {
+      "axisMode": "world-X",
+      "hipDegrees": 0,
+      "kneeDegrees": -45,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Knee",
+        "face": 344,
+        "relativeNormalizedArea": 0.9740923891123391,
+        "beforePosedRestAreaRatio": 1.692361158869338,
+        "afterPosedRestAreaRatio": 1.6485161244839601
+      },
+      "localAreaBound": 0.95,
+      "seamSpread": 3.814697265625e-05,
+      "inheritedRestRelativeFacingIndices": {}
+    },
+    {
+      "axisMode": "world-X",
+      "hipDegrees": 15,
+      "kneeDegrees": -45,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Knee",
+        "face": 344,
+        "relativeNormalizedArea": 0.9740923891123477,
+        "beforePosedRestAreaRatio": 1.6923611588693275,
+        "afterPosedRestAreaRatio": 1.6485161244839648
+      },
+      "localAreaBound": 0.95,
+      "seamSpread": 3.814697265625e-05,
+      "inheritedRestRelativeFacingIndices": {}
+    },
+    {
+      "axisMode": "world-X",
+      "hipDegrees": 0,
+      "kneeDegrees": -90,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Knee",
+        "face": 159,
+        "relativeNormalizedArea": 0.9267315128589445,
+        "beforePosedRestAreaRatio": 0.7445199921648286,
+        "afterPosedRestAreaRatio": 0.6899701386926411
+      },
+      "localAreaBound": 0.9,
+      "seamSpread": 3.814697265625e-05,
+      "inheritedRestRelativeFacingIndices": {
+        "Tri Right Knee": [
+          12,
+          19,
+          48,
+          49,
+          50,
+          273,
+          274,
+          402,
+          403,
+          404,
+          405,
+          422,
+          425,
+          426,
+          441,
+          442,
+          443,
+          450,
+          463,
+          464,
+          466,
+          467,
+          474,
+          475
+        ],
+        "Tri Right Ankle": [
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "axisMode": "world-X",
+      "hipDegrees": 15,
+      "kneeDegrees": -90,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Knee",
+        "face": 159,
+        "relativeNormalizedArea": 0.9267315128589468,
+        "beforePosedRestAreaRatio": 0.7445199921648322,
+        "afterPosedRestAreaRatio": 0.6899701386926462
+      },
+      "localAreaBound": 0.9,
+      "seamSpread": 3.814697265625e-05,
+      "inheritedRestRelativeFacingIndices": {
+        "Tri Right Knee": [
+          402,
+          403,
+          404,
+          422,
+          425,
+          441,
+          442,
+          443,
+          450,
+          463,
+          464,
+          466,
+          467,
+          471,
+          474,
+          475
+        ]
+      }
+    },
+    {
+      "axisMode": "native-rest-axis",
+      "hipDegrees": 15,
+      "kneeDegrees": 0,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Upper Leg",
+        "face": 257,
+        "relativeNormalizedArea": 0.9996515432312542,
+        "beforePosedRestAreaRatio": 0.9973815186719345,
+        "afterPosedRestAreaRatio": 0.9970339743307313
+      },
+      "localAreaBound": 0.95,
+      "seamSpread": 3.814697265625e-05,
+      "inheritedRestRelativeFacingIndices": {}
+    },
+    {
+      "axisMode": "native-rest-axis",
+      "hipDegrees": 0,
+      "kneeDegrees": -45,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Knee",
+        "face": 344,
+        "relativeNormalizedArea": 0.9722619410140809,
+        "beforePosedRestAreaRatio": 1.7181910441246153,
+        "afterPosedRestAreaRatio": 1.670531759593609
+      },
+      "localAreaBound": 0.95,
+      "seamSpread": 3.814697265625e-05,
+      "inheritedRestRelativeFacingIndices": {}
+    },
+    {
+      "axisMode": "native-rest-axis",
+      "hipDegrees": 15,
+      "kneeDegrees": -45,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Knee",
+        "face": 344,
+        "relativeNormalizedArea": 0.9722619410140828,
+        "beforePosedRestAreaRatio": 1.7181910441246036,
+        "afterPosedRestAreaRatio": 1.6705317595936007
+      },
+      "localAreaBound": 0.95,
+      "seamSpread": 3.814697265625e-05,
+      "inheritedRestRelativeFacingIndices": {}
+    },
+    {
+      "axisMode": "native-rest-axis",
+      "hipDegrees": 0,
+      "kneeDegrees": -90,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Knee",
+        "face": 159,
+        "relativeNormalizedArea": 0.9270921227023132,
+        "beforePosedRestAreaRatio": 0.7299748146650487,
+        "afterPosedRestAreaRatio": 0.6767539004470476
+      },
+      "localAreaBound": 0.9,
+      "seamSpread": 4.016577211984895e-05,
+      "inheritedRestRelativeFacingIndices": {
+        "Tri Right Knee": [
+          12,
+          19,
+          48,
+          49,
+          50,
+          273,
+          274,
+          402,
+          403,
+          404,
+          405,
+          422,
+          425,
+          426,
+          441,
+          442,
+          443,
+          450,
+          463,
+          464,
+          466,
+          467,
+          474,
+          475
+        ],
+        "Tri Right Ankle": [
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "axisMode": "native-rest-axis",
+      "hipDegrees": 15,
+      "kneeDegrees": -90,
+      "affectedFaces": 796,
+      "worstLocalAreaChange": {
+        "mesh": "Tri Right Knee",
+        "face": 159,
+        "relativeNormalizedArea": 0.9270921227023168,
+        "beforePosedRestAreaRatio": 0.729974814665046,
+        "afterPosedRestAreaRatio": 0.6767539004470478
+      },
+      "localAreaBound": 0.9,
+      "seamSpread": 3.988871034232844e-05,
+      "inheritedRestRelativeFacingIndices": {
+        "Tri Right Knee": [
+          403,
+          404,
+          422,
+          425,
+          441,
+          442,
+          443,
+          450,
+          463,
+          464,
+          466,
+          467,
+          471,
+          474,
+          475
+        ]
+      }
+    }
+  ],
+  "maximumAddedFrontPeakVerticalSlope": 0.10789650819818775,
+  "oldMedialKnobReductionBeforeFinalField": [
+    {
+      "z": 44.3,
+      "meanAnteriorYDelta": -0.2572120126937776,
+      "maximumRetreat": 0.4003565029293057
+    },
+    {
+      "z": 45,
+      "meanAnteriorYDelta": -0.24423036574626492,
+      "maximumRetreat": 0.3724960042415857
+    }
+  ],
+  "changedLegVertices": 404,
+  "minimumRestAreaRatio": 0.9022818824739806,
+  "maximumLegNormalChangeDegrees": 22.33184257924886,
+  "maximumFinalFieldLegNormalChangeDegrees": 14.378827116494731,
+  "normalReviewScope": "The overall normal difference includes removal of the old strong medial patella knob; the separate final-field bound checks that X alignment adds no concentrated side crease",
+  "status": "PASS / bounded checks only",
+  "suites": 5,
+  "knownLimits": [
+    "Native motion/contact and final visual acceptance are untested",
+    "Deep 90-degree flexion permits and reports up to ten-percent extra local area compression",
+    "The source skeleton/foot stance is retained; source anatomy is not certified"
+  ]
+}

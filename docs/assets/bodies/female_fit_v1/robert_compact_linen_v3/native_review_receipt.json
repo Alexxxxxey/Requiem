@@ -1,0 +1,41 @@
+{
+  "status": "PARTIAL native TESTED / ordinary female Dark Elf PLAYER standing front/back/side",
+  "actualPlayerRace": "dark elf",
+  "actualPlayerSex": "female",
+  "productionBodyOverridesUsed": true,
+  "qaOnlyPlayerRecord": true,
+  "productionAddonHasNoPlayerNpcRaceScripts": true,
+  "modelSha256": "1fc919adab722cec7130fe8f2ae22fc4e614e95fc793b5e5aecdcb8b510a0097",
+  "addonSha256": "9b4611c7684082956280f636daa07735b4bb40f4c0c2ccf8bbd73bc3dd8f7733",
+  "captures": [
+    {
+      "file": "native/player_front.png",
+      "nativeF12Source": "/private/tmp/requiem-linen-v3-native/user/screenshots/screenshot003.png",
+      "sha256": "e81d8d968cf987b28760cb4133700d303d510d3d3bc4c64f93411e1bee6adeb0",
+      "command": "playerfront idle 0.0"
+    },
+    {
+      "file": "native/player_back.png",
+      "nativeF12Source": "/private/tmp/requiem-linen-v3-native/user/screenshots/screenshot004.png",
+      "sha256": "3c30ed3f6e9b05a6a90fc8243e1e4f22bc328539a3502008021c7d887104cb9c",
+      "command": "playerback idle 0.0"
+    },
+    {
+      "file": "native/player_side.png",
+      "nativeF12Source": "/private/tmp/requiem-linen-v3-native/user/screenshots/screenshot005.png",
+      "sha256": "39792b2769fcd6de39cbc58d633e1c82c0ef1ffbe89656d5617212597183c572",
+      "command": "playerside idle 0.0"
+    }
+  ],
+  "method": "Unretouched native F12 PNGs; CUA keys in own isolated OpenMW app",
+  "userProfileAndSavesModified": false,
+  "fixture": "/private/tmp/requiem-linen-v3-native",
+  "closedAfterReview": true,
+  "limits": [
+    "Standing views of one race only; no full native animation/race/gear/light coverage",
+    "Neutral rear edge much straighter; slight native pose deformation remains natural",
+    "Native rear hip hem has a small asymmetric step in this stance; full lower-wrap drape/contact not accepted",
+    "Private base-only fixture logs missing snow.nif/blizzard.nif weather meshes; no missing garment texture/model observed",
+    "No final user art acceptance implied"
+  ]
+}

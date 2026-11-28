@@ -1,0 +1,127 @@
+{
+  "status": "TESTED / bounded read-only mesh and authoring-pose audit; visual/native acceptance not established",
+  "beforeBodySha256": "1cc620914c6ed53b40cf213d2c04c5f9ac03484593ff1310785495e758d168af",
+  "afterBodySha256": "1ea6b06a1b5dd275c114877254279b35652890efc7dcbcfe4519dd2d918ab6c5",
+  "source6Frozen": {
+    "path": "docs/assets/bodies/female_fit_v1/pelvis_study_v6/body.json",
+    "unchangedSinceReviewedStudy6": true
+  },
+  "sourceDataModifiedByAudit": false,
+  "test": "tools/test_requiem_form_study.py::FormStudyChecks.test_focal_breast_mass_retained_through_arm_poses",
+  "testStatus": "PASS; complete form study suite5/5 PASS",
+  "focalAndBroadPoseChecks": {
+    "focalVertices": 26,
+    "focalFaces": 24,
+    "broadFaces": 556,
+    "focalArmWeightFractionMaximum": 0.0,
+    "broadArmWeightFractionMaximum": 0.156084800719818,
+    "restSignedYPrismProxy": 297.21650598719316,
+    "scope": "Actual study7-minus-study6 mesh/weight/pose comparison; projected triangle proxy, not closed volume or native KF acceptance",
+    "poses": [
+      {
+        "armDegrees": 0,
+        "signedYPrismProxyRetention": 1.0,
+        "focalAreaRatioRange": [
+          1.0,
+          1.0
+        ],
+        "normalProjectionRetentionMinimum": 1.0,
+        "normalProjectionRetentionP05": 1.0,
+        "normalProjectionRetentionMedian": 1.0,
+        "maximumAddedDeltaXZChange": 0.0,
+        "newOrientedFacingFailures": []
+      },
+      {
+        "armDegrees": 45,
+        "signedYPrismProxyRetention": 0.9547483599862211,
+        "focalAreaRatioRange": [
+          1.0,
+          1.0
+        ],
+        "normalProjectionRetentionMinimum": -0.20628988270790663,
+        "normalProjectionRetentionP05": 0.8784906401177112,
+        "normalProjectionRetentionMedian": 1.0,
+        "maximumAddedDeltaXZChange": 0.007108714047646768,
+        "newOrientedFacingFailures": []
+      },
+      {
+        "armDegrees": 75,
+        "signedYPrismProxyRetention": 0.9446400420395089,
+        "focalAreaRatioRange": [
+          1.0,
+          1.0
+        ],
+        "normalProjectionRetentionMinimum": -0.5744954558697385,
+        "normalProjectionRetentionP05": 0.7806762878499501,
+        "normalProjectionRetentionMedian": 1.0,
+        "maximumAddedDeltaXZChange": 0.011308331001719966,
+        "newOrientedFacingFailures": []
+      },
+      {
+        "armDegrees": 90,
+        "signedYPrismProxyRetention": 0.9470904682755362,
+        "focalAreaRatioRange": [
+          1.0,
+          1.0
+        ],
+        "normalProjectionRetentionMinimum": -0.7539112486158195,
+        "normalProjectionRetentionP05": 0.7498832651036317,
+        "normalProjectionRetentionMedian": 1.0,
+        "maximumAddedDeltaXZChange": 0.013135190822190973,
+        "newOrientedFacingFailures": []
+      }
+    ]
+  },
+  "weightAudit": {
+    "outerFootprintMaximumArmFraction": 0.12536308729117224,
+    "outerFootprintMedianArmFraction": 0.05446765458430718,
+    "lowerPoleMaximumArmFraction": 0.042580453509058,
+    "apexVerticalMotionAt75And90NativeUnits": 0.0,
+    "outerMaximumUpwardMotionAt75NativeUnits": 1.0061330070011394,
+    "lowerPoleMaximumUpwardMotionAt75NativeUnits": 0.469706309642703
+  },
+  "weakSideEdgeProjectionOutlier": {
+    "face": 1665,
+    "restCentroidNative": [
+      -10.080439885961924,
+      3.7836761147977236,
+      101.60488285865254
+    ],
+    "restAddedDeltaNative": [
+      0.02408367632412241,
+      0.0538357474746709,
+      -0.027219821040262104
+    ],
+    "restNormalProjection": 0.007610527064653858,
+    "posed75NormalProjection": -0.004372213215417301,
+    "ratio": -0.5744954558697385,
+    "interpretation": "Very weak lateral edge includes the separate study7 shoulder fairing difference; retained in broad metrics, does not describe apex collapse"
+  },
+  "storedNormalVsActualTriangleSurface": {
+    "method": "Angle-weighted triangle vertex normals, no source-data mutation",
+    "before6Degrees": {
+      "median": 0.4205745926403197,
+      "p95": 1.805269315886756,
+      "maximum": 2.942291066644116
+    },
+    "after7Degrees": {
+      "median": 1.5193243688918123,
+      "p95": 6.590610781401961,
+      "maximum": 15.237021043554765
+    },
+    "maximumVertex": 46,
+    "maximumVertexNative": [
+      3.4320359101280102,
+      9.488844331025454,
+      99.69383239746094
+    ],
+    "interpretation": "Lower-inner-pole shading can differ from discrete mesh geometry; matched lighting/geometric-normal renders distinguish this from rest-contour concerns"
+  },
+  "conclusion": "The focal breast mass has zero arm weights and is stationary in the tested arm poses. Broad outer-footprint shear retains about94.5% of the signed projected-volume proxy. No numeric evidence of central breast collapse or downward drag from arm weights.",
+  "knownLimits": [
+    "Signed Y-prism sum is a projected open-surface proxy, not physical closed breast volume",
+    "Authoring upper-arm rotations0/45/75/90 do not certify native KF, gravity, contacts, cloth or equipment",
+    "Raw edge normal-projection minima can be negative on a tiny lateral increment; this outlier is retained and described",
+    "Rest contour and stored-normal/lighting appearance still require matched visual review; anatomy is not certified"
+  ]
+}

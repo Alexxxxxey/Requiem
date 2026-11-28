@@ -1,0 +1,130 @@
+{
+  "status": "PASS bounded source bind equivalence",
+  "sourceNifSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "rawBodySha256": "7119377e6378ccd4b208fa12b6013ae52d344aa6c1605a3eb42bde56934437a6",
+  "method": "Source bone world \u00d7 actual NiSkinData inverse bind compared to original shape world; no remeshing, rig or weight changes",
+  "matrixChecks": [
+    {
+      "part": "Tri Left Wrist",
+      "bone": "Bip01 L UpperArm",
+      "maximumBindMatrixError": 7.045948635209243e-06
+    },
+    {
+      "part": "Tri Left Wrist",
+      "bone": "Bip01 L Forearm",
+      "maximumBindMatrixError": 3.439945803762612e-06
+    },
+    {
+      "part": "Tri Left Wrist",
+      "bone": "Bip01 L Hand",
+      "maximumBindMatrixError": 2.811191469387353e-06
+    },
+    {
+      "part": "Tri Left Forearm",
+      "bone": "Bip01 L UpperArm",
+      "maximumBindMatrixError": 7.045948635209243e-06
+    },
+    {
+      "part": "Tri Left Forearm",
+      "bone": "Bip01 L Clavicle",
+      "maximumBindMatrixError": 1.6598098770970182e-06
+    },
+    {
+      "part": "Tri Left Forearm",
+      "bone": "Bip01 L Forearm",
+      "maximumBindMatrixError": 3.439945803762612e-06
+    },
+    {
+      "part": "Tri Left Upper Arm",
+      "bone": "Bip01 Spine2",
+      "maximumBindMatrixError": 3.576588625264776e-06
+    },
+    {
+      "part": "Tri Left Upper Arm",
+      "bone": "Bip01 Spine1",
+      "maximumBindMatrixError": 1.1418628247383822e-06
+    },
+    {
+      "part": "Tri Left Upper Arm",
+      "bone": "Bip01 Neck",
+      "maximumBindMatrixError": 1.4541054184746827e-05
+    },
+    {
+      "part": "Tri Left Upper Arm",
+      "bone": "Bip01 L UpperArm",
+      "maximumBindMatrixError": 7.045948635209243e-06
+    },
+    {
+      "part": "Tri Left Upper Arm",
+      "bone": "Bip01 L Clavicle",
+      "maximumBindMatrixError": 1.6598098770970182e-06
+    },
+    {
+      "part": "Tri Left Upper Arm",
+      "bone": "Bip01 L Forearm",
+      "maximumBindMatrixError": 3.439945803762612e-06
+    },
+    {
+      "part": "Tri Right Wrist",
+      "bone": "Bip01 R UpperArm",
+      "maximumBindMatrixError": 1.3638265571103148e-05
+    },
+    {
+      "part": "Tri Right Wrist",
+      "bone": "Bip01 R Forearm",
+      "maximumBindMatrixError": 5.285997232817863e-06
+    },
+    {
+      "part": "Tri Right Wrist",
+      "bone": "Bip01 R Hand",
+      "maximumBindMatrixError": 1.1317336208627182e-05
+    },
+    {
+      "part": "Tri Right Forearm",
+      "bone": "Bip01 R UpperArm",
+      "maximumBindMatrixError": 1.3638265571103148e-05
+    },
+    {
+      "part": "Tri Right Forearm",
+      "bone": "Bip01 R Clavicle",
+      "maximumBindMatrixError": 1.5201717587842722e-05
+    },
+    {
+      "part": "Tri Right Forearm",
+      "bone": "Bip01 R Forearm",
+      "maximumBindMatrixError": 5.285997232817863e-06
+    },
+    {
+      "part": "Tri Right Upper Arm",
+      "bone": "Bip01 Spine2",
+      "maximumBindMatrixError": 3.576588625264776e-06
+    },
+    {
+      "part": "Tri Right Upper Arm",
+      "bone": "Bip01 Spine1",
+      "maximumBindMatrixError": 1.1418628247383822e-06
+    },
+    {
+      "part": "Tri Right Upper Arm",
+      "bone": "Bip01 R UpperArm",
+      "maximumBindMatrixError": 1.3638265571103148e-05
+    },
+    {
+      "part": "Tri Right Upper Arm",
+      "bone": "Bip01 Neck",
+      "maximumBindMatrixError": 1.4541054184746827e-05
+    },
+    {
+      "part": "Tri Right Upper Arm",
+      "bone": "Bip01 R Clavicle",
+      "maximumBindMatrixError": 1.5201717587842722e-05
+    },
+    {
+      "part": "Tri Right Upper Arm",
+      "bone": "Bip01 R Forearm",
+      "maximumBindMatrixError": 5.285997232817863e-06
+    }
+  ],
+  "maximumError": 1.5201717587842722e-05,
+  "scope": "Proves rest-world delta LBS uses coherent source binds; does not certify final anatomy/native animation"
+}

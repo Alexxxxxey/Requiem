@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-18",
+  "scope": "Bounded target mesh/weight readback, actual authoring poses and inspected render views; no native/anatomical certification",
+  "canonicalBodyJsonSha256": "fb3899a9cbc52cba6c4d690eec371127dd01496c95043a11709af9a7502f83c0",
+  "fullBodyViews": 8,
+  "shoulderViews": 6,
+  "maximumDirectPositionErrorNativeUnits": 4.767343696698845e-06,
+  "maximumSuppliedWeightReadbackError": 2.979043389750302e-08,
+  "directNormalReadbackExceptions": [
+    {
+      "mesh": "Tri Groin 0",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    }
+  ],
+  "fullBodyRestorationErrorNativeUnits": 0.0,
+  "shoulderRestorationErrorNativeUnits": 0.0,
+  "viewerSha256": "575c10080a828c9a8893fb8adb7ff59dba7d6949b44d5a8198d12d0017b5d2fb",
+  "inputBodyOrPreviousStudyModified": false,
+  "visualReview": "Inspected paired whole T-profile and abdomen/thigh zooms, current A-profile, T-oblique and A-front/back. First-pass localized upper-abdomen bulge is substantially reduced by the gentler curve; transition is now more gradual. Thigh depth change smooth/conservative, no new obvious knee/under-glute seams. Existing source cap-looking T-profile patch and small axilla/source facets remain.",
+  "rejectedFirstPass": "history/first_pass_upper_abdomen retains the initial sharper upper-abdomen curve, not current geometry",
+  "visualAcceptance": "INSPECTED bounded working views only; final anatomy/user acceptance pending",
+  "nativeExport": "UNIMPLEMENTED for owned skin weights",
+  "nativeAnimationAndUserAcceptance": "UNTESTED"
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS / scoped static and rendered tests; final anatomy acceptance UNTESTED",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "bodyJsonSha256": "716a505d3df1ede9310d8a2d649b690eee7844f24c960829c21b75323d97b50c",
+  "profileSha256": "770bb03b56c55076661ef806eec0888460bea834525e2f01707071113e59b6aa",
+  "assetSuites": 3,
+  "pythonSyntaxTargets": 7,
+  "sourceTopologyUVWeightsBonesBind": "PASS",
+  "wholeSurfaceFacingAndNoNewDegeneracy": "PASS",
+  "protectedHandFootHeadRing": "PASS",
+  "wholeBodyRefinementSampledJacobianMinimum": 0.7885316421577625,
+  "posteriorChart": {
+    "fullCoreUniquePosteriorFaces": 124,
+    "fullCorePosteriorOrientationPreserved": true,
+    "strictXZChartOverlaps": 0,
+    "broadPhasePairs": 384,
+    "coincidentPointSpreadMaximum": 7.62939453125e-06,
+    "duplicateTrianglesExcludedFromReviewOnly": 12,
+    "sourceGeometryDeleted": false,
+    "scope": "Actual posterior surface projection, chart and seam checks; not a volume-Jacobian or anatomy/animation acceptance claim"
+  },
+  "anteriorCoreTriangles": 642,
+  "anteriorStrictChartOverlaps": 0,
+  "eightTAndAPoseViews": "TESTED / same cameras/light/scale as prior study",
+  "nativeAnimation": "UNTESTED",
+  "anatomicalUserAcceptance": "UNTESTED",
+  "knownIssues": [
+    "Shoulder/armpit source part/weight wedges remain",
+    "Provisional neck/head and final skin",
+    "No final breast volume or armor refit"
+  ],
+  "nativeResourcesWritten": false,
+  "installedGameModified": false,
+  "userPreferencesChanged": false
+}

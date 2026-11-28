@@ -1,0 +1,266 @@
+{
+  "z": [
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116
+  ],
+  "width": [
+    10.072700000000001,
+    9.886153749999998,
+    10.01971,
+    9.927356249999999,
+    9.932160000000001,
+    10.291260000000001,
+    10.86624,
+    12.12788,
+    13.27104,
+    13.70334,
+    13.924,
+    13.56,
+    12.674,
+    3.737
+  ],
+  "sideY": [
+    2.1,
+    2.2,
+    2.3,
+    2.2,
+    1.8,
+    1.2,
+    1.1,
+    1.8,
+    3.2,
+    4.3,
+    4.5,
+    4.0,
+    2.8,
+    1.1
+  ],
+  "frontY": [
+    9.89,
+    9.91,
+    9.78,
+    9.65,
+    9.55,
+    9.44,
+    9.3,
+    9.08,
+    8.75,
+    8.3,
+    7.8,
+    6.35,
+    4.65,
+    4.22
+  ],
+  "verticalBlend": [
+    92,
+    96,
+    110.5,
+    114
+  ],
+  "frontBlendOffset": [
+    -0.5,
+    1.8
+  ],
+  "method": "Shared continuous torso/pelvis/leg refinement followed by independently prescribed zero-breast anterior sections",
+  "notFinalBreast": true,
+  "installed": false,
+  "id": "requiem_female_fit_anatomy_study_v2",
+  "revision": 2,
+  "status": "STUDY / whole-body silhouette refinement; visual/native acceptance pending",
+  "baseOverrides": {
+    "chestContour": {
+      "projectionScale": 1,
+      "lowering": 0,
+      "midlineSetback": 0
+    },
+    "chestRounding": {
+      "enabled": false
+    }
+  },
+  "lateralRatioFade": [
+    1.0,
+    1.18
+  ],
+  "normalEstimation": {
+    "positionWeldTolerance": 0.0001,
+    "hardSplitDegrees": 45,
+    "derivativeEpsilon": 0.001
+  },
+  "validation": {
+    "changedTolerance": 1e-08,
+    "geometricEpsilon": 1e-10,
+    "mirrorMatchTolerance": 0.0001,
+    "seamSpreadTolerance": 0.0001,
+    "triangleAreaTolerance": 1e-10
+  },
+  "wholeBody": {
+    "torsoPelvis": {
+      "enabled": true,
+      "torsoWidth": {
+        "z": [
+          82,
+          86,
+          90,
+          94,
+          98,
+          100,
+          102,
+          104,
+          106,
+          108,
+          110,
+          112
+        ],
+        "gain": [
+          0,
+          0.04,
+          0.1,
+          0.13,
+          0.12,
+          0.07,
+          -0.02,
+          -0.06,
+          -0.04,
+          -0.02,
+          0,
+          0
+        ],
+        "lateralFade": [
+          13.5,
+          20
+        ]
+      },
+      "posteriorContours": [
+        {
+          "name": "gluteal peak deprojection",
+          "xLobe": [
+            6.0,
+            8.5
+          ],
+          "zLobe": [
+            76.2,
+            10.0
+          ],
+          "posteriorGate": [
+            -2.0,
+            3.0
+          ],
+          "amount": 1.15
+        },
+        {
+          "name": "gluteal lower tail into thigh",
+          "xLobe": [
+            7.0,
+            8.0
+          ],
+          "zLobe": [
+            68.6,
+            7.6
+          ],
+          "posteriorGate": [
+            -2.0,
+            3.0
+          ],
+          "amount": -0.8
+        },
+        {
+          "name": "lumbar bridge",
+          "xLobe": [
+            0.0,
+            12.0
+          ],
+          "zLobe": [
+            86.5,
+            10.5
+          ],
+          "posteriorGate": [
+            -2.0,
+            3.0
+          ],
+          "amount": -0.38
+        }
+      ]
+    },
+    "legs": {
+      "enabled": true,
+      "purpose": "Study-only calf-bulb reduction and knee/thigh transition; source caps retained",
+      "axisStart": [
+        10.978,
+        0.404,
+        6.486
+      ],
+      "axisEnd": [
+        8.661,
+        2.175,
+        43.509
+      ],
+      "midlineSoftness": 2.0,
+      "verticalFade": [
+        11.5,
+        15.0,
+        56.0,
+        62.0
+      ],
+      "sections": {
+        "z": [
+          11.5,
+          17.0,
+          23.0,
+          27.0,
+          31.0,
+          35.0,
+          39.0,
+          43.5,
+          47.0,
+          51.0,
+          56.0,
+          62.0
+        ],
+        "scaleX": [
+          1.0,
+          0.995,
+          0.98,
+          0.94,
+          0.88,
+          0.91,
+          0.985,
+          1.02,
+          1.045,
+          1.025,
+          1.0,
+          1.0
+        ],
+        "scaleY": [
+          1.0,
+          1.0,
+          0.99,
+          0.97,
+          0.935,
+          0.95,
+          0.99,
+          1.01,
+          1.025,
+          1.015,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "validation": {
+      "derivativeEpsilon": 0.001,
+      "minimumSampledJacobian": 0.5
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Rejected offset-thickness diagnostics only. Individual reports contain their own configuration/hash; they cover several thick trials, not the final thin paired panel. They do not certify final contacts.

@@ -1,0 +1,116 @@
+{
+  "status": "PASS bounded60Hz actualbedKF source-relative outer-face orientation",
+  "lowerConfig": {
+    "sourceMesh": "Tri Groin 0",
+    "waistTopZ": 83.0,
+    "frontDip": 0.7,
+    "clearance": 0.022,
+    "thickness": 0.0,
+    "waistClearance": {
+      "amount": 0.09,
+      "startZ": 80.0,
+      "endZ": 82.0
+    },
+    "binding": {
+      "sourceThighScale": 0.99,
+      "frontGateCosine": [
+        0.1,
+        0.7
+      ],
+      "lateralFadeX": [
+        5.0,
+        9.0
+      ],
+      "upperFadeZ": [
+        78.0,
+        81.0
+      ],
+      "targetBone": "Bip01 Pelvis",
+      "leftThighBone": "Bip01 L Thigh",
+      "rightThighBone": "Bip01 R Thigh",
+      "reason": "Small static front-crotch cloth mass transfer toward pelvis prevents native skin folds from piercing linen."
+    },
+    "mode": "thin_paired"
+  },
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "sourceKfSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "profileAtReadSha256": "a12268f1dea8a19bc6e93b0ab06e9740b2a666217a2e98e22f83b26cd5678a95",
+  "bodyFileAndDictionaryUnchanged": true,
+  "lowerConfigUnchanged": true,
+  "geometry": {
+    "status": "PASS bounded geometry, UV, declared surface construction and source-transfer checks",
+    "scope": "Own emitted garment geometry only; no assertion of pose clearance, native animation/contact or final visual acceptance",
+    "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "meshes": [
+      {
+        "mesh": "Pelvic linen full coverage",
+        "vertices": 1042,
+        "faces": 1700,
+        "minimumTriangleDoubleArea": 0.0012508259094105734,
+        "minimumUVDoubleArea": 8.622765286472237e-06,
+        "surfaceMode": "thin_paired",
+        "pairedFaceCount": 850,
+        "exactCoincidentBackfaces": true,
+        "zeroThicknessIntentional": true,
+        "logicalOpeningCount": 3,
+        "logicalBoundaryEdges": 156,
+        "signedSurfaceVolume": 1.8189894035458565e-12,
+        "maximumSourceBarycentricPointError": 0.0,
+        "maximumRawTransferredWeightError": 2.220446049250313e-16,
+        "maximumFinalWeightTotalError": 2.220446049250313e-16
+      }
+    ]
+  },
+  "groups": [
+    {
+      "group": "requiembedsouth",
+      "samples60Hz": 1183,
+      "sourceRelativeFlippedOuterTriangles": 0,
+      "minimumSourceRelativeNormalCosine": 0.2931290835244615,
+      "limitingCase": {
+        "secondsFromStart": 4.96666650610455,
+        "outerFace": 484,
+        "sourceFace": 500,
+        "normalCosine": 0.2931290835244615
+      }
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "samples60Hz": 681,
+      "sourceRelativeFlippedOuterTriangles": 0,
+      "minimumSourceRelativeNormalCosine": 0.7489813165061731,
+      "limitingCase": {
+        "secondsFromStart": 2.383333172418375,
+        "outerFace": 465,
+        "sourceFace": 481,
+        "normalCosine": 0.7489813165061731
+      }
+    },
+    {
+      "group": "requiembednorth",
+      "samples60Hz": 1183,
+      "sourceRelativeFlippedOuterTriangles": 0,
+      "minimumSourceRelativeNormalCosine": 0.7491268298589642,
+      "limitingCase": {
+        "secondsFromStart": 2.3833330251402742,
+        "outerFace": 40,
+        "sourceFace": 50,
+        "normalCosine": 0.7491268298589642
+      }
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "samples60Hz": 682,
+      "sourceRelativeFlippedOuterTriangles": 0,
+      "minimumSourceRelativeNormalCosine": 0.7572851841183451,
+      "limitingCase": {
+        "secondsFromStart": 2.3798239122258735,
+        "outerFace": 40,
+        "sourceFace": 50,
+        "normalCosine": 0.7572851841183451
+      }
+    }
+  ],
+  "totalSampledPoses": 3729,
+  "scope": "Full entry/loop/rise bothdirections\u00d7bothstyles; source-relative per-outerface winding against actual posedGroin0 parent triangle; authoring geometry, not native art or continuous proof"
+}

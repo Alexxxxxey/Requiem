@@ -1,0 +1,37 @@
+{
+  "sourceReference": "docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround.png",
+  "referenceCrops": {
+    "front": [
+      145,
+      90,
+      435,
+      880
+    ],
+    "side": [
+      500,
+      90,
+      665,
+      880
+    ],
+    "back": [
+      765,
+      90,
+      1045,
+      880
+    ]
+  },
+  "renderCrop": [
+    220,
+    96,
+    680,
+    1080
+  ],
+  "figureHeightPixels": 984,
+  "pages": [
+    "comparison_front.png",
+    "comparison_side.png",
+    "comparison_back.png"
+  ],
+  "method": "Pillow crop/layout and uniform resizing only; no generated geometry or image cleanup",
+  "limits": "Illustrative comparison only; different poses/head/garments, no metric equivalence"
+}

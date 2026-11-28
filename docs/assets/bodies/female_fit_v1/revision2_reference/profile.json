@@ -1,0 +1,174 @@
+{
+  "id": "requiem_female_fit_v1",
+  "status": "WORKING 3D / wider silhouette revision 2; native acceptance pending",
+  "revision": 2,
+  "selectedBuild": 3,
+  "concept": "docs/assets/dark_seducer/body_proportions_a/body_builds_five.png",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "description": "Moderately fit female base derived from Robert 0.3. Shared body without Dark Seducer equipment or race texture. Authoring parameters, not gameplay balance.",
+  "torso": {
+    "lateralFade": [
+      8.5,
+      11.5
+    ],
+    "axisY": 3.0,
+    "widthLobes": [
+      [
+        90.5,
+        9.0,
+        0.24
+      ],
+      [
+        105.0,
+        7.0,
+        0.025
+      ]
+    ],
+    "depthLobes": [
+      [
+        90.5,
+        8.0,
+        0.045
+      ],
+      [
+        105.0,
+        6.0,
+        0.035
+      ]
+    ],
+    "frontSoftness": [
+      89.0,
+      6.0,
+      0.22
+    ],
+    "backVolume": [
+      105.0,
+      7.0,
+      0.22
+    ],
+    "verticalFade": [
+      79.0,
+      84.0,
+      111.0,
+      116.0
+    ]
+  },
+  "frame": {
+    "shoulders": {
+      "spreadPerSide": 3.0,
+      "verticalFade": [
+        97.0,
+        106.0,
+        116.0,
+        122.0
+      ],
+      "medialFade": [
+        5.5,
+        11.5
+      ],
+      "armEndFade": [
+        29.0,
+        44.0
+      ]
+    },
+    "pelvis": {
+      "widthGain": 0.25,
+      "depthGain": 0.08,
+      "axisY": 1.2,
+      "verticalFade": [
+        43.509,
+        66.0,
+        78.0,
+        92.0
+      ]
+    }
+  },
+  "arms": [
+    {
+      "range": [
+        9.5,
+        31.0
+      ],
+      "axisStart": [
+        11.688,
+        1.134,
+        112.112
+      ],
+      "axisEnd": [
+        29.65,
+        0.155,
+        111.169
+      ],
+      "radialGain": 0.19
+    },
+    {
+      "range": [
+        28.5,
+        45.0
+      ],
+      "axisStart": [
+        29.65,
+        0.155,
+        111.169
+      ],
+      "axisEnd": [
+        46.553,
+        0.724,
+        110.28
+      ],
+      "radialGain": 0.13
+    }
+  ],
+  "legs": [
+    {
+      "range": [
+        43.509,
+        79.8
+      ],
+      "axisStart": [
+        8.661,
+        2.175,
+        43.509
+      ],
+      "axisEnd": [
+        6.619,
+        1.192,
+        76.059
+      ],
+      "radialGain": 0.055
+    },
+    {
+      "range": [
+        11.5,
+        43.509
+      ],
+      "axisStart": [
+        10.978,
+        0.404,
+        6.486
+      ],
+      "axisEnd": [
+        8.661,
+        2.175,
+        43.509
+      ],
+      "radialGain": 0.09
+    }
+  ],
+  "preview": {
+    "clothClearance": 0.45,
+    "legAdductionDegrees": 6.0,
+    "skinRGBA": [
+      113,
+      103,
+      120,
+      255
+    ],
+    "clothRGBA": [
+      29,
+      30,
+      35,
+      255
+    ]
+  }
+}

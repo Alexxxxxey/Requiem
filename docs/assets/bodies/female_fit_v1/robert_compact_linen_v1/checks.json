@@ -1,0 +1,47 @@
+{
+  "status": "PASS bounded asset/record checks; native visual acceptance UNTESTED",
+  "suites": [
+    {
+      "file": "tools/test_requiem_visuals.py",
+      "tests": 6,
+      "result": "PASS staged final; installed outputs hash-identical"
+    },
+    {
+      "file": "tools/test_robert_texture_detail.py",
+      "tests": 3,
+      "result": "PASS staged final; all prior DDS exact"
+    },
+    {
+      "file": "tools/test_robert_fp_textures.py",
+      "tests": 3,
+      "result": "PASS staged final; all FP assets exact"
+    },
+    {
+      "file": "tools/test_robert_underwear.py",
+      "tests": 4,
+      "result": "PASS installed component after final DDS/hem checks"
+    }
+  ],
+  "nativeParser": {
+    "result": "PASS",
+    "changedTPNifs": 8,
+    "receipt": "native_parser.json"
+  },
+  "syntax": "PASS 6 changed Python modules",
+  "bodyFreeze": "15 skin geometry/instance/skinData blocks per race byte-exact to pre-task baseline",
+  "authoringViewReview": [
+    "A front",
+    "A back",
+    "A side",
+    "A oblique",
+    "T oblique",
+    "raised arms oblique",
+    "stride oblique",
+    "sit front",
+    "sit oblique"
+  ],
+  "coverageScope": "38 chest/38 pelvic samples per pose;12 front thigh samples in four upright poses; excludes seated thigh outside raised hem; not global cloth containment",
+  "nativeGameView": "UNTESTED; no game screenshot captured",
+  "fullMotionEquipmentRaceLightingAndUserAcceptance": "UNTESTED",
+  "sourceDependencies": "READ-ONLY; source hashes verified by builder"
+}

@@ -1,0 +1,76 @@
+{
+  "status": "PASS exact native coincident opposite-face construction",
+  "scope": "Native lower cloth static input identity proves paired lanes remain coincident under any common LBS matrices; no global skin/contact or game rendering assertion",
+  "model": "/private/tmp/requiem-linen-v4-stage/meshes/Requiem/bodies/robert_frame/im_f.nif",
+  "modelSha256": "478ed4c208d86b9a1f26066331e9456a996962f080cf04aed8e76dd290a134e9",
+  "garmentsSha256": "fc074b0b801606840e8d12aa7515b189012514bf611f3a3dc8ff3db4d559375e",
+  "profileSha256": "a12268f1dea8a19bc6e93b0ab06e9740b2a666217a2e98e22f83b26cd5678a95",
+  "lowerConfig": {
+    "sourceMesh": "Tri Groin 0",
+    "waistTopZ": 83.0,
+    "frontDip": 0.7,
+    "clearance": 0.022,
+    "thickness": 0.0,
+    "waistClearance": {
+      "amount": 0.09,
+      "startZ": 80.0,
+      "endZ": 82.0
+    },
+    "binding": {
+      "sourceThighScale": 0.99,
+      "frontGateCosine": [
+        0.1,
+        0.7
+      ],
+      "lateralFadeX": [
+        5.0,
+        9.0
+      ],
+      "upperFadeZ": [
+        78.0,
+        81.0
+      ],
+      "targetBone": "Bip01 Pelvis",
+      "leftThighBone": "Bip01 L Thigh",
+      "rightThighBone": "Bip01 R Thigh",
+      "reason": "Small static front-crotch cloth mass transfer toward pelvis prevents native skin folds from piercing linen."
+    },
+    "mode": "thin_paired"
+  },
+  "vertices": 1042,
+  "faces": 1700,
+  "frontVertices": 521,
+  "oppositeFacePairs": 850,
+  "wallVertices": 0,
+  "exactCoincidentPositions": true,
+  "exactOppositeNormals": true,
+  "exactDuplicateUV": true,
+  "exactReversedFacePairs": true,
+  "exactDuplicateFinalWeights": true,
+  "maximumWeightPairError": 0.0,
+  "maximumNativeOwnerPointError": 3.7940762922517024e-06,
+  "geometry": {
+    "status": "PASS bounded geometry, UV, declared surface construction and source-transfer checks",
+    "scope": "Own emitted garment geometry only; no assertion of pose clearance, native animation/contact or final visual acceptance",
+    "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "meshes": [
+      {
+        "mesh": "Pelvic linen full coverage",
+        "vertices": 1042,
+        "faces": 1700,
+        "minimumTriangleDoubleArea": 0.0012508259094105734,
+        "minimumUVDoubleArea": 8.622765286472237e-06,
+        "surfaceMode": "thin_paired",
+        "pairedFaceCount": 850,
+        "exactCoincidentBackfaces": true,
+        "zeroThicknessIntentional": true,
+        "logicalOpeningCount": 3,
+        "logicalBoundaryEdges": 156,
+        "signedSurfaceVolume": 1.8189894035458565e-12,
+        "maximumSourceBarycentricPointError": 0.0,
+        "maximumRawTransferredWeightError": 2.220446049250313e-16,
+        "maximumFinalWeightTotalError": 2.220446049250313e-16
+      }
+    ]
+  }
+}

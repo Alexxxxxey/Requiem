@@ -1,0 +1,514 @@
+{
+  "nativeSha256": "8ca8bdb88286b71b71fbf4fac6b1aa4b19f5acd65250d1ce7c581989b026e8df",
+  "scope": "Direction classification, source-normal/pairedsurface diagnostics only; not acceptance fallback",
+  "poses": {
+    "stride": [
+      {
+        "sourceVertex": 321,
+        "restPoint": [
+          -1.5702675580978394,
+          4.734081268310547,
+          71.5965576171875
+        ],
+        "nativeRestNormal": [
+          0.20622292160987854,
+          0.7742868661880493,
+          -0.5982909202575684
+        ],
+        "posedPoint": [
+          -1.5702675580978394,
+          4.783911608150111,
+          71.71339324161418
+        ],
+        "posedNormal": [
+          0.20830257078593595,
+          0.7856309194477396,
+          -0.5825754006235326
+        ],
+        "incidentRestFaceNormals": [
+          {
+            "face": 491,
+            "normal": [
+              -0.12019438918985458,
+              0.5849666041986735,
+              -0.8021018518739065
+            ],
+            "dotNativeNormal": 0.9080353757877486
+          },
+          {
+            "face": 492,
+            "normal": [
+              0.4541023019823976,
+              0.8017516022317831,
+              -0.38856848515166015
+            ],
+            "dotNativeNormal": 0.9469090355423522
+          },
+          {
+            "face": 493,
+            "normal": [
+              0.5399191770234755,
+              0.740854033241055,
+              -0.39952795110324213
+            ],
+            "dotNativeNormal": 0.9240112033541552
+          },
+          {
+            "face": 731,
+            "normal": [
+              -0.4829344419078172,
+              0.41471040685045957,
+              -0.7712260390243003
+            ],
+            "dotNativeNormal": 0.682930206353995
+          },
+          {
+            "face": 732,
+            "normal": [
+              -0.4561558925898085,
+              0.4500375454530414,
+              -0.7677160994392372
+            ],
+            "dotNativeNormal": 0.7137059314864171
+          },
+          {
+            "face": 734,
+            "normal": [
+              -0.47866099440828164,
+              0.4059569367907439,
+              -0.7785130813952654
+            ],
+            "dotNativeNormal": 0.6813935635679681
+          }
+        ],
+        "pairedClothPoints": [
+          {
+            "baseVertex": 319,
+            "side": "outer",
+            "posed": [
+              -1.5671741962432861,
+              4.79557839475005,
+              71.70474402815661
+            ],
+            "deltaToBody": [
+              0.0030933618545532227,
+              0.011666786599938916,
+              -0.008649213457573524
+            ],
+            "deltaDotPosedNormal": 0.01484896250530951
+          },
+          {
+            "baseVertex": 319,
+            "side": "inner",
+            "posed": [
+              -1.568617820739746,
+              4.790133675721507,
+              71.70878183370019
+            ],
+            "deltaToBody": [
+              0.0016497373580932617,
+              0.006222067571395762,
+              -0.004611407913998278
+            ],
+            "deltaDotPosedNormal": 0.007918386012730117
+          }
+        ],
+        "rays": {
+          "smooth_native": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "front": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "front_left": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "front_right": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "left": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "right": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "back": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "up": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "down": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "front_up": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "front_down": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          }
+        }
+      }
+    ],
+    "bed2.4": [
+      {
+        "sourceVertex": 40,
+        "restPoint": [
+          1.930260419845581,
+          5.5394744873046875,
+          72.23786926269531
+        ],
+        "nativeRestNormal": [
+          0.27533456683158875,
+          0.6554732918739319,
+          -0.703239381313324
+        ],
+        "posedPoint": [
+          -0.5837342451519717,
+          20.620483478556718,
+          8.334426362980173
+        ],
+        "posedNormal": [
+          0.8083517069677054,
+          0.5841192474970316,
+          0.07329544696567765
+        ],
+        "incidentRestFaceNormals": [
+          {
+            "face": 30,
+            "normal": [
+              0.376063861493996,
+              0.6950354339283297,
+              -0.6127819495238769
+            ],
+            "dotNativeNormal": 0.9900529433146366
+          },
+          {
+            "face": 58,
+            "normal": [
+              0.07525059236547584,
+              0.828536940926697,
+              -0.5548548331487035
+            ],
+            "dotNativeNormal": 0.9539986949433501
+          },
+          {
+            "face": 59,
+            "normal": [
+              0.18857174406005933,
+              0.7583269597788715,
+              -0.6240039418262366
+            ],
+            "dotNativeNormal": 0.9878075340974194
+          },
+          {
+            "face": 60,
+            "normal": [
+              0.12019445948057411,
+              0.5849665677620088,
+              -0.8021018679138627
+            ],
+            "dotNativeNormal": 0.9805932725858065
+          },
+          {
+            "face": 302,
+            "normal": [
+              0.3567971765344975,
+              0.5917810452407941,
+              -0.7228353680546655
+            ],
+            "dotNativeNormal": 0.9944615628625911
+          },
+          {
+            "face": 303,
+            "normal": [
+              0.47866103848621044,
+              0.40595685755912647,
+              -0.7785130956098437
+            ],
+            "dotNativeNormal": 0.9453668751748238
+          }
+        ],
+        "pairedClothPoints": [
+          {
+            "baseVertex": 27,
+            "side": "outer",
+            "posed": [
+              -0.5726687521945958,
+              20.628480063214727,
+              8.335427794869451
+            ],
+            "deltaToBody": [
+              0.011065492957375911,
+              0.007996584658009454,
+              0.0010014318892785923
+            ],
+            "deltaDotPosedNormal": 0.013689169531447085
+          },
+          {
+            "baseVertex": 27,
+            "side": "inner",
+            "posed": [
+              -0.5778346915258855,
+              20.624745902689785,
+              8.334963180485309
+            ],
+            "deltaToBody": [
+              0.005899553626086185,
+              0.0042624241330671,
+              0.0005368175051359003
+            ],
+            "deltaDotPosedNormal": 0.007298024500092561
+          }
+        ],
+        "rays": {
+          "smooth_native": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "front": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "front_left": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "front_right": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "left": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "right": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "back": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "up": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "down": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "front_up": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "front_down": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          }
+        }
+      },
+      {
+        "sourceVertex": 321,
+        "restPoint": [
+          -1.5702675580978394,
+          4.734081268310547,
+          71.5965576171875
+        ],
+        "nativeRestNormal": [
+          0.20622292160987854,
+          0.7742868661880493,
+          -0.5982909202575684
+        ],
+        "posedPoint": [
+          -3.4824664620054233,
+          22.64356473653573,
+          7.6098440447237925
+        ],
+        "posedNormal": [
+          0.7277387023787204,
+          0.6211402795470364,
+          0.29082835863162637
+        ],
+        "incidentRestFaceNormals": [
+          {
+            "face": 491,
+            "normal": [
+              -0.12019438918985458,
+              0.5849666041986735,
+              -0.8021018518739065
+            ],
+            "dotNativeNormal": 0.9080353757877486
+          },
+          {
+            "face": 492,
+            "normal": [
+              0.4541023019823976,
+              0.8017516022317831,
+              -0.38856848515166015
+            ],
+            "dotNativeNormal": 0.9469090355423522
+          },
+          {
+            "face": 493,
+            "normal": [
+              0.5399191770234755,
+              0.740854033241055,
+              -0.39952795110324213
+            ],
+            "dotNativeNormal": 0.9240112033541552
+          },
+          {
+            "face": 731,
+            "normal": [
+              -0.4829344419078172,
+              0.41471040685045957,
+              -0.7712260390243003
+            ],
+            "dotNativeNormal": 0.682930206353995
+          },
+          {
+            "face": 732,
+            "normal": [
+              -0.4561558925898085,
+              0.4500375454530414,
+              -0.7677160994392372
+            ],
+            "dotNativeNormal": 0.7137059314864171
+          },
+          {
+            "face": 734,
+            "normal": [
+              -0.47866099440828164,
+              0.4059569367907439,
+              -0.7785130813952654
+            ],
+            "dotNativeNormal": 0.6813935635679681
+          }
+        ],
+        "pairedClothPoints": [
+          {
+            "baseVertex": 319,
+            "side": "outer",
+            "posed": [
+              -3.473054580159683,
+              22.651597534078107,
+              7.613606829522115
+            ],
+            "deltaToBody": [
+              0.009411881845740488,
+              0.008032797542377068,
+              0.0037627847983223717
+            ],
+            "deltaDotPosedNormal": 0.01293320931915799
+          },
+          {
+            "baseVertex": 319,
+            "side": "inner",
+            "posed": [
+              -3.4774475306941506,
+              22.647848005459174,
+              7.611851497964257
+            ],
+            "deltaToBody": [
+              0.005018931311272734,
+              0.004283268923444439,
+              0.002007453240464585
+            ],
+            "deltaDotPosedNormal": 0.006896805747231016
+          }
+        ],
+        "rays": {
+          "smooth_native": {
+            "bodyFrontFacingOccludes": false,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "front": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "front_left": {
+            "bodyFrontFacingOccludes": false,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "front_right": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "left": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "right": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "back": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "up": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "down": {
+            "bodyFrontFacingOccludes": false,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          },
+          "front_up": {
+            "bodyFrontFacingOccludes": true,
+            "lowerFrontFacingOccludes": true,
+            "lowerAnyFaceHits": true
+          },
+          "front_down": {
+            "bodyFrontFacingOccludes": false,
+            "lowerFrontFacingOccludes": false,
+            "lowerAnyFaceHits": false
+          }
+        }
+      }
+    ]
+  }
+}

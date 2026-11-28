@@ -1,0 +1,81 @@
+{
+  "revision": 6,
+  "scope": "Rest-mesh cross-section bands; not a posed or illustrated measurement",
+  "beforeSha256": "5106542f88a5fa9329ec177dea8bc2cde18a40231a6ffb21c3382cae21a968d9",
+  "currentSha256": "be0f01380216c610e8a70ef51a854a6d3579158183edb7f31f0fe124ff4b175d",
+  "regions": [
+    {
+      "region": "knee",
+      "nativeZ": [
+        42,
+        45
+      ],
+      "previousWidthDepth": [
+        7.280850648880005,
+        8.171095252037048
+      ],
+      "currentWidthDepth": [
+        9.186511993408203,
+        9.413018703460693
+      ],
+      "widthRatioToRevision2": 1.2617360850303037
+    },
+    {
+      "region": "calf",
+      "nativeZ": [
+        29,
+        33
+      ],
+      "previousWidthDepth": [
+        8.457744121551514,
+        9.042830228805542
+      ],
+      "currentWidthDepth": [
+        10.932776927947998,
+        10.73046064376831
+      ],
+      "widthRatioToRevision2": 1.292635101136455
+    },
+    {
+      "region": "ankle transition",
+      "nativeZ": [
+        14,
+        18
+      ],
+      "previousWidthDepth": [
+        4.752891540527344,
+        5.755232751369476
+      ],
+      "currentWidthDepth": [
+        5.25068998336792,
+        6.236627578735352
+      ],
+      "widthRatioToRevision2": 1.1047359146733957
+    },
+    {
+      "region": "lower thigh",
+      "nativeZ": [
+        50,
+        54
+      ],
+      "previousWidthDepth": [
+        9.71937608718872,
+        9.55263340473175
+      ],
+      "currentWidthDepth": [
+        9.723583698272705,
+        9.55263340473175
+      ],
+      "widthRatioToRevision2": 1.0004329095866071
+    }
+  ],
+  "wholeFigureAudit": {
+    "shouldersPelvisWaist": "Revision2 frame retained; revision5 soft collar/deltoid refinement",
+    "arms": "Anterior shoulder/chest fold softened; source hand/forearm retained versus revision5",
+    "legs": "Fill knee/calf/ankle; upper-thigh form retained apart from continuous knee transition",
+    "neckHandsFeet": "Upper head ring/hands/feet fixed; lower Neck intentionally refined in revision5",
+    "head": "Separate placeholder; not final body sculpt",
+    "anatomy": "Earlier landmarks retained; current chest/arm-fold correction in torso_review.json",
+    "chest": "Anterior-only lowering/projection correction; torso_review.json records actual delta"
+  }
+}

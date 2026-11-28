@@ -1,0 +1,52 @@
+{
+  "status": "Frozen baseline and exact installed native models; actual Blender renders",
+  "nativeGameScreenshots": false,
+  "beforeBody": {
+    "file": "before_native_body.json",
+    "sha256": "31934a0f9f36147250f2116b6b70452f9b282427ec2b8747a4aa7e9ea7afa2c5"
+  },
+  "garmentsSha256": "61f559dbbe07638bf22d5488c8d703ee72cbb2adba9e7b0589482c08790c5b57",
+  "artProfileSha256": "1073fc90dcf6408bdb177e1f1fb3991502d431a5f560e1fb3b0fe6dfdb0845c2",
+  "sourceCode": {
+    "tools/body_study_wraps.py": "5b4a33f500bbea1b94356fac438248e63fa3e50446e70f9059042f97cff138cd",
+    "tools/requiem_body.py": "3b3a87d5a35e0403776b245d462a766816f633644551036fd53b0410086da9df",
+    "tools/build_requiem_visuals.py": "211775a3c3bf1253e11f43fa6883c8b0f8024b14b65f696b135703e42fe25a55",
+    "tools/test_requiem_visuals.py": "ae10f49469502117112192329a2917f320bb4e54f38d231106e6e380acd89a1f",
+    "tools/test_robert_underwear.py": "caeae8287b0c1774514a0f4afa2a03234858a2449ad5f68140fd707a2d6fd239",
+    "tools/review_robert_textures_blender.py": "be4b84bfaf7f359a88d5dcfb7b0c8453cbe9e535dd629e220d28f4f10b787f64",
+    "tools/body_assets/robert_frame_delivery_v1.json": "c0c8c041fb722ac24ca3a97198dcb969ff91ad512c743098557ea76482d36a37",
+    "tools/body_assets/robert_compact_linen_v1.json": "1073fc90dcf6408bdb177e1f1fb3991502d431a5f560e1fb3b0fe6dfdb0845c2"
+  },
+  "images": {
+    "model_review/after_a_back.png": "1ebb68ec08cb2a9da5005dd84e5375f43dbdc8bf3e5c86b3c8422cb9dbf070c0",
+    "model_review/after_a_front.png": "43764ebe2c8b230aeab1bc99128eaf6669fe25e79e8d5344ab99b883d077fc6a",
+    "model_review/after_a_oblique.png": "642bc6002a5e9c7efd8f5315ca98a930a9c373c6a017433167daec3cabcb683b",
+    "model_review/after_a_side.png": "4bf32c70f416f13b9a330a7c59b177224b4eae4ed3e763131a22198296478e9a",
+    "model_review/after_raised_oblique.png": "3443f1adbb551254845a07f9efa09727314496abe4dcba151952ff1878a38a56",
+    "model_review/after_sit_front.png": "0119b3be74948db2ccabb019c10258694b05e7e95f5bc809381b0d66dc11b5b9",
+    "model_review/after_sit_oblique.png": "d7603af320840ece73eb400db2d75498756f0f31b0b5d5736fd70f9fc799a33b",
+    "model_review/after_stride_oblique.png": "4922700093938b1399a2d938932dffebca72e7afa4b40698c9a5d450fbf3c736",
+    "model_review/after_t_oblique.png": "c118429eb605755a449a869b7c1eb422a472052072f072a68ec795621a4e93ce",
+    "model_review/before_a_back.png": "e80accee349dca37595b98909753f7a0404c83bb2222c015ae1ec85e4d7e7f94",
+    "model_review/before_a_front.png": "0e818a235c7c7c4de1807aa81a30d40f146c6b8f784c9c1445f7a8433f0c26d3",
+    "model_review/before_a_oblique.png": "0bd2df9c4e6f584d993c74215de6125902a046ebd7cb62f36582b126e5add96b",
+    "model_review/before_a_side.png": "8e2be44d01b06b2a48fd7d30b7baae71967b936f81aaecaad8ed44843415551b",
+    "front_back.png": "0087ce16368b075a1cd622636c75d9f95410bd5f1aa29281b4c2fe09d86cce18",
+    "before_after.png": "171bcefc46672878d7777ca531fe5971f453f5ebc6b32c68e8bffc57a2e325e5",
+    "pose_review.png": "515ccdf8d4e538b64c02008d8f85e48cd8f80d74a1e12b514225ed615f0cb4ce"
+  },
+  "blend": {
+    "file": "model_review/compact_linen_review.blend",
+    "sha256": "48f124a6037ecb2748f40d1068cacfb11d3206600d19f58decf1bd86b0ec0d4b"
+  },
+  "nativeModels": {
+    "br_f.nif": "57ffd8bfab41bf8250c92577f0eaee4d9d5a0975080040e684e2d5a6d21ee855",
+    "de_f.nif": "5bdb053ebbaf48d47763a967d75aca0ab87ca95b4cbe7ceabce35d7c6dfcdc68",
+    "he_f.nif": "16592d155c722dfebc00a3e25a4144ce67b28b8964419e61355f86dc54c62892",
+    "im_f.nif": "082975547a362026789e54bf5cb165848763c6b4e196d16852cd8c07348956cb",
+    "no_f.nif": "ffb000226d8031702cc28d04787740f4566225caa4c708aef3460918b7aac677",
+    "or_f.nif": "556072c51c238c8cb05f0331f20059f0d503ab85e1944296a9e51ffbf7d0a458",
+    "rg_f.nif": "088ecd9ba3fb1cec19f981ca9177ad59dc12990e2dc3308fed099e850d5c0f6c",
+    "we_f.nif": "8f22b1aff509679c3dfe17501655a74385643896549ebcb1ade15598161eabe2"
+  }
+}

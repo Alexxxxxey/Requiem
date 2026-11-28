@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-17",
+  "status": "PASS",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "assetSuites": 8,
+  "nativeNiftest": "PASS; parser only",
+  "sourceTopologyUVWeightsBonesBind": "PASS",
+  "sourceUnchanged": "PASS",
+  "fieldSymmetryContinuityPositiveJacobian": "PASS",
+  "geometryAndBoneCullingBounds": "PASS",
+  "selfContainedTexturesAndNotice": "PASS",
+  "nativeBodySha256": "20a5d38dfcbe431d1c64737eae14f211ae081a82bd3c4c60b037371e6d8643db",
+  "nativeMotionAndAppearance": "PARTIAL TESTED: current private NPC/selected poses and 2s walk; full acceptance UNTESTED",
+  "visibleSourcePartSeams": "No major visible separation in selected native poses; final cap/shadow/full matrix UNTESTED",
+  "noEnabledCreatureOrNpcOverrides": true,
+  "readOnlyOutputContainmentGuards": "PASS: 2 dry cases, source reader never called",
+  "pythonSyntaxTargets": 3,
+  "nativeSurfaceSidedness": "PASS",
+  "broaderFrame": "PASS",
+  "luaSyntaxTargets": 0,
+  "revision": 3,
+  "lowerLegJointVolume": "PASS; measured native knee/calf spans plus fixed-foot/source contract"
+}

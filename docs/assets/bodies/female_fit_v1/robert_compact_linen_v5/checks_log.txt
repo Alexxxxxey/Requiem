@@ -1,0 +1,115 @@
+Final immutable V5 seam2 candidate focused checks
+
+Garment checks
+test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) ... ok
+test_all_skin_native_records_and_fp_assets_are_exact (__main__.UnderwearChecks.test_all_skin_native_records_and_fp_assets_are_exact) ... ok
+test_chest_and_pelvis_stay_covered_in_five_existing_poses (__main__.UnderwearChecks.test_chest_and_pelvis_stay_covered_in_five_existing_poses) ... ok
+test_chest_clearance_samples_do_not_cut_skin_in_a_and_raised (__main__.UnderwearChecks.test_chest_clearance_samples_do_not_cut_skin_in_a_and_raised) ... ok
+test_clothes_have_the_selected_compact_shape_and_new_texture (__main__.UnderwearChecks.test_clothes_have_the_selected_compact_shape_and_new_texture) ... ok
+test_concept_front_back_heights_and_raised_hip_edge (__main__.UnderwearChecks.test_concept_front_back_heights_and_raised_hip_edge) ... ok
+test_lower_body_side_coverage_is_closed_or_hidden (__main__.UnderwearChecks.test_lower_body_side_coverage_is_closed_or_hidden) ... ok
+test_native_clothes_match_all_authored_pieces_and_complete_weights (__main__.UnderwearChecks.test_native_clothes_match_all_authored_pieces_and_complete_weights) ... ok
+test_posterior_upper_edge_is_level_in_neutral_a_pose (__main__.UnderwearChecks.test_posterior_upper_edge_is_level_in_neutral_a_pose) ... ok
+test_rear_wrap_bridges_the_cleft_and_covers_rear_camera_views (__main__.UnderwearChecks.test_rear_wrap_bridges_the_cleft_and_covers_rear_camera_views) ... ok
+test_simple_pelvic_panel_has_broad_sides_and_three_body_openings (__main__.UnderwearChecks.test_simple_pelvic_panel_has_broad_sides_and_three_body_openings) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 66.145s
+
+OK
+
+Visuals component checks
+test_all_races_use_exact_approved_body_and_native_skeleton (__main__.VisualsChecks.test_all_races_use_exact_approved_body_and_native_skeleton) ... ok
+test_first_person_hands_retain_original_geometry_and_binding (__main__.VisualsChecks.test_first_person_hands_retain_original_geometry_and_binding) ... ok
+test_native_bounds_enclose_actual_weighted_vertices (__main__.VisualsChecks.test_native_bounds_enclose_actual_weighted_vertices) ... ok
+test_only_expected_ordinary_female_body_records (__main__.VisualsChecks.test_only_expected_ordinary_female_body_records) ... ok
+test_owned_manifest_and_failed_runtime_removed (__main__.VisualsChecks.test_owned_manifest_and_failed_runtime_removed) ... ok
+test_texture_pixels_and_readonly_sources_retained (__main__.VisualsChecks.test_texture_pixels_and_readonly_sources_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.314s
+
+OK
+
+Robert skin detail checks
+test_first_person_uses_the_same_local_repaint (__main__.LocalTextureChecks.test_first_person_uses_the_same_local_repaint) ... ok
+test_only_hand_and_foot_compression_blocks_change (__main__.LocalTextureChecks.test_only_hand_and_foot_compression_blocks_change) ... ok
+test_original_sources_and_underwear_remain_exact (__main__.LocalTextureChecks.test_original_sources_and_underwear_remain_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.743s
+
+OK
+
+First-person texture checks
+test_all_ten_actual_nail_islands_refined_and_point_toward_free_edge (__main__.FPChecks.test_all_ten_actual_nail_islands_refined_and_point_toward_free_edge) ... ok
+test_each_fp_resource_uses_native_dxt1_full_mips (__main__.FPChecks.test_each_fp_resource_uses_native_dxt1_full_mips) ... ok
+test_third_person_and_underwear_dds_remain_exact_v1 (__main__.FPChecks.test_third_person_and_underwear_dds_remain_exact_v1) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.342s
+
+OK
+
+OpenMW native parser
+{
+  "scope": "Eight final native third-person female NIFs; OpenMW niftest -q; parser validation does not certify visual quality",
+  "files": [
+    {
+      "file": "meshes/Requiem/bodies/robert_frame/br_f.nif",
+      "sha256": "c20b950c30c30aa6fb75b6555c9716327e1fd98a4a25bdf920c845354d3348f9",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "meshes/Requiem/bodies/robert_frame/de_f.nif",
+      "sha256": "3a7268aa77e6cf2bbf19a65de946aef63fbeac013e4a030f67fbd46c76f83cc1",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "meshes/Requiem/bodies/robert_frame/he_f.nif",
+      "sha256": "43a14677e5d9200c77c29fa178f7885accba116a65b90ed91cc9dc22637d13b4",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "meshes/Requiem/bodies/robert_frame/im_f.nif",
+      "sha256": "341f71763878a087f175c97a0c33ff835fecdae1298966d5abbb0dd7d9e384f0",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "meshes/Requiem/bodies/robert_frame/no_f.nif",
+      "sha256": "ba6a3ed83c799ce05e7aecd188d4e330180ad2d89525f33277df69dff24c4881",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "meshes/Requiem/bodies/robert_frame/or_f.nif",
+      "sha256": "2640ed5b66cafe12d1e591cfaf3e71a8a028806e7480286496be385b8017a1bd",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "meshes/Requiem/bodies/robert_frame/rg_f.nif",
+      "sha256": "4eff4a78c6de0ad9d754cf12f0a6a91c777cfd28447f768bae2f081b3c1f48a8",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "meshes/Requiem/bodies/robert_frame/we_f.nif",
+      "sha256": "f7c4cc82c8795a2c4ccc9ae2893d3939bb98a231c028094166b2353334e178e5",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
