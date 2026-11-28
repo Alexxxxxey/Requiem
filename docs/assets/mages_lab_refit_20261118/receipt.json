@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-18",
+  "scope": "Laboratory furnishings only; whole-guild replan remains withdrawn",
+  "status": "IMPLEMENTED; focused geometry/content and native placement/walking TESTED; user visual acceptance pending",
+  "workbench": {
+    "ref": "0xde21",
+    "base": "furn_de_r_table_09",
+    "position": [
+      -385,
+      -270,
+      -478.0571746826172,
+      0,
+      0,
+      0
+    ],
+    "note": "Original reference retained with a shorter native complete worktop. Retort, alembic and tray retained; original pots/bowl/candles move to cupboard."
+  },
+  "source_changes": {
+    "moved": 18,
+    "added": 7,
+    "removed": 0,
+    "base_replacement": "0xde21 only; existing source metadata otherwise retained"
+  },
+  "static": {
+    "mages": {
+      "live_refs": 451,
+      "furniture": 66,
+      "door_samples": 124,
+      "new_prop_contacts": 648
+    },
+    "fighters": {
+      "live_refs": 291,
+      "furniture": 66,
+      "door_samples": 62,
+      "new_prop_contacts": 298
+    },
+    "lucky": {
+      "live_refs": 309,
+      "furniture": 48,
+      "door_samples": 155,
+      "new_prop_contacts": 2221
+    }
+  },
+  "native": {
+    "engine": "stock OpenMW 0.51",
+    "photos": 7,
+    "main": {
+      "pass_count": 17,
+      "fail_count": 1
+    },
+    "food_basket_retry": {
+      "pass_count": 2,
+      "fail_count": 0
+    },
+    "positive_target_approaches": [
+      "13584",
+      "13585",
+      "332053",
+      "332054",
+      "56850",
+      "56852",
+      "56862",
+      "56865",
+      "56866",
+      "56867",
+      "56868",
+      "56869",
+      "86807",
+      "ajira"
+    ],
+    "notes": [
+      "Continuous ordered main walk from original cellar landing through the lab door, then return; no between-fixture teleport, levitation or collision disabling.",
+      "Main walk uses three explicit bypass waypoints as a person walking around the room would. Disposable audit runs jobs in recorded order; production audit driver unchanged.",
+      "Ajira remains at her normal native post with native AI enabled; other bystanders are parked on another floor only in the disposable unsaved world.",
+      "Both normal and disposable settings have NPCs avoid collisions=true. Give-way mechanism unchanged; this does not certify every dynamic greeting/evasion situation.",
+      "The real door leaf retains collision at the native fully-open +90-degree pose; ordinary ownership/activation is not certified.",
+      "Food-basket first target (-437,-120) stopped near the stair trim; a separate retry of actual reachable approach (-456,-138) and return passed with identical addon bytes.",
+      "Earlier long/transverse full-table candidates failed walking and were discarded. No positive result from those candidates is used as final acceptance."
+    ]
+  },
+  "unchanged": [
+    "all guild architecture and stairs",
+    "bedroom count",
+    "resident posts and schedules",
+    "PGRD",
+    "original ownership/inventories/locks",
+    "both hidden-report parent-local offsets",
+    "all other CELL/record data",
+    "external dependency files",
+    "balance and gameplay mechanics"
+  ],
+  "unverified": [
+    "user visual acceptance",
+    "ordinary alchemy UI/quest playthrough",
+    "washing interaction through Suns Dusk",
+    "normal full-profile NPC routines and all incidental traffic"
+  ],
+  "installed_sha256": {
+    "Requiem_Cities.omwaddon": "037dad090dcad3698514528bfde7001fad03fb4ead0bb9ff253713d306e6898d",
+    "Requiem_Cities_RU.omwaddon": "75a905d4d659141c1a3bad62140d0e040e6e4643bc8fec714e9add73249d4777"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-18",
+  "status": "IMPLEMENTED / drawn 2D draft; final user acceptance UNTESTED",
+  "tool": "built-in image_gen",
+  "image": "armor_turnaround.png",
+  "sha256": "3f2fa61288b4bdefac1edfee7a94f9a54e6e2a04b7fb0b971ecc7a7360c6e3ec",
+  "pixels": [
+    1536,
+    1024
+  ],
+  "bodySource": {
+    "path": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+    "sha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811"
+  },
+  "references": [
+    {
+      "role": "Actual minimally widened Robert body, front",
+      "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_front.png",
+      "sha256": "fc57edba0136545a30a48bf1644f0ce2e364a91d05d8fae02c0e207369cd328b"
+    },
+    {
+      "role": "Same actual body, right profile",
+      "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_profile_right.png",
+      "sha256": "c5f69a5bebfd2e38a5437407858109f6707398b0994a1884ef7186bdd382e70e"
+    },
+    {
+      "role": "Same actual body, rear",
+      "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_back.png",
+      "sha256": "75d8eb543fc21f397e5aa945947214ec2b980d974b0ae4823084b05f3a6441a1"
+    },
+    {
+      "role": "Approved B4 geometry/cut",
+      "file": "docs/assets/dark_seducer/concept_b4_front_back.png",
+      "sha256": "8d372a9517e04785fb2bcc4224045dae21bb6b621f75b5e49549594ac6237218"
+    },
+    {
+      "role": "Palette only, not fuller old body",
+      "file": "docs/assets/character_visuals/body3_b4_reference_v1/color/armor_turnaround.png",
+      "sha256": "7c1116b9f49a74af8914021a804ec7af567e234ba50fa3fa5a2ca561553b9da6"
+    }
+  ],
+  "promptSet": "prompts.json",
+  "reviewed": [
+    "Complete front/right/back figures with helmet tips and boots in frame",
+    "Dark-grey metal, dark-green skirt, black leather and grey-lilac skin",
+    "Closed chest/open abdomen and central back; compact pauldrons",
+    "Full leather gloves, wrist-ended forearm plates; bare knees and leather feet",
+    "Actual front/profile/back body images used as primary body references"
+  ],
+  "limits": [
+    "Drawn concept; not an exact 3D projection, measured match or proof of fitted armor",
+    "Illustrated face/hair/engraving details are proposals; original approved B4 remains authoritative",
+    "No body geometry, source weights or installed-game changes are caused by this drawing"
+  ],
+  "sourceFilesModified": false,
+  "runtimeOrBalanceChanges": false
+}

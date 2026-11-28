@@ -1,0 +1,70 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "animation_sha256": "3d7889efc10dd1d830032c427999faa2ef972849d7f43d936855cbc4df371335",
+  "models": {
+    "Male": {
+      "left_step_before_loop_s": 0.77,
+      "right_step_before_loop_s": 0.786,
+      "positive": {
+        "clip": "requiemrunpivotright",
+        "exit": "runforward",
+        "observed_seconds": 0.629
+      },
+      "negative": {
+        "clip": "requiemrunpivotleft",
+        "exit": "runforward",
+        "observed_seconds": 0.646
+      },
+      "sprintTurn": {
+        "clip": "requiemrunpivotright",
+        "exit": "requiemsprintforward",
+        "observed_seconds": 0.642
+      },
+      "interruptTurn": {
+        "clip": "requiemrunpivotleft",
+        "exit": "idle"
+      },
+      "startToFP": {
+        "clip": "requiemrunpivotleft",
+        "exit": "runforward"
+      },
+      "startToDiag": {
+        "clip": "requiemrunpivotright",
+        "exit": "runforward"
+      },
+      "moving_side_reversal_starts_at": "loop start"
+    },
+    "Female": {
+      "left_step_before_loop_s": 0.791,
+      "right_step_before_loop_s": 0.785,
+      "positive": {
+        "clip": "requiemrunpivotright",
+        "exit": "runforward",
+        "observed_seconds": 0.641
+      },
+      "negative": {
+        "clip": "requiemrunpivotleft",
+        "exit": "runforward",
+        "observed_seconds": 0.648
+      },
+      "sprintTurn": {
+        "clip": "requiemrunpivotright",
+        "exit": "requiemsprintforward",
+        "observed_seconds": 0.645
+      },
+      "interruptTurn": {
+        "clip": "requiemrunpivotleft",
+        "exit": "idle"
+      },
+      "startToFP": {
+        "clip": "requiemrunpivotleft",
+        "exit": "runforward"
+      },
+      "startToDiag": {
+        "clip": "requiemrunpivotright",
+        "exit": "runforward"
+      },
+      "moving_side_reversal_starts_at": "loop start"
+    }
+  }
+}

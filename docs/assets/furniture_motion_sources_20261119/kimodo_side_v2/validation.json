@@ -1,0 +1,68 @@
+{
+  "status": "TESTED OFFLINE ONLY / NOT INSTALLED",
+  "deterministic_kf": "PASS",
+  "finite_normalized_tracks": "PASS",
+  "root_translation_zero": "PASS",
+  "native_start_stop_markers": "PASS",
+  "default_side_recipe_regression": "PASS",
+  "installed_chair_cushion_hashes_unchanged": "PASS",
+  "OpenMW_niftest": "PASS; parser only, no native playback",
+  "timing": {
+    "kimodo_side": {
+      "duration_s": 3.966666666666667,
+      "half_lateral_time_s": 1.6825277777777778,
+      "pelvis_drop_at_half_lateral_cm": 24.489714439396405,
+      "pelvis_drop_total_cm": 39.083401131294124
+    },
+    "kimodo_side_v2": {
+      "duration_s": 2.3666666666666667,
+      "half_lateral_time_s": 0.5758888888888889,
+      "pelvis_drop_at_half_lateral_cm": 7.640386327739475,
+      "pelvis_drop_total_cm": 39.623416811884326
+    }
+  },
+  "largest_source_key_errors": [
+    {
+      "frame": 43,
+      "joint": "RightHand",
+      "error_cm": 6.90152951391453
+    },
+    {
+      "frame": 36,
+      "joint": "RightHand",
+      "error_cm": 6.392121991092747
+    },
+    {
+      "frame": 52,
+      "joint": "RightHand",
+      "error_cm": 6.211099538869861
+    },
+    {
+      "frame": 71,
+      "joint": "RightHand",
+      "error_cm": 5.639102656654018
+    },
+    {
+      "frame": 10,
+      "joint": "LeftFoot",
+      "error_cm": 4.85913538570581
+    }
+  ],
+  "limits": "Original Robert body/legs and illustrative chair only; other heights, mirrored entry, beasts, runtime contacts and in-game/user acceptance untested.",
+  "preview_comparison_screen_sides": "PASS: identical-clip front/back/side geometry projection",
+  "preview_frames_and_timing": {
+    "preview": {
+      "frames": 49,
+      "duration_ms": 2370
+    },
+    "side_preview": {
+      "frames": 49,
+      "duration_ms": 2370
+    },
+    "comparison": {
+      "frames": 120,
+      "duration_ms": 4000
+    }
+  },
+  "source_constraints_match_generation": "PASS"
+}

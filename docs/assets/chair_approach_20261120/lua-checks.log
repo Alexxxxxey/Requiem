@@ -1,0 +1,15 @@
+PASS: 2 Lua syntax checks; 4 Lua model tests
+PASS actual furniture bridge: real origin retained; blocked, wrong-floor and out-of-range transfers refused
+PASS48 native float-clock travel cases at30/60/240fps: near/far crossing and accelerated exit keep elapsed-time pace
+PASS30 chair pace cases: short/near/far, smooth ramps, native clock quantization, pause and current-state resume
+PASS: actual chair waiting, WASD/rebound rise, reservation, menu/pause/load guards and NPC isolation
+PASS actual chair completed-rise handoff, stale cue, deferred floor move, exit stride/current load and control release
+PASS: choose the shortest accessible aisle, reject a gap, steer on foot, stop at the goal or when obstructed
+PASS: Teruise night schedule, exact bed, Travel/hold ownership, visible sleep confirmation, midnight, save/load, morning rise and hit release
+PASS: evening walk, offscreen bed before first home frame, sleep loop on activation, same-night hit/reentry, morning outside, competing owners and direct arrival
+PASS: either aisle, blocked or occupied slot, simultaneous NPC/player claims, current-save owner, external displacement and vanilla fallback
+PASS: assigned floor bedding, two approaches, grounded support, current-save episode, ignore/hear, natural rise accelerated mid-motion, AI release
+PASS: bed pose cue and reservation commit, interrupted transfer, last step across load, sleep confirmation and hit
+PASS: NPC rise holds AI, matches a single floor transfer across load and releases the native stride at the aisle
+PASS: last standing key uses the independent race weight, height and placed scale
+PASS: bedroom request on the physical route, trap refusal, unlocked activation, owned AvoidDoor across load and foreign Combat preservation

@@ -1,0 +1,69 @@
+{
+  "prompt": "A person runs forward at a steady pace.",
+  "model": "Kimodo-SOMA-RP-v1.2",
+  "device": "mps",
+  "duration_seconds": 4.0,
+  "steps": 100,
+  "seed": 42,
+  "threads": 8,
+  "post_processing": false,
+  "retargeted_to_morrowind": false,
+  "native_encoder": "/private/tmp/requiem-kimodo-mac-20261118/cpp-build/kmd-encode",
+  "native_text_weights": "/private/tmp/requiem-kimodo-mac-20261118/native-text/Llama-3-Kimodo-Q4_K_M.gguf",
+  "embedding_sha256": "26782eb3c47d034bfda21834129d5542bcfefaaf8f95dcea60d5903d0bf14e90",
+  "embedding_file": "/private/tmp/requiem-kimodo-mac-20261118/running-mps/prompt.f32",
+  "encoding_seconds": 1.439,
+  "load_seconds": 0.406,
+  "generation_seconds": 7.128,
+  "status": "GENERATED / EXPORT TESTED / PREVIEW REVIEWED",
+  "frames": 120,
+  "fps": 30,
+  "joints": 77,
+  "total_seconds": 9.031,
+  "date": "2026-11-18",
+  "hardware": {
+    "model": "MacBook Pro",
+    "chip": "Apple M4 Pro",
+    "memory_GiB": 24,
+    "macOS": "26.2",
+    "python": "3.11.18",
+    "torch": "2.15.0"
+  },
+  "upstream": {
+    "kimodo_git": "e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954",
+    "kimodo_model": "nvidia/Kimodo-SOMA-RP-v1.2",
+    "kimodo_model_revision": "0e3c89024d896064b6851201373f7834784a386b",
+    "kimodo_cpp_git": "75ed52d2d3ec767a9bac79d11060b65d99f61a89",
+    "ggml_git": "8c63e70982c95ceb862e3a1073a2c1beef75d60a",
+    "text_model": "LocalAI-io/Llama-3-Kimodo-GGML",
+    "text_revision": "f583f3ee2b093f6d9ec524463b4152622abf11a6",
+    "text_quantization": "Q4_K_M",
+    "text_weights_sha256": "c06f2cb6a7615e949bcbb5b582ad35a191338b68b5a51abe17d259ebe574c005",
+    "tokenizer_sha256": "81614aca62a98846c02b72cc2e5378e5bdce8b4d507b88f96eb1faa90dae607e",
+    "dependency_source_edits": false
+  },
+  "preview": {
+    "body": "upstream SOMA preview mannequin, not a Requiem body",
+    "rendered_frames": 60,
+    "fps": 15,
+    "native_motion_fps": 30,
+    "horizontal_root_translation_removed_for_display_only": true,
+    "ten_pose_sheet": "contact.jpg"
+  },
+  "limitations": [
+    "raw generation includes a startup before running",
+    "not a seamless locomotion loop",
+    "foot-skate cleanup disabled",
+    "no Morrowind retarget or KF export",
+    "no in-game animation was replaced",
+    "only one running prompt tested"
+  ],
+  "cache_root": "/private/tmp/requiem-kimodo-mac-20261118",
+  "evidence": {
+    "motion.npz": "d7453a6cc44c8bc701ab2cec98efdcc8f1eccf9a9eadd1f326a4360efd859901",
+    "motion.bvh": "8f8731b1f1938ef957ea8ecfe47636827910d2e8bf8e97f07f6e3930fc77ce5b",
+    "prompt.f32": "26782eb3c47d034bfda21834129d5542bcfefaaf8f95dcea60d5903d0bf14e90",
+    "preview.gif": "c7649fe64a1f1bb843e9fa82bba29ba6caedd8a746b14e494fbd1be8d7128b50",
+    "preview.mp4": "39efe984d7d505160bd61cc673e11921bac8ccedd45354392532b038c5ba0899"
+  }
+}

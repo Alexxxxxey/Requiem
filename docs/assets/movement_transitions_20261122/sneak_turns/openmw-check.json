@@ -1,0 +1,148 @@
+{
+  "engine": "OpenMW0.51.0",
+  "date": "2026-11-22",
+  "scope": "Private flat fixture, ordinary Robert0.3 male/female and common clothes. Real Requiem movement/Sprint owners. Planned teleport resets occur only at stationary rests between independent suites; no mid-suite recenter. Normal profile/save untouched.",
+  "hashes": {
+    "scripts/Requiem/crouch_walk_animation.lua": "f5d4dab99a62de56c8bdad16e4f54be7ec086de5b367ba0a1410741b9ff6529e",
+    "scripts/Requiem/source_turn_data.lua": "00dac86f55f7b53c790def269d3b208c5125a4f1dab0ee9e89aa9c0079d1edcc",
+    "scripts/Requiem/sprint_animation.lua": "55d4125dc0a66d9e25225cd580c72236f541b6cf4334d0044072c0cfa3c6714a",
+    "scripts/Requiem/balance_config.lua": "dee4b47d7b3eff61712cbf45b584f83b7852b2bc260e94de30f28191024efa80",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "c54a666557470cc24e72261eb15b3671c02513f00f89c5fbdd2f0289d668db6f",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.yaml": "f04f0c9e5736673122892a91cc86f7113af87077f581688be21c482971a19327",
+    "tools/animation_assets/full_turns.json": "e205e7e5ac838652b34e88e012ea526118fdd374623de8dcfb1f39192ed5e92f"
+  },
+  "negative_control": {
+    "Female": {
+      "Walk_Run_alternating": "idle after finite turn ends",
+      "Sprint_alternating": "live Sprint; reported failure not reproduced",
+      "script_sha256": "60c403233d07b2dc74be887786227a349daca62b69f8946f1ae2fd2a59324bbb"
+    }
+  },
+  "fixed": {
+    "Male": {
+      "gaits": {
+        "walking": {
+          "late_group": "walkforward",
+          "live_clock_range": [
+            0.2510000000000048,
+            1.1400000000000148
+          ],
+          "turn_played": true
+        },
+        "running": {
+          "late_group": "runforward",
+          "live_clock_range": [
+            0.2007,
+            0.9085
+          ],
+          "turn_played": true
+        },
+        "sprint": {
+          "late_group": "requiemsprintforward",
+          "live_clock_range": [
+            0.2002,
+            0.7096
+          ],
+          "turn_played": true
+        },
+        "sneakWalking": {
+          "late_group": "requiemcrouchforward",
+          "live_clock_range": [
+            0.01949999999999985,
+            1.0320999999999998
+          ],
+          "turn_played": true,
+          "both_directions": true,
+          "side_interrupt": true,
+          "Walk_Run_toggle": true
+        },
+        "sneakRunning": {
+          "late_group": "requiemcrouchrunforward",
+          "live_clock_range": [
+            0.007500000000000284,
+            0.7723000000000013
+          ],
+          "turn_played": true,
+          "both_directions": true,
+          "side_interrupt": true,
+          "Walk_Run_toggle": true
+        }
+      },
+      "planned_stationary_resets": 7,
+      "mid_suite_recenter": false,
+      "script_errors": false
+    },
+    "Female": {
+      "gaits": {
+        "walking": {
+          "late_group": "walkforward",
+          "live_clock_range": [
+            0.0113,
+            0.9533
+          ],
+          "turn_played": true
+        },
+        "running": {
+          "late_group": "runforward",
+          "live_clock_range": [
+            0.2126,
+            0.9254
+          ],
+          "turn_played": true
+        },
+        "sprint": {
+          "late_group": "requiemsprintforward",
+          "live_clock_range": [
+            0.2077,
+            0.7161
+          ],
+          "turn_played": true
+        },
+        "sneakWalking": {
+          "late_group": "requiemcrouchforward",
+          "live_clock_range": [
+            0.020000000000000018,
+            1.0316999999999998
+          ],
+          "turn_played": true,
+          "both_directions": true,
+          "side_interrupt": true,
+          "Walk_Run_toggle": true
+        },
+        "sneakRunning": {
+          "late_group": "requiemcrouchrunforward",
+          "live_clock_range": [
+            0.004100000000001103,
+            0.7696000000000005
+          ],
+          "turn_played": true,
+          "both_directions": true,
+          "side_interrupt": true,
+          "Walk_Run_toggle": true
+        }
+      },
+      "planned_stationary_resets": 7,
+      "mid_suite_recenter": false,
+      "script_errors": false
+    }
+  },
+  "preserved_prior_groups": 420,
+  "maximum_planted_ankle_xy_drift_units": 0.008664898181548551,
+  "plant_profiles": {
+    "sneakWalking": {
+      "plantScale": 0.5,
+      "plantSeconds": 0.22,
+      "recoverSeconds": 0.9
+    },
+    "sneakRunning": {
+      "plantScale": 0.65,
+      "plantSeconds": 0.14,
+      "recoverSeconds": 0.62
+    }
+  },
+  "Sprint_runtime_unchanged": true,
+  "pending": [
+    "Normal gameplay, terrain/slopes and visual acceptance",
+    "Current-save replay and footstep audio"
+  ]
+}

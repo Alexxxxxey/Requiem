@@ -1,0 +1,58 @@
+{
+  "scene": "Caldera, Shenk's Shovel; isolated copy of the placed common bed, normal simulation speed",
+  "units": "Observed phase durations in seconds, including transfer overhead on exit. Each run used the same accessible side. NPC reference predates current supine rest.",
+  "cases": {
+    "PLAYER Female": {
+      "before": {
+        "turn_s": 1.951,
+        "bed_step_s": 0.639,
+        "exit_s": 0.61,
+        "yaw_to_standing_key_at_aisle_deg": 153.09
+      },
+      "after": {
+        "turn_s": 0.316,
+        "bed_step_s": 0.875,
+        "exit_s": 0.921,
+        "yaw_to_standing_key_at_aisle_deg": 2.99
+      }
+    },
+    "PLAYER Male": {
+      "before": {
+        "turn_s": 1.95,
+        "bed_step_s": 0.5,
+        "exit_s": 0.487,
+        "yaw_to_standing_key_at_aisle_deg": 153.25
+      },
+      "after": {
+        "turn_s": 0.449,
+        "bed_step_s": 0.777,
+        "exit_s": 0.845,
+        "yaw_to_standing_key_at_aisle_deg": 7.1
+      }
+    },
+    "NPC Female": {
+      "before": {
+        "turn_s": 1.466,
+        "bed_step_s": 0.44,
+        "exit_s": 0.442
+      },
+      "after": {
+        "turn_s": 0.416,
+        "bed_step_s": 0.764,
+        "exit_s": 0.752
+      }
+    },
+    "NPC Male": {
+      "before": {
+        "turn_s": 1.652,
+        "bed_step_s": 0.303,
+        "exit_s": 0.297
+      },
+      "after": {
+        "turn_s": 0.482,
+        "bed_step_s": 0.578,
+        "exit_s": 0.631
+      }
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "date": "2026-11-17",
+  "baseCommit": "3c597cd",
+  "status": "IMPLEMENTED; scoped geometry, actual PLAYER walking/lying/rising and native visual checks TESTED",
+  "goal": "3×1 angled guest room/two beds, open upper stair port, native counter ends and personal chest in owner room",
+  "decisions": [
+    "Two guest beds at opposite ends with middle doorway; share existing rental flag",
+    "Remove door2485/jamb2704, retain structural end posts",
+    "Native Furn_De_Bar_04 at both existing counter ends; omit two panels",
+    "Native empty Benunius chest A4A3 replaces own spare chest24B0 in his third-floor room",
+    "Keep rear-wall chimney and accepted timber overlap"
+  ],
+  "importantFiles": [
+    "tools/requiem_cities_lucky_study.py",
+    "tools/data/requiem_cities_interiors.json",
+    "tools/test_requiem_cities.py",
+    "tools/test_lucky_guest_room.py",
+    "optional/requiem_cities/Requiem_Cities.omwaddon",
+    "optional/requiem_cities/Requiem_Cities_RU.omwaddon",
+    "docs/DESIGN/REQUIEM_CITIES.md",
+    "docs/KNOWN_ISSUES.md",
+    "docs/CHANGELOG_DEV.md",
+    "docs/DEVELOPMENT.md"
+  ],
+  "balanceConfigChanges": [],
+  "migration": "No legacy migration; current full-profile save/load not renewed",
+  "geometry": {
+    "live_refs": 302,
+    "furniture": 45,
+    "door_samples": 155,
+    "new_prop_contacts": 2088
+  },
+  "architecture": {
+    "architecturalSightlines": 21,
+    "guestBeds": 2,
+    "sharedRentalPermission": true,
+    "openStairPort": true,
+    "nativePersonalChestPreserved": true
+  },
+  "actualPlayerBedCases": [
+    {
+      "case": "guest_bed_0xa4a9",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "case": "guest_bed_0x2490",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "actualPlayerBedCycles": [
+    {
+      "ref": "0xa4a9",
+      "status": "PASS",
+      "returnPosition": "(-112.51490020751953125, 359.554656982421875, 257)"
+    },
+    {
+      "ref": "0x2490",
+      "status": "PASS",
+      "returnPosition": "(-293.902679443359375, -29.4326629638671875, 258.380645751953125)"
+    }
+  ],
+  "retainedStairAndChestCases": [
+    {
+      "case": "private_chest_from_landing",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "case": "lucky_stairs",
+      "passed": 5,
+      "failed": 0
+    }
+  ],
+  "nativeViews": [
+    {
+      "label": "counter-left-native-end",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        200,
+        -55,
+        120
+      ],
+      "yaw": 0.9028672683090742,
+      "pitch": 0.5793606255980617,
+      "nativeImage": "screenshot324.png",
+      "image": "counter-left-native-end.jpg"
+    },
+    {
+      "label": "counter-right-native-end",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        570,
+        -55,
+        120
+      ],
+      "yaw": -0.9082334022753433,
+      "pitch": 0.5762312876475156,
+      "nativeImage": "screenshot325.png",
+      "image": "counter-right-native-end.jpg"
+    },
+    {
+      "label": "guest-room-front",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        -314.8656230945859,
+        -144.42744086277503,
+        425
+      ],
+      "yaw": 0.20994380550434905,
+      "pitch": 0.24114484934998737,
+      "nativeImage": "screenshot326.png",
+      "image": "guest-room-front.jpg"
+    },
+    {
+      "label": "guest-room-rear",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        -37.89851908020114,
+        449.53043044956394,
+        425
+      ],
+      "yaw": -2.4350105971457943,
+      "pitch": 0.284570663045345,
+      "nativeImage": "screenshot327.png",
+      "image": "guest-room-rear.jpg"
+    },
+    {
+      "label": "guest-room-through-door",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        -62.69482228151617,
+        99.53826004064109,
+        390
+      ],
+      "yaw": -1.1344640137963142,
+      "pitch": 0.27209773025382145,
+      "nativeImage": "screenshot328.png",
+      "image": "guest-room-through-door.jpg"
+    },
+    {
+      "label": "personal-chest-in-owner-room",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        760,
+        250,
+        640
+      ],
+      "yaw": -0.348771003583907,
+      "pitch": 0.6555015442571407,
+      "nativeImage": "screenshot329.png",
+      "image": "personal-chest-in-owner-room.jpg"
+    },
+    {
+      "label": "open-upper-stair-entry",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        550,
+        300,
+        410
+      ],
+      "yaw": -3.0353277906987146,
+      "pitch": 0.2899035586908981,
+      "nativeImage": "screenshot330.png",
+      "image": "open-upper-stair-entry.jpg"
+    },
+    {
+      "label": "lower-flight-from-bottom",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        740,
+        -230,
+        130
+      ],
+      "yaw": 0.15499674192394097,
+      "pitch": -0.15316774229509217,
+      "nativeImage": "screenshot331.png",
+      "image": "lower-flight-from-bottom.jpg"
+    },
+    {
+      "label": "lower-flight-from-top",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        820,
+        240,
+        390
+      ],
+      "yaw": -3.0348569809406576,
+      "pitch": 0.7735364731057206,
+      "nativeImage": "screenshot332.png",
+      "image": "lower-flight-from-top.jpg"
+    },
+    {
+      "label": "lower-flight-side-and-underside",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        670,
+        30,
+        150
+      ],
+      "yaw": 1.5707963267948966,
+      "pitch": 0.24497866312686414,
+      "nativeImage": "screenshot333.png",
+      "image": "lower-flight-side-and-underside.jpg"
+    },
+    {
+      "label": "intermediate-landing",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        680,
+        260,
+        380
+      ],
+      "yaw": -1.6475682180646747,
+      "pitch": 0.604164846871007,
+      "nativeImage": "screenshot334.png",
+      "image": "intermediate-landing.jpg"
+    },
+    {
+      "label": "upper-flight-from-bottom",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        540,
+        370,
+        390
+      ],
+      "yaw": 3.117787627404723,
+      "pitch": 0.18816942731450373,
+      "nativeImage": "screenshot335.png",
+      "image": "upper-flight-from-bottom.jpg"
+    },
+    {
+      "label": "upper-flight-from-top",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        560,
+        -125,
+        650
+      ],
+      "yaw": -0.05449145624073119,
+      "pitch": 0.7754815468950433,
+      "nativeImage": "screenshot336.png",
+      "image": "upper-flight-from-top.jpg"
+    },
+    {
+      "label": "upper-flight-side-and-underside",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        640,
+        130,
+        380
+      ],
+      "yaw": -1.4659193880646628,
+      "pitch": 0.20638831448107636,
+      "nativeImage": "screenshot337.png",
+      "image": "upper-flight-side-and-underside.jpg"
+    },
+    {
+      "label": "lower-opening-and-landing",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        700,
+        180,
+        420
+      ],
+      "yaw": 1.5707963267948966,
+      "pitch": 1.0303768265243125,
+      "nativeImage": "screenshot338.png",
+      "image": "lower-opening-and-landing.jpg"
+    }
+  ],
+  "installedHashes": {
+    "optional/requiem_cities/Requiem_Cities.omwaddon": "253910fcb5f2928623e8d4bc6b0f1fc9bcddc3dc1c2b5f71f480befae41322c6",
+    "optional/requiem_cities/Requiem_Cities_RU.omwaddon": "1cb2523c9f27a3676df280d85ca898ca7a82ec29405548f9150ffb45d27c2e72",
+    "optional/requiem_cities/meshes/rqcity/balmora_lucky_hall_study.nif": "a20cc784869677626504662b94e4d7097a466ec4ec53476c180306224f6e924f",
+    "optional/requiem_cities/meshes/rqcity/balmora_lucky_guest_wing.nif": "ff04c4d7af4e683577f2606e6b360955b24853b2f146db701ee5bbe82849993a"
+  },
+  "sourceHashes": {
+    "tools/requiem_cities_lucky_study.py": "d84699b08717e93a7142cb07bfc6339ac8a31df4a1f3dfe63d55314f99087572",
+    "tools/data/requiem_cities_interiors.json": "d4e0bb0f9ff9dee031dba6490d563cee169ed56effb2fe5c01fe2b1955a57fd0",
+    "tools/test_requiem_cities.py": "b638e90ea60441117fee6f621bf285cdd26c4fb8deeb98c8186156896cc1e925",
+    "tools/test_lucky_guest_room.py": "f15498f315ef4c5099980646b4ba71c43c12182f5890c3ed0adb0ffe51c81fa3"
+  },
+  "runtimeConsumedHashes": {
+    "scripts/Requiem/bed_player.lua": "ec078037aea230b99282d8123bb307d4962a5576d194bbeaad8a026c376060f1",
+    "scripts/Requiem/bed_motion.lua": "f03d8cd21fce7a90610cb25f0f4b8c2c0706d8cd201439fd5b36ee821388eba0",
+    "scripts/Requiem/bed_approach.lua": "bb0003d163c4175420c5f2801918a491f431e57a719d6ecce05ebc7af3677224",
+    "scripts/Requiem/furniture_step.lua": "914b7f20eaba9d5a0be8a1b474e59a7ed724a5341bca96886c188b44ce9e3ded",
+    "scripts/Requiem/property_rest_rules.lua": "db7893e43edcbe3e63fb2a1e03951e125bee372944c8c8b0aec0eee24774e670"
+  },
+  "addonScope": {
+    "Requiem_Cities.omwaddon": [
+      "CELL: Balmora, Lucky Lockup",
+      "PGRD: Balmora, Lucky Lockup"
+    ],
+    "Requiem_Cities_RU.omwaddon": [
+      "header master size"
+    ]
+  },
+  "walkScope": "Two independent doorway starts, ordinary PLAYER movement and collision along prescribed door/room waypoints, no walking teleports or jump. At the reached aisle the unchanged PLAYER bed owner enters, lies down, rises through its movement-input handler and returns grounded. Then walk back outside. Native internal leaves held at their real fully-open pose in the unsaved review world; residents parked away. Existing rent flag granted in test world. Temporary PLAYER health initialized to100; UI Rest pause suppressed only in the private harness during admission. Native rental dialogue/expiry not certified.",
+  "pgrdScope": "Last PGRD-only update follows the guest-room door and removes the former edge through the new partition; CELL/NIF geometry unchanged from physical tests. Final source and native visual pass include it.",
+  "rejectedAttempts": [
+    "native-first-attempt.log",
+    "native-second-attempt.log",
+    "native-third-attempt.log",
+    "native-pathfinder-attempt.log"
+  ],
+  "knownIssues": [
+    "Remote navigator queries failed in isolated review; explicit physical collision walks pass. Automatic NPC navigation not certified.",
+    "Existing rear-wall chimney/timber intersection explicitly accepted"
+  ],
+  "untested": [
+    "Automatic NPC paths after PGRD update and simultaneous traffic",
+    "Native rental dialogue/expiry",
+    "Full-profile current save/load",
+    "Other player rigs/outfits"
+  ],
+  "openQuestions": [],
+  "recommendedNextStep": "User review in normal gameplay after full OpenMW restart"
+}

@@ -1,0 +1,122 @@
+{
+  "status": "PASS SCOPED OFFLINE DIRECTIONAL ASSET CONTRACT",
+  "clips": {
+    "back": {
+      "native_velocity": 186.7258997749403,
+      "cycle_seconds": 0.800000011920929,
+      "steady_yaw_roundtrip_max_native_units_or_matrix_error": 4.263256414560601e-14,
+      "wrong_yaw_negative_control_error": 0.0,
+      "leg_skin": {
+        "male": {
+          "poses": 241,
+          "exact_sat_poses": 169,
+          "min_x_gap": -2.4168538734418146,
+          "intersections": []
+        },
+        "female": {
+          "poses": 241,
+          "exact_sat_poses": 241,
+          "min_x_gap": -2.8258551130855594,
+          "intersections": []
+        }
+      },
+      "kf_sha256": "2255b1c6cdc8a4aec3f4ab9ed3a64d4dd99f78cf1956e36d5bb7af6925ef02e9"
+    },
+    "forwardLeft": {
+      "native_velocity": 214.0073718568501,
+      "cycle_seconds": 0.8333333134651184,
+      "steady_yaw_roundtrip_max_native_units_or_matrix_error": 0.0006470097647763851,
+      "wrong_yaw_negative_control_error": 0.7652573365350808,
+      "leg_skin": {
+        "male": {
+          "poses": 241,
+          "exact_sat_poses": 174,
+          "min_x_gap": -59.991998578870955,
+          "intersections": []
+        },
+        "female": {
+          "poses": 241,
+          "exact_sat_poses": 241,
+          "min_x_gap": -59.99192586925372,
+          "intersections": []
+        }
+      },
+      "kf_sha256": "4f50f8374681f1e66524385cdddc0382300414bfd73009b234d1a4f73d205ad1"
+    },
+    "forwardRight": {
+      "native_velocity": 214.01299121050278,
+      "cycle_seconds": 0.8333333134651184,
+      "steady_yaw_roundtrip_max_native_units_or_matrix_error": 0.0006428164206546683,
+      "wrong_yaw_negative_control_error": 0.765252279134522,
+      "leg_skin": {
+        "male": {
+          "poses": 241,
+          "exact_sat_poses": 174,
+          "min_x_gap": -59.991915548526734,
+          "intersections": []
+        },
+        "female": {
+          "poses": 241,
+          "exact_sat_poses": 241,
+          "min_x_gap": -59.991841899225086,
+          "intersections": []
+        }
+      },
+      "kf_sha256": "10ccb6ab3f3525ec88022f0fee49078d85fbd63b65330aa7ffccdfa952f770ca"
+    },
+    "backRight": {
+      "native_velocity": 179.9582861876295,
+      "cycle_seconds": 0.7333333492279053,
+      "steady_yaw_roundtrip_max_native_units_or_matrix_error": 0.0006103157063250819,
+      "wrong_yaw_negative_control_error": 0.7653316514565411,
+      "leg_skin": {
+        "male": {
+          "poses": 241,
+          "exact_sat_poses": 119,
+          "min_x_gap": -29.312147989302886,
+          "intersections": []
+        },
+        "female": {
+          "poses": 241,
+          "exact_sat_poses": 241,
+          "min_x_gap": -29.31542069893304,
+          "intersections": []
+        }
+      },
+      "kf_sha256": "745f426597140e9ea6f951ec31b5d1d6c9f615bf67f2d30265de6f5221874026"
+    },
+    "backLeft": {
+      "native_velocity": 179.9629798671963,
+      "cycle_seconds": 0.7333333492279053,
+      "steady_yaw_roundtrip_max_native_units_or_matrix_error": 0.0006109430392911008,
+      "wrong_yaw_negative_control_error": 0.7653315311798545,
+      "leg_skin": {
+        "male": {
+          "poses": 241,
+          "exact_sat_poses": 119,
+          "min_x_gap": -29.312093696691747,
+          "intersections": []
+        },
+        "female": {
+          "poses": 241,
+          "exact_sat_poses": 241,
+          "min_x_gap": -29.315365479980684,
+          "intersections": []
+        }
+      },
+      "kf_sha256": "29d137bb548a4b664fd5c34706fba62800575747789b104220ffd2483f3b36a1"
+    }
+  },
+  "preserved_hashes": {
+    "Animations/xbase_anim/zz_requiem_kimodo_run.kf": "cc4931d49616d89919dbfb557d361d0349db90cfe13188aa0cf278db8250e729",
+    "Animations/xbase_anim/zz_requiem_sprint.kf": "62c3f583dda76be6a77cb0d06c678d161f1b0e866586807b8cc41517e2aff796",
+    "Animations/xbase_anim/zz_requiem_running_jump.kf": "100fbf6adbaa844043165bdf5c88387856bd8e27b391fdc68bc8c58255b8b198",
+    "Requiem.omwscripts": "197a99fcc16c91954fc353ffa889426c15c6fbacace430f7c7f00649df854703"
+  },
+  "native_gameplay": "Separate native_validation/validation.json; this suite is offline only",
+  "limits": [
+    "Steady +/-45-degree native turn, unarmed stance for diagonals",
+    "Raw Robert body/leg skin; not full-head/equipment/terrain acceptance",
+    "Gameplay speeds remain existing; clock scales by actual speed/source velocity"
+  ]
+}

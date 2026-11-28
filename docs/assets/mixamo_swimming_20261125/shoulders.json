@@ -1,0 +1,153 @@
+{
+  "measurement": "Distance from the base of the neck to the midpoint of the two upper-arm joints, projected along the pelvis-to-neck axis. Positive is toward the head. Each mean uses 65 uniformly spaced native loop samples. Units are native game-model units.",
+  "rigs": {
+    "xbase_anim": {
+      "surface": {
+        "shoulderHeight": {
+          "walk": {
+            "beforeMean": 1.05,
+            "afterMean": -3.78,
+            "afterRange": [
+              -4.73,
+              -3.06
+            ]
+          },
+          "run": {
+            "beforeMean": 0.95,
+            "afterMean": -3.78,
+            "afterRange": [
+              -4.73,
+              -3.06
+            ]
+          }
+        },
+        "changedChannels": [
+          "Bip01 L Clavicle position",
+          "Bip01 L UpperArm rotation",
+          "Bip01 L Forearm rotation",
+          "Bip01 L Hand rotation",
+          "Bip01 R Clavicle position",
+          "Bip01 R UpperArm rotation",
+          "Bip01 R Forearm rotation",
+          "Bip01 R Hand rotation"
+        ],
+        "beforeSha256": "4268700af777a95317a6d2c7f3bd8fb2a7b39354ba4c603b08e9b6b888dc3d0b",
+        "afterSha256": "ee065e69768480cb265f5fe9e43382f6bc7f5ed9e7a5edb2541cc07cdd26d053"
+      },
+      "deep": {
+        "shoulderHeight": {
+          "walk": {
+            "beforeMean": 1.15,
+            "afterMean": -3.78,
+            "afterRange": [
+              -4.73,
+              -3.06
+            ]
+          },
+          "run": {
+            "beforeMean": 1.01,
+            "afterMean": -3.78,
+            "afterRange": [
+              -4.73,
+              -3.06
+            ]
+          }
+        },
+        "changedChannels": [
+          "Bip01 L Clavicle position",
+          "Bip01 R Clavicle position"
+        ],
+        "beforeSha256": "caf6c9ec375b2fc6dded60346572a15efcdbd792faa5b2240bee00ed2e2cd9cd",
+        "afterSha256": "3571228f32cdd56257f75756180c53e6e46fd9e6b6e48e7f151db0ce1ac75058"
+      }
+    },
+    "xbase_animkna": {
+      "surface": {
+        "shoulderHeight": {
+          "walk": {
+            "beforeMean": 1.9,
+            "afterMean": -3.86,
+            "afterRange": [
+              -4.83,
+              -3.12
+            ]
+          },
+          "run": {
+            "beforeMean": 1.9,
+            "afterMean": -3.86,
+            "afterRange": [
+              -4.83,
+              -3.12
+            ]
+          }
+        },
+        "changedChannels": [
+          "Bip01 L Clavicle position",
+          "Bip01 L UpperArm rotation",
+          "Bip01 L Forearm rotation",
+          "Bip01 L Hand rotation",
+          "Bip01 R Clavicle position",
+          "Bip01 R UpperArm rotation",
+          "Bip01 R Forearm rotation",
+          "Bip01 R Hand rotation"
+        ],
+        "beforeSha256": "765dd304e7330d83edfcb2ad1e5b7c98a7df329c60121d75993b4b470367fff9",
+        "afterSha256": "87c87fcbf480b48510a104ce5494de7ae1104d9c4566fc665f18e837392e78be"
+      },
+      "deep": {
+        "shoulderHeight": {
+          "walk": {
+            "beforeMean": 1.97,
+            "afterMean": -3.86,
+            "afterRange": [
+              -4.83,
+              -3.12
+            ]
+          },
+          "run": {
+            "beforeMean": 1.97,
+            "afterMean": -3.86,
+            "afterRange": [
+              -4.83,
+              -3.12
+            ]
+          }
+        },
+        "changedChannels": [
+          "Bip01 L Clavicle position",
+          "Bip01 R Clavicle position"
+        ],
+        "beforeSha256": "f61dcdcc2dcf34d79bd67ef6b21544953665beeef877abad3cce4437463e4ec0",
+        "afterSha256": "84d4e17da21a47c11bbc725e804fe6b70f69c09653a8db56b61ebf3d9e6f321b"
+      }
+    }
+  },
+  "inGame": {
+    "engine": "OpenMW 0.51.0, isolated Robert body profile, level pitch, same front three-quarter camera",
+    "observedFrames": {
+      "before-female": {
+        "requiemdeepswimwalkforward": 8,
+        "requiemdeepswimrunforward": 8,
+        "requiemsurfaceswimwalkforward": 8,
+        "requiemsurfaceswimrunforward": 8
+      },
+      "after-female": {
+        "requiemdeepswimwalkforward": 8,
+        "requiemdeepswimrunforward": 8,
+        "requiemsurfaceswimwalkforward": 8,
+        "requiemsurfaceswimrunforward": 8
+      },
+      "after-argonian": {
+        "requiemdeepswimwalkforward": 8,
+        "requiemdeepswimrunforward": 8,
+        "requiemsurfaceswimwalkforward": 8,
+        "requiemsurfaceswimrunforward": 8
+      }
+    },
+    "actors": {
+      "female": "female Dunmer",
+      "argonian": "male Argonian"
+    },
+    "comparison": "shoulders.jpg shows phase 1/8, ordinary speed at the surface and underwater"
+  }
+}

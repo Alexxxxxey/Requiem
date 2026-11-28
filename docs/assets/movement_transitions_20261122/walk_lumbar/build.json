@@ -1,0 +1,38 @@
+{
+  "status": "IMPLEMENTED / authoring receipt; verification is separate",
+  "reference_group": "requiemcrouchforward",
+  "reference_lean_min": 32.55557280666226,
+  "reference_lean_mean": 34.99522575153387,
+  "reference_lean_max": 37.0789874820146,
+  "reference_spine_curve_degrees": {
+    "Bip01 Spine": 4.067551831640407,
+    "Bip01 Spine1": 14.015854683017517,
+    "Bip01 Spine2": 17.39232696179893
+  },
+  "main_bank_sha256": "73e72fd4ec717a36b68ad03c90b2a4bdf58203b2a70d8e9ff7d2b7ea79c745be",
+  "derived_bank_sha256": "427ed4b1ec5d6711f8379915bfb54d37c72e3fea3f99f53e37c835ff37ba2295",
+  "sides": {
+    "right": {
+      "source_prefix": "requiemwalkturnright",
+      "seconds": 1.0,
+      "original_lean_min": -5.653386724187679,
+      "original_lean_mean": -4.090321092258612,
+      "original_lean_max": -2.97446574598491,
+      "new_lean_min": 34.953314163475696,
+      "new_lean_max": 34.99767637774928,
+      "leg_reach_clamps": 0,
+      "maximum_sole_lift": 0.08392493616893833
+    },
+    "left": {
+      "source_prefix": "requiemwalkturnleft",
+      "seconds": 1.0,
+      "original_lean_min": -5.65339317662625,
+      "original_lean_mean": -4.090323825289174,
+      "original_lean_max": -2.9745865423523665,
+      "new_lean_min": 34.9533170069671,
+      "new_lean_max": 34.997676388583365,
+      "leg_reach_clamps": 0,
+      "maximum_sole_lift": 0.08391265125933628
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "scope": "Private dry level and 448-unit platform, ordinary Robert, smooth movement, no production save. Test floor uses native zero air steering.",
+  "bank_sha256": "c6c345621e95c95a11a829880a51149e99489e803336f092a98260e38d927efe",
+  "bodies": {
+    "Female": {
+      "sprint_stop_release_forward": [
+        "requiemsprintstop",
+        "idle"
+      ],
+      "sprint_stop_release_sprint_first": [
+        "idle",
+        "requiemsprintstop",
+        "idle"
+      ],
+      "crouch_entry_keys": {
+        "side": [
+          "loop start"
+        ],
+        "backC": [
+          "loop start"
+        ]
+      },
+      "half_turn_direction": "right",
+      "continuous_full_turn_left_clip_count": 1,
+      "planted_speed": 69.1,
+      "outgoing_run_speed": 197.6,
+      "stationary_jump": [
+        "jump",
+        "rqlandsoft",
+        "idle"
+      ],
+      "moving_heavy_landing": [
+        "runforward",
+        "jump",
+        "rqlandhard",
+        "runforward"
+      ],
+      "stationary_heavy_landing": "rqlandhard",
+      "baseline_ground_sprint_speed": 399.5,
+      "baseline_air_speed_keys_released": 175.7
+    },
+    "Male": {
+      "sprint_stop_release_forward": [
+        "requiemsprintstop",
+        "idle"
+      ],
+      "sprint_stop_release_sprint_first": [
+        "idle",
+        "requiemsprintstop",
+        "idle"
+      ],
+      "crouch_entry_keys": {
+        "side": [
+          "loop start"
+        ],
+        "backC": [
+          "loop start"
+        ]
+      },
+      "half_turn_direction": "right",
+      "continuous_full_turn_left_clip_count": 1,
+      "planted_speed": 91.8,
+      "outgoing_run_speed": 220.1,
+      "stationary_jump": [
+        "jump",
+        "rqlandsoft",
+        "idle"
+      ],
+      "moving_heavy_landing": [
+        "runforward",
+        "jump",
+        "rqlandhard",
+        "runforward"
+      ],
+      "stationary_heavy_landing": "rqlandhard",
+      "baseline_ground_sprint_speed": 444.7,
+      "baseline_air_speed_keys_released": 195.5
+    }
+  }
+}

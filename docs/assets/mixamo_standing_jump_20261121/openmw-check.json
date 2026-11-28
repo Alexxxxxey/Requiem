@@ -1,0 +1,159 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "body": "Original Robert, mod GMSTs, sheathed humanoid player",
+  "cases": {
+    "male": {
+      "standing": {
+        "recovery": "rqlandsoft",
+        "seconds": 0.8,
+        "samples": 48,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "third"
+        ],
+        "resumed_travel": 374.98
+      },
+      "run": {
+        "group": "requiemjumpforward",
+        "phases": [
+          "rise",
+          "fall",
+          "land"
+        ],
+        "planted": false,
+        "resumed": "runforward"
+      },
+      "hard": {
+        "recovery": "rqlandhard",
+        "seconds": 1.936,
+        "samples": 116,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "third"
+        ],
+        "resumed_travel": 95.96
+      },
+      "fpStanding": {
+        "recovery": "rqlandsoft",
+        "seconds": 0.8,
+        "samples": 48,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "first"
+        ],
+        "resumed_travel": 401.99
+      },
+      "fpEdge": {
+        "recovery": "rqlandhard",
+        "seconds": 1.933,
+        "samples": 116,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "first"
+        ],
+        "resumed_travel": 123.12
+      },
+      "switchFromFirst": {
+        "recovery": "rqlandhard",
+        "seconds": 1.934,
+        "samples": 115,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "third",
+          "first"
+        ],
+        "resumed_travel": 97.1
+      },
+      "switchToFirst": {
+        "recovery": "rqlandhard",
+        "seconds": 1.934,
+        "samples": 114,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "third",
+          "first"
+        ],
+        "resumed_travel": 123.62
+      }
+    },
+    "female": {
+      "standing": {
+        "recovery": "rqlandsoft",
+        "seconds": 0.8,
+        "samples": 48,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "third"
+        ],
+        "resumed_travel": 374.11
+      },
+      "run": {
+        "group": "requiemjumpforward",
+        "phases": [
+          "rise",
+          "fall",
+          "land"
+        ],
+        "planted": false,
+        "resumed": "runforward"
+      },
+      "hard": {
+        "recovery": "rqlandhard",
+        "seconds": 1.933,
+        "samples": 116,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "third"
+        ],
+        "resumed_travel": 95.18
+      },
+      "fpStanding": {
+        "recovery": "rqlandsoft",
+        "seconds": 0.8,
+        "samples": 48,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "first"
+        ],
+        "resumed_travel": 402.06
+      },
+      "fpEdge": {
+        "recovery": "rqlandhard",
+        "seconds": 1.933,
+        "samples": 116,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "first"
+        ],
+        "resumed_travel": 123.16
+      },
+      "switchFromFirst": {
+        "recovery": "rqlandhard",
+        "seconds": 1.933,
+        "samples": 116,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "third",
+          "first"
+        ],
+        "resumed_travel": 95.29
+      },
+      "switchToFirst": {
+        "recovery": "rqlandhard",
+        "seconds": 1.939,
+        "samples": 116,
+        "max_horizontal_drift": 0,
+        "camera": [
+          "third",
+          "first"
+        ],
+        "resumed_travel": 123.98
+      }
+    }
+  },
+  "clips": {
+    "standing": "8f5a2e317c7fc040e3f7ef6cbabdbfb6e520387f32ed9e84c30e21c4411cf264",
+    "running": "1e528e208b89f8784a90c7c79f1e2783590619d46ecb0579d9a92caf77627a3c"
+  },
+  "limits": "Isolated level contact and 448-unit ledge. No normal-save terrain or beast bodies. Pause/save replay covered by Lua model."
+}

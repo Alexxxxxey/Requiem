@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-18",
+  "status": "IMPLEMENTED/installed; focused static/content and seven native views TESTED; detailed passage acceptance DEFERRED until user manual visual review",
+  "decisions": [
+    "Restore a large central table, all portable alchemy apparatus on it, calcinator on floor beside it.",
+    "Replace the solid cupboard and perimeter ingredient sacks with an open reagent cabinet.",
+    "Do detailed route/use/NPC-traffic checks last, after the user manually reviews the visual arrangement."
+  ],
+  "workbench": {
+    "ref": "0xde21",
+    "base": "rqcity_dining_table_04",
+    "size_xy": [
+      178.1,
+      90
+    ],
+    "position": [
+      -405,
+      -315
+    ],
+    "portable_apparatus": [
+      "0xde8a",
+      "0xde8b",
+      "0xde8c"
+    ],
+    "calcinator": "0xde89"
+  },
+  "storage": {
+    "cabinet": "0x3510 / furn_de_p_bookshelf_01",
+    "ingredient_jars": [
+      "0xde22",
+      "0xde23",
+      "0xde24",
+      "0xde25"
+    ],
+    "food_jar": "0xde14",
+    "preservation": "Each original placed container retains its identity/owner/lock metadata. Own CONT aliases alter only NAME/FNAM/MODL of the source bases, preserving NPCO/capacity/flags/scripts; RU/EN names checked.",
+    "specimens": [
+      "0xb34",
+      "0xb35",
+      "0xb36",
+      "0xb37"
+    ],
+    "source_ingredient_tray": "0xde2c plus 0xde2a/b/d/e/f",
+    "retired_own_wall_board": "0xb32",
+    "quest_basket": "0xde12 moved beside southeast stock, report0x5f5d7 follows with original parent-local offset",
+    "merchant_chests": "0x51115 / 0x51116; original stock, owners, locks and restocking entries retained; grouped in southeast with Sharn personal chest"
+  },
+  "bounded_diff": {
+    "moved": [
+      "0xde12",
+      "0xde14",
+      "0xde22",
+      "0xde23",
+      "0xde24",
+      "0xde25",
+      "0xde26",
+      "0xde27",
+      "0xde28",
+      "0xde29",
+      "0xde2a",
+      "0xde2b",
+      "0xde2d",
+      "0xde2e",
+      "0xde2f",
+      "0xde89",
+      "0xde8a",
+      "0xde8b",
+      "0xde8c",
+      "0xde21",
+      "0xde2c",
+      "0x51116",
+      "0x51115",
+      "0x5c5d4",
+      "0x5f5d7",
+      "0xb34",
+      "0xb35",
+      "0xb36",
+      "0xb37",
+      "0xb3c",
+      "0x3510",
+      "0x3511",
+      "0x3512",
+      "0x3513",
+      "0x3514",
+      "0x3515"
+    ],
+    "base_replacements": [
+      "0xde14",
+      "0xde22",
+      "0xde23",
+      "0xde24",
+      "0xde25",
+      "0xde21",
+      "0x3510"
+    ],
+    "removed_own_wall_board": "0xb32",
+    "added_placements": [],
+    "new_stock_bases": [
+      "rqcity_mages_reagent_jar",
+      "rqcity_mages_food_jar"
+    ],
+    "other_cells_architecture_npcs_pathgrids_unchanged": true,
+    "existing_reference_metadata_preserved_except_retired_empty_own_closet": true
+  },
+  "static": {
+    "mages": {
+      "live_refs": 450,
+      "furniture": 66,
+      "door_samples": 124,
+      "new_prop_contacts": 866
+    },
+    "fighters": {
+      "live_refs": 291,
+      "furniture": 66,
+      "door_samples": 62,
+      "new_prop_contacts": 298
+    },
+    "lucky": {
+      "live_refs": 309,
+      "furniture": 48,
+      "door_samples": 155,
+      "new_prop_contacts": 2221
+    }
+  },
+  "photos": 7,
+  "preliminary_walking": {
+    "final_development_counts": [
+      "24",
+      "1"
+    ],
+    "status": "Historical preliminary evidence, not final acceptance; further detailed checks explicitly stopped/deferred by user.",
+    "limitation": "Intermediate invalid under-stair waypoint is not a required fixture approach; no stair/architecture change was made. Do not repeat or broaden walking before manual review."
+  },
+  "unchanged": [
+    "all architecture/stairs",
+    "NPC posts and schedules",
+    "other city CELLs/pathgrids/records",
+    "existing apparatus bases/quality/weight/ownership",
+    "original ingredient/potion stock definitions",
+    "hidden-report parent-local offsets",
+    "external dependencies",
+    "gameplay balance/settings"
+  ],
+  "unverified": [
+    "user visual acceptance",
+    "final detailed circulation/use/NPC traffic after manual review",
+    "ordinary activation/theft/restocking/quests end to end",
+    "Suns Dusk basin interaction"
+  ],
+  "installed_sha256": {
+    "Requiem_Cities.omwaddon": "45a7d170d38d4a10df37c2bb3f56c467e6560b5a13227e220451a1e532787809",
+    "Requiem_Cities_RU.omwaddon": "444a5d6e51c1e1dfa41342ef72143698681b0120ccdbd79e6db18077fedba31a"
+  },
+  "commit": "Not created",
+  "save_compatibility": "No old-save migration; current world state remains native OpenMW-owned"
+}

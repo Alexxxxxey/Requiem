@@ -1,0 +1,188 @@
+{
+  "engine": "OpenMW 0.51, isolated profile with Robert bodies, native Swim upward correction and smooth transitions enabled",
+  "method": "At level pitch sample a stock mouth-seam vertex on the current surface animation clock, scale by race height and weight, and add the live player root relative to cell water. Count a rendering-ray match when the face intersects a horizontal ray within 3 world units of the reference vertex. Report all settled landmark samples, including ray misses. Drop the first 0.4 s after each body/arm-group change or pitch transition.",
+  "units": "OpenMW world units",
+  "actors": {
+    "male": {
+      "head": "b_n_dark elf_m_head_01",
+      "mouthMinByStroke": {
+        "runback": 5.32,
+        "runforward": 5.1,
+        "runleft": 5.36,
+        "runright": 5.39,
+        "walkback": 5.31,
+        "walkforward": 5.25,
+        "walkleft": 5.32,
+        "walkright": 5.32
+      },
+      "settledSamples": 170,
+      "rayMatches": 166,
+      "forwardDiveDepthChange": {
+        "fast_38degrees": 84.01,
+        "ordinary_16degrees": 9.27
+      },
+      "animation": {
+        "surface": {
+          "pairedBodyAndArmSamples": 321,
+          "maxClockDifferenceSeconds": 0.0,
+          "forwardSpeeds": [
+            "run",
+            "walk"
+          ]
+        },
+        "deep": {
+          "pairedBodyAndArmSamples": 86,
+          "maxClockDifferenceSeconds": 0.0,
+          "forwardSpeeds": [
+            "run",
+            "walk"
+          ]
+        }
+      }
+    },
+    "female": {
+      "head": "b_n_dark elf_f_head_08",
+      "mouthMinByStroke": {
+        "runback": 5.09,
+        "runforward": 4.86,
+        "runleft": 5.09,
+        "runright": 5.09,
+        "walkback": 5.09,
+        "walkforward": 4.89,
+        "walkleft": 5.14,
+        "walkright": 5.09
+      },
+      "settledSamples": 171,
+      "rayMatches": 166,
+      "forwardDiveDepthChange": {
+        "fast_38degrees": 83.15,
+        "ordinary_16degrees": 9.65
+      },
+      "animation": {
+        "surface": {
+          "pairedBodyAndArmSamples": 323,
+          "maxClockDifferenceSeconds": 0.0,
+          "forwardSpeeds": [
+            "run",
+            "walk"
+          ]
+        },
+        "deep": {
+          "pairedBodyAndArmSamples": 87,
+          "maxClockDifferenceSeconds": 0.0,
+          "forwardSpeeds": [
+            "run",
+            "walk"
+          ]
+        }
+      }
+    },
+    "argonian": {
+      "head": "b_n_argonian_m_head_03",
+      "mouthMinByStroke": {
+        "runback": 5.13,
+        "runforward": 4.48,
+        "runleft": 5.04,
+        "runright": 5.05,
+        "walkback": 4.99,
+        "walkforward": 4.55,
+        "walkleft": 5.06,
+        "walkright": 5.04
+      },
+      "settledSamples": 167,
+      "rayMatches": 163,
+      "forwardDiveDepthChange": {
+        "fast_38degrees": 86.76,
+        "ordinary_16degrees": 9.48
+      },
+      "animation": {
+        "surface": {
+          "pairedBodyAndArmSamples": 320,
+          "maxClockDifferenceSeconds": 0.0,
+          "forwardSpeeds": [
+            "run",
+            "walk"
+          ]
+        },
+        "deep": {
+          "pairedBodyAndArmSamples": 86,
+          "maxClockDifferenceSeconds": 0.0,
+          "forwardSpeeds": [
+            "run",
+            "walk"
+          ]
+        }
+      }
+    },
+    "khajiit": {
+      "head": "b_n_khajiit_f_head_01",
+      "mouthMinByStroke": {
+        "runback": 4.68,
+        "runforward": 4.57,
+        "runleft": 4.7,
+        "runright": 4.7,
+        "walkback": 4.7,
+        "walkforward": 4.63,
+        "walkleft": 4.68,
+        "walkright": 4.68
+      },
+      "settledSamples": 168,
+      "rayMatches": 168,
+      "forwardDiveDepthChange": {
+        "fast_38degrees": 85.55,
+        "ordinary_16degrees": 9.48
+      },
+      "animation": {
+        "surface": {
+          "pairedBodyAndArmSamples": 317,
+          "maxClockDifferenceSeconds": 0.0,
+          "forwardSpeeds": [
+            "run",
+            "walk"
+          ]
+        },
+        "deep": {
+          "pairedBodyAndArmSamples": 92,
+          "maxClockDifferenceSeconds": 0.0,
+          "forwardSpeeds": [
+            "run",
+            "walk"
+          ]
+        }
+      }
+    }
+  },
+  "verifiedTransitions": [
+    "native floating idle",
+    "resurface after a forward dive",
+    "first person and return to third person",
+    "swim out onto an inclined bank",
+    "exterior ocean surface and forward dive"
+  ],
+  "capture": {
+    "actor": "Female Dunmer, third person with Robert bodies",
+    "view": "Rear three-quarter before/after in the same exterior ocean with water shaders and refraction",
+    "phaseSamplesPerCondition": 16,
+    "speeds": [
+      "walk",
+      "run"
+    ],
+    "depths": [
+      "underwater",
+      "surface"
+    ],
+    "sideView": "Front three-quarter side-by-side comparison of the fitted deep and surface pose",
+    "cycleSecondsOnTestCharacter": {
+      "ordinary": 2.693,
+      "fast": 1.485
+    },
+    "surfaceCameraCondition": "Level character pitch throughout both recorded surface cycles"
+  },
+  "sourceSha256": "aa19bfe3acea0d6fa7754fdfac49cd2a0998934baac402e04eb76e51517966d4",
+  "assetSha256": {
+    "Animations/xbase_anim/requiem_deep_swim.kf": "caf6c9ec375b2fc6dded60346572a15efcdbd792faa5b2240bee00ed2e2cd9cd",
+    "Animations/xbase_anim/requiem_surface_swim.kf": "4268700af777a95317a6d2c7f3bd8fb2a7b39354ba4c603b08e9b6b888dc3d0b",
+    "Animations/xbase_animkna/requiem_deep_swim.kf": "f61dcdcc2dcf34d79bd67ef6b21544953665beeef877abad3cce4437463e4ec0",
+    "Animations/xbase_animkna/requiem_surface_swim.kf": "765dd304e7330d83edfcb2ad1e5b7c98a7df329c60121d75993b4b470367fff9"
+  }
+}

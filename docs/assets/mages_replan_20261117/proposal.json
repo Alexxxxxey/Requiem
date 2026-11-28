@@ -1,0 +1,138 @@
+{
+  "status": "DECIDED withdrawn; historical planning artifact only; never IMPLEMENTED in game",
+  "cell": "Balmora, Guild of Mages",
+  "baySize": 256,
+  "columns": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "floors": [
+    [
+      "LLHH",
+      "BBHs",
+      "BBHH"
+    ],
+    [
+      "DDHH",
+      "DDHs",
+      "RRHH"
+    ],
+    [
+      "BBTT",
+      "BBTs",
+      "UUTT"
+    ],
+    [
+      "IIHH",
+      "IIRs",
+      "IIRR"
+    ]
+  ],
+  "stairs": {
+    "bay": "D2",
+    "clockwiseYawDegrees": 90,
+    "lowerPortal": "D3",
+    "upperPortal": "D1",
+    "bypass": "D1-C1-C2-C3-D3"
+  },
+  "commonBerths": [
+    4,
+    0,
+    2,
+    0
+  ],
+  "doorEdges": [
+    [
+      [
+        "v",
+        2,
+        0
+      ],
+      [
+        "v",
+        2,
+        1
+      ]
+    ],
+    [
+      [
+        "v",
+        2,
+        1
+      ]
+    ],
+    [
+      [
+        "v",
+        2,
+        1
+      ]
+    ],
+    [
+      [
+        "v",
+        2,
+        0
+      ],
+      [
+        "h",
+        2,
+        1
+      ]
+    ]
+  ],
+  "openEdges": [
+    [
+      [
+        "h",
+        3,
+        2
+      ]
+    ],
+    [
+      [
+        "h",
+        3,
+        1
+      ],
+      [
+        "h",
+        3,
+        2
+      ],
+      [
+        "v",
+        2,
+        2
+      ]
+    ],
+    [
+      [
+        "h",
+        3,
+        1
+      ],
+      [
+        "h",
+        3,
+        2
+      ],
+      [
+        "v",
+        2,
+        2
+      ]
+    ],
+    [
+      [
+        "h",
+        3,
+        1
+      ]
+    ]
+  ],
+  "privateBerths": 1,
+  "withdrawnByUser": "2026-11-17: retain the current guild layout, stair assemblies and one common bedroom; improve individual rooms instead."
+}

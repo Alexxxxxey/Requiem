@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-20",
+  "status": "IMPLEMENTED / INSTALLED; TESTED static scope; UNTESTED native acceptance",
+  "goal": "Clear both wardrobe fronts, furnish Ranis empty wall with a bookcase, fix inherited library pots intersecting books",
+  "changes": {
+    "retainedPoseOnlyEdits": 11,
+    "ownedAdditions": 18,
+    "ownHangingOmitted": "0xb6e",
+    "newBaseRecords": 0,
+    "newBooks": 10,
+    "newUprightBooks": 6,
+    "blankNonmagicalParchments": 2,
+    "dormitoryWashTable": [
+      -550,
+      -349
+    ],
+    "ranisWashTable": [
+      297,
+      -140
+    ],
+    "ranisBookcase": [
+      310,
+      -325
+    ],
+    "bookcaseYaw": 90,
+    "nativePots": [
+      "0xde66",
+      "0xde67"
+    ]
+  },
+  "validation": {
+    "magesSourceMetadata": "PASS",
+    "contentRUEN": "PASS",
+    "allMagesFurnitureWallsFloorsDoorsSupports": "PASS",
+    "touchedLoosePropAndCabinetIntersections": "none",
+    "twoWardrobeFrontPrisms": "PASS,80 units deep; old positions fail",
+    "oldPotBookIntersectionControls": "PASS",
+    "closedBookRowsAndRoomFacing": "PASS",
+    "globesCradle": "PASS",
+    "bedDoorAndWorktables": "unchanged"
+  },
+  "installation": {
+    "scope": "Reviewed Mages CELL and RU master filesize only; preserve all other installed records. Concurrent Fighters source changes are not deployed by this task.",
+    "files": {
+      "Requiem_Cities.omwaddon": {
+        "stage": "d0ad60d407acd93be1f350e63214cbbfdaf165079561058de808f61a760f1d55",
+        "installed": "d0ad60d407acd93be1f350e63214cbbfdaf165079561058de808f61a760f1d55",
+        "match": true
+      },
+      "Requiem_Cities_RU.omwaddon": {
+        "stage": "e1ddcb91d8362cf3a755817b2752fda76ad624248f06920512bb2aede9d5f99e",
+        "installed": "e1ddcb91d8362cf3a755817b2752fda76ad624248f06920512bb2aede9d5f99e",
+        "match": true
+      },
+      "Requiem_Cities_RU.cel": {
+        "stage": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+        "installed": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+        "match": true
+      }
+    }
+  },
+  "source": {
+    "authoring": "tools/data/requiem_cities_interiors.json",
+    "magesHash": "ded8c30fe0fad306d96727909a2409768cdf3851927d1cea3e6e5b33919b6a3c"
+  },
+  "baselineHashes": {
+    "Requiem_Cities.omwaddon": "325eb4cd04ca990228c3dbe8cdcad76f4380cb4f0850d13490abaf38cee3223c",
+    "Requiem_Cities.omwscripts": "4d8ef76d00819a54dbd92b88f8f8da402127f2d8af1c61aa2617ae9332e7ce23",
+    "Requiem_Cities_RU.omwaddon": "ab05b087f75074a3bd6830cd7baa66f908dfcccf89f3d6aa63b9f75fc751abc4",
+    "requiem_cities_interiors.json": "e2cdbda3e473fbccc24797ac8c959e41abf93bb270bcc3af364a1b6483e748d3",
+    "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de"
+  },
+  "limits": [
+    "Native screenshots, wardrobe activation and revised wash-corner walking not tested: native window control unavailable",
+    "Earlier ordinary door-to-bed walk, relocated chair/bed use, full-profile PLAYER/save-load and simultaneous traffic checks remain pending",
+    "Static geometry does not certify native movement or activation",
+    "No architecture/stair changes; retained static stair invariants do not constitute new whole-stair native acceptance"
+  ],
+  "runtime": "Unchanged",
+  "balance": "Unchanged",
+  "dependencies": "Read-only",
+  "saveCompatibility": "No schema or legacy migration changes",
+  "commit": "None created",
+  "evidence": [
+    "scope.json",
+    "delta.json",
+    "static.json",
+    "arrangement.json",
+    "poses.json"
+  ]
+}

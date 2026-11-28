@@ -1,0 +1,57 @@
+{
+  "status": "IMPLEMENTED / INSTALLED TRIAL / TESTED WITHIN RECORDED SCOPE",
+  "assets": [
+    {
+      "file": "Animations/xbase_anim/requiem_stride_chairfront.kf",
+      "before_sha256": "abe868c6b5cac152b97542bdfade71b1a6a54fb5ceadd424c6b474303fb40077",
+      "after_sha256": "bae40fab1ba7d00b251df98e9ad007ec45329e1c4a5abd8e9373d7c2079f4291",
+      "before_bytes": 17103668,
+      "after_bytes": 34738916
+    },
+    {
+      "file": "Animations/xbase_anim/requiem_stride_chairleft.kf",
+      "before_sha256": "45800e881eafac915d8134d70aac9d4e8fe07a2927769f1caa7c42fa67a2706a",
+      "after_sha256": "64c16991a160871522afd1e5effd67d519621ab9833a6da4f005b4b0e6c640be",
+      "before_bytes": 17070368,
+      "after_bytes": 34705616
+    },
+    {
+      "file": "Animations/xbase_anim/requiem_stride_chairright.kf",
+      "before_sha256": "a8fb61641baef8403bb8735a64711c4da7c0794f9d495c0b55e1450834fee69c",
+      "after_sha256": "3ec3118b3bd0ec78278c63118bfda46535f5dbcc336b3c45364357c8cb57f20b",
+      "before_bytes": 17103668,
+      "after_bytes": 34738916
+    }
+  ],
+  "runtime_config": {
+    "finalStepSpeed": 64,
+    "chairApproachStartSeconds": 0.14,
+    "chairApproachStopSeconds": 0.22
+  },
+  "native_four_cycles": [
+    [
+      "1",
+      "PASS"
+    ],
+    [
+      "2",
+      "PASS"
+    ],
+    [
+      "3",
+      "PASS"
+    ],
+    [
+      "4",
+      "PASS"
+    ]
+  ],
+  "native_scope": "NPC ordinary male/female Robert, actual Eight Plates chair, two approach starts; admission chose left. CUA capture remained stale: full visual/player acceptance not established.",
+  "source_profile": "tools/animation_assets/furniture_study/chair_approach_v1.json",
+  "seat_bank_unchanged_sha256": "bfa983d801ee664b24dfc628929a3dc20875e7bcf58bdb8d5453c2d4cb2ba90c",
+  "plugin_sha256": "2a2d1b9f179306eeebf0cdcd5081f9f2f5b32ed061f51d4ce9fc189e3ef55eb9",
+  "furniture_step_sha256": "13d9433ae216d38bdb6592c42d3eda4e0c85b2961da0c68460620ad3f728a952",
+  "art_profile_sha256": "424c99515f8d7d721839bb47567ae82f97f0f047ba37f81aa6a5c92af6f9f37a",
+  "deterministic_rebuild": "PASS",
+  "niftest": "PASS all3"
+}

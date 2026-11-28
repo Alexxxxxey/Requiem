@@ -1,0 +1,125 @@
+{
+  "pots": {
+    "clearBookGaps": {
+      "0xde66": 6.7540353016353265,
+      "0xde67": 6.754058212513996
+    },
+    "baselineBookIntersections": [
+      [
+        "0xde66",
+        "0xde62"
+      ],
+      [
+        "0xde66",
+        "0xde63"
+      ],
+      [
+        "0xde66",
+        "0xde64"
+      ],
+      [
+        "0xde66",
+        "0xde65"
+      ],
+      [
+        "0xde67",
+        "0xde62"
+      ],
+      [
+        "0xde67",
+        "0xde63"
+      ],
+      [
+        "0xde67",
+        "0xde64"
+      ],
+      [
+        "0xde67",
+        "0xde65"
+      ]
+    ],
+    "correctedShelfIntersections": 0
+  },
+  "wardrobeFronts": [
+    {
+      "wardrobe": "0xde88",
+      "table": "0xb09",
+      "reservedMin": [
+        -514.0357,
+        -555,
+        9
+      ],
+      "reservedMax": [
+        -434.0357,
+        -405,
+        145
+      ],
+      "standing": [
+        -474,
+        -480
+      ],
+      "oldTableNegativeControl": "PASS",
+      "newFrontClear": true,
+      "nearbyMeshesChecked": 1
+    },
+    {
+      "wardrobe": "0xb69",
+      "table": "0xb6a",
+      "reservedMin": [
+        180,
+        -77.774,
+        265
+      ],
+      "reservedMax": [
+        326,
+        2.226,
+        394
+      ],
+      "standing": [
+        253,
+        -42
+      ],
+      "oldTableNegativeControl": "PASS",
+      "newFrontClear": true,
+      "nearbyMeshesChecked": 1
+    }
+  ],
+  "newBookcase": {
+    "books": 10,
+    "closedUprightBooks": 6,
+    "packing": [
+      {
+        "books": [
+          "0x35d1",
+          "0x35d2",
+          "0x35d3"
+        ],
+        "coverGaps": [
+          0.025002350803191575,
+          0.025001167180420225
+        ],
+        "side": "positiveY",
+        "sidePanelPenetration": false
+      },
+      {
+        "books": [
+          "0x35d6",
+          "0x35d7",
+          "0x35d8"
+        ],
+        "coverGaps": [
+          0.025003401279576565,
+          0.024988252643765918
+        ],
+        "side": "positiveY",
+        "sidePanelPenetration": false
+      }
+    ],
+    "allPropsSupported": "covered by focused refit audit",
+    "skillAndSpellBooks": 0,
+    "blankNonmagicalParchments": 2,
+    "loosePropIntersections": 0,
+    "cradleContacts": 5
+  },
+  "native": "UNTESTED; native window control unavailable"
+}

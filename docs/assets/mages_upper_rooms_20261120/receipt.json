@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-20",
+  "status": "IMPLEMENTED / INSTALLED / TESTED bounded scope",
+  "goal": "Refurnish Ranis quarters and the library, keeping existing architecture and quest data",
+  "changes": {
+    "retainedReferenceEdits": 69,
+    "poseOnly": 66,
+    "requestedVisualReplacements": {
+      "0x63c": "restore large furn_de_r_table_07",
+      "0xde1d": "empty container desk to plain furn_de_p_table_04",
+      "0xde53": "unarmed furn_de_p_chair_01 at retained native0.88 scale"
+    },
+    "newReferences": 17,
+    "ownOmissions": [
+      "0xb6f redundant wash shelf",
+      "0x649 duplicate library table"
+    ],
+    "retainedLibraryBooks": 41,
+    "closedUprightBooks": 17,
+    "blankNonmagicalParchments": 6
+  },
+  "native": {
+    "engine": "OpenMW0.51",
+    "admissions": 24,
+    "realSitRiseCycles": 6,
+    "groundedExits": 6,
+    "chairs": [
+      "Requiem_Cities.omwaddon:0x63d Ranis",
+      "Morrowind.esm:0xde53 library worktable",
+      "Morrowind.esm:0xde52 reading corner"
+    ],
+    "rigs": [
+      "standard",
+      "beast"
+    ],
+    "finalCameraViews": 9,
+    "finalSoapPhotoReviewed": true,
+    "ordinaryResidentsAtExistingPosts": true
+  },
+  "validation": {
+    "contentRUEN": "PASS",
+    "sourceMetadataAndOutsideRecords": "PASS",
+    "allFurnitureWallsFloorsDoorsSupports": "PASS",
+    "loosePropIntersections": "none",
+    "cradleRaisedLoweredControls": "PASS",
+    "pythonSyntax": "PASS",
+    "runtimeLua": "unchanged"
+  },
+  "installation": {
+    "activeAddon": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities.omwaddon",
+    "files": {
+      "Requiem_Cities.omwaddon": {
+        "stage": "d1efadfd085cab6e01942c3de67f2d916cefc79dddda9c3b468fbdacff97c60f",
+        "installed": "d1efadfd085cab6e01942c3de67f2d916cefc79dddda9c3b468fbdacff97c60f",
+        "match": true
+      },
+      "Requiem_Cities_RU.omwaddon": {
+        "stage": "28b290f77d5dd9e2a7b4e540a43327df744d5286011488191987225b9eb377f8",
+        "installed": "28b290f77d5dd9e2a7b4e540a43327df744d5286011488191987225b9eb377f8",
+        "match": true
+      },
+      "Requiem_Cities_RU.cel": {
+        "stage": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+        "installed": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+        "match": true
+      }
+    }
+  },
+  "limits": [
+    "Appearance acceptance by user pending",
+    "New bed placement not used natively in this pass",
+    "No full-profile PLAYER/save-load or simultaneous NPC traffic test",
+    "Exhaustive passage review deferred by user; no architecture/stair edits",
+    "Native snapshots use current installed body trial; resident appearances are outside this task"
+  ],
+  "saveCompatibility": "No legacy migration; existing current save/load systems unchanged",
+  "dependencies": "Read-only masters; no dependency edits",
+  "baselineHashes": {
+    "Requiem_Cities.omwaddon": "52ba1c47202dab24f7c1e7fb39bf249073b87db6c1f01b19091836eba2027ee8",
+    "Requiem_Cities_RU.omwaddon": "4469e111a5681c6dbd8f1ae39f8f0816eea8f285a7ca60b61b54ab09780cbb96",
+    "library.json": "c5d1f449ddc6654cb84e3900683996da9e8ae6cbf1dcebfca4262ca243244cae",
+    "requiem_cities_interiors.json": "d84806ccd0b911b3fc1f37f06e1bb3d6c7295039a41d7f66c0ff961b75c04096",
+    "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+    "room.json": "7c7a4b375f9c1d9a10ea15a03afc32f8f0ae4b4e8ad192294fc642d16f7376ce"
+  }
+}

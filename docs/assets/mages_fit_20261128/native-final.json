@@ -1,0 +1,25 @@
+{
+  "status": "TESTED bounded native stairs; final exterior/lane pending",
+  "stairs": {
+    "passed": 6,
+    "failed": 0,
+    "ordinaryMovement": true
+  },
+  "loadDoor": "Both activations passed after arrival-height fix; before final local parent-window closure",
+  "pending": [
+    "Final exterior and side photographs",
+    "Two-way shared-lane walk up to existing rear yard boundary"
+  ],
+  "reason": "Automatic permission review timed out twice; restricted GUI launch failed",
+  "artifacts": {
+    "optional/requiem_cities/Requiem_Cities.omwaddon": "c05bcc2dffbd079b40b6d55d49a2641f3ad42e0a91c453a006178989df0dd867",
+    "optional/requiem_cities/Requiem_Cities_RU.omwaddon": "8e40292857aba898d183abcb301de7cd8095577bdc257de3c47258721bd9882a",
+    "optional/requiem_cities/meshes/rqcity/balmora_mages_closed_wing.nif": "dede8361b251e7ef3e0554cc1781c2c0a881e73b51d3fb77b134ba11273e94e7",
+    "optional/requiem_cities/meshes/rqcity/balmora_fighters_mirrored.nif": "64517edeb223072ab7790c93829ba54508e9411cbb8498ea502e11d99993aec0"
+  },
+  "limitations": [
+    "Residents parked on another floor; native door activation with review-only unlocking, not lockpicking.",
+    "Filtered review profile; full furniture use, residents, save/reload and whole UI untested.",
+    "Initial lane extended past rear yard boundary; obsolete hall trace and desk-footprint endpoint rejected, not passes."
+  ]
+}

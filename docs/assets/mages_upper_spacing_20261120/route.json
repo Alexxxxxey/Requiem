@@ -1,0 +1,42 @@
+{
+  "status": "TESTED static only; native ordinary walking remains UNTESTED",
+  "door": "0x57e at native fully open +90deg",
+  "waypoints": [
+    [
+      -175.0,
+      -260.0
+    ],
+    [
+      -80.0,
+      -260.0
+    ],
+    [
+      115.0,
+      -275.0
+    ],
+    [
+      115.0,
+      -420.0
+    ],
+    [
+      82.0,
+      -455.0
+    ],
+    [
+      82.0,
+      -478.0
+    ]
+  ],
+  "floor": 261.0,
+  "bodyHeight": 133.0,
+  "corridorRadius": 30.0,
+  "samples": 261,
+  "perimeterFloorSamples": 3132,
+  "nearestObstacle": "0x603",
+  "minimumCentreClearance": 34.597356206846115,
+  "bedsideClearance": 32.72552578472855,
+  "limits": [
+    "Rendered/explicit collision triangle audit; not an in-engine PLAYER movement or door-activation test",
+    "Does not certify simultaneous NPC traffic or bed use"
+  ]
+}

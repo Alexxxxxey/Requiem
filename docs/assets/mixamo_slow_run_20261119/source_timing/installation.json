@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-19",
+  "status": "INSTALLED / OFFLINE TESTED / NATIVE TIMING AND ACCEPTANCE UNTESTED",
+  "user_decision": "Retain original Slow Run cadence and pose; reduce ordinary Player Run speed instead of widening the stride.",
+  "resource": "Animations/xbase_anim/zz_requiem_kimodo_run.kf",
+  "installed_sha256": "8560edd73bee98724b4fa2e5c4e9ed70acd83c89a186f980e00be8e30c55a859",
+  "previous_sha256": "0c9a9c3dd1939ba3f5ed2eece575cbb414d396bcb71e18fe6cedbba717c57817",
+  "previous_asset": "docs/assets/mixamo_slow_run_20261119/slow_run.kf",
+  "previous_profile": "previous_art.json",
+  "source_seconds": 0.7333333333333333,
+  "native_stride_units": 180.03522593169578,
+  "native_root_velocity": 245.50258081594882,
+  "previous_neutral_run": 370.5,
+  "neutral_run": 245.50258081594882,
+  "ordinary_run_multiplier_before": 2.85,
+  "ordinary_run_multiplier_after": 1.888481390891914,
+  "speed_change_percent": -33.73749505642407,
+  "previous_effective_neutral_loop": 0.4859250362528901,
+  "new_effective_neutral_loop": 0.7333333333333333,
+  "unchanged_pose_and_root_key_values": true,
+  "source_file_unchanged": true,
+  "profile_modified": false,
+  "resource_providers": [
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/Animations/xbase_anim/zz_requiem_kimodo_run.kf",
+      "sha256": "8560edd73bee98724b4fa2e5c4e9ed70acd83c89a186f980e00be8e30c55a859"
+    }
+  ],
+  "unchanged": [
+    "Walk",
+    "Sprint target",
+    "Dodge",
+    "flight",
+    "NPC/creature Speed rules",
+    "Fatigue costs",
+    "acceleration timings",
+    "save format",
+    "Requiem.omwscripts"
+  ],
+  "native_attempt": {
+    "status": "NOT LAUNCHED",
+    "reason": "CUA app control failed: unknown or expired node_repl continuation; no run log produced.",
+    "fixture": "/private/tmp/requiem-slow-run-timing-20261119"
+  },
+  "tests": {
+    "installed_determinism_source_pose_geometry": "PASS (241 original Robert skin poses, 184 triangle SAT checks)",
+    "niftest": "PASS",
+    "historical_v4_regression": "PASS",
+    "lua_syntax": "PASS balance_config.lua",
+    "lua_models": {
+      "status": "PASS",
+      "count": 5,
+      "suites": [
+        "test_movement_ramp.lua",
+        "test_backward_run.lua",
+        "test_levitation.lua",
+        "test_running_power_burst.lua",
+        "test_ordinary_run.lua"
+      ]
+    },
+    "python_syntax": "PASS builder/checker",
+    "offline_comparison": "90 frames / 3s, original Robert, same clock, six-phase sheet reviewed"
+  },
+  "restart_required": true,
+  "preview_note": "Previous clip uses engine-equivalent neutral playback; this is an offline illustration, not game footage or a native measurement."
+}

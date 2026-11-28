@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-19",
+  "commit": "No commit created; base 3c597cd",
+  "status": "IMPLEMENTED / installed trial; bounded static geometry and native review TESTED; user acceptance pending",
+  "goal": "Remove the consultation arch and try native-scale open stair assemblies in Balmora Mages Guild",
+  "delta": {
+    "Requiem_Cities.omwaddon": [
+      {
+        "cell": "Balmora, Guild of Mages",
+        "removed": [
+          "0x55e",
+          "0x55d",
+          "0x560"
+        ],
+        "added": [
+          "0x3590",
+          "0x3591",
+          "0x3592",
+          "0x3593",
+          "0x3594",
+          "0x3595"
+        ],
+        "changed": {
+          "0x540": "NAME only; pose, scale and metadata preserved",
+          "0x541": "NAME only; pose, scale and metadata preserved",
+          "0x542": "NAME only; pose, scale and metadata preserved"
+        },
+        "allOtherRefsUnchanged": true
+      }
+    ],
+    "Requiem_Cities_RU.omwaddon": [
+      "TES3 master filesize only"
+    ]
+  },
+  "stairs": {
+    "flights": 3,
+    "roofSamples": 726,
+    "portSamples": 336,
+    "walkingWidthSamples": 315,
+    "envelopeSamples": 2592,
+    "minimumHeadroom": 216.80028052454145,
+    "maximumVisibleCollisionStep": 16.00030583158926,
+    "missingRoofNegativeControl": "PASS",
+    "missingLowerFloorNegativeControl": "PASS"
+  },
+  "native": {
+    "engine": "OpenMW 0.51",
+    "profile": "isolated existing masters + reviewed EN/RU Cities + own test scripts",
+    "continuousPlayerWalkLegs": 6,
+    "noIntermediateTeleports": true,
+    "walking": "ordinary controls through bed_approach.step; normal collisions; no running, jumping or noclip",
+    "actorHalfExtents": [
+      29.27999496459961,
+      28.479997634887695,
+      66.5
+    ],
+    "roofRays": 150,
+    "roofFailures": 0,
+    "viewCount": 11,
+    "scope": "all three flights and four served levels; entry/exit, upper/lower/side views, floor openings, ceilings, corner posts and beam joins"
+  },
+  "preserved": [
+    "all retained source refs except three stair NAME fields",
+    "all furniture, NPC/quest/merchant data, pathgrids and exterior records",
+    "all corner posts and exterior/private-room walls",
+    "full native-scale stair bays, floor openings and original elevations"
+  ],
+  "externalDependenciesModified": false,
+  "installedMatchesReviewedStage": true,
+  "fixtureHistory": [
+    "Initial route blocked by Galbedir workshop desk on flat second floor; route corrected, no furniture moved.",
+    "Second route climbed to library but aimed into Masalinie desk; endpoint corrected, no furnishing moved.",
+    "Model-only stair swap left standalone hall partitions; remove own panels 0x55d/0x560 and repeat complete native chain.",
+    "Side-visibility probe crossed retained ceiling beams / native landing frame; discarded as not a valid full-opening criterion. Structural floor/roof/width/port checks retained; final side openings reviewed visually."
+  ],
+  "untested": [
+    "user acceptance of openness and appearance",
+    "simultaneous NPC traffic and other actor dimensions/rigs",
+    "ordinary full-profile reload/save and quest state",
+    "exhaustive furnishing use and wider furniture routes, deferred by user"
+  ],
+  "unrelatedKnownTestIssue": "Broad installed-source test still has five pre-existing Eight Plates tapestry XSCL expectations; those refs/data unchanged by this task.",
+  "sha256": {
+    "Requiem_Cities.omwaddon": "18e531f99c657dae549ed97bdd3ed95a1ced641792c4a79a652a29e14c9581d4",
+    "Requiem_Cities_RU.omwaddon": "1fef7e15c7a4b92cc1a2b88dac1d5f831b0d71d21ae8c72087cf274655cee282",
+    "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de"
+  },
+  "photoSha256": {
+    "basement-stair-upper.jpg": "3b05bc59ceb769f9f8e2dec545439322e4b0a2fd21f3bdde3e5612be7030c71a",
+    "wide-hall-opening.jpg": "6262997f89e5cad76fdd9257bbf53328f2e22b83b7e5190c56bc214bf8fd777c",
+    "upper-ceiling-joins.jpg": "e35d87ca80d3c3f974bbbff78ba5316ce2cd6e0e00f5a22a2c61d1d1d7c0d6a0",
+    "middle-stair-underside.jpg": "f89954853648acc0f2790aa3b0767730dd1a89bb8151866220236d9fdb3f36d8",
+    "rear-ceiling-joins.jpg": "f87f40744fb193844837086c988709d76a5d4b1c6efd7fad081feff204a3be5a",
+    "basement-stair-side.jpg": "1bdc3dddeb9f84a854061ba02aa9e44f989f085ffcfdeb9c8b879ded5b1d2db7",
+    "middle-opening-above.jpg": "99e18d73d168b54727103e937085445845e505b1b4ec808f221954d7a958e8c8",
+    "middle-stair-lower.jpg": "b92c8f9c851568c96959ecebe8e27947f13c0752aaeacba21fdce242e664faad",
+    "upper-stair-library.jpg": "395a0b0682c670461b7d7a24bb4a47c41eaed8473e2d5e316b5d802a49d9b65f",
+    "middle-stair-upper.jpg": "6df2f7e273a7803cb4a3d2429f7a10b587c5cac67ffef2201a6c9716861e8c72",
+    "upper-stair-lower.jpg": "d76c7e9d33799698302b735bde61db53c0a67ba62d9339f7d1b3d023636666fd"
+  },
+  "sourceSha256": {
+    "tools/requiem_cities_mages_guild.py": "aa57bfe6c5b3fc24e08685f46654c8218df0d41e75f7e818b068b1d6fb052838",
+    "tools/test_requiem_cities.py": "a3c9e3dd5f7105bb39e6f9cf29a293abf0a5b561c8ee4423ad9ca314c72be363",
+    "tools/test_cities_interior_refit.py": "6943e7b2e3224c5459411100e6b138872e601aa9f478aba4ffd8c4624601bb0b",
+    "tools/test_mages_open_stairs.py": "b4587842cfb2b8ecd00c4b081063d0c1ed1b7b6fa5655cdb014736771c34c135",
+    "tools/data/requiem_cities_interiors.json": "b2105d55bad7940e139dfae159f088cf43ea4d1082354ad7b6af62bb9a9c7d74"
+  },
+  "activeProfileAddonResolvedToReviewedInstall": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities.omwaddon"
+}

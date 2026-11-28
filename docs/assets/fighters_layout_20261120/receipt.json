@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-20",
+  "status": "IMPLEMENTED / INSTALLED / TESTED bounded scope",
+  "goal": "Original Fighters Guild tapestries and a drawing of every current room role",
+  "commit": "3c597cd; no task commit created",
+  "changes": {
+    "references": {
+      "0x904": "Pose: centre existing type06, free cloth/rope and mount rear wood bracket in timber",
+      "0x905": "Replace Hlaalu-pattern hanging with native type06, centred and mounted"
+    },
+    "originalMasterEvidence": "32 original guild tapestries, all furn_de_tapestry_06",
+    "smallCrests": "Two coat-of-arms plaques retained",
+    "roomsArchitectureNPCs": "Unchanged"
+  },
+  "plan": {
+    "png": "current_plan.png",
+    "svg": "current_plan.svg",
+    "data": "current_plan.json",
+    "generator": "tools/render_fighters_guild_plan.py",
+    "mainLevels": 4,
+    "mainRoomsIncludingCellar": 7,
+    "roomRoles": [
+      "Training hall",
+      "Street reception/issue, armoury stock and repair zones in one hall",
+      "Eydis office/bedroom",
+      "Mess",
+      "Shared bunk room, four berths",
+      "Hasphat bedroom/workroom with storage",
+      "Concealed cellar / Hasphat stock and locked chest"
+    ],
+    "basis": "Current FLOORS/OPEN/DOORS and selected actual mesh footprints, same orientation on all panels",
+    "limitations": "Simplified wall outline and selected furnishings, not a walking/AI certification"
+  },
+  "validation": {
+    "sourcePreservation": "PASS; only two Fighters reference edits; every other field/reference retained",
+    "contentRUEN": "PASS",
+    "furnitureRefit": "PASS mages/fighters/lucky against current shared source",
+    "focusedClothRopeMounts": "PASS; see focused.json",
+    "diagram": "PNG visually inspected; SVG parsed; Python compiled",
+    "native": "Two final tapestries visually inspected in OpenMW0.51 using an isolated unsaved profile; saved north view and view-switch log",
+    "nativeScope": "Tapestries only, no new traversal or NPC routine acceptance"
+  },
+  "installation": {
+    "activeDirectory": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities",
+    "stageAndInstalledHashesEqual": true,
+    "sha256": {
+      "Requiem_Cities.omwaddon": "72342bd4df51d69cb5055ebcc69c4e5c64ecff294f6dde8b864bdf5b636200db",
+      "Requiem_Cities_RU.omwaddon": "a5e050488f07a6b8114f525778b23c8981c5f98a3db8bc073018cabcf65cc12a",
+      "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de"
+    }
+  },
+  "balanceConfig": "Unchanged",
+  "saveCompatibility": "No migration or legacy path; retained native identities and current save behaviour",
+  "knownIssues": [
+    "User appearance acceptance pending",
+    "Complete NPC routines, ordinary sleeping/eating, traffic and quests remain UNTESTED",
+    "Concurrent Mages source edits preserved; not authored in this task"
+  ],
+  "noNewZip": true
+}

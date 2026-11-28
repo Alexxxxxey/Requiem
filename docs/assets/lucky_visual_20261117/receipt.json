@@ -1,0 +1,480 @@
+{
+  "date": "2026-11-17",
+  "baseCommit": "3c597cd",
+  "status": "IMPLEMENTED; scoped TESTED",
+  "goal": "Correct user screenshots221\u2013230 and furnish the second-floor public hall",
+  "installedSha256": {
+    "Requiem_Cities.omwaddon": "db669850db3f08264443e354b2ef5f164141eb02ed0ea455e577c1896a336f13",
+    "Requiem_Cities_RU.omwaddon": "4b7c28cc497381ff5e82e9c962c7bace6c5ca6d214bf7c98fb7b94500d9fcfe7",
+    "meshes/rqcity/balmora_lucky_guest_wing.nif": "ff04c4d7af4e683577f2606e6b360955b24853b2f146db701ee5bbe82849993a"
+  },
+  "staticGeometry": {
+    "live_refs": 296,
+    "furniture": 43,
+    "door_samples": 186,
+    "new_prop_contacts": 1976
+  },
+  "sharedGuildGeometry": {
+    "mages": {
+      "live_refs": 444,
+      "furniture": 64,
+      "door_samples": 124,
+      "new_prop_contacts": 252
+    },
+    "fighters": {
+      "live_refs": 291,
+      "furniture": 66,
+      "door_samples": 62,
+      "new_prop_contacts": 298
+    }
+  },
+  "sourceScope": "scope.json",
+  "nativeWalk": {
+    "lucky_floor_0": {
+      "pass_": 17,
+      "fail": 0
+    },
+    "lucky_floor_512": {
+      "pass_": 10,
+      "fail": 0
+    },
+    "lucky_floor_256": {
+      "pass_": 13,
+      "fail": 0
+    },
+    "lucky_stairs": {
+      "pass_": 5,
+      "fail": 0
+    }
+  },
+  "ordinaryWalkControls": true,
+  "agentHalfExtents": [
+    29.2799949646,
+    28.4799976349,
+    66.5
+  ],
+  "nativeWalkLimits": [
+    "Split-floor starts at physical landings; not one entrance-to-every-fixture tour",
+    "No jump or intermediate teleport within each case",
+    "Bystanders parked on another floor; doors held at real +90-degree open pose",
+    "Retained ground/third-floor results are from initial run; only second-floor furnishing moved afterward",
+    "Bench24B4 uses explicit clear front approach(270,355,257), rather than a side endpoint against the vaulted wall"
+  ],
+  "seatCycles": [
+    {
+      "plugin": "Requiem_Cities.omwaddon",
+      "ref": "0x2417",
+      "rig": 1,
+      "status": "PASS"
+    },
+    {
+      "plugin": "Requiem_Cities.omwaddon",
+      "ref": "0x2417",
+      "rig": 2,
+      "status": "PASS"
+    },
+    {
+      "plugin": "Requiem_Cities.omwaddon",
+      "ref": "0x2418",
+      "rig": 1,
+      "status": "PASS"
+    },
+    {
+      "plugin": "Requiem_Cities.omwaddon",
+      "ref": "0x2418",
+      "rig": 2,
+      "status": "PASS"
+    },
+    {
+      "plugin": "Requiem_Cities.omwaddon",
+      "ref": "0x3707",
+      "rig": 1,
+      "status": "PASS"
+    },
+    {
+      "plugin": "Requiem_Cities.omwaddon",
+      "ref": "0x3707",
+      "rig": 2,
+      "status": "PASS"
+    },
+    {
+      "plugin": "Requiem_Cities.omwaddon",
+      "ref": "0x3708",
+      "rig": 1,
+      "status": "PASS"
+    },
+    {
+      "plugin": "Requiem_Cities.omwaddon",
+      "ref": "0x3708",
+      "rig": 2,
+      "status": "PASS"
+    }
+  ],
+  "seatLimits": [
+    "Actual common NPC chair controller on standard and beast rigs, not PLAYER onFrame",
+    "Walking audited separately with real PLAYER"
+  ],
+  "views": [
+    {
+      "label": "upper-west-table",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        270,
+        230,
+        400
+      ],
+      "yaw": -1.9614033704925835,
+      "pitch": 0.45524098877931535,
+      "image": "upper-west-table.jpg",
+      "nativeScreenshot": "screenshot295.png"
+    },
+    {
+      "label": "upper-central-table",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        320,
+        -120,
+        405
+      ],
+      "yaw": -0.8818719385800352,
+      "pitch": 0.38795719740452217,
+      "image": "upper-central-table.jpg",
+      "nativeScreenshot": "screenshot296.png"
+    },
+    {
+      "label": "guest-wash-towel-removed",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        -360,
+        0,
+        390
+      ],
+      "yaw": 2.9533711482850227,
+      "pitch": 0.611846161745465,
+      "image": "guest-wash-towel-removed.jpg",
+      "nativeScreenshot": "screenshot271.png"
+    },
+    {
+      "label": "private-wash",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        720,
+        250,
+        650
+      ],
+      "yaw": 0.7157435896688801,
+      "pitch": 0.48340229454229044,
+      "image": "private-wash.jpg",
+      "nativeScreenshot": "screenshot272.png"
+    },
+    {
+      "label": "private-closed-table",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        650,
+        -210,
+        655
+      ],
+      "yaw": 1.2490457723982544,
+      "pitch": 0.4932633104325741,
+      "image": "private-closed-table.jpg",
+      "nativeScreenshot": "screenshot273.png"
+    },
+    {
+      "label": "hearth-facing-kitchen",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        500,
+        230,
+        145
+      ],
+      "yaw": -0.7288547264526309,
+      "pitch": 0.1324236245216919,
+      "image": "hearth-facing-kitchen.jpg",
+      "nativeScreenshot": "screenshot274.png"
+    },
+    {
+      "label": "closed-worktable",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        430,
+        90,
+        145
+      ],
+      "yaw": 0.4844779290370232,
+      "pitch": 0.6697018102422235,
+      "image": "closed-worktable.jpg",
+      "nativeScreenshot": "screenshot275.png"
+    },
+    {
+      "label": "closed-counter-end",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        620,
+        20,
+        140
+      ],
+      "yaw": -1.6064954394742206,
+      "pitch": 0.5188716084584735,
+      "image": "closed-counter-end.jpg",
+      "nativeScreenshot": "screenshot276.png"
+    },
+    {
+      "label": "stage-wall-hanging",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        0,
+        330,
+        155
+      ],
+      "yaw": -0.5317240672588056,
+      "pitch": 0.0759068939832129,
+      "image": "stage-wall-hanging.jpg",
+      "nativeScreenshot": "screenshot277.png"
+    },
+    {
+      "label": "ceiling-lamp",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        330,
+        -40,
+        195
+      ],
+      "yaw": -0.45983083364175814,
+      "pitch": -0.36668529288342133,
+      "image": "ceiling-lamp.jpg",
+      "nativeScreenshot": "screenshot278.png"
+    },
+    {
+      "label": "upper-panel-window",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        320,
+        310,
+        390
+      ],
+      "yaw": -0.3124915597345191,
+      "pitch": 0.18099178011657913,
+      "image": "upper-panel-window.jpg",
+      "nativeScreenshot": "screenshot279.png"
+    },
+    {
+      "label": "upper-east-window",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        800,
+        280,
+        390
+      ],
+      "yaw": 1.2140196718276823,
+      "pitch": 0.2581778401613827,
+      "image": "upper-east-window.jpg",
+      "nativeScreenshot": "screenshot280.png"
+    },
+    {
+      "label": "exterior-front",
+      "cell": "Balmora",
+      "pos": [
+        -22844.513671875,
+        -17882.169921875,
+        1332
+      ],
+      "yaw": -0.11487660541689913,
+      "pitch": 0.3312054697343266,
+      "image": "exterior-front.jpg",
+      "nativeScreenshot": "screenshot281.png"
+    },
+    {
+      "label": "exterior-east",
+      "cell": "Balmora",
+      "pos": [
+        -21844.513671875,
+        -16582.169921875,
+        1082
+      ],
+      "yaw": -1.0969449903001363,
+      "pitch": 0.3297427717199139,
+      "image": "exterior-east.jpg",
+      "nativeScreenshot": "screenshot282.png"
+    },
+    {
+      "label": "lower-flight-from-bottom",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        740,
+        -230,
+        130
+      ],
+      "yaw": 0.15499674192394097,
+      "pitch": -0.15316774229509217,
+      "image": "lower-flight-from-bottom.jpg",
+      "nativeScreenshot": "screenshot283.png"
+    },
+    {
+      "label": "lower-flight-from-top",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        820,
+        240,
+        390
+      ],
+      "yaw": -3.0348569809406576,
+      "pitch": 0.7735364731057206,
+      "image": "lower-flight-from-top.jpg",
+      "nativeScreenshot": "screenshot284.png"
+    },
+    {
+      "label": "lower-flight-side-and-underside",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        670,
+        30,
+        150
+      ],
+      "yaw": 1.5707963267948966,
+      "pitch": 0.24497866312686414,
+      "image": "lower-flight-side-and-underside.jpg",
+      "nativeScreenshot": "screenshot285.png"
+    },
+    {
+      "label": "intermediate-landing",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        680,
+        260,
+        380
+      ],
+      "yaw": -1.6475682180646747,
+      "pitch": 0.604164846871007,
+      "image": "intermediate-landing.jpg",
+      "nativeScreenshot": "screenshot286.png"
+    },
+    {
+      "label": "upper-flight-from-bottom",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        540,
+        370,
+        390
+      ],
+      "yaw": 3.117787627404723,
+      "pitch": 0.18816942731450373,
+      "image": "upper-flight-from-bottom.jpg",
+      "nativeScreenshot": "screenshot287.png"
+    },
+    {
+      "label": "upper-flight-from-top",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        560,
+        -125,
+        650
+      ],
+      "yaw": -0.05449145624073119,
+      "pitch": 0.7754815468950433,
+      "image": "upper-flight-from-top.jpg",
+      "nativeScreenshot": "screenshot288.png"
+    },
+    {
+      "label": "upper-flight-side-and-underside",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        640,
+        130,
+        380
+      ],
+      "yaw": -1.4659193880646628,
+      "pitch": 0.20638831448107636,
+      "image": "upper-flight-side-and-underside.jpg",
+      "nativeScreenshot": "screenshot289.png"
+    },
+    {
+      "label": "lower-opening-and-landing",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        700,
+        180,
+        420
+      ],
+      "yaw": 1.5707963267948966,
+      "pitch": 1.0303768265243125,
+      "image": "lower-opening-and-landing.jpg",
+      "nativeScreenshot": "screenshot290.png"
+    },
+    {
+      "label": "drinks-rack-supported-bottles",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        180,
+        260,
+        125
+      ],
+      "yaw": -0.7378150601204649,
+      "pitch": 0.23122460760567054,
+      "image": "drinks-rack-supported-bottles.jpg",
+      "nativeScreenshot": "screenshot291.png"
+    },
+    {
+      "label": "folded-cloth-on-worktable",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        400,
+        115,
+        140
+      ],
+      "yaw": 0.27829965900511133,
+      "pitch": 0.7935648219771416,
+      "image": "folded-cloth-on-worktable.jpg",
+      "nativeScreenshot": "screenshot292.png"
+    },
+    {
+      "label": "upstairs-overview",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        380,
+        -200,
+        440
+      ],
+      "yaw": -0.6998928697192437,
+      "pitch": 0.24649857897306576,
+      "image": "upstairs-overview.jpg",
+      "nativeScreenshot": "screenshot297.png"
+    }
+  ],
+  "earlierAttempts": [
+    "walk-initial.log",
+    "walk-second.log"
+  ],
+  "earlierDefects": "East/back table placements obstructed circulation and were rejected; final tables at(100,160) and(150,20) leave stair bypass clear. Rejected door-overlap candidate was not accepted.",
+  "unTested": [
+    "Normal NPC traffic and all-day routines",
+    "Rental expiry and bathing gameplay",
+    "Full gameplay profile/current-save replay",
+    "Renewed PLAYER animated sit/rise at moved chairs"
+  ],
+  "balanceChanged": false,
+  "saveCompatibility": "No legacy migration; private unsaved new-game review only",
+  "externalDependenciesModified": false,
+  "commitCreated": false,
+  "zipCreated": false,
+  "reviewSetupNotes": [
+    "Initial seat helper launch omitted CUSTOM registration; fixed in the private manifest only. Failed setup log preserved.",
+    "Seat review with exterior camera switches stopped after first four cycles; second pair was reviewed without leaving the interior.",
+    "Three clean public-hall views were recaptured without seat probes afterward."
+  ],
+  "importantFilesChanged": [
+    "/Users/aleksey/Code/Requiem/Requiem/tools/data/requiem_cities_interiors.json",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/requiem_cities_lucky_study.py",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/build_requiem_cities_lucky_exterior.py",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/test_cities_interior_refit.py",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/test_requiem_cities.py",
+    "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities.omwaddon",
+    "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities_RU.omwaddon",
+    "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/meshes/rqcity/balmora_lucky_guest_wing.nif",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/DESIGN/REQUIEM_CITIES.md",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/KNOWN_ISSUES.md",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/CHANGELOG_DEV.md",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/DEVELOPMENT.md"
+  ],
+  "nativeDoorsAndNpcReferencesUnchanged": true
+}

@@ -1,0 +1,344 @@
+{
+  "status": "PASS within stated Sneak-turn scope",
+  "date": "2026-11-22",
+  "engine": "OpenMW 0.51.0 f4bec41444",
+  "bodies": "ordinary Robert0.3 male and female, common_shirt_01/common_pants_01",
+  "actual_owner": "scripts.Requiem.movement with real crouch_walk_animation.lua",
+  "native": {
+    "Male": {
+      "completed": true,
+      "engine_errors": 0,
+      "mid_suite_recenter": 0,
+      "captured_frames": 38,
+      "actual_inventory_pause_count": 1,
+      "cases": {
+        "slow_rightFinish": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.020399999999999974,
+          "groups_observed": [
+            "requiemcrouchforward",
+            "requiemsneakwalkturnrightp2_36"
+          ]
+        },
+        "slow_leftFinish": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.020400000000000418,
+          "groups_observed": [
+            "requiemcrouchforward",
+            "requiemsneakwalkturnleft36"
+          ]
+        },
+        "slow_quarterFinish": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.018299999999999983,
+          "groups_observed": [
+            "requiemcrouchforward",
+            "requiemsneakwalkturnrightp2_18"
+          ]
+        },
+        "slow_recover": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.02039999999999953,
+          "groups_observed": [
+            "requiemcrouchforward"
+          ]
+        },
+        "slow_directionSide": {
+          "last_group": "requiemcrouchleftforward",
+          "last_clock_delta": 0.018200000000000216,
+          "groups_observed": [
+            "requiemcrouchleftforward"
+          ]
+        },
+        "slow_toggleGait": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.01589999999999847,
+          "groups_observed": [
+            "requiemcrouchrunforward"
+          ]
+        },
+        "slow_resume": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.020399999999999974,
+          "groups_observed": [
+            "requiemcrouchforward"
+          ]
+        },
+        "slow_rest": {
+          "last_group": "requiemcrouchidle",
+          "last_clock_delta": 0.023299999999999987,
+          "groups_observed": [
+            "requiemcrouchidle"
+          ]
+        },
+        "fast_rightFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.01980000000000004,
+          "groups_observed": [
+            "requiemcrouchrunforward",
+            "requiemsneakrunturnrightp3_36"
+          ]
+        },
+        "fast_leftFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.01980000000000004,
+          "groups_observed": [
+            "requiemcrouchrunforward",
+            "requiemsneakrunturnleftp2_36"
+          ]
+        },
+        "fast_quarterFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.019700000000000273,
+          "groups_observed": [
+            "requiemcrouchrunforward",
+            "requiemsneakrunturnrightp1_18"
+          ]
+        },
+        "fast_recover": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.01980000000000004,
+          "groups_observed": [
+            "requiemcrouchrunforward"
+          ]
+        },
+        "fast_directionSide": {
+          "last_group": "requiemcrouchrunleftforward",
+          "last_clock_delta": 0.01770000000000138,
+          "groups_observed": [
+            "requiemcrouchrunleftforward"
+          ]
+        },
+        "fast_toggleGait": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.015900000000000247,
+          "groups_observed": [
+            "requiemcrouchforward"
+          ]
+        },
+        "fast_resume": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.019700000000000273,
+          "groups_observed": [
+            "requiemcrouchrunforward",
+            "requiemsneakrunturnleftp2_36"
+          ]
+        },
+        "fast_rest": {
+          "last_group": "requiemcrouchidle",
+          "last_clock_delta": 0.023399999999999976,
+          "groups_observed": [
+            "idlesneak",
+            "requiemcrouchidle"
+          ]
+        }
+      }
+    },
+    "Female": {
+      "completed": true,
+      "engine_errors": 0,
+      "mid_suite_recenter": 0,
+      "captured_frames": 38,
+      "actual_inventory_pause_count": 1,
+      "cases": {
+        "slow_rightFinish": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.020399999999999974,
+          "groups_observed": [
+            "requiemcrouchforward",
+            "requiemsneakwalkturnrightp2_36"
+          ]
+        },
+        "slow_leftFinish": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.020400000000000418,
+          "groups_observed": [
+            "requiemcrouchforward",
+            "requiemsneakwalkturnleft35"
+          ]
+        },
+        "slow_quarterFinish": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.020400000000000418,
+          "groups_observed": [
+            "requiemcrouchforward",
+            "requiemsneakwalkturnrightp2_18"
+          ]
+        },
+        "slow_recover": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.02039999999999953,
+          "groups_observed": [
+            "requiemcrouchforward"
+          ]
+        },
+        "slow_directionSide": {
+          "last_group": "requiemcrouchleftforward",
+          "last_clock_delta": 0.01810000000000045,
+          "groups_observed": [
+            "requiemcrouchleftforward"
+          ]
+        },
+        "slow_toggleGait": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.015499999999999403,
+          "groups_observed": [
+            "requiemcrouchrunforward"
+          ]
+        },
+        "slow_resume": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.01770000000000005,
+          "groups_observed": [
+            "requiemcrouchforward"
+          ]
+        },
+        "slow_rest": {
+          "last_group": "requiemcrouchidle",
+          "last_clock_delta": 0.023299999999999987,
+          "groups_observed": [
+            "requiemcrouchidle"
+          ]
+        },
+        "fast_rightFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.019700000000000273,
+          "groups_observed": [
+            "requiemcrouchrunforward",
+            "requiemsneakrunturnrightp3_36"
+          ]
+        },
+        "fast_leftFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.019700000000000273,
+          "groups_observed": [
+            "requiemcrouchrunforward",
+            "requiemsneakrunturnleftp2_36"
+          ]
+        },
+        "fast_quarterFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.01980000000000004,
+          "groups_observed": [
+            "requiemcrouchrunforward",
+            "requiemsneakrunturnrightp1_18"
+          ]
+        },
+        "fast_recover": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.01980000000000004,
+          "groups_observed": [
+            "requiemcrouchrunforward"
+          ]
+        },
+        "fast_directionSide": {
+          "last_group": "requiemcrouchrunleftforward",
+          "last_clock_delta": 0.01810000000000045,
+          "groups_observed": [
+            "requiemcrouchrunleftforward"
+          ]
+        },
+        "fast_toggleGait": {
+          "last_group": "requiemcrouchforward",
+          "last_clock_delta": 0.016599999999999504,
+          "groups_observed": [
+            "requiemcrouchforward"
+          ]
+        },
+        "fast_resume": {
+          "last_group": "requiemcrouchrunforward",
+          "last_clock_delta": 0.01969999999999672,
+          "groups_observed": [
+            "requiemcrouchrunforward",
+            "requiemsneakrunturnleftp2_36"
+          ]
+        },
+        "fast_rest": {
+          "last_group": "requiemcrouchidle",
+          "last_clock_delta": 0.023399999999999976,
+          "groups_observed": [
+            "requiemcrouchidle"
+          ]
+        }
+      }
+    }
+  },
+  "native_scope": [
+    "left/right full turn, slow/fast forward Sneak",
+    "quarter (90 degree) turn and gait return",
+    "sixteen alternating 90 degree yaw samples and live return",
+    "side-input interruption",
+    "slow/fast gait toggle",
+    "actual inventory pause during slow turn and advancing owned gait on return",
+    "fast nominal resume stage is a live-turn completion; no second inventory pause was injected"
+  ],
+  "offline": {
+    "phase_variants": 16,
+    "body_variant_cases": 32,
+    "preserved_previous_groups": 420,
+    "maximum_boundary_mean_joint_gap": 0.020049960042637805,
+    "maximum_planted_ankle_xy_drift": 0.07728792024439407,
+    "minimum_upper_arm_motion_degrees": 8.414524647151184,
+    "negative_control": {
+      "sneakWalking": {
+        "nearest_in_place_gait_mean_joint_gap": 8.160681979813951,
+        "upper_arm_motion_degrees": 9.019788135021427e-15
+      },
+      "sneakRunning": {
+        "nearest_in_place_gait_mean_joint_gap": 11.43074638090245,
+        "upper_arm_motion_degrees": 4.70554914287887e-15
+      }
+    }
+  },
+  "runtime_models": "PASS source-turn selection, carried recovery clock, outgoing blend pose, pause recovery, previous six-mode interruptions/rearm and Sprint handoff; Sprint, idle, backward/directional Run and movement-ramp consumers pass",
+  "parser": "niftest -q PASS",
+  "speed_config": {
+    "sneakWalking": {
+      "entrySeconds": 0.12,
+      "plantScale": 0.5,
+      "plantSeconds": 0.22,
+      "recoverSeconds": 0.9
+    },
+    "sneakRunning": {
+      "entrySeconds": 0.08,
+      "plantScale": 0.65,
+      "plantSeconds": 0.14,
+      "recoverSeconds": 0.62
+    }
+  },
+  "sha256": {
+    "scripts/Requiem/crouch_walk_animation.lua": "f045b5655067a8d66dc29eac4b3a23ca245e618ea747b9ad6d60521259deb13d",
+    "scripts/Requiem/source_turn_data.lua": "032a7556e0ef5a01fec27348f6197fe12153fe9e6ef0cd648636fd8a9c18fd5d",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "c25ae66cba2e56fe6fcfbb90ba2d18668fa5114e581836947ac87ea686cc5b04",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.yaml": "118b2fd8b4d6b36de1e0b3fea71104a72359d088e804a88e60fa0b91af58d1a9",
+    "tools/animation_assets/full_turns.json": "6239d0b7744091032d466a9cac0a4938e681ee149ad1c3f23ef3c45229471d70",
+    "tools/build_crouch_walk.py": "d9645dd7a2b2e3a43b4594e2811e10cb6e3e3329c18848eb5c31e33795de17ce",
+    "tools/build_movement_transitions.py": "d066475a12132e8a398bc08326b68252ef9bd10edd20fe8be8d955458ee96a11",
+    "tools/test_source_turn.lua": "6f1a31bb245a6f8c5c406e7925a692b23ad253823223e460aa8a9e1cee297e3c",
+    "tools/test_source_turn.py": "7ebb1c6d817dac877fe448b941d65354b2aceda51bd0def4aeb945b3de4afdbe",
+    "tools/test_sneak_moving_turns.py": "8aac58424cddea348cb42223345e967957abb5f831f52467fd042021b311c746",
+    "tools/animation_test_support.py": "73d31165688255be5a29a3b3d10b969bdc433af6bd49745dfa4c069604630f5f"
+  },
+  "hash_scope_note": "Owner, bank, metadata and authoring/test files retained these bytes through final native runs. balance_config.lua and movement.lua were edited by concurrent Jump work; this receipt records only the unchanged sourceTurn subset. No whole-file native-tested hash is claimed for those shared files.",
+  "adjacent_failure": {
+    "test": "tools/test_running_jump_animation.lua",
+    "line": 156,
+    "status": "FAIL at final recheck",
+    "scope": "Jump/movement/config files were being changed concurrently outside this task; Jump code was not edited here. Scoped Sneak tests remain PASS."
+  },
+  "untested": [
+    "normal terrain and slopes",
+    "user visual acceptance in ordinary gameplay",
+    "footstep audio (native fixture sound=false)",
+    "native current-save replay",
+    "native fast-turn inventory pause (covered by Lua model)"
+  ],
+  "capture_note": "Native F12 stills at approximately 10 Hz, cropped/paired male left and female right. Timing follows actual capture timestamps, with a 350ms hold at loop end; these GIFs are not full-framerate video. Contact checks are offline actual-KF FK/skin, not native bone readback.",
+  "unchanged": [
+    "normal profile/saves",
+    "third-party files",
+    "previous 420 clip poses/timings",
+    "top locomotion speeds, stamina/detection",
+    "save schema, registration and localization"
+  ]
+}

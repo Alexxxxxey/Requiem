@@ -1,0 +1,360 @@
+{
+  "status": "TESTED geometry only",
+  "floorSamples": 2978,
+  "architectureVertices": 21340,
+  "outside": 0,
+  "aboveRoof": 0,
+  "entryRenderCollisionChecks": 18,
+  "streetNodes": 241,
+  "streetEdgeSamples": 7057,
+  "neighbourCrossingPairs": 0,
+  "minimumAlleyWidth": 105.7350576156714,
+  "minimumStandingAlleyWidth": 105.7350576156714,
+  "stairs": {
+    "flights": 3,
+    "roofSamples": 726,
+    "portSamples": 336,
+    "walkingWidthSamples": 315,
+    "envelopeSamples": 2592,
+    "minimumHeadroom": 217.25502167683743,
+    "maximumVisibleCollisionStep": 16.000319183037675,
+    "railSamples": 36,
+    "oldTallPanelNegativeControl": "PASS",
+    "missingRoofNegativeControl": "PASS",
+    "missingLowerFloorNegativeControl": "PASS"
+  },
+  "fightersEnvelope": "PASS",
+  "nativeWalking": "separate evidence",
+  "selectedPlugin": {
+    "path": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities.omwaddon",
+    "sha256": "c05bcc2dffbd079b40b6d55d49a2641f3ad42e0a91c453a006178989df0dd867"
+  },
+  "sourceConfig": {
+    "path": "/Users/aleksey/Library/Preferences/openmw/openmw.cfg",
+    "sha256": "e6878b336ca15b81b59947cf7625e640602b6a99a7cad76b0a7467b49eafc220"
+  },
+  "content": [
+    {
+      "file": "Morrowind.esm",
+      "sha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad"
+    },
+    {
+      "file": "Tribunal.esm",
+      "sha256": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630"
+    },
+    {
+      "file": "Bloodmoon.esm",
+      "sha256": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997"
+    },
+    {
+      "file": "Tamriel_Data.esm",
+      "sha256": "e94ca3a5c62e0228ac3782e813cae58c4e10da2e9e8b7611e0a8f5ff9a98d06f"
+    },
+    {
+      "file": "OAAB_Data.esm",
+      "sha256": "b7e87201c2683415cafc3a23462acd32dd6c9b276b91da2813a6f17ef0412e5f"
+    },
+    {
+      "file": "Requiem_RU.omwaddon",
+      "sha256": "a8f48b2140b6dd34d8d8f68d4e9aa0fb58b0bcbde9454dc080d51f80adaf6f83"
+    },
+    {
+      "file": "Sun's Dusk.omwaddon",
+      "sha256": "51b0f86746d62b95074277f56da5acb9a7e9fcb5dd8471375834fcb83594772f"
+    },
+    {
+      "file": "Robert's Bodies.ESP",
+      "sha256": "4da67fbf69a213825db905fe851012c3b8481ac823812fdd6e6d5bd94d0d8308"
+    },
+    {
+      "file": "Requiem.omwaddon",
+      "sha256": "ae30e4978878664982f6e9f39cfce9c6f3b0e117bd4b2b4f2ba858df6c6306f2"
+    },
+    {
+      "file": "Requiem_Reqtificator.omwaddon",
+      "sha256": "992f56dfad4aa63be9ea05cf9e6fd449581c64ae78202ac4037b888c413b97f9"
+    },
+    {
+      "file": "Requiem_Cities.omwaddon",
+      "sha256": "c05bcc2dffbd079b40b6d55d49a2641f3ad42e0a91c453a006178989df0dd867"
+    },
+    {
+      "file": "RequiemBretonV4Preview.omwaddon",
+      "sha256": "f924aff650c3c443537edbf9871a8bb96fd9d70b24fe3355ecfed6f8a6f0e734"
+    },
+    {
+      "file": "RequiemVisuals.omwaddon",
+      "sha256": "9b4611c7684082956280f636daa07735b4bb40f4c0c2ccf8bbd73bc3dd8f7733"
+    }
+  ],
+  "assets": {
+    "meshes/d/hlaalu_loaddoor_ 02.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\d\\hlaalu_loaddoor_ 02.nif",
+      "sha256": "7aa660b2c3e4614ceb9eade766dc7ff758ebe842d9973ccc8068e97f8571fc2c"
+    },
+    "meshes/i/in_hlaalu_loaddoor_01.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\i\\in_hlaalu_loaddoor_01.nif",
+      "sha256": "5e633244dc49092a9fc95b9c7cad6e3850d0fac9af1eed33d2a037a5433560b2"
+    },
+    "meshes/x/ex_hlaalu_b_07.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_07.nif",
+      "sha256": "15eb07a8d430b9e3ca7a53e9ac836637c4eca4bd9b6d0430cb0681e1b5f25f24"
+    },
+    "meshes/x/ex_hlaalu_b_20.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_20.nif",
+      "sha256": "d089c548f05197fec02d7550d020b1fe1cff1116066c2f7a53f469d65321c18c"
+    },
+    "meshes/rqcity/balmora_fighters_mirrored.nif": {
+      "source": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/meshes/rqcity/balmora_fighters_mirrored.nif",
+      "sha256": "64517edeb223072ab7790c93829ba54508e9411cbb8498ea502e11d99993aec0"
+    },
+    "meshes/x/ex_hlaalu_b_27.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_27.nif",
+      "sha256": "f7cdc0894b8ab15ebf34b57f8bb0b3cce93e8640f772aa1732a4de17bb9a3063"
+    },
+    "meshes/x/ex_hlaalu_b_14.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_14.nif",
+      "sha256": "fb2e3a5de72f0b1291db54a963225f088410f5b315240e516290470fc930649d"
+    },
+    "meshes/rqcity/balmora_mages_closed_wing.nif": {
+      "source": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/meshes/rqcity/balmora_mages_closed_wing.nif",
+      "sha256": "dede8361b251e7ef3e0554cc1781c2c0a881e73b51d3fb77b134ba11273e94e7"
+    },
+    "meshes/x/ex_hlaalu_b_22.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_22.nif",
+      "sha256": "c12f76e4a08e7d6027da7fd82a4355da51694c0997cc08a718a5ae0d38c5e18c"
+    },
+    "meshes/x/ex_hlaalu_b_05.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_05.nif",
+      "sha256": "4ff053fe88be9e086fb4939dd30b64d10285ab42115d3d472733fb3e689659ba"
+    },
+    "meshes/x/ex_hlaalu_b_28.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_28.nif",
+      "sha256": "cef90b6c88fda6f26b65a6f0380843aba8b57afecde6e8cf5df31c6271501b5b"
+    },
+    "meshes/x/ex_hlaalu_b_15.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_15.nif",
+      "sha256": "34c7521eee6a3fde1d5b5c5410ff14774fa129222fec3d7c1bbf56b7f2bca518"
+    },
+    "meshes/x/ex_hlaalu_b_17.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_17.nif",
+      "sha256": "6084fe2b9a39432a241a110543e4006d51077303d926acf09534d456afeb352b"
+    },
+    "meshes/rqcity/balmora_eight_plates.nif": {
+      "source": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/meshes/rqcity/balmora_eight_plates.nif",
+      "sha256": "1c1670813d78d4ed550c7127e663f50cf9c35521d97c35ae05a69a2e6e8931d7"
+    },
+    "meshes/x/ex_hlaalu_b_04.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_04.nif",
+      "sha256": "ffde1cd23f680cb819a1bb49cfc9be1070f64840ab3bc289d5ebf61980abfbc1"
+    },
+    "meshes/i/in_hlaalu_doorjamb_load.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\i\\in_hlaalu_doorjamb_load.nif",
+      "sha256": "1cfe5427cb653b8b9a59d12a63d48f4cdc00f71c21c321b32dc7d5562828e66c"
+    },
+    "meshes/i/in_hlaalu_room_corner.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\i\\in_hlaalu_room_corner.nif",
+      "sha256": "1944e69fdfc125d1ccfc11a18765653eaa76bdd51f881bdd45cb7d6b894912ce"
+    },
+    "meshes/i/in_hlaalu_room_side.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\i\\in_hlaalu_room_side.nif",
+      "sha256": "9a347f87f16c9d00c809464603787225140dc927d3d8a2d6905d7b44b1b1c5b6"
+    },
+    "meshes/i/in_hlaalu_room_center.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\i\\in_hlaalu_room_center.nif",
+      "sha256": "205c9319445835c834180920dfa497c677b1be52de500c87eaff169b2eaca55b"
+    },
+    "meshes/i/in_hlaalu_room_door1.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\i\\in_hlaalu_room_door1.nif",
+      "sha256": "a3b420c05ed90bfbbd0d31e8b1bfdba41e30d779379e56e3d4a2d5e3ccb7a9ff"
+    },
+    "meshes/rqcity/rqcity_mages_bay_side.nif": {
+      "source": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/meshes/rqcity/rqcity_mages_bay_side.nif",
+      "sha256": "5df78b91c009f5f1b3f2cac31af83460fe772dd0a42929ecbd5df8311b1c042a"
+    },
+    "meshes/rqcity/rqcity_mages_bay_corner.nif": {
+      "source": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/meshes/rqcity/rqcity_mages_bay_corner.nif",
+      "sha256": "a0f5cbd382e26bc1e917c5604bb7561d61f3b324cd901ffbac2786fd3dc603b1"
+    },
+    "meshes/tr/i/tr_in_hla_stair_m_01.nif": {
+      "source": "/Users/aleksey/Games/mods/Tamriel Data (SD) 44537 26.08 2026-08-23T18-34Z 9AnoA0Zl/00 Data Files/meshes/tr/i/tr_in_hla_stair_m_01.nif",
+      "sha256": "2f247078b66c6aa872a1e8edad6194cd9623bca0e83bcea9f2504b251cc2efd4"
+    },
+    "meshes/tr/i/tr_in_hlaalu_room_ceil.nif": {
+      "source": "/Users/aleksey/Games/mods/Tamriel Data (SD) 44537 26.08 2026-08-23T18-34Z 9AnoA0Zl/00 Data Files/meshes/tr/i/tr_in_hlaalu_room_ceil.nif",
+      "sha256": "a40eda9a79d353a87f796281d2159e34e3c98d615d55ca7ed2d1b188a2fe5290"
+    },
+    "meshes/tr/i/tr_in_hlaalu_floor.nif": {
+      "source": "/Users/aleksey/Games/mods/Tamriel Data (SD) 44537 26.08 2026-08-23T18-34Z 9AnoA0Zl/00 Data Files/meshes/tr/i/tr_in_hlaalu_floor.nif",
+      "sha256": "1319359290ce11027c2644a52490af1dc660ee12bbab639c0f572680520669fd"
+    },
+    "meshes/i/in_hlaalu_room_rail.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\i\\in_hlaalu_room_rail.nif",
+      "sha256": "e1e473c0b53429f9535abdc31c5d5d6fa2dbcdc189bb3218bf424fefacb5969d"
+    },
+    "meshes/i/in_hlaalu_wall.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/i/in_hlaalu_wall.nif",
+      "sha256": "a7d251d6b2b34939ba295fe5b00146a503327b6610f0ee86d62c021f573a9f64"
+    },
+    "meshes/i/in_hlaalu_doorjamb.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\i\\in_hlaalu_doorjamb.nif",
+      "sha256": "372d33f5683a332d5fff906b54b7e9d069ccacd06430dc152bab5a9b1bcee507"
+    },
+    "meshes/i/in_hlaalu_room_post.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\i\\in_hlaalu_room_post.nif",
+      "sha256": "a12723c6507340e289d4b39432f82003ee0c81b9717acdaddf4237f79ec1e3a8"
+    },
+    "meshes/x/ex_de_shack_04.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_04.nif",
+      "sha256": "4e4e8765a52dc31a0dfab2a44c181474c776cc77bd7ebe83ac7b1add47f3fabf"
+    },
+    "meshes/x/ex_de_shack_05.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_05.nif",
+      "sha256": "b65cad26f9af9e6900455715590f31e9dce775b53d3cf4aab948e705e052b58b"
+    },
+    "meshes/x/ex_de_shack_awning_02.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_awning_02.nif",
+      "sha256": "b3f21d0ef9977b878fa61fac43fe343a46fbf0bbea89c93ff63ca13902548744"
+    },
+    "meshes/x/ex_de_shack_awning_06.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_awning_06.nif",
+      "sha256": "b801ec18ea360ad539a120ca84bd794602b1fd5635f7c5e8dd990874241ec662"
+    },
+    "meshes/x/ex_de_shack_plank_03.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\x\\ex_de_shack_plank_03.nif",
+      "sha256": "06e7eef8cf931b92bbc58d425fb85fa2d38161be9145bc82bf2f89fb085768d7"
+    },
+    "meshes/x/ex_velothi_temple_01.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_velothi_temple_01.nif",
+      "sha256": "b8ee180a5fc6647e2015beb316332a492749512205fedb332b2b579e01809051"
+    },
+    "meshes/x/ex_velothi_temple_02.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_velothi_temple_02.nif",
+      "sha256": "b2677fbeb4efbbd30295bf81c1a6da0110a8c4f659968a97c1dd44254dfe938b"
+    },
+    "meshes/x/ex_de_shack_01.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_01.nif",
+      "sha256": "e2f2ff50909034a0a7da5d9aa7597b30ddc9cc231db6608ace60b7edc20ce01f"
+    },
+    "meshes/x/ex_de_shack_02.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_02.nif",
+      "sha256": "265c0a4161463a0777ebfda52a75451bc19d41c3fd4ddee31484e65586fadb25"
+    },
+    "meshes/x/ex_de_shack_03.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_03.nif",
+      "sha256": "1d9227d282ac0d12abaad617c181092d19973a5d7e29f7fc0a891850742d6f5b"
+    },
+    "meshes/x/ex_de_shack_awning_05.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_awning_05.nif",
+      "sha256": "7123c3e22334f1bf2ce9ddec6c0862d8267ea4343ee9f3675f4361d418c2716d"
+    },
+    "meshes/x/ex_hlaalu_b_06.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_06.nif",
+      "sha256": "9a10023f4be72963307b1266c600af124aada5e58aa393922e2c909569974792"
+    },
+    "meshes/x/ex_hlaalu_b_16.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_16.nif",
+      "sha256": "5cc5276584283853a52c0dcebf3155104650ce7bf028a9885daea06026142668"
+    },
+    "meshes/x/ex_hlaalu_b_11.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_11.nif",
+      "sha256": "9c5434b42fdbe5dadd2fcdcc85bafbfa3233b331e77a9bb60f084be62f4ca529"
+    },
+    "meshes/x/ex_hlaalu_b_26.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_26.nif",
+      "sha256": "34774c768a69f9ce61ab8b3bff9b1b4bd3e71ed4e0452b94113fc8f0df062aed"
+    },
+    "meshes/x/ex_hlaalu_b_25.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_25.nif",
+      "sha256": "2056fbf04bb74f729bf278da174af3457eded26e8e3d198beae8ffc85a443962"
+    },
+    "meshes/x/ex_hlaalu_b_12.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_12.nif",
+      "sha256": "743839104a51219e2dec60b62f03bc1942bcbf9be34336732cbc38fca5f64b5e"
+    },
+    "meshes/x/ex_de_shack_awning_04.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_awning_04.nif",
+      "sha256": "2a72373801510ae3d11692bade30968d3376c8d45ed1b022a39cf681dca75a95"
+    },
+    "meshes/x/ex_de_shack_awning_01.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_awning_01.nif",
+      "sha256": "41603c5b38880a36445212b4a10fb1ce64950281d0827ecb773dea0393775235"
+    },
+    "meshes/x/ex_hlaalu_b_23.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_23.nif",
+      "sha256": "99259c9643a37f161e61dba350983067cbf92a4b8e90da91dad9c90fa0348e68"
+    },
+    "meshes/x/ex_hlaalu_b_08.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_08.nif",
+      "sha256": "d7e3c6403888da74b2e9c41225a947d87f557f8bf1a85b1bb3e66623cc8e0f01"
+    },
+    "meshes/x/ex_de_shack_awning_03.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_awning_03.nif",
+      "sha256": "40dd4bfc926aeb3369c50771d2f555ac481a317c6102001103d7596f40a1bab7"
+    },
+    "meshes/x/ex_hlaalu_b_09.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_09.nif",
+      "sha256": "236169136db4849b98adacc80a3ac568e33054647df6e4e54de9ecbebca5aad4"
+    },
+    "meshes/x/ex_hlaalu_b_13.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_13.nif",
+      "sha256": "c7ffd609ee75bf64c9217772bc7417e2f984058fb8a654144e9de4bff6d3cd7e"
+    },
+    "meshes/x/ex_de_shack_steps.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_de_shack_steps.nif",
+      "sha256": "4b4de4987a2cc1b813d2382a94551a45951f3c2a6b1031038bbf5b1c1b3aeb9b"
+    },
+    "meshes/x/ex_hlaalu_b_24.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_24.nif",
+      "sha256": "908dd451164dddff802db1bb584141d4d1aabc385bcdb4f70a45d291af3f993b"
+    },
+    "meshes/x/ex_hlaalu_b_18.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_18.nif",
+      "sha256": "0f408485bfee489f2363487df14a81aaa4acca69f8e6751aeb2e8fc28120882f"
+    },
+    "meshes/x/ex_hlaalu_b_10.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_10.nif",
+      "sha256": "0e5da623a78d0dd0ffa84aff28ee6a708171546e426c3a27c1d57cbffcc7792f"
+    },
+    "meshes/x/ex_de_shack_plank_01.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\x\\ex_de_shack_plank_01.nif",
+      "sha256": "b69a6dad2757f5c3ffe2827b56e71e6271e4d21998c96a7cd88c2b1358917f26"
+    },
+    "meshes/x/ex_de_shack_plank_02.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\x\\ex_de_shack_plank_02.nif",
+      "sha256": "fbd20a9cf6bc393be4123bd6b88813bdb7540891c4fcc4ffabae52d121ffd455"
+    },
+    "meshes/x/ex_hlaalu_b_02.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_02.nif",
+      "sha256": "1d008bf80f25b4557cf6bf387b1fc16111b8f07c005a968e4c2dfe9c2bead4f5"
+    },
+    "meshes/x/ex_hlaalu_b_03.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_03.nif",
+      "sha256": "dc2433ea1906a69bb6df401b9999b60e8b0ffacd2d30677b184300d27dcae02b"
+    },
+    "meshes/rqcity/balmora_lucky_guest_wing.nif": {
+      "source": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/meshes/rqcity/balmora_lucky_guest_wing.nif",
+      "sha256": "ff04c4d7af4e683577f2606e6b360955b24853b2f146db701ee5bbe82849993a"
+    },
+    "meshes/x/ex_hlaalu_b_01.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/x/ex_hlaalu_b_01.nif",
+      "sha256": "4a04addd17b52e59300a8a7228fe4f38b279e853a039dd3774da3edcc49482ec"
+    },
+    "meshes/x/ex_de_shack_plank_04.nif": {
+      "source": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.bsa:meshes\\x\\ex_de_shack_plank_04.nif",
+      "sha256": "78065c432b791c6d761d75d43d345f592b85df92b2dfd818556858b49585aa41"
+    },
+    "meshes/rqcity/fighters_entry_corner.nif": {
+      "source": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/meshes/rqcity/fighters_entry_corner.nif",
+      "sha256": "7d97d4b2b1b012f2bea6074dd03b84b056c1ce6e9596f70a6920b91646831572"
+    },
+    "meshes/i/in_hlaalu_hall_stairsl.nif": {
+      "source": "/Users/aleksey/Downloads/Morrowind Optimization Patch-45384-1-18-0-1751572864/00 Core/meshes/i/in_hlaalu_hall_stairsl.nif",
+      "sha256": "7c0d5c4efedc23d6a8dc44e3451d3805d9d6de20656c1f50ba545d3227acc5d7"
+    },
+    "meshes/rqcity/fighters_wall_post.nif": {
+      "source": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/meshes/rqcity/fighters_wall_post.nif",
+      "sha256": "2c502169425a66b40a843e23db4bb46423f946d0153e15584181ae078c814ec9"
+    }
+  }
+}

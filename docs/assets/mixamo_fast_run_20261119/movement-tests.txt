@@ -1,0 +1,36 @@
+PASS actual Sprint presentation: native hook replacement, source phase/speed, no duplicate/restarted loops, native mask/priority and weapon lane, stance changes, Run restore, direction/idle/stop, pause/current-load cleanup, external veto, actual parent gates/tail and NPC exclusion; native visuals UNTESTED
+PASS movement ramp: immediate Walk, .30s Run, additional .60s Sprint, .12s voluntary release, FPS/boundary invariance, air freeze, forced permission loss, bypass/disable
+PASS: Mobility Load matrix, naked/heavy, normal/empowered, native payload selection, strongest/equal/weaker stacking, reflection/no-effect/one reply, pause, expiry, movement/swim/fatigue caps, shared casting profiles
+PASS: whole movement NPC adapter consumes Mobility Load, preserves reported EAW, applies land/swim caps and Fatigue, save/load and cleanup
+PASS: creature native baseline preserved, Burden applies existing movement/fatigue load and expires cleanly
+PASS actual backward Run: player native inversion, axes/Run preserved, diagonal/analog, Walk/sneak/swim/flight/Dodge exclusions, Sprint composition, NPC coarse change/repeat/current-save/cleanup and native floor, creature baseline, central tuning, no force-Walk registrations; native gameplay UNTESTED
+PASS: fractional skill/clamps; FPS-independent grace with boundary splitting; combat start/exit
+PASS: maintained provider never plays a sustain sound
+PASS: actual maintained provider; release/zero/death/selection/animation/load/inactive; other Levitate preserved; noise once; owner replacement
+PASS: configurable channel preparation, early release/selection/death cancellation, silent sustain
+PASS: actual controller Quick/Ready routes, no release/native executor, mutual exclusion
+PASS: real movement adapter native flight target equals 60–100% normal land run, excludes sprint/dodge
+PASS: LOAD selector; MWE Adept/concentration/upkeep presentation with no native duration or upfront cost
+PASS: actual Use binding suppresses native cast; zero Magicka clears controller ownership immediately
+PASS: Water Breathing free 2s preparation, restrictions, native contribution cleanup, flat FPS-independent upkeep without combat queries, LOAD/MWE, OSSC opt-out
+PASS: concentration preparation sound is one-shot; other prepared audio retains its prior loop behavior
+PASS: Water Walking prepared native channel, 1/5 upkeep without grace at multiple FPS, all cleanup paths, source preservation, exclusivity, Quick restrictions, LOAD/MWE
+PASS: Water Walking waits for completed pose, rejects deep-water start/direct route, cancels on deep immersion during preparation/active, preserves unrelated effects
+PASS: surface/shallow swimming and exact limit allowed, deep water rejected, invalid water data rejected, independent of pose/breathing/camera
+PASS: Slowfall actual Quick channel with weapon, 2/s at multiple FPS, one noise per activation, release/zero/selection cleanup, native source preservation and inert LOAD
+PASS: Slowfall and Jump actual MWE mechanics sections, no native duration/magnitude rows
+PASS: Feather/Burden actual MWE mechanics block replaces native double payload/carry-point rows
+PASS: seven legacy plus three Destruction channels intercept standard Use; correct providers; hold/release/recast/selection/death/provider stop; no native release or second owner
+running Power burst controls: OK
+running Power burst release eligibility and shared speed adapter: OK
+forward-only burst: start and release direction gates OK
+PASS: real Health/Fatigue owners and pure reader, Player/NPC, no130 gates, 0/50/100/over100/negative penalties, positive sources, resistance-independent non-damaging final-rate multipliers
+PASS: separate Health/Fatigue sources remain independent; sheet polling is read-only; 100% natural-regeneration penalty leaves native flat Fatigue restoration intact
+PASS: mutation plus external bonuses and rest are scaled together; zero Health regeneration stays zero; flat Restore Fatigue, direct Health/Stamina healing remain full
+PASS: no rate drift, source removal, live maxima/full cap, death/range gates and stateless Health/cuPASS: 3 Lua syntax checks; 6 Lua model tests
+rrent derived-save reload preserve ownership
+PASS: penalty-corrected native Fatigue baseline retains knockout virtual debt/cap and current-save ownership; removal restores full percentage rate
+PASS: actual Wait/Rest owner, coalesced/capped admitted sleep, admission denial, rates/timescale, cancellation/load/travel isolation, native substitution, timed Health regen, Stunted Magicka, penalties, flat restoration and knockout debt
+PASS Skooma natural regen and native Wait/Rest: Euphoria->Lethargy inside a skipped hour;30real-minute withdrawal persists; ordinary/Khajiit penalties50/100, no native sleep Health recovery, existing flat restoration separate
+PASS Skooma flat restoration: zero natural Magicka regeneration still accepts the full independent10-point restore during withdrawal/Wait
+PASS actual ordinary Run: movement/regen round trip, .25 exhaustion only at zero natural rate, armor scaling, END/item offsets, bread independent, Lady immunity, final penalties, all mode/rest/pause exclusions, combat x2 boundary, current save/load and Guard credit; native order/feel UNTESTED

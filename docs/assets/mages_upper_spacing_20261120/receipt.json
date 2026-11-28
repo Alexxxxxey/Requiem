@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-20",
+  "status": "IMPLEMENTED / INSTALLED; TESTED static scope; UNTESTED native follow-up",
+  "goal": "Free the upper stair approach, relocate Ranis working table to the marked bay, pack upright books against cabinet sides",
+  "changes": {
+    "poseOnlyEdits": 41,
+    "ownOmissions": [
+      "0x653 ab_furn_comincense01"
+    ],
+    "additions": 0,
+    "visualBaseChanges": 0,
+    "ranisTable": [
+      220,
+      -550
+    ],
+    "ranisChair": [
+      220,
+      -445
+    ],
+    "libraryWritingGroupShift": [
+      -32,
+      0
+    ],
+    "uprightBooks": 17,
+    "contiguousRows": 6,
+    "bookCoverGapMaximum": 0.025019,
+    "bookSideContactMaximum": 0.086
+  },
+  "validation": {
+    "contentRUEN": "PASS",
+    "sourceMetadataAndOutsideRecords": "PASS",
+    "furnitureWallsFloorsDoorsSupports": "PASS",
+    "propIntersections": "none",
+    "allBooksClosedAndSpinesOut": "PASS",
+    "bookPanelPenetrationControls": 6,
+    "staticDoorToBedCorridor": "PASS; 60 units wide / 133 high, 261 samples / 3132 perimeter floor samples",
+    "nativeDoorToBedWalk": "UNTESTED; native window control tools unavailable",
+    "movedChairsNativeUse": "UNTESTED at new positions; earlier native evidence not carried forward",
+    "runtimeLua": "unchanged"
+  },
+  "installation": {
+    "activeAddon": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities.omwaddon",
+    "files": {
+      "Requiem_Cities.omwaddon": {
+        "stage": "325eb4cd04ca990228c3dbe8cdcad76f4380cb4f0850d13490abaf38cee3223c",
+        "installed": "325eb4cd04ca990228c3dbe8cdcad76f4380cb4f0850d13490abaf38cee3223c",
+        "match": true
+      },
+      "Requiem_Cities_RU.omwaddon": {
+        "stage": "ab05b087f75074a3bd6830cd7baa66f908dfcccf89f3d6aa63b9f75fc751abc4",
+        "installed": "ab05b087f75074a3bd6830cd7baa66f908dfcccf89f3d6aa63b9f75fc751abc4",
+        "match": true
+      },
+      "Requiem_Cities_RU.cel": {
+        "stage": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+        "installed": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+        "match": true
+      }
+    }
+  },
+  "limits": [
+    "No native ordinary movement, door activation or new chair-position test in this follow-up",
+    "Static corridor is not in-engine PLAYER confirmation",
+    "User appearance acceptance, bed use, full-profile PLAYER/save-load and simultaneous NPC traffic remain pending",
+    "No architecture/stair changes; no new whole-stair acceptance claim"
+  ],
+  "baselineHashes": {
+    "Requiem_Cities.omwaddon": "d1efadfd085cab6e01942c3de67f2d916cefc79dddda9c3b468fbdacff97c60f",
+    "Requiem_Cities.omwscripts": "4d8ef76d00819a54dbd92b88f8f8da402127f2d8af1c61aa2617ae9332e7ce23",
+    "Requiem_Cities_RU.omwaddon": "28b290f77d5dd9e2a7b4e540a43327df744d5286011488191987225b9eb377f8",
+    "requiem_cities_interiors.json": "326731f94e5edab0d2d819dab3fd94d899e7f9e65a75d471b2b8f9731ff03744",
+    "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de"
+  },
+  "sourceHash": "cd4dc6be86105b3ed35ff8db379c98af8f44599893191fd1b5c3150eb01cbee2",
+  "balanceConfig": "unchanged",
+  "saveCompatibility": "Current save/load implementation unchanged; no legacy migration",
+  "dependencies": "Read-only",
+  "commit": "No commit created",
+  "evidence": [
+    "poses.json",
+    "delta.json",
+    "static.json",
+    "books.json",
+    "props.json",
+    "route.json"
+  ]
+}

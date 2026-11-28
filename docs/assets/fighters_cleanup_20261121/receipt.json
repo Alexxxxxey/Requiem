@@ -1,0 +1,195 @@
+{
+  "started": "2026-11-21",
+  "completed": "2026-11-22",
+  "status": "IMPLEMENTED / INSTALLED / TESTED bounded scope",
+  "commit": "None created",
+  "changes": [
+    "Six floor coverings clear walls/stair enclosures and have complete floor support",
+    "All visible loose props assigned physical supports; inherited bottle/bread/charter restored",
+    "Rope ends fixed to the roof; basin towels separated from bowls",
+    "Own anvil, redundant weapon crate, central rest bench and blocking end place removed",
+    "West-wall Eydis worktable and accessible public-side chair",
+    "Four usable dining seats with rear aisle; food stocks against the rear-left wall",
+    "Three supported two-crate stacks and four separate armoury chests, with outward-opening leaf",
+    "Eydis type10 bed in right bay, outward door; Hasphat supported TD single wooden bed with west aisle, inward door",
+    "Hasphat large room chest and original small drinking-table group rehomed at training walls; native IDs/contents/ownership preserved"
+  ],
+  "beds": {
+    "Eydis": {
+      "ref": "0x914",
+      "base": "active_de_p_bed_10"
+    },
+    "Hasphat": {
+      "ref": "0xdd95",
+      "base": "t_bre_furnwi_bed_01b",
+      "dependency": "Existing read-only Tamriel Data asset and existing bed profile"
+    },
+    "shared": "Original two native bunks / four berths"
+  },
+  "preservation": {
+    "startLiveRefs": 285,
+    "finalLiveRefs": 280,
+    "onlyOmittedOwnRefs": [
+      "0x908",
+      "0x910",
+      "0x913",
+      "0x924",
+      "0x925"
+    ],
+    "newRefs": 0,
+    "currentNativeStockMetadataRetained": true,
+    "allowedBedBaseChanges": [
+      "0x914",
+      "0xdd95"
+    ],
+    "allOtherNonPoseMetadataExact": true
+  },
+  "native": {
+    "engine": "OpenMW 0.51.0",
+    "cases": [
+      {
+        "profile": "review-clear",
+        "case": "fighters_floor_389",
+        "passed": 14,
+        "failed": 0
+      },
+      {
+        "profile": "review-clear",
+        "case": "fighters_floor_m123",
+        "passed": 17,
+        "failed": 0
+      },
+      {
+        "profile": "review-clear",
+        "case": "fighters_floor_m379",
+        "passed": 9,
+        "failed": 0
+      },
+      {
+        "profile": "review-stairs-clear",
+        "case": "fighters_floor_133",
+        "passed": 18,
+        "failed": 0
+      },
+      {
+        "profile": "review-chain-only",
+        "case": "fighters_stairs",
+        "passed": 6,
+        "failed": 0
+      }
+    ],
+    "acceptedTotal": 64,
+    "failedInAcceptedCases": 0,
+    "bedsideTargets": 6,
+    "fixtureOrBerthTargets": 54,
+    "floorReturns": 4,
+    "wholeStairChainLegs": 6,
+    "scope": "Isolated fresh unsaved PLAYER; actual collision, original actor bounds and existing walk driver; native activation of three ordinary unlocked doors. Bystanders parked elsewhere. No intermediate teleport within a case.",
+    "phasedBinding": "From candidate4 to installed candidate5 only refs 0xdded/0xddf7/0x927 change DATA on mess level133. Other three floor proofs remain exact. Mess is rerun18/0; current whole chain rerun separately6/0.",
+    "earlierAttempts": "Separate logs retain failures and interruptions; never aggregate them into accepted64/0. review-stairs-clear ends before full chain completion; its completed mess18/0 is retained. review-chain-only completes the entire chain and ACCESS_ALL_DONE."
+  },
+  "static": {
+    "mages": {
+      "live_refs": 489,
+      "furniture": 69,
+      "door_samples": 93,
+      "new_prop_contacts": 3445,
+      "ajiraReports": {
+        "0x5f5d8": {
+          "eye": [
+            -450.03587709172825,
+            -525.0,
+            117.0
+          ],
+          "target": [
+            -509.47162322953335,
+            -527.8987753423874,
+            8.02667466799418
+          ],
+          "distance": 124.16197667304763
+        },
+        "0x5f5d7": {
+          "eye": [
+            45.0,
+            -500.0,
+            -395.0
+          ],
+          "target": [
+            33.52837677046663,
+            -579.8987753423874,
+            -476.0723348458608
+          ],
+          "distance": 114.4033912001433
+        }
+      },
+      "stairs": {
+        "flights": 3,
+        "roofSamples": 726,
+        "portSamples": 336,
+        "walkingWidthSamples": 315,
+        "envelopeSamples": 2592,
+        "minimumHeadroom": 217.25502167683743,
+        "maximumVisibleCollisionStep": 16.000319183037675,
+        "railSamples": 36,
+        "oldTallPanelNegativeControl": "PASS",
+        "missingRoofNegativeControl": "PASS",
+        "missingLowerFloorNegativeControl": "PASS"
+      }
+    },
+    "fighters": {
+      "live_refs": 280,
+      "furniture": 63,
+      "door_samples": 93,
+      "new_prop_contacts": 2513,
+      "floorCoveringOutlineSamples": 822,
+      "stairs": {
+        "flights": 3,
+        "frontFacingSightlines": 5400,
+        "floorSamples": 756,
+        "ceilingSamples": 756,
+        "oldSecondFloorPartition": "absent",
+        "nativeWalking": "separate review required"
+      }
+    },
+    "lucky": {
+      "live_refs": 304,
+      "furniture": 48,
+      "door_samples": 155,
+      "new_prop_contacts": 2219
+    }
+  },
+  "contentRUEN": "Staged inspect PASS; declared integrated-pillow deletions now checked explicitly",
+  "lua": "3 changed audit scripts parsed; existing Cities enabled/disabled/ten-day and seat/current-save models PASS",
+  "python": "5 changed Python modules compiled",
+  "wideSourceGuard": "Known pre-existing five Eight Plates tapestry XSCL differences still stop --config source guard; exact preserved task-baseline match recorded separately. Focused Fighters provenance PASS. No unrelated tapestry changes.",
+  "installation": {
+    "directory": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities",
+    "hashesEqualReviewedCandidate": true,
+    "sha256": {
+      "Requiem_Cities.omwaddon": "7a424e2869bf6517566fd18151bed904b488af6afd6cfb4f8fee4c2efdf8dfbb",
+      "Requiem_Cities_RU.omwaddon": "a7da0bc2dbba921e2a826016bd1ffb3b1c144a66f308882e9b4a231ce4b9d196",
+      "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de"
+    }
+  },
+  "limits": [
+    "No new native post-fix screenshots: computer-use tool timed out; current_plan is a measured diagram, not a game image",
+    "Complete sit/sleep animations, actual container activation, NPC traffic/routines/quests and full-profile save/reload UNTESTED",
+    "Strict native artistic/above-below-side seam-view acceptance remains pending; geometric assembly and physical whole chain passed"
+  ],
+  "balance": "Unchanged; only placement data and opt-in audit routing margin4 units changed; no actor shrinking",
+  "saveCompatibility": "No new schema or migration. Old-save compatibility remains out of scope.",
+  "externalDependencies": "Read-only; reuse existing supported bed asset/API without editing any external mod",
+  "zipCreated": false,
+  "priorPillowRollout": "Five master loose bed pillows and the own Eydis pillow were already removed before this task by the shared integrated-pillow pass; no pillow-system changes in this task.",
+  "sourceFiles": [
+    "tools/data/requiem_cities_interiors.json",
+    "tools/requiem_cities_fighters_guild.py",
+    "tools/test_cities_interior_refit.py",
+    "tools/test_requiem_cities.py",
+    "tools/build_cities_access_audit.py",
+    "tools/cities_access_audit_global.lua",
+    "tools/cities_access_audit_player.lua",
+    "tools/cities_access_audit_routes.lua",
+    "tools/render_fighters_guild_plan.py"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "status": "PASS SCOPED WALKING ASSET CONTRACT",
+  "installed_identity_checked": false,
+  "group": "walkforward",
+  "kf_sha256": "329cb96c6ad4ee0f278c89470bfdefc323a87588422cb0d4b3fc22fb358a70c2",
+  "cycle_seconds": 0.9666666388511658,
+  "stride_native_units": 127.11511993408205,
+  "native_velocity": 131.49840371563036,
+  "maximum_source_direction_error_degrees": 0.21478005236381192,
+  "native_walk_fingers": true,
+  "visual_ground_support": {
+    "mode": "footSkinPerFrame",
+    "minimum_root_drop": -0.0010845353583528866,
+    "maximum_root_drop": 2.36346560523732,
+    "mean_root_drop": 0.6100228941271228
+  },
+  "original_body_leg_skin": {
+    "female": {
+      "poses": 241,
+      "exact_sat_poses": 227,
+      "min_x_gap": -3.7401579411273636,
+      "intersections": []
+    },
+    "male": {
+      "poses": 241,
+      "exact_sat_poses": 184,
+      "min_x_gap": -3.1251798119574947,
+      "intersections": []
+    }
+  },
+  "foot_surface": {
+    "female": {
+      "minimum_sole_height": -0.0001498527952641382,
+      "maximum_lower_sole_height": 0.003557466752823757,
+      "mean_lower_sole_height": -1.842303366160993e-05,
+      "signed_ankle_width_min": 6.330085397779259,
+      "signed_ankle_width_mean": 7.785618858421969,
+      "signed_ankle_width_max": 9.565500082864611
+    },
+    "male": {
+      "minimum_sole_height": -0.0003047181995405879,
+      "maximum_lower_sole_height": 0.0033791166077321577,
+      "mean_lower_sole_height": -7.043326091131167e-05,
+      "signed_ankle_width_min": 6.330085397779259,
+      "signed_ankle_width_mean": 7.785618858421969,
+      "signed_ankle_width_max": 9.565500082864611
+    }
+  },
+  "preserved_hashes": {
+    "Animations/xbase_anim/zz_requiem_kimodo_run.kf": "cc4931d49616d89919dbfb557d361d0349db90cfe13188aa0cf278db8250e729",
+    "Animations/xbase_anim/zz_requiem_sprint.kf": "62c3f583dda76be6a77cb0d06c678d161f1b0e866586807b8cc41517e2aff796",
+    "Animations/xbase_anim/zz_requiem_running_jump.kf": "100fbf6adbaa844043165bdf5c88387856bd8e27b391fdc68bc8c58255b8b198",
+    "Animations/xbase_anim/zz_requiem_directional_run.kf": "8624e1c22482d9e42cf6cff9352f471b187cc0f2d2bf1c0064366aa2f66397d3",
+    "scripts/Requiem/movement.lua": "a00f4b122dee1e4f41da56c1e66f1a30c39ded05b546a129c34c6a4993e7d1bf",
+    "scripts/Requiem/sprint_animation.lua": "46680f3c48b3afb58e00b0666f717da056b2f54dd7aaed2bc31df1a9ec637c75",
+    "scripts/Requiem/balance_config.lua": "121f5879bdfd4db566f116525fd454e7ec5c59c307a2863301ee6f5e928beac5",
+    "Requiem.omwscripts": "197a99fcc16c91954fc353ffa889426c15c6fbacace430f7c7f00649df854703"
+  },
+  "native_gameplay": "UNTESTED / separate native evidence required",
+  "limits": [
+    "Foot surface and 241 sampled poses do not certify continuous planting or sliding",
+    "No native head/outfit/slope/start-stop/user appearance acceptance"
+  ]
+}

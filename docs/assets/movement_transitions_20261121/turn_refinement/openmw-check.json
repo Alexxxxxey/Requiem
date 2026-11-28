@@ -1,0 +1,119 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "scope": "Isolated flat fixture, unchanged original male/female Robert 0.3, common clothes; actual movement owner and installed animation bank",
+  "bank_sha256": "b316d580c022dd0f308f8f91bdf15f691bb64c52468638bfc6508dd8ceb2d933",
+  "bodies": {
+    "Male": {
+      "cases": {
+        "walkRight": {
+          "family": "requiemwalkturnright",
+          "starts": 1,
+          "phase_preserving_handoffs": 26,
+          "native_resume": "walkforward"
+        },
+        "walkLeft": {
+          "family": "requiemwalkturnleft",
+          "starts": 1,
+          "phase_preserving_handoffs": 32,
+          "native_resume": "walkforward"
+        },
+        "runRight": {
+          "family": "requiemjogturnright",
+          "starts": 1,
+          "phase_preserving_handoffs": 32,
+          "native_resume": "runforward"
+        },
+        "runLeft": {
+          "family": "requiemjogturnleft",
+          "starts": 1,
+          "phase_preserving_handoffs": 32,
+          "native_resume": "runforward"
+        },
+        "sprintRight": {
+          "family": "requiemrunpivotright",
+          "starts": 1,
+          "phase_preserving_handoffs": 0,
+          "native_resume": "requiemsprintforward"
+        },
+        "sprintLeft": {
+          "family": "requiemrunpivotleft",
+          "starts": 1,
+          "phase_preserving_handoffs": 0,
+          "native_resume": "requiemsprintforward"
+        },
+        "runAgainRight": {
+          "family": "requiemjogturnright",
+          "starts": 1,
+          "phase_preserving_handoffs": 32,
+          "native_resume": "runforward"
+        }
+      },
+      "run_to_walk_interrupt": "walkforward",
+      "inventory_pause": "idle",
+      "native_script_errors": false,
+      "fixture_recentered": false
+    },
+    "Female": {
+      "cases": {
+        "walkRight": {
+          "family": "requiemwalkturnright",
+          "starts": 1,
+          "phase_preserving_handoffs": 22,
+          "native_resume": "walkforward"
+        },
+        "walkLeft": {
+          "family": "requiemwalkturnleft",
+          "starts": 1,
+          "phase_preserving_handoffs": 32,
+          "native_resume": "walkforward"
+        },
+        "runRight": {
+          "family": "requiemjogturnright",
+          "starts": 1,
+          "phase_preserving_handoffs": 32,
+          "native_resume": "runforward"
+        },
+        "runLeft": {
+          "family": "requiemjogturnleft",
+          "starts": 1,
+          "phase_preserving_handoffs": 31,
+          "native_resume": "runforward"
+        },
+        "sprintRight": {
+          "family": "requiemrunpivotright",
+          "starts": 1,
+          "phase_preserving_handoffs": 0,
+          "native_resume": "requiemsprintforward"
+        },
+        "sprintLeft": {
+          "family": "requiemrunpivotleft",
+          "starts": 1,
+          "phase_preserving_handoffs": 0,
+          "native_resume": "requiemsprintforward"
+        },
+        "runAgainRight": {
+          "family": "requiemjogturnright",
+          "starts": 1,
+          "phase_preserving_handoffs": 32,
+          "native_resume": "runforward"
+        }
+      },
+      "run_to_walk_interrupt": "walkforward",
+      "inventory_pause": "idle",
+      "native_script_errors": false,
+      "fixture_recentered": false
+    }
+  },
+  "walk_pelvis_xy_before_units": 26.412,
+  "walk_pelvis_xy_after_units": 9.560039051610482e-15,
+  "ordinary_run_seconds": 0.85,
+  "ordinary_run_maximum_ankle_separation_units": 41.70489538067523,
+  "sprint_maximum_ankle_separation_units": 82.63798955624522,
+  "preserved_unrelated_groups": 126,
+  "measurement_scope": "Pelvis offsets/foot ranges are exact offline FK on the shipped KF, not native bone readback. Native clocks/logs and captures confirm routing, gait return and visual centering.",
+  "pending": [
+    "User acceptance on normal terrain and during manual steering",
+    "Current-save replay",
+    "Exact contact feel at varied movement speeds, camera changes and slopes"
+  ]
+}

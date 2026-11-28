@@ -1,0 +1,187 @@
+{
+  "date": "2026-11-17",
+  "commit": "none; base 3c597cd, existing dirty workspace preserved",
+  "goal": "Guest washing amenities and shared water in Lucky Lockup",
+  "designDecisions": [
+    "Existing TD washstand and native small table between the two accepted beds",
+    "Existing furn_de_kegstand water source beside ground-floor entrance; same base as Council Club/Eight Plates",
+    "Unowned guest soap/towel/pitcher/cup; measured supports, no stacking",
+    "Optional Sun Dusk public reference-specific TSV bath registration; no external source changes"
+  ],
+  "implementation": "Seven own placements; new Cities SD_statics entry for placed basin only; shared geometry census now includes basins; RU/EN addon build installed",
+  "importantFiles": [
+    "tools/data/requiem_cities_interiors.json",
+    "tools/test_cities_interior_refit.py",
+    "optional/requiem_cities/SD_statics/Requiem_Cities.txt",
+    "optional/requiem_cities/Requiem_Cities.omwaddon",
+    "optional/requiem_cities/Requiem_Cities_RU.omwaddon",
+    "docs/DESIGN/REQUIEM_CITIES.md",
+    "docs/KNOWN_ISSUES.md",
+    "docs/CHANGELOG_DEV.md",
+    "docs/DEVELOPMENT.md",
+    "docs/assets/lucky_water_20261117/receipt.json"
+  ],
+  "balanceConfigChanges": "none",
+  "migration": "none; no legacy save migration; normal current-save load pending in full profile",
+  "testStatus": "TESTED: all three shared geometry consumers; final Lucky geometry, support and nonintersection, source/RU/EN, old room regression; final physical PLAYER cases4x2/0 and actual PLAYER bed cycles2/0; six native views; installed unmodified SD parser/provider models. Full runtime wash/refill is UNTESTED.",
+  "geometry": {
+    "live_refs": 309,
+    "furniture": 48,
+    "door_samples": 155,
+    "new_prop_contacts": 2221
+  },
+  "physicalCases": [
+    {
+      "case": "guest_bed_0xa4a9",
+      "passCount": 2,
+      "failCount": 0
+    },
+    {
+      "case": "guest_bed_0x2490",
+      "passCount": 2,
+      "failCount": 0
+    },
+    {
+      "case": "guest_amenities",
+      "passCount": 2,
+      "failCount": 0
+    },
+    {
+      "case": "public_water",
+      "passCount": 2,
+      "failCount": 0
+    }
+  ],
+  "bedCycles": [
+    {
+      "ref": "0xa4a9",
+      "status": "PASS",
+      "groundedExit": "(-112.51490020751953125, 359.554656982421875, 257)"
+    },
+    {
+      "ref": "0x2490",
+      "status": "PASS",
+      "groundedExit": "(-293.902679443359375, -29.4326629638671875, 258.380645751953125)"
+    }
+  ],
+  "sourceScope": {
+    "Requiem_Cities.omwaddon": {
+      "sha256": "179f594a53717573b08deaf092eb67d8cd08bbc30c6d27b5ed78f7e1e2243e06",
+      "changedRecords": [
+        [
+          "CELL",
+          "Balmora, Lucky Lockup"
+        ]
+      ],
+      "stagedEqualsInstalled": true
+    },
+    "Requiem_Cities_RU.omwaddon": {
+      "sha256": "2dcea89ef26767041479d4736c772c61a8cebfdcbe24215b36ec90a9ac6a8de6",
+      "changedRecords": [
+        [
+          "TES3",
+          ""
+        ]
+      ],
+      "stagedEqualsInstalled": true
+    }
+  },
+  "unchangedNifs": {
+    "optional/requiem_cities/meshes/rqcity/balmora_lucky_hall_study.nif": "a20cc784869677626504662b94e4d7097a466ec4ec53476c180306224f6e924f",
+    "optional/requiem_cities/meshes/rqcity/balmora_lucky_guest_wing.nif": "ff04c4d7af4e683577f2606e6b360955b24853b2f146db701ee5bbe82849993a"
+  },
+  "providerSources": {
+    "/Users/aleksey/Downloads/Sun's Dusk/scripts/SunsDusk/player_modules/p_liquids.lua": "bf0cace6a69caba2d60e7930c7198b8c9b2db40c2d0405e94aa8db6038af0fbd",
+    "/Users/aleksey/Downloads/Sun's Dusk/scripts/SunsDusk/player_modules/p_clean.lua": "1226f06aa598bed6ce2846747a812612cc7acb919e928f652f713fb2bd245d04",
+    "/Users/aleksey/Downloads/Sun's Dusk/scripts/SunsDusk/staticsParser.lua": "f413cee75a63d3083611d736f775a1dca77a36843dc77580436ea3f3cd521417"
+  },
+  "nativeViews": [
+    {
+      "label": "guest-washstand",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        -152.25503142390056,
+        149.77481384733017,
+        398
+      ],
+      "yaw": -1.0539930025308533,
+      "pitch": 0.5048688227870005,
+      "image": "guest-washstand.png"
+    },
+    {
+      "label": "guest-room-front",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        -314.8656230945859,
+        -144.42744086277503,
+        420
+      ],
+      "yaw": 0.19696368919363072,
+      "pitch": 0.24354184021919795,
+      "image": "guest-room-front.png"
+    },
+    {
+      "label": "guest-room-rear",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        -37.89851908020114,
+        449.53043044956394,
+        420
+      ],
+      "yaw": -2.4513666090508726,
+      "pitch": 0.2573965191184039,
+      "image": "guest-room-rear.png"
+    },
+    {
+      "label": "guest-room-from-door",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        -62.69482228151617,
+        99.53826004064109,
+        390
+      ],
+      "yaw": -1.0357757531479075,
+      "pitch": 0.2810178616474864,
+      "image": "guest-room-from-door.png"
+    },
+    {
+      "label": "public-water-barrel",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        120,
+        -80,
+        135
+      ],
+      "yaw": -2.6066375798036967,
+      "pitch": 0.40890673314201,
+      "image": "public-water-barrel.png"
+    },
+    {
+      "label": "entrance-water-access",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        275,
+        -220,
+        140
+      ],
+      "yaw": -1.5495229407708355,
+      "pitch": 0.32805086499689246,
+      "image": "entrance-water-access.png"
+    }
+  ],
+  "rejectedAttempt": "First pass: original bed return caught an existing opened doorway edge; both bed lie/rise cycles, other bed return, amenities and public-water walks passed. Retained raw log. Repeated all cases on final placements with extra collinear doorway waypoints; ordinary full-body movement/collision unchanged. No gameplay walking controller changes.",
+  "walkScope": "Private unsaved OpenMW 0.51 world, full PLAYER agent (29.28,28.48,66.5), explicit doorway traces, unmodified bed owner, bystanders parked, rental flag granted, internal leaves in native open poses. No teleports during each fixture approach/return. Independent cases start at guest door or street entrance.",
+  "knownIssues": [
+    "Accepted rear-wall chimney timber overlap remains; untouched",
+    "Full runtime bathing/refill UI and consumption not exercised in private profile",
+    "NPC and simultaneous traffic, normal rental dialogue/expiry, full-profile save/load, other body/outfit rigs remain UNTESTED"
+  ],
+  "openQuestions": [],
+  "recommendedNextStep": "User review of the room; exercise washing and bottle refill in the normal Sun Dusk profile",
+  "optionalMetadata": {
+    "path": "optional/requiem_cities/SD_statics/Requiem_Cities.txt",
+    "sha256": "f882329807ed3380a1776458a20072b67b44fad035bd3ba19c6a5dc93d28183c",
+    "packaged": true,
+    "providerModels": "PASS actual installed SD TSV parser and bathStatic; well refill dispatch/toggles/quality"
+  }
+}

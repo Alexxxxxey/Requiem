@@ -1,0 +1,39 @@
+{
+  "status": "PROPOSED / 2D front-rear shape guide; user art acceptance and 3D implementation UNTESTED",
+  "tool": "Built-in image_gen",
+  "prompt": "Use case: stylized-concept / precise-object-edit.\nRework the supplied outfit concept into a NEW boots-only TARGET DESIGN sheet, enlarged, showing how the boot should be shaped from FRONT and REAR. This is a proposed 2D guide, not evidence of an edited 3D model.\nInput 1: accepted illustrated outfit reference, keep its boot design language, materials and restraint.\nInput 2: current 3D four-view boot diagnostic, a NEGATIVE shape reference: do not copy its wavy heel, random dents, sock-like posterior or sudden ankle flare.\nSubject: the SAME single right knee-high black leather boot with a compact dark charcoal-grey shin greave, in exact front and exact rear orthographic elevations. No whole character, no head or other armor. Keep the greave's three restrained overlapping pointed leaf shapes and narrow silver-grey edges on the FRONT SHIN ONLY. Rear shaft is black leather with the existing two modest straps/buckles. NO metal toe, metal foot, metal heel, metal knee or huge cuff. Keep a compact rounded low-volume toe, thin sole and low practical heel, close to input1.\nConstruction/form: leather footwear with a constructed heel counter rather than a shrinkwrapped foot. Rear view: controlled gently rounded heel cup, smooth stable outer silhouette, Achilles/shaft center aligned above the heel center; no sideways bulge, kink, floating cylinder, blocky mound or random dents. Shaft tapers smoothly into a fitted ankle, then broadens modestly into the heel counter. Front: coherent shin-to-ankle axis, clean gradual transition into the vamp/forefoot, foot-sized forefoot with natural subtle medial/lateral asymmetry, compact rounded toe. Do not make the forefoot huge or pinch the ankle like a corset. A few shallow purposeful leather flex folds, not many lumpy wrinkles. A restrained straight posterior construction seam may clarify the rear heel counter. Foot and sole genuinely meet, no cracks or floating seam ends.\nComposition: landscape design sheet on neutral warm-grey paper. Two equal columns: FRONT at left and REAR at right, SAME SCALE, same sole baseline, no perspective or 3/4 angle. Upper two-thirds show each whole boot from just below knee to floor, isolated and separated. Lower third shows matching enlarged front ankle and rear heel closeups, directly below their respective elevation. Fine subtle dashed vertical construction axis behind each whole boot, and faint shared horizontal ankle/sole guides, do not cover the leather. Realistic restrained concept illustration with clear contours and soft diffuse light, not a glossy CGI screenshot. Dark leather detail remains legible.\nText only: \"СПЕРЕДИ\" over left, \"СЗАДИ\" over right, and small bottom footer \"Эскиз целевой формы · 3D-модель пока без изменений\". No other claims, numbers or labels.\nDo not redesign the agreed greave, do not add ornaments, high heels, platform soles, spurs, laces, trousers, exposed toes, skin, new armor, logos or watermark. Prioritize a sound front/rear silhouette and formed heel/ankle construction.",
+  "references": [
+    {
+      "role": "Accepted illustrated design reference",
+      "path": "docs/assets/character_visuals/dark_seducer_robert_frame_v1/armor_turnaround.png",
+      "sha256": "3f2fa61288b4bdefac1edfee7a94f9a54e6e2a04b7fb0b971ecc7a7360c6e3ec"
+    },
+    {
+      "role": "Actual V7 diagnostic, negative shape reference",
+      "path": "docs/assets/dark_seducer/frame_fit_v7/boot_turnaround.png",
+      "sha256": "d485489defb9d814050636ff936a306361085237ce547c5fd362529d9726e10b"
+    }
+  ],
+  "sourceGeneratedImage": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-91310222-15c5-4702-a7a9-f669f8b0af83.png",
+  "image": "target_front_rear.png",
+  "purpose": "Proposed constructed heel counter, controlled front/rear ankle silhouette and compact toe; not anatomy metrology or proof of 3D fit",
+  "invariants": [
+    "Leather feet and bare knees",
+    "Dark-grey shin-only metal and compact leaf greave",
+    "Thin sole/low heel",
+    "Current V7 model, BODY, head and rig unchanged"
+  ],
+  "limits": [
+    "Illustration only; not a measured projection of the actual mesh",
+    "Small inferred seam/greave presentation details are not automatically approved",
+    "Natural foot asymmetry must be retained in a later model fit",
+    "No native/game export or new pose checks"
+  ],
+  "imageSha256": "fe567be7e8dafe9e831484a80733db439e92a9658d03f390e2753c72f75a4f28",
+  "selection": {
+    "date": "2026-11-20",
+    "status": "DECIDED / selected shape guidance; IMPLEMENTED V8 candidate",
+    "scope": "Controlled rear heel/ankle; incidental ornament not automatically accepted",
+    "implementation": "../../dark_seducer/frame_fit_v8/README.md"
+  }
+}

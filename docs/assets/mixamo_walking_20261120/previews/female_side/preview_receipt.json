@@ -1,0 +1,54 @@
+{
+  "scope": "OFFLINE KF preview; original Robert bind/weights; not native OpenMW footage",
+  "body_reference": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+  "body_reference_sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56",
+  "clips": [
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/mixamo_walking_20261120/toe_support_before_walkforward.kf",
+      "sha256": "329cb96c6ad4ee0f278c89470bfdefc323a87588422cb0d4b3fc22fb358a70c2",
+      "loop_seconds": 0.9666666388511658,
+      "sampled_phases": 48,
+      "label": "Before: raised heels",
+      "min_leg_x_separating_gap_units": -3.7229777372938924
+    },
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/mixamo_walking_20261120/walkforward.kf",
+      "sha256": "2e3f5fe56425b542aeb18dd5a592b7f0269c3e68bf6bcd9e46ac2505028181aa",
+      "loop_seconds": 0.9666666388511658,
+      "sampled_phases": 48,
+      "label": "Walking: sole correction",
+      "min_leg_x_separating_gap_units": -6.531161596983306
+    }
+  ],
+  "view": "side",
+  "non_cyclic": false,
+  "timing": "normalized loop phase",
+  "preview_seconds": null,
+  "comparison_spacing_m": 0.96,
+  "study_scene": {
+    "name": "Run foot support at Z0; offline reference",
+    "boxes": [
+      {
+        "name": "Visible support plane",
+        "center": [
+          0,
+          0,
+          -0.01
+        ],
+        "size": [
+          1.4,
+          2.4,
+          0.02
+        ],
+        "color": [
+          0.26,
+          0.29,
+          0.33,
+          1
+        ]
+      }
+    ]
+  },
+  "gif_frames": 48,
+  "gif_cycle_ms": 970
+}

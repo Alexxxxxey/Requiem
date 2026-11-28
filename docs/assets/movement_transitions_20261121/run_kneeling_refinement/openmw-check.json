@@ -1,0 +1,334 @@
+{
+  "engine": "OpenMW0.51.0",
+  "scope": "Private flat fixture, ordinary Robert0.3 male/female, common clothes, actual Requiem movement owner; standard profile/save untouched.",
+  "hashes": {
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "59115e34e4de1a4725eb161dce0deb255736d9e6e6c61aecf04b37bb37dfac4d",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.yaml": "074631d0fdad8df0dd9d7b5cf1f38eb9ba77de61a9982acc022e02953c4126b4",
+    "scripts/Requiem/crouch_walk_animation.lua": "5ee1e287974c006aeceb731e7a14444084fa35e4271d96650f24defdcffc767c",
+    "scripts/Requiem/source_turn_data.lua": "d1f8d33f06c077a671688f7548d995d166d3a8dddd5cef05b9e9b25f89fddc6b",
+    "tools/animation_assets/full_turns.json": "43539d59431606f0766f9cd008200763178d85b290e128c2a5688890408b2c76"
+  },
+  "native": {
+    "Male": {
+      "turns": {
+        "kneelRight": {
+          "groups": [
+            "requiemkneelturnright10",
+            "requiemkneelturnright14",
+            "requiemkneelturnright18",
+            "requiemkneelturnright20",
+            "requiemkneelturnright30",
+            "requiemkneelturnright35",
+            "requiemkneelturnright36",
+            "requiemkneelturnright5"
+          ],
+          "local_clock_range": [
+            0.010000000000047748,
+            1.3442000000000007
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneelLeft": {
+          "groups": [
+            "requiemkneelturnleft12",
+            "requiemkneelturnleft16",
+            "requiemkneelturnleft20",
+            "requiemkneelturnleft24",
+            "requiemkneelturnleft28",
+            "requiemkneelturnleft31",
+            "requiemkneelturnleft35",
+            "requiemkneelturnleft36",
+            "requiemkneelturnleft4",
+            "requiemkneelturnleft8"
+          ],
+          "local_clock_range": [
+            -0.00029999999998153726,
+            1.345899999999915
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "runRight": {
+          "groups": [
+            "requiemjogturnright11",
+            "requiemjogturnright15",
+            "requiemjogturnright19",
+            "requiemjogturnright23",
+            "requiemjogturnright27",
+            "requiemjogturnright31",
+            "requiemjogturnright34",
+            "requiemjogturnright36",
+            "requiemjogturnright7"
+          ],
+          "local_clock_range": [
+            0.017300000000034288,
+            0.8122000000000185
+          ],
+          "return": "runforward"
+        },
+        "runLeft": {
+          "groups": [
+            "requiemjogturnleft11",
+            "requiemjogturnleft15",
+            "requiemjogturnleft19",
+            "requiemjogturnleft23",
+            "requiemjogturnleft27",
+            "requiemjogturnleft31",
+            "requiemjogturnleft35",
+            "requiemjogturnleft36",
+            "requiemjogturnleft7"
+          ],
+          "local_clock_range": [
+            0.013700000000028467,
+            0.8114999999999668
+          ],
+          "return": "runforward"
+        }
+      },
+      "stationary_xy_max_travel": 0.0,
+      "slow_steps_retained": true,
+      "movement_interrupt": true,
+      "first_person_and_return": true,
+      "actual_inventory_pause": true,
+      "continuous_spin_single_full_turn": true,
+      "Run_to_Sprint_handoff": true,
+      "Sprint_pivot_retained": true,
+      "script_errors": false
+    },
+    "Female": {
+      "turns": {
+        "kneelRight": {
+          "groups": [
+            "requiemkneelturnright13",
+            "requiemkneelturnright17",
+            "requiemkneelturnright21",
+            "requiemkneelturnright25",
+            "requiemkneelturnright28",
+            "requiemkneelturnright31",
+            "requiemkneelturnright33",
+            "requiemkneelturnright5",
+            "requiemkneelturnright9"
+          ],
+          "local_clock_range": [
+            0.007100000000036744,
+            1.2402000000000157
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneelLeft": {
+          "groups": [
+            "requiemkneelturnleft13",
+            "requiemkneelturnleft17",
+            "requiemkneelturnleft21",
+            "requiemkneelturnleft25",
+            "requiemkneelturnleft29",
+            "requiemkneelturnleft33",
+            "requiemkneelturnleft36",
+            "requiemkneelturnleft37",
+            "requiemkneelturnleft5",
+            "requiemkneelturnleft9"
+          ],
+          "local_clock_range": [
+            0.006300000000010186,
+            1.3511999999999489
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "runRight": {
+          "groups": [
+            "requiemjogturnright12",
+            "requiemjogturnright16",
+            "requiemjogturnright20",
+            "requiemjogturnright24",
+            "requiemjogturnright28",
+            "requiemjogturnright32",
+            "requiemjogturnright36",
+            "requiemjogturnright4",
+            "requiemjogturnright8"
+          ],
+          "local_clock_range": [
+            -0.0003000000000383807,
+            0.8290000000000077
+          ],
+          "return": "runforward"
+        },
+        "runLeft": {
+          "groups": [
+            "requiemjogturnleft10",
+            "requiemjogturnleft14",
+            "requiemjogturnleft18",
+            "requiemjogturnleft23",
+            "requiemjogturnleft27",
+            "requiemjogturnleft31",
+            "requiemjogturnleft34",
+            "requiemjogturnleft36",
+            "requiemjogturnleft6"
+          ],
+          "local_clock_range": [
+            0.01089999999999236,
+            0.8188000000000102
+          ],
+          "return": "runforward"
+        }
+      },
+      "stationary_xy_max_travel": 0.0,
+      "slow_steps_retained": true,
+      "movement_interrupt": true,
+      "first_person_and_return": true,
+      "actual_inventory_pause": true,
+      "continuous_spin_single_full_turn": true,
+      "Run_to_Sprint_handoff": true,
+      "Sprint_pivot_retained": true,
+      "script_errors": false
+    }
+  },
+  "art_profile": {
+    "status": "INSTALLED TRIAL / NOT FINAL",
+    "sourceDirectory": "docs/assets/movement_transitions_20261121/turn_source_review",
+    "sampleFps": 30,
+    "supportFps": 240,
+    "soleClearance": 0.02,
+    "standing": {
+      "source": "right",
+      "prefix": "requiemstandturn",
+      "nativeGroup": "idle",
+      "entryBlendSeconds": 0.12,
+      "exitBlendSeconds": 0.18,
+      "contacts": {
+        "R": [
+          [
+            0,
+            0.48
+          ],
+          [
+            0.7,
+            1
+          ]
+        ],
+        "L": [
+          [
+            0.32,
+            0.63
+          ],
+          [
+            0.97,
+            1
+          ]
+        ]
+      }
+    },
+    "walking": {
+      "source": "walking",
+      "prefix": "requiemwalkturn",
+      "nativeGroup": "walkforward",
+      "planarTravelScale": 0,
+      "entryBlendSeconds": 0.1,
+      "exitBlendSeconds": 0.16,
+      "soleFit": {
+        "heelYPercentile": 20,
+        "forefootYMinPercentile": 65,
+        "forefootYMaxPercentile": 90,
+        "soleZPercentile": 15,
+        "calibrationSide": "R",
+        "calibrationPhase": 0,
+        "maxCorrectionDegrees": 70,
+        "maxSupportPitchDegrees": 12,
+        "fullSupportBandUnits": 1,
+        "blendSupportBandUnits": 3
+      },
+      "contacts": {
+        "R": [
+          [
+            0.78,
+            1
+          ]
+        ],
+        "L": [
+          [
+            0.22,
+            0.35
+          ]
+        ]
+      }
+    },
+    "running": {
+      "source": "sprintPivot",
+      "prefix": "requiemjogturn",
+      "nativeGroup": "runforward",
+      "durationSeconds": 0.85,
+      "planarTravelScale": 0,
+      "strideScale": 0.78,
+      "footLiftScale": 0.78,
+      "armMotionScale": 0.78,
+      "forwardLeanDegrees": 16,
+      "contacts": {}
+    },
+    "kneeling": {
+      "prefix": "requiemkneelturn",
+      "nativeGroup": "idlesneak",
+      "durationSeconds": 1.5,
+      "pelvisLift": 17,
+      "pelvisShift": 3,
+      "footLift": 7,
+      "chestLeadDegrees": 9,
+      "contacts": {},
+      "headingKeys": [
+        [
+          0,
+          0
+        ],
+        [
+          0.12,
+          0
+        ],
+        [
+          0.38,
+          65
+        ],
+        [
+          0.68,
+          130
+        ],
+        [
+          0.94,
+          180
+        ],
+        [
+          1,
+          180
+        ]
+      ],
+      "steps": {
+        "R": [
+          [
+            0.12,
+            0.38,
+            90
+          ],
+          [
+            0.65,
+            0.88,
+            180
+          ]
+        ],
+        "L": [
+          [
+            0.38,
+            0.65,
+            130
+          ],
+          [
+            0.88,
+            0.97,
+            180
+          ]
+        ]
+      }
+    }
+  },
+  "preserved_prior_groups": 224,
+  "geometry_scope": "Offline actual KF FK and original Robert sole/knee skin; native logs do not expose bone transforms.",
+  "pending": [
+    "Manual visual acceptance in normal play",
+    "Slopes and current-save replay"
+  ]
+}

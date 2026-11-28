@@ -1,0 +1,245 @@
+{
+  "status": "IMPLEMENTED / scoped TESTED; slow-turn user acceptance pending",
+  "date": "2026-11-22",
+  "engine": "OpenMW0.51.0 f4bec41444",
+  "body": "ordinary Robert0.3 female and male, common shirt/pants",
+  "decision": "User accepts Sneak Run and asks to bend only the slow Sneak Walk turn like its current forward gait.",
+  "source_mapping": {
+    "sneakWalking": "sneakWalkingBent / requiemlowwalkturn*",
+    "sneakRunning": "running / requiemjogturn* (user accepted, unchanged)"
+  },
+  "native": {
+    "Female": {
+      "completed": true,
+      "engine_errors": 0,
+      "inventory_pauses": 2,
+      "bent_walk_samples": 177,
+      "accepted_run_samples": 160,
+      "source_playback": 1,
+      "captured_frames": 38,
+      "cases": {
+        "slow_rightFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020399999999999974,
+          "loop_wrapped": false
+        },
+        "slow_leftFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020299999999999763,
+          "loop_wrapped": false
+        },
+        "slow_quarterFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020299999999999763,
+          "loop_wrapped": false
+        },
+        "slow_recover": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.02030000000000065,
+          "loop_wrapped": false
+        },
+        "slow_directionSide": {
+          "last_group": "requiemcrouchleftforward",
+          "clock_delta": 0.01789999999999914,
+          "loop_wrapped": false
+        },
+        "slow_toggleGait": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.015699999999998937,
+          "loop_wrapped": false
+        },
+        "slow_resume": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020399999999999974,
+          "loop_wrapped": false
+        },
+        "slow_rest": {
+          "last_group": "requiemcrouchidle",
+          "clock_delta": 0.023299999999999987,
+          "loop_wrapped": false
+        },
+        "fast_rightFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.01980000000000004,
+          "loop_wrapped": false
+        },
+        "fast_leftFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.01980000000000004,
+          "loop_wrapped": false
+        },
+        "fast_quarterFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_recover": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_directionSide": {
+          "last_group": "requiemcrouchrunleftforward",
+          "clock_delta": 0.01810000000000045,
+          "loop_wrapped": false
+        },
+        "fast_toggleGait": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.016433301544188872,
+          "loop_wrapped": true
+        },
+        "fast_resume": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_rest": {
+          "last_group": "requiemcrouchidle",
+          "clock_delta": 0.023399999999999976,
+          "loop_wrapped": false
+        }
+      }
+    },
+    "Male": {
+      "completed": true,
+      "engine_errors": 0,
+      "inventory_pauses": 2,
+      "bent_walk_samples": 170,
+      "accepted_run_samples": 162,
+      "source_playback": 1,
+      "captured_frames": 38,
+      "cases": {
+        "slow_rightFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020399999999999974,
+          "loop_wrapped": false
+        },
+        "slow_leftFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020400000000000418,
+          "loop_wrapped": false
+        },
+        "slow_quarterFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020299999999999763,
+          "loop_wrapped": false
+        },
+        "slow_recover": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.02030000000000065,
+          "loop_wrapped": false
+        },
+        "slow_directionSide": {
+          "last_group": "requiemcrouchleftforward",
+          "clock_delta": 0.018499999999999517,
+          "loop_wrapped": false
+        },
+        "slow_toggleGait": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.015799999999998704,
+          "loop_wrapped": false
+        },
+        "slow_resume": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020300000000000207,
+          "loop_wrapped": false
+        },
+        "slow_rest": {
+          "last_group": "requiemcrouchidle",
+          "clock_delta": 0.023299999999999987,
+          "loop_wrapped": false
+        },
+        "fast_rightFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_leftFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_quarterFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_recover": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.01980000000000004,
+          "loop_wrapped": false
+        },
+        "fast_directionSide": {
+          "last_group": "requiemcrouchrunleftforward",
+          "clock_delta": 0.01839999999999975,
+          "loop_wrapped": false
+        },
+        "fast_toggleGait": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.01610000000000067,
+          "loop_wrapped": false
+        },
+        "fast_resume": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_rest": {
+          "last_group": "requiemcrouchidle",
+          "clock_delta": 0.023299999999999987,
+          "loop_wrapped": false
+        }
+      }
+    }
+  },
+  "reference_lean_mean_degrees": 34.99522575153387,
+  "geometry": {
+    "cases": 16,
+    "actual_lean_min": 34.89338346198378,
+    "actual_lean_max": 35.00141835245776,
+    "max_foot_xy_error": 0.14904876687182864,
+    "max_planted_foot_xy_error": 0.0060936508020435435,
+    "max_foot_z_error": 0.10357272878965063,
+    "max_neck_gaze_error_radians": 0.0004217880530214293,
+    "min_skin_z": 0.019872816272175242
+  },
+  "parser": "niftest -q PASS",
+  "runtime": "PASS3 Lua syntax files and six focused source/idle/Sprint/directional/backward Run/movement-ramp suites",
+  "accepted_main_bank_unchanged": true,
+  "ordinary_run_metadata_unchanged": true,
+  "ordinary_walk_metadata_unchanged": true,
+  "accepted_run_source_config_unchanged": true,
+  "deterministic_derivative_rebuild": true,
+  "yaml_matches_generator": true,
+  "sha256": {
+    "scripts/Requiem/crouch_walk_animation.lua": "75cede5968a2b3f3e0611f1b93ed3b1f58aa7dba4d8e688a79a38fddaeeb6eb5",
+    "scripts/Requiem/source_turn_data.lua": "ddc1e844186859bdf90e5014f6e062405daf0d2c55123afe1c5c9761aadd115f",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "73e72fd4ec717a36b68ad03c90b2a4bdf58203b2a70d8e9ff7d2b7ea79c745be",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.yaml": "840f87878e5a45e8c4d917cd7dffa2c67971ca2eec365c96dee075d45bd61556",
+    "Animations/xbase_anim/zz_requiem_sneak_walk_turn.kf": "faf76a84edc796d4836d26eaf3711bbbebc00f95f66f34caa03dc14d4343e44e",
+    "Animations/xbase_anim/zz_requiem_sneak_walk_turn.yaml": "0963cbd1aeb361738abb5d7ef47ecb673d087a3f6bbdb622fce3524bd1bdad37",
+    "tools/build_crouch_walk.py": "9ef2b88b2a4522bb138224c9794113a699c9d5fb07ad3278be2c5aa0cd7157c0",
+    "tools/build_movement_transitions.py": "ba314f00496534aaf72128e8adc91146ba3ccdf15a0000a6bc5e57f5faa70769",
+    "tools/build_sneak_walk_turn.py": "63eda88e704f0283690ef396675e68cba663201cabcbe5287d66a56f0987ea85",
+    "tools/animation_assets/full_turns.json": "b7b56e4ea21dde6fbb2884f99ac245d742118bb380e3a8a7368c60749b5c367c",
+    "tools/test_sneak_walk_turn_bend.py": "501994a611c17bedbaf6767da53a27d20d6d818647eb1f903d7f6f6d3254e618",
+    "tools/test_source_turn.lua": "ee9682b3cbbb8862e0168f9aade98241bdd7fd73077ebf1a56747f73616fb438"
+  },
+  "hash_scope": "Shared balance_config.lua may be edited concurrently. Only sourceTurn.sneakWalking.sourceMode changes to sneakWalkingBent here; the accepted running line was verified unchanged. No whole shared-config native hash is claimed.",
+  "clock_and_balance": "Same1.00s Walk turn, speed1, prior movement plants and .08/.18 entry/return blends. Target body lean is measured from requiemcrouchforward, not a new hardcoded balance constant.",
+  "pipeline": "Separate derived KF preserves all accepted shared-bank bytes. Reuses the common forward-lean/fixed-foot/head-gaze fitter and existing runtime owner; full crouch rebuild regenerates this derivative last.",
+  "untested": [
+    "user art acceptance, including remaining hip-height/entry-exit fit",
+    "normal terrain/slopes, footstep audio and native save replay"
+  ],
+  "capture": "F12 stills about10Hz, actual timing,350ms end hold, male left/female right. Not full-framerate video; fixture sound=false.",
+  "unchanged": [
+    "gameplay speed/stamina/detection numbers",
+    "accepted Sneak Run, normal Walk/Run/Sprint, kneeling clips",
+    "source coordinator gameplay/lifecycle behavior",
+    "save schema, localization and omwscripts registration",
+    "standard profile/saves and third-party files"
+  ],
+  "commit": "none",
+  "zip": "none"
+}

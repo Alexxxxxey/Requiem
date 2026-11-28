@@ -1,0 +1,439 @@
+{
+  "engine": "OpenMW0.51.0",
+  "scope": "Private flat fixture, ordinary Robert0.3 male/female with common clothes; actual Requiem movement owner. Standard profile/save untouched.",
+  "hashes": {
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "5f7d6c2e4b659ae8d1a78be7aac5197f90e02e131cb58f5f64b803ca795fda23",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.yaml": "074631d0fdad8df0dd9d7b5cf1f38eb9ba77de61a9982acc022e02953c4126b4",
+    "scripts/Requiem/crouch_walk_animation.lua": "60c403233d07b2dc74be887786227a349daca62b69f8946f1ae2fd2a59324bbb",
+    "scripts/Requiem/source_turn_data.lua": "39c9da96a22b4e45afca99ac27b15c7c8c1952be61da0521a639a0f162300814",
+    "tools/animation_assets/full_turns.json": "32197ade9b1454df9c334cfe8f43d92fbe8b247a12727785aa8a845b2b546546"
+  },
+  "negative_control": {
+    "Female": {
+      "walking_left": "idle",
+      "running_left": "idle",
+      "script_sha256": "5ee1e287974c006aeceb731e7a14444084fa35e4271d96650f24defdcffc767c"
+    }
+  },
+  "fixed": {
+    "Male": {
+      "direction_handoffs": {
+        "standing_left_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.039500000000003865,
+            0.4025000000000034
+          ],
+          "return": "idle"
+        },
+        "standing_right_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.03860000000000241,
+            0.40200000000001523
+          ],
+          "return": "idle"
+        },
+        "standing_diagonal_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.043400000000019645,
+            0.40680000000000405
+          ],
+          "return": "idle"
+        },
+        "standing_back_move": {
+          "groups": [
+            "walkback"
+          ],
+          "local_clock_range": [
+            0.0619,
+            0.6551
+          ],
+          "return": "idle"
+        },
+        "standing_backDiagonal_move": {
+          "groups": [
+            "walkback"
+          ],
+          "local_clock_range": [
+            0.0638,
+            0.6587
+          ],
+          "return": "idle"
+        },
+        "walking_left_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.6533000000000015,
+            1.0341000000000236
+          ],
+          "return": "idle"
+        },
+        "walking_right_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.6029000000000053,
+            0.852800000000002
+          ],
+          "return": "idle"
+        },
+        "walking_diagonal_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.6291000000000224,
+            0.9373999999999967
+          ],
+          "return": "idle"
+        },
+        "walking_back_move": {
+          "groups": [
+            "walkback"
+          ],
+          "local_clock_range": [
+            0.1938,
+            0.8406
+          ],
+          "return": "idle"
+        },
+        "walking_backDiagonal_move": {
+          "groups": [
+            "walkback"
+          ],
+          "local_clock_range": [
+            0.2153,
+            0.8593
+          ],
+          "return": "idle"
+        },
+        "running_left_move": {
+          "groups": [
+            "runforward"
+          ],
+          "local_clock_range": [
+            0.3046,
+            0.757
+          ],
+          "return": "idle"
+        },
+        "running_right_move": {
+          "groups": [
+            "runforward"
+          ],
+          "local_clock_range": [
+            0.2594,
+            0.5536
+          ],
+          "return": "idle"
+        },
+        "running_diagonal_move": {
+          "groups": [
+            "runforward"
+          ],
+          "local_clock_range": [
+            0.2838,
+            0.6639
+          ],
+          "return": "idle"
+        },
+        "running_back_move": {
+          "groups": [
+            "requiemjogback"
+          ],
+          "local_clock_range": [
+            0.0194,
+            0.7979
+          ],
+          "return": "idle"
+        },
+        "running_backDiagonal_move": {
+          "groups": [
+            "runback"
+          ],
+          "local_clock_range": [
+            0.1453999999999951,
+            0.526600000000002
+          ],
+          "return": "idle"
+        },
+        "kneeling_left_move": {
+          "groups": [
+            "requiemcrouchleftforward"
+          ],
+          "local_clock_range": [
+            0.5350000000000001,
+            0.8801000000000005
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneeling_right_move": {
+          "groups": [
+            "requiemcrouchrightforward"
+          ],
+          "local_clock_range": [
+            0.5363000000000007,
+            0.8900000000000006
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneeling_diagonal_move": {
+          "groups": [
+            "requiemcrouchforward"
+          ],
+          "local_clock_range": [
+            0.042300000000000004,
+            0.41579999999999995
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneeling_back_move": {
+          "groups": [
+            "requiemcrouchback"
+          ],
+          "local_clock_range": [
+            0.04749999999999943,
+            0.4914999999999994
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneeling_backDiagonal_move": {
+          "groups": [
+            "requiemcrouchback"
+          ],
+          "local_clock_range": [
+            0.04669999999999952,
+            0.48360000000000003
+          ],
+          "return": "requiemcrouchidle"
+        }
+      },
+      "smooth_kneeling_returns_to_accepted_idle": true,
+      "script_errors": false
+    },
+    "Female": {
+      "direction_handoffs": {
+        "standing_left_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.0371,
+            0.4593
+          ],
+          "return": "idle"
+        },
+        "standing_right_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.0452,
+            0.4697
+          ],
+          "return": "idle"
+        },
+        "standing_diagonal_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.0492,
+            0.4734
+          ],
+          "return": "idle"
+        },
+        "standing_back_move": {
+          "groups": [
+            "walkback"
+          ],
+          "local_clock_range": [
+            0.0613,
+            0.6538
+          ],
+          "return": "idle"
+        },
+        "standing_backDiagonal_move": {
+          "groups": [
+            "walkback"
+          ],
+          "local_clock_range": [
+            0.0573,
+            0.6467
+          ],
+          "return": "idle"
+        },
+        "walking_left_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.1173,
+            0.557
+          ],
+          "return": "idle"
+        },
+        "walking_right_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.0823,
+            0.3709
+          ],
+          "return": "idle"
+        },
+        "walking_diagonal_move": {
+          "groups": [
+            "walkforward"
+          ],
+          "local_clock_range": [
+            0.0985,
+            0.4705
+          ],
+          "return": "idle"
+        },
+        "walking_back_move": {
+          "groups": [
+            "walkback"
+          ],
+          "local_clock_range": [
+            0.2073,
+            0.8496
+          ],
+          "return": "idle"
+        },
+        "walking_backDiagonal_move": {
+          "groups": [
+            "walkback"
+          ],
+          "local_clock_range": [
+            0.2073,
+            0.8542
+          ],
+          "return": "idle"
+        },
+        "running_left_move": {
+          "groups": [
+            "runforward"
+          ],
+          "local_clock_range": [
+            0.2994,
+            0.7689
+          ],
+          "return": "idle"
+        },
+        "running_right_move": {
+          "groups": [
+            "runforward"
+          ],
+          "local_clock_range": [
+            0.2635,
+            0.565
+          ],
+          "return": "idle"
+        },
+        "running_diagonal_move": {
+          "groups": [
+            "runforward"
+          ],
+          "local_clock_range": [
+            0.2795,
+            0.6549
+          ],
+          "return": "idle"
+        },
+        "running_back_move": {
+          "groups": [
+            "requiemjogback"
+          ],
+          "local_clock_range": [
+            0.0185,
+            0.797
+          ],
+          "return": "idle"
+        },
+        "running_backDiagonal_move": {
+          "groups": [
+            "runback"
+          ],
+          "local_clock_range": [
+            0.1244000000000085,
+            0.5230999999999995
+          ],
+          "return": "idle"
+        },
+        "kneeling_left_move": {
+          "groups": [
+            "requiemcrouchleftforward"
+          ],
+          "local_clock_range": [
+            0.5329999999999995,
+            0.8819999999999997
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneeling_right_move": {
+          "groups": [
+            "requiemcrouchrightforward"
+          ],
+          "local_clock_range": [
+            0.5340000000000007,
+            0.8856999999999999
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneeling_diagonal_move": {
+          "groups": [
+            "requiemcrouchforward"
+          ],
+          "local_clock_range": [
+            0.03259999999999996,
+            0.4176000000000002
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneeling_back_move": {
+          "groups": [
+            "requiemcrouchback"
+          ],
+          "local_clock_range": [
+            0.047099999999999476,
+            0.4905999999999997
+          ],
+          "return": "requiemcrouchidle"
+        },
+        "kneeling_backDiagonal_move": {
+          "groups": [
+            "requiemcrouchback"
+          ],
+          "local_clock_range": [
+            0.05119999999999969,
+            0.4742999999999995
+          ],
+          "return": "requiemcrouchidle"
+        }
+      },
+      "smooth_kneeling_returns_to_accepted_idle": true,
+      "script_errors": false
+    }
+  },
+  "native_cases": 40,
+  "preserved_prior_groups": 322,
+  "art_change": "Single minimum-jerk 180-degree body curve over phases0.10–0.96; prior footstep plans retained.",
+  "pending": [
+    "Normal-play visual acceptance",
+    "Slopes and current-save replay"
+  ]
+}

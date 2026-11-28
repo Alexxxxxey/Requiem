@@ -1,0 +1,19 @@
+{
+  "status": "limited native TESTED / Sprint native UNTESTED",
+  "run_seconds": 0.3,
+  "additional_sprint_seconds": 0.6,
+  "sprint_release_seconds": 0.12,
+  "native_run_floor_observed": 160,
+  "native_run_target_first_settled": 389.025,
+  "first_full_run_progress_sample_seconds": 0.3527,
+  "last_near_full_run_progress_sample_seconds": 0.2992,
+  "sprint_activated_in_probe": false,
+  "engine": "OpenMW 0.51.0 stock",
+  "visual_review": "original Robert Dunmer female in separate clean fixture",
+  "limitations": [
+    "Full-profile visual fixture has native UI/HUD incompatibility with stock MWUI-less engine; not visual acceptance.",
+    "Sprint action did not activate in this fixture; only timing model/actual consumer tests pass for Sprint.",
+    "Native Run minimum speed floor retained; initial walking target may be clamped upward.",
+    "No user acceptance, terrain/equipment/combat feel, or NPC ramp."
+  ]
+}

@@ -1,0 +1,7 @@
+PASS: 3 Lua syntax checks; 5 Lua model tests
+PASS cliff dive: 128-unit threshold; real trajectory/depth/obstacle queries; low bank/dry/shallow/error/fall exclusions; native Jump retained; timed moving/idle surface bridges, exact Swim phase, direction/hit/camera/lock/load interruption; FPS and no gameplay writes
+PASS running jump: confirmed forward takeoff only; native Jump/physics witness retained; segmented non-looping air/landing; idle-companion landing regression; live Sprint/Run/direction recovery; stop, pause, cell, current-load, missing/veto; camera rebuilds and higher lanes
+PASS actual Sprint presentation: native hook replacement, source phase/speed, no duplicate/restarted loops, native mask/priority and weapon lane, stance changes, Run restore, direction/idle/stop, pause/current-load cleanup, external veto, actual parent gates/tail and NPC exclusion; native visuals UNTESTED
+PASS restored common Sprint/forward-jump routing; no female pack selection or standing/walking/side override
+PASS installed comparison: four diagonal Jog groups disabled, straight backward Jog and forward-diagonal Fast preserved; retained opt-in five-direction lifecycle/masks/clock/camera regression matrix; native comparison UNTESTED
+PASS movement ramp: immediate Walk, .30s Run, additional .60s Sprint, .12s voluntary release, FPS/boundary invariance, air freeze, forced permission loss, bypass/disable

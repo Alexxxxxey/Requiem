@@ -1,0 +1,769 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED / TESTED in recorded model and isolated native scope",
+  "problem": "Walking ended at an aisle point, then the pelvis translated over forward leg swings with no fixed support foot. Endpoint/pop tests did not measure that glide.",
+  "implementation": [
+    "existing eight stride families use directional ankle-contact IK and retain native start/stop keys",
+    "central finalStepSpeed88->64; elapsed-distance native float-clock debt replaces repeated-frame speed multiplication",
+    "unsafe final bridges refuse without replacing their real origin; PLAYER/NPC bed/chair owners cancel the entry",
+    "no engine, dependency, registration, localization or old-save migration change"
+  ],
+  "tests": {
+    "luaSyntax": 8,
+    "luaSuites": 9,
+    "packagedRegistrations": 248,
+    "directionalFootProfiles": 16,
+    "nativeFloatClockPaceCases": 48,
+    "nativeCompleted": [
+      [
+        "1",
+        "PASS"
+      ],
+      [
+        "2",
+        "PASS"
+      ],
+      [
+        "3",
+        "PASS"
+      ],
+      [
+        "4",
+        "PASS"
+      ],
+      [
+        "5",
+        "PASS"
+      ],
+      [
+        "6",
+        "PASS"
+      ],
+      [
+        "7",
+        "PASS"
+      ],
+      [
+        "8",
+        "PASS"
+      ]
+    ],
+    "nativePace": [
+      {
+        "case": 1,
+        "distance": 28.241488490795515,
+        "expectedTravelSeconds": 0.4412732576686799,
+        "actualStepPhaseSeconds": 0.49828187748789965,
+        "extraSeconds": 0.05700861981921973
+      },
+      {
+        "case": 2,
+        "distance": 9.457604951738253,
+        "expectedTravelSeconds": 0.1477750773709102,
+        "actualStepPhaseSeconds": 0.21075641736389983,
+        "extraSeconds": 0.06298133999298963
+      },
+      {
+        "case": 3,
+        "distance": 26.675196808508446,
+        "expectedTravelSeconds": 0.41679995013294446,
+        "actualStepPhaseSeconds": 0.4923621248454002,
+        "extraSeconds": 0.07556217471245574
+      },
+      {
+        "case": 4,
+        "distance": 12.209043438220437,
+        "expectedTravelSeconds": 0.19076630372219433,
+        "actualStepPhaseSeconds": 0.24939716793599986,
+        "extraSeconds": 0.058630864213805534
+      },
+      {
+        "case": 5,
+        "distance": 22.87182651867968,
+        "expectedTravelSeconds": 0.35737228935437,
+        "actualStepPhaseSeconds": 0.44321716763079966,
+        "extraSeconds": 0.08584487827642967
+      },
+      {
+        "case": 6,
+        "distance": 11.50774398805314,
+        "expectedTravelSeconds": 0.1798084998133303,
+        "actualStepPhaseSeconds": 0.27323133498429986,
+        "extraSeconds": 0.09342283517096955
+      },
+      {
+        "case": 7,
+        "distance": 17.607199553475574,
+        "expectedTravelSeconds": 0.27511249302305585,
+        "actualStepPhaseSeconds": 0.3675339985638999,
+        "extraSeconds": 0.09242150554084405
+      },
+      {
+        "case": 8,
+        "distance": 7.0980444622508445,
+        "expectedTravelSeconds": 0.11090694472266945,
+        "actualStepPhaseSeconds": 0.20460537634789988,
+        "extraSeconds": 0.09369843162523044
+      }
+    ],
+    "nativeTransfers": {
+      "status": "TESTED native rendered silhouette /16 transfers",
+      "verticalScanStep": 6,
+      "tolerance": 12,
+      "scope": "Projected upper silhouette at the physical transfer; not a full skin/body or all-placement certificate.",
+      "after": [
+        {
+          "case": 1,
+          "phase": "placing",
+          "rootMove": 47.0,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 4.631029667,
+              "phase": "placing",
+              "rootZ": -250.0,
+              "top": -146.0
+            },
+            {
+              "time": 4.672241417,
+              "phase": "placing",
+              "rootZ": -203.0,
+              "top": -152.0
+            },
+            {
+              "time": 4.702087625,
+              "phase": "placing",
+              "rootZ": -203.62051391602,
+              "top": -152.0
+            },
+            {
+              "time": 4.743797125,
+              "phase": "placing",
+              "rootZ": -203.62051391602,
+              "top": -146.0
+            },
+            {
+              "time": 4.773042542,
+              "phase": "placing",
+              "rootZ": -203.62051391602,
+              "top": -146.0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "phase": "exit",
+          "rootMove": -46.37948608398,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 13.713861614,
+              "phase": "exit",
+              "rootZ": -203.62051391602,
+              "top": -134.0
+            },
+            {
+              "time": 13.730528282,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -134.0
+            },
+            {
+              "time": 13.769247292,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -134.0
+            },
+            {
+              "time": 13.79945125,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -134.0
+            },
+            {
+              "time": 13.827110792,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -140.0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "phase": "placing",
+          "rootMove": 47.0,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 19.783589412,
+              "phase": "placing",
+              "rootZ": -250.0,
+              "top": -182.0
+            },
+            {
+              "time": 19.81539012,
+              "phase": "placing",
+              "rootZ": -203.0,
+              "top": -176.0
+            },
+            {
+              "time": 19.85750637,
+              "phase": "placing",
+              "rootZ": -203.62051391602,
+              "top": -176.0
+            },
+            {
+              "time": 19.889819078,
+              "phase": "placing",
+              "rootZ": -203.62051391602,
+              "top": -176.0
+            },
+            {
+              "time": 19.930493037,
+              "phase": "placing",
+              "rootZ": -203.62051391602,
+              "top": -176.0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "phase": "exit",
+          "rootMove": -46.37948608398,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 28.565316733999,
+              "phase": "exit",
+              "rootZ": -203.62051391602,
+              "top": -134.0
+            },
+            {
+              "time": 28.581983401999,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -128.0
+            },
+            {
+              "time": 28.617230869999,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -128.0
+            },
+            {
+              "time": 28.646829661999,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -134.0
+            },
+            {
+              "time": 28.672614661999,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -134.0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "phase": "placing",
+          "rootMove": 33.3228302002,
+          "maximumProjectedShift": 0.0,
+          "samples": [
+            {
+              "time": 33.835725452999,
+              "phase": "placing",
+              "rootZ": -250.00007629395,
+              "top": -122.0
+            },
+            {
+              "time": 33.873222369999,
+              "phase": "placing",
+              "rootZ": -216.67724609375,
+              "top": -122.0
+            },
+            {
+              "time": 33.897427494999,
+              "phase": "placing",
+              "rootZ": -215.5629119873,
+              "top": -122.0
+            },
+            {
+              "time": 33.923682494999,
+              "phase": "placing",
+              "rootZ": -215.35862731934,
+              "top": -122.0
+            },
+            {
+              "time": 33.965539577999,
+              "phase": "placing",
+              "rootZ": -215.35862731934,
+              "top": -122.0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "phase": "exit",
+          "rootMove": -34.64144897461,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 38.938150226999,
+              "phase": "exit",
+              "rootZ": -215.35862731934,
+              "top": -122.0
+            },
+            {
+              "time": 38.954816894999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -122.0
+            },
+            {
+              "time": 38.986507077999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -122.0
+            },
+            {
+              "time": 39.012416077999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -122.0
+            },
+            {
+              "time": 39.040345827999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -128.0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "phase": "placing",
+          "rootMove": 33.3228302002,
+          "maximumProjectedShift": 0.0,
+          "samples": [
+            {
+              "time": 44.183917407999,
+              "phase": "placing",
+              "rootZ": -250.00007629395,
+              "top": -116.0
+            },
+            {
+              "time": 44.223624032999,
+              "phase": "placing",
+              "rootZ": -216.67724609375,
+              "top": -116.0
+            },
+            {
+              "time": 44.247947574999,
+              "phase": "placing",
+              "rootZ": -215.46672058105,
+              "top": -116.0
+            },
+            {
+              "time": 44.271481824999,
+              "phase": "placing",
+              "rootZ": -215.3683013916,
+              "top": -116.0
+            },
+            {
+              "time": 44.294747157999,
+              "phase": "placing",
+              "rootZ": -215.3683013916,
+              "top": -116.0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "phase": "exit",
+          "rootMove": -34.63177490235,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 49.035076497998,
+              "phase": "exit",
+              "rootZ": -215.3683013916,
+              "top": -116.0
+            },
+            {
+              "time": 49.051743165998,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -116.0
+            },
+            {
+              "time": 49.085667282998,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -116.0
+            },
+            {
+              "time": 49.107720407998,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -122.0
+            },
+            {
+              "time": 49.129161449998,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -122.0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "phase": "placing",
+          "rootMove": 33.77267456055,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 53.220645907998,
+              "phase": "placing",
+              "rootZ": -250.0,
+              "top": -134.0
+            },
+            {
+              "time": 53.251566740998,
+              "phase": "placing",
+              "rootZ": -216.22732543945,
+              "top": -134.0
+            },
+            {
+              "time": 53.291226407998,
+              "phase": "placing",
+              "rootZ": -215.19111633301,
+              "top": -128.0
+            },
+            {
+              "time": 53.326858324998,
+              "phase": "placing",
+              "rootZ": -215.12615966797,
+              "top": -134.0
+            },
+            {
+              "time": 53.358604324998,
+              "phase": "placing",
+              "rootZ": -215.12615966797,
+              "top": -134.0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "phase": "exit",
+          "rootMove": -34.87384033203,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 58.306592825998,
+              "phase": "exit",
+              "rootZ": -215.12615966797,
+              "top": -128.0
+            },
+            {
+              "time": 58.323259493998,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -128.0
+            },
+            {
+              "time": 58.361015699998,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -128.0
+            },
+            {
+              "time": 58.389402032998,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -134.0
+            },
+            {
+              "time": 58.417570615998,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -134.0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "phase": "placing",
+          "rootMove": 33.76300048828,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 62.158121610998,
+              "phase": "placing",
+              "rootZ": -250.0,
+              "top": -128.0
+            },
+            {
+              "time": 62.191361444998,
+              "phase": "placing",
+              "rootZ": -216.23699951172,
+              "top": -122.0
+            },
+            {
+              "time": 62.216840569998,
+              "phase": "placing",
+              "rootZ": -215.19564819336,
+              "top": -122.0
+            },
+            {
+              "time": 62.245667985998,
+              "phase": "placing",
+              "rootZ": -215.13583374023,
+              "top": -122.0
+            },
+            {
+              "time": 62.286935944998,
+              "phase": "placing",
+              "rootZ": -215.13583374023,
+              "top": -122.0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "phase": "exit",
+          "rootMove": -34.86416625977,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 67.042034202998,
+              "phase": "exit",
+              "rootZ": -215.13583374023,
+              "top": -122.0
+            },
+            {
+              "time": 67.058700870998,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -122.0
+            },
+            {
+              "time": 67.092441735998,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -122.0
+            },
+            {
+              "time": 67.117855235998,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -128.0
+            },
+            {
+              "time": 67.142355235998,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -128.0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "phase": "placing",
+          "rootMove": 43.73890686035,
+          "maximumProjectedShift": 0.0,
+          "samples": [
+            {
+              "time": 72.516442777998,
+              "phase": "placing",
+              "rootZ": -250.0,
+              "top": -116.0
+            },
+            {
+              "time": 72.540222944998,
+              "phase": "placing",
+              "rootZ": -206.26109313965,
+              "top": -116.0
+            },
+            {
+              "time": 72.562488110998,
+              "phase": "placing",
+              "rootZ": -206.04716491699,
+              "top": -116.0
+            },
+            {
+              "time": 72.610392360998,
+              "phase": "placing",
+              "rootZ": -206.04716491699,
+              "top": -116.0
+            },
+            {
+              "time": 72.636091444998,
+              "phase": "placing",
+              "rootZ": -206.04716491699,
+              "top": -116.0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "phase": "exit",
+          "rootMove": -43.95283508301,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 77.437120200997,
+              "phase": "exit",
+              "rootZ": -206.04716491699,
+              "top": -116.0
+            },
+            {
+              "time": 77.453786868997,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -116.0
+            },
+            {
+              "time": 77.485820485997,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -116.0
+            },
+            {
+              "time": 77.510275944997,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -116.0
+            },
+            {
+              "time": 77.532519235997,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -122.0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "phase": "placing",
+          "rootMove": 43.73890686035,
+          "maximumProjectedShift": 0.0,
+          "samples": [
+            {
+              "time": 82.790713733997,
+              "phase": "placing",
+              "rootZ": -250.0,
+              "top": -110.0
+            },
+            {
+              "time": 82.814026650997,
+              "phase": "placing",
+              "rootZ": -206.26109313965,
+              "top": -110.0
+            },
+            {
+              "time": 82.852732566997,
+              "phase": "placing",
+              "rootZ": -206.16337585449,
+              "top": -110.0
+            },
+            {
+              "time": 82.882006941997,
+              "phase": "placing",
+              "rootZ": -206.04716491699,
+              "top": -110.0
+            },
+            {
+              "time": 82.907152525997,
+              "phase": "placing",
+              "rootZ": -206.04716491699,
+              "top": -110.0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "phase": "exit",
+          "rootMove": -43.95283508301,
+          "maximumProjectedShift": 0.0,
+          "samples": [
+            {
+              "time": 87.532673611997,
+              "phase": "exit",
+              "rootZ": -206.04716491699,
+              "top": -116.0
+            },
+            {
+              "time": 87.549340279997,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -116.0
+            },
+            {
+              "time": 87.588161316997,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -116.0
+            },
+            {
+              "time": 87.609798775997,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -116.0
+            },
+            {
+              "time": 87.629600941997,
+              "phase": "exit",
+              "rootZ": -250.0,
+              "top": -116.0
+            }
+          ]
+        }
+      ]
+    },
+    "negativeControls": {
+      "oldFootAsset": "support-window regression fails at12.9213 model units; new maximum0.0871",
+      "oldTickHeuristic": "pace regression fails:1.9667s instead of2.5s for160 units at30fps with0.0078125s clock precision"
+    }
+  },
+  "evidenceNotes": [
+    "FM_FRAME contains actual native KF clocks and roots; FM_ALIGN records real origin/target/scales",
+    "current-speed complete run has no QA speed override or alignment checkpoints; observed step phase adds0.057..0.094s to ideal travel (native start/blending/update overhead)",
+    "earlier near-zero-scale alignment captures were excluded: world-scale freezing alone is not proof of a frozen KF clock",
+    "pre-clock-fix slowed inspection screenshots were illustrative only and excluded from final pace/transfer acceptance"
+  ],
+  "limitations": [
+    "full-profile PLAYER visual acceptance/current-save replay remains pending",
+    "all partial-stride entry blends, dense placed routes and arbitrary body/outfit/furniture replacements are not certified by support-window tests",
+    "tail clipping accepted"
+  ],
+  "fixtureWarning": "Known missing requiem_std_imperial_netch_blade_en in filtered review profile while stripping Huleeya equipment; not changed.",
+  "sourceSha256": {
+    "scripts/Requiem/furniture_step.lua": "914b7f20eaba9d5a0be8a1b474e59a7ed724a5341bca96886c188b44ce9e3ded",
+    "scripts/Requiem/chair_actor.lua": "ab6ed8ecce776d58e952d005fb74cd5c808c05b57eb399060a23be684b672d04",
+    "scripts/Requiem/bed_player.lua": "ec078037aea230b99282d8123bb307d4962a5576d194bbeaad8a026c376060f1",
+    "scripts/Requiem/night_rest_actor.lua": "e07b7e1598bd433406b44443e0a0720d13e605698a5f54050a91e10bae331bd4",
+    "scripts/Requiem/balance_config.lua": "388a0e51b1d2b9300fcd2da9a6f896d1b3dc9beae9d5332cba7a4536411ea9f5",
+    "tools/build_bed_animation.py": "a8850e51738dcb3e3cc5ea7e0ad328ca96a7a14a13bedba1756dbe0691989660",
+    "tools/build_bed_stride.py": "a9e5f74bed099da70257565f03a2c7ac8a9f2db58b55fdf78c853be35e0c583d",
+    "tools/test_furniture_bridge.lua": "e6c9c913506cdc35522527182d9d3c238b7619e5731cce589b196d41607fd2c4",
+    "tools/test_furniture_footplants.py": "9eb6add1001636c7347e95d04fb6c166d300213cc2d96c3ce70f59b208a07846",
+    "Animations/xbase_anim/requiem_stride_bed.kf": "e569015d82152da128073983f2ca1074d045f4f02935217e84336ee239ee8557",
+    "Animations/xbase_anim/requiem_stride_chairfront.kf": "abe868c6b5cac152b97542bdfade71b1a6a54fb5ceadd424c6b474303fb40077",
+    "Animations/xbase_anim/requiem_stride_chairleft.kf": "45800e881eafac915d8134d70aac9d4e8fe07a2927769f1caa7c42fa67a2706a",
+    "Animations/xbase_anim/requiem_stride_chairright.kf": "a8fb61641baef8403bb8735a64711c4da7c0794f9d495c0b55e1450834fee69c",
+    "Animations/xbase_anim/requiem_stride_climb.kf": "743037785dd3b93c33474257c4b7f077ac0b851059d1dd98c139f9d2d6218835",
+    "Animations/xbase_anim/requiem_stride_floor.kf": "e0a1e4c4b5edd17570251a88f76080f62e1688f2d022711a1764e248b29471cc",
+    "Animations/xbase_anim/requiem_stride_ground.kf": "e099f2c3735c9a242b9d224e7e24f05dae576017deda844d6663f7d7dc34a29e",
+    "Animations/xbase_anim/requiem_stride_high.kf": "ec6d9100ebba5b2c256589aa38684e6db944f8bbd03806365d6969068b858959",
+    "Animations/xbase_animkna/requiem_stride_bed.kf": "6fa577bdb3a284132a5b384c4e63ae5125d978db032c955fafec61d364f994c1",
+    "Animations/xbase_animkna/requiem_stride_chairfront.kf": "b606fe6dfbe8b97b84592bd3a344e2f22370a3c6b2150f91e59248714f84f6f0",
+    "Animations/xbase_animkna/requiem_stride_chairleft.kf": "a39cc710494c926cfdf9a681647e952c03122350b92ff99ded3658ff6e80ba17",
+    "Animations/xbase_animkna/requiem_stride_chairright.kf": "bedc88b9b88b91eb63184f3b0a2c3747cfbd3a9f167735156d790ab598db43db",
+    "Animations/xbase_animkna/requiem_stride_climb.kf": "1ca509045b408379a9ea10f456a5a09a1a36795ff2e663c056c8dbb86cef1c73",
+    "Animations/xbase_animkna/requiem_stride_floor.kf": "a7254e22f8a2ffa9fb201d29e69f3fce6974c6b3e294304805ec0e5773334b25",
+    "Animations/xbase_animkna/requiem_stride_ground.kf": "598370faddb574b28614c2acfa114c3edd9b36a510bec3572aeb1476569192de",
+    "Animations/xbase_animkna/requiem_stride_high.kf": "73edc8804ea04bd57a0c4dee19324aa03af7f594d124f62adfe456c0c52d389f"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-20",
+  "status": "IMPLEMENTED / TESTED bounded scope / INSTALLED",
+  "goal": "Shift Galbedir desk right and optical shelf left; clear the timber",
+  "poses": {
+    "desk": [
+      307,
+      -484,
+      58,
+      90
+    ],
+    "chair": [
+      219,
+      -484,
+      42,
+      270
+    ],
+    "shelf": [
+      350,
+      -256,
+      120,
+      270
+    ]
+  },
+  "taskStageDelta": {
+    "poseOnlyReferences": 22,
+    "added": 0,
+    "removed": 0,
+    "deskRelativePosesPreserved": true,
+    "opticalRelativePosesPreserved": true,
+    "allOtherRecordsAndMetadataUnchanged": true,
+    "ruOverlayByteIdentical": true
+  },
+  "native": {
+    "engine": "OpenMW 0.51",
+    "profile": "isolated masters + staged Cities + current repository runtime/assets",
+    "admissions": 8,
+    "actualSitRiseCycles": 2,
+    "rigs": [
+      "standard",
+      "beast"
+    ],
+    "groundedExits": 2,
+    "finalViews": 4,
+    "results": "PASS"
+  },
+  "static": {
+    "contentRUEN": "PASS",
+    "sourceMetadata": "PASS",
+    "furnitureWallsFloorsDoors": "PASS",
+    "shelfFullMeshArchitectureIntersection": "none",
+    "oldShelfNegativeControl": "intersection reproduced",
+    "opticalRig": "Original relative transforms retained; nested globe/tripod reviewed visually, not treated as a flat-bottom object"
+  },
+  "installation": {
+    "activeAddon": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities.omwaddon",
+    "files": {
+      "Requiem_Cities.omwaddon": {
+        "currentSourceBuild": "52ba1c47202dab24f7c1e7fb39bf249073b87db6c1f01b19091836eba2027ee8",
+        "installed": "52ba1c47202dab24f7c1e7fb39bf249073b87db6c1f01b19091836eba2027ee8",
+        "match": true
+      },
+      "Requiem_Cities_RU.omwaddon": {
+        "currentSourceBuild": "4469e111a5681c6dbd8f1ae39f8f0816eea8f285a7ca60b61b54ab09780cbb96",
+        "installed": "4469e111a5681c6dbd8f1ae39f8f0816eea8f285a7ca60b61b54ab09780cbb96",
+        "match": true
+      },
+      "Requiem_Cities_RU.cel": {
+        "currentSourceBuild": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+        "installed": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+        "match": true
+      }
+    },
+    "magesCellByteIdenticalToNativeReviewedStage": true,
+    "concurrentUnrelatedDelta": [
+      {
+        "cell": "Balmora, Eight Plates",
+        "ref": "0x100dcb5",
+        "beforeX": 27,
+        "afterX": 51,
+        "source": "separate concurrent source edit, retained; outside task test scope"
+      }
+    ]
+  },
+  "limits": [
+    "User appearance acceptance pending",
+    "No full-profile PLAYER/save-load or simultaneous NPC traffic test",
+    "No exhaustive passage campaign; architecture and stairs unchanged",
+    "No legacy-save migration or external dependency edits"
+  ],
+  "beforeHashes": {
+    "Requiem_Cities.omwaddon": "d761bd33a0b7babcc0127f08338c7338e34e9a0ca5187a0bbced3d2edc6fb26d",
+    "Requiem_Cities_RU.omwaddon": "4469e111a5681c6dbd8f1ae39f8f0816eea8f285a7ca60b61b54ab09780cbb96",
+    "requiem_cities_interiors.json": "a7328cf5fc6d7ed8c69f3c2f5dc774af4aa0ad5d9bf632ff9e3775adbbbe0a2a"
+  }
+}

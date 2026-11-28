@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-19",
+  "commit": "No commit; base 3c597cd",
+  "status": "IMPLEMENTED / installed trial; scoped native and static checks TESTED; user acceptance pending",
+  "vanillaGuildStairs": [
+    {
+      "ref": "0xa3a6",
+      "id": "in_hlaalu_hall_stairsr",
+      "pose": [
+        256.0,
+        0.0,
+        -256.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ]
+    },
+    {
+      "ref": "0xdec0",
+      "id": "in_hlaalu_hall_stairsl",
+      "pose": [
+        -256.0,
+        -256.0,
+        0.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "master": "Morrowind.esm",
+      "id": "in_hlaalu_room_rail",
+      "model": "i\\In_Hlaalu_Room_Rail.NIF"
+    },
+    {
+      "master": "Tamriel_Data.esm",
+      "id": "T_De_SetHla_I_Stairs_L_01",
+      "model": "tr\\i\\TR_in_hla_stair_L_01.nif"
+    },
+    {
+      "master": "Tamriel_Data.esm",
+      "id": "T_De_SetHla_I_Stairs_M_01",
+      "model": "tr\\i\\TR_in_hla_stair_M_01.nif"
+    },
+    {
+      "master": "Tamriel_Data.esm",
+      "id": "T_De_SetHla_I_Stairs_M_02",
+      "model": "tr\\i\\tr_in_hla_stair_m_02.nif"
+    }
+  ],
+  "decision": "Three existing native-scale L01 flights become M01: no tall one-sided panel, retained upper opening frame, closed sloping infill. Add native Hlaalu rail between existing first-floor posts.",
+  "delta": {
+    "Requiem_Cities.omwaddon": [
+      {
+        "cell": "Balmora, Guild of Mages",
+        "nameOnly": [
+          "0x540",
+          "0x541",
+          "0x542"
+        ],
+        "addedRail": "0x3596",
+        "allOtherRefsAndRecordsUnchanged": true
+      }
+    ],
+    "Requiem_Cities_RU.omwaddon": [
+      "TES3 master filesize only"
+    ]
+  },
+  "geometry": {
+    "flights": 3,
+    "roofSamples": 726,
+    "portSamples": 336,
+    "walkingWidthSamples": 315,
+    "envelopeSamples": 2592,
+    "minimumHeadroom": 217.25502167683743,
+    "maximumVisibleCollisionStep": 16.000319183037675,
+    "railSamples": 36,
+    "oldTallPanelNegativeControl": "PASS",
+    "missingRoofNegativeControl": "PASS",
+    "missingLowerFloorNegativeControl": "PASS"
+  },
+  "native": {
+    "engine": "OpenMW 0.51",
+    "views": 15,
+    "roofRays": 150,
+    "roofFailures": 0,
+    "continuousOrdinaryPlayerWalkLegs": 6,
+    "noIntermediateTeleports": true,
+    "actorHalfExtents": [
+      29.2799949646,
+      28.4799976349,
+      66.5
+    ],
+    "scope": "All three flights up/down and four served levels, upper/lower/side/reverse views, frames/ceilings/beam/post/floor joins; rail viewed both sides."
+  },
+  "renderingChecks": "Front-facing triangle checks for both outer sloping infill sides and both rail sides; old L01 tall-panel negative control reproduces user defect.",
+  "rejectedCandidate": "M02 retains low sides but omits upper frame, exposing a visible join below the upper floor in this assembly. It was reviewed only in the disposable stage and never installed.",
+  "externalDependenciesModified": false,
+  "installedMatchesReviewedStage": true,
+  "untested": [
+    "user appearance acceptance",
+    "simultaneous NPC traffic and other actor bodies",
+    "full-profile save/load and quest playthrough",
+    "intentional jumping over the low rail"
+  ],
+  "sha256": {
+    "Requiem_Cities.omwaddon": "b5f733239a1fa59dce2ab20b810e03d62d3ed1b41f4396b5b1b40d6c2f62ec31",
+    "Requiem_Cities_RU.omwaddon": "ea9e41d789287f268f3930c7365b6ebc112b540a21114843c9db2534db2c8875",
+    "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de"
+  },
+  "sourceSha256": {
+    "tools/requiem_cities_mages_guild.py": "c81e1326758d915d12ad530233f0ed527d6de12105c02bf26b41cd3218d87ecf",
+    "tools/test_requiem_cities.py": "5c7a32b944d7eb88e8c8cf2c48572b9dcca74ed39251957d350c07a2942943b0",
+    "tools/test_mages_open_stairs.py": "3af10b538279ab046e854e0cfb9e4bd9705dd7e8fe946f479f9cc419a1a1c424"
+  },
+  "photoSha256": {
+    "middle-side-reverse.jpg": "e9a72896348b59652d6c390124b8dbd964ecbf2528fa3e633a25e55078a7817a",
+    "basement-stair-upper.jpg": "8d65b13b64622b2bd3d00884158950078b3df5622d9718c379dba2cd1219df01",
+    "rejected-M02-lower-floor-join.jpg": "00df30042677319973615db65c0483b3bef4be0573edbe8c35b47f3edc285cfd",
+    "wide-hall-opening.jpg": "324987176855ecf63781d1fb598d2fc2e539365b786a2a1881f29809d7354705",
+    "upper-ceiling-joins.jpg": "d474463d295a6adb8044a6634da30b0b234db99181bcb873fc5c0cf548dd6649",
+    "rail-from-stair.jpg": "db1278ec9cb5df621db83232085083f88ac60a9b9e3430a844a0c7cc23f94a2d",
+    "middle-stair-underside.jpg": "b815182d6a30f2d6e99aeb405f0b294dc3d3a2a85310c9b21bd44648bc19d823",
+    "rear-ceiling-joins.jpg": "258e2f29b426013bb1604c615fee459af091c3b8a18b6a9b665358c3e64f0280",
+    "basement-stair-side.jpg": "c7d91e6535d11b499aaee9ff4cfd62d41bda5b2e518e1049a32525f47c7c9515",
+    "middle-opening-above.jpg": "8f5aeee85b3d822184e7ccc879ed14b7bcc7b216cc3d83e2e6040c4aa1b6af2a",
+    "middle-stair-lower.jpg": "b7d52d5d99e6adebdf39dafd9023ac7e5727ab494da7bce38bd8cc976b3ec00c",
+    "upper-stair-library.jpg": "fa8976be336650a2c0409972522bdff8610a7f9a2c96a899406c47f6d41916e7",
+    "upper-stair-side.jpg": "0ef6bd2bbeb5302487a556e11a6468c3da8d58a7be45bcafab5e0ee720021370",
+    "rail-from-hall.jpg": "779dac63c2ccd625574b53dce8c9b355766b411c953f467b2fcf96a2e81734d7",
+    "middle-stair-upper.jpg": "b923315f21d149b70fd4cebcebddeffd00e4eb31b8c6cac2c71f47467bcd8e8c",
+    "upper-stair-lower.jpg": "0daaee0582740564c2702ebcd598544142301fc47db59c525553fb12a84f1607"
+  }
+}

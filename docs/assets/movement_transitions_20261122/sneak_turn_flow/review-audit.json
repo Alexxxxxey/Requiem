@@ -1,0 +1,857 @@
+{
+  "method": "Offline world-foot reconstruction using actual KF/body FK plus recorded native actor XY and yaw. Native blends and native bone transforms are not observable here; only fully constrained source windows are considered. This is diagnostic, not a native sole readback.",
+  "native_samples": {
+    "female": [
+      {
+        "stage": "slow_rightFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "L",
+        "duration": 0.16400000000000015,
+        "estimated_world_foot_drift": 15.69263843653083,
+        "actor_travel": 15.690624589225303,
+        "average_actor_speed": 96.22874999999999
+      },
+      {
+        "stage": "slow_leftFinish",
+        "prefix": "requiemsneakwalkturnleft",
+        "foot": "R",
+        "duration": 0.1629999999999998,
+        "estimated_world_foot_drift": 15.672220472784339,
+        "actor_travel": 15.670051052884387,
+        "average_actor_speed": 96.11
+      },
+      {
+        "stage": "slow_leftFinish",
+        "prefix": "requiemsneakwalkturnleft",
+        "foot": "L",
+        "duration": 0.28100000000000014,
+        "estimated_world_foot_drift": 11.814112554169043,
+        "actor_travel": 11.820274954500917,
+        "average_actor_speed": 45.908461538461545
+      },
+      {
+        "stage": "fast_rightFinish",
+        "prefix": "requiemsneakrunturnrightp3_",
+        "foot": "R",
+        "duration": 0.09299999999999997,
+        "estimated_world_foot_drift": 11.429538559833102,
+        "actor_travel": 11.420739905978058,
+        "average_actor_speed": 128.78199999999998
+      },
+      {
+        "stage": "slow_rightFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "R",
+        "duration": 0.2799999999999998,
+        "estimated_world_foot_drift": 11.139522790588046,
+        "actor_travel": 11.145371236526808,
+        "average_actor_speed": 43.824615384615385
+      },
+      {
+        "stage": "fast_leftFinish",
+        "prefix": "requiemsneakrunturnleftp2_",
+        "foot": "L",
+        "duration": 0.09399999999999942,
+        "estimated_world_foot_drift": 11.105342095266938,
+        "actor_travel": 11.099774772489777,
+        "average_actor_speed": 125.89200000000001
+      },
+      {
+        "stage": "slow_quarterFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "R",
+        "duration": 0.13999999999999968,
+        "estimated_world_foot_drift": 10.308126155847432,
+        "actor_travel": 10.305886667337267,
+        "average_actor_speed": 73.74857142857142
+      },
+      {
+        "stage": "fast_quarterFinish",
+        "prefix": "requiemsneakrunturnrightp1_",
+        "foot": "L",
+        "duration": 0.09299999999999997,
+        "estimated_world_foot_drift": 10.001866877477351,
+        "actor_travel": 9.99162149002853,
+        "average_actor_speed": 107.58
+      },
+      {
+        "stage": "slow_quarterFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "L",
+        "duration": 0.1380000000000008,
+        "estimated_world_foot_drift": 7.794641840982316,
+        "actor_travel": 7.791854721438248,
+        "average_actor_speed": 57.67857142857143
+      },
+      {
+        "stage": "fast_rightFinish",
+        "prefix": "requiemsneakrunturnrightp3_",
+        "foot": "L",
+        "duration": 0.1869999999999994,
+        "estimated_world_foot_drift": 7.778232613786019,
+        "actor_travel": 7.769491617860268,
+        "average_actor_speed": 48.77666666666667
+      },
+      {
+        "stage": "slow_alternate6",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "L",
+        "duration": 0.08800000000000008,
+        "estimated_world_foot_drift": 7.575712725057706,
+        "actor_travel": 7.647385174031659,
+        "average_actor_speed": 88.56200000000001
+      },
+      {
+        "stage": "fast_pause",
+        "prefix": "requiemsneakrunturnleftp2_",
+        "foot": "R",
+        "duration": 0.18400000000000105,
+        "estimated_world_foot_drift": 7.351927939861529,
+        "actor_travel": 7.351652875374357,
+        "average_actor_speed": 45.49555555555556
+      },
+      {
+        "stage": "fast_leftFinish",
+        "prefix": "requiemsneakrunturnleftp2_",
+        "foot": "R",
+        "duration": 0.16300000000000026,
+        "estimated_world_foot_drift": 6.734263409723055,
+        "actor_travel": 6.740452507065121,
+        "average_actor_speed": 45.558749999999996
+      },
+      {
+        "stage": "slow_rightFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "L",
+        "duration": 0.1399999999999999,
+        "estimated_world_foot_drift": 5.281481465962197,
+        "actor_travel": 5.280340898086033,
+        "average_actor_speed": 35.64142857142857
+      },
+      {
+        "stage": "slow_alternate4",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "R",
+        "duration": 0.08199999999999985,
+        "estimated_world_foot_drift": 4.9132861488768755,
+        "actor_travel": 5.144015940877265,
+        "average_actor_speed": 63.932
+      },
+      {
+        "stage": "slow_leftFinish",
+        "prefix": "requiemsneakwalkturnleft",
+        "foot": "R",
+        "duration": 0.1379999999999999,
+        "estimated_world_foot_drift": 4.8800676257665625,
+        "actor_travel": 4.879231496865052,
+        "average_actor_speed": 33.70714285714286
+      },
+      {
+        "stage": "slow_alternate3",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "R",
+        "duration": 0.08399999999999963,
+        "estimated_world_foot_drift": 4.377465583481815,
+        "actor_travel": 4.406551940009361,
+        "average_actor_speed": 53.638
+      }
+    ],
+    "male": [
+      {
+        "stage": "slow_rightFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "L",
+        "duration": 0.16300000000000003,
+        "estimated_world_foot_drift": 15.68303509667435,
+        "actor_travel": 15.680318874308597,
+        "average_actor_speed": 96.1525
+      },
+      {
+        "stage": "slow_leftFinish",
+        "prefix": "requiemsneakwalkturnleft",
+        "foot": "R",
+        "duration": 0.1629999999999998,
+        "estimated_world_foot_drift": 15.649923373259352,
+        "actor_travel": 15.649319474021853,
+        "average_actor_speed": 95.92875000000001
+      },
+      {
+        "stage": "fast_quarterFinish",
+        "prefix": "requiemsneakrunturnrightp1_",
+        "foot": "R",
+        "duration": 0.09299999999999997,
+        "estimated_world_foot_drift": 11.787223939800242,
+        "actor_travel": 11.803253788680538,
+        "average_actor_speed": 130.256
+      },
+      {
+        "stage": "fast_leftFinish",
+        "prefix": "requiemsneakrunturnleftp2_",
+        "foot": "L",
+        "duration": 0.09299999999999997,
+        "estimated_world_foot_drift": 11.299997421506886,
+        "actor_travel": 11.30084067669305,
+        "average_actor_speed": 127.624
+      },
+      {
+        "stage": "slow_rightFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "R",
+        "duration": 0.2799999999999998,
+        "estimated_world_foot_drift": 11.012005923343915,
+        "actor_travel": 11.016011074794688,
+        "average_actor_speed": 43.14846153846153
+      },
+      {
+        "stage": "slow_leftFinish",
+        "prefix": "requiemsneakwalkturnleft",
+        "foot": "L",
+        "duration": 0.2799999999999998,
+        "estimated_world_foot_drift": 10.946534525061763,
+        "actor_travel": 10.947556805059238,
+        "average_actor_speed": 42.45538461538461
+      },
+      {
+        "stage": "fast_rightFinish",
+        "prefix": "requiemsneakrunturnrightp3_",
+        "foot": "R",
+        "duration": 0.08999999999999986,
+        "estimated_world_foot_drift": 10.930388688620706,
+        "actor_travel": 10.923648657843211,
+        "average_actor_speed": 126.748
+      },
+      {
+        "stage": "slow_quarterFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "R",
+        "duration": 0.14000000000000057,
+        "estimated_world_foot_drift": 10.28463906548367,
+        "actor_travel": 10.282655299094687,
+        "average_actor_speed": 73.6842857142857
+      },
+      {
+        "stage": "slow_quarterFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "L",
+        "duration": 0.13999999999999968,
+        "estimated_world_foot_drift": 8.014840186081184,
+        "actor_travel": 8.013551023110784,
+        "average_actor_speed": 58.16428571428571
+      },
+      {
+        "stage": "fast_leftFinish",
+        "prefix": "requiemsneakrunturnleftp2_",
+        "foot": "R",
+        "duration": 0.18700000000000117,
+        "estimated_world_foot_drift": 7.9718344943004125,
+        "actor_travel": 7.9689522523353595,
+        "average_actor_speed": 46.92
+      },
+      {
+        "stage": "fast_alternate2",
+        "prefix": "requiemsneakrunturnrightp2_",
+        "foot": "R",
+        "duration": 0.09199999999999875,
+        "estimated_world_foot_drift": 7.904982663317624,
+        "actor_travel": 7.431130465817424,
+        "average_actor_speed": 79.976
+      },
+      {
+        "stage": "fast_pause",
+        "prefix": "requiemsneakrunturnleftp2_",
+        "foot": "R",
+        "duration": 0.18700000000000117,
+        "estimated_world_foot_drift": 7.540830364108499,
+        "actor_travel": 7.53919093802511,
+        "average_actor_speed": 46.40555555555555
+      },
+      {
+        "stage": "fast_rightFinish",
+        "prefix": "requiemsneakrunturnrightp3_",
+        "foot": "L",
+        "duration": 0.1869999999999994,
+        "estimated_world_foot_drift": 7.386158372780923,
+        "actor_travel": 7.376211764856001,
+        "average_actor_speed": 44.25
+      },
+      {
+        "stage": "slow_alternate6",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "L",
+        "duration": 0.08700000000000063,
+        "estimated_world_foot_drift": 6.441350350607174,
+        "actor_travel": 6.381010891700491,
+        "average_actor_speed": 88.93199999999999
+      },
+      {
+        "stage": "slow_rightFinish",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "L",
+        "duration": 0.1399999999999999,
+        "estimated_world_foot_drift": 5.271863087642316,
+        "actor_travel": 5.270037950527492,
+        "average_actor_speed": 35.78285714285715
+      },
+      {
+        "stage": "slow_leftFinish",
+        "prefix": "requiemsneakwalkturnleft",
+        "foot": "R",
+        "duration": 0.14000000000000012,
+        "estimated_world_foot_drift": 5.162414446743812,
+        "actor_travel": 5.162480024174431,
+        "average_actor_speed": 35.17285714285715
+      },
+      {
+        "stage": "slow_alternate4",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "R",
+        "duration": 0.08699999999999974,
+        "estimated_world_foot_drift": 4.83128604327408,
+        "actor_travel": 5.394747445432437,
+        "average_actor_speed": 64.03
+      },
+      {
+        "stage": "slow_alternate3",
+        "prefix": "requiemsneakwalkturnrightp2_",
+        "foot": "R",
+        "duration": 0.08800000000000008,
+        "estimated_world_foot_drift": 4.54513328115501,
+        "actor_travel": 4.3626138953612905,
+        "average_actor_speed": 51.056
+      }
+    ]
+  },
+  "source_metrics": {
+    "requiemsneakwalkturnright": {
+      "mode": "sneakWalking",
+      "entry_phase": 0,
+      "pelvis_z_range": [
+        62.48928962034332,
+        71.42122981688553
+      ],
+      "pelvis_z_swing": 8.931940196542207,
+      "forward_lean_range": [
+        32.81941308824882,
+        37.156552136675394
+      ],
+      "forward_lean_swing": 4.337139048426572,
+      "loop_period": 1.0333333015441895,
+      "steps": {
+        "L": [
+          [
+            0.1,
+            0.36,
+            90
+          ],
+          [
+            0.62,
+            0.84,
+            180
+          ]
+        ],
+        "R": [
+          [
+            0.3,
+            0.66,
+            180
+          ]
+        ]
+      }
+    },
+    "requiemsneakwalkturnrightp1_": {
+      "mode": "sneakWalking",
+      "entry_phase": 0.25,
+      "pelvis_z_range": [
+        62.65971220521365,
+        66.1201400756836
+      ],
+      "pelvis_z_swing": 3.4604278704699425,
+      "forward_lean_range": [
+        32.85528710627605,
+        37.09668465683682
+      ],
+      "forward_lean_swing": 4.2413975505607695,
+      "loop_period": 1.0333333015441895,
+      "steps": {
+        "R": [
+          [
+            0.1,
+            0.36,
+            90
+          ],
+          [
+            0.62,
+            0.84,
+            180
+          ]
+        ],
+        "L": [
+          [
+            0.3,
+            0.66,
+            180
+          ]
+        ]
+      }
+    },
+    "requiemsneakwalkturnrightp2_": {
+      "mode": "sneakWalking",
+      "entry_phase": 0.5,
+      "pelvis_z_range": [
+        62.89002192254163,
+        70.00209045410156
+      ],
+      "pelvis_z_swing": 7.112068531559935,
+      "forward_lean_range": [
+        32.67817045451742,
+        37.250226181201576
+      ],
+      "forward_lean_swing": 4.572055726684155,
+      "loop_period": 1.0333333015441895,
+      "steps": {
+        "R": [
+          [
+            0.1,
+            0.36,
+            90
+          ],
+          [
+            0.62,
+            0.84,
+            180
+          ]
+        ],
+        "L": [
+          [
+            0.3,
+            0.66,
+            180
+          ]
+        ]
+      }
+    },
+    "requiemsneakwalkturnrightp3_": {
+      "mode": "sneakWalking",
+      "entry_phase": 0.75,
+      "pelvis_z_range": [
+        62.280485781501234,
+        66.20155334472656
+      ],
+      "pelvis_z_swing": 3.9210675632253285,
+      "forward_lean_range": [
+        32.64863026072834,
+        37.23430103121812
+      ],
+      "forward_lean_swing": 4.585670770489784,
+      "loop_period": 1.0333333015441895,
+      "steps": {
+        "L": [
+          [
+            0.1,
+            0.36,
+            90
+          ],
+          [
+            0.62,
+            0.84,
+            180
+          ]
+        ],
+        "R": [
+          [
+            0.3,
+            0.66,
+            180
+          ]
+        ]
+      }
+    },
+    "requiemsneakrunturnright": {
+      "mode": "sneakRunning",
+      "entry_phase": 0,
+      "pelvis_z_range": [
+        62.34838104248047,
+        69.50093833923337
+      ],
+      "pelvis_z_swing": 7.152557296752903,
+      "forward_lean_range": [
+        30.657977753266017,
+        42.56161397633689
+      ],
+      "forward_lean_swing": 11.903636223070876,
+      "loop_period": 0.8666666746139526,
+      "steps": {
+        "L": [
+          [
+            0.1,
+            0.36,
+            90
+          ],
+          [
+            0.62,
+            0.84,
+            180
+          ]
+        ],
+        "R": [
+          [
+            0.3,
+            0.66,
+            180
+          ]
+        ]
+      }
+    },
+    "requiemsneakrunturnrightp1_": {
+      "mode": "sneakRunning",
+      "entry_phase": 0.25,
+      "pelvis_z_range": [
+        63.52795219421361,
+        73.48025512695312
+      ],
+      "pelvis_z_swing": 9.952302932739514,
+      "forward_lean_range": [
+        31.181424158188758,
+        42.67959312939549
+      ],
+      "forward_lean_swing": 11.498168971206734,
+      "loop_period": 0.8666666746139526,
+      "steps": {
+        "R": [
+          [
+            0.1,
+            0.36,
+            90
+          ],
+          [
+            0.62,
+            0.84,
+            180
+          ]
+        ],
+        "L": [
+          [
+            0.3,
+            0.66,
+            180
+          ]
+        ]
+      }
+    },
+    "requiemsneakrunturnrightp2_": {
+      "mode": "sneakRunning",
+      "entry_phase": 0.5,
+      "pelvis_z_range": [
+        62.40874099731445,
+        69.36453381706693
+      ],
+      "pelvis_z_swing": 6.9557928197524745,
+      "forward_lean_range": [
+        30.65805782844387,
+        42.69035820875482
+      ],
+      "forward_lean_swing": 12.032300380310954,
+      "loop_period": 0.8666666746139526,
+      "steps": {
+        "R": [
+          [
+            0.1,
+            0.36,
+            90
+          ],
+          [
+            0.62,
+            0.84,
+            180
+          ]
+        ],
+        "L": [
+          [
+            0.3,
+            0.66,
+            180
+          ]
+        ]
+      }
+    },
+    "requiemsneakrunturnrightp3_": {
+      "mode": "sneakRunning",
+      "entry_phase": 0.75,
+      "pelvis_z_range": [
+        63.44422539983477,
+        73.95755004882812
+      ],
+      "pelvis_z_swing": 10.513324648993354,
+      "forward_lean_range": [
+        31.217783764660176,
+        42.63698109071618
+      ],
+      "forward_lean_swing": 11.419197326056008,
+      "loop_period": 0.8666666746139526,
+      "steps": {
+        "L": [
+          [
+            0.1,
+            0.36,
+            90
+          ],
+          [
+            0.62,
+            0.84,
+            180
+          ]
+        ],
+        "R": [
+          [
+            0.3,
+            0.66,
+            180
+          ]
+        ]
+      }
+    }
+  },
+  "source_handoffs": {
+    "female": [
+      {
+        "stage": "slow_rightFinish",
+        "last_turn_phase": 0.8994312403800413,
+        "sample_gap": {
+          "Bip01 Pelvis": 2.5419242867539342,
+          "Bip01 L Foot": 7.590938355951715,
+          "Bip01 R Foot": 6.786391239540662,
+          "Bip01 L Hand": 3.2366896686194337,
+          "Bip01 R Hand": 4.0671848140424505
+        },
+        "frame_interval": 0.028000000000000025
+      },
+      {
+        "stage": "slow_leftFinish",
+        "last_turn_phase": 0.8761931429784667,
+        "sample_gap": {
+          "Bip01 Pelvis": 3.5428555172606964,
+          "Bip01 L Foot": 16.400918685895313,
+          "Bip01 R Foot": 7.471618172081671,
+          "Bip01 L Hand": 3.527695453435661,
+          "Bip01 R Hand": 3.3775697922660015
+        },
+        "frame_interval": 0.022999999999999687
+      },
+      {
+        "stage": "slow_quarterFinish",
+        "last_turn_phase": 0.49585317127540257,
+        "sample_gap": {
+          "Bip01 Pelvis": 6.514329114527283,
+          "Bip01 L Foot": 8.692111589027629,
+          "Bip01 R Foot": 8.446183171895289,
+          "Bip01 L Hand": 8.390622200172276,
+          "Bip01 R Hand": 6.333782821794028
+        },
+        "frame_interval": 0.022999999999999687
+      },
+      {
+        "stage": "slow_alternate9",
+        "last_turn_phase": 0.9950864603789916,
+        "sample_gap": {
+          "Bip01 Pelvis": 0.5924654111475678,
+          "Bip01 L Foot": 2.7538029434541595,
+          "Bip01 R Foot": 13.703344464460054,
+          "Bip01 L Hand": 20.537414393434577,
+          "Bip01 R Hand": 9.495905621216586
+        },
+        "frame_interval": 0.020999999999999908
+      },
+      {
+        "stage": "fast_rightFinish",
+        "last_turn_phase": 0.8784258812756898,
+        "sample_gap": {
+          "Bip01 Pelvis": 4.531487887835948,
+          "Bip01 L Foot": 9.755193513166814,
+          "Bip01 R Foot": 13.668079262735004,
+          "Bip01 L Hand": 6.921906906394302,
+          "Bip01 R Hand": 6.252438799776091
+        },
+        "frame_interval": 0.022999999999999687
+      },
+      {
+        "stage": "fast_leftFinish",
+        "last_turn_phase": 0.8879353017471273,
+        "sample_gap": {
+          "Bip01 Pelvis": 2.1031276436454727,
+          "Bip01 L Foot": 4.439689144194431,
+          "Bip01 R Foot": 19.97351746325776,
+          "Bip01 L Hand": 2.962508050189611,
+          "Bip01 R Hand": 3.061066964425041
+        },
+        "frame_interval": 0.022999999999999687
+      },
+      {
+        "stage": "fast_quarterFinish",
+        "last_turn_phase": 0.4657936212421259,
+        "sample_gap": {
+          "Bip01 Pelvis": 9.67190028065293,
+          "Bip01 L Foot": 43.70131119737656,
+          "Bip01 R Foot": 42.12398824344046,
+          "Bip01 L Hand": 9.296219838488048,
+          "Bip01 R Hand": 9.677791514931512
+        },
+        "frame_interval": 0.022999999999999687
+      },
+      {
+        "stage": "fast_alternate6",
+        "last_turn_phase": 0.9817520903265982,
+        "sample_gap": {
+          "Bip01 Pelvis": 0.7526747382174124,
+          "Bip01 L Foot": 5.995202591218396,
+          "Bip01 R Foot": 10.719595214362117,
+          "Bip01 L Hand": 10.783619643588029,
+          "Bip01 R Hand": 8.520158059980883
+        },
+        "frame_interval": 0.020000000000003126
+      },
+      {
+        "stage": "fast_resume",
+        "last_turn_phase": 0.9071855954832984,
+        "sample_gap": {
+          "Bip01 Pelvis": 0.839751383085308,
+          "Bip01 L Foot": 2.1795167419545134,
+          "Bip01 R Foot": 11.533599994257983,
+          "Bip01 L Hand": 1.7458697633012306,
+          "Bip01 R Hand": 1.755865454984601
+        },
+        "frame_interval": 0.023999999999997357
+      }
+    ],
+    "male": [
+      {
+        "stage": "slow_rightFinish",
+        "last_turn_phase": 0.8995181996709276,
+        "sample_gap": {
+          "Bip01 Pelvis": 2.362143633644703,
+          "Bip01 L Foot": 7.407280304678134,
+          "Bip01 R Foot": 6.217659399334103,
+          "Bip01 L Hand": 3.2264439939029446,
+          "Bip01 R Hand": 3.717411515041049
+        },
+        "frame_interval": 0.02400000000000002
+      },
+      {
+        "stage": "slow_leftFinish",
+        "last_turn_phase": 0.9085402823479468,
+        "sample_gap": {
+          "Bip01 Pelvis": 2.3933499148245425,
+          "Bip01 L Foot": 10.117127962102453,
+          "Bip01 R Foot": 5.185763868138349,
+          "Bip01 L Hand": 3.5842616915185475,
+          "Bip01 R Hand": 3.074253397927825
+        },
+        "frame_interval": 0.020000000000000018
+      },
+      {
+        "stage": "slow_quarterFinish",
+        "last_turn_phase": 0.488809468711833,
+        "sample_gap": {
+          "Bip01 Pelvis": 6.433233300577844,
+          "Bip01 L Foot": 8.50174666201988,
+          "Bip01 R Foot": 8.899488331212769,
+          "Bip01 L Hand": 7.437670039293333,
+          "Bip01 R Hand": 6.00750836231268
+        },
+        "frame_interval": 0.02400000000000002
+      },
+      {
+        "stage": "slow_alternate9",
+        "last_turn_phase": 0.9928255188153547,
+        "sample_gap": {
+          "Bip01 Pelvis": 0.6904700377544323,
+          "Bip01 L Foot": 2.9181894984951326,
+          "Bip01 R Foot": 15.04978122920978,
+          "Bip01 L Hand": 23.876251045762437,
+          "Bip01 R Hand": 11.241218765695
+        },
+        "frame_interval": 0.02200000000000024
+      },
+      {
+        "stage": "fast_rightFinish",
+        "last_turn_phase": 0.907928582328627,
+        "sample_gap": {
+          "Bip01 Pelvis": 2.6513688872772296,
+          "Bip01 L Foot": 6.363140245026051,
+          "Bip01 R Foot": 6.378271066398109,
+          "Bip01 L Hand": 4.5704536821951836,
+          "Bip01 R Hand": 4.418184485121324
+        },
+        "frame_interval": 0.02200000000000024
+      },
+      {
+        "stage": "fast_leftFinish",
+        "last_turn_phase": 0.8929353780422606,
+        "sample_gap": {
+          "Bip01 Pelvis": 1.6807673266949505,
+          "Bip01 L Foot": 2.7608334962097434,
+          "Bip01 R Foot": 17.507981175359365,
+          "Bip01 L Hand": 2.5516287736840444,
+          "Bip01 R Hand": 2.6173014591221833
+        },
+        "frame_interval": 0.022999999999999687
+      },
+      {
+        "stage": "fast_quarterFinish",
+        "last_turn_phase": 0.48129504043952837,
+        "sample_gap": {
+          "Bip01 Pelvis": 9.73893594291825,
+          "Bip01 L Foot": 46.510557586966556,
+          "Bip01 R Foot": 43.026731676705694,
+          "Bip01 L Hand": 9.526866300546558,
+          "Bip01 R Hand": 9.615317611810054
+        },
+        "frame_interval": 0.022999999999999687
+      },
+      {
+        "stage": "fast_alternate6",
+        "last_turn_phase": 0.9720332010987058,
+        "sample_gap": {
+          "Bip01 Pelvis": 0.8507642861540174,
+          "Bip01 L Foot": 5.274383202412447,
+          "Bip01 R Foot": 5.155605168199493,
+          "Bip01 L Hand": 2.391188562684574,
+          "Bip01 R Hand": 1.3371606260611528
+        },
+        "frame_interval": 0.023999999999997357
+      },
+      {
+        "stage": "fast_resume",
+        "last_turn_phase": 0.9074355992981332,
+        "sample_gap": {
+          "Bip01 Pelvis": 0.8503242273561578,
+          "Bip01 L Foot": 2.0788954033310674,
+          "Bip01 R Foot": 11.447252903350881,
+          "Bip01 L Hand": 1.7405158299740047,
+          "Bip01 R Hand": 1.7486762734043177
+        },
+        "frame_interval": 0.02400000000000091
+      }
+    ]
+  },
+  "status": "AUDITED / proposal only; runtime and assets unchanged",
+  "source_sha256": {
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "c25ae66cba2e56fe6fcfbb90ba2d18668fa5114e581836947ac87ea686cc5b04",
+    "scripts/Requiem/crouch_walk_animation.lua": "f045b5655067a8d66dc29eac4b3a23ca245e618ea747b9ad6d60521259deb13d",
+    "scripts/Requiem/source_turn_data.lua": "032a7556e0ef5a01fec27348f6197fe12153fe9e6ef0cd648636fd8a9c18fd5d",
+    "tools/animation_assets/full_turns.json": "6239d0b7744091032d466a9cac0a4938e681ee149ad1c3f23ef3c45229471d70"
+  },
+  "world_reconstruction_notes": [
+    "The existing foot-support test checks FK ankle XY against the character origin. It does not cancel native actor translation.",
+    "Reconstruction uses world ankle = native actor position + Z_rotation(-recorded native yaw) * KF FK ankle. Only fully constrained mid-stance windows from authoring metadata are considered. Native blending is unavailable, so this is an estimate, not direct native bone/sole telemetry.",
+    "The inspected slow full-turn windows have 15.65-15.69 units estimated ankle drift over about 0.16s, almost identical to actor translation. Fast windows show about 11-12 units over about 0.09s.",
+    "Partial-turn handoff gaps compare the last sampled unblended source pose with the next sampled owned gait (about 0.023s later). These numbers are the distance the crossfade must bridge, not an observed one-frame visible teleport.",
+    "The 90-degree turns exit at roughly 0.47-0.50 of a 180-degree source. The source authored exit bridge at the end of the full clip is therefore not used.",
+    "Pelvis Z swing includes accepted gait flight and entry/exit bridges. It is a review candidate, not an assertion that all natural vertical motion should be removed."
+  ],
+  "proposed_priority": [
+    "Fit support motion against actual actor travel; preserve free input, work in the existing turn system.",
+    "Give partial 90-degree turns a contact-aware finish or authored quarter-turn; avoid cutting a half-turn mid-swing.",
+    "Reduce entry/exit height dip on high gait phases; preserve the low stance and useful weight transfer.",
+    "Retune arm swing and shoulder/hip lead for a turn rather than exact straight-gait arm motion."
+  ]
+}

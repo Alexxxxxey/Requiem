@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-17",
+  "status": "IMPLEMENTED; static TESTED; native fixture approaches TESTED across recorded phases and focused retries",
+  "goal": "Clear obstructed furniture circulation in both Balmora guilds and Lucky Lockup.",
+  "addons": {
+    "Requiem_Cities.omwaddon": "5388229508ee530983fabfb7c3ed697a9c27ecd22f95f45d9b76f01e8127be5e",
+    "Requiem_Cities_RU.omwaddon": "b3045e53c3856aa4558ff8f3c4620024a35b4804f9bc843fca04b32d65bd694a"
+  },
+  "layoutSha256": "cf1257d6fe428264491425eec54b03fc2eb1112b29d802b49c28e28e259f4fc8",
+  "static": "static.json",
+  "scope": "scope.json",
+  "nativeRuns": "native_runs.json",
+  "coverage": "coverage.json",
+  "views": "views.json",
+  "preview": "preview.jpg",
+  "nativeCoverage": {
+    "requiredFixtureOrBerthApproaches": 143,
+    "missingPositiveResults": 0,
+    "assembly": "Mages and unchanged Fighters/Lucky floors retain their recorded positive approaches. Changed fixtures receive later native correction passes/retries. This is not a single continuous full-profile tour.",
+    "finalCellar": "10 containers plus return: 11 PASS / 0 FAIL.",
+    "finalSmallTable": "Entry to formerly blocked Eydis side table and return: 2 PASS / 0 FAIL.",
+    "fightersUpperFloor": "All berths/fixtures plus return: 12 PASS / 0 FAIL.",
+    "luckyUpperPublicFloor": "6 fixtures plus return: 7 PASS / 0 FAIL.",
+    "todwendyBed": "Shifted bed, retained wash table and return: 3 PASS / 0 FAIL.",
+    "sequentialFailureRetained": "Lucky first floor: 22 PASS / 1 BLOCKED plus blocked retreat at the native door post. Isolated entry-to-chair 3708 and return: 2 PASS / 0 FAIL without moving furniture."
+  },
+  "reviewSetup": [
+    "OpenMW 0.51; ordinary PLAYER bounds (29.279995,28.479998,66.5).",
+    "Case starts at the recorded street entrance, floor landing or separately keyed-cellar landing. Normal collision walking, no jumps or intermediate fixture teleports.",
+    "Door collision retained at controlled fully-open +90-degree poses; this does not test rental/ownership activation.",
+    "NPCs parked on another loaded floor only in unsaved review world. No production script registration.",
+    "Six-panel gallery uses final corrected subjects. Some indexed unchanged subjects were photographed before unrelated later Fighters clearance changes. Failed/camera-occluded attempts are not final views."
+  ],
+  "limitations": [
+    "Full gameplay-profile UI/current-save loading is UNTESTED.",
+    "Normal NPC schedules/traffic and simultaneous occupancy are UNTESTED.",
+    "Repeated animated sit/rise after all final relocations, other actor rigs/body replacers, rental expiry and end-to-end quests are UNTESTED.",
+    "The opt-in sampler can strand a sequential route near a post after a previous endpoint. The failure is retained; per-fixture positive coverage is not whole-tour acceptance."
+  ],
+  "preserved": [
+    "402 architectural references, six portals and seven placed guild resident overrides are byte-identical to the pre-correction addons.",
+    "No non-CELL content changes except RU master-size metadata.",
+    "All native guild ownership, inventory, scripts and quest identities retained; both hidden Ajira reports retain parent-local offsets.",
+    "Lucky rental identity/script/owner retained; only four guarded duplicate ordinary-food containers A4BF/A4C0/A4C2/A4C3 removed."
+  ],
+  "balanceChanges": [],
+  "saveCompatibility": "No legacy migration; user saves untouched. Standard content loading remains; no new persistent gameplay state.",
+  "files": [
+    "tools/data/requiem_cities_interiors.json",
+    "tools/requiem_cities_interior_refit.py",
+    "tools/requiem_cities_lucky_study.py",
+    "tools/test_cities_interior_refit.py",
+    "tools/test_requiem_cities.py",
+    "tools/test_requiem_cities_placements.py",
+    "tools/build_cities_access_audit.py",
+    "tools/cities_access_audit_player.lua",
+    "tools/cities_access_audit_global.lua",
+    "tools/cities_access_audit_routes.lua",
+    "tools/data/requiem_cities_access_paths.json",
+    "optional/requiem_cities/Requiem_Cities.omwaddon",
+    "optional/requiem_cities/Requiem_Cities_RU.omwaddon"
+  ],
+  "commit": "Not created; not requested."
+}

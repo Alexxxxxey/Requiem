@@ -1,0 +1,33 @@
+{
+  "scope": "OFFLINE KF preview; original Robert bind/weights; not native OpenMW footage",
+  "body_reference": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+  "body_reference_sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56",
+  "clips": [
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/chair_approach_20261120/comparison/before.kf",
+      "sha256": "7d2bca905fac4bd582212788f52879c9ff7c54df37bf0ad56165a14da1cd6f54",
+      "loop_seconds": 3.7041687965393066,
+      "sampled_phases": 126,
+      "label": "Before",
+      "min_leg_x_separating_gap_units": -0.5214595368300863
+    },
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/chair_approach_20261120/comparison/after.kf",
+      "sha256": "09dae7b4e11c69d36d08a38171a65cfc75c82ee86ed4743b9805273d03280b97",
+      "loop_seconds": 3.8841686248779297,
+      "sampled_phases": 126,
+      "label": "Approach V1",
+      "min_leg_x_separating_gap_units": -0.3036848555672904
+    }
+  ],
+  "view": "front",
+  "non_cyclic": true,
+  "timing": "non-cyclic full clip",
+  "preview_seconds": 4.2,
+  "comparison_spacing_m": 1.6,
+  "study_scene": {
+    "note": "Offline comparison of final approach; identical V3 sit afterwards. No navigation or in-game contacts certified."
+  },
+  "gif_frames": 126,
+  "gif_cycle_ms": 4200
+}

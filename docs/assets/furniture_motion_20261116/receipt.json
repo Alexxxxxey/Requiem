@@ -1,0 +1,211 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED; focused models/assets,8 representative native scene completions and16 rendered transfer boundaries TESTED. Full-profile PLAYER/all placements UNTESTED.",
+  "engine": "OpenMW0.51.0 / installed unmodified binary",
+  "engineSha256": "a596bbc0fc1482e7ee805e586f97b1a37c23f4d4616303277dc48471834a5008",
+  "profile": "Isolated fresh Council Club; current resources/content; gameplay omwscripts removed; actual chair/night local/global owners and opt-in tools/furniture_motion_review_* only; normal user saves/settings untouched",
+  "nativeFinalContinuousRun": [
+    {
+      "case": 1,
+      "kind": "BED",
+      "rig": 1,
+      "status": "PASS",
+      "seconds": 13.80102610169,
+      "finalPosition": "(24, 309, -250)"
+    },
+    {
+      "case": 2,
+      "kind": "BED",
+      "rig": 2,
+      "status": "PASS",
+      "seconds": 13.815701829968,
+      "finalPosition": "(25.4029560089111328125, 309, -250)"
+    },
+    {
+      "case": 3,
+      "kind": "OPEN_CHAIR",
+      "rig": 1,
+      "status": "PASS",
+      "seconds": 9.665312955156,
+      "finalPosition": "(449.73736572265625, 233.005218505859375, -250.0000762939453125)"
+    },
+    {
+      "case": 4,
+      "kind": "OPEN_CHAIR",
+      "rig": 2,
+      "status": "PASS",
+      "seconds": 8.9808877652977,
+      "finalPosition": "(451.232147216796875, 235.12237548828125, -250.0000762939453125)"
+    },
+    {
+      "case": 5,
+      "kind": "TABLE_CHAIR",
+      "rig": 1,
+      "status": "PASS",
+      "seconds": 8.3519958083052,
+      "finalPosition": "(194, 351, -250)"
+    },
+    {
+      "case": 6,
+      "kind": "TABLE_CHAIR",
+      "rig": 2,
+      "status": "PASS",
+      "seconds": 7.540990462061,
+      "finalPosition": "(194.6744537353515625, 349.48095703125, -250)"
+    },
+    {
+      "case": 7,
+      "kind": "OPEN_BENCH",
+      "rig": 1,
+      "status": "PASS",
+      "seconds": 9.5854732263833,
+      "finalPosition": "(300.62286376953125, 396.016571044921875, -250)"
+    },
+    {
+      "case": 8,
+      "kind": "OPEN_BENCH",
+      "rig": 2,
+      "status": "PASS",
+      "seconds": 9.1712083041202,
+      "finalPosition": "(299.610504150390625, 396.0687255859375, -250)"
+    }
+  ],
+  "nativeVisual": {
+    "scenes": [
+      "ordinary/beast bed lower/sit/roll/rise",
+      "ordinary/beast free chair entry/rise",
+      "ordinary/beast lateral dining chair entry/rise",
+      "ordinary/beast open bench entry/rise"
+    ],
+    "method": "Native F12 at live controller checkpoints; unclothed bodies/underwear. JPEG sheets are crops of actual frames, without retouching. Tail clipping accepted. No observed body self-intersection in reviewed views; this is not a guarantee for all meshes/views.",
+    "screenshots": "screenshots.json",
+    "events": "native-events.txt",
+    "frames": "native-frames.json.gz"
+  },
+  "fixtureDetails": {
+    "bed": [
+      0,
+      400,
+      -225
+    ],
+    "openChair": [
+      450,
+      300,
+      -213.6772423
+    ],
+    "openBench": [
+      300,
+      450,
+      -228.26109
+    ],
+    "diningChair": "Requiem_Cities0x3210",
+    "beastDiningStart": [
+      194,
+      351,
+      -250
+    ],
+    "beastDiningScope": "This case begins at an already grounded flank; it certifies turn/transfer/stride/entry/rise/exit, not a distant admission/path.",
+    "benchScope": "Original dining table/four chairs/loose items temporarily hidden in this disposable game; no table in bench cases. No installed cell/plugin modified."
+  },
+  "blockedCases": [
+    {
+      "kind": "beast remote dining admission",
+      "detail": "Starting at160,350 returned no-local-fit for lateral standing goals in this isolated setup. Admission gate preserved. Supported-flank replay passed; no broad movement-eligibility fix claimed."
+    },
+    {
+      "kind": "initial temporary bench fixtures",
+      "detail": "First close-to-stairs placement and a table with too little knee room were rejected. Those failed fixtures do not count as animation PASS. Final bench test is freestanding in the cleared dining area."
+    }
+  ],
+  "fixtureWarning": "Huleeya undressing emitted a missing requiem_std_imperial_netch_blade_en equipment warning in the filtered profile; body was visible without clothing, with a retained sheathed item in some views. No dependency/stock fix attempted.",
+  "modelTests": {
+    "runtimeLuaSyntax": 9,
+    "focusedLuaSuites": 8,
+    "optInFixtureLuaSyntax": 3,
+    "registeredPackagePaths": 248,
+    "assetChecks": [
+      "both-rig chair pose/alignment",
+      "8 stride families on both rigs",
+      "three deterministic generators --check",
+      "36 joint-trajectory profiles / all14 directional bed variants and four representative chair/support profiles per rig"
+    ],
+    "trajectoryScope": "60Hz offline FK honours native cyclic controller periods. Coarse segment clearance supplements native mesh review.",
+    "minimumCalfCentreSeparation": 8.662200943795982,
+    "negativeControl": "Previous bed path fails crossing-lower-legs assertion: minimum calf separation0.014182 units.",
+    "maxBoneStep60Hz": 4.548777125261248,
+    "maxVelocityChange60Hz": 2.7633785693241517
+  },
+  "config": {
+    "finalStepSpeed": 88,
+    "finalTurnTolerance": 0.5,
+    "finalTurnSpeed": 100,
+    "finalTurnResponse": 6,
+    "finalTurnTimeout": 4,
+    "walkTurnSpeed": 180,
+    "walkSlowDistance": 48,
+    "walkFinalArrival": 3,
+    "walkAcceleration": 2.5,
+    "walkTurnResponse": 5,
+    "authoredEntryRiseDurationMultiplier": 1.2,
+    "breathingDuration": "unchanged"
+  },
+  "untested": [
+    "full gameplay PLAYER permissions/menu/camera and current native save/load",
+    "native high bunk/ground bedding/hammock visual acceptance",
+    "all309 model placements and body/outfit/furniture replacements",
+    "all directions and distant admissions for the beast dining chair"
+  ],
+  "saveCompatibility": "Current-version model tests cover saved walk/stride/deferred exit and reservation. No legacy import/migration.",
+  "assets": {
+    "Animations/xbase_anim/requiem_bed.kf": "1d5897c2286dfc07d59669b268221fd3d5058ee98a215646728a55973781f25f",
+    "Animations/xbase_anim/requiem_chair.kf": "762275779f527001a0091d6c79e3065f0c4aab151bb5fec48c701784756d825a",
+    "Animations/xbase_anim/requiem_chair_step.kf": "cb3dd3ee75b5ac0d27a6a832a1549061a04166cb24241fbc7c029fdd5501c1d9",
+    "Animations/xbase_anim/requiem_chair_step_1.kf": "ede4e90d761b8593b8d4f1910c318077b75348d91bca31279faad8f0511ba0f4",
+    "Animations/xbase_anim/requiem_chair_step_2.kf": "e8ccba876cad396c50c1cf4d80a0d2c729c03d5d441a7c88970216c8afa501a1",
+    "Animations/xbase_anim/requiem_chair_step_3.kf": "6cc814eebea2e2e0da6d31fc923b8de975b92e57c1016cb76caaee2dce5204ed",
+    "Animations/xbase_anim/requiem_stride_bed.kf": "2b27920739782d4e8d8bde303b73e97c8a7a85bb93bfb050948168c5c80174fd",
+    "Animations/xbase_anim/requiem_stride_chairfront.kf": "57ed171635349f3af7687dacdb8244246408f807e2c21f2c228c6c03bbd23657",
+    "Animations/xbase_anim/requiem_stride_chairleft.kf": "e2dce5e024e1504cc7d62f5cad5a54a36f5fad88d8a69f6423f3bef2bdbdab42",
+    "Animations/xbase_anim/requiem_stride_chairright.kf": "8248f5f371c97399f58f324c570f348296c9ff3b60d00bbf84b1319c591d12a8",
+    "Animations/xbase_anim/requiem_stride_climb.kf": "0d0b1bd141441eaea38b90a8ec4db474b14e2bcd371b476644e02bd02f3dd050",
+    "Animations/xbase_anim/requiem_stride_floor.kf": "742a3e4e09b4695cc2a94a3917da25d5978cd353327c02ce96c547ada109a831",
+    "Animations/xbase_anim/requiem_stride_ground.kf": "c50f7c15ba4327fbe815fa48b54c4f82186bc1b8506f5e01dfcecad8b3088b9e",
+    "Animations/xbase_anim/requiem_stride_high.kf": "80d48af8b1dbd9bd50dad8edeb9e2470b912761c3b9ed72edf9681727e9ecddd",
+    "Animations/xbase_animkna/requiem_bed.kf": "f6ac920aab0359cd63e710697c3e170352a802e9d28abdfd146d299913758889",
+    "Animations/xbase_animkna/requiem_chair.kf": "23349ff986a32ddae2854389a0228a6614445f5e07fe1704f94dfca10c5421fc",
+    "Animations/xbase_animkna/requiem_chair_step.kf": "8de8bdf436b8db075d18fb6f76162a82daa228a610b1cd0019abcd3cfadec959",
+    "Animations/xbase_animkna/requiem_chair_step_1.kf": "6d5b69b6a9258923abb30095d43840835978f75eef34b95bd61e07b9196770dd",
+    "Animations/xbase_animkna/requiem_chair_step_2.kf": "6f3afea9161d8b9af072b3c67e18bdda71e78ae18289990707f4639c8fab7e43",
+    "Animations/xbase_animkna/requiem_chair_step_3.kf": "44d681ef3b3558ad5ba7d7a916a3525589a8f12749876bc11b541b2bbbd6971f",
+    "Animations/xbase_animkna/requiem_stride_bed.kf": "353f81b1ee835bf2807f8a5efee606b5aa53aef2b98c71a3e9307d39e2a2af73",
+    "Animations/xbase_animkna/requiem_stride_chairfront.kf": "8e5f95942e13759663aa603018163fcdeb088bf8db6d71580028364980206f1b",
+    "Animations/xbase_animkna/requiem_stride_chairleft.kf": "6b5469631f6a2f8640c6b22f606d7b5178ab234ec0a97395b2d8efb3c7d2b3e8",
+    "Animations/xbase_animkna/requiem_stride_chairright.kf": "b1b525f38065425b601cdcc417f333572901359f6344ed2f1ab42876668df73a",
+    "Animations/xbase_animkna/requiem_stride_climb.kf": "f2c4a35853c33377c1ddaf05f084a198777a32511be5225fbce9c8b0a07f254c",
+    "Animations/xbase_animkna/requiem_stride_floor.kf": "6c047c51bf68a8a5fbd414f35ae148b3b4d155d6132cb8b3458be58fc4fdae89",
+    "Animations/xbase_animkna/requiem_stride_ground.kf": "ed3c453a66faaa0dc4b39d95fdf25df68069c80c3c95def6f7daf1f2bfb96406",
+    "Animations/xbase_animkna/requiem_stride_high.kf": "b948732fe661cce2273d713ae7c30158a70b43dcfc160d1ed65675130a1345ae"
+  },
+  "popFollowUp": {
+    "status": "FIXED / TESTED",
+    "reported": "User saw a brief upward NPC entry pop and downward rise/exit pop in the test window; ordinary completion/checkpoint tests had missed them.",
+    "cause": "New neutral KF slabs1-3 lacked their own zero-blend YAML sidecars. The original slab0 wildcard was not a global rule for the other KF sources.",
+    "fix": "Generate/check one zero-blend sidecar per neutral KF on both rigs. Keep shared transfers/strides and the other animation rules unchanged.",
+    "nativeEvidence": "render-transfers.json",
+    "rawBefore": "render-before.txt",
+    "rawAfter": "render-after.txt",
+    "result": "16 entry/exit physical transfers pass the rendered silhouette check. Maximum projected shift6 at a six-unit vertical scan; old-rules negative control reproduces both pop directions.",
+    "scope": "Render scans use a fixed camera and actor-hit rays, not physical root/KF reconstruction. Normal profile permissions and all replacements still need acceptance."
+  },
+  "completionRunPredatesSidecarFix": true,
+  "transferBlendRules": {
+    "Animations/xbase_anim/requiem_chair_step.yaml": "c63691bae202791de22fdea3aa3160a737379fc943db60a29d8c5c5ce7fe72cd",
+    "Animations/xbase_anim/requiem_chair_step_1.yaml": "c63691bae202791de22fdea3aa3160a737379fc943db60a29d8c5c5ce7fe72cd",
+    "Animations/xbase_anim/requiem_chair_step_2.yaml": "c63691bae202791de22fdea3aa3160a737379fc943db60a29d8c5c5ce7fe72cd",
+    "Animations/xbase_anim/requiem_chair_step_3.yaml": "c63691bae202791de22fdea3aa3160a737379fc943db60a29d8c5c5ce7fe72cd",
+    "Animations/xbase_animkna/requiem_chair_step.yaml": "c63691bae202791de22fdea3aa3160a737379fc943db60a29d8c5c5ce7fe72cd",
+    "Animations/xbase_animkna/requiem_chair_step_1.yaml": "c63691bae202791de22fdea3aa3160a737379fc943db60a29d8c5c5ce7fe72cd",
+    "Animations/xbase_animkna/requiem_chair_step_2.yaml": "c63691bae202791de22fdea3aa3160a737379fc943db60a29d8c5c5ce7fe72cd",
+    "Animations/xbase_animkna/requiem_chair_step_3.yaml": "c63691bae202791de22fdea3aa3160a737379fc943db60a29d8c5c5ce7fe72cd"
+  }
+}

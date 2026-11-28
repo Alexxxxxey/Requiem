@@ -1,0 +1,349 @@
+{
+  "date": "2026-11-22",
+  "status": "IMPLEMENTED / INSTALLED / TESTED bounded scope",
+  "commit": "3c597cd (no task commit; existing dirty workspace preserved)",
+  "scope": "Four-floor Fighters Guild screenshot review; architecture footprint/three flights/NPC services unchanged",
+  "installed": {
+    "Requiem_Cities.omwaddon": "cc4369bca8e10fc2a5eb6c28906e5453941de637b15d21928f359962d4a0091c",
+    "Requiem_Cities_RU.omwaddon": "30c3fe512eea43d1213f300a4e808b19e9b72d1ed32a6b19caa41457eeb46460",
+    "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de"
+  },
+  "sourceHashes": {
+    "tools/data/requiem_cities_interiors.json": "b3478c532c02ae3dcf8cd8cf7d2701115f91002458f529df02c67518c6828a8f",
+    "tools/requiem_cities_fighters_guild.py": "0a70181baf37d38b2b0cfaf8167ea8babd1ac209d077d206645990c58f839ee6",
+    "tools/requiem_cities_interior_refit.py": "3946c87d5f040129096f34e87c6bd30a874cdbecfe4355af2bc50057301d46af",
+    "tools/build_requiem_cities.py": "0090db020f58475d39e15a22da67fd62006ea58ca597bc1c664411b4aefd9905",
+    "tools/build_cities_access_audit.py": "9f11bc211b0b557ecacff87e20b8f93b521577e0d22a2ebcfa7b06db0371c209",
+    "tools/cities_access_audit_global.lua": "ab6f8729cdc3ce738e501c3dcaf2092740ba0108b52691c8d61c1609f6af6b07",
+    "tools/data/requiem_cities_access_paths.json": "b1c7c1aa288e9ce2306618d11b74434a109bb5105a56c34d9cd5729cc67ab015",
+    "tools/test_requiem_cities.py": "25118686dc2c79104c7a7686d3dd75ed0c682cabb52417822683a11ed2952775",
+    "tools/test_cities_interior_refit.py": "2baa34da83ce32aaaaaffe0aa93fe5ddaa3ce3cc46e261f8767e434ffcc658cc",
+    "tools/render_fighters_guild_plan.py": "8c7121143f95a50f2f9a4c0c2fc20997ebee8a3e9f1577ce168b091a2bc7ef7f"
+  },
+  "nativeAccepted": {
+    "final-mess": {
+      "case": "fighters_floor_133",
+      "pass": 15,
+      "fail": 0
+    },
+    "bed-upper": {
+      "case": "fighters_floor_389",
+      "pass": 17,
+      "fail": 0
+    },
+    "bed-lower": {
+      "case": "fighters_floor_m379",
+      "pass": 6,
+      "fail": 0
+    },
+    "lamp-street": {
+      "case": "fighters_floor_m123",
+      "pass": 20,
+      "fail": 0
+    },
+    "lamp-stairs": {
+      "case": "fighters_stairs",
+      "pass": 6,
+      "fail": 0
+    }
+  },
+  "nativeAcceptedTotal": {
+    "pass": 64,
+    "fail": 0
+  },
+  "unchangedFloorProof": {
+    "final": {
+      "changedRefs": {
+        "0x3641": "com_cupboard_01",
+        "0x3642": "bk_charterfg",
+        "0x914": "active_de_p_bed_10",
+        "0xdd95": "active_de_p_bed_10"
+      },
+      "removedRefs": {
+        "0x936": "light_de_lantern_03_200",
+        "0x937": "furn_de_rope_03"
+      },
+      "unaffectedFloors": "Mess/training/upper furnishings exact outside the explicitly changed floor; latest store lamp/rope removals affect street only."
+    },
+    "bed-clear": {
+      "changedRefs": {
+        "0x3641": "com_cupboard_01",
+        "0x3642": "bk_charterfg"
+      },
+      "removedRefs": {
+        "0x936": "light_de_lantern_03_200",
+        "0x937": "furn_de_rope_03"
+      },
+      "unaffectedFloors": "Mess/training/upper furnishings exact outside the explicitly changed floor; latest store lamp/rope removals affect street only."
+    },
+    "installed-candidate": {
+      "changedRefs": {},
+      "removedRefs": {
+        "0x936": "light_de_lantern_03_200",
+        "0x937": "furn_de_rope_03"
+      },
+      "unaffectedFloors": "Mess/training/upper furnishings exact outside the explicitly changed floor; latest store lamp/rope removals affect street only."
+    }
+  },
+  "nativeScope": "Isolated PLAYER normal-collision approaches and whole stair chain. Bystanders parked on another floor. Armoury lock100 logged before explicit review-only unlock. No actor resizing, gameplay clearance tuning or production test-script registration.",
+  "developmentAndAcceptedRuns": {
+    "review-upper": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_floor_389",
+          "16",
+          "1"
+        ]
+      ],
+      "log": "native/review-upper/runner.log"
+    },
+    "review-stairs": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_stairs",
+          "3",
+          "3"
+        ]
+      ],
+      "log": "native/review-stairs/runner.log"
+    },
+    "review-stairs6": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_stairs",
+          "5",
+          "1"
+        ]
+      ],
+      "log": "native/review-stairs6/runner.log"
+    },
+    "review-stairs8": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_stairs",
+          "5",
+          "1"
+        ]
+      ],
+      "log": "native/review-stairs8/runner.log"
+    },
+    "review-mess9": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_floor_133",
+          "14",
+          "4"
+        ]
+      ],
+      "log": "native/review-mess9/runner.log"
+    },
+    "final-mess": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_floor_133",
+          "15",
+          "0"
+        ]
+      ],
+      "log": "native/final-mess/runner.log"
+    },
+    "final-stairs": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_stairs",
+          "6",
+          "0"
+        ]
+      ],
+      "log": "native/final-stairs/runner.log"
+    },
+    "final-upper": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_floor_389",
+          "15",
+          "2"
+        ]
+      ],
+      "log": "native/final-upper/runner.log"
+    },
+    "bed-upper": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_floor_389",
+          "17",
+          "0"
+        ]
+      ],
+      "log": "native/bed-upper/runner.log"
+    },
+    "bed-lower": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_floor_m123",
+          "19",
+          "1"
+        ],
+        [
+          "fighters_floor_m379",
+          "6",
+          "0"
+        ]
+      ],
+      "log": "native/bed-lower/runner.log"
+    },
+    "install-street": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_floor_m123",
+          "20",
+          "0"
+        ]
+      ],
+      "log": "native/install-street/runner.log"
+    },
+    "install-stairs": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_stairs",
+          "6",
+          "0"
+        ]
+      ],
+      "log": "native/install-stairs/runner.log"
+    },
+    "lamp-street": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_floor_m123",
+          "20",
+          "0"
+        ]
+      ],
+      "log": "native/lamp-street/runner.log"
+    },
+    "lamp-stairs": {
+      "completed": true,
+      "cases": [
+        [
+          "fighters_stairs",
+          "6",
+          "0"
+        ]
+      ],
+      "log": "native/lamp-stairs/runner.log"
+    }
+  },
+  "static": {
+    "mages": {
+      "live_refs": 489,
+      "furniture": 69,
+      "door_samples": 93,
+      "new_prop_contacts": 3445,
+      "ajiraReports": {
+        "0x5f5d8": {
+          "eye": [
+            -450.03587709172825,
+            -525.0,
+            117.0
+          ],
+          "target": [
+            -509.47162322953335,
+            -527.8987753423874,
+            8.02667466799418
+          ],
+          "distance": 124.16197667304763
+        },
+        "0x5f5d7": {
+          "eye": [
+            45.0,
+            -500.0,
+            -395.0
+          ],
+          "target": [
+            33.52837677046663,
+            -579.8987753423874,
+            -476.0723348458608
+          ],
+          "distance": 114.4033912001433
+        }
+      },
+      "stairs": {
+        "flights": 3,
+        "roofSamples": 726,
+        "portSamples": 336,
+        "walkingWidthSamples": 315,
+        "envelopeSamples": 2592,
+        "minimumHeadroom": 217.25502167683743,
+        "maximumVisibleCollisionStep": 16.000319183037675,
+        "railSamples": 36,
+        "oldTallPanelNegativeControl": "PASS",
+        "missingRoofNegativeControl": "PASS",
+        "missingLowerFloorNegativeControl": "PASS"
+      }
+    },
+    "fighters": {
+      "live_refs": 294,
+      "furniture": 62,
+      "door_samples": 124,
+      "new_prop_contacts": 2731,
+      "floorCoveringOutlineSamples": 822,
+      "stairs": {
+        "flights": 3,
+        "frontFacingSightlines": 5400,
+        "floorSamples": 756,
+        "ceilingSamples": 756,
+        "oldSecondFloorPartition": "absent",
+        "nativeWalking": "separate review required"
+      }
+    },
+    "lucky": {
+      "live_refs": 304,
+      "furniture": 48,
+      "door_samples": 155,
+      "new_prop_contacts": 2219
+    }
+  },
+  "bedScale": {
+    "0xdd95": 0.9,
+    "0x914": 0.9
+  },
+  "balanceConfigChanges": null,
+  "worldLockLevel": 100,
+  "externalDependencyEdits": false,
+  "migration": "No legacy-save work; current full-profile save/reload untested",
+  "nativeScreenshots": [
+    "native_mess_walk.png"
+  ],
+  "untested": [
+    "Normal NPC traffic/routines/quests",
+    "Complete sleep/sit/container-use cycles and lockpicking",
+    "Full artistic inspection and all stair-seam views from above/below/sides",
+    "Full-profile save/reload"
+  ],
+  "knownLimitations": [
+    "The isolated profile reports the same9 stock UI/camera/video startup errors as its initial pass; physical review scripts complete. See environment-errors.json.",
+    "Broad source guard has the five pre-existing Eight Plates XSCL mismatches, documented in the previous correction receipt.",
+    "CUA capture of the remaining rooms selected the launcher, so only the mess walking screenshot is current native art evidence."
+  ],
+  "environmentErrorFingerprintMatchesInitial": {
+    "final-mess": 8,
+    "bed-upper": 8,
+    "bed-lower": 8,
+    "lamp-street": 8,
+    "lamp-stairs": 8
+  }
+}

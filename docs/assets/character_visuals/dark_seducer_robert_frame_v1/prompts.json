@@ -1,0 +1,31 @@
+[
+  {
+    "date": "2026-11-18",
+    "tool": "built-in image_gen",
+    "intent": "New drawn 2D concept, existing body and armor references; no 3D mesh edit",
+    "prompt": "Use case: stylized-concept.\nAsset type: a full-color 2D concept-art turnaround for an original female Dark Seducer character for a Morrowind mod.\nPrimary request: show how our already chosen, minimally corrected Robert female body would look in the previously approved B4 Dark Seducer armor. This is a new DRAWN CONCEPT, not a screenshot or claim of a finished game model.\nInput roles:\nReference images 1, 2 and 3 are the actual SAME current body mesh, front, right profile and back. They are the PRIMARY authority for body proportions and stance. Preserve their modest frame width, torso length, waist, hip width, leg length and slim arms/calves. Their shoulders and hips have already been widened slightly; do not make any further anatomy redesign. The oval mannequin head is only a placeholder: draw a normal adult female fantasy face at the existing head/neck scale.\nReference image 4 is the approved B4 armor FRONT/BACK: use its clothing silhouette and construction.\nReference image 5 is a previous COLOR armor concept: use ONLY its dark-grey metal, dark-green skirt, silver trim, black leather, grey-lilac skin and black hair; DO NOT borrow its substantially fuller body or alter the current body toward it.\nScene/backdrop: plain warm light-grey presentation sheet with subtle ground contact, no scenic background.\nComposition: wide landscape sheet of THREE complete figures at exactly the same illustrated height, labelled in Russian \"Спереди\", \"Справа\", \"Сзади\". Front view, exact right-side profile, exact back view. Whole helmet horn tips and boot soles in frame with comfortable margins. Arms lowered slightly away from torso as in the actual mesh; no heroic pose, no camera perspective or body elongation. No extra inset drawings. Large crisp figures.\nArmor invariants: compact reduced-size forward-facing layered pauldrons; elegant high-collar cropped cuirass with fully opaque covered chest, exposed abdomen, and genuinely open central back with ONLY narrow functional side/underbust straps. Full-finger black leather gloves, forearm metal ends at the wrist and never extends onto the hands. Opaque short dark-green battle skirt with silver-edged dark-grey hip tassets and restrained front/rear apron panels. No trousers. Bare knees. Dark-grey metal ONLY on shins; plain black leather feet/boots without knee caps or metal foot plates. Preserve the recognizable open-face swept horned helmet and black straight hair, arranged so the open back remains readable. Restrained silver edging and crescent motif from B4; no new armor design or oversized horns/shoulders.\nStyle: polished, clear, realistic hand-painted fantasy character design, finely drawn edges and controlled soft shading, neutral diffuse daylight so colors read accurately. Not photoreal photography, not grey clay renders. Grey-lilac skin visible at abdomen/upper arms/thighs and open back.\nAvoid: changing to the old fuller Body3 physique, exaggerated hourglass, bodybuilder muscles, pencil-thin waist, larger breasts/buttocks, high heels, cleavage or exposed chest, lingerie additions, bare hands, metal gauntlet backs, trousers, knee armor, silver foot armor, solid backplate, busy background, dramatic pose, extra characters, copied game meshes, UI, watermark.\nKeep the actual body's silhouette as closely as a drawn concept permits. This sheet is to judge the existing armor on that SAME body, not to invent a more attractive replacement physique.",
+    "references": [
+      {
+        "role": "Actual minimally widened Robert body, front",
+        "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_front.png"
+      },
+      {
+        "role": "Same actual body, right profile",
+        "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_profile_right.png"
+      },
+      {
+        "role": "Same actual body, rear",
+        "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_back.png"
+      },
+      {
+        "role": "Approved B4 geometry/cut",
+        "file": "docs/assets/dark_seducer/concept_b4_front_back.png"
+      },
+      {
+        "role": "Palette only, not fuller old body",
+        "file": "docs/assets/character_visuals/body3_b4_reference_v1/color/armor_turnaround.png"
+      }
+    ],
+    "sourceGeneratedImage": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-31706eb8-00db-4dfd-9c73-9faa8b87af82.png"
+  }
+]

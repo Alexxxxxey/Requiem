@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-16",
+  "status": "TESTED scoped actual PLAYER/native OpenMW 0.51 support correction",
+  "engine": "Installed /Applications/OpenMW.app/Contents/MacOS/openmw, unchanged",
+  "cell": "Balmora, Lucky Lockup",
+  "refs": [
+    "Requiem_Cities.omwaddon:0x2419",
+    "Requiem_Cities.omwaddon:0x241a"
+  ],
+  "cases": [
+    "0x2419 / side +1",
+    "0x2419 / side -1",
+    "0x241a / side +1",
+    "0x241a / side -1"
+  ],
+  "owner": "Production chair_actor PLAYER onFrame + night_rest_global deferred placement. Fixed observer camera runs after owner. No NPC surrogate.",
+  "isolation": "Disposable fresh profile. Gear stripped, residents disabled in unsaved review only; RequiemPropertyRest.cancel is a no-op. Normal profile/settings/saves and dependency files untouched.",
+  "negativeControl": "Old centre-only support ray; only case 1 rendered samples retained because lazy UI print gating suppressed later cases. These reproduce the actual table-edge lift and head pop.",
+  "fix": "Sample external table support across actor capsule footprint before matched transfer; nine rays, chair ignored, existing floor normal threshold. Shared query/GLOBAL limit64 replaces walking step32.",
+  "beforeSupport": [
+    {
+      "case": 1,
+      "samples": 13,
+      "maximumProjectedShift": 36.0,
+      "secondaryRootLift": 25.534149169930004
+    }
+  ],
+  "afterSupport": [
+    {
+      "case": 1,
+      "samples": 12,
+      "maximumProjectedShift": 2.0,
+      "secondaryRootLift": 1.6723327636800036
+    },
+    {
+      "case": 2,
+      "samples": 12,
+      "maximumProjectedShift": 0.0,
+      "secondaryRootLift": 1.6723327636800036
+    },
+    {
+      "case": 3,
+      "samples": 13,
+      "maximumProjectedShift": 2.0,
+      "secondaryRootLift": 1.0
+    },
+    {
+      "case": 4,
+      "samples": 13,
+      "maximumProjectedShift": 2.0,
+      "secondaryRootLift": 1.0
+    }
+  ],
+  "renderTransfers": {
+    "count": 8,
+    "scanStep": 2,
+    "tolerance": 12,
+    "maximumProjectedShift": 12.0
+  },
+  "completion": "Four FM_DONE PASS, grounded idle after sit/rise; FM_ALL_DONE 4. Test app quit peacefully.",
+  "modelTests": [
+    "test_chair_placement.lua",
+    "test_seat_clearance.lua",
+    "test_chair_reservations.lua",
+    "test_player_chair_controls.lua",
+    "test_cushion_seating.lua",
+    "test_player_bed_admission.lua",
+    "test_night_rest.lua"
+  ],
+  "otherChecks": "Production and QA Lua syntax passed; 248 registered package paths. No gameplay registration added.",
+  "limits": [
+    "Not full gameplay profile, menus/rest permissions or native current-save replay.",
+    "Not all races, scales, outfits, body/furniture replacers or placed scenes.",
+    "Two-unit projected upper-silhouette scan measures transfer continuity, not full body/mesh contact.",
+    "Native isolated content warns about missing race fixture spells and glass-jinkblade enchantment; no Lua error or chair failure. Those records are outside this fix."
+  ],
+  "changedSourceSha256": {
+    "scripts/Requiem/balance_config.lua": "46d040ed244b6bb98835966fd8cffdb1de4b0edbab7b1f221d3d7e0d95b84d70",
+    "scripts/Requiem/chair_motion.lua": "f8f9e537c588c59455366d6a23a790e0de32e8105d4d773bd811156f7eee520d",
+    "scripts/Requiem/chair_actor.lua": "949c52b692990e6f06fe0f0ec772710576a2d8c1b3d5be20ffc59935b37bb9e0",
+    "scripts/Requiem/night_rest_global.lua": "fb9ff081eea5a695deb299bfde3bbab2a07c2d9ea8f97b49a535e3a3cf4c630d",
+    "tools/furniture_player_review.lua": "23638d5b045f0b14297301791f74e4b23069bb12f55678e4ba33e65029140d9f",
+    "tools/furniture_player_review_rest.lua": "9c3733c9d54ec68215fd4e89ffa68e6b0cdb78f192ec214f0eef4797d2ef7ad3",
+    "tools/furniture_motion_review_global.lua": "05dfd5fb36b1094baaff546272503991340c37ea66cc1072408ea78e74f079e5",
+    "tools/furniture_motion_review_player.lua": "802cd36393c061c304cc769aab5e763866e8fd4b0a4f1cf1ec3f5fd78ae3d50f",
+    "tools/test_chair_placement.lua": "03df73dc3d5d7754c356274b1b150660470e8227ea5f47af2368fdea691a1c99",
+    "tools/test_chair_reservations.lua": "470345237af36adbb309be63b487218194e17e456eff47671cd660573c07571a",
+    "tools/test_furniture_transition_render.py": "1d673a9aefb60e814036a0e9ebef63d159301ec47ee03fa2af21e96377a9dd82"
+  },
+  "evidenceSha256": {
+    "render-before.txt": "5ce19be16416b04023c55e9883cc21d5439030f2b5414bda032bcc8461ad5f93",
+    "render-after.txt": "0a2e302af47bf908273552ffe28275cdef42acc217498d6e36109ccad4af5297"
+  },
+  "recheckCommand": "python3 tools/test_furniture_transition_render.py --cases 4 --scan-step 2 --support-before docs/assets/chair_support_20261116/render-before.txt --after docs/assets/chair_support_20261116/render-after.txt --output /private/tmp/player-chair-support.json"
+}

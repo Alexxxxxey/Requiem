@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "added_chair": "0x3540",
+  "changed_tapestries": [
+    "0xb17",
+    "0xb28",
+    "0xb45",
+    "0xb4f",
+    "0xb64",
+    "0xb6e"
+  ],
+  "outside_mages_records": "identical",
+  "chests_stock_quest_metadata": "all unchanged",
+  "RU_EN_records": "identical except master-size header",
+  "original_guild_tapestries": [
+    {
+      "ref": "0x74e12",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e13",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e14",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e15",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e16",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e17",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e18",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e19",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e1a",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e1b",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e1f",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e23",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e26",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e27",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e28",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e29",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e2a",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e2b",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e2d",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e2e",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x74e2f",
+      "base": "furn_de_tapestry_07"
+    },
+    {
+      "ref": "0x75811",
+      "base": "furn_de_tapestry_07"
+    }
+  ],
+  "source_master_sha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+  "date": "2026-11-18",
+  "goal": "Laboratory chair; original tapestry style; discuss stock hiding",
+  "cloth_checks": [
+    {
+      "ref": "0xb17",
+      "cloth_center": -255.99999052811626,
+      "bay_center": -256,
+      "cloth_architecture_intersection": false
+    },
+    {
+      "ref": "0xb28",
+      "cloth_center": -1.2937401940860127e-06,
+      "bay_center": 0,
+      "cloth_architecture_intersection": false
+    },
+    {
+      "ref": "0xb45",
+      "cloth_center": -256.0000016896891,
+      "bay_center": -256,
+      "cloth_architecture_intersection": false
+    },
+    {
+      "ref": "0xb4f",
+      "cloth_center": -511.99997357340067,
+      "bay_center": -512,
+      "cloth_architecture_intersection": false
+    },
+    {
+      "ref": "0xb64",
+      "cloth_center": -255.99999454425415,
+      "bay_center": -256,
+      "cloth_architecture_intersection": false
+    },
+    {
+      "ref": "0xb6e",
+      "cloth_center": -256.0000010439426,
+      "bay_center": -256,
+      "cloth_architecture_intersection": false
+    }
+  ],
+  "geometry": {
+    "status": "PASS",
+    "live_refs": 462,
+    "furniture": 69,
+    "door_samples": 124,
+    "new_prop_contacts": 1160
+  },
+  "native_visual": {
+    "status": "TESTED",
+    "views": [
+      "laboratory-chair.png",
+      "dormitory.png",
+      "reception.png",
+      "dining.png",
+      "workshop.png",
+      "library.png",
+      "ranis.png"
+    ],
+    "engine": "OpenMW 0.51"
+  },
+  "use_walking": {
+    "status": "UNTESTED / DEFERRED",
+    "reason": "User requests manual visual review first"
+  },
+  "hidden_merchant_stock": {
+    "status": "PROPOSED ONLY, not implemented",
+    "recommendation": "visible locked storage preserves physical theft; personal/quest/guild-supply chests remain accessible",
+    "requiem_sources": [
+      "scripts/Requiem/trade_rules.lua:76",
+      "scripts/Requiem/trade_player.lua:53",
+      "scripts/Requiem/economy_restock_global.lua:185"
+    ],
+    "native_source": "https://github.com/OpenMW/openmw/blob/master/apps/openmw/mwworld/worldimp.cpp#L2291-L2323"
+  },
+  "balance_config": "unchanged",
+  "migration": "none",
+  "commit": "not created",
+  "installed_addons": {
+    "Requiem_Cities.omwaddon": "cd567ba35a278315557796844598073e085a883233fcad619ea9bbce5ffa7bc3",
+    "Requiem_Cities_RU.omwaddon": "51d94f5d21b6f943d614d5843feeb8953fc3d8c6d6ab26d36f8345b75ecb11fe"
+  },
+  "installed": "IMPLEMENTED / installed; hashes equal reviewed candidate"
+}

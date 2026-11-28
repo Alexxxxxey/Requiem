@@ -1,0 +1,158 @@
+{
+  "status": "IMPLEMENTED / INSTALLED TRIAL; scoped geometry/model/native tests PASS; full-profile visual acceptance PENDING",
+  "female_kf_sha256": "7ce0815b340fd650699f98dbab723beb28b811841d53ff496948f78e666097a5",
+  "original_robert_reference_sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56",
+  "native_player_samples": 4537,
+  "native_npc_samples": 4516,
+  "native_lua_errors": 0,
+  "native_first_person_samples": 48,
+  "native_first_person_female_pose_samples": 0,
+  "cases": [
+    {
+      "interval": [
+        1,
+        1.5
+      ],
+      "group": "idle",
+      "samples": 73,
+      "clock_values": 73
+    },
+    {
+      "interval": [
+        3,
+        3.5
+      ],
+      "group": "walkforward",
+      "samples": 81,
+      "clock_values": 81
+    },
+    {
+      "interval": [
+        5,
+        5.5
+      ],
+      "group": "runforward",
+      "samples": 66,
+      "clock_values": 66
+    },
+    {
+      "interval": [
+        15,
+        15.5
+      ],
+      "group": "turnleft",
+      "samples": 70,
+      "clock_values": 70
+    },
+    {
+      "interval": [
+        17,
+        17.5
+      ],
+      "group": "turnright",
+      "samples": 75,
+      "clock_values": 75
+    },
+    {
+      "interval": [
+        18.8,
+        19.3
+      ],
+      "group": "requiemfemalejump",
+      "samples": 61,
+      "clock_values": 1
+    },
+    {
+      "interval": [
+        21.3,
+        21.8
+      ],
+      "group": "requiemfemalejump",
+      "samples": 81,
+      "clock_values": 36
+    },
+    {
+      "interval": [
+        23,
+        23.5
+      ],
+      "group": "requiemsprintforward",
+      "samples": 91,
+      "clock_values": 91
+    },
+    {
+      "interval": [
+        24.4,
+        24.8
+      ],
+      "group": "requiemfemalejump",
+      "samples": 57,
+      "clock_values": 28
+    },
+    {
+      "interval": [
+        28,
+        28.5
+      ],
+      "group": "idle",
+      "samples": 112,
+      "clock_values": 112
+    }
+  ],
+  "npcs": [
+    {
+      "id": "rq_female_loco_probe",
+      "female": true,
+      "samples": 2258,
+      "groups": {
+        "idle": 849,
+        "walkforward": 798,
+        "runforward": 611
+      },
+      "run_loop_stop": "10.133333206177"
+    },
+    {
+      "id": "rq_male_loco_probe",
+      "female": false,
+      "samples": 2258,
+      "groups": {
+        "idle": 849,
+        "walkforward": 798,
+        "runforward": 611
+      },
+      "run_loop_stop": "0.93333029747009"
+    }
+  ],
+  "original_robert_leg_skin_poses": 2410,
+  "leg_skin_collision_poses": 0,
+  "lua_model_suites": 9,
+  "shared_assets_unchanged": {
+    "Animations/xbase_anim/zz_requiem_kimodo_run.kf": "8560edd73bee98724b4fa2e5c4e9ed70acd83c89a186f980e00be8e30c55a859",
+    "Animations/xbase_anim/zz_requiem_sprint.kf": "210b6526f4f33a7cc7930c93e5efd673962b064cb62b7a5085e23dbade59268b",
+    "Animations/xbase_anim/zz_requiem_running_jump.kf": "100fbf6adbaa844043165bdf5c88387856bd8e27b391fdc68bc8c58255b8b198",
+    "Requiem.omwscripts": "197a99fcc16c91954fc353ffa889426c15c6fbacace430f7c7f00649df854703"
+  },
+  "gameplay_balance_changed": false,
+  "animation_tuning": {
+    "femaleSprintPhaseOffset": -0.001488095238095233,
+    "femaleJumpGroup": "requiemfemalejump",
+    "ankleLaneOffsetUnits": 2.0,
+    "kneePoleOutwardUnits": 6.0,
+    "affectedClips": [
+      "running",
+      "left_strafe_walk",
+      "right_strafe_walk",
+      "left_strafe",
+      "right_strafe"
+    ]
+  },
+  "limits": [
+    "Female humanoid resource bank excludes Argonian/Khajiit/werewolf skeletons; their current set stays",
+    "Native turn-to-movement selection chose forward groups during raw side input; distinct strafe clips have KF/FK/skin confirmation, combat-stance native acceptance pending",
+    "Private ordinary Robert female Dunmer PLAYER, female Ranis/male Caius clones; input/readiness/Fatigue boundary isolated; Fatigue refill is intentionally synthetic and jump heights are not gameplay calibration evidence",
+    "Equipment, full-profile casting/guard/furniture transitions, stairs/slopes, current-version native save/load and subjective visual acceptance remain pending"
+  ],
+  "ui_note": "Initial CUA continuation expired before launch; reset recovered the service. Successful private game completed and was closed; normal game untouched.",
+  "current_installation_status": "REVERTED BY USER / OFFLINE ONLY",
+  "rollback_evidence": "rollback_validation.json"
+}

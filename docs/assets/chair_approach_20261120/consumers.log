@@ -1,0 +1,14 @@
+PASS: 0 Lua syntax checks; 5 Lua model tests
+PASS: bed admission, delayed MWScript, refusal, ordinary Wait, load and control/chargen gates
+PASS: matched player bed entry, stale cue, physical commit and mid-stride save/load
+PASS: bed WASD/rebound movement rise, repeat/menu/pause guards, pending-rest cancellation and sleeping hours
+PASS actual player bed matched exit, stale cue, deferred commit, exit stride across load and control release
+PASS placed bench faces its free leg space, rejects two walls and retains a clear seat
+PASS shared live/audit dining admission: support, wrong floor, reachable exit and already grounded flank
+PASS upright/slope/yaw admission and overturned chair/stool/bench refusal, including cached fits
+PASS dining support prediction: off-centre tabletop/capsule overlap and floor normal before physical placement
+PASS: chairs, bench segments, table-facing from either aisle, blocked legs and ordinary bench direction
+PASS: one placed chair, simultaneous claims, current save, late messages, release, death and cell change
+PASS matched chair floor transfer, exit reservation, current load and single release
+PASS predicted chair support: matched move, original floor return and bounded global admission
+PASS alternate tavern seats, reservation race, missing/private/blocked seats, repeat, current save and full room

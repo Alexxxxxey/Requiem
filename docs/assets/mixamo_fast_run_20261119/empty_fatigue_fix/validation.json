@@ -1,0 +1,67 @@
+{
+  "status": "IMPLEMENTED / INSTALLED; SCOPED MODEL AND NATIVE CLOCK TESTED; FULL-PROFILE USER ACCEPTANCE PENDING",
+  "native_samples": 3042,
+  "lua_errors": 0,
+  "cases": [
+    {
+      "case": "held_at_zero",
+      "samples": 327,
+      "ordinary_clock_rate": 1.0000004177248172,
+      "ordinary_loop_advances": true,
+      "fast_pose_present": false
+    },
+    {
+      "case": "depleted_during_sprint",
+      "samples": 313,
+      "ordinary_clock_rate": 0.9999997906285772,
+      "ordinary_loop_advances": true,
+      "fast_pose_present": false
+    },
+    {
+      "case": "spent_in_payment_frame",
+      "samples": 260,
+      "ordinary_clock_rate": 1.777998060558632,
+      "ordinary_loop_advances": true,
+      "fast_pose_present": false
+    },
+    {
+      "case": "release_after_denial",
+      "samples": 301,
+      "ordinary_clock_rate": 1.0000432750948713,
+      "ordinary_loop_advances": true,
+      "fast_pose_present": false
+    }
+  ],
+  "accepted_sprint_still_plays_fast": true,
+  "negative_controls": [
+    {
+      "case": "cached_pause",
+      "expected_failure": "exhaustion restored a frozen ordinary run",
+      "rejected_old_code": true
+    },
+    {
+      "case": "spent_resource",
+      "expected_failure": "spent/denied Sprint still claimed the body",
+      "rejected_old_code": true
+    }
+  ],
+  "original_minimal_zero_only_reproduction": "Did not reproduce the reported freeze; normal Run advanced before the fix too. The two vulnerable transitions are demonstrated independently by failing old-code model controls.",
+  "changes": [
+    "Re-read Fatigue after payment before selecting Sprint pose.",
+    "Restore ordinary loop with speed1 and indefinite loops, instead of cached paused/finite options; native controller resumes speed authority."
+  ],
+  "native_scope": "Unmodified Robert female Dunmer, actual movement and pose owner; private input/ready/ordinary-regeneration boundary. Zero and near-zero are pinned by the probe; no native full-Fatigue integration claim.",
+  "unchanged": [
+    "balance/config",
+    "Run and Fast KF assets",
+    "Sprint input/payment mechanics",
+    "external dependencies",
+    "registration",
+    "save schema"
+  ],
+  "changed_files": [
+    "scripts/Requiem/movement.lua",
+    "scripts/Requiem/sprint_animation.lua",
+    "tools/test_sprint_animation.lua"
+  ]
+}

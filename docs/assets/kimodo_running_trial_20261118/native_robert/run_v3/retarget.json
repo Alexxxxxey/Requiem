@@ -1,0 +1,91 @@
+{
+  "source_frames": [
+    81,
+    102
+  ],
+  "loop_duration": 0.7856689971179339,
+  "duration": 1.1856628936023088,
+  "entrance_duration": 0.1999969482421875,
+  "exit_duration": 0.1999969482421875,
+  "stride_units": 175.09175548868714,
+  "source_to_native_scale": 81.57115610214078,
+  "native_root_velocity": 222.85689791881242,
+  "ground_offset": 1.2574074203143417,
+  "source_seam_degrees": {
+    "Bip01 Pelvis": 3.12398141515614,
+    "Bip01 Spine": 2.4757487231062485,
+    "Bip01 Spine1": 2.3559654333990427,
+    "Bip01 Spine2": 2.8221841528274667,
+    "Bip01 Neck": 3.771307886298441,
+    "Bip01 Head": 5.033406253499051,
+    "Bip01 L Clavicle": 4.404128737296296,
+    "Bip01 L UpperArm": 6.50659373267509,
+    "Bip01 L Forearm": 6.838785544409754,
+    "Bip01 L Hand": 8.732570436021252,
+    "Bip01 L Thigh": 2.0026384646014415,
+    "Bip01 L Calf": 4.148334662384982,
+    "Bip01 L Foot": 5.666167403425907,
+    "Bip01 L Toe0": 6.1757148118352205,
+    "Bip01 R Clavicle": 3.119351614596522,
+    "Bip01 R UpperArm": 2.953796798534307,
+    "Bip01 R Forearm": 3.0703807811261288,
+    "Bip01 R Hand": 5.681687362786383,
+    "Bip01 R Thigh": 9.348916888495422,
+    "Bip01 R Calf": 2.3274009475820243,
+    "Bip01 R Foot": 12.914886841396424,
+    "Bip01 R Toe0": 12.314290582855193
+  },
+  "art_config": {
+    "status": "TEST / NOT FINAL",
+    "firstFrame": 81,
+    "lastFrame": 102,
+    "sampleFps": 60,
+    "trunkLeanDegrees": 6.0,
+    "neckLeanDegrees": 3.0,
+    "headLeanDegrees": 1.0,
+    "strideScale": 1.12,
+    "footOutwardDegrees": 4.0,
+    "footYawCorrectionStrength": 0.8,
+    "footYawCorrectionMaxDegrees": 25.0,
+    "legReachMargin": 0.02,
+    "swingThighDriveDegrees": 24.0,
+    "swingKneeFoldDegrees": 38.0,
+    "swingThighPeak": 0.65,
+    "swingKneePeak": 0.38,
+    "groundPercentile": 15
+  },
+  "effective_stride_gain": 1.1144785002187936,
+  "reach_limited_samples": 15,
+  "foot_yaw_degrees": {
+    "L": {
+      "mean_before": -19.902672146180763,
+      "mean_after": -12.017123211942465
+    },
+    "R": {
+      "mean_before": 26.40681660543007,
+      "mean_after": 12.777053772973439
+    }
+  },
+  "swing_recovery": {
+    "L": {
+      "start_phase": 0.6190476190476191,
+      "end_phase": 0.07142857142857142,
+      "thigh_drive_max": 23.952470169314953,
+      "knee_fold_max": 37.91301133885501
+    },
+    "R": {
+      "start_phase": 0.07142857142857142,
+      "end_phase": 0.5476190476190476,
+      "thigh_drive_max": 24.0,
+      "knee_fold_max": 37.902517144446016
+    }
+  },
+  "channels": 33,
+  "source_motion_sha256": "d7453a6cc44c8bc701ab2cec98efdcc8f1eccf9a9eadd1f326a4360efd859901",
+  "scope": "native runforward humanoid trial; movement ramp separately owned by movement.lua",
+  "validation": {
+    "native_kf_roundtrip": "PASS",
+    "closed_local_pose": "PASS"
+  },
+  "kf_sha256": "dc7ee1b3f866392768a99ab31fce428c5a24e5b9341d998bec6fcdb730de2a3d"
+}

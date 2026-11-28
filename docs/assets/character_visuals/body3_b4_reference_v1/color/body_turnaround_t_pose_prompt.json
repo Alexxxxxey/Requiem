@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-18",
+  "mode": "built-in image_gen",
+  "intent": "pose change / drawn qualitative reference",
+  "inputImage": "docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround.png",
+  "inputRole": "approved Body3 reference, identity/build/palette/linen design",
+  "output": "docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround_t_pose.png",
+  "status": "IMPLEMENTED / 2D DRAFT; user acceptance pending",
+  "prompt": "Use case: identity-preserve / stylized-concept.\nAsset type: clean full-color orthographic character modeling reference sheet for a Morrowind mod. EDIT / REPOSE the supplied approved drawing, do not use any rough game mesh.\nInput image 1 is the ONLY body-design reference: the approved adult female elf \"Тело 3\", moderately fit, natural feminine proportions, grey-lilac skin, black short hair, pointed ears, plain opaque unbleached linen chest and hip wraps. Preserve her build, face, approximate breast size, colors, linen-wrap design and natural soft tissue. This is a pose change for understanding anatomy, not a new muscular or exaggerated body variant.\nCreate THREE clear full-body views of exactly the SAME ADULT character in strict T-POSE, arranged left-to-right FRONT, RIGHT SIDE, BACK. Large landscape sheet, approximately 3:1 layout, light neutral grey background, crisp detailed painterly anatomical concept art matching the reference, gentle diffuse neutral studio light. All three views have the same scale, height, ground line and anatomical landmark alignment. Entire head, both extended fingertips and both feet visible with generous margins; no overlap between columns.\nT-POSE: arms extend perfectly horizontally from the shoulders at 90 degrees to torso, elbows straight but relaxed, palms down, fingers naturally extended together; shoulders relaxed, not shrugged; head straight; pelvis neutral without exaggerated lower-back arch; legs straight and parallel with a small comfortable gap, feet flat and pointing forward. Side view is truly orthographic profile of this same T-pose: the arms point along the camera axis and are foreshortened; don't incorrectly draw them down, bent or sideways in the image plane. Keep accurate anatomical alignment. Front and back must show the shoulder, armpit, ribcage, waist and hip silhouette clearly.\nNatural continuous ribcage-to-waist-to-pelvis volume, soft transitions into thighs, believable scapulae and lumbar region. No pinched corset waist, bodybuilder V-back, balloonlike separate buttock spheres, oversized calf bulbs or joint cuffs. Do not change selected build into a very thin or muscular woman. Opaque matte linen fully covers breasts, pelvis and buttocks, no transparency or erotic emphasis. Bare hands and bare feet. No armor or weapons.\nThin understated horizontal alignment guides at crown, chin, shoulders, pelvis, knees and soles. Minimal accurate Russian typography: title \"Тело 3 — рабочие проекции · Т-поза\"; labels beneath views \"Спереди\", \"Справа\", \"Сзади\". No measurements invented, no anatomical guarantees, no extra figures or close-ups. This is a drawn qualitative reference, not a render or proof of the actual 3D model.",
+  "limits": "AI-drawn qualitative projections; not calibrated anatomical measurements or actual 3D mesh validation. No model/game changes.",
+  "outputSha256": "72f47c4d0bebd2a9d514a00cff9923b73f21f5a41b3d77a37e619f843c59a46f",
+  "referenceSha256": "ce103d90fda8e202abe05fe88f9fd76a7c204af215e3e06eca61f515195c20a2",
+  "visualQA": {
+    "status": "INSPECTED / qualitative drawing only",
+    "views": "front/right/rear T-pose, aligned height and ground, full figure",
+    "preserved": "adult selected build, skin/hair palette, opaque linen wraps",
+    "limits": "Minor stronger waist emphasis and abdominal/back definition versus prior reference; profile arm partly obscures shoulder transition. Not a calibrated anatomical blueprint.",
+    "modelOrGameChanges": false
+  }
+}

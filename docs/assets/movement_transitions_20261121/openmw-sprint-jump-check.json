@@ -1,0 +1,183 @@
+{
+  "engine": "OpenMW 0.51",
+  "fixture": "Separate dry level, production GMSTs, native air control zero, race speed normalization on, ordinary Robert, original landing elevation. Forward released immediately on confirmed liftoff.",
+  "cases": {
+    "female": {
+      "baseline": {
+        "run": {
+          "groundSpeed": 245.5,
+          "airSpeed": 200.32,
+          "height": 37.02,
+          "range": 140.88,
+          "seconds": 0.7,
+          "max_adjust": 0.0,
+          "launch_tick_speed": 245.50259
+        },
+        "short": {
+          "groundSpeed": 307.56,
+          "airSpeed": 200.28,
+          "height": 36.42,
+          "range": 136.38,
+          "seconds": 0.69,
+          "max_adjust": 0.0,
+          "launch_tick_speed": 344.67209
+        },
+        "sprint": {
+          "groundSpeed": 443.86,
+          "airSpeed": 200.45,
+          "height": 37.06,
+          "range": 144.02,
+          "seconds": 0.7,
+          "max_adjust": 0.0,
+          "launch_tick_speed": 443.8645
+        }
+      },
+      "trial": {
+        "run": {
+          "groundSpeed": 245.5,
+          "airSpeed": 200.76,
+          "height": 37.17,
+          "range": 140.88,
+          "seconds": 0.7,
+          "max_adjust": 0.0,
+          "launch_tick_speed": 245.50259
+        },
+        "short": {
+          "groundSpeed": 301.04,
+          "airSpeed": 327.06,
+          "height": 93.52,
+          "range": 360.06,
+          "seconds": 1.1,
+          "max_adjust": 5.0,
+          "launch_tick_speed": 343.51263
+        },
+        "sprint": {
+          "groundSpeed": 443.86,
+          "airSpeed": 437.47,
+          "height": 163.61,
+          "range": 634.48,
+          "seconds": 1.45,
+          "max_adjust": 9.0,
+          "launch_tick_speed": 443.86972
+        }
+      },
+      "limited_sprint": {
+        "run": {
+          "groundSpeed": 245.5,
+          "airSpeed": 200.42,
+          "height": 37.05,
+          "range": 140.79,
+          "seconds": 0.7,
+          "max_adjust": 0.0
+        },
+        "short": {
+          "groundSpeed": 302.42,
+          "airSpeed": 224.11,
+          "height": 45.67,
+          "range": 173.48,
+          "seconds": 0.77,
+          "max_adjust": 1.0
+        },
+        "sprint": {
+          "groundSpeed": 443.86,
+          "airSpeed": 253.13,
+          "height": 57.45,
+          "range": 220.26,
+          "seconds": 0.87,
+          "max_adjust": 2.0
+        }
+      }
+    },
+    "male": {
+      "baseline": {
+        "run": {
+          "groundSpeed": 245.5,
+          "airSpeed": 200.3,
+          "height": 37.0,
+          "range": 141.05,
+          "seconds": 0.7,
+          "max_adjust": 0.0,
+          "launch_tick_speed": 245.50259
+        },
+        "short": {
+          "groundSpeed": 302.63,
+          "airSpeed": 198.55,
+          "height": 36.41,
+          "range": 139.58,
+          "seconds": 0.69,
+          "max_adjust": 0.0,
+          "launch_tick_speed": 344.67209
+        },
+        "sprint": {
+          "groundSpeed": 443.85,
+          "airSpeed": 200.44,
+          "height": 37.05,
+          "range": 139.61,
+          "seconds": 0.69,
+          "max_adjust": 0.0,
+          "launch_tick_speed": 443.85739
+        }
+      },
+      "trial": {
+        "run": {
+          "groundSpeed": 245.5,
+          "airSpeed": 200.58,
+          "height": 37.11,
+          "range": 140.74,
+          "seconds": 0.7,
+          "max_adjust": 0.0,
+          "launch_tick_speed": 245.50259
+        },
+        "short": {
+          "groundSpeed": 303.23,
+          "airSpeed": 326.43,
+          "height": 93.18,
+          "range": 362.34,
+          "seconds": 1.11,
+          "max_adjust": 5.0,
+          "launch_tick_speed": 344.67209
+        },
+        "sprint": {
+          "groundSpeed": 443.91,
+          "airSpeed": 436.47,
+          "height": 162.9,
+          "range": 637.62,
+          "seconds": 1.46,
+          "max_adjust": 9.0,
+          "launch_tick_speed": 443.90744
+        }
+      },
+      "limited_sprint": {
+        "run": {
+          "groundSpeed": 245.5,
+          "airSpeed": 200.42,
+          "height": 37.06,
+          "range": 144.29,
+          "seconds": 0.76,
+          "max_adjust": 0.0
+        },
+        "short": {
+          "groundSpeed": 307.93,
+          "airSpeed": 224.17,
+          "height": 45.71,
+          "range": 172.06,
+          "seconds": 0.77,
+          "max_adjust": 1.0
+        },
+        "sprint": {
+          "groundSpeed": 443.86,
+          "airSpeed": 253.13,
+          "height": 57.45,
+          "range": 222.41,
+          "seconds": 0.87,
+          "max_adjust": 2.0
+        }
+      }
+    }
+  },
+  "current_configuration": {
+    "cases_key": "limited_sprint",
+    "extraSpeedShare": 0.2,
+    "maxHeightMultiplier": 1.65
+  }
+}

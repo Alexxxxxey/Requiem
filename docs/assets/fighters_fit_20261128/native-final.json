@@ -1,0 +1,37 @@
+{
+  "status": "TESTED bounded native OpenMW review",
+  "engine": "OpenMW 0.51",
+  "walkingCases": [
+    {
+      "key": "fighters_stairs",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "key": "fighters_floor_m123",
+      "passed": 5,
+      "failed": 0
+    }
+  ],
+  "doorTransitions": "both native activations passed",
+  "dormDoorStates": [
+    "closed",
+    "open landing",
+    "open room"
+  ],
+  "alleyWalking": "ordinary two-way route, native actor half extents29.28/28.48/66.5",
+  "cameraEvidence": "20 raw captures; all three stairs above/below/side",
+  "artifacts": {
+    "optional/requiem_cities/Requiem_Cities.omwaddon": "920fa49783589272c2ab4b011e22902c0e36658596b70af1005a64bded3ca484",
+    "optional/requiem_cities/Requiem_Cities_RU.omwaddon": "5a5cb2a0d6c4889847585895cfb9c277d861659b6da956d2d7a24d029ae9a7d6",
+    "optional/requiem_cities/meshes/rqcity/balmora_fighters_mirrored.nif": "64517edeb223072ab7790c93829ba54508e9411cbb8498ea502e11d99993aec0",
+    "optional/requiem_cities/meshes/rqcity/fighters_entry_corner.nif": "7d97d4b2b1b012f2bea6074dd03b84b056c1ce6e9596f70a6920b91646831572",
+    "optional/requiem_cities/meshes/rqcity/fighters_wall_post.nif": "2c502169425a66b40a843e23db4bb46423f946d0153e15584181ae078c814ec9"
+  },
+  "limitations": [
+    "Residents parked on another floor for focused interior walks; review-only unlock of armoury, not a lockpicking test.",
+    "Filtered private profile with RU+EN content; existing MWUI/TogglePOV warnings; no full gameplay/UI acceptance.",
+    "Rapid repeated camera teleport run crashed OpenMW; stable-cell remaining captures and exterior walk completed. An earlier walk ended before completion; final complete11/0 log supersedes it.",
+    "Resident traffic, all furniture-use cycles and current-save reload untested."
+  ]
+}

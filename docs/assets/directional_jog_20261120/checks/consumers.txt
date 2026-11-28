@@ -1,0 +1,27 @@
+PASS: 0 Lua syntax checks; 4 Lua model tests
+running Power burst controls: OK
+running Power burst release eligibility and shared speed adapter: OK
+forward-only burst: start and release direction gates OK
+PASS: fractional skill/clamps; FPS-independent grace with boundary splitting; combat start/exit
+PASS: maintained provider never plays a sustain sound
+PASS: actual maintained provider; release/zero/death/selection/animation/load/inactive; other Levitate preserved; noise once; owner replacement
+PASS: configurable channel preparation, early release/selection/death cancellation, silent sustain
+PASS: actual controller Quick/Ready routes, no release/native executor, mutual exclusion
+PASS: real movement adapter native flight target equals 60–100% normal land run, excludes sprint/dodge
+PASS: LOAD selector; MWE Adept/concentration/upkeep presentation with no native duration or upfront cost
+PASS: actual Use binding suppresses native cast; zero Magicka clears controller ownership immediately
+PASS: Water Breathing free 2s preparation, restrictions, native contribution cleanup, flat FPS-independent upkeep without combat queries, LOAD/MWE, OSSC opt-out
+PASS: concentration preparation sound is one-shot; other prepared audio retains its prior loop behavior
+PASS: Water Walking prepared native channel, 1/5 upkeep without grace at multiple FPS, all cleanup paths, source preservation, exclusivity, Quick restrictions, LOAD/MWE
+PASS: Water Walking waits for completed pose, rejects deep-water start/direct route, cancels on deep immersion during preparation/active, preserves unrelated effects
+PASS: surface/shallow swimming and exact limit allowed, deep water rejected, invalid water data rejected, independent of pose/breathing/camera
+PASS: Slowfall actual Quick channel with weapon, 2/s at multiple FPS, one noise per activation, release/zero/selection cleanup, native source preservation and inert LOAD
+PASS: Slowfall and Jump actual MWE mechanics sections, no native duration/magnitude rows
+PASS: Feather/Burden actual MWE mechanics block replaces native double payload/carry-point rows
+PASS: seven legacy plus three Destruction channels intercept standard Use; correct providers; hold/release/recast/selection/death/provider stop; no native release or second owner
+PASS: Jump continuous/clamped height scaling, native impulse inversion, one charge/recast/timeout, pause/fall no consumption, native jump consumption once, no extra XP, movement restrictions and source-safe cleanup
+PASS: actual fall resolver ordinary damage, no active-effect immunity, no late-contact immunity, early release restores danger, pending Jump no protection, mocked Jump -> Slowfall safe landing
+PASS: passive Jump HEIGHT+50% x ordinary/charged/Feather/Burden, stable updates and post-charge retention, restrictions, no charge/cast/XP, foreign Jump preservation, current-load rebuild and removal
+PASS: actual ordinary/normal/empowered Jump x Feather/Burden matrix, negative jump adjustment, stable repeated updates, cleanup, Feather residual fall damage, Slowfall pair and Burden no extra fall damage
+PASS: actual generic ability-direct release, shared empowered cost multiplier, rejection and reserved payment, missing executor refunds, no native fallback
+PASS actual alcohol owner: ordinary run/idle/held input/ledge falls safe; real sprint and confirmed native jump landing only;75+ stage, probabilities/cooldown, pause/movement/water gates, XP observer order and current-save jump witness

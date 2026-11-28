@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-19",
+  "status": "IMPLEMENTED; focused source/mesh/content and native visual review TESTED",
+  "commit": "No commit created; base 3c597cd",
+  "screenshotsReported": [
+    246,
+    247,
+    248,
+    249,
+    250
+  ],
+  "removedOwnRefs": [
+    "0x644",
+    "0xb29",
+    "0x3500"
+  ],
+  "deletedNativeRef": "Morrowind.esm:0x70562 com_chest_02_mg_supply",
+  "removedNativeStock": "Local guild supply chest and its ordinary refillable supplies removed explicitly at user request; shared container record and other guild chests unchanged",
+  "addedRefs": [
+    "0x3570",
+    "0x3571",
+    "0x3572",
+    "0x3573",
+    "0x3574",
+    "0x3575",
+    "0x3576",
+    "0x3577",
+    "0x3578"
+  ],
+  "changedRefs": [
+    {
+      "ref": "0x3501",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x3502",
+      "tags": [
+        "DATA",
+        "XSCL"
+      ]
+    },
+    {
+      "ref": "0x3503",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x3504",
+      "tags": [
+        "DATA",
+        "XSCL"
+      ]
+    },
+    {
+      "ref": "0x100de5c",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x100de5d",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x100de5e",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x100de5f",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x1070562",
+      "tags": [
+        "CNAM",
+        "DATA",
+        "DELE",
+        "INDX",
+        "INTV",
+        "NAM9",
+        "XSCL"
+      ]
+    }
+  ],
+  "outsideMagesRecordsUnchanged": true,
+  "cellHeaderUnchanged": true,
+  "architectureDoorsStairsNPCsPathgridsUnchanged": true,
+  "otherExistingStockQuestDataAndOwnersUnchanged": true,
+  "RUOverridesUnchanged": true,
+  "benchAisleBefore": {
+    "north": 56.659759521484375,
+    "south": 25.183624267578125
+  },
+  "benchAisleAfter": {
+    "north": 95.70809936523438,
+    "south": 95.70809936523438
+  },
+  "deskClutterIntersections": false,
+  "nativePhotoProfile": "OpenMW 0.51; isolated fresh game; masters and Cities EN/RU, private cameras only",
+  "nativeViews": [
+    "entrance-desks",
+    "benches",
+    "writing-table",
+    "cleared-shield-corner",
+    "entrance-overview"
+  ],
+  "untested": [
+    "actual new-chair sit/rise and full bench use",
+    "ordinary collision-enabled walking between benches",
+    "full-profile save/load",
+    "NPC traffic and whole-guild circulation"
+  ],
+  "sha256": {
+    "Requiem_Cities.omwaddon": "8ee3450adf0551df83b306a7ae1b578a3f189dd8c2618e58404ee1f5dcf76e8f",
+    "Requiem_Cities_RU.omwaddon": "1514fd6610e2c7d16a957d45d38a9f194d74975815b864353288f2fadb65cbd4"
+  },
+  "photoSha256": {
+    "entrance-desks.jpg": "af0415d9e2db0c02dc2d5a767889a8aaf5bebf578a1e42ff72f944a93b6bc924",
+    "cleared-shield-corner.jpg": "57a3354230eb8d7eedb56ce0ce074ace8bef592c66dfd767bed8aa527e53fedc",
+    "writing-table.jpg": "627ac914feb17c0b82fe5b8181d97f4dd90a603ce4d2aa36443a3bd0005696a4",
+    "entrance-overview.jpg": "7723180dcb2928a96589c5d91694e595a39cad8ed2c26144c5441fb6a9651444",
+    "benches.jpg": "c8e7680923a508f872e8be9106fa7f90feedf232f3f21525b8514c7ed8074a6a"
+  },
+  "installedMatchesReviewedStage": true,
+  "broaderInstalledSourceSuite": {
+    "status": "FAIL, unchanged baseline issue",
+    "assertion": "test_requiem_cities.py check_installed_sources: fixed native reference metadata",
+    "field": "XSCL",
+    "refs": [
+      "0x107631e",
+      "0x107631f",
+      "0x1076320",
+      "0x1076321",
+      "0x1076324"
+    ],
+    "base": "furn_de_tapestry_04",
+    "baselineAndAfterIdentical": true,
+    "action": "No unrelated tapestry edits; focused Mages provenance and bounded delta pass"
+  }
+}

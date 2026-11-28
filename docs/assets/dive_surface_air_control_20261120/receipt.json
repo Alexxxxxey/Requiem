@@ -1,0 +1,39 @@
+{
+  "status": "IMPLEMENTED / INSTALLED TRIAL; focused models/assets and bounded native TESTED; user surface acceptance pending",
+  "base_commit": "3c597cd",
+  "settings": {
+    "minimumDrop": 128,
+    "minimumDepth": 192,
+    "minimumAirSeconds": 0.6,
+    "swimTransitionSeconds": 0.45,
+    "fJumpMoveBase": 0,
+    "fJumpMoveMult": 0
+  },
+  "sha256": {
+    "scripts/Requiem/balance_config.lua": "3b5dd241965de9e2296bc1e2c13f0a05bd14fdc70b26cc48e0e0ef81d1779561",
+    "scripts/Requiem/movement.lua": "c766ba9640fbec6d5d1fc44664320fb90fe7bfd280c508260362ca7acad57943",
+    "scripts/Requiem/running_jump_animation.lua": "51d679e3dec8ca1c6ee0828dc8593f5730a4dde68e6b87685328fe83a2be483c",
+    "Animations/xbase_anim/zz_requiem_dive.kf": "e934f74f63f0ff7136a075c0e38a9564d64264364a03834f6b93042ff451e4f3",
+    "Animations/xbase_anim/zz_requiem_diveswim.kf": "086d3e5b5d7fa0e5eb2888fb6fa6e111f4d7dda2670226c16d8bec1fffe9f278",
+    "Requiem.omwaddon": "878d9add15161ca5589a9dc7b6589ece651dce4e47120346c3b3a2184f8420d6",
+    "Requiem_RU.omwaddon": "4841f5795cfc17f677e4a166d548e4ff788e0b7b4d1b920857a7a157d22d8eec",
+    "Requiem_EN.omwaddon": "7b059c82558f30311abf3d8901212ec226d86ce90d11249619f44550d9dc5aad",
+    "tools/build_dive_swim_transition.py": "a4606f27a3ad81ace1722b32586b3de3c74a307fd3fb0b80528a99762cd5e913",
+    "tools/build_movement_gmsts.py": "8366aebc9d3d9b293054f41c5abf30f055dbec035cdc29bf77097dafc62dd6c8",
+    "tools/test_dive_swim_transition.py": "533992e6e150bbc38d441b8de6310719e4f36d801cca6339657905d9cd630281",
+    "tools/test_dive_surface_native_probe.py": "e44e14c69a665c0fd926368fbe10faf8de0ba992ad491a697b68f65f173ac854",
+    "tools/test_water_dive.lua": "5a96e25fb7c4bcf04723fb9e9878b014a9d27ef5622ae7c3cffd23f3530aced1"
+  },
+  "unchanged": [
+    "Requiem_RU.omwaddon",
+    "Requiem_EN.omwaddon",
+    "Animations/xbase_anim/zz_requiem_dive.kf"
+  ],
+  "limits": [
+    "Private original Robert male/female; not full profile, natural terrain, equipment, current-save replay, beast/NPC flight or final visual acceptance",
+    "Air steering GMSTs also affect native falls/NPCs; launch inertia/gravity/collision remain native",
+    "Old Dive cross-cell cleanup remains"
+  ],
+  "native_cases": 17,
+  "offline_preview_inspected": true
+}

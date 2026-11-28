@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_cushion_pose.py", line 56, in <module>
+    args=p.parse_args();rows=audit(args.assets)
+                             ~~~~~^^^^^^^^^^^^^
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_cushion_pose.py", line 41, in audit
+    assert left>=1.2,(rig,name,'left foot has no stable load-bearing floor interval',left)
+           ^^^^^^^^^
+AssertionError: ('xbase_anim', 'requiemcushion0', 'left foot has no stable load-bearing floor interval', 0.033333333333333215)

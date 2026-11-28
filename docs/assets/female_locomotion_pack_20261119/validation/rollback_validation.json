@@ -1,0 +1,22 @@
+{
+  "status": "REVERTED BY USER / PRE-PACK RUNTIME RESTORED",
+  "female_runtime_kf_present": false,
+  "offline_candidate": "docs/assets/female_locomotion_pack_20261119/female_locomotion.kf",
+  "restored": {
+    "run": "Mixamo Slow Run",
+    "sprint": "Mixamo Fast Run",
+    "jump": "Standing Jump Running To Run Forward, forward Run/Sprint only; other jumps native",
+    "sprint_phase_offset": -0.05208333333333333
+  },
+  "unchanged_resource_hashes": {
+    "Animations/xbase_anim/zz_requiem_kimodo_run.kf": "8560edd73bee98724b4fa2e5c4e9ed70acd83c89a186f980e00be8e30c55a859",
+    "Animations/xbase_anim/zz_requiem_sprint.kf": "210b6526f4f33a7cc7930c93e5efd673962b064cb62b7a5085e23dbade59268b",
+    "Animations/xbase_anim/zz_requiem_running_jump.kf": "100fbf6adbaa844043165bdf5c88387856bd8e27b391fdc68bc8c58255b8b198",
+    "Requiem.omwscripts": "197a99fcc16c91954fc353ffa889426c15c6fbacace430f7c7f00649df854703"
+  },
+  "tests": "4 Lua syntax checks;9 scoped Lua suites PASS, including shared jump eligibility and prior Sprint camera/Fatigue regressions",
+  "native_rollback_recheck": "UNTESTED; full restart required; prior pre-pack native evidence remains historical",
+  "save_schema_changed": false,
+  "source_fbx_modified": false,
+  "new_commit": false
+}

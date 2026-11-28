@@ -1,0 +1,61 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "body": "Original Robert 0.3, male and female, common shirt/pants, sheathed player",
+  "scope": "Private level floor; current repository movement owner, ordinary input and native heading. Normal save not loaded.",
+  "bank_sha256": "0ac6afe6f272baf13dde3c1a07ebe7ccf71d511985b1d7005ebb8b53c2e8666e",
+  "bodies": {
+    "Male": {
+      "idle_starts": 1,
+      "right_steps": 2,
+      "left_steps": 2,
+      "quick_steps": 3,
+      "stationary_displacement": "<0.02 units",
+      "moving_groups": {
+        "walk": "requiemcrouchforward",
+        "side": "requiemcrouchrightforward",
+        "fast": "requiemcrouchrunforward"
+      },
+      "after_turn": {
+        "rightRest": "requiemcrouchidle",
+        "leftRest": "requiemcrouchidle",
+        "quickRest": "requiemcrouchidle"
+      },
+      "camera_and_stance": {
+        "fp": "idle",
+        "third": "requiemcrouchidle",
+        "armed": "idlesneak",
+        "sheathe": "requiemcrouchidle",
+        "exit": "idle"
+      }
+    },
+    "Female": {
+      "idle_starts": 1,
+      "right_steps": 2,
+      "left_steps": 2,
+      "quick_steps": 3,
+      "stationary_displacement": "<0.02 units",
+      "moving_groups": {
+        "walk": "requiemcrouchforward",
+        "side": "requiemcrouchrightforward",
+        "fast": "requiemcrouchrunforward"
+      },
+      "after_turn": {
+        "rightRest": "requiemcrouchidle",
+        "leftRest": "requiemcrouchidle",
+        "quickRest": "requiemcrouchidle"
+      },
+      "camera_and_stance": {
+        "fp": "idle",
+        "third": "requiemcrouchidle",
+        "armed": "idlesneak",
+        "sheathe": "requiemcrouchidle",
+        "exit": "idle"
+      }
+    }
+  },
+  "pending": [
+    "Normal terrain and slopes",
+    "Current save load replay",
+    "Manual acceptance of foot, knee and movement blends"
+  ]
+}

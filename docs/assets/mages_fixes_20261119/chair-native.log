@@ -1,0 +1,47 @@
+# seat-first-run.log
+[23:42:41.883 I] Global[tools/mages_use_global.lua]:	MAGES_USE_START	1	BEFORE_PLAYER	-240
+[23:42:41.979 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	1	0.095723085105419	idle	(-415, -150, -506.0001220703125)
+[23:42:44.884 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_DONE	1	FAIL	3.0007272902876	(-416.385009765625, -150.799560546875, -505.9503173828125)
+[23:42:44.888 I] Global[tools/mages_use_global.lua]:	MAGES_USE_RESULT	1	BEFORE_PLAYER	FAIL
+[23:42:45.658 I] Global[tools/mages_use_global.lua]:	MAGES_USE_START	2	AFTER_PLAYER	-220
+[23:42:45.710 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	0.034732293337584	idle	(-415, -150, -506.0001220703125)
+[23:42:46.206 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	0.52913592290133	claim	(-420.18402099609375, -152.996337890625, -505.6785888671875)
+[23:42:46.230 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	0.55362217221409	walk	(-420.18402099609375, -152.996337890625, -505.6785888671875)
+[23:42:48.103 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	2.4274899289012	turn	(-478.83734130859375, -204.025787353515625, -506.00006103515625)
+[23:42:48.433 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	2.7572556352243	placing	(-478.84210205078125, -204.1035308837890625, -506.00006103515625)
+[23:42:48.661 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	2.9852989693172	step	(-415, -239, -471.36346435546875)
+[23:42:48.995 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	3.3127300939523	enter	(-415, -239, -471.36346435546875)
+[23:42:50.879 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	5.1845709630288	seated	(-415, -239, -471.36346435546875)
+[23:42:51.575 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	5.8900618762709	rise	(-415, -239, -471.36346435546875)
+[23:42:53.368 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	7.6929202093743	exit	(-415, -239, -471.36346435546875)
+[23:42:53.695 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_PHASE	2	8.0190092115663	idle	(-479, -207, -506.00006103515625)
+[23:42:54.692 I] L@0x1[tools/mages_player_seat_review.lua]:	FM_DONE	2	PASS	9.017054211814	(-479, -207, -506.00006103515625)
+[23:42:54.695 I] Global[tools/mages_use_global.lua]:	MAGES_USE_RESULT	2	AFTER_PLAYER	PASS
+[23:42:55.468 I] Global[tools/mages_use_global.lua]:	MAGES_USE_START	3	AFTER_BEAST	-220
+[23:42:55.887 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_FIT	3	-1	true	true	true
+[23:42:55.888 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	3	0.41313375066966	claim	(-438.508941650390625, -156.310699462890625, -506)
+[23:42:55.901 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	3	0.43223833385855	idle	(-438.45770263671875, -156.310699462890625, -506)
+[23:42:56.895 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_DONE	3	FAIL	1.4264949201606	(-439.4384765625, -156.4214324951171875, -506)
+[23:42:56.906 I] Global[tools/mages_use_global.lua]:	MAGES_USE_RESULT	3	AFTER_BEAST	FAIL
+[23:42:57.713 I] Global[tools/mages_use_global.lua]:	MAGES_USE_DONE	3
+# seat-beast-run.log
+[23:51:09.692 I] Global[tools/mages_use_global.lua]:	MAGES_USE_START	1	AFTER_BEAST	-220
+[23:51:09.938 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_FIT	1	-1	true	true	true
+[23:51:09.938 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	0.41794866882265	claim	(-438.5213623046875, -156.1647796630859375, -506)
+[23:51:09.978 I] Global[tools/mages_rest_trace.lua]:	MAGES_CLAIM_TRACE	claim	huleeya	true	Balmora, Guild of Mages	Balmora, Guild of Mages	true	true	false	77.098388671875	true
+[23:51:10.005 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	0.48656237870455	walk	(-438.58184814453125, -156.2721710205078125, -506)
+[23:51:11.462 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	1.9393280846998	turn	(-487.448883056640625, -187.2770843505859375, -506.00006103515625)
+[23:51:12.077 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	2.5545345796272	placing	(-486.509918212890625, -188.3812103271484375, -506.00006103515625)
+[23:51:12.111 I] Global[tools/mages_rest_trace.lua]:	MAGES_CLAIM_TRACE	place	huleeya	true	Balmora, Guild of Mages	Balmora, Guild of Mages	true	true	false	86.213478088379	true
+[23:51:12.476 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	2.9580919584259	step	(-415, -240.399993896484375, -471.3682861328125)
+[23:51:12.522 I] Global[tools/mages_rest_trace.lua]:	MAGES_CLAIM_TRACE	aligned	huleeya	true	Balmora, Guild of Mages	Balmora, Guild of Mages	true	true	false	20.46996307373	true
+[23:51:13.020 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	3.4970354177058	enter	(-415, -240.399993896484375, -471.3682861328125)
+[23:51:14.905 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	5.3749217102304	seated	(-415, -240.399993896484375, -471.3682861328125)
+[23:51:15.643 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	6.116833332926	rise	(-415, -240.399993896484375, -471.3682861328125)
+[23:51:17.412 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	7.8891415316612	exit	(-415, -240.399993896484375, -471.3682861328125)
+[23:51:17.438 I] Global[tools/mages_rest_trace.lua]:	MAGES_CLAIM_TRACE	exit	huleeya	true	Balmora, Guild of Mages	Balmora, Guild of Mages	true	true	false	20.46996307373	true
+[23:51:18.098 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_PHASE	1	8.5759049933404	idle	(-487.100006103515625, -187.91998291015625, -506.00006103515625)
+[23:51:18.138 I] Global[tools/mages_rest_trace.lua]:	MAGES_CLAIM_TRACE	release	huleeya	true	Balmora, Guild of Mages	Balmora, Guild of Mages	true	true	false	86.87281036377	true
+[23:51:19.068 I] L@0x3a[tools/furniture_motion_review_actor.lua]:	FM_DONE	1	PASS	9.5422126539052	(-485.883575439453125, -187.91998291015625, -506.00006103515625)
+[23:51:19.076 I] Global[tools/mages_use_global.lua]:	MAGES_USE_RESULT	1	AFTER_BEAST	PASS
+[23:51:19.902 I] Global[tools/mages_use_global.lua]:	MAGES_USE_DONE	1

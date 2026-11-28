@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-19",
+  "status": "IMPLEMENTED; focused static/source checks and four native views TESTED",
+  "baseline": "Previously installed Cities, preserved before rebuilding dining",
+  "addedRefs": [
+    "0x3560",
+    "0x3561",
+    "0x3562",
+    "0x3563",
+    "0x3564",
+    "0x3565",
+    "0x3566",
+    "0x3567"
+  ],
+  "changedRefs": [
+    {
+      "ref": "0x61b",
+      "tags": [
+        "DATA",
+        "NAME"
+      ]
+    },
+    {
+      "ref": "0x61c",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x61d",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x61e",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x61f",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x620",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x621",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x622",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x623",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x624",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x625",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0x64f",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0xb3f",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0xb40",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0xb41",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0xb42",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0xb43",
+      "tags": [
+        "DATA"
+      ]
+    },
+    {
+      "ref": "0xb44",
+      "tags": [
+        "DATA"
+      ]
+    }
+  ],
+  "outsideMagesRecordsUnchanged": true,
+  "cellHeaderUnchanged": true,
+  "existingMetadataAndStockUnchanged": true,
+  "RUPriorOverridesUnchanged": true,
+  "cookedAliases": {
+    "rq_food_hound_meat_cooked": {
+      "source": "ingred_hound_meat_01",
+      "names": {
+        "en": "Cooked Hound Meat",
+        "ru": "Жареное мясо гончей"
+      }
+    },
+    "rq_food_crab_meat_cooked": {
+      "source": "ingred_crab_meat_01",
+      "names": {
+        "en": "Cooked Crab Meat",
+        "ru": "Жареное крабовое мясо"
+      }
+    }
+  },
+  "sharedFoodCategories": {
+    "ingred_scrib_jerky_01": "insect/cooked",
+    "ab_ingfood_scuttlepie": "insect+flour/complex"
+  },
+  "foodPropIntersections": [],
+  "nativePhotoProfile": "OpenMW 0.51, isolated fresh game, masters plus Cities EN/RU; no gameplay food scripts",
+  "nativeViews": [
+    "serving",
+    "shelves",
+    "serving-cupboard",
+    "washing-cupboard"
+  ],
+  "untested": [
+    "eating/food effects after pickup",
+    "cupboard inventory activation",
+    "full-profile save/load",
+    "whole-guild traffic and detailed walking"
+  ],
+  "sha256": {
+    "Requiem_Cities.omwaddon": "c5e95b58cdb5c5f2386172246e969a88f76892045137dbbd4a86069db57294c4",
+    "Requiem_Cities_RU.omwaddon": "f936cf4930826d4a5ff45a3962ce28545510f36705e15473d8eb56da19a416df"
+  },
+  "installedMatchesReviewedStage": true,
+  "commit": "No commit created; base 3c597cd"
+}

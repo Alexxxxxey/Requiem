@@ -1,0 +1,64 @@
+{
+  "status": "PROPOSAL / UNIMPLEMENTED / UNTESTED in OpenMW",
+  "date": "2026-11-20",
+  "decidedUserConstraints": [
+    "No hidden cellar",
+    "Hasphat private room exactly two modules, 2x1"
+  ],
+  "proposedFloors": [
+    {
+      "level": 0,
+      "connectedCells": 12,
+      "grid": [
+        "TTT",
+        "TTa",
+        "TTT",
+        "TTT"
+      ]
+    },
+    {
+      "level": 1,
+      "connectedCells": 12,
+      "grid": [
+        "OOO",
+        "bHa",
+        "HHH",
+        "HHH"
+      ]
+    },
+    {
+      "level": 2,
+      "connectedCells": 12,
+      "grid": [
+        "RRR",
+        "bRR",
+        "RRc",
+        "WWW"
+      ]
+    },
+    {
+      "level": 3,
+      "connectedCells": 12,
+      "grid": [
+        "EEP",
+        "SSP",
+        "SSc",
+        "SSS"
+      ]
+    }
+  ],
+  "stairBays": "Existing positions retained on paper",
+  "paperChecks": [
+    "Every floor cell connected through open edges or indicated doors",
+    "Hasphat exactly two adjacent modules",
+    "Existing stair bay positions retained"
+  ],
+  "notValidated": [
+    "Native complete stair assemblies and circulation",
+    "Furniture dimensions/intersections",
+    "Door swings/approaches",
+    "NPC routines",
+    "Native item rehoming"
+  ],
+  "installedDataChanged": false
+}

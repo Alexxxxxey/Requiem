@@ -1,0 +1,52 @@
+{
+  "status": "DECIDED withdrawn; historical planning artifact only; never IMPLEMENTED in game",
+  "confirmed": [
+    "User requested scheme only",
+    "Basement common bedroom accepted"
+  ],
+  "proposedRoomBays": [
+    {
+      "L": 2,
+      "H": 5,
+      "B": 4,
+      "s": 1
+    },
+    {
+      "D": 4,
+      "H": 5,
+      "s": 1,
+      "R": 2
+    },
+    {
+      "B": 4,
+      "T": 5,
+      "s": 1,
+      "U": 2
+    },
+    {
+      "I": 6,
+      "H": 2,
+      "R": 3,
+      "s": 1
+    }
+  ],
+  "oldReservedStairBaysAcrossFloors": 6,
+  "proposedReservedStairBaysAcrossFloors": 4,
+  "netRecoveredBayFloors": 2,
+  "totalCommonBerths": 6,
+  "privateBerths": 1,
+  "connectivity": "TESTED schematic graph: all44 non-stair bays reachable from street entrance; both intermediate bypasses connect. Not a collision or native route test.",
+  "limits": [
+    "Architectural joins, ceiling/headroom, unused stair ports and collision not tested",
+    "Furniture, container preservation and all seven bed-use approaches not planned or tested",
+    "Existing four-by-three footprint retained; shallow bay outline is schematic",
+    "No gameplay-source, addon, PGRD, schedules, meshes, balance or dependency change retained"
+  ],
+  "unchangedFiles": {
+    "tools/requiem_cities_mages_guild.py": "57f47cb121741ec9cbcddf91dd56e39ee5855954ecb3d871c68e570c5d48163a",
+    "tools/data/requiem_cities_interiors.json": "0973d318b629a73ee83cef9a7ef629fdc42657c5a6fe019ef7ca03df96986627",
+    "optional/requiem_cities/Requiem_Cities.omwaddon": "de3dbb078b210851d504cb10a6be208f520f63b64bd30a5ac9b9987509e85b1c",
+    "optional/requiem_cities/Requiem_Cities_RU.omwaddon": "3fd6153171749fd017a546347cb1268cb69516be41c2d0e6a06fcc11d37981f9"
+  },
+  "withdrawnByUser": "2026-11-17: retain the current guild layout, stair assemblies and one common bedroom; improve individual rooms instead."
+}

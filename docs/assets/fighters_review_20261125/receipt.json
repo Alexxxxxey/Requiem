@@ -1,0 +1,172 @@
+{
+  "cell": "Balmora, Guild of Fighters",
+  "installedSHA256": {
+    "Requiem_Cities.omwaddon": "703a336245cd6af47c306e388111cd4da07b808e429f08bda51992300af9d94d",
+    "Requiem_Cities_RU.omwaddon": "2acf06ff58b6914dbfd077ad21cdae02b10b9ee2a8d746d3b5e4927ea0985a2b"
+  },
+  "oldBaseSHA256": "cc4369bca8e10fc2a5eb6c28906e5453941de637b15d21928f359962d4a0091c",
+  "comparedToPreviousInstalledCell": {
+    "changed": [
+      "0x903",
+      "0x90a",
+      "0x90b",
+      "0x360b",
+      "0x3620",
+      "0x3621",
+      "0x3622",
+      "0x3623",
+      "0x3624",
+      "0x3631",
+      "0x3632",
+      "0x3633",
+      "0x3634",
+      "0x3635",
+      "0x3636",
+      "0x3640",
+      "0x3641",
+      "0x3642",
+      "0x3653",
+      "0x3654",
+      "0x3655",
+      "0x3a00",
+      "0x3a01",
+      "0x100dd9c",
+      "0x100dda3",
+      "0x100ddca",
+      "0x100ddcb",
+      "0x100dde8",
+      "0x100dde9",
+      "0x100ddf6",
+      "0x105c582",
+      "0x105c595"
+    ],
+    "added": [
+      "0x3660",
+      "0x3661",
+      "0x3662",
+      "0x3663",
+      "0x3665",
+      "0x3666",
+      "0x3667",
+      "0x3668",
+      "0x3669",
+      "0x366a",
+      "0x366b",
+      "0x366c",
+      "0x366d",
+      "0x366e",
+      "0x366f",
+      "0x3670",
+      "0x3671",
+      "0x3a02"
+    ],
+    "removed": [
+      "0x3609",
+      "0x360a",
+      "0x3626"
+    ]
+  },
+  "static": {
+    "live_refs": 309,
+    "furniture": 63,
+    "door_samples": 124,
+    "new_prop_contacts": 2980,
+    "floorCoveringOutlineSamples": 822,
+    "stairs": {
+      "flights": 3,
+      "frontFacingSightlines": 5400,
+      "floorSamples": 756,
+      "ceilingSamples": 756,
+      "oldSecondFloorPartition": "absent"
+    }
+  },
+  "normalPlayerMovement": [
+    {
+      "case": "fighters_stairs",
+      "pass": 6,
+      "fail": 0
+    },
+    {
+      "case": "fighters_floor_m123",
+      "pass": 19,
+      "fail": 0
+    },
+    {
+      "case": "fighters_floor_m379",
+      "pass": 5,
+      "fail": 0
+    },
+    {
+      "case": "fighters_floor_133",
+      "pass": 15,
+      "fail": 0
+    },
+    {
+      "case": "fighters_floor_389",
+      "pass": 18,
+      "fail": 0
+    }
+  ],
+  "captures": [
+    "armoury",
+    "basement-rack",
+    "bunks",
+    "cabinet",
+    "eydis",
+    "guards",
+    "hasphat",
+    "hasphat-chest",
+    "landing-door",
+    "landing-open",
+    "mess",
+    "repair",
+    "stairs-A-above",
+    "stairs-A-below",
+    "stairs-A-side",
+    "stairs-B-above",
+    "stairs-B-below",
+    "stairs-B-side",
+    "stairs-C-above",
+    "stairs-C-below",
+    "stairs-C-side",
+    "targets",
+    "waiting",
+    "wash"
+  ],
+  "weaponAxes": [
+    [
+      "13907",
+      "(0, 0, -1)",
+      "(0, 1, 0)"
+    ],
+    [
+      "13908",
+      "(0, 0, -1)",
+      "(0, 1, 0)"
+    ],
+    [
+      "13909",
+      "(0, 0, -1)",
+      "(0, 1, 0)"
+    ],
+    [
+      "13922",
+      "(-2.98023223876953125e-08, 0, -1)",
+      "(0, -1, 2.98023223876953125e-08)"
+    ],
+    [
+      "13923",
+      "(-2.98023223876953125e-08, 0, -1)",
+      "(0, -1, 2.98023223876953125e-08)"
+    ]
+  ],
+  "currentSaveReload": "Balmora, Guild of Fighters\ttrue\t(851, 374, 406.475982666015625)\t(901.86553955078125, 519.1351318359375, 504.575531005859375)\tfalse",
+  "failedDevelopmentTrials": [
+    "A shelf-front chest blocked access to the small coffer. Placing it beside the bed displaced its approach. The final room passes both chest and bed checks.",
+    "The original mesh audit composed rotations in the wrong order and accepted horizontal blades. Native camera inspection exposed it. The fixed audit checks both board contacts and was exercised on all three interior refits and the Eight Plates."
+  ],
+  "runtimeLimits": [
+    "Isolated new-game profile with parked bystanders in the walking audit. The audit temporarily unlocks the Master armoury. Ordinary NPC schedules and full player-profile saves were not exercised.",
+    "Stock menu/camera Lua startup errors appear in the isolated profile. The review scripts, save and reload completed."
+  ]
+}

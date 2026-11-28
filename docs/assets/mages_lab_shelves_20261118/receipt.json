@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "added_placements": 13,
+  "deleted_loose_samples": [
+    "0xde2d",
+    "0xde6d"
+  ],
+  "pose_changes": 15,
+  "moved_references": [
+    "0xde14",
+    "0xde24",
+    "0xde25",
+    "0xde27",
+    "0xde28",
+    "0xde6c",
+    "0xde89",
+    "0xde8a",
+    "0xde8b",
+    "0xde8c",
+    "0xde21",
+    "0x51115",
+    "0x15317",
+    "0x5c5d4",
+    "0xb3c"
+  ],
+  "new_references": [
+    "0x3520",
+    "0x3521",
+    "0x3522",
+    "0x3523",
+    "0x3524",
+    "0x3525",
+    "0x3526",
+    "0x3527",
+    "0x3528",
+    "0x3529",
+    "0x352a",
+    "0x352b",
+    "0x352c"
+  ],
+  "outside_mages_records": "identical",
+  "architecture_NPC_posts_pathgrids": "identical",
+  "original_reference_metadata_stock_owners_locks": "preserved except two explicit deleted samples",
+  "sharn_chest": "same base/ref/owner/lock; only DATA changes",
+  "ru_records": "identical except TES3 master size",
+  "walking": "DEFERRED until user manual visual review",
+  "installed_addons": {
+    "Requiem_Cities.omwaddon": "c4f01aa28b53e339e2b47d930b6244c4c9f0e1072aba43885ee2b97391bbc9ee",
+    "Requiem_Cities_RU.omwaddon": "6bf4232dd9333b9766165c9ef267a4ccb8722098acb185eabfe5a562cbaa6369"
+  },
+  "date": "2026-11-18",
+  "scope": "Balmora Mages Guild laboratory shelves and library chest",
+  "test_status": {
+    "content_source_localization": "PASS",
+    "focused_mages_geometry": {
+      "status": "PASS",
+      "live_refs": 461,
+      "furniture": 68,
+      "door_samples": 124,
+      "new_prop_contacts": 1124
+    },
+    "calcinator_visible_mesh_table_intersection": false,
+    "calcinator_floor_z": -507,
+    "syntax_changed_python_files": "PASS",
+    "native_visual": "five final camera views reviewed in OpenMW 0.51",
+    "walking_furniture_use_NPC_traffic": "DEFERRED until user manual visual review",
+    "runtime_activation_quests_stock": "UNTESTED"
+  },
+  "design": {
+    "calcinator_xy": [
+      -370,
+      -350
+    ],
+    "table_xy": [
+      -385,
+      -315
+    ],
+    "new_bookcases": [
+      "0x3520 apprentice tools",
+      "0x3521 reagent storage at old Sharn chest site"
+    ],
+    "apprentice_tools": "2 mortars, 2 retorts, 2 alembics; native quality 0.5, Guild-owned",
+    "loose_samples_removed": [
+      "ingred_scrap_metal_01",
+      "ingred_emerald_01"
+    ],
+    "sharn_chest": "0x15317, library XY(-230,-570), floor261; original books/lock25/Sharn ownership"
+  },
+  "balance_config": "unchanged; 6 apprentice tools, 3 common ingredients and 2 vessels added as Guild-owned loose objects",
+  "save_compatibility": "no legacy migration, normal current content save/load unchanged",
+  "screenshots": [
+    "laboratory.jpg",
+    "calcinator.jpg",
+    "basic-tools.jpg",
+    "reagents.jpg",
+    "library-chest.jpg"
+  ],
+  "commit": "not created"
+}

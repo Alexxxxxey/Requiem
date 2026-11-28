@@ -1,0 +1,70 @@
+{
+  "engine": "OpenMW 0.51.0 f4bec41444",
+  "platform": "macOS arm64",
+  "sample_interval_seconds": 0.2,
+  "banks": {
+    "xbase_anim": {
+      "sha256": "61297ebab373c7e05dde99a3c23d76a5ff65479be647c7c07117b8b252ae9f88",
+      "groups": 19
+    },
+    "xbase_animkna": {
+      "sha256": "5598c2a909432880bd9bc582fb3d7c61a438c90c3341a865ad626cc89466d151",
+      "groups": 19
+    }
+  },
+  "runs": {
+    "human": {
+      "log_sha256": "7020154ca50e36c9101d3063ea1a3e1da0edeacd5317966319cb36f5c74e3d24",
+      "samples": 149,
+      "covered": "Sujamma, third-person idle and first step, four gaits, both stationary turns, first person and custom recovery through the combat event.",
+      "fixture": "The initial stripped profile omitted the Active Effects content registration. The later Argonian runs included it."
+    },
+    "argonian": {
+      "log_sha256": "afa4fa8dc0fddc96d4fa34385bfe83e8fb222ce13ebbf2b15a6df9c4e115799c",
+      "samples": 449,
+      "covered": "Greef hiccup, four travelling turns, drawn dagger with native torso, stumble, one held-sprint fall and one confirmed jump-landing fall through the real movement/alcohol/combat owners."
+    },
+    "argonian_held_sprint": {
+      "log_sha256": "f804f91d6c2ac43b1ed83535d18060fc1513273e361f3d28c7b57ab9f11c81f4",
+      "samples": 94,
+      "fall_samples": 17,
+      "maximum_fall_displacement_units": 0.0,
+      "held_sprint_recovery_samples": 6,
+      "covered": "Continued forward input after 3.5 s fall, first-person walking and the switch back to third person."
+    }
+  },
+  "scope": "Private flat-floor profile. Specific movement/alcohol/combat scripts and normal item consumption. Full user mod stack, native save mid-fall, equipment combinations and uneven ground remain unverified.",
+  "sheathed_directions": {
+    "fixture": "One Sujamma (strong stage) on a flat floor. Eight input vectors at Walk and Run, with turn to movement direction enabled and disabled. Checked lower and torso groups, advancing clocks and XY displacement in the requested direction.",
+    "runs": {
+      "human_rotating": {
+        "cases": 16,
+        "samples": 96,
+        "minimum_direction_cosine": 1.0,
+        "log_sha256": "60af824ca6c263e932374a996c9299cd08347a649d09c3f3ef33721634af0b4c"
+      },
+      "human_fixed": {
+        "cases": 16,
+        "samples": 96,
+        "minimum_direction_cosine": 1.0,
+        "log_sha256": "02c85654906f2af04577105f899b3200aac210c239484aa0867f59eb012928a0"
+      },
+      "argonian_rotating": {
+        "cases": 16,
+        "samples": 96,
+        "minimum_direction_cosine": 1.0,
+        "log_sha256": "4e4fb19d253b7a4ca47ec0141d326b0acce2c77f2f0efd454ec14f47a82e90d4"
+      },
+      "argonian_fixed": {
+        "cases": 16,
+        "samples": 96,
+        "minimum_direction_cosine": 1.0,
+        "log_sha256": "bf1fd3acd29f94814487ffa41d5de13f8d1354212958c81beceec36b2a1f7634"
+      }
+    },
+    "strafe_banks": {
+      "xbase_anim": "adfe6ac3784ee59622cc37652a81fafaeb8e03ca24b1431ae2b8d014ae979687",
+      "xbase_animkna": "22deb826f09259bf98dc9aab2e16ab6b2f0a47568c558b0ac28f74557d307ecc"
+    }
+  }
+}

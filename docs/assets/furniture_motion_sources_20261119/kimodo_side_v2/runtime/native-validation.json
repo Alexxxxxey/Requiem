@@ -1,0 +1,40 @@
+{
+  "status": "TESTED: two native NPC owner cycles; bounded phase review",
+  "OpenMW": "0.51.0 f4bec41444",
+  "body": "ordinary unmodified Robert from Robert's Bodies.ESP; Brara Morvayn",
+  "cell": "Balmora, Council Club",
+  "cases": {
+    "1": {
+      "label": "SIDE_NEAR",
+      "rig": 1,
+      "result": "PASS",
+      "entry_seconds": 2.3799138274044,
+      "entry_groups": [
+        "requiemchairright35"
+      ],
+      "grounded_exit": true
+    },
+    "2": {
+      "label": "SIDE_FAR",
+      "rig": 1,
+      "result": "PASS",
+      "entry_seconds": 2.3666667900978995,
+      "entry_groups": [
+        "requiemchairleft35"
+      ],
+      "grounded_exit": true
+    }
+  },
+  "lua_errors": 0,
+  "native_cycle_trace": "native-events.txt, before camera-only fixture adjustment",
+  "phase_trace": "native-phase-review.txt, final direct executable launch",
+  "screenshots": [
+    "native-step.png",
+    "native-weight-transfer.png",
+    "native-lowering.png"
+  ],
+  "installed_bank_sha256": "794743bdc3923082c797d0e3dde0aa91df4d3cac8309189b22f1ed549a54d222",
+  "demo_app": "/private/tmp/requiem-chair-side-v2-20261119/Chair Side V2 Native.app",
+  "demo_state": "Open for manual review; at final audit held at entry. F7 disables checkpoints; F6 resumes.",
+  "limits": "NPC shared-owner trial; PLAYER/full profile/current-save/all-height/other-body acceptance untested; front legs partly occluded by the real table/chair in phase views."
+}

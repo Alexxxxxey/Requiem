@@ -1,0 +1,313 @@
+{
+  "date": "2026-11-16",
+  "cell": "Balmora, Council Club",
+  "status": "IMPLEMENTED; geometry/data/native chair and two visual views TESTED; full native routes still UNTESTED",
+  "plugins": {
+    "Requiem_Cities.omwaddon": "3b05fd2c2be3f43b415419602716fa9ac3894675b0c5631e98fd27b21bf9272a",
+    "Requiem_Cities_RU.omwaddon": "6cf6b1b2d5e2dd76ad74b7a0865381e044f1324b2c21d9445f35dccfbc9162b2"
+  },
+  "placements": [
+    {
+      "ref": "0x3200",
+      "group": "office",
+      "placement": [
+        "de_p_desk_01",
+        312,
+        240,
+        57.6826706,
+        90
+      ],
+      "scale": 1,
+      "support": "native floor"
+    },
+    {
+      "ref": "0x3201",
+      "group": "seat",
+      "placement": [
+        "furn_de_p_chair_01",
+        198,
+        240,
+        42.3227577,
+        270
+      ],
+      "scale": 1,
+      "support": "native floor"
+    },
+    {
+      "ref": "0x3202",
+      "group": "office",
+      "placement": [
+        "com_cupboard_01",
+        181,
+        315,
+        32.1096842,
+        0
+      ],
+      "scale": 1,
+      "support": "native floor"
+    },
+    {
+      "ref": "0x3203",
+      "group": "service",
+      "placement": [
+        "rqcity_council_tableware",
+        568,
+        140,
+        -223.8903158,
+        90
+      ],
+      "scale": 1,
+      "support": "native floor"
+    },
+    {
+      "ref": "0x3204",
+      "group": "wash",
+      "placement": [
+        "ab_furn_lwbowlwater",
+        568,
+        126,
+        -189.4505164,
+        90
+      ],
+      "scale": 1,
+      "support": "0x3203"
+    },
+    {
+      "ref": "0x3205",
+      "group": "wash",
+      "placement": [
+        "misc_de_pitcher_01",
+        568,
+        171,
+        -182.8445782,
+        0
+      ],
+      "scale": 1,
+      "support": "0x3203"
+    },
+    {
+      "ref": "0x3206",
+      "group": "wash",
+      "placement": [
+        "misc_de_foldedcloth00",
+        587,
+        170,
+        -196.7606358,
+        0
+      ],
+      "scale": 1,
+      "support": "0x3203"
+    },
+    {
+      "ref": "0x3207",
+      "group": "wash",
+      "placement": [
+        "misc_com_bucket_01",
+        568,
+        210,
+        -233.2081642,
+        0
+      ],
+      "scale": 1,
+      "support": "native floor"
+    },
+    {
+      "ref": "0x3208",
+      "group": "office",
+      "placement": [
+        "rqcity_council_accounts",
+        296,
+        246,
+        77.3404105,
+        180
+      ],
+      "scale": 0.85,
+      "support": "0x3200"
+    },
+    {
+      "ref": "0x3209",
+      "group": "office",
+      "placement": [
+        "misc_inkwell",
+        305,
+        204,
+        80.6327183,
+        90
+      ],
+      "scale": 1,
+      "support": "0x3200"
+    },
+    {
+      "ref": "0x320a",
+      "group": "office",
+      "placement": [
+        "misc_quill",
+        293,
+        201,
+        75.8808309,
+        180
+      ],
+      "scale": 1,
+      "support": "0x3200"
+    },
+    {
+      "ref": "0x320b",
+      "group": "office",
+      "placement": [
+        "light_de_candle_04_64",
+        297,
+        290,
+        93.9823732,
+        90
+      ],
+      "scale": 1,
+      "support": "0x3200"
+    },
+    {
+      "ref": "0x320c",
+      "group": "serve",
+      "placement": [
+        "misc_com_redware_plate",
+        222,
+        250,
+        -183.2870161,
+        0
+      ],
+      "scale": 1,
+      "support": "0xdee5"
+    },
+    {
+      "ref": "0x320d",
+      "group": "serve",
+      "placement": [
+        "misc_de_goblet_05",
+        225,
+        280,
+        -178.3725182,
+        0
+      ],
+      "scale": 1,
+      "support": "0xdee5"
+    },
+    {
+      "ref": "0x320e",
+      "group": "serve",
+      "placement": [
+        "misc_com_redware_plate",
+        304,
+        280,
+        -183.2869834,
+        0
+      ],
+      "scale": 1,
+      "support": "0xdee4"
+    },
+    {
+      "ref": "0x320f",
+      "group": "serve",
+      "placement": [
+        "misc_de_goblet_05",
+        307,
+        250,
+        -178.372488,
+        0
+      ],
+      "scale": 1,
+      "support": "0xdee4"
+    }
+  ],
+  "sourceOffsets": {
+    "0x5c468": [
+      -96,
+      0,
+      0
+    ],
+    "0x5c469": [
+      -96,
+      0,
+      0
+    ],
+    "0xdf26": [
+      0,
+      128,
+      0
+    ]
+  },
+  "checks": {
+    "focusedSourceAndGeometry": "PASS",
+    "fixtureCount": 16,
+    "approachStandingTargets": 15,
+    "standingDiameter": 52,
+    "stockDoorPoses": 31,
+    "stockFloorTargets": 14,
+    "fixtureVisibleIntersections": "none with native walls, furniture or other new props",
+    "propSupports": "measured mesh contact, no embedded/floating props",
+    "sourcePreservation": "original architecture/portals/NPCs/quest stock unchanged; grass/planter move together, lower rug shifted",
+    "ownedRecords": "localized non-quest BOOK and cupboard; zero-value/no-teaching book, no copied quest script; cupboard copies native four goblets",
+    "citiesSource": "PASS",
+    "sharedEightPlatesPlacementConsumer": "PASS",
+    "pythonSyntax": "PASS",
+    "nativeAddonParsingBoth": "PASS",
+    "unrelatedRecordStability": "PASS: only Council CELL plus owned book/cupboard definitions/localisations changed"
+  },
+  "native": {
+    "engine": "OpenMW 0.51.0 f4bec41444",
+    "scope": "disposable isolated profile, installed Cities CELL, existing unchanged chair controller; not full Requiem gameplay startup",
+    "chair": {
+      "ref": "Requiem_Cities.omwaddon:0x3201",
+      "audit": "tools/cities_seating_audit_actor.lua",
+      "auditSha256": "57e7ad17ae86fbf1b9fd076a29fc2d9c9d4d6ed3321f19da8be73e48dc44eaee",
+      "results": [
+        {
+          "actor": "brara morvayn",
+          "rig": "ordinary",
+          "result": "PASS",
+          "seated": [
+            217,
+            240,
+            40.63654327392578
+          ],
+          "standing": [
+            252.85687255859375,
+            239.56845092773438,
+            6
+          ]
+        },
+        {
+          "actor": "huleeya",
+          "rig": "beast",
+          "result": "PASS",
+          "seated": [
+            217.4199981689453,
+            240,
+            40.635093688964844
+          ],
+          "standing": [
+            261.5856018066406,
+            240.22445678710938,
+            6.012626647949219
+          ]
+        }
+      ],
+      "evidence": "Observed native SEAT_LIVE log output at01:07 on Nov16; both actual sit/rise cycles finished with grounded standing, not just admission samples."
+    },
+    "images": {
+      "office": "balmora_council_club_office.jpg",
+      "wash": "balmora_council_club_wash.jpg"
+    },
+    "imageSource": "native F12 screenshots003/004 in the isolated profile; exported at1280px without scene edits",
+    "unverified": [
+      "full ordinary player stair/door traversal",
+      "all actor sizes and simultaneous traffic",
+      "all container reach/ownership interactions",
+      "in-game ledger reading",
+      "full runtime and current save/load"
+    ],
+    "warnings": "Existing unrelated missing-enchantment/resource warnings remain; no clean-startup certification."
+  },
+  "gameplay": "bar with bought prepared food; wash set is scene dressing, no new dish-washing mechanic; no new NPC routes",
+  "balance": "no new adjustable constants; cupboard uses native stock, book preserves native zero value/no teaching",
+  "migration": "none",
+  "dependencies": "no edits or additions",
+  "subsequentRevision": "Historical office/wash receipt. Later dining rug, chairs and water placement: balmora_council_club_seating_water.json"
+}

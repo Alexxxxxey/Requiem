@@ -1,0 +1,47 @@
+{
+  "status": "PROPOSAL only; not IMPLEMENTED; furniture/collision/native use UNTESTED",
+  "userDecisions": [
+    "Keep current guild architecture/stairs/one common bedroom",
+    "Withdraw the four-floor replanning proposal",
+    "Consider individual rooms, starting with the laboratory"
+  ],
+  "existingLabBays": 5,
+  "existingFurnishingsAndLoosePropsInLab": 48,
+  "proposedMoves": [
+    {
+      "ref": "0xde21",
+      "purpose": "Move existing apparatus table and its loose props as a rigid group into room centre",
+      "approximateCentreXY": [
+        -365,
+        -300
+      ],
+      "approximateYawDegrees": 90
+    },
+    {
+      "ref": "0xde14",
+      "purpose": "Move ordinary basket out of proposed wash corner",
+      "approximateCentreXY": [
+        -440,
+        -35
+      ]
+    }
+  ],
+  "proposedAdditions": [
+    "One north-wall cabinet/reagent rack in former table niche",
+    "One small wash table, basin, pitcher and towel",
+    "Modest additional specimen jars/ingredient samples or drying bundles on verified wall supports"
+  ],
+  "preserve": [
+    "Five existing laboratory bays, original door and entire staircase",
+    "One shared bedroom and Ranis private quarters",
+    "Ajira service desk and original four apparatus",
+    "All original stock, Sharn chest, report identities and report/parent offsets",
+    "Unstacked, accessible chests and sacks; door-to-Ajira and fixture approaches"
+  ],
+  "noNewMechanics": true,
+  "needsNext": [
+    "Approve furnishing direction",
+    "Fit exact existing-master assets and all supporting loose props on the plan",
+    "Check door sweeps, ceiling mounts, actor width, furniture use and native visuals before adoption"
+  ]
+}

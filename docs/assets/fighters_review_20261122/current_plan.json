@@ -1,0 +1,70 @@
+{
+  "cell": "Balmora, Guild of Fighters",
+  "date": "2026-11-21",
+  "source": "guild.FLOORS/OPEN/DOORS + addon mesh footprints",
+  "orientation": "World X right, world Y up; not a geographic compass",
+  "mainFloorBounds": [
+    168,
+    -192,
+    936,
+    832
+  ],
+  "rooms": [
+    {
+      "level": 0,
+      "grid": [
+        "TTTT",
+        "TTTT",
+        "TTaT"
+      ],
+      "roles": [
+        "1 · Тренировочный зал"
+      ]
+    },
+    {
+      "level": 1,
+      "grid": [
+        "HHbO",
+        "HHHO",
+        "HHaO"
+      ],
+      "roles": [
+        "2 · Приёмная и службы",
+        "3 · Оружейная / склад 3×1"
+      ]
+    },
+    {
+      "level": 2,
+      "grid": [
+        "RRbR",
+        "RRRR",
+        "RcRR"
+      ],
+      "roles": [
+        "4 · Столовая и отдых"
+      ]
+    },
+    {
+      "level": 3,
+      "grid": [
+        "SSSE",
+        "SSSE",
+        "ScPP"
+      ],
+      "roles": [
+        "5 · Общая спальня и умывальники",
+        "6 · Спальня Эйдис 2×1",
+        "7 · Комната Хасфата 2×1"
+      ]
+    }
+  ],
+  "hiddenCellar": false,
+  "privateRooms": {
+    "Eydis": "2x1",
+    "Hasphat": "2x1"
+  },
+  "limitations": [
+    "Simplified wall contours; selected furniture only",
+    "Drawing is not proof of NPC routines or traversal"
+  ]
+}

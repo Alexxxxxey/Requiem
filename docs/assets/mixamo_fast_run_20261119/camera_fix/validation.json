@@ -1,0 +1,93 @@
+{
+  "status": "IMPLEMENTED / INSTALLED / REPRODUCED AND NATIVE TESTED",
+  "before_samples_in_frozen_window": 478,
+  "before": "Returned third-person view stays idle while moving above400 units/s; Fast/Slow groups absent.",
+  "after_native_samples": 4688,
+  "lua_errors": 0,
+  "camera_cases": [
+    {
+      "view": "first",
+      "interval": [
+        6.2,
+        7.8
+      ],
+      "samples": 451,
+      "clock_advances": true,
+      "correct_group": true
+    },
+    {
+      "view": "third",
+      "interval": [
+        8.2,
+        9.8
+      ],
+      "samples": 476,
+      "clock_advances": true,
+      "correct_group": true
+    },
+    {
+      "view": "first",
+      "interval": [
+        10.2,
+        10.8
+      ],
+      "samples": 168,
+      "clock_advances": true,
+      "correct_group": true
+    },
+    {
+      "view": "third",
+      "interval": [
+        11.2,
+        11.8
+      ],
+      "samples": 180,
+      "clock_advances": true,
+      "correct_group": true
+    },
+    {
+      "view": "first",
+      "interval": [
+        12.2,
+        12.8
+      ],
+      "samples": 166,
+      "clock_advances": true,
+      "correct_group": true
+    },
+    {
+      "view": "third",
+      "interval": [
+        13.2,
+        13.5
+      ],
+      "samples": 90,
+      "clock_advances": true,
+      "correct_group": true
+    }
+  ],
+  "release_to_live_run": true,
+  "stop_to_idle": true,
+  "old_code_negative_control": "Rejected: third-person return stayed frozen in idle",
+  "changes": [
+    "Re-submit native movement after the third-person animation object becomes available.",
+    "Keep first/third native masks separately; do not apply first-person arm options to the third-person body.",
+    "Resume permitted Fast Run from cached phase without restarting each frame."
+  ],
+  "model_coverage": [
+    "repeated view switches",
+    "deferred third-person KF availability",
+    "camera release/depletion",
+    "stop while first-person",
+    "starting in first-person without a third-person template",
+    "prior exhaustion/veto/priority checks"
+  ],
+  "scope": "Original unmodified Robert female Dunmer and actual movement/pose owner; private input/ready/ordinary Fatigue regeneration boundary. Native selection/clocks verified, not continuous visual contact quality or full-profile equipped acceptance.",
+  "fixture_floor_note": "Post-fix private owned floor enlarged to prevent running off its edge. Before comparison is restricted to8.2\u20139.8s, before its original floor edge.",
+  "changed_files": [
+    "scripts/Requiem/sprint_animation.lua",
+    "tools/test_sprint_animation.lua"
+  ],
+  "balance_or_assets_changed": false,
+  "save_format_changed": false
+}

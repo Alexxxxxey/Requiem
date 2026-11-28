@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-21",
+  "status": "IMPLEMENTED / INSTALLED TRIAL / TESTED bounded scope",
+  "goal": "Approved Fighters Guild replan, no cellar, two2x1 private bedrooms, Eydis reception worktable and one common mess/rest hall",
+  "baseCommit": "3c597cd; no task commit",
+  "implementation": {
+    "mainRooms": 7,
+    "mainLevels": 4,
+    "nativeFlights": 3,
+    "nativeFlightPoses": "unchanged",
+    "ordinaryInteriorDoors": 3,
+    "removed": [
+      "Both native cellar hatches",
+      "Four cellar room modules",
+      "Detached cellar pathgrid cycle",
+      "Redundant own issue/upper worktables and office rack"
+    ],
+    "sourcePreservation": "All105 native non-architecture references and all prior containers, contents, owners, locks, scales and scripts retained",
+    "Eydis": "CELL post in street reception; own bed and bedroom door via existing Cities planner",
+    "Hasphat": "2x1 room with original bed, table, room chest and shelf chest; extra former-cellar chest in ordinary armoury",
+    "stock": "Wine cabinet/keg/food in common room; armoury stock on a separated back-wall row; both writing satchels on reception table"
+  },
+  "tests": {
+    "contentRUEN": "PASS",
+    "sourceMetadata": "PASS; provenance.json",
+    "refit": "PASS; static-final.json",
+    "lua": "One changed Lua parsed; Cities enabled/disabled/town plan and tavern-seat/current-save models PASS",
+    "python": "Six changed Python modules compiled",
+    "nativePhysics": {
+      "engine": "OpenMW0.51.0 f4bec41444",
+      "profile": "isolated fresh unsaved",
+      "route": "street -> second -> third -> second -> street -> training basement -> street",
+      "passed": 6,
+      "failed": 0,
+      "actorHalfExtents": [
+        29.27999496459961,
+        28.4799976348877,
+        66.5
+      ],
+      "teleports": "Initial case entry only; no intermediate PLAYER teleport",
+      "collision": "Normal movement/collision; shared existing walking driver",
+      "bystanders": "Parked on other floors",
+      "doors": "Review sets native +90 open leaf poses; no normal activation acceptance",
+      "evidence": "native/final.log",
+      "failedAttempts": [
+        "native/initial.log:5/1",
+        "native/chair_only.log:5/1",
+        "native/diagnostic.log:isolated horizontal NO_PATH"
+      ],
+      "correction": "Move table50 units east; compact own dining chairs; move grain sack away from B arrival; retain five places"
+    }
+  },
+  "installation": {
+    "activeDirectory": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities",
+    "reviewedAndInstalledHashesEqual": true,
+    "sha256": {
+      "Requiem_Cities.omwaddon": "bb5db021f8836e02a8b419d6e28655ab5e2164c1ef939af0fd3cd921725b89cd",
+      "Requiem_Cities_RU.omwaddon": "a59d749c3d589d7531b18cf1e0423afb3151430acda423905e8c77da0d12e98b",
+      "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de"
+    }
+  },
+  "sourceFiles": [
+    "tools/requiem_cities_fighters_guild.py",
+    "tools/requiem_cities_mages_guild.py (Fighters pathgrid branch)",
+    "tools/data/requiem_cities_interiors.json (Fighters section)",
+    "optional/requiem_cities/scripts/requiem_cities/schedules.lua",
+    "tools/test_requiem_cities.py",
+    "tools/test_requiem_cities.lua",
+    "tools/test_cities_interior_refit.py",
+    "tools/build_cities_access_audit.py",
+    "tools/render_fighters_guild_plan.py"
+  ],
+  "balance": "Unchanged",
+  "saveCompatibility": "No new persisted schema or migration; old saves not supported by project policy; native full-profile save/load not exercised",
+  "limits": [
+    "User art acceptance pending",
+    "No native seam-view screenshots captured in this tool session; PNG/SVG are measured plans, not game screenshots",
+    "Ordinary private-door activation and actual bed/sit/use cycles UNTESTED",
+    "Full-profile normal NPC traffic/routines/quests and races other than tested actor UNTESTED",
+    "Visual review precedes exhaustive furniture/traffic verification",
+    "Earlier full-chain failures are kept separate; do not aggregate them into final6/0"
+  ],
+  "testCleanup": "Four exact task-owned disposable OpenMW processes terminated after ACCESS_ALL_DONE; normal profile not touched",
+  "zipCreated": false
+}

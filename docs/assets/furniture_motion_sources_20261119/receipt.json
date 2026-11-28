@@ -1,0 +1,27 @@
+{
+  "status": "OFFLINE STUDIES / NOT INSTALLED",
+  "date": "2026-11-19",
+  "body": "Original Robert female reference, no Fit morph; preview mesh excludes head",
+  "body_reference_sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56",
+  "model": "Kimodo-SOMA-RP-v1.2",
+  "upstream_commit": "e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954",
+  "model_revision": "0e3c89024d896064b6851201373f7834784a386b",
+  "model_sha256": "fdcef624140a12c0a4840192ce0b75cafb4e73228a893da3864b4a990d3e919e",
+  "device": "MPS / Mac M4 Pro",
+  "conditioning": "Sparse full-body pose constraints only; empty text embedding, no LLM text encoder used",
+  "cache_root": "/private/tmp/requiem-kimodo-mac-20261119",
+  "source_dependency_edits": false,
+  "model_post_processing": false,
+  "requiem_foot_polish": "Offline existing fixed-length leg solver, planted feet and vertical swing envelopes",
+  "bench_fixture": {
+    "height": 35,
+    "depth": 18,
+    "width": 150,
+    "table_inner_edge": 44,
+    "seat_offset": 0
+  },
+  "known_issue": "One sampled left-calf/bench-edge intrusion remains around2.152s after contact polish; not ready for runtime selection",
+  "runtime_changes": false,
+  "save_changes": false,
+  "localization_changes": false
+}

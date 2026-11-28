@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-17",
+  "baseCommit": "3c597cd",
+  "goal": "Restore Lucky Lockup chimney at the rear wall, retaining other furnishing corrections",
+  "status": "IMPLEMENTED; scoped final geometry/source/native visual checks TESTED",
+  "decision": "User rejects the central chimney as an upstairs aisle obstruction; preserve the earlier wall chase even through timber boards",
+  "implementation": "Restore hearth/fire/grill/kettle and exact earlier hall/exterior NIFs. Retain the rotated worktable, supported till, pantry baskets, timber jambs, clear rear corner, three upstairs dining tables/six chairs and serving table.",
+  "importantFiles": [
+    "tools/data/requiem_cities_interiors.json",
+    "tools/requiem_cities_lucky_study.py",
+    "tools/build_requiem_cities_lucky_hall.py",
+    "tools/build_requiem_cities_lucky_exterior.py",
+    "tools/test_lucky_flue.py",
+    "optional/requiem_cities/Requiem_Cities.omwaddon",
+    "optional/requiem_cities/Requiem_Cities_RU.omwaddon",
+    "optional/requiem_cities/meshes/rqcity/balmora_lucky_hall_study.nif",
+    "optional/requiem_cities/meshes/rqcity/balmora_lucky_guest_wing.nif",
+    "docs/DESIGN/REQUIEM_CITIES.md",
+    "docs/KNOWN_ISSUES.md",
+    "docs/CHANGELOG_DEV.md",
+    "docs/DEVELOPMENT.md"
+  ],
+  "balanceConfigChanges": [],
+  "migration": "No legacy migration; normal current-state save/load not renewed in this review",
+  "geometry": {
+    "live_refs": 305,
+    "furniture": 45,
+    "door_samples": 186,
+    "new_prop_contacts": 2110
+  },
+  "flue": {
+    "layout": "restored rear-wall square chase",
+    "renderTriangles": 12,
+    "collisionTriangles": 12,
+    "bounds": [
+      [
+        357.78,
+        410.78,
+        256.0
+      ],
+      [
+        393.78,
+        441.78,
+        758.0
+      ]
+    ],
+    "roofAxis": [
+      375.5473175048828,
+      419.42347717285156
+    ],
+    "timberClearanceRequired": false
+  },
+  "installedHashes": {
+    "optional/requiem_cities/Requiem_Cities.omwaddon": "13c305c5187d0e47bfac1544d771225c98f05ab7865f254d45b3408c1cbca0c5",
+    "optional/requiem_cities/Requiem_Cities_RU.omwaddon": "0d86f435b764b8e400e9c4bd52225177276c56c2d3aae338fcd4f93dbb6e9e5f",
+    "optional/requiem_cities/meshes/rqcity/balmora_lucky_hall_study.nif": "a20cc784869677626504662b94e4d7097a466ec4ec53476c180306224f6e924f",
+    "optional/requiem_cities/meshes/rqcity/balmora_lucky_guest_wing.nif": "ff04c4d7af4e683577f2606e6b360955b24853b2f146db701ee5bbe82849993a"
+  },
+  "exactPreRelocationMeshes": true,
+  "rollbackChangedLayoutReferences": [
+    "0x2428",
+    "0x2429",
+    "0x242a",
+    "0x242b"
+  ],
+  "visualViews": [
+    {
+      "label": "restored-kitchen-hearth",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        430,
+        180,
+        145
+      ],
+      "yaw": -0.21535769969773805,
+      "pitch": 0.09132959691733082,
+      "nativeImage": "screenshot317.png",
+      "image": "restored-kitchen-hearth.jpg",
+      "scope": "visually inspected"
+    },
+    {
+      "label": "till-on-worktable",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        460,
+        30,
+        135
+      ],
+      "yaw": 1.0222469243443686,
+      "pitch": 0.5172035509543066,
+      "nativeImage": "screenshot318.png",
+      "image": "till-on-worktable.jpg",
+      "scope": "visually inspected"
+    },
+    {
+      "label": "restored-wall-chimney-upstairs",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        300,
+        230,
+        410
+      ],
+      "yaw": 0.3671738338182192,
+      "pitch": -0.047827376139662404,
+      "nativeImage": "screenshot319.png",
+      "image": "restored-wall-chimney-upstairs.jpg",
+      "scope": "visually inspected"
+    },
+    {
+      "label": "upper-hall-open-route",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        350,
+        -170,
+        430
+      ],
+      "yaw": -0.8035779784704266,
+      "pitch": 0.28746151495972044,
+      "nativeImage": "screenshot320.png",
+      "image": "upper-hall-open-route.jpg",
+      "scope": "visually inspected"
+    },
+    {
+      "label": "window-serving-table",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        700,
+        210,
+        400
+      ],
+      "yaw": 0.9793573106573414,
+      "pitch": 0.48468546217625913,
+      "nativeImage": "screenshot321.png",
+      "image": "window-serving-table.jpg",
+      "scope": "visually inspected"
+    },
+    {
+      "label": "entrance-timber-posts",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        280,
+        -170,
+        80
+      ],
+      "yaw": -3.128079962576465,
+      "pitch": 0.19997518115672086,
+      "nativeImage": "screenshot322.png",
+      "image": "entrance-timber-posts.jpg",
+      "scope": "host partially occludes doorway"
+    },
+    {
+      "label": "cleared-rear-corner",
+      "cell": "Balmora, Lucky Lockup",
+      "pos": [
+        200,
+        260,
+        400
+      ],
+      "yaw": -1.1964627107873127,
+      "pitch": 0.32092044784999185,
+      "nativeImage": "screenshot323.png",
+      "image": "cleared-rear-corner.jpg",
+      "scope": "visually inspected"
+    }
+  ],
+  "sourceTests": [
+    "Final RU/EN native content",
+    "Installed assets equal final reviewed stage",
+    "305 live references,45 furniture,186 door poses,2110 support samples",
+    "Closed rendered/physical rear-wall chase and roof position",
+    "Unchanged Eight Plates passage consumer",
+    "Python syntax"
+  ],
+  "retainedSeatTests": "Eight completed sit/rise cycles at unchanged refs2419/3707/3708/3727 on ordinary and beast NPC rigs; seats-and-retry.log",
+  "historicalWalk": "rejected-relocation/walk.log:18/0,16/0,10/0 split-floor and5/0 stair chain describe the discarded central-shaft layout; not a renewed final-layout walk",
+  "knownIssues": [
+    "Timber overlap explicitly accepted by user",
+    "Host partially occludes doorway photo; both-jamb visual acceptance remains limited"
+  ],
+  "untested": [
+    "Fresh continuous full-profile walk after rollback",
+    "Normal NPC traffic/day schedules",
+    "Rental/bathing gameplay",
+    "Full-profile current save/load",
+    "Renewed PLAYER animated sitting"
+  ],
+  "openQuestions": [],
+  "nextStep": "User visual review in the normal gameplay profile after OpenMW restart"
+}

@@ -1,0 +1,157 @@
+{
+  "scope": "Read-only current ordinary-bed review; Robert female/male, both entry variants and both rest loops; no game changes",
+  "phases": [
+    {
+      "name": "mount",
+      "variant": 1,
+      "phase": "entry",
+      "start": 0,
+      "stop": 3.2,
+      "sampleFps": 60,
+      "renderFps": 12,
+      "bankSha256": "dde0e0d6af6d490962e0c2679b72172a43638114516a88131ebef5b87af40ea4",
+      "crossingFrames": 0,
+      "contactPairs": 14,
+      "bodyReferences": [
+        {
+          "sex": "female",
+          "path": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+          "sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56"
+        },
+        {
+          "sex": "male",
+          "path": "docs/assets/run_baseline_robert_20261119/male_body.json",
+          "sha256": "aacaa02452dd781f262297fd3aae0a0f56def4a50074923447fa4da6c7990497"
+        }
+      ]
+    },
+    {
+      "name": "supine",
+      "variant": 2,
+      "phase": "entry",
+      "start": 0,
+      "stop": 4.799999237060547,
+      "sampleFps": 60,
+      "renderFps": 12,
+      "bankSha256": "dde0e0d6af6d490962e0c2679b72172a43638114516a88131ebef5b87af40ea4",
+      "crossingFrames": 0,
+      "contactPairs": 14,
+      "bodyReferences": [
+        {
+          "sex": "female",
+          "path": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+          "sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56"
+        },
+        {
+          "sex": "male",
+          "path": "docs/assets/run_baseline_robert_20261119/male_body.json",
+          "sha256": "aacaa02452dd781f262297fd3aae0a0f56def4a50074923447fa4da6c7990497"
+        }
+      ]
+    },
+    {
+      "name": "rest_prone",
+      "variant": 1,
+      "phase": "rest",
+      "start": 0,
+      "stop": 6.866666316986084,
+      "sampleFps": 60,
+      "renderFps": 12,
+      "bankSha256": "dde0e0d6af6d490962e0c2679b72172a43638114516a88131ebef5b87af40ea4",
+      "crossingFrames": 0,
+      "contactPairs": 14,
+      "bodyReferences": [
+        {
+          "sex": "female",
+          "path": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+          "sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56"
+        },
+        {
+          "sex": "male",
+          "path": "docs/assets/run_baseline_robert_20261119/male_body.json",
+          "sha256": "aacaa02452dd781f262297fd3aae0a0f56def4a50074923447fa4da6c7990497"
+        }
+      ]
+    },
+    {
+      "name": "rest_supine",
+      "variant": 2,
+      "phase": "rest",
+      "start": 0,
+      "stop": 1.7000007629394531,
+      "sampleFps": 60,
+      "renderFps": 12,
+      "bankSha256": "dde0e0d6af6d490962e0c2679b72172a43638114516a88131ebef5b87af40ea4",
+      "crossingFrames": 0,
+      "contactPairs": 14,
+      "bodyReferences": [
+        {
+          "sex": "female",
+          "path": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+          "sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56"
+        },
+        {
+          "sex": "male",
+          "path": "docs/assets/run_baseline_robert_20261119/male_body.json",
+          "sha256": "aacaa02452dd781f262297fd3aae0a0f56def4a50074923447fa4da6c7990497"
+        }
+      ]
+    }
+  ],
+  "native": [
+    "AUDIT_DONE\t1\tPASS",
+    "AUDIT_DONE\t2\tPASS"
+  ],
+  "firstPass": [
+    "AUDIT_DONE\t1\tFAIL",
+    "AUDIT_DONE\t2\tPASS"
+  ],
+  "supineFootSeparation": 38.1053682833727,
+  "hipJointSeparation": 13.238709758906811,
+  "restMovement": {
+    "rest_prone": {
+      "Bip01 Spine2": [
+        0.06539750619096196,
+        0.21194578902076922,
+        0.48995731300206913
+      ],
+      "Bip01 Head": [
+        1.0592334163561645e-05,
+        1.9203150077085063e-05,
+        0.04687199067967285
+      ],
+      "Bip01 L Hand": [
+        1.908781985804353e-05,
+        1.9026036113700684e-05,
+        2.7025792364909762e-05
+      ],
+      "Bip01 R Hand": [
+        1.2496567009634418e-05,
+        2.0859252797933436e-05,
+        2.8586801843033527e-05
+      ]
+    },
+    "rest_supine": {
+      "Bip01 Spine2": [
+        0.13363005337163614,
+        0.16383732950921504,
+        0.2621298798409075
+      ],
+      "Bip01 Head": [
+        3.8965443614813466e-05,
+        7.4937393634844085e-06,
+        0.6683587295506896
+      ],
+      "Bip01 L Hand": [
+        0.0905169875304157,
+        0.09705597463631932,
+        0.4449993915348145
+      ],
+      "Bip01 R Hand": [
+        0.35836846795156774,
+        0.20195438611313143,
+        0.1259496891936891
+      ]
+    }
+  }
+}

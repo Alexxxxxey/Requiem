@@ -1,0 +1,54 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "profile": "isolated native fixture; ordinary game config/save untouched",
+  "status": "LIMITED TESTED / extended coverage UNTESTED",
+  "screenshot": "native/front_neutral.png",
+  "observed": [
+    "front head and bob01 hair",
+    "strand alpha",
+    "automatic blink in live UI view"
+  ],
+  "notClaimed": [
+    "new native speech",
+    "new native head turns",
+    "back view without QA player intrusion",
+    "warm/cool lighting",
+    "helmet/equipment",
+    "ordinary save replay"
+  ],
+  "ended": "Game closed during subsequent view sequence. No further native captures claimed.",
+  "assetResourceErrors": [],
+  "unrelatedFixtureErrors": [
+    "meshes/snow.nif missing",
+    "meshes/blizzard.nif missing"
+  ],
+  "checks": {
+    "focused": 5,
+    "sharedTextureChecks": 6,
+    "nativeNifParses": 2,
+    "savedSceneReadback": "PASS",
+    "ordinaryVisualsRegressionChecks": 6
+  },
+  "files": {
+    "RequiemBretonV4Preview.omwaddon": {
+      "sha256": "f924aff650c3c443537edbf9871a8bb96fd9d70b24fe3355ecfed6f8a6f0e734",
+      "bytes": 3623
+    },
+    "meshes/Requiem/mpfb/br_hair_b5.nif": {
+      "sha256": "4b5a48b9e20a9af4a1f9682269eda9a58490dbb0098846954cce076ec3764881",
+      "bytes": 312348
+    },
+    "meshes/Requiem/mpfb/br_fit_b5.nif": {
+      "sha256": "cd1d53b6880100f482c01159a9b7bc6e5ed83d2abba231d1f8fc7f515dc4ecfb",
+      "bytes": 1676625
+    },
+    "textures/Requiem/mpfb/br_fit_b5.dds": {
+      "sha256": "0b5d56d49e98c79c2df6a22c8249fcb2301e4c4db1fb9d19224c5cb3528593d3",
+      "bytes": 2796344
+    },
+    "textures/Requiem/mpfb/br_hair_b5.dds": {
+      "sha256": "b0006425e7ccbcc548365198ed0695c9bb78782da79550dcb1125d9a08261a20",
+      "bytes": 5592560
+    }
+  }
+}

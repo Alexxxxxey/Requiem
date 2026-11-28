@@ -1,0 +1,105 @@
+{
+  "status": "PASS BOUNDED NATIVE PLAYER PROBE",
+  "engine": "OpenMW 0.51.0",
+  "body": "Unmodified original Robert female Dark Elf; native head and underwear",
+  "stages": {
+    "idle": {
+      "group": "idle",
+      "samples": 173,
+      "final_speed": 0.0
+    },
+    "run": {
+      "group": "runforward",
+      "samples": 180,
+      "final_speed": 245.502594
+    },
+    "fast": {
+      "group": "requiemsprintforward",
+      "samples": 181,
+      "final_speed": 443.881744
+    },
+    "fastDiagonal": {
+      "group": "requiemsprintforward",
+      "samples": 179,
+      "final_speed": 443.88855
+    },
+    "fpBack": {
+      "group": "runback",
+      "samples": 180,
+      "final_speed": 171.851807
+    },
+    "returnBack": {
+      "group": "requiemjogback",
+      "samples": 180,
+      "final_speed": 171.851807,
+      "clock_rate": 0.9203421712775282,
+      "expected_clock_rate": 0.9203426370264224,
+      "observed_horizontal_speed": 154.66730368021408
+    },
+    "armedDiagonal": {
+      "group": "runforwardhh",
+      "samples": 179,
+      "final_speed": 245.502579
+    },
+    "stop": {
+      "group": "idle",
+      "samples": 180,
+      "final_speed": 0.0
+    },
+    "releaseDiagonal": {
+      "group": "requiemjogforwardleft",
+      "samples": 180,
+      "final_speed": 245.502579,
+      "clock_rate": 1.1471644090216506,
+      "expected_clock_rate": 1.1471688655857009,
+      "observed_horizontal_speed": 220.95210899999205
+    },
+    "back": {
+      "group": "requiemjogback",
+      "samples": 180,
+      "final_speed": 171.851807,
+      "clock_rate": 0.9203425026019533,
+      "expected_clock_rate": 0.9203426370264224,
+      "observed_horizontal_speed": 154.66664655494608
+    },
+    "forwardLeft": {
+      "group": "requiemjogforwardleft",
+      "samples": 180,
+      "final_speed": 245.502579,
+      "clock_rate": 1.1471630129789623,
+      "expected_clock_rate": 1.1471688655857009,
+      "observed_horizontal_speed": 220.95171740109825
+    },
+    "forwardRight": {
+      "group": "requiemjogforwardright",
+      "samples": 179,
+      "final_speed": 245.502579,
+      "clock_rate": 1.1471288336401089,
+      "expected_clock_rate": 1.1471387442948457,
+      "observed_horizontal_speed": 220.95217138087497
+    },
+    "backRight": {
+      "group": "requiemjogbackright",
+      "samples": 179,
+      "final_speed": 193.423599,
+      "clock_rate": 1.0748171205159045,
+      "expected_clock_rate": 1.0748247892019318,
+      "observed_horizontal_speed": 174.0816614159663
+    },
+    "backLeft": {
+      "group": "requiemjogbackleft",
+      "samples": 178,
+      "final_speed": 193.423615,
+      "clock_rate": 1.074779447661738,
+      "expected_clock_rate": 1.0747967728848287,
+      "observed_horizontal_speed": 174.08185117675097
+    }
+  },
+  "lua_errors": 0,
+  "limits": [
+    "Private flat-floor fixture with actual Requiem movement/presenter",
+    "Private sprint input/resource interface; not full-profile payment proof",
+    "Male skin offline only; full equipment/terrain/current-save replay untested",
+    "Manual native stills are visual evidence, not continuous foot-plant certification"
+  ]
+}

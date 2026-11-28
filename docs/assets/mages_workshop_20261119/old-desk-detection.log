@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/check_project.py", line 83, in <module>
+    main()
+    ~~~~^^
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/check_project.py", line 76, in main
+    run(path, True)
+    ~~~^^^^^^^^^^^^
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/check_project.py", line 45, in run
+    raise RuntimeError(f"{path}: {message.decode(errors='replace') if message else 'Lua error'}")
+RuntimeError: /private/tmp/mages-workshop-20261119/old-desk-detection.lua: tools/test_seat_clearance.lua:67: a writing desk requires the same safe flank/support as a table

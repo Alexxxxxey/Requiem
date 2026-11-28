@@ -1,0 +1,253 @@
+{
+  "status": "IMPLEMENTED / scoped TESTED; slow-turn user acceptance pending",
+  "date": "2026-11-22",
+  "engine": "OpenMW0.51.0 f4bec41444",
+  "body": "ordinary Robert0.3 female and male, common shirt/pants",
+  "decision": "Correct the slow Sneak turn lumbar/spine curve to the existing Sneak Walk; total inclination alone retained upright walking curvature.",
+  "source_mapping": {
+    "sneakWalking": "sneakWalkingBent / requiemlowwalkturn*",
+    "sneakRunning": "running / requiemjogturn* (user accepted, unchanged)"
+  },
+  "native": {
+    "Female": {
+      "completed": true,
+      "engine_errors": 0,
+      "inventory_pauses": 2,
+      "bent_walk_samples": 175,
+      "accepted_run_samples": 159,
+      "source_playback": 1,
+      "captured_frames": 38,
+      "cases": {
+        "slow_rightFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020399999999999974,
+          "loop_wrapped": false
+        },
+        "slow_leftFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020299999999999763,
+          "loop_wrapped": false
+        },
+        "slow_quarterFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020299999999999763,
+          "loop_wrapped": false
+        },
+        "slow_recover": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.02039999999999953,
+          "loop_wrapped": false
+        },
+        "slow_directionSide": {
+          "last_group": "requiemcrouchleftforward",
+          "clock_delta": 0.01810000000000045,
+          "loop_wrapped": false
+        },
+        "slow_toggleGait": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.015000000000000568,
+          "loop_wrapped": false
+        },
+        "slow_resume": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020299999999999763,
+          "loop_wrapped": false
+        },
+        "slow_rest": {
+          "last_group": "requiemcrouchidle",
+          "clock_delta": 0.023299999999999987,
+          "loop_wrapped": false
+        },
+        "fast_rightFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_leftFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_quarterFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_recover": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_directionSide": {
+          "last_group": "requiemcrouchrunleftforward",
+          "clock_delta": 0.018299999999999983,
+          "loop_wrapped": false
+        },
+        "fast_toggleGait": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.016300000000000203,
+          "loop_wrapped": false
+        },
+        "fast_resume": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_rest": {
+          "last_group": "requiemcrouchidle",
+          "clock_delta": 0.023299999999999987,
+          "loop_wrapped": false
+        }
+      }
+    },
+    "Male": {
+      "completed": true,
+      "engine_errors": 0,
+      "inventory_pauses": 2,
+      "bent_walk_samples": 175,
+      "accepted_run_samples": 162,
+      "source_playback": 1,
+      "captured_frames": 38,
+      "cases": {
+        "slow_rightFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020300000000000207,
+          "loop_wrapped": false
+        },
+        "slow_leftFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020299999999999763,
+          "loop_wrapped": false
+        },
+        "slow_quarterFinish": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020400000000000418,
+          "loop_wrapped": false
+        },
+        "slow_recover": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020299999999999763,
+          "loop_wrapped": false
+        },
+        "slow_directionSide": {
+          "last_group": "requiemcrouchleftforward",
+          "clock_delta": 0.017900000000000915,
+          "loop_wrapped": false
+        },
+        "slow_toggleGait": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.01570000000000249,
+          "loop_wrapped": false
+        },
+        "slow_resume": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.020299999999999763,
+          "loop_wrapped": false
+        },
+        "slow_rest": {
+          "last_group": "requiemcrouchidle",
+          "clock_delta": 0.023299999999999987,
+          "loop_wrapped": false
+        },
+        "fast_rightFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.01969999999999672,
+          "loop_wrapped": false
+        },
+        "fast_leftFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_quarterFinish": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.01980000000000004,
+          "loop_wrapped": false
+        },
+        "fast_recover": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.01969999999999672,
+          "loop_wrapped": false
+        },
+        "fast_directionSide": {
+          "last_group": "requiemcrouchrunleftforward",
+          "clock_delta": 0.017899999999997362,
+          "loop_wrapped": false
+        },
+        "fast_toggleGait": {
+          "last_group": "requiemcrouchforward",
+          "clock_delta": 0.015799999999999592,
+          "loop_wrapped": false
+        },
+        "fast_resume": {
+          "last_group": "requiemcrouchrunforward",
+          "clock_delta": 0.019700000000000273,
+          "loop_wrapped": false
+        },
+        "fast_rest": {
+          "last_group": "requiemcrouchidle",
+          "clock_delta": 0.023299999999999987,
+          "loop_wrapped": false
+        }
+      }
+    }
+  },
+  "reference_lean_mean_degrees": 34.99522575153387,
+  "geometry": {
+    "cases": 16,
+    "actual_lean_min": 34.951260284075126,
+    "actual_lean_max": 34.99780001050468,
+    "max_foot_xy_error": 0.1517837146513085,
+    "max_planted_foot_xy_error": 0.006079450189741564,
+    "max_foot_z_error": 0.10320684753805409,
+    "max_neck_gaze_error_radians": 0.0004260330579769577,
+    "min_skin_z": 0.019873057123316183,
+    "reference_spine_bends_degrees": {
+      "Bip01 Spine": 4.067551831640407,
+      "Bip01 Spine1": 14.015854683017517,
+      "Bip01 Spine2": 17.39232696179893
+    },
+    "maximum_spine_bend_error_degrees": 0.06282011724214875
+  },
+  "parser": "niftest -q PASS",
+  "runtime": "PASS1 generated Lua syntax file and six focused runtime/consumer suites.",
+  "accepted_main_bank_unchanged": true,
+  "ordinary_run_metadata_unchanged": true,
+  "ordinary_walk_metadata_unchanged": true,
+  "accepted_run_source_config_unchanged": true,
+  "deterministic_derivative_rebuild": true,
+  "yaml_matches_generator": true,
+  "sha256": {
+    "scripts/Requiem/crouch_walk_animation.lua": "75cede5968a2b3f3e0611f1b93ed3b1f58aa7dba4d8e688a79a38fddaeeb6eb5",
+    "scripts/Requiem/source_turn_data.lua": "482f4dfbcc987e8e4e1ee1ca4be5ca27b5e7542ccbfd26b4248612ad4642ba7b",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "73e72fd4ec717a36b68ad03c90b2a4bdf58203b2a70d8e9ff7d2b7ea79c745be",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.yaml": "840f87878e5a45e8c4d917cd7dffa2c67971ca2eec365c96dee075d45bd61556",
+    "Animations/xbase_anim/zz_requiem_sneak_walk_turn.kf": "427ed4b1ec5d6711f8379915bfb54d37c72e3fea3f99f53e37c835ff37ba2295",
+    "Animations/xbase_anim/zz_requiem_sneak_walk_turn.yaml": "0963cbd1aeb361738abb5d7ef47ecb673d087a3f6bbdb622fce3524bd1bdad37",
+    "tools/build_crouch_walk.py": "9ef2b88b2a4522bb138224c9794113a699c9d5fb07ad3278be2c5aa0cd7157c0",
+    "tools/build_movement_transitions.py": "6e1a399ee9c923315b29947376f31c913779e5eebce936e766737e0b5f4141d4",
+    "tools/build_sneak_walk_turn.py": "aac4a0766c1df3b0ebf048c71caebcd16aa447f24c1ee4a748720ac2af37d911",
+    "tools/animation_assets/full_turns.json": "d889316d1e29d4762e01e93f3257fd44bc970a86178171806ea657a03d492cf4",
+    "tools/test_sneak_walk_turn_bend.py": "c5365e40184ff00c6d1be3406222d3181e4588ef33db75d978c346471c480d89",
+    "tools/test_source_turn.lua": "ee9682b3cbbb8862e0168f9aade98241bdd7fd73077ebf1a56747f73616fb438"
+  },
+  "hash_scope": "Only generated source_turn_data.lua changes at runtime; no balance-config edit in this task. Accepted fast source line remains unchanged. Other concurrent balance work is out of scope.",
+  "clock_and_balance": "Same1.00s Walk turn, speed1, prior movement plants and .08/.18 entry/return blends. Target body lean is measured from requiemcrouchforward, not a new hardcoded balance constant.",
+  "pipeline": "Fit three reference sagittal spine bends before common total-lean fitting, using original source worlds for feet/knee poles/gaze. Ordinary default fitting is unchanged. Existing owner and shared bank preserved.",
+  "untested": [
+    "user art acceptance, including remaining hip-height/entry-exit fit",
+    "normal terrain/slopes, footstep audio and native save replay"
+  ],
+  "capture": "F12 stills about10Hz, actual timing,350ms end hold, male left/female right. Not full-framerate video; fixture sound=false.",
+  "unchanged": [
+    "gameplay speed/stamina/detection numbers",
+    "accepted Sneak Run, normal Walk/Run/Sprint, kneeling clips",
+    "source coordinator gameplay/lifecycle behavior",
+    "save schema, localization and omwscripts registration",
+    "standard profile/saves and third-party files"
+  ],
+  "commit": "none",
+  "zip": "none",
+  "common_default_fit": "PASS4 ordinary Walk/Run side cases x31 poses, bit-exact against task-entry fitter with no posture reference.",
+  "negative_control": "Previous total-lean-only KF fails spine-curvature criterion by over10 degrees; both original Robert bodies."
+}

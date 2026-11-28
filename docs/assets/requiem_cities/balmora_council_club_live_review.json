@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-15",
+  "status": "IMPLEMENTED / focused source and geometry TESTED / isolated native smoke TESTED / user acceptance pending",
+  "cell": "Balmora, Council Club",
+  "engine": "OpenMW 0.51 f4bec41444",
+  "base_commit": "3c597cd",
+  "new_commit": null,
+  "live_counts": {
+    "new_references": 58,
+    "retained_original_references": 21,
+    "resident_npcs": 6,
+    "original_containers": 14
+  },
+  "checks": {
+    "test_requiem_cities.py": "PASS, final installed config",
+    "test_council_club.py --geometry": "PASS, original refs/owners/inventories/locks/traps/scales/quest crate/Sovor key, shared study core, portals, RU/EN; all14 stock meshes clear walls and each other",
+    "test_requiem_cities.lua": "PASS, six Council schedules suppressed only with Cities; original schedule preserved without Cities",
+    "test_tavern_seats.lua": "PASS, existing seating model",
+    "native_esmtool": "PASS, both final addons",
+    "unrelated_records": "PASS, unchanged source fields; only append Council street portal override to existing south Balmora cell"
+  },
+  "native_runs": [
+    {
+      "log_path": "/private/tmp/requiem-council-live-20261115/native/game.log",
+      "log_sha256": "67dd5b6a2c90224f1412306bea213febe5db0dad44ba01f895d5c0153eab2958",
+      "artifact_binding": "Before final stock packing; final source delta was only container transforms. Exact initial addon hash not captured.",
+      "observed": [
+        "Original street portal entered new upper hall and returned to original street landing",
+        "Banor original dialogue activated at downstairs bar, revised RU greeting and trade service visible",
+        "Six original residents and quest crate loaded at new positions"
+      ],
+      "limits": [
+        "Full gameplay manifests excluded",
+        "No complete quest or save/load test"
+      ]
+    },
+    {
+      "log_path": "/private/tmp/requiem-council-live-20261115/native/game-final.log",
+      "log_sha256": "4e3b52cb57d4b590574c347d4ad37e9aff7ec746e9eccbb81eb7c5383839ede8",
+      "artifact_binding": "Final addon hashes in active_content; no addon edits since this native run",
+      "observed": [
+        "Six original residents and final stock positions loaded",
+        "Native hinged annex door opened; player crossed and returned with normal collisions, recorded movement grounded",
+        "Viewed stock from doorway and final bar with NPCs"
+      ],
+      "limits": [
+        "Full gameplay manifests excluded",
+        "All14 container interactions and full quest completion not exercised"
+      ]
+    }
+  ],
+  "deferred_by_user": [
+    "NPC routes and schedules until user has reviewed the replacement"
+  ],
+  "temporary_npc_state": "Original identities/inventories/services retained; native stationary posts, old six Cities schedules suppressed, obsolete PGRD cleared",
+  "unverified": [
+    "Full gameplay runtime",
+    "Complete related quests",
+    "Current-version save/load",
+    "Final lighting and clutter",
+    "Roof/reveal registration, full seams and simultaneous traffic"
+  ],
+  "historical_study_only": "Full native stair round trip and18/18 chair sit/rise cycles were tested in the identical accepted core study, not rerun in this production replacement",
+  "normal_config_settings": [
+    {
+      "path": "/Users/aleksey/Library/Preferences/openmw/openmw.cfg",
+      "before": "d6164210fdfe47c929c3e755e96c01445fccbb25a13e63dd7b847c5aa1d17b69",
+      "after": "d6164210fdfe47c929c3e755e96c01445fccbb25a13e63dd7b847c5aa1d17b69",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/aleksey/Library/Preferences/openmw/settings.cfg",
+      "before": "3e105a60be4559b64f8a48d73cc7fbb8b998eb67d3740be94af5f678eb99044e",
+      "after": "3e105a60be4559b64f8a48d73cc7fbb8b998eb67d3740be94af5f678eb99044e",
+      "unchanged": true
+    }
+  ],
+  "active_content": [
+    {
+      "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm",
+      "sha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Tribunal.esm",
+      "sha256": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Bloodmoon.esm",
+      "sha256": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Games/mods/Tamriel Data (SD) 44537 26.08 2026-08-23T18-34Z 9AnoA0Zl/00 Data Files/Tamriel_Data.esm",
+      "sha256": "e94ca3a5c62e0228ac3782e813cae58c4e10da2e9e8b7611e0a8f5ff9a98d06f",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm",
+      "sha256": "b7e87201c2683415cafc3a23462acd32dd6c9b276b91da2813a6f17ef0412e5f",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "sha256": "ab985375b000b8c42cece8b0fae231f5117ba776918a02335553ecb3c6104458",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Downloads/Sun's Dusk/Sun's Dusk.omwaddon",
+      "sha256": "51b0f86746d62b95074277f56da5acb9a7e9fcb5dd8471375834fcb83594772f",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Robert's Bodies.ESP",
+      "sha256": "4da67fbf69a213825db905fe851012c3b8481ac823812fdd6e6d5bd94d0d8308",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/Requiem.omwaddon",
+      "sha256": "6abcc016226f57ea4352a1b45e96a3dddde7e7a816ce42a0d618b5ee6225f47e",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/generated/Reqtificator/Requiem_Reqtificator.omwaddon",
+      "sha256": "992f56dfad4aa63be9ea05cf9e6fd449581c64ae78202ac4037b888c413b97f9",
+      "expected_task_edit": false,
+      "unchanged_from_study": true
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities.omwaddon",
+      "sha256": "3404092100d93abfbe8907a3eca6512f8583366cbdf940b07a868d709ad017fb",
+      "expected_task_edit": true,
+      "unchanged_from_study": false
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities_RU.omwaddon",
+      "sha256": "a9198db11f5d5fd098a19bea8cb464fc49db7a5aca85d2fdf44a914713c7d4fa",
+      "expected_task_edit": true,
+      "unchanged_from_study": false
+    }
+  ],
+  "screenshots": {
+    "bar": {
+      "path": "docs/assets/requiem_cities/balmora_council_club_live_bar.png",
+      "sha256": "cff2d36bc4370b864bb428d6ff891c1144b0ddb5c234705e2b06b0d275f3fcf5",
+      "run": "final_stock_packing"
+    },
+    "stock": {
+      "path": "docs/assets/requiem_cities/balmora_council_club_live_stock.png",
+      "sha256": "0289fbdbdbfcfc52fae4ba8323cb59eedf42448d48f1b97f0af9fb02fe8df5f3",
+      "run": "final_stock_packing"
+    },
+    "greeting": {
+      "path": "docs/assets/requiem_cities/balmora_council_club_live_greeting.png",
+      "sha256": "a1ce96ba299b222a3e7050799e097f12fe2313f11e749a28944617e11cce0d84",
+      "run": "initial_before_final_stock_packing"
+    }
+  },
+  "balance_changes": null,
+  "migration": "No old-save compatibility or migration added",
+  "external_dependencies": "Read-only; ten non-Cities enabled content files unchanged",
+  "supersededBy": "docs/assets/requiem_cities/balmora_council_club_stair_review.json",
+  "structuralAcceptanceCorrection": "Historical pre-fix artifact. Walking did not certify enclosure; user screenshots later revealed stair holes. See superseding receipt."
+}

@@ -1,0 +1,50 @@
+{
+  "scene": "Private OpenMW 0.51 at normal simulation speed, female Robert body, same Caldera common bed and oblique start for both runs; +X is forward.",
+  "method": "On each rendered frame trace horizontal rendering rays at 2-unit X intervals. At Z=756 take the midpoint of the first and last hit on the actor. Recoil is the largest forward recovery of this head slice from its previous minimum in the first 0.12 s after the bed teleport. The Z=657 slice samples the lower legs. These are silhouette measurements, not bone coordinates.",
+  "original_gif": "approach.gif",
+  "single_pass_preview": "approach_corrected.gif",
+  "before": {
+    "render_samples": 6,
+    "forward_recoil_world_units": 16.0,
+    "head_x_midpoints": [
+      542.0,
+      547.0,
+      550.0,
+      554.0,
+      558.0,
+      558.0
+    ],
+    "shin_x_first_frame": [
+      542,
+      544
+    ],
+    "sample_offsets_s": [
+      0.018,
+      0.0386,
+      0.0564,
+      0.0762,
+      0.0916,
+      0.113
+    ]
+  },
+  "after": {
+    "render_samples": 4,
+    "forward_recoil_world_units": 2.0,
+    "head_x_midpoints": [
+      554.0,
+      556.0,
+      556.0,
+      556.0
+    ],
+    "shin_x_first_frame": [
+      526,
+      564
+    ],
+    "sample_offsets_s": [
+      0.0271,
+      0.0491,
+      0.073,
+      0.1036
+    ]
+  }
+}

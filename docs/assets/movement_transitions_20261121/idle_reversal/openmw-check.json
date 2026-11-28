@@ -1,0 +1,118 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "scope": "Private level fixture, original Robert 0.3, common shirt/pants, sheathed player. Both views, slow/rapid/continuous turns, movement and native inventory.",
+  "bank_sha256": "30f2defae5aeae7e135c22309e762da8bb3c84346c24b16a3b249188d8bd04cd",
+  "trigger": {
+    "angleDegrees": 145,
+    "windowSeconds": 0.3,
+    "rearmSeconds": 0.2,
+    "followThroughDegrees": 70
+  },
+  "bodies": {
+    "Male": {
+      "fast_plays": {
+        "standRight": [
+          "requiemstandingreversalright"
+        ],
+        "standLeft": [
+          "requiemstandingreversalleft"
+        ],
+        "crouchRight": [
+          "requiemcrouchturnright",
+          "requiemcrouchreversalright"
+        ],
+        "crouchLeft": [
+          "requiemcrouchturnleft",
+          "requiemcrouchreversalleft"
+        ],
+        "standSpin": [
+          "requiemstandingreversalright"
+        ],
+        "crouchSpin": [
+          "requiemcrouchturnright",
+          "requiemcrouchreversalright",
+          "requiemcrouchidle",
+          "requiemcrouchturnright"
+        ]
+      },
+      "slow_standing": [
+        "turnright"
+      ],
+      "slow_crouch": [
+        "requiemcrouchidle",
+        "requiemcrouchturnright"
+      ],
+      "stationary_displacement": {
+        "standRight": 0.0,
+        "standLeft": 0.0,
+        "crouchRight": 0.0,
+        "crouchLeft": 0.0,
+        "standSpin": 0.0,
+        "crouchSpin": 0.0,
+        "standing": 0.0,
+        "kneeling": 0.0,
+        "standSlow": 0.0,
+        "crouchSlow": 0.0
+      },
+      "walk_interrupt": "walkforward",
+      "crouch_walk_interrupt": "requiemcrouchforward",
+      "inventory_paused_group": "idle",
+      "first_person_excluded": true
+    },
+    "Female": {
+      "fast_plays": {
+        "standRight": [
+          "requiemstandingreversalright"
+        ],
+        "standLeft": [
+          "requiemstandingreversalleft"
+        ],
+        "crouchRight": [
+          "requiemcrouchturnright",
+          "requiemcrouchreversalright"
+        ],
+        "crouchLeft": [
+          "requiemcrouchturnleft",
+          "requiemcrouchreversalleft"
+        ],
+        "standSpin": [
+          "requiemstandingreversalright"
+        ],
+        "crouchSpin": [
+          "requiemcrouchturnright",
+          "requiemcrouchreversalright",
+          "requiemcrouchidle",
+          "requiemcrouchturnright"
+        ]
+      },
+      "slow_standing": [
+        "turnright"
+      ],
+      "slow_crouch": [
+        "requiemcrouchidle",
+        "requiemcrouchturnright"
+      ],
+      "stationary_displacement": {
+        "standRight": 0.0,
+        "standLeft": 0.0,
+        "crouchRight": 0.0,
+        "crouchLeft": 0.0,
+        "standSpin": 0.0,
+        "crouchSpin": 0.0,
+        "standing": 0.0,
+        "kneeling": 0.0,
+        "standSlow": 0.0,
+        "crouchSlow": 0.0
+      },
+      "walk_interrupt": "walkforward",
+      "crouch_walk_interrupt": "requiemcrouchforward",
+      "inventory_paused_group": "idle",
+      "first_person_excluded": true
+    }
+  },
+  "pending": [
+    "Normal terrain and user acceptance",
+    "Current-save replay",
+    "Cell, action and ground interruptions have model coverage"
+  ]
+}

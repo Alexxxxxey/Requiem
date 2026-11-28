@@ -1,0 +1,255 @@
+{
+  "engine": "OpenMW 0.51",
+  "rig": "ordinary Robert 0.3 humanoids",
+  "turn_to_movement_direction": true,
+  "ground_diagonal_jog_overrides": false,
+  "observed_on_both": {
+    "land_movement": {
+      "run": {
+        "approach": "runforward",
+        "air": "requiemjumpforward",
+        "contact": [
+          "requiemjumpforward",
+          "runforward"
+        ],
+        "resume": "runforward"
+      },
+      "fwL": {
+        "approach": "runforward",
+        "air": "requiemjumpforward",
+        "contact": [
+          "requiemjumpforward",
+          "runforward"
+        ],
+        "resume": "runforward"
+      },
+      "fwR": {
+        "approach": "runforward",
+        "air": "requiemjumpforward",
+        "contact": [
+          "requiemjumpforward",
+          "runforward"
+        ],
+        "resume": "runforward"
+      },
+      "back": {
+        "approach": "requiemjogback",
+        "air": "requiemjumpback",
+        "contact": [
+          "requiemjogback",
+          "requiemjumpback"
+        ],
+        "resume": "requiemjogback"
+      },
+      "backSoft": {
+        "approach": "requiemjogback",
+        "air": "requiemjumpback",
+        "contact": [
+          "idle",
+          "requiemjogback",
+          "rqlandsoft",
+          "runback"
+        ],
+        "resume": "requiemjogback"
+      },
+      "backHard": {
+        "approach": "requiemjogback",
+        "air": "requiemjumpback",
+        "contact": [
+          "idle",
+          "requiemjogback",
+          "rqlandhard",
+          "runback"
+        ],
+        "resume": "requiemjogback"
+      },
+      "backL": {
+        "approach": "runback",
+        "air": "requiemjumpback",
+        "contact": [
+          "requiemjumpback",
+          "runback"
+        ],
+        "resume": "runback"
+      },
+      "backR": {
+        "approach": "runback",
+        "air": "requiemjumpback",
+        "contact": [
+          "requiemjumpback",
+          "runback"
+        ],
+        "resume": "runback"
+      },
+      "sideL": {
+        "approach": "runforward",
+        "air": "jump",
+        "contact": [
+          "runforward"
+        ],
+        "resume": "runforward"
+      },
+      "sideR": {
+        "approach": "runforward",
+        "air": "jump",
+        "contact": [
+          "runforward"
+        ],
+        "resume": "runforward"
+      },
+      "walk": {
+        "approach": "walkforward",
+        "air": "requiemjumpwalk",
+        "contact": [
+          "walkforward"
+        ],
+        "resume": "walkforward"
+      },
+      "walkBack": {
+        "approach": "walkback",
+        "air": "requiemjumpwalk",
+        "contact": [
+          "walkback"
+        ],
+        "resume": "walkback"
+      },
+      "walkL": {
+        "approach": "walkforward",
+        "air": "requiemjumpwalk",
+        "contact": [
+          "walkforward"
+        ],
+        "resume": "walkforward"
+      },
+      "walkR": {
+        "approach": "walkforward",
+        "air": "requiemjumpwalk",
+        "contact": [
+          "walkforward"
+        ],
+        "resume": "walkforward"
+      },
+      "walkFwR": {
+        "approach": "walkforward",
+        "air": "requiemjumpwalk",
+        "contact": [
+          "walkforward"
+        ],
+        "resume": "walkforward"
+      },
+      "walkBackR": {
+        "approach": "walkback",
+        "air": "requiemjumpwalk",
+        "contact": [
+          "walkback"
+        ],
+        "resume": "walkback"
+      },
+      "diagRelease": {
+        "approach": "runforward",
+        "air": "requiemjumpforward",
+        "contact": [
+          "jump",
+          "rqlandlight",
+          "runforward"
+        ],
+        "resume": "runforward"
+      },
+      "backSwitch": {
+        "approach": "requiemjogback",
+        "air": "requiemjumpback",
+        "contact": [
+          "requiemjogback",
+          "requiemjumpback"
+        ],
+        "resume": "requiemjogback"
+      },
+      "sprintDiag": {
+        "approach": "requiemsprintforward",
+        "air": "requiemjumpforward",
+        "contact": [
+          "requiemjumpforward",
+          "requiemsprintforward"
+        ],
+        "resume": "requiemsprintforward"
+      },
+      "stand": {
+        "approach": "idle",
+        "air": "requiemjumpstanding",
+        "contact": [
+          "idle",
+          "jump",
+          "rqlandlight"
+        ],
+        "resume": "idle"
+      }
+    },
+    "additional_actions": {
+      "idle": [
+        "idle/idle"
+      ],
+      "gentleTurn": [
+        "turnright/turnright"
+      ],
+      "sneakIdle": [
+        "requiemcrouchidle/requiemcrouchidle"
+      ],
+      "sneakWalk": [
+        "requiemcrouchforward/requiemcrouchforward"
+      ],
+      "sneakRun": [
+        "requiemcrouchrunforward/requiemcrouchrunforward"
+      ],
+      "sneakJump": [
+        "requiemcrouchidle/requiemcrouchidle"
+      ],
+      "fistIdle": [
+        "handtohand/handtohand",
+        "idlehh/idlehh"
+      ],
+      "fistWalk": [
+        "walkforwardhh/walkforwardhh"
+      ],
+      "fistRun": [
+        "runforwardhh/runforwardhh"
+      ],
+      "fistJump": [
+        "idlehh/idlehh",
+        "jumphh/jumphh"
+      ],
+      "fistPunch": [
+        "handtohand/handtohand",
+        "idlehh/idlehh",
+        "jumphh/jumphh"
+      ],
+      "swimIdle": [
+        "idleswim/handtohand",
+        "idleswim/idleswim"
+      ],
+      "swimWalk": [
+        "swimwalkforward/swimwalkforward"
+      ],
+      "swimRun": [
+        "swimrunforward/swimrunforward"
+      ],
+      "swimBack": [
+        "swimwalkback/swimwalkback"
+      ],
+      "swimLeft": [
+        "swimwalkleft/swimwalkleft"
+      ],
+      "swimRight": [
+        "swimwalkright/swimwalkright"
+      ],
+      "swimTurn": [
+        "swimturnright/swimturnright"
+      ]
+    }
+  },
+  "cases_per_body": {
+    "direction_and_landing": 20,
+    "additional_actions": 18,
+    "final_sole_fit_recheck": 6
+  },
+  "limits": "Controlled OpenMW cell, native physics and PLAYER movement owner, private input/readiness fixture. No full-profile save replay or beast-body test. Combat impacts, death and other special idles were inspected by resource and routing only."
+}

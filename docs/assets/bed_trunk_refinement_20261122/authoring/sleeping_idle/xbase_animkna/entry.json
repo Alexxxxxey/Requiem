@@ -1,0 +1,757 @@
+{
+  "retarget": {
+    "animation_group": "requiemsleepstudy",
+    "motion_kind": "furniture",
+    "source_frames": [
+      0,
+      191
+    ],
+    "duration": 6.366666666666666,
+    "source_to_native_scale": 81.57115042730784,
+    "ground_offset": 1.61708232041082,
+    "art_config": {
+      "status": "INSTALLED TRIAL / TEST / NOT FINAL",
+      "poseRefinementsEnabled": false,
+      "timingMode": "source",
+      "firstFrame": 0,
+      "lastFrame": 191,
+      "sampleFps": 60,
+      "trunkLeanDegrees": 0.0,
+      "neckLeanDegrees": 0.0,
+      "headLeanDegrees": 0.0,
+      "strideScale": 1.0,
+      "footOutwardDegrees": 0.0,
+      "footYawCorrectionStrength": 0.0,
+      "footYawCorrectionMaxDegrees": 0.0,
+      "legReachMargin": 0.02,
+      "swingThighDriveDegrees": 0.0,
+      "swingKneeFoldDegrees": 0.0,
+      "swingThighPeak": 0.65,
+      "swingKneePeak": 0.38,
+      "lateralAnkleMeanOutwardUnits": 0.0,
+      "lateralAnkleExcursionScale": 1.0,
+      "groundPercentile": 15,
+      "animationGroup": "requiemsleepstudy",
+      "movementMode": "sprint",
+      "motionKind": "furniture",
+      "targetRig": "xbase_animkna"
+    },
+    "lateral_origin_units": -0.7514561765893475,
+    "source_motion_sha256": null,
+    "channels": 33,
+    "validation": {
+      "native_kf_roundtrip": "PASS",
+      "cyclic_closure": "NOT APPLICABLE"
+    },
+    "scope": "OFFLINE furniture source study on original Robert; no installed chair/cushion override",
+    "weight_transfer": {
+      "order": "floor feet -> seated hip/thigh -> palm/back -> heels/mattress",
+      "reach_limited_targets": 157,
+      "prone_roll": null,
+      "edge_entry": true,
+      "baseline": {
+        "order": "floor feet -> seated hip/thigh -> palm/back -> heels/mattress",
+        "reach_limited_targets": 333,
+        "prone_roll": {
+          "scope": "Body-relative anatomical knee planes, coupled hip/chest bearing and local arm preparation; existing rest goals retained",
+          "bearingFits": [
+            {
+              "time": 3.1333333333333333,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.1666666666666665,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.2,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.2333333333333334,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.2666666666666666,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.3,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.3333333333333335,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.3666666666666667,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.4,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.433333333333333,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.466666666666667,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.5,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.533333333333333,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.5666666666666664,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.6,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.6333333333333333,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.6666666666666665,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.6999999999999997,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.7333333333333334,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.7666666666666666,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.8,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.8333333333333335,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.8666666666666667,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.9,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.933333333333333,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 3.966666666666667,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 4.0,
+              "bearingCorrection": [
+                -0.019926952363292408,
+                -0.1776436080759288
+              ]
+            },
+            {
+              "time": 4.033333333333333,
+              "bearingCorrection": [
+                -0.019717924266017404,
+                -0.17946145977358222
+              ]
+            },
+            {
+              "time": 4.066666666666666,
+              "bearingCorrection": [
+                -0.018295542135301334,
+                -0.19184161374297098
+              ]
+            },
+            {
+              "time": 4.1,
+              "bearingCorrection": [
+                -0.014561180100427678,
+                -0.22442937852127345
+              ]
+            },
+            {
+              "time": 4.133333333333333,
+              "bearingCorrection": [
+                -0.007550045239671218,
+                -0.2859460427356905
+              ]
+            },
+            {
+              "time": 4.166666666666667,
+              "bearingCorrection": [
+                0.0035545176705058345,
+                -0.3843052277536796
+              ]
+            },
+            {
+              "time": 4.2,
+              "bearingCorrection": [
+                0.019188371304710492,
+                -0.3512986775501937
+              ]
+            },
+            {
+              "time": 4.233333333333333,
+              "bearingCorrection": [
+                0.03995741868984715,
+                -0.29418451717363076
+              ]
+            },
+            {
+              "time": 4.266666666666667,
+              "bearingCorrection": [
+                0.06613861555165632,
+                -0.21950261634639823
+              ]
+            },
+            {
+              "time": 4.3,
+              "bearingCorrection": [
+                0.0977782774463494,
+                -0.1259018434658395
+              ]
+            },
+            {
+              "time": 4.333333333333333,
+              "bearingCorrection": [
+                0.13466016411480466,
+                0.005459166284794226
+              ]
+            },
+            {
+              "time": 4.366666666666666,
+              "bearingCorrection": [
+                0.176280624555155,
+                0.21510272410207099
+              ]
+            },
+            {
+              "time": 4.4,
+              "bearingCorrection": [
+                0.2219511531143566,
+                0.45673280241239034
+              ]
+            },
+            {
+              "time": 4.433333333333334,
+              "bearingCorrection": [
+                0.2706216647483318,
+                0.7288463126526138
+              ]
+            },
+            {
+              "time": 4.466666666666667,
+              "bearingCorrection": [
+                0.320914430073876,
+                1.0285889534755044
+              ]
+            },
+            {
+              "time": 4.5,
+              "bearingCorrection": [
+                0.3710281330589588,
+                1.42609941988244
+              ]
+            },
+            {
+              "time": 4.533333333333333,
+              "bearingCorrection": [
+                0.4189240546509884,
+                1.8776260155368822
+              ]
+            },
+            {
+              "time": 4.566666666666666,
+              "bearingCorrection": [
+                0.4621237001115209,
+                2.413992198602419
+              ]
+            },
+            {
+              "time": 4.6,
+              "bearingCorrection": [
+                0.5246208896078971,
+                3.1293825361429284
+              ]
+            },
+            {
+              "time": 4.633333333333333,
+              "bearingCorrection": [
+                0.6149071727399026,
+                4.116038292667162
+              ]
+            },
+            {
+              "time": 4.666666666666667,
+              "bearingCorrection": [
+                0.6960343543088952,
+                5.095828703373825
+              ]
+            },
+            {
+              "time": 4.7,
+              "bearingCorrection": [
+                0.7641050706082578,
+                6.0421774902758525
+              ]
+            },
+            {
+              "time": 4.733333333333333,
+              "bearingCorrection": [
+                0.8149689129352422,
+                6.928821578855907
+              ]
+            },
+            {
+              "time": 4.766666666666667,
+              "bearingCorrection": [
+                0.8443198246371652,
+                7.732369042938316
+              ]
+            },
+            {
+              "time": 4.8,
+              "bearingCorrection": [
+                0.8478225530400676,
+                8.434661136667788
+              ]
+            },
+            {
+              "time": 4.833333333333333,
+              "bearingCorrection": [
+                0.8411729785461531,
+                8.984736174751927
+              ]
+            },
+            {
+              "time": 4.866666666666666,
+              "bearingCorrection": [
+                0.9014735771079924,
+                9.218143217140923
+              ]
+            },
+            {
+              "time": 4.9,
+              "bearingCorrection": [
+                0.9284741514397079,
+                9.328861330861029
+              ]
+            },
+            {
+              "time": 4.933333333333334,
+              "bearingCorrection": [
+                0.9183749254541564,
+                9.323578043695976
+              ]
+            },
+            {
+              "time": 4.966666666666667,
+              "bearingCorrection": [
+                0.8681546854794332,
+                9.210887869703452
+              ]
+            },
+            {
+              "time": 5.0,
+              "bearingCorrection": [
+                0.876926063315213,
+                8.863265106049909
+              ]
+            },
+            {
+              "time": 5.033333333333333,
+              "bearingCorrection": [
+                0.878102445970252,
+                8.371581691553837
+              ]
+            },
+            {
+              "time": 5.066666666666666,
+              "bearingCorrection": [
+                0.8859991750181261,
+                7.691656786208931
+              ]
+            },
+            {
+              "time": 5.1,
+              "bearingCorrection": [
+                0.9376252402061345,
+                7.696414334696598
+              ]
+            },
+            {
+              "time": 5.133333333333333,
+              "bearingCorrection": [
+                0.9951905380338198,
+                7.804753639336153
+              ]
+            },
+            {
+              "time": 5.166666666666667,
+              "bearingCorrection": [
+                1.1030392752452227,
+                7.621103470767396
+              ]
+            },
+            {
+              "time": 5.2,
+              "bearingCorrection": [
+                1.1797698194158202,
+                7.367807405961893
+              ]
+            },
+            {
+              "time": 5.233333333333333,
+              "bearingCorrection": [
+                1.221154798987841,
+                7.058801957612062
+              ]
+            },
+            {
+              "time": 5.266666666666667,
+              "bearingCorrection": [
+                1.2289633075032482,
+                6.67103241177947
+              ]
+            },
+            {
+              "time": 5.3,
+              "bearingCorrection": [
+                1.2100393010846848,
+                6.212575123272603
+              ]
+            },
+            {
+              "time": 5.333333333333333,
+              "bearingCorrection": [
+                1.208519679149873,
+                5.70204020573498
+              ]
+            },
+            {
+              "time": 5.366666666666666,
+              "bearingCorrection": [
+                1.18094291484233,
+                5.18542667916309
+              ]
+            },
+            {
+              "time": 5.4,
+              "bearingCorrection": [
+                1.131179177104844,
+                4.645015671589633
+              ]
+            },
+            {
+              "time": 5.433333333333334,
+              "bearingCorrection": [
+                1.0628909688554598,
+                4.020786446843863
+              ]
+            },
+            {
+              "time": 5.466666666666667,
+              "bearingCorrection": [
+                0.9820999651969272,
+                3.616254433897511
+              ]
+            },
+            {
+              "time": 5.5,
+              "bearingCorrection": [
+                0.8910676550079127,
+                3.193888073405071
+              ]
+            },
+            {
+              "time": 5.533333333333333,
+              "bearingCorrection": [
+                0.7935313386544728,
+                2.777381270297635
+              ]
+            },
+            {
+              "time": 5.566666666666666,
+              "bearingCorrection": [
+                0.693677251034397,
+                2.5034230645206854
+              ]
+            },
+            {
+              "time": 5.6,
+              "bearingCorrection": [
+                0.5925435463962823,
+                2.0910009416011888
+              ]
+            },
+            {
+              "time": 5.633333333333333,
+              "bearingCorrection": [
+                0.49426533746943235,
+                1.7830505524703115
+              ]
+            },
+            {
+              "time": 5.666666666666667,
+              "bearingCorrection": [
+                0.40107450439115616,
+                1.596169855931155
+              ]
+            },
+            {
+              "time": 5.7,
+              "bearingCorrection": [
+                0.313721736137896,
+                1.3782105345212543
+              ]
+            },
+            {
+              "time": 5.733333333333333,
+              "bearingCorrection": [
+                0.23390801755176654,
+                1.181240653367259
+              ]
+            },
+            {
+              "time": 5.766666666666667,
+              "bearingCorrection": [
+                0.1626350942399185,
+                1.0069434709407086
+              ]
+            },
+            {
+              "time": 5.8,
+              "bearingCorrection": [
+                0.10054595736113178,
+                0.8562416260536836
+              ]
+            },
+            {
+              "time": 5.833333333333333,
+              "bearingCorrection": [
+                0.04794342968935834,
+                0.7293458072256048
+              ]
+            },
+            {
+              "time": 5.866666666666666,
+              "bearingCorrection": [
+                0.004809480646693747,
+                0.6258016779388623
+              ]
+            },
+            {
+              "time": 5.9,
+              "bearingCorrection": [
+                -0.029175318358669832,
+                0.544533005660847
+              ]
+            },
+            {
+              "time": 5.933333333333334,
+              "bearingCorrection": [
+                -0.054612534544472874,
+                0.4838801120471877
+              ]
+            },
+            {
+              "time": 5.966666666666667,
+              "bearingCorrection": [
+                -0.0723670316990744,
+                0.441633533045799
+              ]
+            },
+            {
+              "time": 6.0,
+              "bearingCorrection": [
+                -0.08354880456067516,
+                0.41506312512806237
+              ]
+            },
+            {
+              "time": 6.033333333333333,
+              "bearingCorrection": [
+                -0.08949594967232165,
+                0.4009427607824479
+              ]
+            },
+            {
+              "time": 6.066666666666666,
+              "bearingCorrection": [
+                -0.09175960083986676,
+                0.39557022106131584
+              ]
+            },
+            {
+              "time": 6.1,
+              "bearingCorrection": [
+                -0.09209218671442308,
+                0.3947809591305557
+              ]
+            },
+            {
+              "time": 6.133333333333333,
+              "bearingCorrection": [
+                -0.09209218671442308,
+                0.3947809591305557
+              ]
+            },
+            {
+              "time": 6.166666666666667,
+              "bearingCorrection": [
+                -0.09209218671442308,
+                0.3947809591305557
+              ]
+            },
+            {
+              "time": 6.2,
+              "bearingCorrection": [
+                -0.09209218671442308,
+                0.3947809591305557
+              ]
+            },
+            {
+              "time": 6.233333333333333,
+              "bearingCorrection": [
+                -0.09209218671442308,
+                0.3947809591305557
+              ]
+            },
+            {
+              "time": 6.266666666666667,
+              "bearingCorrection": [
+                -0.09209218671442308,
+                0.3947809591305557
+              ]
+            },
+            {
+              "time": 6.3,
+              "bearingCorrection": [
+                -0.09209218671442308,
+                0.3947809591305557
+              ]
+            },
+            {
+              "time": 6.333333333333333,
+              "bearingCorrection": [
+                -0.09209218671442308,
+                0.3947809591305557
+              ]
+            },
+            {
+              "time": 6.366666666666666,
+              "bearingCorrection": [
+                -0.09209218671442308,
+                0.3947809591305557
+              ]
+            }
+          ]
+        },
+        "edge_entry": false,
+        "baseline": null,
+        "scope": "Geometric support fitting; offline Robert review; native visual acceptance pending"
+      },
+      "scope": "Geometric support fitting; offline Robert review; native visual acceptance pending"
+    }
+  },
+  "source_sha256": "5b4d25bfd5d658046c37930f4d49072ca48cd715f93618bac0277424aec1a2a4",
+  "reach_limited_targets": 0,
+  "anatomical_hinges": true,
+  "whole_body_timing": true
+}

@@ -1,0 +1,86 @@
+{
+  "scene": "OpenMW 0.51, Caldera, Shenk's Shovel, same accessible side of the placed common bed cloned in a private profile, normal simulation speed",
+  "method": "Elapsed simulation time from first observed turn phase (arrival at the aisle) to the first active bedside stride and to one skeleton unit of additional travel on its near ray. Timing is sampled at logged frames. It does not measure sole displacement. NPC phase events are observed by the separate viewer. Prior PLAYER logs sampled at lower frequency.",
+  "cases": {
+    "PLAYER female": {
+      "previous": {
+        "arrival_sim_s": 1.9298,
+        "stride_sim_s": 2.537,
+        "one_unit_sim_s": 2.6165,
+        "arrival_to_stride_s": 0.6072,
+        "arrival_to_one_unit_s": 0.6867,
+        "stride_group": "requiemstridebed16",
+        "completed_cycle": true
+      },
+      "current": {
+        "arrival_sim_s": 3.9581,
+        "stride_sim_s": 3.9939,
+        "one_unit_sim_s": 4.0781,
+        "arrival_to_stride_s": 0.0358,
+        "arrival_to_one_unit_s": 0.12,
+        "stride_group": "requiemstridebed16",
+        "completed_cycle": true
+      }
+    },
+    "PLAYER male": {
+      "previous": {
+        "arrival_sim_s": 1.8484,
+        "stride_sim_s": 2.5593,
+        "one_unit_sim_s": 2.6168,
+        "arrival_to_stride_s": 0.7109,
+        "arrival_to_one_unit_s": 0.7683,
+        "stride_group": "requiemstridebed16",
+        "completed_cycle": true
+      },
+      "current": {
+        "arrival_sim_s": 3.9755,
+        "stride_sim_s": 4.0043,
+        "one_unit_sim_s": 4.0833,
+        "arrival_to_stride_s": 0.0288,
+        "arrival_to_one_unit_s": 0.1078,
+        "stride_group": "requiemstridebed16",
+        "completed_cycle": true
+      }
+    },
+    "NPC female": {
+      "previous": {
+        "arrival_sim_s": 2.6054,
+        "stride_sim_s": 3.2003,
+        "one_unit_sim_s": 3.3439,
+        "arrival_to_stride_s": 0.5949,
+        "arrival_to_one_unit_s": 0.7385,
+        "stride_group": "requiemstridebed16",
+        "completed_cycle": true
+      },
+      "current": {
+        "arrival_sim_s": 2.618,
+        "stride_sim_s": 2.6343,
+        "one_unit_sim_s": 2.7123,
+        "arrival_to_stride_s": 0.0163,
+        "arrival_to_one_unit_s": 0.0942,
+        "stride_group": "requiemstridebed16",
+        "completed_cycle": true
+      }
+    },
+    "NPC male": {
+      "previous": {
+        "arrival_sim_s": 18.0411,
+        "stride_sim_s": 18.7303,
+        "one_unit_sim_s": 18.8574,
+        "arrival_to_stride_s": 0.6891,
+        "arrival_to_one_unit_s": 0.8163,
+        "stride_group": "requiemstridebed16",
+        "completed_cycle": true
+      },
+      "current": {
+        "arrival_sim_s": 17.3818,
+        "stride_sim_s": 17.4607,
+        "one_unit_sim_s": 17.5358,
+        "arrival_to_stride_s": 0.079,
+        "arrival_to_one_unit_s": 0.1541,
+        "stride_group": "requiemstridebed16",
+        "completed_cycle": true
+      }
+    }
+  }
+}

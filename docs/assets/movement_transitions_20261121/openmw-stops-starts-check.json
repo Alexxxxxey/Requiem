@@ -1,0 +1,38 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "animation_sha256": "aec474a84939f99179a9cd4fe1d30a1fd5a3673642c38206d3024811cbea5540",
+  "native_console_sequence": [
+    "idle",
+    "rqlandsoft",
+    "rqlandhard",
+    "idle"
+  ],
+  "bodies": {
+    "Male": {
+      "back_entrance_seconds": 0.744,
+      "left_entrance_seconds": 0.65,
+      "side_entrance_seconds": 0.653,
+      "sprint_stop": "idle",
+      "movement_interrupt": "runforward",
+      "inventory_paused_stop_playing": false,
+      "first_person_exit": "idle",
+      "landing_comparisons": [
+        "rqlandsoft",
+        "rqlandhard"
+      ]
+    },
+    "Female": {
+      "back_entrance_seconds": 0.723,
+      "left_entrance_seconds": 0.653,
+      "side_entrance_seconds": 0.653,
+      "sprint_stop": "idle",
+      "movement_interrupt": "runforward",
+      "inventory_paused_stop_playing": false,
+      "first_person_exit": "idle",
+      "landing_comparisons": [
+        "rqlandsoft",
+        "rqlandhard"
+      ]
+    }
+  }
+}

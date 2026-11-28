@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-17",
+  "tool": "built-in image_gen",
+  "status": "IMPLEMENTED / 2D DRAFT A2 skirt-consistency revision; unapproved; native UNTESTED",
+  "sources": {
+    "references/original_chapel.png": {
+      "url": "https://www.almarsguides.com/AlmarsImages/Computer/Games/ElderScrollsMorrowind/Misc/BestEquipment/Weapons/Almalexia%20in%20Mournhold.png",
+      "sha256": "10d9121e7990113f9e912fe03a8f900b25d520b75f4d4206abc92ec11b6181b2",
+      "note": "Original-model screenshot reproduced in Almars Guides; not a clean installed-game verification",
+      "usage": "research/reference only; not runtime resources"
+    },
+    "references/better_almalexia_plangkye.png": {
+      "url": "https://gamingmodreviews.wordpress.com/wp-content/uploads/2013/02/better_almalexia_by_plangkye.png",
+      "sha256": "aa5827bb8dc29427c4bf1e96a15b65a7b1eb6bd33d6b08beae788d5d46f974d1",
+      "note": "Better Almalexia by Plangkye presentation reproduced by Game and Mod Reviews",
+      "usage": "research/reference only; not runtime resources"
+    },
+    "docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround.png": {
+      "sha256": "ce103d90fda8e202abe05fe88f9fd76a7c204af215e3e06eca61f515195c20a2",
+      "usage": "qualitative proportions and presentation only; no exact native/body acceptance"
+    },
+    "almalexia_a1.png": {
+      "sha256": "1f5a7296a98f1d68489d40cae19e2632b1750dac768fec233ec9978873968b51",
+      "usage": "exact edit source for A2; original inconsistent skirt is historical"
+    }
+  },
+  "artifacts": {
+    "almalexia_a1.png": {
+      "sha256": "1f5a7296a98f1d68489d40cae19e2632b1750dac768fec233ec9978873968b51",
+      "bytes": 2276062,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "knownIssue": "User identified inconsistent front/rear skirt construction; superseded for garment reference by A2"
+    },
+    "almalexia_a2_skirt.png": {
+      "sha256": "cf06f23aba90c8443b18acaaf20b79a1e3c4f96f7bf63b760d41a658095286d6",
+      "bytes": 2315408,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "current unapproved skirt revision"
+    }
+  },
+  "visualQa": "A2: front/rear long ivory centers, short gold central overlays, gathered gold hip drapes and lateral openings compared; added left-side view inspected. Right-arm armor remains consistent, portraits/face/coverage retained. Drawn panel widths/folds remain qualitative; no measured pattern, 3D fit or animation acceptance.",
+  "currentDraft": "almalexia_a2_skirt.png"
+}

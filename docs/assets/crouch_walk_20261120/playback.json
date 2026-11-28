@@ -1,0 +1,340 @@
+{
+  "male": {
+    "stand": {
+      "group": "idle",
+      "samples": 20,
+      "mean_speed": 0.0
+    },
+    "idle": {
+      "group": "requiemcrouchidle",
+      "samples": 64,
+      "mean_speed": 0.0,
+      "idle_starts": 1
+    },
+    "forward": {
+      "group": "requiemcrouchforward",
+      "samples": 64,
+      "mean_speed": 97.5,
+      "settled_travel_per_second": 97.5,
+      "settled_actor_speed": 97.5,
+      "clock_rate": 0.8722
+    },
+    "fast": {
+      "group": "requiemcrouchrunforward",
+      "samples": 62,
+      "mean_speed": 204.77,
+      "settled_travel_per_second": 204.92,
+      "settled_actor_speed": 204.77,
+      "clock_rate": 0.8456,
+      "mean_step_seconds": 0.5125,
+      "gait_change_phase_error": 0.0003
+    },
+    "resumed": {
+      "group": "requiemcrouchforward",
+      "samples": 64,
+      "mean_speed": 97.5,
+      "clock_rate": 0.8726,
+      "gait_change_phase_error": 0.0002
+    },
+    "diagonal": {
+      "group": "requiemcrouchforward",
+      "samples": 64,
+      "mean_speed": 97.5,
+      "clock_rate": 0.8726
+    },
+    "right": {
+      "group": "requiemcrouchrightforward",
+      "samples": 63,
+      "mean_speed": 97.5,
+      "clock_rate": 0.8195
+    },
+    "left": {
+      "group": "requiemcrouchleftforward",
+      "samples": 64,
+      "mean_speed": 93.19,
+      "clock_rate": 0.7882
+    },
+    "back": {
+      "group": "requiemcrouchback",
+      "samples": 64,
+      "mean_speed": 96.57,
+      "clock_rate": 1.027
+    },
+    "leftFast": {
+      "group": "requiemcrouchrunleftforward",
+      "samples": 64,
+      "mean_speed": 204.78,
+      "clock_rate": 0.8046,
+      "footsteps": 4,
+      "max_cue_error_clip_seconds": 0.0022,
+      "gait_change_phase_error": 0.0003
+    },
+    "leftResumed": {
+      "group": "requiemcrouchleftforward",
+      "samples": 64,
+      "mean_speed": 97.53,
+      "clock_rate": 0.82,
+      "gait_change_phase_error": 0.0
+    },
+    "rightFast": {
+      "group": "requiemcrouchrunrightforward",
+      "samples": 64,
+      "mean_speed": 196.65,
+      "clock_rate": 0.7764,
+      "footsteps": 4,
+      "max_cue_error_clip_seconds": 0.0013
+    },
+    "fastDiagonal": {
+      "group": "requiemcrouchrunforward",
+      "samples": 64,
+      "mean_speed": 204.77,
+      "clock_rate": 0.8454
+    },
+    "backFast": {
+      "group": "requiemcrouchrunback",
+      "samples": 64,
+      "mean_speed": 143.32,
+      "settled_travel_per_second": 143.27,
+      "settled_actor_speed": 143.32,
+      "clock_rate": 0.6304,
+      "gait_change_phase_error": 0.0001
+    },
+    "backDiagonal": {
+      "group": "requiemcrouchrunback",
+      "samples": 63,
+      "mean_speed": 161.32,
+      "settled_travel_per_second": 161.35,
+      "settled_actor_speed": 161.32,
+      "clock_rate": 0.7095
+    },
+    "idleRunHeld": {
+      "group": "requiemcrouchidle",
+      "samples": 64,
+      "mean_speed": 0.0,
+      "idle_starts": 1
+    },
+    "first": {
+      "group": "sneakforward",
+      "samples": 64,
+      "mean_speed": 204.75
+    },
+    "third": {
+      "group": "requiemcrouchrunforward",
+      "samples": 63,
+      "mean_speed": 204.77,
+      "clock_rate": 0.8453
+    },
+    "drawWeapon": {
+      "group": "sneakforwardhh",
+      "samples": 65,
+      "mean_speed": 204.8
+    },
+    "sheathe": {
+      "group": "requiemcrouchrunforward",
+      "samples": 64,
+      "mean_speed": 204.8,
+      "clock_rate": 0.8454
+    },
+    "finalIdle": {
+      "group": "requiemcrouchidle",
+      "samples": 63,
+      "mean_speed": 0.0,
+      "idle_starts": 1
+    },
+    "exit": {
+      "group": "idle",
+      "samples": 64,
+      "mean_speed": 0.0
+    },
+    "ordinaryWalk": {
+      "group": "walkback",
+      "samples": 280,
+      "mean_speed": 130.05,
+      "settled_travel_per_second": 129.94,
+      "settled_actor_speed": 130.06
+    },
+    "ordinaryRun": {
+      "group": "runforward",
+      "samples": 107,
+      "mean_speed": 241.59,
+      "settled_travel_per_second": 245.76,
+      "settled_actor_speed": 245.64
+    },
+    "ordinaryBack": {
+      "group": "requiemjogback",
+      "samples": 151,
+      "mean_speed": 170.15,
+      "settled_travel_per_second": 172.12,
+      "settled_actor_speed": 171.99
+    }
+  },
+  "female": {
+    "stand": {
+      "group": "idle",
+      "samples": 16,
+      "mean_speed": 0.0
+    },
+    "idle": {
+      "group": "requiemcrouchidle",
+      "samples": 65,
+      "mean_speed": 0.0,
+      "idle_starts": 1
+    },
+    "forward": {
+      "group": "requiemcrouchforward",
+      "samples": 66,
+      "mean_speed": 97.5,
+      "settled_travel_per_second": 87.77,
+      "settled_actor_speed": 97.5,
+      "clock_rate": 0.8728
+    },
+    "fast": {
+      "group": "requiemcrouchrunforward",
+      "samples": 65,
+      "mean_speed": 204.77,
+      "settled_travel_per_second": 184.12,
+      "settled_actor_speed": 204.77,
+      "clock_rate": 0.8449,
+      "mean_step_seconds": 0.5129,
+      "gait_change_phase_error": 0.0002
+    },
+    "resumed": {
+      "group": "requiemcrouchforward",
+      "samples": 66,
+      "mean_speed": 97.52,
+      "clock_rate": 0.873,
+      "gait_change_phase_error": 0.0004
+    },
+    "diagonal": {
+      "group": "requiemcrouchforward",
+      "samples": 67,
+      "mean_speed": 97.53,
+      "clock_rate": 0.8726
+    },
+    "right": {
+      "group": "requiemcrouchrightforward",
+      "samples": 64,
+      "mean_speed": 97.53,
+      "clock_rate": 0.8196
+    },
+    "left": {
+      "group": "requiemcrouchleftforward",
+      "samples": 66,
+      "mean_speed": 93.61,
+      "clock_rate": 0.7904
+    },
+    "back": {
+      "group": "requiemcrouchback",
+      "samples": 66,
+      "mean_speed": 96.78,
+      "clock_rate": 1.0287
+    },
+    "leftFast": {
+      "group": "requiemcrouchrunleftforward",
+      "samples": 67,
+      "mean_speed": 204.86,
+      "clock_rate": 0.8047,
+      "footsteps": 4,
+      "max_cue_error_clip_seconds": 0.0024,
+      "gait_change_phase_error": 0.0002
+    },
+    "leftResumed": {
+      "group": "requiemcrouchleftforward",
+      "samples": 65,
+      "mean_speed": 97.54,
+      "clock_rate": 0.82,
+      "gait_change_phase_error": 0.0001
+    },
+    "rightFast": {
+      "group": "requiemcrouchrunrightforward",
+      "samples": 66,
+      "mean_speed": 197.46,
+      "clock_rate": 0.7798,
+      "footsteps": 4,
+      "max_cue_error_clip_seconds": 0.0019
+    },
+    "fastDiagonal": {
+      "group": "requiemcrouchrunforward",
+      "samples": 65,
+      "mean_speed": 204.83,
+      "clock_rate": 0.8455
+    },
+    "backFast": {
+      "group": "requiemcrouchrunback",
+      "samples": 65,
+      "mean_speed": 143.33,
+      "settled_travel_per_second": 128.89,
+      "settled_actor_speed": 143.32,
+      "clock_rate": 0.6306,
+      "gait_change_phase_error": 0.0001
+    },
+    "backDiagonal": {
+      "group": "requiemcrouchrunback",
+      "samples": 66,
+      "mean_speed": 161.32,
+      "settled_travel_per_second": 145.15,
+      "settled_actor_speed": 161.32,
+      "clock_rate": 0.7096
+    },
+    "idleRunHeld": {
+      "group": "requiemcrouchidle",
+      "samples": 67,
+      "mean_speed": 0.0,
+      "idle_starts": 1
+    },
+    "first": {
+      "group": "sneakforward",
+      "samples": 63,
+      "mean_speed": 204.77
+    },
+    "third": {
+      "group": "requiemcrouchrunforward",
+      "samples": 66,
+      "mean_speed": 204.8,
+      "clock_rate": 0.8458
+    },
+    "drawWeapon": {
+      "group": "sneakforwardhh",
+      "samples": 64,
+      "mean_speed": 204.79
+    },
+    "sheathe": {
+      "group": "requiemcrouchrunforward",
+      "samples": 66,
+      "mean_speed": 204.77,
+      "clock_rate": 0.8457
+    },
+    "finalIdle": {
+      "group": "requiemcrouchidle",
+      "samples": 65,
+      "mean_speed": 0.0,
+      "idle_starts": 1
+    },
+    "exit": {
+      "group": "idle",
+      "samples": 66,
+      "mean_speed": 0.0
+    },
+    "ordinaryWalk": {
+      "group": "walkback",
+      "samples": 285,
+      "mean_speed": 130.01,
+      "settled_travel_per_second": 116.89,
+      "settled_actor_speed": 130.01
+    },
+    "ordinaryRun": {
+      "group": "runforward",
+      "samples": 109,
+      "mean_speed": 241.84,
+      "settled_travel_per_second": 221.05,
+      "settled_actor_speed": 245.5
+    },
+    "ordinaryBack": {
+      "group": "requiemjogback",
+      "samples": 153,
+      "mean_speed": 170.29,
+      "settled_travel_per_second": 154.8,
+      "settled_actor_speed": 171.85
+    }
+  }
+}

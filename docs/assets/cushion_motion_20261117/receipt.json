@@ -1,0 +1,620 @@
+{
+  "date": "2026-11-17",
+  "status": "IMPLEMENTED / TESTED bounded assets + isolated native NPC/PLAYER",
+  "problem": "Reversed entry raised the hips while the feet unfolded/slid in the air. Continuity and completion checks had not established load-bearing floor contact.",
+  "design": "Separate brace -> right foot plant -> left foot plant -> forward weight transfer -> extension -> lifted rear-foot collection. Entry clears pad edge before first foot plant, then tucks the other leg with support.",
+  "timingSeconds": {
+    "entryBefore": 2.9,
+    "entryAfter": 3.7,
+    "riseBefore": 2.9,
+    "riseAfter": 4.55,
+    "idleUnchanged": 2.4,
+    "existingRiseTimeoutUnchanged": 6
+  },
+  "implementation": "Own cushion KFs only; optional knee-plane lean in shared authoring IK (cushions use pad frame); all other consumers retain exact previous default. No runtime gameplay or registration change.",
+  "assetTests": {
+    "profiles": 18,
+    "minLeftFloorPlantSeconds": 1.6666666666666665,
+    "minRightFloorPlantSeconds": 2.183333333333333,
+    "maxHipRiseBeforePlant": 1.4637199999999986,
+    "negativeControl": "Pre-change KF fails left support at0.033 seconds.",
+    "trajectoryProfiles": 58,
+    "bedChairEightStrideReproduction": "PASS unchanged bytes",
+    "cushionReproduction": "PASS both rigs"
+  },
+  "native": {
+    "engine": "Installed OpenMW0.51 unchanged",
+    "cell": "Balmora, Council Club",
+    "profile": "Disposable fresh unsaved test, equipment stripped, ordinary Brara Morvayn + beast Huleeya. Installed Robert body/sheathing resources remain read-only.",
+    "completedNpc": [
+      [
+        "FM_DONE",
+        "1",
+        "PASS",
+        "14.827920500189",
+        "(450.224151611328125, 222.2024993896484375, -250.0000762939453125)"
+      ],
+      [
+        "FM_DONE",
+        "2",
+        "PASS",
+        "14.007118428126",
+        "(447.183074951171875, 224.1407470703125, -250.0000762939453125)"
+      ],
+      [
+        "FM_DONE",
+        "3",
+        "PASS",
+        "14.955038255081",
+        "(450.404266357421875, 218.597198486328125, -250.0000762939453125)"
+      ],
+      [
+        "FM_DONE",
+        "4",
+        "PASS",
+        "14.121911237016",
+        "(447.510223388671875, 219.875640869140625, -250.0000762939453125)"
+      ]
+    ],
+    "admissionRefused": [
+      [
+        "FM_ADMISSION",
+        "5",
+        "PASS"
+      ],
+      [
+        "FM_ADMISSION",
+        "6",
+        "PASS"
+      ],
+      [
+        "FM_ADMISSION",
+        "7",
+        "PASS"
+      ],
+      [
+        "FM_ADMISSION",
+        "8",
+        "PASS"
+      ],
+      [
+        "FM_ADMISSION",
+        "9",
+        "PASS"
+      ],
+      [
+        "FM_ADMISSION",
+        "10",
+        "PASS"
+      ]
+    ],
+    "completedPlayer": [
+      [
+        "FM_DONE",
+        "1",
+        "PASS",
+        "16.002972235903",
+        "(450, 222.0455780029296875, -250.0000762939453125)"
+      ],
+      [
+        "FM_DONE",
+        "2",
+        "PASS",
+        "16.05110806413",
+        "(450, 218.5066375732421875, -250.0000762939453125)"
+      ]
+    ],
+    "npcRenderTransfers": {
+      "status": "TESTED native rendered silhouette /8 transfers",
+      "verticalScanStep": 6,
+      "tolerance": 12,
+      "scope": "Projected upper silhouette at the physical transfer; not a full skin/body or all-placement certificate.",
+      "after": [
+        {
+          "case": 1,
+          "phase": "placing",
+          "rootMove": 13.825759887700002,
+          "maximumProjectedShift": 0.0,
+          "samples": [
+            {
+              "time": 4.576310875,
+              "phase": "placing",
+              "rootZ": -250.00007629395,
+              "top": -120.0
+            },
+            {
+              "time": 4.610430292,
+              "phase": "placing",
+              "rootZ": -236.17431640625,
+              "top": -120.0
+            },
+            {
+              "time": 4.645926042,
+              "phase": "placing",
+              "rootZ": -235.17431640625,
+              "top": -120.0
+            },
+            {
+              "time": 4.677189959,
+              "phase": "placing",
+              "rootZ": -235.17431640625,
+              "top": -120.0
+            },
+            {
+              "time": 4.715619417,
+              "phase": "placing",
+              "rootZ": -235.17431640625,
+              "top": -120.0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "phase": "exit",
+          "rootMove": -14.825759887700002,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 14.260141374,
+              "phase": "exit",
+              "rootZ": -235.17431640625,
+              "top": -120.0
+            },
+            {
+              "time": 14.276808042,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -120.0
+            },
+            {
+              "time": 14.311523959,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -120.0
+            },
+            {
+              "time": 14.344449625,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -126.0
+            },
+            {
+              "time": 14.377413459,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -126.0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "phase": "placing",
+          "rootMove": 13.825759887700002,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 19.721547994,
+              "phase": "placing",
+              "rootZ": -250.00007629395,
+              "top": -120.0
+            },
+            {
+              "time": 19.762084077,
+              "phase": "placing",
+              "rootZ": -236.17431640625,
+              "top": -114.0
+            },
+            {
+              "time": 19.791728827,
+              "phase": "placing",
+              "rootZ": -235.17431640625,
+              "top": -114.0
+            },
+            {
+              "time": 19.829312952,
+              "phase": "placing",
+              "rootZ": -235.17431640625,
+              "top": -114.0
+            },
+            {
+              "time": 19.857622702,
+              "phase": "placing",
+              "rootZ": -235.17431640625,
+              "top": -114.0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "phase": "exit",
+          "rootMove": -14.825759887700002,
+          "maximumProjectedShift": 0.0,
+          "samples": [
+            {
+              "time": 29.096042409999,
+              "phase": "exit",
+              "rootZ": -235.17431640625,
+              "top": -114.0
+            },
+            {
+              "time": 29.112709077999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 29.147800660999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 29.174943493999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 29.204068368999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "phase": "placing",
+          "rootMove": 26.978744506840002,
+          "maximumProjectedShift": 0.0,
+          "samples": [
+            {
+              "time": 34.613042910999,
+              "phase": "placing",
+              "rootZ": -250.00007629395,
+              "top": -120.0
+            },
+            {
+              "time": 34.644958701999,
+              "phase": "placing",
+              "rootZ": -223.02133178711,
+              "top": -120.0
+            },
+            {
+              "time": 34.683532785999,
+              "phase": "placing",
+              "rootZ": -222.02133178711,
+              "top": -120.0
+            },
+            {
+              "time": 34.727581326999,
+              "phase": "placing",
+              "rootZ": -222.02133178711,
+              "top": -120.0
+            },
+            {
+              "time": 34.757641743999,
+              "phase": "placing",
+              "rootZ": -222.02133178711,
+              "top": -120.0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "phase": "exit",
+          "rootMove": -27.978744506840002,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 44.313288489999,
+              "phase": "exit",
+              "rootZ": -222.02133178711,
+              "top": -126.0
+            },
+            {
+              "time": 44.329955157999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -126.0
+            },
+            {
+              "time": 44.368206660999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -126.0
+            },
+            {
+              "time": 44.398939785999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -126.0
+            },
+            {
+              "time": 44.430390535998,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -132.0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "phase": "placing",
+          "rootMove": 26.978744506840002,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 49.924641195998,
+              "phase": "placing",
+              "rootZ": -250.00007629395,
+              "top": -120.0
+            },
+            {
+              "time": 49.959592528998,
+              "phase": "placing",
+              "rootZ": -223.02133178711,
+              "top": -114.0
+            },
+            {
+              "time": 50.000745778998,
+              "phase": "placing",
+              "rootZ": -222.02133178711,
+              "top": -114.0
+            },
+            {
+              "time": 50.032538237998,
+              "phase": "placing",
+              "rootZ": -222.02133178711,
+              "top": -114.0
+            },
+            {
+              "time": 50.060993570998,
+              "phase": "placing",
+              "rootZ": -222.02133178711,
+              "top": -114.0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "phase": "exit",
+          "rootMove": -27.978744506840002,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 59.353170775998,
+              "phase": "exit",
+              "rootZ": -222.02133178711,
+              "top": -114.0
+            },
+            {
+              "time": 59.369837443998,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 59.405433153998,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 59.432603320998,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 59.460017237998,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -120.0
+            }
+          ]
+        }
+      ]
+    },
+    "playerRenderTransfers": {
+      "status": "TESTED native rendered silhouette /4 transfers",
+      "verticalScanStep": 2.0,
+      "tolerance": 12,
+      "scope": "Projected upper silhouette at the physical transfer; not a full skin/body or all-placement certificate.",
+      "after": [
+        {
+          "case": 1,
+          "phase": "placing",
+          "rootMove": 13.825759887700002,
+          "maximumProjectedShift": 2.0,
+          "samples": [
+            {
+              "time": 5.038123166,
+              "phase": "placing",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 5.137545208,
+              "phase": "placing",
+              "rootZ": -236.17431640625,
+              "top": -114.0
+            },
+            {
+              "time": 5.230825458,
+              "phase": "placing",
+              "rootZ": -236.17431640625,
+              "top": -114.0
+            },
+            {
+              "time": 5.324558541,
+              "phase": "placing",
+              "rootZ": -236.17431640625,
+              "top": -114.0
+            },
+            {
+              "time": 5.41434925,
+              "phase": "placing",
+              "rootZ": -235.17431640625,
+              "top": -112.0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "phase": "exit",
+          "rootMove": -14.825759887700002,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 15.450720946,
+              "phase": "exit",
+              "rootZ": -235.17431640625,
+              "top": -114.0
+            },
+            {
+              "time": 15.467387614,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 15.554055625,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 15.641494125,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -120.0
+            },
+            {
+              "time": 15.734686958,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "phase": "placing",
+          "rootMove": 26.978744506840002,
+          "maximumProjectedShift": 2.0,
+          "samples": [
+            {
+              "time": 21.665195874999,
+              "phase": "placing",
+              "rootZ": -250.00007629395,
+              "top": -114.0
+            },
+            {
+              "time": 21.753758999999,
+              "phase": "placing",
+              "rootZ": -223.02133178711,
+              "top": -114.0
+            },
+            {
+              "time": 21.847260540999,
+              "phase": "placing",
+              "rootZ": -223.02133178711,
+              "top": -114.0
+            },
+            {
+              "time": 21.935884915999,
+              "phase": "placing",
+              "rootZ": -223.02133178711,
+              "top": -114.0
+            },
+            {
+              "time": 22.031246040999,
+              "phase": "placing",
+              "rootZ": -222.02133178711,
+              "top": -112.0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "phase": "exit",
+          "rootMove": -27.978744506840002,
+          "maximumProjectedShift": 6.0,
+          "samples": [
+            {
+              "time": 32.018764068999,
+              "phase": "exit",
+              "rootZ": -222.02133178711,
+              "top": -116.0
+            },
+            {
+              "time": 32.035430736999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -116.0
+            },
+            {
+              "time": 32.120815499999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -116.0
+            },
+            {
+              "time": 32.208730832999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -122.0
+            },
+            {
+              "time": 32.301990624999,
+              "phase": "exit",
+              "rootZ": -250.00007629395,
+              "top": -122.0
+            }
+          ]
+        }
+      ]
+    },
+    "visual": "Entry/support/cross-legged rest/rise checkpoints reviewed on both rigs. Contact sheets use actual F12 screenshots, crop + uniform scaling only; they are still checkpoints, not a continuous video.",
+    "continuous": "Final NPC and actual PLAYER onFrame runs at normal simulation speed, no inspection pauses. Both pad shapes completed, grounded floor exit restored.",
+    "playerFixture": "Production chair_actor + night_rest_global; only RequiemPropertyRest.cancel stubbed, observers run after owner. No ordinary config/save edits.",
+    "fixtureWarnings": "Known filtered-profile missing race spells / glass-jinkblade and imperial-netch-blade enchantment warnings remain outside this motion change; no Lua error or failed fixture cycle."
+  },
+  "checks": [
+    "18 FK foot-support profiles and old-asset negative control",
+    "58 furniture trajectory/seam/coarse limb-clearance profiles",
+    "bed, chair, eight-family stride reproduction unchanged",
+    "both cushion assets reproducible",
+    "2 QA Lua syntax targets; cushion admission and PLAYER chair-control model suites",
+    "native4 NPC cycles +6 refusals +8 transfer windows;2 actual PLAYER cycles +4 transfer windows"
+  ],
+  "limits": [
+    "Not full gameplay profile Activate/Wait/HUD/menu/current-save replay.",
+    "Not every placed pad/route, race/instance scale or body/outfit/furniture replacer.",
+    "Bone FK/segment tests do not certify every skin or pad contact.",
+    "No-old-save migration; current save serialization owner unchanged but native reload not retested.",
+    "Tail clipping remains accepted."
+  ],
+  "sourceSha256": {
+    "tools/build_cushion_animation.py": "32b514b95cc81246a86a4e4d2ff54aa7881c7c3bf68c8301f3c85989e515306c",
+    "tools/build_bed_animation.py": "8d52524f0ed2a76fe11cf4d7448a9514e71c438b54235ab5f7a9af8670e452ac",
+    "tools/test_cushion_pose.py": "04d63cff2fb4c5b8fd30389bb9335f82a7c2204f2588e98e3839f38b805e497a",
+    "tools/furniture_motion_review_actor.lua": "8ed3889042035f462699c87703de0ad1b72c067bfe07e026d56175267dadb984",
+    "tools/furniture_motion_review_global.lua": "9776de9ce823549fe5769308faf271e8a54706a86717344a2529069d5e45f5dd",
+    "Animations/xbase_anim/requiem_cushion.kf": "548f2112353ef93813dfee16b0041802a39c1b8752d45c17a831a48773897b3d",
+    "Animations/xbase_animkna/requiem_cushion.kf": "7103682f0d118763388a82e26bb6dc5212e4f87cd0da13c3a41f0b2cb809c1d0"
+  },
+  "evidenceSha256": {
+    "curves.json": "9edb7486cc339fd7c9216bc0ae17659b04707a70bc215d15425c3a70f9e4ec0c",
+    "plants.json": "8a8c25e8541d7a0571259e0dacf9faed9d85ead1cbb8d97eaa26c4b164da58a7",
+    "native-transfers.json": "bec6d024097c4d50dd7b1d064d51e79c559dcf680d01328a80da1b8ab4700506",
+    "beast-rise.png": "68dafdfed31a1ce08c8314e3a98dee4c3bcf7383e4651ea3508618b1520383e7",
+    "negative-control.txt": "79b41cd6dcc82672f93b62cd0f0ed24672152ad58e924ad8f03d1fd39717a40c",
+    "ordinary-rise.png": "bb13d683a74057a7d3549a4aaa62a54e53c3b759368d8ed3a86e417a1a4276e2",
+    "native-visual.txt": "3bc53ff8cc676b4fc36b0581208b2d702349a544c56a1e9ce7ecb21c59c3248e",
+    "native-player.txt": "31f8e131bf1938899f2ead642c6b713e25e2d5217cb472ee23409c70c65ae4f5",
+    "native-npc.txt": "1ea926bee45044055d261c7440b4afff5a2c9d552fa98e4e44295b48811277f2",
+    "native-player-transfers.json": "1731e71e49446d3967f79b2640bb931fe02c83822ac1a4685c7196913994f918"
+  }
+}

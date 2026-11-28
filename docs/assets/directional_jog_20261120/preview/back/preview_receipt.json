@@ -1,0 +1,45 @@
+{
+  "scope": "OFFLINE KF preview; original Robert bind/weights; not native OpenMW footage",
+  "body_reference": "docs/assets/run_baseline_robert_20261119/male_body.json",
+  "body_reference_sha256": "aacaa02452dd781f262297fd3aae0a0f56def4a50074923447fa4da6c7990497",
+  "clips": [
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/directional_jog_20261120/native/back/source_pose.kf",
+      "sha256": "ae20d4428900ed0f4d10d0a5c2c17600be9edf242dd5c64f8ab40a1e4e091a4e",
+      "loop_seconds": 0.800000011920929,
+      "sampled_phases": 48,
+      "label": "back",
+      "min_leg_x_separating_gap_units": -2.41685320694502
+    }
+  ],
+  "view": "side",
+  "non_cyclic": false,
+  "timing": "normalized loop phase",
+  "preview_seconds": null,
+  "study_scene": {
+    "name": "Run foot support at Z0; offline reference",
+    "boxes": [
+      {
+        "name": "Visible support plane",
+        "center": [
+          0,
+          0,
+          -0.01
+        ],
+        "size": [
+          1.4,
+          2.4,
+          0.02
+        ],
+        "color": [
+          0.26,
+          0.29,
+          0.33,
+          1
+        ]
+      }
+    ]
+  },
+  "gif_frames": 48,
+  "gif_cycle_ms": 800
+}

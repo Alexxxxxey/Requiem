@@ -1,0 +1,82 @@
+{
+  "source_frames": [
+    0,
+    22
+  ],
+  "loop_duration": 0.8078512606654126,
+  "duration": 1.2078451571497877,
+  "entrance_duration": 0.1999969482421875,
+  "exit_duration": 0.1999969482421875,
+  "stride_units": 180.03522593169578,
+  "source_to_native_scale": 78.46205213471912,
+  "native_root_velocity": 222.85689791881242,
+  "ground_offset": -3.5854859952975797,
+  "source_seam_degrees": {
+    "Bip01 Pelvis": 9.988166633528669e-05,
+    "Bip01 Spine": 1.1046384249411856e-05,
+    "Bip01 Spine1": 6.654917880676662e-05,
+    "Bip01 Spine2": 6.190387691198108e-05,
+    "Bip01 Neck": 3.740074121268432e-05,
+    "Bip01 Head": 5.6085750415058146e-06,
+    "Bip01 L Clavicle": 4.011483643066718e-05,
+    "Bip01 L UpperArm": 4.161506337979653e-05,
+    "Bip01 L Forearm": 2.431709069512402e-05,
+    "Bip01 L Hand": 5.794210157065012e-05,
+    "Bip01 L Thigh": 1.0837249853373611e-05,
+    "Bip01 L Calf": 5.5181089594086194e-06,
+    "Bip01 L Foot": 3.5330538820961355e-05,
+    "Bip01 L Toe0": 9.420350727173088e-06,
+    "Bip01 R Clavicle": 9.304820295803035e-05,
+    "Bip01 R UpperArm": 6.338599616636541e-05,
+    "Bip01 R Forearm": 5.216472404961743e-05,
+    "Bip01 R Hand": 6.81895793447899e-05,
+    "Bip01 R Thigh": 4.4717083500494265e-05,
+    "Bip01 R Calf": 5.111600867060854e-05,
+    "Bip01 R Foot": 4.4791896484176836e-05,
+    "Bip01 R Toe0": 6.566799204949113e-05
+  },
+  "art_config": {
+    "status": "AUTHORING PREVIEW / NOT INSTALLED / NOT FINAL",
+    "poseRefinementsEnabled": false,
+    "firstFrame": 0,
+    "lastFrame": 22,
+    "sampleFps": 60,
+    "trunkLeanDegrees": 0.0,
+    "neckLeanDegrees": 0.0,
+    "headLeanDegrees": 0.0,
+    "strideScale": 1.0,
+    "footOutwardDegrees": 0.0,
+    "footYawCorrectionStrength": 0.0,
+    "footYawCorrectionMaxDegrees": 0.0,
+    "legReachMargin": 0.02,
+    "swingThighDriveDegrees": 0.0,
+    "swingKneeFoldDegrees": 0.0,
+    "swingThighPeak": 0.65,
+    "swingKneePeak": 0.38,
+    "lateralAnkleMeanOutwardUnits": 0.0,
+    "lateralAnkleExcursionScale": 1.0,
+    "groundPercentile": 15
+  },
+  "effective_stride_gain": 1.0,
+  "reach_limited_samples": 0,
+  "foot_yaw_degrees": {
+    "L": {
+      "mean_before": -23.804775701435652,
+      "mean_after": -23.804775701435652
+    },
+    "R": {
+      "mean_before": 15.59136619620747,
+      "mean_after": 15.59136619620747
+    }
+  },
+  "swing_recovery": {},
+  "lateral_refinement": {},
+  "channels": 33,
+  "source_motion_sha256": "d7f8cbcc655ac8ce4a71ce1ba1e383ad78e37dcc4df21757e7313febd7f399a4",
+  "scope": "native runforward humanoid trial; movement ramp separately owned by movement.lua",
+  "validation": {
+    "native_kf_roundtrip": "PASS",
+    "closed_local_pose": "PASS"
+  },
+  "kf_sha256": "0c9a9c3dd1939ba3f5ed2eece575cbb414d396bcb71e18fe6cedbba717c57817"
+}

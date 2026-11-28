@@ -1,0 +1,1362 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED; focused checks TESTED; full gameplay acceptance UNTESTED",
+  "goal": "Refurnish Balmora Guilds of Mages/Fighters and Lucky Lockup, correcting furniture/support/access defects.",
+  "layout": "../../../tools/data/requiem_cities_interiors.json",
+  "layout_sha256": "22ad0d022358cbb0d9c16f758f140f50b32bf0cd55623ab9e56c9b3ccc6a845a",
+  "changes": {
+    "mages": {
+      "edited_references": 48,
+      "added_references": 5
+    },
+    "fighters": {
+      "edited_references": 95,
+      "added_references": 15
+    },
+    "lucky": {
+      "edited_references": 115,
+      "added_references": 14
+    }
+  },
+  "installed_addons": {
+    "Requiem_Cities.omwaddon": {
+      "sha256": "5863e3d97c1b193949341021296b2a2b9f38bc0db639370962b80bf259be91d2",
+      "bytes": 265951
+    },
+    "Requiem_Cities_RU.omwaddon": {
+      "sha256": "53585efc9af4f629cc5982dc11dc3380ae3fc2002d37f691852c6003560d527d",
+      "bytes": 13436
+    }
+  },
+  "preserved": "All architecture/stairs/openings/pathgrids/portals/NPC placements and source identity/ownership/lock/rental/quest/service metadata; only explicitly authored pose/base fields change.",
+  "stairs": "Retained complete existing assemblies. Eight Plates stacked enclosed modules would require a full-width intermediate bypass/repartition here; not a drop-in space saving.",
+  "static": {
+    "status": "PASS",
+    "geometry": "geometry_receipt.json",
+    "content_scope": "content_scope.json",
+    "catalogue": "test_requiem_cities.inspect(stage) PASS",
+    "python_syntax": "9 touched Python modules PASS",
+    "consumer_regressions": "Eight Plates placement geometry and Council Club geometry/source tests PASS; their records are unchanged by this task.",
+    "installed_sources": "test_requiem_cities.py --config normal OpenMW config PASS"
+  },
+  "native": {
+    "engine": "Installed OpenMW 0.51 binary, unchanged",
+    "profile": "Disposable filtered master/Cities/RU profile with Requiem-owned chair/night-rest scripts only for the seating audit. Normal user profile/settings untouched; review Lua not shipped.",
+    "rigs": [
+      "brara morvayn (ordinary)",
+      "huleeya (Argonian/beast)"
+    ],
+    "admission": {
+      "status": "TESTED preliminary whole-cell pass; final moved seats additionally complete the animated cycles below",
+      "seats": 43,
+      "rigs": 2,
+      "sampled_approaches_per_rig": 4,
+      "cases": 344,
+      "admitted": 342,
+      "meaning": "Every seat/rig admits at least3 of4 samples. The training stool has one blocked approach per rig; the other3 and complete sit/rise pass. These fit rows precede the last Mages/Lucky spacing corrections.",
+      "rows": [
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x606",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x606",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x609",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x609",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x60c",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x60c",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x60f",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x60f",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x612",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x612",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x615",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x615",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x618",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x618",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x63d",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x63d",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0xb2a",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0xb2a",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde52",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde52",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde53",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde53",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5c",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5c",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5d",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5d",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5e",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5e",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5f",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5f",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x910",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x910",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x916",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x916",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x922",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x922",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x924",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x924",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x92c",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x92c",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddb1",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddb1",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddb2",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddb2",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf1",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf1",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf2",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf2",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf5",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf5",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf6",
+          "rig": 1,
+          "approaches": 3,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf6",
+          "rig": 2,
+          "approaches": 3,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0x5c576",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0x5c576",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2410",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2410",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2411",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2411",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2412",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2412",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2413",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2413",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2414",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2414",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2415",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2415",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2416",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2416",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2417",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2417",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2418",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2418",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2419",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2419",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x241a",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x241a",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x24b4",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x24b4",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x24b5",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x24b5",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x24c1",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x24c1",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x3707",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x3707",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x3708",
+          "rig": 1,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x3708",
+          "rig": 2,
+          "approaches": 4,
+          "log": "native_final_all52.log"
+        }
+      ]
+    },
+    "bed_admission": {
+      "status": "PASS",
+      "beds": 13,
+      "rigs": 2,
+      "meaning": "Every berth has at least one admitted side; NOT a full sleep/rise animation test.",
+      "rows": [
+        {
+          "cell": "Balmora, Guild of Mages",
+          "ref": "0x600",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:3;2:3",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Mages",
+          "ref": "0x600",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:3;2:3",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Mages",
+          "ref": "0x603",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Mages",
+          "ref": "0x603",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Mages",
+          "ref": "0xde81",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:6;2:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Mages",
+          "ref": "0xde81",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:6;2:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Mages",
+          "ref": "0xde82",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:6;2:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Mages",
+          "ref": "0xde82",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:6;2:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Fighters",
+          "ref": "0x914",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:3",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Fighters",
+          "ref": "0x914",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:3",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Fighters",
+          "ref": "0xdd95",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Fighters",
+          "ref": "0xdd95",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Fighters",
+          "ref": "0xddc7",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:3;2:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Fighters",
+          "ref": "0xddc7",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:3;2:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Fighters",
+          "ref": "0xddc8",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:5;2:5",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Guild of Fighters",
+          "ref": "0xddc8",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:5;2:5",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0x2490",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0x2490",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0x2492",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:3",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0x2492",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:3",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0x2493",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:3",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0x2493",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:3",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0xa4a2",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0xa4a2",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:6",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0xa4a9",
+          "rig": 1,
+          "status": "PASS",
+          "berths": "1:3",
+          "log": "native_final_all52.log"
+        },
+        {
+          "cell": "Balmora, Lucky Lockup",
+          "ref": "0xa4a9",
+          "rig": 2,
+          "status": "PASS",
+          "berths": "1:3",
+          "log": "native_final_all52.log"
+        }
+      ]
+    },
+    "animated_seats": {
+      "status": "PASS",
+      "seats": 28,
+      "rigs": 2,
+      "completed_cycles": 56,
+      "meaning": "Actual request -> seated animation -> rise -> no chair lease and grounded within4 units of intended floor. Composite latest rows from the three logs; earlier failures in all52 were resolved by final Mages/Lucky corrections.",
+      "rows": [
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x609",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(203, -181, -506.00006103515625)",
+          "log": "native_mages_final6.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x609",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(234.4399871826171875, -298.233001708984375, -506.00006103515625)",
+          "log": "native_mages_final6.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x910",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(600.3636474609375, 729.9580078125, -122.000030517578125)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x910",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(600.30120849609375, 729.51513671875, -122.000030517578125)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf6",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(232.8975830078125, 468.319976806640625, -378)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf6",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(233.0279541015625, 467.924713134765625, -378)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0x5c576",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(617.7021484375, 717.7418212890625, -378.000030517578125)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0x5c576",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(616.7451171875, 715.94110107421875, -378.000030517578125)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2411",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(-300.366546630859375, 133.8331756591796875, 0.999969482421875)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2411",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(-304.232574462890625, 136.12554931640625, 0.999969482421875)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2414",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(308.61090087890625, 210.275238037109375, 1)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2414",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(310.587615966796875, 210.0297088623046875, 1)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2415",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(-318.3482666015625, 122.66162872314453125, 0.999969482421875)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2415",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(-318.710968017578125, 123.37683868408203125, 0.999969482421875)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x241a",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(-94.91040802001953125, 432.13739013671875, 257)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x241a",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(-95.249755859375, 434.216156005859375, 257)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x3708",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(675.44659423828125, -237.9951629638671875, 1)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x3708",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(673.89373779296875, -240.921051025390625, 1)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x612",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(16.3259449005126953125, -115.86100006103515625, -506)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x612",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(14.94444370269775390625, -113.6908416748046875, -506)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x63d",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(78.02977752685546875, -282.08154296875, 262)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x63d",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(86.26081085205078125, -280.02008056640625, 262)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5e",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(98.38045501708984375, -254.2404632568359375, -250)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xde5e",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(97.88849639892578125, -253.980804443359375, -250)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x916",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(444.110260009765625, 196.3497772216796875, 134)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x916",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(446.438018798828125, 197.043365478515625, 134)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x922",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(466.80364990234375, 712.7286376953125, 133.999969482421875)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x922",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(466.478271484375, 712.68817138671875, 133.999969482421875)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x924",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(824.478515625, 575.8074951171875, 134)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x924",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(827.052978515625, 573.75482177734375, 134)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x92c",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(544.68560791015625, 512.19635009765625, 390)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x92c",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(540.1922607421875, 511.39080810546875, 390)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf1",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(536.1944580078125, 523.3665771484375, 134)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf1",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(534.07037353515625, 524.97003173828125, 134)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf2",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(764.110107421875, 525.35296630859375, 133.99993896484375)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf2",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(766.1885986328125, 524.97406005859375, 133.99993896484375)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf5",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(536.19610595703125, 739.32354736328125, 133.9999847412109375)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Morrowind.esm",
+          "ref": "0xddf5",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(534.43402099609375, 742.0557861328125, 133.9999847412109375)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2410",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(-125.08213043212890625, 35.82422637939453125, 1)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2410",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(-126.0188446044921875, 33.38948822021484375, 1)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2412",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(-263.538055419921875, 247.6531982421875, 0.99997711181640625)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2412",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(-267.1422119140625, 247.1482086181640625, 0.99997711181640625)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2413",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(-201.725372314453125, -89.9765167236328125, 0.99993896484375)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2413",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(-202.0968170166015625, -90.45304107666015625, 0.99994659423828125)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2416",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(-184.96331787109375, -54.2351531982421875, 0.99991607666015625)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2416",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(-185.982086181640625, -56.826808929443359375, 0.9999237060546875)",
+          "log": "native_lucky_final10.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2419",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(78.12790679931640625, 229.1741180419921875, 256.999908447265625)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x2419",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(75.7470855712890625, 226.1884002685546875, 256.999908447265625)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x24c1",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(670.77703857421875, -126.05474853515625, 513)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x24c1",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(637.77996826171875, -241.507080078125, 513)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x3707",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(465.3623046875, -114.01821136474609375, 0.999908447265625)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x3707",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(462.815093994140625, -112.41962432861328125, 0.999908447265625)",
+          "log": "native_final_all52.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x606",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(203.2037506103515625, -427.800567626953125, -506)",
+          "log": "native_mages_final6.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x606",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(203.544219970703125, -427.7152099609375, -506)",
+          "log": "native_mages_final6.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x60c",
+          "rig": 1,
+          "status": "PASS",
+          "position": "(211.686370849609375, -178.8036346435546875, -506.00006103515625)",
+          "log": "native_mages_final6.log"
+        },
+        {
+          "plugin": "Requiem_Cities.omwaddon",
+          "ref": "0x60c",
+          "rig": 2,
+          "status": "PASS",
+          "position": "(210.08990478515625, -180.58251953125, -506.00006103515625)",
+          "log": "native_mages_final6.log"
+        }
+      ]
+    },
+    "final_views": {
+      "status": "TESTED visual inspection",
+      "count": 44,
+      "camera_index": "final_cameras.json",
+      "contacts": [
+        "contact_01.jpg",
+        "contact_02.jpg",
+        "contact_03.jpg",
+        "contact_04.jpg",
+        "contact_05.jpg",
+        "contact_06.jpg",
+        "contact_07.jpg",
+        "contact_08.jpg"
+      ],
+      "native_file_range": "screenshot059.png..screenshot102.png in disposable profile",
+      "review": "Furniture/supports, loose settings, working/storage/sleep areas reviewed across all levels; screenshots retain native rendering/poses of this filtered profile."
+    }
+  },
+  "limitations": [
+    "Full gameplay-profile PLAYER walking, UI and loading a current normal save are UNTESTED.",
+    "Ordinary NPC sleeping/eating, simultaneous traffic, rental expiry and end-to-end quests are UNTESTED.",
+    "Bed checks certify admission only. Stair architecture was not changed and previous acceptance is not relabelled as a new whole-chain test.",
+    "The filtered review profile is not acceptance of full-profile NPC equipment/idle presentation."
+  ],
+  "balance": "No gameplay balance values changed. Authored furnishing coordinates only.",
+  "save_compatibility": "No legacy migrations; no new runtime state or manifest registration.",
+  "commit": "Not created; user did not request a commit."
+}

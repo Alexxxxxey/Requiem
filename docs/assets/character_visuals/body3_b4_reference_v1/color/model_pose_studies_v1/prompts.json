@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-18",
+  "mode": "built-in image_gen",
+  "status": "IMPLEMENTED / 2D DRAFT; not accepted or calibrated",
+  "intent": "Original concept reposed to actual study3 T/A guides; no model edits",
+  "initialPrompts": [
+    {
+      "key": "t",
+      "prompt": "Use case: identity-preserve / stylized-concept.\nAsset type: full-color character modeling CONCEPT drawing for comparison to an existing 3D prototype.\nImage1 is the authoritative DESIGN: the selected adult female elf Body3, natural moderately fit feminine build, grey-lilac skin, short black hair, pointed ears, opaque unbleached linen chest and hip wraps. Preserve this exact body build, natural chest size, muscle softness, face, skin/hair/cloth colors, coverage and painterly modeling-reference style. Do not invent a different woman or a bodybuilder.\nImages2/3/4 are actual mesh views FRONT / RIGHT PROFILE / REAR, used ONLY as POSE, FOOT SPACING and CAMERA guides. Do NOT copy their egg-shaped placeholder head, absent breast volume, tubular neck, rough joint folds or incorrect body proportions. The requested output is the original concept character reposed to these guides, not a paintover hiding flaws of the 3D model. Keep original drawing's body proportions and clear correct anatomy.\nCreate three complete full-length orthographic views FRONT / RIGHT PROFILE / REAR, aligned crown, shoulder, pelvis, knee, sole heights, same scale and same character in every view. Neutral light-grey background, diffuse studio light, high-quality clear painterly anatomy and silhouette, simple opaque linen chest wrap and opaque hip wrap fully covering buttocks/pelvis. No armor or weapons. Both soles flat, symmetric weight, knees straight/unlocked, toes forward. Use the wider symmetric leg spacing from the mesh: the ankle centers are approximately 0.19 times the shoulder-to-floor height apart. Crucially do NOT put her feet together or use contrapposto. Preserve real concept leg thickness; changing stance is not permission to thin the thighs or enlarge calves. Entire head, fingertips and feet must be in frame, generous separation between columns, minimal fine grey horizontal alignment guides. No decorative UI, no measurements or numerical claims.\nPOSE: source-rest T-POSE. Both arms extend horizontally to the sides at shoulder height, palms down, elbows extended naturally, exactly as mesh images2/4. Do not shrug the shoulders. True right profile faces RIGHT; extended arms point along camera axis and are foreshortened, not hanging down or bent forward. A single wide landscape three-view sheet, approximately3:1, give front and rear room for full arm spans and the profile a narrower middle column. Minimal correct Russian title «Тело 3 · Т-поза модели», labels «Спереди», «Справа», «Сзади».",
+      "paths": [
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/shoulder_study_v3/full_body/body_t_front.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/shoulder_study_v3/full_body/body_t_profile.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/shoulder_study_v3/full_body/body_t_back.png"
+      ]
+    },
+    {
+      "key": "a",
+      "prompt": "Use case: identity-preserve / stylized-concept.\nAsset type: full-color character modeling CONCEPT drawing for comparison to an existing 3D prototype.\nImage1 is the authoritative DESIGN: the selected adult female elf Body3, natural moderately fit feminine build, grey-lilac skin, short black hair, pointed ears, opaque unbleached linen chest and hip wraps. Preserve this exact body build, natural chest size, muscle softness, face, skin/hair/cloth colors, coverage and painterly modeling-reference style. Do not invent a different woman or a bodybuilder.\nImages2/3/4 are actual mesh views FRONT / RIGHT PROFILE / REAR, used ONLY as POSE, FOOT SPACING and CAMERA guides. Do NOT copy their egg-shaped placeholder head, absent breast volume, tubular neck, rough joint folds or incorrect body proportions. The requested output is the original concept character reposed to these guides, not a paintover hiding flaws of the 3D model. Keep original drawing's body proportions and clear correct anatomy.\nCreate three complete full-length orthographic views FRONT / RIGHT PROFILE / REAR, aligned crown, shoulder, pelvis, knee, sole heights, same scale and same character in every view. Neutral light-grey background, diffuse studio light, high-quality clear painterly anatomy and silhouette, simple opaque linen chest wrap and opaque hip wrap fully covering buttocks/pelvis. No armor or weapons. Both soles flat, symmetric weight, knees straight/unlocked, toes forward. Use the wider symmetric leg spacing from the mesh: the ankle centers are approximately 0.19 times the shoulder-to-floor height apart. Crucially do NOT put her feet together or use contrapposto. Preserve real concept leg thickness; changing stance is not permission to thin the thighs or enlarge calves. Entire head, fingertips and feet must be in frame, generous separation between columns, minimal fine grey horizontal alignment guides. No decorative UI, no measurements or numerical claims.\nPOSE: diagnostic LOW A-POSE. Both arms are lowered symmetrically to approximately15 degrees out from vertical, elbows naturally extended, wrists straight, hands alongside upper thighs with a small gap to the body, fingers downward, as in mesh images2/4. Both legs remain in exactly the same wide parallel symmetric stance as the mesh; do not close them. True right profile faces RIGHT with arm straight down/slightly away from torso, matching image3. A single landscape three-view sheet, approximately2:1. Minimal correct Russian title «Тело 3 · Руки опущены», labels «Спереди», «Справа», «Сзади».",
+      "paths": [
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/body3_b4_reference_v1/color/body_turnaround.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/shoulder_study_v3/full_body/body_a_front.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/shoulder_study_v3/full_body/body_a_profile.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/shoulder_study_v3/full_body/body_a_back.png"
+      ]
+    }
+  ],
+  "selectedCorrection": [
+    {
+      "key": "t",
+      "target": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-b4ea8078-a56c-47e5-9f77-ff06505b9e71.png",
+      "guide": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/shoulder_study_v3/full_body/body_t_front.png",
+      "prompt": "Use case: identity-preserve / precise pose correction. Edit image1, the selected adult Body3 concept T-pose sheet. Keep every design feature, colors, opaque linen wraps, face, body build, arms/hands, shoulders, torso, camera, layout and all lettering unchanged. Image2 is only a leg-stance guide from the actual prototype. The current drawing's feet are TOO FAR APART; this is the only requested correction. Bring each leg inward symmetrically while keeping its actual thickness and natural contours, no thinning or scaling the calves. Legs should be only slightly splayed from the hip, as in image2. In the ORIGINAL2172x724 composition of image1: front centerlineX482; move left/right ANKLE CENTERS to approximatelyX438 and526 (88px center separation instead of132); put knee centers near448/516. Rear centerlineX1691; ankle centers1647/1735; knees1657/1725. Thus bring each ankle inward by~22px and each knee inward by~10px. Feet flat, parallel, forward. Knees straight, symmetrical stance. Preserve head-to-floor and shoulder-to-floor heights. RIGHT PROFILE stays unchanged. Keep T arms fully horizontal and full original span. These coordinates explain a pose change, do not draw marks, numbers, arrows or measurement lines. Crucially preserve leg widths and the feminine moderately fit original anatomy; move the legs, do not narrow them. Complete same wide3-view sheet."
+    }
+  ],
+  "aCorrectionStatus": "Not delivered; generation output rejected by safety filter. Original generated A draft retained. No further attempt.",
+  "limitations": "Drawn approximate authoring poses; AI stance/arm/joint positions may drift. Not exact mesh projections, no quantitative ground truth. Generated body volumes differ somewhat across views/poses.",
+  "artPaths": {
+    "t": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/body3_b4_reference_v1/color/model_pose_studies_v1/body_t_pose.png",
+    "a": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/body3_b4_reference_v1/color/model_pose_studies_v1/body_a_pose.png"
+  },
+  "outputs": {
+    "t": {
+      "file": "body_t_pose.png",
+      "sha256": "064dfd1e4f50805dfaad20de7a4bc4afa7af7d4aa9c2508e327b6e4038b44531",
+      "pixels": [
+        2172,
+        724
+      ],
+      "visualQA": "INSPECTED / three requested views, opaque wraps, source palette. Pose approximate; leg/joint registration not exact."
+    },
+    "a": {
+      "file": "body_a_pose.png",
+      "sha256": "4ed14f6bcae2ff5a1bd2733d6363ce0daa37b68b7822d177e1522b35df13e7c7",
+      "pixels": [
+        1774,
+        887
+      ],
+      "visualQA": "INSPECTED / three requested views, opaque wraps, source palette. Pose approximate; leg/joint registration not exact."
+    }
+  }
+}

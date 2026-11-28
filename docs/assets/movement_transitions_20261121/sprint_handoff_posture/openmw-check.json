@@ -1,0 +1,177 @@
+{
+  "engine": "OpenMW0.51.0",
+  "scope": "Private flat fixture; original male/female Robert0.3, common clothing, actual movement/Sprint/source-turn owners. Standard profile/save untouched.",
+  "hashes": {
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "c3c7d093b519031d188c1855b66df22502d6a482a7185b54092ba2362c061d4d",
+    "scripts/Requiem/sprint_animation.lua": "55d4125dc0a66d9e25225cd580c72236f541b6cf4334d0044072c0cfa3c6714a",
+    "scripts/Requiem/crouch_walk_animation.lua": "fa556569068f1d93c7da20eca21c66a9ca6fe3110c4ed48bb9c9d60b0c1feb01",
+    "scripts/Requiem/source_turn_data.lua": "33ddaa770ea0957acda3e006cf04eda9a3dfced04bf1f3d56ee16e89c9fe474f"
+  },
+  "negative_control": {
+    "Female": {
+      "sprintRight": "idle",
+      "sprintLeft": "idle",
+      "full_run_loop_not_refreshed": true
+    }
+  },
+  "fixed": {
+    "Male": {
+      "handoffs": {
+        "sprintRight": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2126,
+            0.7327
+          ],
+          "samples": 22
+        },
+        "sprintLeft": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2013,
+            0.7215
+          ],
+          "samples": 52
+        },
+        "sprintBack": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2182,
+            0.7282
+          ],
+          "samples": 22
+        },
+        "standingSprint": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2045,
+            0.7308
+          ],
+          "samples": 52
+        },
+        "walkingSprint": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2071,
+            0.7321
+          ],
+          "samples": 56
+        },
+        "lateSprint": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2073,
+            0.7275
+          ],
+          "samples": 53
+        },
+        "menuSprint": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2051,
+            0.7253
+          ],
+          "samples": 13
+        },
+        "pause": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2129,
+            0.7253
+          ],
+          "samples": 52
+        }
+      },
+      "Walk_Sprint_key_keeps_Walk": true,
+      "FP_body_excluded": true,
+      "inventory_paused_group": "idle",
+      "Walk_Run_visuals_and_native_recovery": true,
+      "errors": false
+    },
+    "Female": {
+      "handoffs": {
+        "sprintRight": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2031,
+            0.7234
+          ],
+          "samples": 22
+        },
+        "sprintLeft": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2074,
+            0.7276
+          ],
+          "samples": 51
+        },
+        "sprintBack": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.202,
+            0.712
+          ],
+          "samples": 22
+        },
+        "standingSprint": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2032,
+            0.7287
+          ],
+          "samples": 52
+        },
+        "walkingSprint": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2071,
+            0.732
+          ],
+          "samples": 56
+        },
+        "lateSprint": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2035,
+            0.7271
+          ],
+          "samples": 54
+        },
+        "menuSprint": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2012,
+            0.7215
+          ],
+          "samples": 13
+        },
+        "pause": {
+          "group": "requiemsprintforward",
+          "clock_range": [
+            0.2026,
+            0.716
+          ],
+          "samples": 52
+        }
+      },
+      "Walk_Sprint_key_keeps_Walk": true,
+      "FP_body_excluded": true,
+      "inventory_paused_group": "idle",
+      "Walk_Run_visuals_and_native_recovery": true,
+      "errors": false
+    }
+  },
+  "maximum_support_heel_pitch_before_degrees": 57.792580299649345,
+  "maximum_support_heel_pitch_after_degrees": 12.064639866118085,
+  "run_lean_before_degrees": -4.094113402763162,
+  "run_lean_after_degrees": 15.990572904353668,
+  "accepted_normal_run_lean_degrees": 16.391733419449288,
+  "preserved_previous_groups": 126,
+  "geometry_scope": "Measurements are exact offline FK/Robert sole regions on shipped KF, not native bone readback. Both bodies pass supporting heel-pitch bound and floor checks.",
+  "pending": [
+    "Manual feel during normal play and on slopes",
+    "Current-save replay",
+    "Longer normal-play combinations outside these scoped cases"
+  ]
+}

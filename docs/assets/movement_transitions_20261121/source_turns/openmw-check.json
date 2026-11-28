@@ -1,0 +1,116 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "scope": "Private flat cell, original male/female Robert 0.3, common shirt/pants; same production bank and movement owner",
+  "bank_sha256": "c850a4fe58b225cac0efce1cae966e83b21149e18463dac47144ec014fcaf451",
+  "bodies": {
+    "Male": {
+      "turns": {
+        "standRight": {
+          "starts": 1,
+          "heading_bin_handoffs": 28,
+          "native_resume": "idle",
+          "reconstructed_heading_delta_degrees": -175.05,
+          "reconstructed_heading_range_degrees": 175.05
+        },
+        "standLeft": {
+          "starts": 1,
+          "heading_bin_handoffs": 31,
+          "native_resume": "idle",
+          "reconstructed_heading_delta_degrees": 179.35,
+          "reconstructed_heading_range_degrees": 179.35
+        },
+        "walkRight": {
+          "starts": 1,
+          "heading_bin_handoffs": 32,
+          "native_resume": "walkforward",
+          "reconstructed_heading_delta_degrees": -176.26,
+          "reconstructed_heading_range_degrees": 176.26
+        },
+        "walkLeft": {
+          "starts": 1,
+          "heading_bin_handoffs": 32,
+          "native_resume": "walkforward",
+          "reconstructed_heading_delta_degrees": 171.91,
+          "reconstructed_heading_range_degrees": 171.91
+        }
+      },
+      "continuous_spin_starts": 1,
+      "slow_arc_and_first_person_excluded": true,
+      "run_interrupt": "runforward",
+      "inventory_pause": "idle",
+      "walk_sprint": false,
+      "run_sprint": true,
+      "walk_again_sprint": false,
+      "stationary_displacement_units": {
+        "standRight": 0.0,
+        "standRightRest": 0.0,
+        "standLeft": 0.0,
+        "standLeftRest": 0.0,
+        "partial": 0.0,
+        "partialRest": 0.0
+      },
+      "accepted_kneeling_idle_preserved": true
+    },
+    "Female": {
+      "turns": {
+        "standRight": {
+          "starts": 1,
+          "heading_bin_handoffs": 24,
+          "native_resume": "idle",
+          "reconstructed_heading_delta_degrees": -174.02,
+          "reconstructed_heading_range_degrees": 175.51
+        },
+        "standLeft": {
+          "starts": 1,
+          "heading_bin_handoffs": 32,
+          "native_resume": "idle",
+          "reconstructed_heading_delta_degrees": 175.48,
+          "reconstructed_heading_range_degrees": 176.43
+        },
+        "walkRight": {
+          "starts": 1,
+          "heading_bin_handoffs": 32,
+          "native_resume": "walkforward",
+          "reconstructed_heading_delta_degrees": -172.36,
+          "reconstructed_heading_range_degrees": 173.88
+        },
+        "walkLeft": {
+          "starts": 1,
+          "heading_bin_handoffs": 32,
+          "native_resume": "walkforward",
+          "reconstructed_heading_delta_degrees": 173.01,
+          "reconstructed_heading_range_degrees": 173.01
+        }
+      },
+      "continuous_spin_starts": 1,
+      "slow_arc_and_first_person_excluded": true,
+      "run_interrupt": "runforward",
+      "inventory_pause": "idle",
+      "walk_sprint": false,
+      "run_sprint": true,
+      "walk_again_sprint": false,
+      "stationary_displacement_units": {
+        "standRight": 0.0,
+        "standRightRest": 0.0,
+        "standLeft": 0.0,
+        "standLeftRest": 0.0,
+        "partial": 0.0,
+        "partialRest": 0.0
+      },
+      "accepted_kneeling_idle_preserved": true
+    }
+  },
+  "heading_measurement_scope": "Reconstructed from actual native yaw/animation clocks and the exact loaded KF hip line; not a native mesh readback",
+  "asset_checks": "monotonic 180-degree body turn, all compensation bins retain pose phase, visible-foot surface on both raw Robert bodies",
+  "models": "source-turn lifecycle including view/action/cell/ground/pause and public-hook veto; prior crouch, sprint, directional, jump, ramp, backward-run/readiness gates",
+  "pending": [
+    "User feel, slopes and normal terrain",
+    "Current-save replay",
+    "Walk-turn travel/entry-foot feel under manual direction changes"
+  ],
+  "initial_failures": [
+    "Copied test app lost its external framework/plugin symlinks; restored read-only links in private fixture",
+    "First source idle blend could reverse through 360 degrees; factored yaw onto one root, then reran both bodies",
+    "30Hz floor fitting dipped between keys; support curve now sampled at240Hz, then reran both bodies"
+  ]
+}

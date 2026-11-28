@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-19",
+  "status": "IMPLEMENTED; content, bounded removal and native visual review TESTED",
+  "removedRefs": [
+    "0x3501",
+    "0x3502",
+    "0x3503",
+    "0x3504",
+    "0x3570",
+    "0x3571",
+    "0x3572",
+    "0x3573",
+    "0x3575",
+    "0x3576",
+    "0x3577",
+    "0x3578"
+  ],
+  "removed": {
+    "desks": 2,
+    "chairs": 2,
+    "inkwells": 2,
+    "quills": 2,
+    "decorativeBooks": 4
+  },
+  "allRetainedReferencesByteIdentical": true,
+  "otherCellsArchitectureNPCsStockUnchanged": true,
+  "remainingChair": "0x3574, at Marayn's existing table",
+  "RUOverridesUnchanged": true,
+  "sha256": {
+    "Requiem_Cities.omwaddon": "1ada3742b015436b991b14d015d0c8d9f770762716989c7db514bb6cc33282fd",
+    "Requiem_Cities_RU.omwaddon": "20d79fdcc0b3e2df8b9016719247cfb7708eac2a3145a3b68aa448960be1bd87"
+  },
+  "untested": [
+    "ordinary walking/circulation",
+    "actual remaining chair and bench use",
+    "full-profile save/load"
+  ],
+  "broaderSuite": "Previous five Eight Plates tapestry XSCL/source differences remain; not rerun for deletion-only change",
+  "nativeViews": "Two private-camera views of the cleared entrance; one overview saved",
+  "photoSha256": "1c3a206e75f7f71309100572b86e9fec87656cf1b3e810fed47dd053c678c433",
+  "installedMatchesReviewedStage": true
+}

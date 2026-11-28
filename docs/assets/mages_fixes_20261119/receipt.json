@@ -1,0 +1,209 @@
+{
+  "status": "PASS",
+  "changed_refs": {
+    "0xdebd": [
+      "DATA"
+    ],
+    "0xdebe": [
+      "DATA"
+    ],
+    "0xde80": [
+      "DATA"
+    ],
+    "0x51116": [
+      "DATA"
+    ],
+    "0x51115": [
+      "DATA"
+    ],
+    "0xb17": [
+      "DATA"
+    ],
+    "0xb28": [
+      "DATA"
+    ],
+    "0xb3a": [
+      "DATA",
+      "NAME",
+      "XSCL"
+    ],
+    "0xb45": [
+      "DATA"
+    ],
+    "0xb4f": [
+      "DATA"
+    ],
+    "0xb64": [
+      "DATA"
+    ],
+    "0xb6e": [
+      "DATA"
+    ],
+    "0x3540": [
+      "DATA"
+    ]
+  },
+  "new_or_deleted_refs": 0,
+  "outside_mages_records": "identical",
+  "all_original_owners_locks_scripts_stock": "identical",
+  "Sharn_quest_chest_and_report_offsets": "unchanged",
+  "RU_records": "identical except TES3 master-size header",
+  "native_player_before": "FAIL at original y=-240; reproduction",
+  "native_player_after": "PASS sit/rise/grounded at y=-220",
+  "native_beast_after": "PASS sit/rise/grounded in focused fresh-run at y=-220",
+  "first_combined_beast_attempt": "claim refused after previous player case; isolated rerun passed without gameplay change",
+  "whole_guild_routes": "DEFERRED; no exhaustive walking",
+  "date": "2026-11-19",
+  "goal": "Correct screenshots239–242: shelves, remaining hanging, usable chair, stock chests and native tapestry mounting",
+  "geometry": {
+    "mages": {
+      "live_refs": 462,
+      "furniture": 69,
+      "door_samples": 124,
+      "new_prop_contacts": 1199
+    },
+    "fighters": {
+      "live_refs": 291,
+      "furniture": 66,
+      "door_samples": 62,
+      "new_prop_contacts": 298
+    },
+    "lucky": {
+      "live_refs": 309,
+      "furniture": 48,
+      "door_samples": 155,
+      "new_prop_contacts": 2221
+    }
+  },
+  "mounts": [
+    {
+      "ref": "0xb17",
+      "pose": [
+        -608.2467664288476,
+        -256.6146945304775,
+        223.5649324016
+      ],
+      "yaw": 90,
+      "scale": 0.47,
+      "anchor_z": 230.16,
+      "timber_embed": 2
+    },
+    {
+      "ref": "0xb28",
+      "pose": [
+        -1.1247596916342564,
+        101.54400943415709,
+        -37.907570499200006
+      ],
+      "yaw": 180,
+      "scale": 0.86,
+      "anchor_z": -25.840000000000003,
+      "timber_embed": 2
+    },
+    {
+      "ref": "0xb3a",
+      "pose": [
+        -610.6914508921202,
+        -512.8501094280177,
+        -290.960838168
+      ],
+      "yaw": 90,
+      "scale": 0.65,
+      "anchor_z": -281.84000000000003,
+      "timber_embed": 2
+    },
+    {
+      "ref": "0xb45",
+      "pose": [
+        356.18574047806317,
+        -255.0060255319906,
+        -292.5043646272
+      ],
+      "yaw": 270,
+      "scale": 0.76,
+      "anchor_z": -281.84000000000003,
+      "timber_embed": 2
+    },
+    {
+      "ref": "0xb4f",
+      "pose": [
+        255.04526211315294,
+        99.77807367412225,
+        219.9165971344
+      ],
+      "yaw": 180,
+      "scale": 0.73,
+      "anchor_z": 230.16,
+      "timber_embed": 2
+    },
+    {
+      "ref": "0xb64",
+      "pose": [
+        -255.0583398063318,
+        -611.6424356072766,
+        476.0569177216
+      ],
+      "yaw": 0,
+      "scale": 0.72,
+      "anchor_z": 486.15999999999997,
+      "timber_embed": 2
+    },
+    {
+      "ref": "0xb6e",
+      "pose": [
+        357.27235037515663,
+        -254.90139666113555,
+        474.3730706752
+      ],
+      "yaw": 270,
+      "scale": 0.84,
+      "anchor_z": 486.15999999999997,
+      "timber_embed": 2
+    }
+  ],
+  "native_screenshots": {
+    "laboratory": "laboratory.jpg",
+    "shelves-and-chests": "shelves-and-chests.jpg",
+    "laboratory-tapestry": "laboratory-tapestry.jpg",
+    "dormitory": "dormitory.jpg",
+    "reception": "reception.jpg",
+    "dining": "dining.jpg",
+    "workshop": "workshop.jpg",
+    "library": "library.jpg",
+    "ranis": "ranis.jpg",
+    "native-upper": "native-upper.jpg"
+  },
+  "baseline_user_screenshots": [
+    {
+      "file": "/Users/aleksey/Library/Application Support/openmw/screenshots/screenshot239.png",
+      "sha256": "92a194ed033afcc1ceba3f1912b6f20d11c363238ddeeb2f48b354044d7bc75f"
+    },
+    {
+      "file": "/Users/aleksey/Library/Application Support/openmw/screenshots/screenshot240.png",
+      "sha256": "fe24fedf1e095630020f55a30b20bffbdc4b48f9ad09247a30235941683416b2"
+    },
+    {
+      "file": "/Users/aleksey/Library/Application Support/openmw/screenshots/screenshot241.png",
+      "sha256": "59249eedc3d10d98e6d11f564ae7d1adb4ee28e0562fae115a23629076711cdd"
+    },
+    {
+      "file": "/Users/aleksey/Library/Application Support/openmw/screenshots/screenshot242.png",
+      "sha256": "7f7ab0253124f7647acf363dbf6cc4bc673c5329730b31aa32a1d1da5af57f94"
+    }
+  ],
+  "tests": {
+    "status": "TESTED focused geometry, source/content/RU/EN, actual PLAYER and isolated beast sit/rise; nine final native views",
+    "old_shelf_intersection": "reproduced; corrected pair clear",
+    "mounts": "seven cloth/architecture/furniture/centre/loop-backing checks PASS; rope tips aligned with original sloping timber style",
+    "native_reference": "native-upper.jpg; two other initial cameras were above the original ceiling and are excluded",
+    "limits": "ordinary PLAYER cycle and beast cycle isolated; first combined sequential fixture refused beast claim, cause unverified; full traffic/repeated contention/user-profile save-load UNTESTED"
+  },
+  "balance_config": "unchanged",
+  "migration": "none",
+  "commit": "not created",
+  "installed_addons": {
+    "Requiem_Cities.omwaddon": "70bc87f03fb17939e8db3650616a99024e7471e70873ec2110a26502805216b9",
+    "Requiem_Cities_RU.omwaddon": "a1cb992978a8f585f484f8b3a9c8f67bcd43bececdca66e0a4eaaddb8b68072c"
+  },
+  "installation": "IMPLEMENTED / installed; reviewed stage and installed addons byte-identical"
+}

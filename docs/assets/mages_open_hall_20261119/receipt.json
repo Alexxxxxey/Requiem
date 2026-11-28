@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-19",
+  "commit": "No commit created; base 3c597cd",
+  "status": "Door removal IMPLEMENTED; focused content/source/geometry and native views TESTED; open stair assets INSPECTED ONLY",
+  "removedDoor": "0x55f",
+  "retainedJamb": "0x55e",
+  "allRetainedRefsAndOutsideCellRecordsUnchanged": true,
+  "installedStairsUnchanged": [
+    "0x540",
+    "0x541",
+    "0x542"
+  ],
+  "nativeViews": 9,
+  "stairAssetsInspected": 19,
+  "relevantCandidates": [
+    {
+      "id": "T_De_SetHla_I_Stairs_L_01",
+      "meaning": "open flight plus upper landing/opening frame; no upper room enclosure",
+      "bounds": [
+        [
+          -128,
+          -128,
+          -251
+        ],
+        [
+          128,
+          128,
+          7
+        ]
+      ],
+      "status": "candidate, not integrated"
+    },
+    {
+      "id": "T_De_SetHla_I_Stairs_L_02",
+      "meaning": "freestanding flight with raised edges and no upper landing frame",
+      "bounds": [
+        [
+          -128,
+          -128,
+          -251
+        ],
+        [
+          128,
+          118.3,
+          23.1
+        ]
+      ],
+      "status": "candidate, not integrated"
+    }
+  ],
+  "candidateLimits": "Shared footprint does not certify a drop-in replacement; L01 upper-frame/landing heights differ from the current hall block at sampled positions. Full floor opening, ceiling, walls, supports and entire four-level stair-chain acceptance needed before replacement.",
+  "externalDependenciesModified": false,
+  "untested": [
+    "ordinary collision-enabled walking through retained arch",
+    "actual stair-candidate assembly/ports/collision in guild",
+    "complete changed stair-chain acceptance (no installed stairs changed)",
+    "full-profile save/load and NPC traffic"
+  ],
+  "sha256": {
+    "Requiem_Cities.omwaddon": "797b0e4d3f5a41d789635140a2ff14a952b44d14952cbcea4c9ee84d89c6272b",
+    "Requiem_Cities_RU.omwaddon": "5f71d936d58c7489889e9bf89fda2d4c118adeea064336af20d7af4eb7326ce4"
+  },
+  "photoSha256": {
+    "current-hall-stairs-back.jpg": "38abf0f622405ec4acdd5c15a34b8e5c59902242b80f149a448d8c72ba920040",
+    "TD-open-L01-front.jpg": "cb31df379bd598349232d1e3ff372c72fac0dded99ae731198ffe33e19c4acf2",
+    "open-door-from-hall.jpg": "df27c1409dcdb2775267eab1456cb7ea8361488c9bddcde2b22766d9f0aede7d",
+    "TD-open-L01-back.jpg": "2ceda4684df18bbd6b78d995e3f06b7333bc60161e9c25a9ffaa5a173c4d589f",
+    "open-door-from-entry.jpg": "78883ab47066622448989e6c2c2fa0d5cc7da9f6079f9156be505eb70a0d5f21",
+    "native-room-stairs.jpg": "a1fc31d6deff561e126c08cb2dcd3fb374f1130b4c870520c75fffde5369bea4",
+    "TD-open-L02-front.jpg": "44b934fd542456c0090425c842334ed13883c4ef19402567bcb5c7fe27b0d25b",
+    "current-hall-stairs-front.jpg": "bda9c1d57ca534e2d9f4887a296898bd990141b49134efe7df4de31259775d53",
+    "TD-open-L02-back.jpg": "60f454bf8a0e0176168c1987ba8db5c3bc9ca488264a0d20a10faaff3a9de31c"
+  },
+  "installedMatchesReviewedStage": true
+}

@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-20",
+  "status": "IMPLEMENTED / INSTALLED; TESTED source and static scope; UNTESTED native quest",
+  "goal": "Place the original Ajira reports in retrievable hiding places and match NPC clues to the dining-room choice",
+  "design": {
+    "flowers": "under common wardrobe, exposed east end",
+    "mushrooms": "dining crockery rack bottom shelf, behind folded linen",
+    "nativeNPCClues": [
+      "1356145981950525701",
+      "26897324471604913765"
+    ],
+    "socialSuccessReplies": 6,
+    "baseLanguage": "native Morrowind topic language",
+    "ruTranslation": "forced Russian",
+    "ordinaryAndAllSocialSuccessRepliesUpdated": true
+  },
+  "changes": {
+    "poseOnlyReferences": 5,
+    "addedReferences": 0,
+    "removedReferences": 0,
+    "addedBaseRecords": 0,
+    "dialogueRecordsPerAddon": {
+      "DIAL": 1,
+      "INFO": 8
+    },
+    "dialogueChanges": "NAME only; all links, filters, conditions, result scripts exact",
+    "headerChanges": "record count +9; RU also EN master filesize",
+    "sourceReportsUnique": true
+  },
+  "validation": {
+    "contentRUEN": "PASS",
+    "refitSourceAndGeometry": "PASS all three existing interiors",
+    "scrollSupportAndConcealment": "PASS",
+    "normalReachStaticSightlines": "PASS within125 units; not native pickup",
+    "loosePropClearance": "PASS both reports and three cloths against live MISC/BOOK/ALCH/LIGH",
+    "oldLaboratoryAndRaisedWardrobeControls": "PASS reject",
+    "missingSuccessAndChangedResultControls": "PASS reject",
+    "activeInstalledWinningClues": "PASS all8 Russian replies",
+    "nativeReportScriptContract": "Original ajiraReports: disable before quest; enable when MG_StolenReport >0; unchanged",
+    "outsideRecordsAndQuestMetadata": "exact"
+  },
+  "installation": {
+    "Requiem_Cities.omwaddon": {
+      "stage": "e8f2b68974402c504cd6999bf9805759ab86100367314baf56bd3945e8125266",
+      "installed": "e8f2b68974402c504cd6999bf9805759ab86100367314baf56bd3945e8125266",
+      "match": true
+    },
+    "Requiem_Cities_RU.omwaddon": {
+      "stage": "8662a4f3592bf6ae6dea89231b556bf693ed1fc6fbc666180ee40952556b7dba",
+      "installed": "8662a4f3592bf6ae6dea89231b556bf693ed1fc6fbc666180ee40952556b7dba",
+      "match": true
+    },
+    "Requiem_Cities_RU.cel": {
+      "stage": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+      "installed": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de",
+      "match": true
+    }
+  },
+  "baselineHashes": {
+    "Requiem_Cities.omwaddon": "72342bd4df51d69cb5055ebcc69c4e5c64ecff294f6dde8b864bdf5b636200db",
+    "Requiem_Cities.omwscripts": "4d8ef76d00819a54dbd92b88f8f8da402127f2d8af1c61aa2617ae9332e7ce23",
+    "test_requiem_cities.py": "4bdd5a757dafc467da0f458e7dbdf418be5289981895feb49606c9274b9ac207",
+    "requiem_cities_mages_guild.py": "c81e1326758d915d12ad530233f0ed527d6de12105c02bf26b41cd3218d87ecf",
+    "Requiem_Cities_RU.omwaddon": "a5e050488f07a6b8114f525778b23c8981c5f98a3db8bc073018cabcf65cc12a",
+    "test_cities_interior_refit.py": "fb48cb86604cc7db40efbc2b96c049f638ccbd7da63fc14e62423e6e193ccbca",
+    "requiem_cities_interiors.json": "40aebd6f7c029f3363269e4458d1c20f5044f6085b0babd0cc4af9b4d9cea073",
+    "Requiem_Cities_RU.cel": "ccba8dca946a47ae8e1a1db6a8633e45d5953595a030672fcd4379b9820047de"
+  },
+  "limits": [
+    "Native pre-quest hiding, quest-start visibility, appearance and ordinary pickup remain UNTESTED",
+    "Native Ajira hand-in, rewards, save/load and English UI remain UNTESTED",
+    "Native window control unavailable",
+    "Earlier Galbedir travel, furniture use and traffic acceptance remain pending"
+  ],
+  "runtimeAndBalance": "unchanged",
+  "dependencies": "Read-only; main Requiem addons not edited by this task",
+  "saveCompatibility": "No schema or legacy migration changes",
+  "commit": "No commit created",
+  "evidence": [
+    "scope.json",
+    "delta.json",
+    "static.json",
+    "dialogue.json",
+    "negative-controls.json",
+    "poses.json",
+    "translations.json"
+  ]
+}

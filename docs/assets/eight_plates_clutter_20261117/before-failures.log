@@ -1,0 +1,35 @@
+Door poses: 305 intersections: 0
+Table settings: 71 outline/margin samples: 13208
+Tapestries: 7 cloth backing samples: 258
+Failure classes: {'tabletop contact': 13, 'table edge clearance': 23, 'tableware intersection': 4, 'tapestry cloth/architecture': 6, 'tapestry cloth/furniture': 2, 'tapestry off wall-bay centre': 7, 'tapestry lacks wall backing': 2}
+FAIL ('tabletop contact', '0xdcba', -196.4655868843938)
+FAIL ('tabletop contact', '0xdcc2', -196.2237705086236)
+FAIL ('tabletop contact', '0xdce7', -196.15896486703338)
+FAIL ('table edge clearance', '0x2128', 20)
+FAIL ('tableware intersection', '0xdcba', '0x2128')
+FAIL ('tableware intersection', '0x2128', '0x2136')
+FAIL ('table edge clearance', '0xdd41', 76)
+FAIL ('table edge clearance', '0xdd43', 92)
+FAIL ('tabletop contact', '0xdd43', None)
+FAIL ('table edge clearance', '0xdd48', 100)
+FAIL ('tabletop contact', '0xdd48', None)
+FAIL ('table edge clearance', '0xdd4d', 40)
+FAIL ('table edge clearance', '0x4f78e', 17)
+FAIL ('table edge clearance', '0xdd53', 32)
+FAIL ('table edge clearance', '0x2010', 2)
+FAIL ('tabletop contact', '0x2137', -202.78161898910787)
+FAIL ('table edge clearance', '0x2180', 22)
+FAIL ('table edge clearance', '0x2181', 12)
+FAIL ('table edge clearance', '0x2182', 12)
+FAIL ('table edge clearance', '0x2183', 87)
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_requiem_cities_placements.py", line 367, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_requiem_cities_placements.py", line 365, in main
+    with tempfile.TemporaryDirectory(prefix='requiem-placements-') as cache:audit(Scene(args.config,args.plugin,Path(cache)))
+                                                                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_requiem_cities_placements.py", line 357, in audit
+    assert not failures,f'{len(failures)} placement failures'
+           ^^^^^^^^^^^^
+AssertionError: 57 placement failures
