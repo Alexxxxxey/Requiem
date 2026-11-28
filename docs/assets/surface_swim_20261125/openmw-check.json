@@ -1,0 +1,90 @@
+{
+  "engine": "OpenMW 0.51, isolated profile with Robert bodies, native Swim upward correction and smooth transitions enabled",
+  "method": "At level pitch sample a stock mouth-seam vertex on the current surface animation clock, scale by race height and weight, and add the live player root relative to cell water. Count a rendering-ray match when the face intersects a horizontal ray within 3 world units of the reference vertex. Report all settled landmark samples, including ray misses. Drop the first 0.4 s after each body/arm-group change or pitch transition.",
+  "units": "OpenMW world units",
+  "actors": {
+    "male": {
+      "head": "b_n_dark elf_m_head_01",
+      "mouthMinByStroke": {
+        "runback": 12.52,
+        "runforward": 12.37,
+        "runleft": 12.52,
+        "runright": 12.67,
+        "walkback": 12.56,
+        "walkforward": 12.34,
+        "walkleft": 12.56,
+        "walkright": 12.6
+      },
+      "settledSamples": 179,
+      "rayMatches": 175,
+      "forwardDiveDepthChange": {
+        "fast_38degrees": 88.14,
+        "ordinary_16degrees": 9.22
+      }
+    },
+    "female": {
+      "head": "b_n_dark elf_f_head_08",
+      "mouthMinByStroke": {
+        "runback": 12.29,
+        "runforward": 12.14,
+        "runleft": 12.29,
+        "runright": 12.45,
+        "walkback": 12.34,
+        "walkforward": 12.1,
+        "walkleft": 12.34,
+        "walkright": 12.37
+      },
+      "settledSamples": 184,
+      "rayMatches": 180,
+      "forwardDiveDepthChange": {
+        "fast_38degrees": 83.69,
+        "ordinary_16degrees": 9.35
+      }
+    },
+    "argonian": {
+      "head": "b_n_argonian_m_head_03",
+      "mouthMinByStroke": {
+        "runback": 12.49,
+        "runforward": 12.29,
+        "runleft": 12.47,
+        "runright": 12.47,
+        "walkback": 12.5,
+        "walkforward": 12.44,
+        "walkleft": 12.48,
+        "walkright": 12.46
+      },
+      "settledSamples": 176,
+      "rayMatches": 170,
+      "forwardDiveDepthChange": {
+        "fast_38degrees": 84.73,
+        "ordinary_16degrees": 8.54
+      }
+    },
+    "khajiit": {
+      "head": "b_n_khajiit_f_head_01",
+      "mouthMinByStroke": {
+        "runback": 11.55,
+        "runforward": 11.41,
+        "runleft": 11.54,
+        "runright": 11.54,
+        "walkback": 11.56,
+        "walkforward": 11.42,
+        "walkleft": 11.54,
+        "walkright": 11.52
+      },
+      "settledSamples": 178,
+      "rayMatches": 177,
+      "forwardDiveDepthChange": {
+        "fast_38degrees": 83.72,
+        "ordinary_16degrees": 8.48
+      }
+    }
+  },
+  "verifiedTransitions": [
+    "native floating idle",
+    "resurface after a forward dive",
+    "first person and return to third person",
+    "swim out onto an inclined bank",
+    "exterior ocean surface and forward dive"
+  ]
+}

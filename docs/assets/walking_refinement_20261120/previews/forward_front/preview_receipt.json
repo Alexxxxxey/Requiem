@@ -1,0 +1,54 @@
+{
+  "scope": "OFFLINE KF preview; original Robert bind/weights; not native OpenMW footage",
+  "body_reference": "docs/assets/run_baseline_robert_20261119/male_body.json",
+  "body_reference_sha256": "aacaa02452dd781f262297fd3aae0a0f56def4a50074923447fa4da6c7990497",
+  "clips": [
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/walking_refinement_20261120/before_forward.kf",
+      "sha256": "2e3f5fe56425b542aeb18dd5a592b7f0269c3e68bf6bcd9e46ac2505028181aa",
+      "loop_seconds": 0.9666666388511658,
+      "sampled_phases": 48,
+      "label": "Before: raised shoulders",
+      "min_leg_x_separating_gap_units": -6.531310258557825
+    },
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/mixamo_walking_20261120/walkforward.kf",
+      "sha256": "26269239cceb43e8c633c073ae7eee6d23645c196a4dace7a2ec889901f069b3",
+      "loop_seconds": 0.9666666388511658,
+      "sampled_phases": 48,
+      "label": "Walking: relaxed shoulders",
+      "min_leg_x_separating_gap_units": -6.531310258557825
+    }
+  ],
+  "view": "front",
+  "non_cyclic": false,
+  "timing": "normalized loop phase",
+  "preview_seconds": null,
+  "comparison_spacing_m": 0.96,
+  "study_scene": {
+    "name": "Run foot support at Z0; offline reference",
+    "boxes": [
+      {
+        "name": "Visible support plane",
+        "center": [
+          0,
+          0,
+          -0.01
+        ],
+        "size": [
+          1.4,
+          2.4,
+          0.02
+        ],
+        "color": [
+          0.26,
+          0.29,
+          0.33,
+          1
+        ]
+      }
+    ]
+  },
+  "gif_frames": 48,
+  "gif_cycle_ms": 970
+}

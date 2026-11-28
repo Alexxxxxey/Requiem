@@ -1,0 +1,54 @@
+{
+  "scope": "OFFLINE KF preview; original Robert bind/weights; not native OpenMW footage",
+  "body_reference": "docs/assets/run_baseline_robert_20261119/male_body.json",
+  "body_reference_sha256": "aacaa02452dd781f262297fd3aae0a0f56def4a50074923447fa4da6c7990497",
+  "clips": [
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/run_shoulders_20261119/relaxed_v1/before_sprint.kf",
+      "sha256": "210b6526f4f33a7cc7930c93e5efd673962b064cb62b7a5085e23dbade59268b",
+      "loop_seconds": 0.5333333611488342,
+      "sampled_phases": 48,
+      "label": "Before",
+      "min_leg_x_separating_gap_units": -15.644856224585729
+    },
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/run_shoulders_20261119/relaxed_v1/sprint.kf",
+      "sha256": "62c3f583dda76be6a77cb0d06c678d161f1b0e866586807b8cc41517e2aff796",
+      "loop_seconds": 0.5333333611488342,
+      "sampled_phases": 48,
+      "label": "Relaxed",
+      "min_leg_x_separating_gap_units": -15.644856224585729
+    }
+  ],
+  "view": "front",
+  "non_cyclic": false,
+  "timing": "normalized loop phase",
+  "preview_seconds": null,
+  "comparison_spacing_m": 0.96,
+  "study_scene": {
+    "name": "Run foot support at Z0; offline reference",
+    "boxes": [
+      {
+        "name": "Visible support plane",
+        "center": [
+          0,
+          0,
+          -0.01
+        ],
+        "size": [
+          1.4,
+          2.4,
+          0.02
+        ],
+        "color": [
+          0.26,
+          0.29,
+          0.33,
+          1
+        ]
+      }
+    ]
+  },
+  "gif_frames": 48,
+  "gif_cycle_ms": 530
+}

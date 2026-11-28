@@ -1,0 +1,263 @@
+{
+  "date": "2026-11-16",
+  "cell": "Balmora, Council Club",
+  "status": "IMPLEMENTED; focused data/geometry/native two-rig sit-rise and visual checks TESTED; full runtime refill/player/save-load UNTESTED",
+  "plugins": {
+    "Requiem_Cities.omwaddon": "cb1165e0ea1af509b915b6d80548854af372b1e472bd5cf682fb6157e8513e0f",
+    "Requiem_Cities_RU.omwaddon": "c31c4f96df38b64a0df67a5b4793d8ea1f880b24b9adb1206702aca50010558b"
+  },
+  "placements": [
+    {
+      "ref": "0x3210",
+      "group": "seat",
+      "placement": [
+        "furn_de_p_chair_01",
+        207,
+        415,
+        -213.4447785,
+        270
+      ],
+      "support": "0xdf26",
+      "nativeScale": 1
+    },
+    {
+      "ref": "0x3211",
+      "group": "seat",
+      "placement": [
+        "furn_de_p_chair_01",
+        207,
+        485,
+        -213.4447785,
+        270
+      ],
+      "support": "0xdf26",
+      "nativeScale": 1
+    },
+    {
+      "ref": "0x3212",
+      "group": "seat",
+      "placement": [
+        "furn_de_p_chair_01",
+        393,
+        415,
+        -213.4447785,
+        90
+      ],
+      "support": "0xdf26",
+      "nativeScale": 1
+    },
+    {
+      "ref": "0x3213",
+      "group": "seat",
+      "placement": [
+        "furn_de_p_chair_01",
+        393,
+        485,
+        -213.4447785,
+        90
+      ],
+      "support": "0xdf26",
+      "nativeScale": 1
+    },
+    {
+      "ref": "0x3214",
+      "group": "water",
+      "placement": [
+        "furn_de_kegstand",
+        550,
+        -18,
+        -188.0644226,
+        180
+      ],
+      "support": "native floor",
+      "nativeScale": 1
+    }
+  ],
+  "removedSourceRefs": [
+    "0xdecd",
+    "0xdee2",
+    "0x5c458",
+    "0x5c459"
+  ],
+  "tableGroup": {
+    "refs": [
+      "0xdeca",
+      "0xded1",
+      "0xded2",
+      "0xded3",
+      "0xded4",
+      "0xded5",
+      "0xded6",
+      "0xded7",
+      "0xded8",
+      "0xded9",
+      "0xdeda",
+      "0xdedb",
+      "0xdedc",
+      "0x5c45a"
+    ],
+    "sourceXY": [
+      283.81988525390625,
+      508.1217956542969
+    ],
+    "targetXY": [
+      300,
+      430
+    ],
+    "clockwiseDegrees": 90,
+    "liftToRug": 0.23246383666992188,
+    "metadata": "preserved except DATA"
+  },
+  "rug": {
+    "ref": "0xdf26",
+    "targetXY": [
+      300,
+      430
+    ],
+    "clockwiseDegrees": 90,
+    "contactTop": -250.76753616333008
+  },
+  "chairSelection": {
+    "sharedModule": "scripts/Requiem/chair_motion.lua",
+    "chairTableReach": [
+      16,
+      30,
+      43,
+      56
+    ],
+    "tableChairs": "nearer supported flank, then opposite; no blocked-table frontal fallback",
+    "openChairsAndStools": "retain normal selection",
+    "benchDetector": "unchanged"
+  },
+  "native": {
+    "engine": "OpenMW 0.51.0",
+    "profile": "isolated, no normal saves/settings changed",
+    "probes": [
+      "brara morvayn (ordinary)",
+      "huleeya (beast)"
+    ],
+    "actualSitRise": [
+      {
+        "ref": "0x3210",
+        "probe": 1,
+        "result": "PASS",
+        "groundedStanding": "(194.1941375732421875, 342.739105224609375, -250)"
+      },
+      {
+        "ref": "0x3210",
+        "probe": 2,
+        "result": "PASS",
+        "groundedStanding": "(192.82861328125, 349.3258056640625, -250)"
+      },
+      {
+        "ref": "0x3211",
+        "probe": 1,
+        "result": "PASS",
+        "groundedStanding": "(194, 549, -250.0000152587890625)"
+      },
+      {
+        "ref": "0x3211",
+        "probe": 2,
+        "result": "PASS",
+        "groundedStanding": "(193.4600067138671875, 550.67742919921875, -250.0000152587890625)"
+      },
+      {
+        "ref": "0x3212",
+        "probe": 1,
+        "result": "PASS",
+        "groundedStanding": "(406, 351, -250)"
+      },
+      {
+        "ref": "0x3212",
+        "probe": 2,
+        "result": "PASS",
+        "groundedStanding": "(406.53997802734375, 349.4188232421875, -250)"
+      },
+      {
+        "ref": "0x3213",
+        "probe": 1,
+        "result": "PASS",
+        "groundedStanding": "(406, 549, -250)"
+      },
+      {
+        "ref": "0x3213",
+        "probe": 2,
+        "result": "PASS",
+        "groundedStanding": "(406.53997802734375, 551.19384765625, -250)"
+      }
+    ],
+    "observedClips": [
+      {
+        "job": 1,
+        "probe": 1,
+        "group": "requiemchairright35"
+      },
+      {
+        "job": 1,
+        "probe": 2,
+        "group": "requiemchairright35"
+      },
+      {
+        "job": 2,
+        "probe": 1,
+        "group": "requiemchairleft35"
+      },
+      {
+        "job": 2,
+        "probe": 2,
+        "group": "requiemchairleft35"
+      },
+      {
+        "job": 3,
+        "probe": 1,
+        "group": "requiemchairleft35"
+      },
+      {
+        "job": 3,
+        "probe": 2,
+        "group": "requiemchairleft35"
+      },
+      {
+        "job": 4,
+        "probe": 1,
+        "group": "requiemchairright35"
+      },
+      {
+        "job": 4,
+        "probe": 2,
+        "group": "requiemchairright35"
+      }
+    ],
+    "admission": "four approach seeds per chair and rig, all32 accepted in dining side mode",
+    "logSha256": "190bbe3dda21ee1bb84ee0d49d3c07afc38ffc744f40960b6d21799ee22e0f24"
+  },
+  "water": {
+    "base": "furn_de_kegstand",
+    "existingEightPlatesRef": "Morrowind.esm 0xdd22",
+    "provider": "unmodified installed Sun Dusk p_liquids.lua, G_worldInteractions.well",
+    "providerSha256": "bf0cace6a69caba2d60e7930c7198b8c9b2db40c2d0405e94aa8db6038af0fbd",
+    "sourceModelTest": "PASS: recognition, native Activate dispatch, repeat/reset, refill toggle and clean/suspicious-water settings",
+    "inGameBottleRefill": "UNTESTED",
+    "newScriptOrDependency": "none"
+  },
+  "checks": {
+    "unrelatedGeneratedRecords": "unchanged",
+    "sourceQuestNPCsRUEN": "PASS",
+    "visibleFixturesSupportAndClearance": "PASS,21 fixtures",
+    "standingTargets": 16,
+    "nativeFloorTargets": 14,
+    "positiveDoorPoses": 31,
+    "lua": "2 syntax,5 focused models PASS",
+    "nativeParsingBothAddons": "PASS"
+  },
+  "images": [
+    "balmora_council_club_seating.jpg",
+    "balmora_council_club_water.jpg"
+  ],
+  "pending": [
+    "full player activation/entry/rise and current save/load for this layout",
+    "full-profile bottle refill",
+    "all body/outfit/replacer combinations and simultaneous traffic",
+    "previous full staircase/door acceptance; unchanged by this task"
+  ]
+}

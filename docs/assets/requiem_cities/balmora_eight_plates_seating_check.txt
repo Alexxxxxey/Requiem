@@ -1,0 +1,102 @@
+OpenMW Eight Plates seating acceptance · 2026-11-15
+26 placed seats, standard Brara Morvayn and beast Huleeya rigs.
+Four admission approaches per seat; unchanged RequiemChair sit/rise owner.
+Last result retained after placement corrections; repeated seats were rechecked.
+
+Morrowind.esm 0xdca7 standard: PASS
+Morrowind.esm 0xdca7 beast: PASS
+Morrowind.esm 0xdca9 standard: PASS
+Morrowind.esm 0xdca9 beast: PASS
+Morrowind.esm 0xdcaa standard: PASS
+Morrowind.esm 0xdcaa beast: PASS
+Morrowind.esm 0xdcae standard: PASS
+Morrowind.esm 0xdcae beast: PASS
+Morrowind.esm 0xdcaf standard: PASS
+Morrowind.esm 0xdcaf beast: PASS
+Morrowind.esm 0xdcb0 standard: PASS
+Morrowind.esm 0xdcb0 beast: PASS
+Morrowind.esm 0xdcb1 standard: PASS
+Morrowind.esm 0xdcb1 beast: PASS
+Morrowind.esm 0xdcb2 standard: PASS
+Morrowind.esm 0xdcb2 beast: PASS
+Morrowind.esm 0xdcb3 standard: PASS
+Morrowind.esm 0xdcb3 beast: PASS
+Morrowind.esm 0xdcb4 standard: PASS
+Morrowind.esm 0xdcb4 beast: PASS
+Morrowind.esm 0xdcb5 standard: PASS
+Morrowind.esm 0xdcb5 beast: PASS
+Morrowind.esm 0xdcf8 standard: PASS
+Morrowind.esm 0xdcf8 beast: PASS
+Morrowind.esm 0xdcfa standard: PASS
+Morrowind.esm 0xdcfa beast: PASS
+Morrowind.esm 0xdcfc standard: PASS
+Morrowind.esm 0xdcfc beast: PASS
+Morrowind.esm 0xdcfd standard: PASS
+Morrowind.esm 0xdcfd beast: PASS
+Morrowind.esm 0xdcfe standard: PASS
+Morrowind.esm 0xdcfe beast: PASS
+Morrowind.esm 0xdcff standard: PASS
+Morrowind.esm 0xdcff beast: PASS
+Morrowind.esm 0xdd5a standard: PASS
+Morrowind.esm 0xdd5a beast: PASS
+Morrowind.esm 0xdd62 standard: PASS
+Morrowind.esm 0xdd62 beast: PASS
+Requiem_Cities.omwaddon 0x2015 standard: PASS
+Requiem_Cities.omwaddon 0x2015 beast: PASS
+Requiem_Cities.omwaddon 0x2016 standard: PASS
+Requiem_Cities.omwaddon 0x2016 beast: PASS
+Requiem_Cities.omwaddon 0x2018 standard: PASS
+Requiem_Cities.omwaddon 0x2018 beast: PASS
+Requiem_Cities.omwaddon 0x2019 standard: PASS
+Requiem_Cities.omwaddon 0x2019 beast: PASS
+Requiem_Cities.omwaddon 0x2024 standard: PASS
+Requiem_Cities.omwaddon 0x2024 beast: PASS
+Requiem_Cities.omwaddon 0x2046 standard: PASS
+Requiem_Cities.omwaddon 0x2046 beast: PASS
+Requiem_Cities.omwaddon 0x212b standard: PASS
+Requiem_Cities.omwaddon 0x212b beast: PASS
+
+Native Dulnea Travel, revised final route:
+[11:40:55.695 I] L0x101080f[scripts/tavern_audit/walk.lua]:	TAVERN_WALK_STEP	1	(-266.059814453125, 1223.759765625, -262)
+[11:40:57.155 I] L0x101080f[scripts/tavern_audit/walk.lua]:	TAVERN_WALK_STEP	2	(-290.362152099609375, 1033.635498046875, -262.000091552734375)
+[11:40:58.975 I] L0x101080f[scripts/tavern_audit/walk.lua]:	TAVERN_WALK_STEP	3	(-23.886249542236328125, 1011.82000732421875, -262)
+[11:41:05.502 I] L0x101080f[scripts/tavern_audit/walk.lua]:	TAVERN_WALK_STEP	4	(-266.338226318359375, 1007.2957763671875, -262)
+[11:41:06.819 I] L0x101080f[scripts/tavern_audit/walk.lua]:	TAVERN_WALK_STEP	5	(-289.08544921875, 1200.561279296875, -262)
+[11:41:08.832 I] L0x101080f[scripts/tavern_audit/walk.lua]:	TAVERN_WALK_STEP	6	(6.60549259185791015625, 1225.5587158203125, -262)
+[11:41:08.832 I] L0x101080f[scripts/tavern_audit/walk.lua]:	TAVERN_WALK_PASS
+
+
+2026-11-15 follow-up: screenshot208 orientation defect supersedes the earlier dcb4 acceptance.
+Earlier52 receipts tracked owner phase only. They did not prove upright placement or settled floor support.
+Corrected dcb4: (-160,828,-226), pitch/roll0, yaw270.
+Corner benches dca7/dcaa are now chair01. Eight Plates round tops are10 units higher.
+Native floor acceptance: onGround and root within4 units of chair floor after rise, up to3s settling.
+[12:17:55.385 I] Global[scripts/seat_upright/global.lua]:	SEAT_LIVE	Morrowind.esm	56487	1	PASS	(-323.004608154296875, 623.5252685546875, -262)
+[12:18:00.109 I] Global[scripts/seat_upright/global.lua]:	SEAT_LIVE	Morrowind.esm	56487	2	PASS	(-321.860260009765625, 627.17999267578125, -262)
+[12:18:04.497 I] Global[scripts/seat_upright/global.lua]:	SEAT_LIVE	Morrowind.esm	56490	1	PASS	(-285, 486, -262)
+[12:18:08.906 I] Global[scripts/seat_upright/global.lua]:	SEAT_LIVE	Morrowind.esm	56490	2	PASS	(-285.550201416015625, 484.2762451171875, -262)
+[12:18:13.665 I] Global[scripts/seat_upright/global.lua]:	SEAT_LIVE	Morrowind.esm	56500	1	PASS	(-161, 880, -262)
+[12:18:18.389 I] Global[scripts/seat_upright/global.lua]:	SEAT_LIVE	Morrowind.esm	56500	2	PASS	(-161.17999267578125, 881.71929931640625, -262)
+[12:18:23.068 I] Global[scripts/seat_upright/global.lua]:	SEAT_LIVE	Morrowind.esm	56501	1	PASS	(27.999996185302734375, 776, -262)
+[12:18:27.758 I] Global[scripts/seat_upright/global.lua]:	SEAT_LIVE	Morrowind.esm	56501	2	PASS	(28.18000030517578125, 774.04791259765625, -262)
+[12:18:27.816 I] Global[scripts/seat_upright/global.lua]:	SEAT_LIVE_DONE	8
+
+Final native profile: all26 seating references admitted on both rigs (52 rows).
+Only final floor drinkware changed after the8 live cycles; seat/furniture poses and meshes unchanged.
+Final native Dulnea Travel,14 targets,32-unit arrival tolerance; forwards to storage and back.
+Native bystanders/probes moved out only in the isolated profile, no shipped NPC records changed.
+[12:20:05.723 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	1	(-258.708282470703125, 1223.08740234375, -262)
+[12:20:07.041 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	2	(-290.386444091796875, 1041.483154296875, -262.000091552734375)
+[12:20:08.799 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	3	(-31.7136516571044921875, 1011.09649658203125, -262)
+[12:20:13.947 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	4	(118.62824249267578125, 1009.5418701171875, -262)
+[12:20:15.125 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	5	(300.308929443359375, 1040.5347900390625, -262.000091552734375)
+[12:20:15.777 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	6	(375.987884521484375, 1107.8358154296875, -262.000091552734375)
+[12:20:16.194 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	7	(391.748077392578125, 1169.3336181640625, -262.000091552734375)
+[12:20:17.109 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	8	(399.986907958984375, 1131.4453125, -262.000091552734375)
+[12:20:17.627 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	9	(351.0902099609375, 1068.361328125, -262.000091552734375)
+[12:20:18.786 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	10	(181.0048370361328125, 1015.47637939453125, -262)
+[12:20:19.741 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	11	(31.2283916473388671875, 1009.4378662109375, -262)
+[12:20:21.581 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	12	(-258.372955322265625, 1009.8521728515625, -262)
+[12:20:22.919 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	13	(-290.53076171875, 1192.16943359375, -262)
+[12:20:24.865 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_STEP	14	(-1.95354557037353515625, 1225.1505126953125, -262)
+[12:20:24.865 I] L0x101080f[scripts/seat_upright/walk.lua]:	TAVERN_WALK_PASS

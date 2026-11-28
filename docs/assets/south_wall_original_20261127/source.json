@@ -1,0 +1,5492 @@
+{
+  "status": "IMPLEMENTED reference drawing; source inventory checked; native walking/appearance UNTESTED",
+  "cell": "balmora, south wall cornerclub",
+  "content": [
+    {
+      "file": "Morrowind.esm",
+      "sha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad"
+    }
+  ],
+  "archive": {
+    "file": "Morrowind.bsa",
+    "sha256": "3cbaf80b62aa94fe502567ef20697a732763b3817993f6a93bee18e7c3cb1173"
+  },
+  "floorHeights": [
+    -251,
+    5,
+    261
+  ],
+  "bayCounts": [
+    13,
+    8,
+    6
+  ],
+  "bayCoordinates": [
+    [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  ],
+  "referenceCount": 223,
+  "furnitureDrawn": [
+    "morrowind.esm:059c83",
+    "morrowind.esm:059c84",
+    "morrowind.esm:059c85",
+    "morrowind.esm:059c86",
+    "morrowind.esm:059c87",
+    "morrowind.esm:059c88",
+    "morrowind.esm:059c89",
+    "morrowind.esm:059c8a",
+    "morrowind.esm:059cbf",
+    "morrowind.esm:059cc0",
+    "morrowind.esm:059cc1",
+    "morrowind.esm:059cc2",
+    "morrowind.esm:059cc3",
+    "morrowind.esm:059cc4",
+    "morrowind.esm:059cc9",
+    "morrowind.esm:059cf0",
+    "morrowind.esm:059cf1",
+    "morrowind.esm:059cf2",
+    "morrowind.esm:059cf3",
+    "morrowind.esm:059cf4",
+    "morrowind.esm:059cf5",
+    "morrowind.esm:059cf6",
+    "morrowind.esm:059cfc",
+    "morrowind.esm:059cfd",
+    "morrowind.esm:059cfe",
+    "morrowind.esm:059cff",
+    "morrowind.esm:059d00",
+    "morrowind.esm:059d01",
+    "morrowind.esm:059d03",
+    "morrowind.esm:059d04",
+    "morrowind.esm:059d05",
+    "morrowind.esm:059d06",
+    "morrowind.esm:059d0c",
+    "morrowind.esm:05c7f0",
+    "morrowind.esm:05c7f8",
+    "morrowind.esm:05c7fb",
+    "morrowind.esm:05c80d",
+    "morrowind.esm:05c80e"
+  ],
+  "exterior": {
+    "shellReference": {
+      "refId": "morrowind.esm:00a0a9",
+      "cellId": "@exterior:-2,-2",
+      "source": "Morrowind.esm",
+      "recordId": "ex_hlaalu_b_10",
+      "count": 1,
+      "position": [
+        -16377.31640625,
+        -15842.1328125,
+        342.1689147949219,
+        0.0,
+        0.0,
+        3.1000003814697266
+      ]
+    },
+    "shellObject": {
+      "recordId": "ex_hlaalu_b_10",
+      "type": "STAT",
+      "name": "",
+      "model": "x\\Ex_hlaalu_b_10.NIF",
+      "source": "Morrowind.esm"
+    },
+    "anchorStreetDoor": "morrowind.esm:008020",
+    "anchorInsideDoor": "morrowind.esm:059c81",
+    "registration": {
+      "rotation": [
+        [
+          0.04935004088487925,
+          0.9987815444153244
+        ],
+        [
+          -0.9987815444153244,
+          0.04935004088487925
+        ]
+      ],
+      "offset": [
+        -16607.426240168123,
+        -15882.828549185006
+      ],
+      "dz": 214.93616485595703
+    },
+    "upperDoorPlanarResidual": 107.85567379992365,
+    "axes": "width and depth in the same orientation as the interior sheets",
+    "wallSectionLocalZ": 135,
+    "wallBoundsLocal": [
+      [
+        -395.23768347847744,
+        -203.01738252545135,
+        135.0
+      ],
+      [
+        340.56421821575265,
+        667.464946852195,
+        135.0
+      ]
+    ],
+    "wallWidthDepthUnits": [
+      735.8019016942301,
+      870.4823293776464
+    ],
+    "wallWidthDepthBays": [
+      2.8742261784930863,
+      3.400321599131431
+    ],
+    "wholeMeshBoundsLocal": [
+      [
+        -419.46911617646316,
+        -229.20713429223224,
+        -256.90860748291016
+      ],
+      [
+        363.55186878817244,
+        692.876053689603,
+        497.5718307495117
+      ]
+    ],
+    "wholeMeshWidthDepthUnits": [
+      783.0209849646355,
+      922.0831879818353
+    ],
+    "wholeMeshWidthDepthBays": [
+      3.0586757225181076,
+      3.601887453054044
+    ],
+    "scope": "Outer axis-aligned spans, not usable area or an integer bay count. Whole-mesh projection includes roof overhangs and base details. Door alignment is approximate; no exterior fit certification."
+  },
+  "references": [
+    {
+      "refId": "morrowind.esm:059c77",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "bacola closcius",
+      "count": 1,
+      "position": [
+        291.0631408691406,
+        537.3754272460938,
+        261.0273132324219,
+        0.0,
+        0.0,
+        3.556194543838501
+      ],
+      "object": {
+        "recordId": "bacola closcius",
+        "type": "NPC_",
+        "name": "Бакола Клосиус",
+        "model": "",
+        "source": "Morrowind.esm",
+        "classId": "publican",
+        "factionId": "thieves guild",
+        "services": [
+          "Barter",
+          "Ingredients",
+          "Potions"
+        ]
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c78",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "tappius esdrecus",
+      "count": 1,
+      "position": [
+        541.2269897460938,
+        812.299560546875,
+        -247.11846923828125,
+        0.0,
+        0.0,
+        3.1977884769439697
+      ],
+      "object": {
+        "recordId": "tappius esdrecus",
+        "type": "NPC_",
+        "name": "Таппиус Эсдрекус",
+        "model": "",
+        "source": "Morrowind.esm",
+        "classId": "warrior",
+        "factionId": "",
+        "services": []
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c79",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "onlyhestandsthere",
+      "count": 1,
+      "position": [
+        791.4573974609375,
+        426.49945068359375,
+        -241.74220275878906,
+        0.0,
+        0.0,
+        4.950000762939453
+      ],
+      "object": {
+        "recordId": "onlyhestandsthere",
+        "type": "NPC_",
+        "name": "Единственный-Кто-Стоит-Там",
+        "model": "",
+        "source": "Morrowind.esm",
+        "classId": "healer service",
+        "factionId": "",
+        "services": [
+          "Barter",
+          "Ingredients",
+          "Potions",
+          "Spells",
+          "Training"
+        ]
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c7a",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "chirranirr",
+      "count": 1,
+      "position": [
+        576.0,
+        208.0,
+        -240.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "chirranirr",
+        "type": "NPC_",
+        "name": "Чирранирр",
+        "model": "",
+        "source": "Morrowind.esm",
+        "classId": "thief service",
+        "factionId": "thieves guild",
+        "services": [
+          "Barter",
+          "Picks",
+          "Probes",
+          "Training"
+        ]
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c7b",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "arathor",
+      "count": 1,
+      "position": [
+        308.0650634765625,
+        291.36688232421875,
+        12.804466247558594,
+        0.0,
+        0.0,
+        4.199999809265137
+      ],
+      "object": {
+        "recordId": "arathor",
+        "type": "NPC_",
+        "name": "Аратор",
+        "model": "",
+        "source": "Morrowind.esm",
+        "classId": "scout",
+        "factionId": "thieves guild",
+        "services": [
+          "Training"
+        ]
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c7c",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "sottilde",
+      "count": 1,
+      "position": [
+        237.94007873535156,
+        -60.695953369140625,
+        9.303362846374512,
+        0.0,
+        0.0,
+        1.430511474609375e-06
+      ],
+      "object": {
+        "recordId": "sottilde",
+        "type": "NPC_",
+        "name": "Соттильд",
+        "model": "",
+        "source": "Morrowind.esm",
+        "classId": "pawnbroker",
+        "factionId": "thieves guild",
+        "services": [
+          "Armor",
+          "Barter",
+          "Clothing",
+          "Ingredients",
+          "Lights",
+          "MagicItems",
+          "Misc",
+          "Picks",
+          "Potions",
+          "Probes",
+          "RepairItem",
+          "Weapon"
+        ]
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c7d",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "phane rielle",
+      "count": 1,
+      "position": [
+        352.0,
+        480.0,
+        -240.0,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "phane rielle",
+        "type": "NPC_",
+        "name": "Фейн Риэлль",
+        "model": "",
+        "source": "Morrowind.esm",
+        "classId": "savant service",
+        "factionId": "thieves guild",
+        "services": [
+          "Barter",
+          "Books",
+          "Training"
+        ]
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c7e",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "habasi",
+      "count": 1,
+      "position": [
+        -241.64584350585938,
+        562.4783325195312,
+        9.02725887298584,
+        0.0,
+        0.0,
+        2.570796489715576
+      ],
+      "object": {
+        "recordId": "habasi",
+        "type": "NPC_",
+        "name": "Сладкоголосая Хабаси",
+        "model": "",
+        "source": "Morrowind.esm",
+        "classId": "thief service",
+        "factionId": "thieves guild",
+        "services": [
+          "Barter",
+          "Picks",
+          "Probes",
+          "Training"
+        ]
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c80",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "rent_balmora_south_door",
+      "count": 1,
+      "ownerNpcId": "bacola closcius",
+      "ownerGlobal": "rent_balmora_south",
+      "lockLevel": 50,
+      "position": [
+        -128.0,
+        448.0,
+        384.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "rent_balmora_south_door",
+        "type": "DOOR",
+        "name": "Дверь в комнату",
+        "model": "d\\In_Hlaalu_Door.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c7f",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "bk_nerevarinenotice",
+      "count": 1,
+      "position": [
+        425.34600830078125,
+        651.1270141601562,
+        -186.23147583007812,
+        0.0,
+        0.0,
+        4.127703666687012
+      ],
+      "object": {
+        "recordId": "bk_nerevarinenotice",
+        "type": "BOOK",
+        "name": "Официальное извещение",
+        "model": "m\\Text_Parchment_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c81",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_loaddoor_01",
+      "count": 1,
+      "destinationPosition": [
+        -16623.130859375,
+        -15619.30078125,
+        304.7288818359375,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "position": [
+        -128.0,
+        0.0,
+        128.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "in_hlaalu_loaddoor_01",
+        "type": "DOOR",
+        "name": "Дверь",
+        "model": "i\\In_Hlaalu_LoadDoor_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c82",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_door",
+      "count": 1,
+      "destinationPosition": [
+        -16570.56640625,
+        -16058.9404296875,
+        568.3029174804688,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "position": [
+        320.0,
+        128.0,
+        384.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_door",
+        "type": "DOOR",
+        "name": "Дверь",
+        "model": "d\\In_Hlaalu_Door.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c83",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_bar_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        354.4626770019531,
+        352.9794616699219,
+        -219.15924072265625,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_bar_02",
+        "type": "ACTI",
+        "name": "",
+        "model": "f\\Furn_De_Bar_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c84",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_bar_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        418.4627990722656,
+        416.9794616699219,
+        -219.15921020507812,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "furn_de_bar_01",
+        "type": "ACTI",
+        "name": "",
+        "model": "f\\Furn_De_Bar_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c85",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_bar_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        418.4627990722656,
+        480.9794006347656,
+        -219.15921020507812,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "furn_de_bar_01",
+        "type": "ACTI",
+        "name": "",
+        "model": "f\\Furn_De_Bar_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c86",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_bar_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        418.4628601074219,
+        544.9789428710938,
+        -219.15921020507812,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "furn_de_bar_01",
+        "type": "ACTI",
+        "name": "",
+        "model": "f\\Furn_De_Bar_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c87",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_bar_03",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        418.4627990722656,
+        352.9794616699219,
+        -219.1591796875,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_bar_03",
+        "type": "ACTI",
+        "name": "",
+        "model": "f\\Furn_De_Bar_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c88",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_bar_03",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        418.4627990722656,
+        672.9795532226562,
+        -219.15921020507812,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "furn_de_bar_03",
+        "type": "ACTI",
+        "name": "",
+        "model": "f\\Furn_De_Bar_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c89",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_bar_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        418.4627990722656,
+        608.9793090820312,
+        -219.15921020507812,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "furn_de_bar_01",
+        "type": "ACTI",
+        "name": "",
+        "model": "f\\Furn_De_Bar_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c8a",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_bar_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        354.4626770019531,
+        672.9795532226562,
+        -219.15924072265625,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_bar_02",
+        "type": "ACTI",
+        "name": "",
+        "model": "f\\Furn_De_Bar_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c8d",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_candle_07_64",
+      "count": 1,
+      "position": [
+        400.01239013671875,
+        370.6915588378906,
+        -168.8962860107422,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "light_de_candle_07_64",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Candle_07.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c8e",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_tankard_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        419.3617248535156,
+        412.9538879394531,
+        -178.72711181640625,
+        0.0,
+        0.0,
+        2.270796537399292
+      ],
+      "object": {
+        "recordId": "misc_de_tankard_01",
+        "type": "MISC",
+        "name": "Пивная кружка",
+        "model": "m\\Misc_De_Tankard_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c8f",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_foldedcloth00",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        422.89044189453125,
+        487.96466064453125,
+        -186.31016540527344,
+        0.0,
+        0.0,
+        2.1707963943481445
+      ],
+      "object": {
+        "recordId": "misc_de_foldedcloth00",
+        "type": "MISC",
+        "name": "Ткань со складками",
+        "model": "m\\misc_foldedcloth00.nif",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c90",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_10",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        411.0429992675781,
+        540.7009887695312,
+        -168.26046752929688,
+        0.0,
+        0.0,
+        3.9706239700317383
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_10",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_10.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c91",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_candle_07_64",
+      "count": 1,
+      "position": [
+        396.8919982910156,
+        657.8015747070312,
+        -169.0328826904297,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "light_de_candle_07_64",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Candle_07.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c92",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_15",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        341.3479309082031,
+        359.7140197753906,
+        -168.13983154296875,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_15",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_15.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c93",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_goblet_05",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        407.84698486328125,
+        629.5679931640625,
+        -179.55166625976562,
+        0.0,
+        0.0,
+        3.1707966327667236
+      ],
+      "object": {
+        "recordId": "misc_de_goblet_05",
+        "type": "MISC",
+        "name": "Кубок",
+        "model": "m\\Misc_De_Goblet_05.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c94",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_goblet_05",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        351.1296691894531,
+        661.415283203125,
+        -179.58876037597656,
+        4.561011791229248,
+        0.24532955884933472,
+        4.69931173324585
+      ],
+      "object": {
+        "recordId": "misc_de_goblet_05",
+        "type": "MISC",
+        "name": "Кубок",
+        "model": "m\\Misc_De_Goblet_05.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c95",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_13",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        362.2466125488281,
+        677.7008666992188,
+        -170.4661865234375,
+        0.0,
+        0.0,
+        2.1707963943481445
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_13",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_13.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c96",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_15",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        425.5429992675781,
+        598.719970703125,
+        -168.26046752929688,
+        0.0,
+        0.0,
+        3.1712632179260254
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_15",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_15.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c97",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_03",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        338.8196716308594,
+        676.4154663085938,
+        -170.28509521484375,
+        0.0,
+        0.0,
+        3.5707967281341553
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_03",
+        "type": "MISC",
+        "name": "Кувшин",
+        "model": "m\\Misc_Com_Bottle_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c98",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_04",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        676.739013671875,
+        670.847412109375,
+        -168.60194396972656,
+        0.0,
+        0.0,
+        0.24159355461597443
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_04",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c99",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_05",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        655.0379028320312,
+        572.1669311523438,
+        -170.8799285888672,
+        0.0,
+        0.0,
+        0.6415935754776001
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_05",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_05.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c9a",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_08",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        673.4070434570312,
+        646.0630493164062,
+        -169.9806365966797,
+        0.0,
+        0.0,
+        0.24159355461597443
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_08",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_08.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c9b",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_06",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        690.4258422851562,
+        610.0916137695312,
+        -243.50498962402344,
+        4.71238899230957,
+        0.0,
+        5.4977874755859375
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_06",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_06.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c9c",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_goblet_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        631.4408569335938,
+        595.6356811523438,
+        -181.4906005859375,
+        0.0,
+        0.0,
+        1.6415936946868896
+      ],
+      "object": {
+        "recordId": "misc_de_goblet_02",
+        "type": "MISC",
+        "name": "Кубок",
+        "model": "m\\Misc_De_Goblet_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c9d",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_goblet_03",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        686.355224609375,
+        664.8032836914062,
+        -179.71310424804688,
+        0.0,
+        0.0,
+        0.6415935754776001
+      ],
+      "object": {
+        "recordId": "misc_de_goblet_03",
+        "type": "MISC",
+        "name": "Кубок",
+        "model": "m\\Misc_De_Goblet_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c9e",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_goblet_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        652.5714721679688,
+        667.4577026367188,
+        -181.4906005859375,
+        0.0,
+        0.0,
+        0.04159355163574219
+      ],
+      "object": {
+        "recordId": "misc_de_goblet_02",
+        "type": "MISC",
+        "name": "Кубок",
+        "model": "m\\Misc_De_Goblet_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059c9f",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_goblet_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        652.6404418945312,
+        626.4447631835938,
+        -181.4906005859375,
+        0.0,
+        0.0,
+        0.04159355163574219
+      ],
+      "object": {
+        "recordId": "misc_de_goblet_02",
+        "type": "MISC",
+        "name": "Кубок",
+        "model": "m\\Misc_De_Goblet_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca0",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_foldedcloth00",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        668.2963256835938,
+        595.4239501953125,
+        -187.38998413085938,
+        0.0,
+        0.0,
+        0.04159355163574219
+      ],
+      "object": {
+        "recordId": "misc_de_foldedcloth00",
+        "type": "MISC",
+        "name": "Ткань со складками",
+        "model": "m\\misc_foldedcloth00.nif",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca1",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_candle_03_64",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        681.4909057617188,
+        614.8425903320312,
+        -183.96278381347656,
+        0.0,
+        0.0,
+        0.04159355163574219
+      ],
+      "object": {
+        "recordId": "light_de_candle_03_64",
+        "type": "LIGH",
+        "name": "Свеча",
+        "model": "l\\Light_De_Candle_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca2",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_06",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        613.5073852539062,
+        591.4403076171875,
+        -243.47134399414062,
+        4.71238899230957,
+        1.0,
+        0.4146021902561188
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_06",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_06.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca3",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        773.0932006835938,
+        197.08090209960938,
+        -194.33157348632812,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_01",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca4",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        677.1482543945312,
+        200.23858642578125,
+        -194.08489990234375,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_02",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca5",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_03",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        743.3109741210938,
+        200.9499969482422,
+        -193.6999969482422,
+        0.0,
+        0.0,
+        6.154030799865723
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_03",
+        "type": "MISC",
+        "name": "Кувшин",
+        "model": "m\\Misc_Com_Bottle_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca6",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_04",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        823.5119018554688,
+        177.7411651611328,
+        -192.51446533203125,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_04",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca7",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_05",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        737.3743896484375,
+        186.86505126953125,
+        -103.07836151123047,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_05",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_05.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca8",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_06",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        693.964599609375,
+        194.42037963867188,
+        -148.7711181640625,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_06",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_06.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ca9",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_07",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        773.0863647460938,
+        197.96624755859375,
+        -104.7480239868164,
+        0.0,
+        0.0,
+        5.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_07",
+        "type": "MISC",
+        "name": "Кувшин",
+        "model": "m\\Misc_Com_Bottle_07.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059caa",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_09",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        691.688720703125,
+        190.54376220703125,
+        -103.3098373413086,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_09",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_09.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cab",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_10",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        731.0130615234375,
+        188.61215209960938,
+        -147.17196655273438,
+        0.0,
+        0.0,
+        4.053983211517334
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_10",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_10.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cac",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_11",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        680.4915771484375,
+        201.88192749023438,
+        -148.69699096679688,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_11",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_11.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cad",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_12",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        790.1104736328125,
+        189.08331298828125,
+        -147.4547576904297,
+        0.0,
+        0.0,
+        4.56858491897583
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_12",
+        "type": "MISC",
+        "name": "Кувшин",
+        "model": "m\\Misc_Com_Bottle_12.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cae",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_09",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        684.2999877929688,
+        206.71176147460938,
+        -103.3098373413086,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_09",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_09.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059caf",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_09",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        700.614013671875,
+        204.49594116210938,
+        -103.3098373413086,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_09",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_09.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb0",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_05",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        742.652587890625,
+        200.7674102783203,
+        -103.18604278564453,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_05",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_05.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb1",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_05",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        728.5668334960938,
+        206.21408081054688,
+        -103.07836151123047,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_05",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_05.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb2",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_05",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        724.7832641601562,
+        188.0419464111328,
+        -103.07836151123047,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_05",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_05.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb3",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_08",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        805.4050903320312,
+        176.85629272460938,
+        -103.17642974853516,
+        0.0,
+        0.0,
+        0.47079598903656006
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_08",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_08.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb4",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_08",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        817.219482421875,
+        193.5630645751953,
+        -103.07061004638672,
+        0.0,
+        0.0,
+        6.153981685638428
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_08",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_08.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb5",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_12",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        811.8623657226562,
+        193.48995971679688,
+        -147.245849609375,
+        0.0,
+        0.0,
+        3.968585252761841
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_12",
+        "type": "MISC",
+        "name": "Кувшин",
+        "model": "m\\Misc_Com_Bottle_12.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb6",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_10",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        768.44384765625,
+        193.1779327392578,
+        -146.20106506347656,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_10",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_10.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb7",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_10",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        749.543212890625,
+        197.1547393798828,
+        -146.79803466796875,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_10",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_10.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb8",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_04",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        800.0582275390625,
+        191.90328979492188,
+        -192.84515380859375,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_04",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cb9",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_04",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        821.5217895507812,
+        196.6000518798828,
+        -192.455810546875,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_04",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cba",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        693.7227783203125,
+        198.3875274658203,
+        -194.08489990234375,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_02",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cbb",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        708.2735595703125,
+        207.3500213623047,
+        -194.08489990234375,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_02",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cbc",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_03",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        773.0863647460938,
+        197.96624755859375,
+        -194.14657592773438,
+        0.0,
+        0.0,
+        4.753983020782471
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_03",
+        "type": "MISC",
+        "name": "Кувшин",
+        "model": "m\\Misc_Com_Bottle_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cbf",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "barrel_01_cheapfood5",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        307.4270324707031,
+        566.9420776367188,
+        38.37060546875,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "barrel_01_cheapfood5",
+        "type": "CONT",
+        "name": "Деревянная бочка",
+        "model": "o\\Contain_barrel_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc0",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "barrel_02_ingred",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        309.55267333984375,
+        505.1231689453125,
+        69.15251922607422,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "barrel_02_ingred",
+        "type": "CONT",
+        "name": "Бочка ",
+        "model": "o\\contain_barrel10.nif",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc1",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "crate_01_eggs",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        245.2609100341797,
+        565.2254638671875,
+        36.99980163574219,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "crate_01_eggs",
+        "type": "CONT",
+        "name": "Ящик",
+        "model": "o\\Contain_crate_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc2",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "com_sack_02_chpfood3",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        193.55885314941406,
+        578.187744140625,
+        29.333616256713867,
+        0.0,
+        0.0,
+        4.183187007904053
+      ],
+      "object": {
+        "recordId": "com_sack_02_chpfood3",
+        "type": "CONT",
+        "name": "Матерчатый мешок",
+        "model": "o\\Contain_Com_Sack_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc3",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "com_sack_01_saltrice_10",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        135.01602172851562,
+        580.590576171875,
+        11.393364906311035,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "com_sack_01_saltrice_10",
+        "type": "CONT",
+        "name": "Мешок",
+        "model": "o\\Contain_Com_Sack_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc4",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "com_sack_01_ingred",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        136.85400390625,
+        583.864013671875,
+        23.43400001525879,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "com_sack_01_ingred",
+        "type": "CONT",
+        "name": "Мешок",
+        "model": "o\\Contain_Com_Sack_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc5",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_candle_09_64",
+      "count": 1,
+      "position": [
+        297.19927978515625,
+        -48.266685485839844,
+        85.51616668701172,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "light_de_candle_09_64",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Candle_09.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc6",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_goblet_07",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        276.933349609375,
+        -34.684059143066406,
+        73.28258514404297,
+        0.0,
+        0.0,
+        5.883185863494873
+      ],
+      "object": {
+        "recordId": "misc_de_goblet_07",
+        "type": "MISC",
+        "name": "Кубок",
+        "model": "m\\Misc_De_Goblet_07.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc7",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_goblet_07",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        312.93109130859375,
+        -37.62137222290039,
+        73.28258514404297,
+        0.0,
+        0.0,
+        1.4000000953674316
+      ],
+      "object": {
+        "recordId": "misc_de_goblet_07",
+        "type": "MISC",
+        "name": "Кубок",
+        "model": "m\\Misc_De_Goblet_07.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc8",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_com_bottle_09",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        303.71478271484375,
+        -18.92502212524414,
+        82.79650115966797,
+        0.0,
+        0.0,
+        3.5269908905029297
+      ],
+      "object": {
+        "recordId": "misc_com_bottle_09",
+        "type": "MISC",
+        "name": "Бутыль",
+        "model": "m\\Misc_Com_Bottle_09.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cc9",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "active_de_p_bed_13",
+      "count": 1,
+      "ownerNpcId": "bacola closcius",
+      "ownerGlobal": "rent_balmora_south",
+      "position": [
+        -223.74400329589844,
+        279.8512878417969,
+        292.72100830078125,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "active_de_p_bed_13",
+        "type": "ACTI",
+        "name": "Постель",
+        "model": "f\\Active_De_Bed_13.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cca",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_candle_06_64",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        -299.3389587402344,
+        188.807861328125,
+        332.1932678222656,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "light_de_candle_06_64",
+        "type": "LIGH",
+        "name": "Керамический подсвечник",
+        "model": "l\\Light_De_Candle_06.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ccb",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_pitcher_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        -330.5061950683594,
+        189.33456420898438,
+        337.042724609375,
+        0.0,
+        0.0,
+        0.6000000238418579
+      ],
+      "object": {
+        "recordId": "misc_de_pitcher_01",
+        "type": "MISC",
+        "name": "Кувшин",
+        "model": "m\\Misc_De_Pitcher_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ccc",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_goblet_07",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        -316.3411560058594,
+        209.46505737304688,
+        329.28253173828125,
+        0.0,
+        0.0,
+        2.8000001907348633
+      ],
+      "object": {
+        "recordId": "misc_de_goblet_07",
+        "type": "MISC",
+        "name": "Кубок",
+        "model": "m\\Misc_De_Goblet_07.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cce",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_corner_01",
+      "count": 1,
+      "position": [
+        -256.0,
+        512.0,
+        128.0,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_corner_01",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_Corner_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ccf",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_3way",
+      "count": 1,
+      "position": [
+        0.0,
+        0.0,
+        128.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_3way",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_3way.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cd1",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_corner_01",
+      "count": 1,
+      "position": [
+        256.0,
+        0.0,
+        -128.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_corner_01",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_Corner_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cd2",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_3way",
+      "count": 1,
+      "position": [
+        256.0,
+        256.0,
+        384.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_3way",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_3way.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cd3",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_corner_01",
+      "count": 1,
+      "position": [
+        256.0,
+        0.0,
+        128.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_corner_01",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_Corner_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cd5",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_stairsl",
+      "count": 1,
+      "position": [
+        0.0,
+        256.0,
+        256.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_stairsl",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_StairsL.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cd6",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_3way",
+      "count": 1,
+      "position": [
+        256.0,
+        256.0,
+        128.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_3way",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_3way.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cd7",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_corner_01",
+      "count": 1,
+      "position": [
+        256.0,
+        512.0,
+        128.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_corner_01",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_Corner_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cd8",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_3way",
+      "count": 1,
+      "position": [
+        0.0,
+        512.0,
+        384.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_3way",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_3way.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cd9",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_corner_01",
+      "count": 1,
+      "position": [
+        256.0,
+        512.0,
+        384.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_corner_01",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_Corner_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cda",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_corner_01",
+      "count": 1,
+      "position": [
+        -256.0,
+        512.0,
+        384.0,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_corner_01",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_Corner_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cdc",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_rail",
+      "count": 1,
+      "position": [
+        128.0,
+        256.0,
+        384.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_rail",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_Rail.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cdf",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_wall",
+      "count": 1,
+      "position": [
+        -128.0,
+        256.0,
+        128.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "in_hlaalu_wall",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Wall.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ce0",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_doorjamb",
+      "count": 1,
+      "position": [
+        -128.0,
+        512.0,
+        384.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "in_hlaalu_doorjamb",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Doorjamb.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ce1",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_stairsl",
+      "count": 1,
+      "position": [
+        -256.0,
+        256.0,
+        0.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_stairsl",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_StairsL.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ce2",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_center",
+      "count": 1,
+      "position": [
+        0.0,
+        0.0,
+        -128.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_center",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hallway_Center.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ce3",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_corner_01",
+      "count": 1,
+      "position": [
+        -256.0,
+        0.0,
+        -128.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_corner_01",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hall_Corner_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ce4",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_wall",
+      "count": 1,
+      "position": [
+        -128.0,
+        256.0,
+        -128.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "in_hlaalu_wall",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Wall.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ce5",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_room_side",
+      "count": 1,
+      "position": [
+        768.0,
+        512.0,
+        -128.0,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "in_hlaalu_room_side",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Room_Side.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ce6",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_room_corner",
+      "count": 1,
+      "position": [
+        768.0,
+        768.0,
+        -128.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "in_hlaalu_room_corner",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Room_Corner.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ce7",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_room_corner",
+      "count": 1,
+      "position": [
+        256.0,
+        768.0,
+        -128.0,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "in_hlaalu_room_corner",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Room_Corner.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ce9",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_room_side",
+      "count": 1,
+      "position": [
+        256.0,
+        512.0,
+        -128.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_room_side",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Room_Side.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cea",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_room_side",
+      "count": 1,
+      "position": [
+        512.0,
+        256.0,
+        -128.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "in_hlaalu_room_side",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Room_Side.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ceb",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_room_door1",
+      "count": 1,
+      "position": [
+        256.0,
+        256.0,
+        -128.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "in_hlaalu_room_door1",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Room_Door1.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cec",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_room_side",
+      "count": 1,
+      "position": [
+        512.0,
+        768.0,
+        -128.0,
+        0.0,
+        0.0,
+        6.2831854820251465
+      ],
+      "object": {
+        "recordId": "in_hlaalu_room_side",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Room_Side.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059ced",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_room_corner",
+      "count": 1,
+      "position": [
+        768.0,
+        256.0,
+        -128.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_room_corner",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Room_Corner.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cee",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_room_center",
+      "count": 1,
+      "position": [
+        512.0,
+        512.0,
+        -128.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "in_hlaalu_room_center",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Room_Center.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cf0",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_stool_01",
+      "count": 1,
+      "position": [
+        375.9021301269531,
+        733.174072265625,
+        -229.82516479492188,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "furn_de_p_stool_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Stool_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cf1",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_stool_01",
+      "count": 1,
+      "position": [
+        470.21368408203125,
+        645.57177734375,
+        -229.82516479492188,
+        0.0,
+        0.0,
+        1.920796275138855
+      ],
+      "object": {
+        "recordId": "furn_de_p_stool_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Stool_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cf2",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_stool_01",
+      "count": 1,
+      "position": [
+        469.72711181640625,
+        523.0545043945312,
+        -229.8251953125,
+        0.0,
+        0.0,
+        1.8707962036132812
+      ],
+      "object": {
+        "recordId": "furn_de_p_stool_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Stool_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cf3",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_stool_01",
+      "count": 1,
+      "position": [
+        467.026611328125,
+        409.9140930175781,
+        -229.92205810546875,
+        0.0,
+        0.0,
+        1.570796251296997
+      ],
+      "object": {
+        "recordId": "furn_de_p_stool_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Stool_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cf4",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_table_04",
+      "count": 1,
+      "position": [
+        663.0110473632812,
+        622.0480346679688,
+        -219.29835510253906,
+        0.0,
+        0.0,
+        4.753982067108154
+      ],
+      "object": {
+        "recordId": "furn_de_p_table_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Table_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cf5",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_bench_03",
+      "count": 1,
+      "position": [
+        606.7300415039062,
+        621.4859008789062,
+        -230.73936462402344,
+        0.0,
+        0.0,
+        4.753982067108154
+      ],
+      "object": {
+        "recordId": "furn_de_p_bench_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Bench_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cf6",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_bench_03",
+      "count": 1,
+      "position": [
+        716.4239501953125,
+        618.23876953125,
+        -230.73936462402344,
+        0.0,
+        0.0,
+        4.753982067108154
+      ],
+      "object": {
+        "recordId": "furn_de_p_bench_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Bench_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cfc",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_bookshelf_01",
+      "count": 1,
+      "position": [
+        751.1942749023438,
+        198.10104370117188,
+        -175.73486328125,
+        0.0,
+        0.0,
+        3.183185577392578
+      ],
+      "object": {
+        "recordId": "furn_de_p_bookshelf_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Bookshelf_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cfd",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_table_02",
+      "count": 1,
+      "position": [
+        -313.7798156738281,
+        570.3590698242188,
+        36.063232421875,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_p_table_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Table_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cfe",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_bench_03",
+      "count": 1,
+      "position": [
+        -2.816800594329834,
+        434.1431884765625,
+        27.738786697387695,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_p_bench_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Bench_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059cff",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rug_02",
+      "count": 1,
+      "position": [
+        -23.115421295166016,
+        -0.597435712814331,
+        4.996905326843262,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_rug_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_rug_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d00",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_table_02",
+      "count": 1,
+      "position": [
+        300.3236389160156,
+        -36.25019836425781,
+        36.063255310058594,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_p_table_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Table_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d01",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_stool_02",
+      "count": 1,
+      "position": [
+        317.4361267089844,
+        -2.3992884159088135,
+        24.7236328125,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "object": {
+        "recordId": "furn_de_p_stool_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Stool_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d03",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_table_02",
+      "count": 1,
+      "position": [
+        -319.83441162109375,
+        197.34486389160156,
+        292.063232421875,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_p_table_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Table_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d04",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rug_02",
+      "count": 1,
+      "position": [
+        -237.74522399902344,
+        511.103271484375,
+        261.64495849609375,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_rug_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_rug_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d05",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rug_01",
+      "count": 1,
+      "position": [
+        -1.4889293909072876,
+        503.1647033691406,
+        260.7759704589844,
+        0.0,
+        0.0,
+        6.2831854820251465
+      ],
+      "object": {
+        "recordId": "furn_de_rug_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_rug_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d06",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rug_01",
+      "count": 1,
+      "position": [
+        258.4324035644531,
+        204.2978973388672,
+        260.7759704589844,
+        0.0,
+        0.0,
+        6.262388229370117
+      ],
+      "object": {
+        "recordId": "furn_de_rug_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_rug_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d07",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "northmarker",
+      "count": 1,
+      "position": [
+        -150.6270751953125,
+        -367.1773681640625,
+        85.0565185546875,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "northmarker",
+        "type": "STAT",
+        "name": "",
+        "model": "Marker_North.nif",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d08",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_uni_pillow_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        -225.26300048828125,
+        211.24600219726562,
+        319.34698486328125,
+        0.0,
+        0.0,
+        4.811872482299805
+      ],
+      "object": {
+        "recordId": "misc_uni_pillow_01",
+        "type": "MISC",
+        "name": "Подушка",
+        "model": "m\\Misc_Com_Pillow_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d0a",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lamp_01_128",
+      "count": 1,
+      "position": [
+        149.74269104003906,
+        217.2877960205078,
+        132.2074737548828,
+        0.0,
+        0.0,
+        5.483185291290283
+      ],
+      "object": {
+        "recordId": "light_de_lamp_01_128",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lamp_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d0b",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lamp_01_128",
+      "count": 1,
+      "position": [
+        177.08299255371094,
+        194.2899169921875,
+        388.7539978027344,
+        0.0,
+        0.0,
+        5.483824253082275
+      ],
+      "object": {
+        "recordId": "light_de_lamp_01_128",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lamp_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:059d0c",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "chest_01_v_potion_h_03",
+      "count": 1,
+      "ownerNpcId": "onlyhestandsthere",
+      "lockLevel": 75,
+      "position": [
+        837.10498046875,
+        336.3940124511719,
+        -235.08299255371094,
+        0.0,
+        0.0,
+        4.6844635009765625
+      ],
+      "object": {
+        "recordId": "chest_01_v_potion_h_03",
+        "type": "CONT",
+        "name": "Деревянный сундук",
+        "model": "o\\contain_chest10.nif",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7ea",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_doorjamb_load",
+      "count": 1,
+      "position": [
+        256.0,
+        128.0,
+        384.0,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "in_hlaalu_doorjamb_load",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Doorjamb_Load.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7eb",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_end",
+      "count": 1,
+      "position": [
+        -256.0,
+        256.0,
+        384.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_end",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hallway_End.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7ec",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_candle_09_64",
+      "count": 1,
+      "position": [
+        -330.6617126464844,
+        562.813720703125,
+        85.79830932617188,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "light_de_candle_09_64",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Candle_09.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7ed",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_doorjamb_load",
+      "count": 1,
+      "position": [
+        -128.0,
+        0.0,
+        128.0,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "in_hlaalu_doorjamb_load",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Doorjamb_Load.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7ee",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "in_hlaalu_hall_center",
+      "count": 1,
+      "position": [
+        0.0,
+        512.0,
+        128.0,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "in_hlaalu_hall_center",
+        "type": "STAT",
+        "name": "",
+        "model": "i\\In_Hlaalu_Hallway_Center.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f0",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_stool_02",
+      "count": 1,
+      "position": [
+        833.2965087890625,
+        830.0679931640625,
+        -231.27622985839844,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_p_stool_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Stool_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f1",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_lute_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        817.0028686523438,
+        834.8076782226562,
+        -219.02099609375,
+        3.6826446056365967,
+        2.2008602619171143,
+        5.344198226928711
+      ],
+      "object": {
+        "recordId": "misc_de_lute_01",
+        "type": "MISC",
+        "name": "Лютня",
+        "model": "m\\Misc_de_lute_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f2",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_drum_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        845.625,
+        793.7340087890625,
+        -235.53500366210938,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "misc_de_drum_01",
+        "type": "MISC",
+        "name": "Барабан",
+        "model": "m\\Misc_de_drum_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f3",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_drum_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        836.7933349609375,
+        773.0643310546875,
+        -239.2536163330078,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "misc_de_drum_02",
+        "type": "MISC",
+        "name": "Барабан кожи гуара",
+        "model": "m\\Misc_de_drum_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f4",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lantern_08_177_01",
+      "count": 1,
+      "position": [
+        814.4906616210938,
+        825.6862182617188,
+        -41.87761306762695,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "light_de_lantern_08_177_01",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lantern_08.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f5",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rope_03",
+      "count": 1,
+      "position": [
+        818.5718994140625,
+        825.0213012695312,
+        -22.17494773864746,
+        0.0,
+        0.0,
+        5.4977874755859375
+      ],
+      "object": {
+        "recordId": "furn_de_rope_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Rope_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f6",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rope_03",
+      "count": 1,
+      "position": [
+        800.644775390625,
+        220.6862030029297,
+        -20.83785057067871,
+        0.0,
+        0.0,
+        3.9269917011260986
+      ],
+      "object": {
+        "recordId": "furn_de_rope_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Rope_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f7",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lantern_08_177_01",
+      "count": 1,
+      "position": [
+        799.9798583984375,
+        216.6050262451172,
+        -40.5405158996582,
+        0.0,
+        0.0,
+        4.7123894691467285
+      ],
+      "object": {
+        "recordId": "light_de_lantern_08_177_01",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lantern_08.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f8",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rug_big_09",
+      "count": 1,
+      "position": [
+        665.0382690429688,
+        536.9923095703125,
+        -254.704345703125,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_rug_big_09",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_rug_big_09.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7f9",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lamp_01_128",
+      "count": 1,
+      "position": [
+        -325.62298583984375,
+        -66.50599670410156,
+        -122.60600280761719,
+        0.0,
+        0.0,
+        3.9269907474517822
+      ],
+      "object": {
+        "recordId": "light_de_lamp_01_128",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lamp_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7fa",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lamp_01_128",
+      "count": 1,
+      "position": [
+        324.58013916015625,
+        -66.50605010986328,
+        -122.60596466064453,
+        0.0,
+        0.0,
+        2.356194496154785
+      ],
+      "object": {
+        "recordId": "light_de_lamp_01_128",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lamp_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7fb",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_shelf_02",
+      "count": 1,
+      "position": [
+        1.7314329147338867,
+        99.80445098876953,
+        -151.2200164794922,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_p_shelf_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Shelf_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7fc",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_bowl_redware_02",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        10.266870498657227,
+        97.16739654541016,
+        -141.10205078125,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "misc_de_bowl_redware_02",
+        "type": "MISC",
+        "name": "Глиняная большая миска",
+        "model": "m\\Misc_bowl_redware_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7fd",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_candle_07_64",
+      "count": 1,
+      "position": [
+        43.298561096191406,
+        97.9225845336914,
+        -124.94300079345703,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "light_de_candle_07_64",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Candle_07.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7fe",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_candle_07_64",
+      "count": 1,
+      "position": [
+        -41.139007568359375,
+        98.2127456665039,
+        -124.9425277709961,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "light_de_candle_07_64",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Candle_07.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c7ff",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "misc_de_pitcher_01",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        -19.2658634185791,
+        100.61758422851562,
+        -127.62000274658203,
+        0.0,
+        0.0,
+        0.7853981852531433
+      ],
+      "object": {
+        "recordId": "misc_de_pitcher_01",
+        "type": "MISC",
+        "name": "Кувшин",
+        "model": "m\\Misc_De_Pitcher_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c800",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rope_03",
+      "count": 1,
+      "position": [
+        -247.3607635498047,
+        207.3032989501953,
+        243.7758331298828,
+        0.0,
+        0.0,
+        1.6146016120910645
+      ],
+      "object": {
+        "recordId": "furn_de_rope_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Rope_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c801",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lantern_08_177_01",
+      "count": 1,
+      "position": [
+        -243.9021453857422,
+        209.56968688964844,
+        224.07315063476562,
+        0.0,
+        0.0,
+        2.4000000953674316
+      ],
+      "object": {
+        "recordId": "light_de_lantern_08_177_01",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lantern_08.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c802",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rope_03",
+      "count": 1,
+      "position": [
+        276.6717834472656,
+        512.5859985351562,
+        242.1003875732422,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_rope_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Rope_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c803",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lantern_08_177_01",
+      "count": 1,
+      "position": [
+        279.0874328613281,
+        509.2299499511719,
+        222.39772033691406,
+        0.0,
+        0.0,
+        3.9269912242889404
+      ],
+      "object": {
+        "recordId": "light_de_lantern_08_177_01",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lantern_08.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c804",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lantern_03_200",
+      "count": 1,
+      "position": [
+        -92.4683837890625,
+        -56.03155517578125,
+        239.15745544433594,
+        0.0,
+        0.0,
+        5.4977874755859375
+      ],
+      "object": {
+        "recordId": "light_de_lantern_03_200",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lantern_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c805",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rope_03",
+      "count": 1,
+      "position": [
+        -89.91419982910156,
+        -52.56446075439453,
+        257.8737487792969,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_rope_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Rope_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c806",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rope_03",
+      "count": 1,
+      "position": [
+        250.99024963378906,
+        516.79736328125,
+        504.5024108886719,
+        0.0,
+        0.0,
+        1.8146014213562012
+      ],
+      "object": {
+        "recordId": "furn_de_rope_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Rope_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c807",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lantern_03_200",
+      "count": 1,
+      "position": [
+        248.6731414794922,
+        520.9986572265625,
+        484.9085388183594,
+        0.0,
+        0.0,
+        1.029202938079834
+      ],
+      "object": {
+        "recordId": "light_de_lantern_03_200",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lantern_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c808",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lantern_08_177_01",
+      "count": 1,
+      "position": [
+        -277.3829650878906,
+        544.6026611328125,
+        481.03057861328125,
+        0.0,
+        0.0,
+        2.0
+      ],
+      "object": {
+        "recordId": "light_de_lantern_08_177_01",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lantern_08.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c809",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rope_03",
+      "count": 1,
+      "position": [
+        -279.6859436035156,
+        541.1683349609375,
+        500.7332763671875,
+        0.0,
+        0.0,
+        1.2146015167236328
+      ],
+      "object": {
+        "recordId": "furn_de_rope_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Rope_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c80a",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_candle_07_64",
+      "count": 1,
+      "position": [
+        403.3909912109375,
+        514.780029296875,
+        -169.428466796875,
+        0.0,
+        0.0,
+        4.370304584503174
+      ],
+      "object": {
+        "recordId": "light_de_candle_07_64",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Candle_07.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c80b",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_rope_03",
+      "count": 1,
+      "position": [
+        178.70208740234375,
+        513.0172119140625,
+        -20.637598037719727,
+        0.0,
+        0.0,
+        0.014601707458496094
+      ],
+      "object": {
+        "recordId": "furn_de_rope_03",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Rope_03.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c80c",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lantern_08_177_01",
+      "count": 1,
+      "position": [
+        176.33566284179688,
+        516.4082641601562,
+        -40.34026336669922,
+        0.0,
+        0.0,
+        0.8000001907348633
+      ],
+      "object": {
+        "recordId": "light_de_lantern_08_177_01",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lantern_08.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c80d",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "chest_small_02_rndgold",
+      "count": 1,
+      "ownerNpcId": "phane rielle",
+      "position": [
+        369.7057800292969,
+        621.3285522460938,
+        -200.36378479003906,
+        0.0,
+        0.0,
+        0.9707962870597839
+      ],
+      "object": {
+        "recordId": "chest_small_02_rndgold",
+        "type": "CONT",
+        "name": "Сундучок",
+        "model": "o\\Contain_chest_small_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c80e",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_p_stool_01",
+      "count": 1,
+      "position": [
+        368.8280029296875,
+        621.5260009765625,
+        -228.91488647460938,
+        0.0,
+        0.0,
+        0.7853981852531433
+      ],
+      "object": {
+        "recordId": "furn_de_p_stool_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Stool_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c80f",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_02",
+      "count": 1,
+      "position": [
+        768.2725830078125,
+        890.2827758789062,
+        -121.12753295898438,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "flora_ivy_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c810",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        831.1635131835938,
+        870.2300415039062,
+        -107.23202514648438,
+        0.0,
+        0.0,
+        3.4000003337860107
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c811",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        705.3365478515625,
+        889.6940307617188,
+        -107.23202514648438,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c812",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_02",
+      "count": 1,
+      "position": [
+        778.5083618164062,
+        844.7360229492188,
+        -69.94465637207031,
+        0.0,
+        0.0,
+        3.6831870079040527
+      ],
+      "object": {
+        "recordId": "flora_ivy_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c813",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        803.7919921875,
+        806.2764892578125,
+        -38.0807991027832,
+        0.0,
+        0.0,
+        0.600000262260437
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c814",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        876.3857421875,
+        658.0814208984375,
+        -98.81690216064453,
+        0.0,
+        0.0,
+        1.6000001430511475
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c815",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_02",
+      "count": 1,
+      "position": [
+        866.1627807617188,
+        705.678466796875,
+        -96.07276916503906,
+        0.0,
+        0.0,
+        1.4831864833831787
+      ],
+      "object": {
+        "recordId": "flora_ivy_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c816",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        869.020263671875,
+        804.8573608398438,
+        -114.2280502319336,
+        0.0,
+        0.0,
+        4.599999904632568
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c817",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_02",
+      "count": 1,
+      "position": [
+        851.4652709960938,
+        758.1944580078125,
+        -68.31781005859375,
+        0.0,
+        0.0,
+        4.766373157501221
+      ],
+      "object": {
+        "recordId": "flora_ivy_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c818",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_02",
+      "count": 1,
+      "position": [
+        808.438720703125,
+        744.2647705078125,
+        -39.882633209228516,
+        0.0,
+        0.0,
+        0.883186399936676
+      ],
+      "object": {
+        "recordId": "flora_ivy_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c819",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        163.45452880859375,
+        612.2786865234375,
+        -81.546875,
+        0.0,
+        0.0,
+        4.799999237060547
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c81a",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_02",
+      "count": 1,
+      "position": [
+        150.28370666503906,
+        539.4065551757812,
+        -119.41339111328125,
+        0.0,
+        0.0,
+        1.6000001430511475
+      ],
+      "object": {
+        "recordId": "flora_ivy_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c81b",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        140.31231689453125,
+        450.8277282714844,
+        -105.51788330078125,
+        0.0,
+        0.0,
+        4.599999904632568
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c81c",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        206.80361938476562,
+        353.3303527832031,
+        -65.29145812988281,
+        0.0,
+        0.0,
+        5.4977874755859375
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c81d",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_02",
+      "count": 1,
+      "position": [
+        179.58538818359375,
+        401.1297607421875,
+        -64.80052947998047,
+        0.0,
+        0.0,
+        4.483185768127441
+      ],
+      "object": {
+        "recordId": "flora_ivy_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c81e",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        184.82476806640625,
+        466.9319763183594,
+        -71.1900634765625,
+        0.0,
+        0.0,
+        1.5999999046325684
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c81f",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_02",
+      "count": 1,
+      "position": [
+        192.38844299316406,
+        713.033447265625,
+        -73.9489974975586,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "object": {
+        "recordId": "flora_ivy_02",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_02.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c820",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "flora_ivy_01",
+      "count": 1,
+      "position": [
+        194.49822998046875,
+        638.5675048828125,
+        -60.05348205566406,
+        0.0,
+        0.0,
+        4.400000095367432
+      ],
+      "object": {
+        "recordId": "flora_ivy_01",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Flora_ivy_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c821",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        148.16932678222656,
+        754.2911376953125,
+        -19.537954330444336,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c822",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        149.00697326660156,
+        256.1067199707031,
+        -19.92410659790039,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c823",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        766.305419921875,
+        146.09405517578125,
+        -23.218063354492188,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c824",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        876.7275390625,
+        263.0654602050781,
+        -22.157123565673828,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c825",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        876.7275390625,
+        514.4520263671875,
+        -22.157123565673828,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c826",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        506.2653503417969,
+        875.443603515625,
+        -19.537954330444336,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c827",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        258.0211181640625,
+        875.443603515625,
+        -19.537954330444336,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c828",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        0.40663158893585205,
+        -109.4761962890625,
+        -38.2887077331543,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c829",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "light_de_lamp_01_128",
+      "count": 1,
+      "position": [
+        189.14500427246094,
+        836.6170043945312,
+        -123.5739974975586,
+        0.0,
+        0.0,
+        5.483824253082275
+      ],
+      "object": {
+        "recordId": "light_de_lamp_01_128",
+        "type": "LIGH",
+        "name": "",
+        "model": "l\\Light_De_Lamp_01.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c82a",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        511.48065185546875,
+        153.96871948242188,
+        -23.218063354492188,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c82b",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        364.675048828125,
+        12.802268028259277,
+        -22.000629425048828,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c82c",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -365.84478759765625,
+        6.7279510498046875,
+        -22.000629425048828,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c82d",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        250.2451934814453,
+        -109.4761962890625,
+        -22.000629425048828,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c82e",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -247.05726623535156,
+        -109.4761962890625,
+        -22.000629425048828,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c82f",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -133.15081787109375,
+        257.3034973144531,
+        245.3995361328125,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c830",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -248.9810333251953,
+        149.44039916992188,
+        236.73410034179688,
+        0.0,
+        0.0,
+        6.2831854820251465
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c831",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        6.090127468109131,
+        -108.20679473876953,
+        236.73410034179688,
+        0.0,
+        0.0,
+        6.2831854820251465
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c832",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -363.39031982421875,
+        260.1579895019531,
+        236.73410034179688,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c833",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -363.39031982421875,
+        504.15283203125,
+        236.73410034179688,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c834",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -0.8614316582679749,
+        621.1004028320312,
+        216.68028259277344,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c835",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -250.95375061035156,
+        619.9363403320312,
+        236.73410034179688,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c836",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        251.16586303710938,
+        619.9363403320312,
+        236.73410034179688,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c837",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        362.3829345703125,
+        502.7370910644531,
+        236.73410034179688,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c838",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        362.3829345703125,
+        257.19146728515625,
+        236.73410034179688,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c839",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        361.437744140625,
+        8.318349838256836,
+        236.73410034179688,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c83a",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        252.6156005859375,
+        -108.20679473876953,
+        236.73410034179688,
+        0.0,
+        0.0,
+        6.2831854820251465
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c83b",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        8.166504859924316,
+        147.15921020507812,
+        489.7388000488281,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c83c",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -146.37757873535156,
+        275.31689453125,
+        471.6722717285156,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c83d",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -366.2508850097656,
+        275.31689453125,
+        471.6722717285156,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c83e",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -255.6177215576172,
+        146.4285430908203,
+        489.7388000488281,
+        0.0,
+        0.0,
+        6.2831854820251465
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c83f",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        365.60980224609375,
+        260.3560791015625,
+        489.7388000488281,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c840",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -365.32080078125,
+        499.48992919921875,
+        489.7388000488281,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c841",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -255.6177215576172,
+        621.602294921875,
+        489.7388000488281,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c842",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        243.49752807617188,
+        621.7525024414062,
+        489.7388000488281,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c843",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        365.60980224609375,
+        512.04931640625,
+        489.7388000488281,
+        0.0,
+        0.0,
+        4.71238899230957
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c844",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -5.977739334106445,
+        621.7525024414062,
+        489.7388000488281,
+        0.0,
+        0.0,
+        3.1415927410125732
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:05c845",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "furn_de_tapestry_04",
+      "count": 1,
+      "position": [
+        -110.34241485595703,
+        258.0560302734375,
+        489.7388000488281,
+        0.0,
+        0.0,
+        1.5707963705062866
+      ],
+      "object": {
+        "recordId": "furn_de_tapestry_04",
+        "type": "STAT",
+        "name": "",
+        "model": "f\\Furn_De_Tapestry_04.NIF",
+        "source": "Morrowind.esm"
+      }
+    },
+    {
+      "refId": "morrowind.esm:07600f",
+      "cellId": "balmora, south wall cornerclub",
+      "source": "Morrowind.esm",
+      "recordId": "bk_honorthieves",
+      "count": 1,
+      "ownerFactionId": "thieves guild",
+      "factionRank": 0,
+      "position": [
+        -302.10357666015625,
+        572.4508666992188,
+        71.0781478881836,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object": {
+        "recordId": "bk_honorthieves",
+        "type": "BOOK",
+        "name": "О воровской чести",
+        "model": "m\\Text_Octavo_open_06.nif",
+        "source": "Morrowind.esm"
+      }
+    }
+  ],
+  "meshes": {
+    "meshes/f/furn_rug_02.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_rug_02.nif",
+      "sha256": "b61c28bfa7e45d8d91cf82da72396c66d8bac32effbd6bf38f1d8aaf1b6b8534"
+    },
+    "meshes/f/furn_rug_01.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_rug_01.nif",
+      "sha256": "cd15ded97906fd59be2c34dc430f7bd4cce027b44f75a3230646c117a18c987b"
+    },
+    "meshes/f/furn_rug_big_09.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_rug_big_09.nif",
+      "sha256": "5ced2dd38e318f49728a7f5ab8fe43a832760702d21de6f56d99ae4aac631cf2"
+    },
+    "meshes/f/furn_de_bar_02.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_bar_02.nif",
+      "sha256": "be680e9c842a7dbfeb0f9b6c66255b5a3db97401089fa8bccf40646eebd72662"
+    },
+    "meshes/f/furn_de_bar_01.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_bar_01.nif",
+      "sha256": "fbf09d6056d7f1eb0423259e68acf83b61a6ea2fd1f598923e2c339af127d9da"
+    },
+    "meshes/f/furn_de_bar_03.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_bar_03.nif",
+      "sha256": "1fe38437929b0909f4828e337e5cc5a2cf0bbd73eddbf7a24ac75df046b2a522"
+    },
+    "meshes/o/contain_barrel_01.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\o\\contain_barrel_01.nif",
+      "sha256": "9f9df6882d6ab8ccaf2709e9b53aac168c9a0ef6fcc833301b28fadfb3af3fb4"
+    },
+    "meshes/o/contain_barrel10.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\o\\contain_barrel10.nif",
+      "sha256": "a2ee37a4069de8757b23376fd1e04adcfeee3d37ac3fee895404869c414d75ee"
+    },
+    "meshes/o/contain_crate_01.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\o\\contain_crate_01.nif",
+      "sha256": "b9d5e477caf60e5bc8575f4369ff12cf43abfabc947874c4fd157549ef41fdb0"
+    },
+    "meshes/o/contain_com_sack_02.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\o\\contain_com_sack_02.nif",
+      "sha256": "a3bfec9201ad288c00619e9311d5c19fbf4a17ee5ae5cb20a97be54579adf7fc"
+    },
+    "meshes/o/contain_com_sack_01.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\o\\contain_com_sack_01.nif",
+      "sha256": "bf909e37f60b6d2fffa639c0e0134894ec20fa02d961d342db69d2f141041451"
+    },
+    "meshes/f/active_de_bed_13.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\active_de_bed_13.nif",
+      "sha256": "fa9f9d3831e8ae206bf61aa0af89c4e9f83cc90281f59937ae488a1853d76d83"
+    },
+    "meshes/f/furn_de_stool_01.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_stool_01.nif",
+      "sha256": "8c13118bad0d636b50166a55e1f6edb138ba7ad5b51988c9e0e41065f3dc6c70"
+    },
+    "meshes/f/furn_de_table_04.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_table_04.nif",
+      "sha256": "f2e2897934a9a13e7eaf317c1239be0ddb4a7d0aa4c9d9f1ad5e5602a0c879d6"
+    },
+    "meshes/f/furn_de_bench_03.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_bench_03.nif",
+      "sha256": "8a45bc2ab33b795a2a7d92d9234fed630afef1bf355c81e73ac05751e369f853"
+    },
+    "meshes/f/furn_de_bookshelf_01.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_bookshelf_01.nif",
+      "sha256": "5ec13d9274f917c9e8455f9a6c045e770e3c00482e209921a3daa881da5b9f89"
+    },
+    "meshes/f/furn_de_table_02.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_table_02.nif",
+      "sha256": "d9cb42c7b31aef4e4d9835c0864aa695ff2607d7aa4e95fd055e3aa5c37f4ec5"
+    },
+    "meshes/f/furn_de_stool_02.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_stool_02.nif",
+      "sha256": "a86e405b2426112170c419cc6575966ee73fbac0b6b33bdcaf2fe10aff952823"
+    },
+    "meshes/o/contain_chest10.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\o\\contain_chest10.nif",
+      "sha256": "dd293d1a2d0e86f8dadfbd5814a526165a807c694e7eba8ebfb7f04d7510b82c"
+    },
+    "meshes/f/furn_de_shelf_02.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\f\\furn_de_shelf_02.nif",
+      "sha256": "21be10e7b82ae34e13a4d0b2ab03e8165bbc01ec7e919f94cae88fb70d5a2408"
+    },
+    "meshes/o/contain_chest_small_02.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\o\\contain_chest_small_02.nif",
+      "sha256": "4db6e54a384b79c6de35b37e907770dca5e1eb18fad220a21ece6566e1775bef"
+    },
+    "meshes/i/in_hlaalu_hall_corner_01.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_hall_corner_01.nif",
+      "sha256": "989fc4c6105cc8bc9f0d52b079271a3e1e386f9dbeaffd6333c36db269da18e2"
+    },
+    "meshes/i/in_hlaalu_hall_3way.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_hall_3way.nif",
+      "sha256": "1d6892ca77e20cbc818ad3e1d024e4a27ec464fa991cf57fe372fac94615516b"
+    },
+    "meshes/i/in_hlaalu_hall_stairsl.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_hall_stairsl.nif",
+      "sha256": "7a7e28a848eb5bd77dc500b6f63984d2087543e58ecbb799b58a0645d6b356b7"
+    },
+    "meshes/i/in_hlaalu_hall_rail.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_hall_rail.nif",
+      "sha256": "28327b90799e2a052ae57ec44e60b3978667294484e9ac276a2899acf85af365"
+    },
+    "meshes/i/in_hlaalu_wall.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_wall.nif",
+      "sha256": "35ae5f8a7a3cef42f9686e22627b371038e1ab71b6d6a4c61debfd9e9e66d14b"
+    },
+    "meshes/i/in_hlaalu_doorjamb.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_doorjamb.nif",
+      "sha256": "372d33f5683a332d5fff906b54b7e9d069ccacd06430dc152bab5a9b1bcee507"
+    },
+    "meshes/i/in_hlaalu_hallway_center.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_hallway_center.nif",
+      "sha256": "355d654a7a249e870813fdaed190a33e02a09c65b6819f070d08ff5c9628dc82"
+    },
+    "meshes/i/in_hlaalu_room_side.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_room_side.nif",
+      "sha256": "9a347f87f16c9d00c809464603787225140dc927d3d8a2d6905d7b44b1b1c5b6"
+    },
+    "meshes/i/in_hlaalu_room_corner.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_room_corner.nif",
+      "sha256": "1944e69fdfc125d1ccfc11a18765653eaa76bdd51f881bdd45cb7d6b894912ce"
+    },
+    "meshes/i/in_hlaalu_room_door1.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_room_door1.nif",
+      "sha256": "a3b420c05ed90bfbbd0d31e8b1bfdba41e30d779379e56e3d4a2d5e3ccb7a9ff"
+    },
+    "meshes/i/in_hlaalu_room_center.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_room_center.nif",
+      "sha256": "205c9319445835c834180920dfa497c677b1be52de500c87eaff169b2eaca55b"
+    },
+    "meshes/i/in_hlaalu_doorjamb_load.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_doorjamb_load.nif",
+      "sha256": "1cfe5427cb653b8b9a59d12a63d48f4cdc00f71c21c321b32dc7d5562828e66c"
+    },
+    "meshes/i/in_hlaalu_hallway_end.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_hallway_end.nif",
+      "sha256": "a1cc42587695a1c77a0066e4819aa095dc315d301bc99543a1bb7ae288f752d8"
+    },
+    "meshes/d/in_hlaalu_door.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\d\\in_hlaalu_door.nif",
+      "sha256": "19e3c533c0de8e6b4d693dcf0d36cf3a4e5576326d0b00bc2fb07a7e1db91840"
+    },
+    "meshes/i/in_hlaalu_loaddoor_01.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\i\\in_hlaalu_loaddoor_01.nif",
+      "sha256": "5e633244dc49092a9fc95b9c7cad6e3850d0fac9af1eed33d2a037a5433560b2"
+    },
+    "meshes/d/hlaalu_loaddoor_ 02.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\d\\hlaalu_loaddoor_ 02.nif",
+      "sha256": "7aa660b2c3e4614ceb9eade766dc7ff758ebe842d9973ccc8068e97f8571fc2c"
+    },
+    "meshes/x/ex_hlaalu_b_10.nif": {
+      "source": "/private/tmp/south-wall-original-20261127/original-only/Morrowind.bsa:meshes\\x\\ex_hlaalu_b_10.nif",
+      "sha256": "c29d42941c9b73890bf7b8f9bd5ef82d565b7aebf6fb83bcf9108c7b757579b1"
+    }
+  },
+  "scope": "Original source only. Mesh wall cuts at floor+130. Schematic whole-bay stair symbols. Original large furniture footprints. Small objects and hanging decoration omitted. Exterior registration is approximate and anchored at the lower door pair. No native fit or in-game acceptance claim."
+}

@@ -1,0 +1,65 @@
+{
+  "scope": "OFFLINE KF preview; original Robert bind/weights; not native OpenMW footage",
+  "body_reference": "/private/tmp/requiem-sleep-headarms-20261120/robert_with_head.json",
+  "body_reference_sha256": "01a5be928175d90c8f96e0e1de3b89c61c56bdf9e8773524ae82c7d836048ac7",
+  "clips": [
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/sleep_motion_20261120/entries/headarms_laying_sleeping.kf",
+      "sha256": "5e4f191bd5e4702c1a5fa5583d5fe1606272a30fcb6b460d99ac1e2383f89b97",
+      "loop_seconds": 4.799999237060547,
+      "sampled_phases": 144,
+      "label": "Candidate",
+      "min_leg_x_separating_gap_units": -86.77873606854085
+    }
+  ],
+  "view": "top",
+  "non_cyclic": true,
+  "timing": "non-cyclic full clip",
+  "preview_seconds": 4.8,
+  "study_scene": {
+    "floorHeight": -0.6,
+    "boxes": [
+      {
+        "name": "Mattress",
+        "center": [
+          0.3,
+          0,
+          -0.06375
+        ],
+        "size": [
+          2.137,
+          0.889,
+          0.1
+        ],
+        "color": [
+          0.42,
+          0.2,
+          0.09,
+          1
+        ]
+      },
+      {
+        "name": "Painted pillow region",
+        "center": [
+          -0.5,
+          0,
+          -0.0137
+        ],
+        "size": [
+          0.525,
+          0.885,
+          0.0001
+        ],
+        "color": [
+          0.84,
+          0.81,
+          0.69,
+          1
+        ]
+      }
+    ],
+    "note": "Measured common bed03 painted pillow, relative to the actual settled native root; offline ordinary Robert + separate vanilla head. Not native game footage."
+  },
+  "gif_frames": 144,
+  "gif_cycle_ms": 4800
+}

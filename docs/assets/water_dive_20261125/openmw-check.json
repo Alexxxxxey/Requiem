@@ -1,0 +1,220 @@
+{
+  "engine": "OpenMW 0.51.0, separate Robert body profile, native jump witness and Swim events",
+  "units": "OpenMW world units relative to water level 0",
+  "characters": {
+    "female": "Dunmer, female",
+    "male": "Dunmer, male",
+    "altmer": "Altmer, male"
+  },
+  "cases": {
+    "female": {
+      "bank": {
+        "bankZ": 0,
+        "bedDepth": 122,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 1.0,
+        "entryStartFraction": 0.609
+      },
+      "border": {
+        "bankZ": 8,
+        "bedDepth": 121.5,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 9.0,
+        "entryStartFraction": 0.0
+      },
+      "wade": {
+        "bankZ": 8,
+        "bedDepth": 119,
+        "witness": true,
+        "dive": false,
+        "swimming": false,
+        "bridge": false,
+        "resumedSwim": false,
+        "takeoffZ": 9.0
+      },
+      "medium": {
+        "bankZ": 28,
+        "bedDepth": 136,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 29.0,
+        "entryStartFraction": 0.0
+      },
+      "walk": {
+        "bankZ": 0,
+        "bedDepth": 136,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 1.0,
+        "entryStartFraction": 0.158
+      },
+      "fall": {
+        "bankZ": 0,
+        "bedDepth": 136,
+        "witness": false,
+        "dive": false,
+        "swimming": true,
+        "bridge": false,
+        "resumedSwim": false
+      },
+      "dry": {
+        "bankZ": 18,
+        "bedDepth": -3,
+        "witness": true,
+        "dive": false,
+        "swimming": false,
+        "bridge": false,
+        "resumedSwim": false,
+        "takeoffZ": 19.0
+      },
+      "cliff": {
+        "bankZ": 256,
+        "bedDepth": 260,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 257.0,
+        "entryStartFraction": 0.0
+      }
+    },
+    "male": {
+      "bank": {
+        "bankZ": 0,
+        "bedDepth": 122,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 1.0,
+        "entryStartFraction": 0.848
+      },
+      "border": {
+        "bankZ": 8,
+        "bedDepth": 121.5,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 9.0,
+        "entryStartFraction": 0.408
+      },
+      "wade": {
+        "bankZ": 8,
+        "bedDepth": 119,
+        "witness": true,
+        "dive": false,
+        "swimming": false,
+        "bridge": false,
+        "resumedSwim": false,
+        "takeoffZ": 9.0
+      },
+      "medium": {
+        "bankZ": 28,
+        "bedDepth": 136,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 29.0,
+        "entryStartFraction": 0.232
+      },
+      "walk": {
+        "bankZ": 0,
+        "bedDepth": 136,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 1.0,
+        "entryStartFraction": 0.07
+      },
+      "fall": {
+        "bankZ": 0,
+        "bedDepth": 136,
+        "witness": false,
+        "dive": false,
+        "swimming": true,
+        "bridge": false,
+        "resumedSwim": false
+      },
+      "dry": {
+        "bankZ": 18,
+        "bedDepth": -3,
+        "witness": true,
+        "dive": false,
+        "swimming": false,
+        "bridge": false,
+        "resumedSwim": false,
+        "takeoffZ": 19.0
+      },
+      "cliff": {
+        "bankZ": 256,
+        "bedDepth": 260,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "takeoffZ": 257.0,
+        "entryStartFraction": 0.004
+      }
+    },
+    "altmer": {
+      "bank": {
+        "bankZ": 0,
+        "bedDepth": 122,
+        "witness": true,
+        "dive": false,
+        "swimming": false,
+        "bridge": false,
+        "resumedSwim": false,
+        "feetThreshold": 131.67,
+        "takeoffZ": 1.0
+      },
+      "medium": {
+        "bankZ": 28,
+        "bedDepth": 136,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "feetThreshold": 131.67,
+        "takeoffZ": 29.0,
+        "entryStartFraction": 0.0
+      },
+      "ford": {
+        "bankZ": -4,
+        "bedDepth": 136,
+        "witness": true,
+        "dive": true,
+        "swimming": true,
+        "bridge": true,
+        "resumedSwim": true,
+        "feetThreshold": 131.67,
+        "takeoffZ": -3.0,
+        "entryStartFraction": 0.009
+      }
+    }
+  }
+}

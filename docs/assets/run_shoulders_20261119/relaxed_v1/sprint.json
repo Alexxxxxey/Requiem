@@ -1,0 +1,93 @@
+{
+  "animation_group": "requiemsprintforward",
+  "source_frames": [
+    0,
+    16
+  ],
+  "loop_duration": 0.5333333333333333,
+  "duration": 0.9333272298177083,
+  "entrance_duration": 0.1999969482421875,
+  "exit_duration": 0.1999969482421875,
+  "stride_units": 236.71549537497046,
+  "source_to_native_scale": 78.4620731430486,
+  "native_root_velocity": 443.8415538280696,
+  "vanilla_root_velocity": 222.85689791881242,
+  "timing_mode": "source",
+  "source_loop_duration": 0.5333333333333333,
+  "ground_offset": -3.5458645862585656,
+  "source_seam_degrees": {
+    "Bip01 Pelvis": 2.9310234450883948e-05,
+    "Bip01 Spine": 0.00011936153007389312,
+    "Bip01 Spine1": 5.288121340913046e-05,
+    "Bip01 Spine2": 1.1161563915272334e-05,
+    "Bip01 Neck": 5.0368425517197286e-05,
+    "Bip01 Head": 1.0456517562587475e-05,
+    "Bip01 L Clavicle": 4.012749595602019e-05,
+    "Bip01 L UpperArm": 3.484594780490612e-05,
+    "Bip01 L Forearm": 3.0061199524524922e-05,
+    "Bip01 L Hand": 5.115958956526132e-05,
+    "Bip01 L Thigh": 2.4922407684969743e-05,
+    "Bip01 L Calf": 4.537555580468262e-05,
+    "Bip01 L Foot": 5.145496453129681e-05,
+    "Bip01 L Toe0": 9.723116717984746e-06,
+    "Bip01 R Clavicle": 4.982404860314298e-05,
+    "Bip01 R UpperArm": 3.516949991968839e-05,
+    "Bip01 R Forearm": 3.558437880771373e-05,
+    "Bip01 R Hand": 2.9843041997766872e-05,
+    "Bip01 R Thigh": 0.0001986053340758065,
+    "Bip01 R Calf": 0.00016765071215278884,
+    "Bip01 R Foot": 0.00010098802686484236,
+    "Bip01 R Toe0": 9.834043489171792e-05
+  },
+  "ground_reference": "virtualToePercentile",
+  "virtual_toe_ground_offset": -3.5458645862585656,
+  "art_config": {
+    "status": "SHARED RELAXED SHOULDERS / INSTALLED TRIAL / TEST / NOT FINAL",
+    "poseRefinementsEnabled": false,
+    "timingMode": "source",
+    "firstFrame": 0,
+    "lastFrame": 16,
+    "sampleFps": 60,
+    "trunkLeanDegrees": 0.0,
+    "neckLeanDegrees": 0.0,
+    "headLeanDegrees": 0.0,
+    "strideScale": 1.0,
+    "footOutwardDegrees": 0.0,
+    "footYawCorrectionStrength": 0.0,
+    "footYawCorrectionMaxDegrees": 0.0,
+    "legReachMargin": 0.02,
+    "swingThighDriveDegrees": 0.0,
+    "swingKneeFoldDegrees": 0.0,
+    "swingThighPeak": 0.65,
+    "swingKneePeak": 0.38,
+    "lateralAnkleMeanOutwardUnits": 0.0,
+    "lateralAnkleExcursionScale": 1.0,
+    "groundPercentile": 15,
+    "animationGroup": "requiemsprintforward",
+    "movementMode": "sprint",
+    "clavicleDepressionDegrees": 4.0
+  },
+  "effective_stride_gain": 1.0,
+  "reach_limited_samples": 0,
+  "foot_yaw_degrees": {
+    "L": {
+      "mean_before": -2.2486886928061387,
+      "mean_after": -2.2486886928061387
+    },
+    "R": {
+      "mean_before": -20.454354618734705,
+      "mean_after": -20.454354618734705
+    }
+  },
+  "swing_recovery": {},
+  "lateral_refinement": {},
+  "channels": 33,
+  "source_motion_sha256": "0025e9c59867c52b411c8664d76611dbe3ff431a06f8efa25dd7a31088086863",
+  "scope": "native requiemsprintforward humanoid trial; movement ramp separately owned by movement.lua",
+  "validation": {
+    "native_kf_roundtrip": "PASS",
+    "closed_local_pose": "PASS"
+  },
+  "clavicle_depression_degrees": 4.0,
+  "kf_sha256": "62c3f583dda76be6a77cb0d06c678d161f1b0e866586807b8cc41517e2aff796"
+}

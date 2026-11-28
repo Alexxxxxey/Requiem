@@ -1,0 +1,233 @@
+{
+  "status": "READ-ONLY POSE DIAGNOSTIC / NO RUNTIME CHANGE",
+  "method": "241 evenly spaced loop phases; clavicle elevation relative to torso horizontal, derived from Spine2->Neck; positive means upward",
+  "bind_rigs_identical": true,
+  "clips": {
+    "idle": {
+      "asset": "/private/tmp/requiem-run-width-20261119/source/xbase_anim.kf",
+      "sha256": "be084c4814b951f50d34c0e41787dd920cb945ad4da149c9a64390d989ec635b",
+      "loop_seconds": 2.6666667461395264,
+      "native": {
+        "L": {
+          "clavicle_elevation_degrees": {
+            "min": -30.45916421849273,
+            "mean": -28.45086747914444,
+            "max": -26.459154686004204
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 11.335350155000993,
+            "mean": 11.436964367269288,
+            "max": 11.641254032760276
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -4.847047123080823,
+            "mean": -4.554311829344867,
+            "max": -4.2603249431474275
+          }
+        },
+        "R": {
+          "clavicle_elevation_degrees": {
+            "min": -30.4591462409643,
+            "mean": -28.450846203774343,
+            "max": -26.459136392057196
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 11.831022573198913,
+            "mean": 12.049057399418858,
+            "max": 12.292071898115346
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -4.847045055749871,
+            "mean": -4.554309211520931,
+            "max": -4.260322479897826
+          }
+        }
+      }
+    },
+    "vanilla_run": {
+      "asset": "/private/tmp/requiem-run-width-20261119/source/xbase_anim.kf",
+      "sha256": "be084c4814b951f50d34c0e41787dd920cb945ad4da149c9a64390d989ec635b",
+      "loop_seconds": 0.9333343505859375,
+      "native": {
+        "L": {
+          "clavicle_elevation_degrees": {
+            "min": -23.286117588454296,
+            "mean": -17.492779581688367,
+            "max": -13.774905670451309
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 32.65781571643317,
+            "mean": 45.091658870418975,
+            "max": 67.35452583426027
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -3.779615772467948,
+            "mean": -2.8713425288147825,
+            "max": -2.2764377591996285
+          }
+        },
+        "R": {
+          "clavicle_elevation_degrees": {
+            "min": -8.712868389261157,
+            "mean": -2.0654443649711762,
+            "max": 4.296842488245069
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 33.98816471241769,
+            "mean": 52.58859171080378,
+            "max": 77.26643170687804
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -1.448186501425344,
+            "mean": -0.3437692519736834,
+            "max": 0.7165535490262098
+          }
+        }
+      }
+    },
+    "run": {
+      "asset": "/Users/aleksey/Code/Requiem/Requiem/Animations/xbase_anim/zz_requiem_kimodo_run.kf",
+      "sha256": "4e88dd4b654c40c84d606e07fc918ef0c1b2041abf1afa394d32417908f89a9c",
+      "loop_seconds": 0.7333333492279053,
+      "native": {
+        "L": {
+          "clavicle_elevation_degrees": {
+            "min": -19.278653672295587,
+            "mean": -13.94901998716695,
+            "max": -10.298451531249768
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 18.756740881410224,
+            "mean": 32.17232196483469,
+            "max": 43.802988119995725
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -3.0200612553920543,
+            "mean": -2.206577331820684,
+            "max": -1.7084371550337254
+          }
+        },
+        "R": {
+          "clavicle_elevation_degrees": {
+            "min": -14.16063573131684,
+            "mean": -7.469193743574384,
+            "max": -1.3617197572491762
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 28.078701569481485,
+            "mean": 37.59938919819809,
+            "max": 49.66381589972651
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -2.4391648198432505,
+            "mean": -1.3115012840011195,
+            "max": -0.3604546753216162
+          }
+        }
+      },
+      "source_clavicle_elevation_degrees": {
+        "L": {
+          "min": -19.35126861752048,
+          "mean": -13.948893137858411,
+          "max": -10.280189081575296
+        },
+        "R": {
+          "min": -14.21124059267561,
+          "mean": -7.469295398134871,
+          "max": -1.3489171755148455
+        }
+      },
+      "source_elevation_error_degrees": {
+        "L": {
+          "mean_signed": -0.00012684930853796867,
+          "max_absolute": 0.08521020815334879
+        },
+        "R": {
+          "mean_signed": 0.00010165456048567298,
+          "max_absolute": 0.10049596885125389
+        }
+      },
+      "source_motion_sha256": "d7f8cbcc655ac8ce4a71ce1ba1e383ad78e37dcc4df21757e7313febd7f399a4",
+      "mean_clavicle_raise_vs_idle_degrees": {
+        "L": 14.501847491977488,
+        "R": 20.98165246019996
+      }
+    },
+    "sprint": {
+      "asset": "/Users/aleksey/Code/Requiem/Requiem/Animations/xbase_anim/zz_requiem_sprint.kf",
+      "sha256": "210b6526f4f33a7cc7930c93e5efd673962b064cb62b7a5085e23dbade59268b",
+      "loop_seconds": 0.5333333611488342,
+      "native": {
+        "L": {
+          "clavicle_elevation_degrees": {
+            "min": -25.365468570893736,
+            "mean": -10.990712547645549,
+            "max": -0.7072707861669202
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 9.33145008051179,
+            "mean": 44.789404204412,
+            "max": 70.86146633046346
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -4.0465167652379535,
+            "mean": -1.7608750536165763,
+            "max": -0.13216931847826707
+          }
+        },
+        "R": {
+          "clavicle_elevation_degrees": {
+            "min": -20.46971275212274,
+            "mean": -6.630157604261274,
+            "max": 2.0924788139194934
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 12.911092587152826,
+            "mean": 39.19733484580055,
+            "max": 71.93464503599218
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -3.415574520552183,
+            "mean": -1.1079947994575423,
+            "max": 0.4657930527465959
+          }
+        }
+      },
+      "source_clavicle_elevation_degrees": {
+        "L": {
+          "min": -25.379459805907445,
+          "mean": -10.990672142092794,
+          "max": -0.6920766961828946
+        },
+        "R": {
+          "min": -20.444882229930247,
+          "mean": -6.6304779376840255,
+          "max": 2.056614425472497
+        }
+      },
+      "source_elevation_error_degrees": {
+        "L": {
+          "mean_signed": -4.040555275522695e-05,
+          "max_absolute": 0.1336574751315016
+        },
+        "R": {
+          "mean_signed": 0.00032033342275057495,
+          "max_absolute": 0.14682157746111102
+        }
+      },
+      "source_motion_sha256": "0025e9c59867c52b411c8664d76611dbe3ff431a06f8efa25dd7a31088086863",
+      "mean_clavicle_raise_vs_idle_degrees": {
+        "L": 17.46015493149889,
+        "R": 21.82068859951307
+      }
+    }
+  },
+  "limitations": [
+    "Native Idle is a comparison pose, not a running-quality standard",
+    "Bone pivots differ across Mixamo/Robert; source head/neck distances are not anatomical measurements",
+    "No new native running capture or equipped/armour visual certification",
+    "No motion, body, config, balance or save changes"
+  ],
+  "runtime_unchanged": true,
+  "source_bodies_unchanged": true
+}

@@ -1,0 +1,233 @@
+{
+  "status": "READ-ONLY POSE DIAGNOSTIC / NO RUNTIME CHANGE",
+  "method": "241 evenly spaced loop phases; clavicle elevation relative to torso horizontal, derived from Spine2->Neck; positive means upward",
+  "bind_rigs_identical": true,
+  "clips": {
+    "idle": {
+      "asset": "/private/tmp/requiem-run-width-20261119/source/xbase_anim.kf",
+      "sha256": "be084c4814b951f50d34c0e41787dd920cb945ad4da149c9a64390d989ec635b",
+      "loop_seconds": 2.6666667461395264,
+      "native": {
+        "L": {
+          "clavicle_elevation_degrees": {
+            "min": -30.45916421849273,
+            "mean": -28.45086747914444,
+            "max": -26.459154686004204
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 11.335350155000993,
+            "mean": 11.436964367269288,
+            "max": 11.641254032760276
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -4.847047123080823,
+            "mean": -4.554311829344867,
+            "max": -4.2603249431474275
+          }
+        },
+        "R": {
+          "clavicle_elevation_degrees": {
+            "min": -30.4591462409643,
+            "mean": -28.450846203774343,
+            "max": -26.459136392057196
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 11.831022573198913,
+            "mean": 12.049057399418858,
+            "max": 12.292071898115346
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -4.847045055749871,
+            "mean": -4.554309211520931,
+            "max": -4.260322479897826
+          }
+        }
+      }
+    },
+    "vanilla_run": {
+      "asset": "/private/tmp/requiem-run-width-20261119/source/xbase_anim.kf",
+      "sha256": "be084c4814b951f50d34c0e41787dd920cb945ad4da149c9a64390d989ec635b",
+      "loop_seconds": 0.9333343505859375,
+      "native": {
+        "L": {
+          "clavicle_elevation_degrees": {
+            "min": -23.286117588454296,
+            "mean": -17.492779581688367,
+            "max": -13.774905670451309
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 32.65781571643317,
+            "mean": 45.091658870418975,
+            "max": 67.35452583426027
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -3.779615772467948,
+            "mean": -2.8713425288147825,
+            "max": -2.2764377591996285
+          }
+        },
+        "R": {
+          "clavicle_elevation_degrees": {
+            "min": -8.712868389261157,
+            "mean": -2.0654443649711762,
+            "max": 4.296842488245069
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 33.98816471241769,
+            "mean": 52.58859171080378,
+            "max": 77.26643170687804
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -1.448186501425344,
+            "mean": -0.3437692519736834,
+            "max": 0.7165535490262098
+          }
+        }
+      }
+    },
+    "run": {
+      "asset": "docs/assets/run_shoulders_20261119/relaxed_v1/run.kf",
+      "sha256": "cc4931d49616d89919dbfb557d361d0349db90cfe13188aa0cf278db8250e729",
+      "loop_seconds": 0.7333333492279053,
+      "native": {
+        "L": {
+          "clavicle_elevation_degrees": {
+            "min": -23.278651095890897,
+            "mean": -17.949019717851485,
+            "max": -14.298451166513892
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 14.761375600979873,
+            "mean": 28.281965213801854,
+            "max": 39.910670228336265
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -3.6419331038461613,
+            "mean": -2.847710650581322,
+            "max": -2.357299770520585
+          }
+        },
+        "R": {
+          "clavicle_elevation_degrees": {
+            "min": -18.1606359884472,
+            "mean": -11.469193941958704,
+            "max": -5.361720370238221
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 24.142034346761363,
+            "mean": 33.79716698566689,
+            "max": 46.19359105257456
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -3.0801619081248317,
+            "mean": -1.9686564819175623,
+            "max": -1.0266743928589137
+          }
+        }
+      },
+      "source_clavicle_elevation_degrees": {
+        "L": {
+          "min": -19.35126861752048,
+          "mean": -13.948893137858411,
+          "max": -10.280189081575296
+        },
+        "R": {
+          "min": -14.21124059267561,
+          "mean": -7.469295398134871,
+          "max": -1.3489171755148455
+        }
+      },
+      "source_elevation_error_degrees": {
+        "L": {
+          "mean_signed": -4.000126579993072,
+          "max_absolute": 4.046908453050401
+        },
+        "R": {
+          "mean_signed": -3.9998985438238304,
+          "max_absolute": 4.06767052238008
+        }
+      },
+      "source_motion_sha256": "d7f8cbcc655ac8ce4a71ce1ba1e383ad78e37dcc4df21757e7313febd7f399a4",
+      "mean_clavicle_raise_vs_idle_degrees": {
+        "L": 10.501847761292954,
+        "R": 16.98165226181564
+      }
+    },
+    "sprint": {
+      "asset": "docs/assets/run_shoulders_20261119/relaxed_v1/sprint.kf",
+      "sha256": "62c3f583dda76be6a77cb0d06c678d161f1b0e866586807b8cc41517e2aff796",
+      "loop_seconds": 0.5333333611488342,
+      "native": {
+        "L": {
+          "clavicle_elevation_degrees": {
+            "min": -29.365468612098397,
+            "mean": -14.990712898219194,
+            "max": -4.707270300109155
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 5.408594871965131,
+            "mean": 41.91271992023472,
+            "max": 67.88692685678475
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -4.639202348414418,
+            "mean": -2.404633436158282,
+            "max": -0.7984919784847542
+          }
+        },
+        "R": {
+          "clavicle_elevation_degrees": {
+            "min": -24.46971150077585,
+            "mean": -10.630162370970623,
+            "max": -1.9075586021687292
+          },
+          "upper_arm_from_torso_down_degrees": {
+            "min": 8.935832463387275,
+            "mean": 36.49088731562486,
+            "max": 69.30225865917772
+          },
+          "shoulder_height_relative_neck_units": {
+            "min": -4.032276885972654,
+            "mean": -1.7633045691713884,
+            "max": -0.20158032174026896
+          }
+        }
+      },
+      "source_clavicle_elevation_degrees": {
+        "L": {
+          "min": -25.379459805907445,
+          "mean": -10.990672142092794,
+          "max": -0.6920766961828946
+        },
+        "R": {
+          "min": -20.444882229930247,
+          "mean": -6.6304779376840255,
+          "max": 2.056614425472497
+        }
+      },
+      "source_elevation_error_degrees": {
+        "L": {
+          "mean_signed": -4.0000407561264,
+          "max_absolute": 4.133675382326896
+        },
+        "R": {
+          "mean_signed": -3.999684433286597,
+          "max_absolute": 4.146486546464349
+        }
+      },
+      "source_motion_sha256": "0025e9c59867c52b411c8664d76611dbe3ff431a06f8efa25dd7a31088086863",
+      "mean_clavicle_raise_vs_idle_degrees": {
+        "L": 13.460154580925245,
+        "R": 17.82068383280372
+      }
+    }
+  },
+  "limitations": [
+    "Native Idle is a comparison pose, not a running-quality standard",
+    "Bone pivots differ across Mixamo/Robert; source head/neck distances are not anatomical measurements",
+    "No new native running capture or equipped/armour visual certification",
+    "No motion, body, config, balance or save changes"
+  ],
+  "runtime_unchanged": true,
+  "source_bodies_unchanged": true
+}

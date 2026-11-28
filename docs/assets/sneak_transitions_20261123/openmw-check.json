@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-24",
+  "started": "2026-11-23",
+  "status": "IMPLEMENTED / scoped TESTED; user visual acceptance pending",
+  "engine": "OpenMW0.51.0",
+  "native": {
+    "Female": {
+      "completed": true,
+      "errors": 0,
+      "inventory_pauses": 1,
+      "groups": {
+        "idle": "requiemcrouchidle",
+        "slow": "requiemcrouchforward",
+        "stopSlow": "requiemcrouchidle",
+        "fast": "requiemcrouchrunforward",
+        "stopFast": "requiemcrouchidle",
+        "slowAgain": "requiemcrouchforward",
+        "toggleFast": "requiemcrouchrunforward",
+        "toggleSlow": "requiemcrouchforward",
+        "idleRunHeld": "requiemcrouchidle",
+        "fastPrep": "requiemcrouchrunforward",
+        "quarterRight": "requiemcrouchrunforward",
+        "quarterRightFinish": "requiemcrouchrunforward",
+        "quarterLeft": "requiemcrouchrunforward",
+        "quarterLeftFinish": "requiemcrouchrunforward",
+        "halfRightFinish": "requiemcrouchrunforward",
+        "halfLeftFinish": "requiemcrouchrunforward",
+        "fast_resume": "requiemcrouchrunforward",
+        "fast_rest": "requiemcrouchidle"
+      },
+      "gaits": {
+        "slow": {
+          "group": "requiemcrouchforward",
+          "source_folder": "forward",
+          "source_cycle_seconds": 1.0333333333333334,
+          "source_stride_velocity": 111.74097931897057,
+          "observed_speed": 97.5,
+          "animation_rate": 0.8726,
+          "seconds_between_steps": 0.5921002368400947
+        },
+        "fast": {
+          "group": "requiemcrouchrunforward",
+          "source_folder": "run/forward",
+          "source_cycle_seconds": 0.8666666666666667,
+          "source_stride_velocity": 242.24469877616215,
+          "observed_speed": 204.78,
+          "animation_rate": 0.8453,
+          "seconds_between_steps": 0.5126385109822943
+        }
+      }
+    },
+    "Male": {
+      "completed": true,
+      "errors": 0,
+      "inventory_pauses": 1,
+      "groups": {
+        "idle": "requiemcrouchidle",
+        "slow": "requiemcrouchforward",
+        "stopSlow": "requiemcrouchidle",
+        "fast": "requiemcrouchrunforward",
+        "stopFast": "requiemcrouchidle",
+        "slowAgain": "requiemcrouchforward",
+        "toggleFast": "requiemcrouchrunforward",
+        "toggleSlow": "requiemcrouchforward",
+        "idleRunHeld": "requiemcrouchidle",
+        "fastPrep": "requiemcrouchrunforward",
+        "quarterRight": "requiemcrouchrunforward",
+        "quarterRightFinish": "requiemcrouchrunforward",
+        "quarterLeft": "requiemcrouchrunforward",
+        "quarterLeftFinish": "requiemcrouchrunforward",
+        "halfRightFinish": "requiemcrouchrunforward",
+        "halfLeftFinish": "requiemcrouchrunforward",
+        "fast_resume": "requiemcrouchrunforward",
+        "fast_rest": "requiemcrouchidle"
+      },
+      "gaits": {
+        "slow": {
+          "group": "requiemcrouchforward",
+          "source_folder": "forward",
+          "source_cycle_seconds": 1.0333333333333334,
+          "source_stride_velocity": 111.74097931897057,
+          "observed_speed": 97.5,
+          "animation_rate": 0.8726,
+          "seconds_between_steps": 0.5921002368400947
+        },
+        "fast": {
+          "group": "requiemcrouchrunforward",
+          "source_folder": "run/forward",
+          "source_cycle_seconds": 0.8666666666666667,
+          "source_stride_velocity": 242.24469877616215,
+          "observed_speed": 204.78,
+          "animation_rate": 0.8453,
+          "seconds_between_steps": 0.5126385109822943
+        }
+      }
+    }
+  },
+  "blend_seconds": {
+    "idle_to_gait": 0.4,
+    "gait_to_idle": 0.45
+  },
+  "easing": "sineInOut",
+  "settings": "Private profile smooth animation transitions=true; body and dependency assets read-only.",
+  "turn_policy": {
+    "sneakWalking": "disabled",
+    "running_and_sneakRunning": "150 degrees in the retained0.30s window, minimum instantaneous rate400 degrees/s",
+    "sprint": "unchanged150/0.24s"
+  },
+  "routing": "Slow Crouched Walking vs distinct Standing Run source; rate follows observed travel divided by each clip own stride velocity. No accelerated Walk substitution.",
+  "preserved_hashes": {
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "73e72fd4ec717a36b68ad03c90b2a4bdf58203b2a70d8e9ff7d2b7ea79c745be",
+    "Animations/xbase_anim/zz_requiem_sneak_walk_turn.kf": "427ed4b1ec5d6711f8379915bfb54d37c72e3fea3f99f53e37c835ff37ba2295",
+    "scripts/Requiem/source_turn_data.lua": "482f4dfbcc987e8e4e1ee1ca4be5ca27b5e7542ccbfd26b4248612ad4642ba7b"
+  },
+  "sha256": {
+    "scripts/Requiem/crouch_walk_animation.lua": "af956335188b7329e7e810a6a360ea45e43545e8f05835611734d850bf6065d8",
+    "tools/build_crouch_walk.py": "47d09300fa32826ccde9812b74ef20219deb1eae254b67eb7e74639dd8acd556",
+    "tools/animation_assets/crouch_kneeling_trial.json": "64bf6ad94b817dd8b7bc104767cb16ca81f45e6d8c2175bedaa8b78b131962d6",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.yaml": "efef029e9622cdd94376a9db2d2c5a14adb8e871d800dd79b9b9f4e50a49f9bb",
+    "Animations/xbase_anim/zz_requiem_crouch_walk.kf": "73e72fd4ec717a36b68ad03c90b2a4bdf58203b2a70d8e9ff7d2b7ea79c745be",
+    "scripts/Requiem/source_turn_data.lua": "482f4dfbcc987e8e4e1ee1ca4be5ca27b5e7542ccbfd26b4248612ad4642ba7b",
+    "tools/test_source_turn.lua": "3029af83274dde678dcf70af689c254f76743c7eb5aa916f8a8f6a827db42d75",
+    "tools/test_crouch_idle_turn.lua": "7eb0e5cc047687079e2b0a74e8c54ed7ce9577f91c0b32aa0c8be7a91fb49827"
+  },
+  "tests": "PASS2 Lua syntax files; six scoped runtime suites, including8 directional slow/fast idle/gait model cases; YAML/generator parity and retained turn rules; unchanged KF banks and source metadata; bounded native forward cases on ordinary Robert0.3 female/male.",
+  "untested": [
+    "user visual acceptance on regular terrain",
+    "native bone-level blend-time telemetry unavailable; timings are rule configuration, not direct live measurements",
+    "native save replay",
+    "native side/back idle transitions",
+    "footstep audio"
+  ],
+  "capture": "F12 stills around10Hz with actual timing and250ms end hold; not full-framerate video. Male left/female right. Sound disabled.",
+  "save": "No schema/migration change; use current-state load cleanup; restart OpenMW.",
+  "commit": "none",
+  "zip": "none",
+  "user_profile_smooth_animation_transitions": true,
+  "user_profile_change": false
+}

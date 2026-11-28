@@ -1,0 +1,211 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "body": "Original male and female Robert, sheathed player, isolated flat cell with 64- and 448-unit ledges.",
+  "before": {
+    "female_held_forward_after_stationary_takeoff": {
+      "distance_during_grounded_jump_pose": 50.367,
+      "seconds": 0.417
+    },
+    "female_walking_air_lane": [
+      "jump"
+    ]
+  },
+  "cases": {
+    "male": {
+      "standingHeld": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.267,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 88.01,
+        "views": [
+          "third"
+        ]
+      },
+      "fpHeld": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.267,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 108.46,
+        "views": [
+          "first"
+        ]
+      },
+      "walk": {
+        "air_group": "requiemjumpwalk",
+        "phases": [
+          "rise",
+          "fall"
+        ],
+        "grounded_gait": "walkforward"
+      },
+      "walkSide": {
+        "air_group": "requiemjumpwalk",
+        "phases": [
+          "rise",
+          "fall"
+        ],
+        "grounded_gait": "walkforward"
+      },
+      "walkBack": {
+        "air_group": "requiemjumpwalk",
+        "phases": [
+          "rise",
+          "fall"
+        ],
+        "grounded_gait": "walkback"
+      },
+      "release": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.267,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 0.0,
+        "views": [
+          "third"
+        ]
+      },
+      "standStill": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.268,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 0.0,
+        "views": [
+          "third"
+        ]
+      },
+      "soft": {
+        "recovery": "rqlandsoft",
+        "contact_to_unlock_seconds": 0.817,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 16.67,
+        "views": [
+          "third"
+        ]
+      },
+      "hard": {
+        "recovery": "rqlandhard",
+        "contact_to_unlock_seconds": 1.95,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 27.15,
+        "views": [
+          "third"
+        ]
+      },
+      "run": {
+        "air_group": "requiemjumpforward",
+        "phases": [
+          "rise",
+          "fall"
+        ],
+        "grounded_gait": "runforward"
+      },
+      "fpSwitch": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.267,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 89.04,
+        "views": [
+          "first",
+          "third"
+        ]
+      }
+    },
+    "female": {
+      "standingHeld": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.267,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 87.76,
+        "views": [
+          "third"
+        ]
+      },
+      "fpHeld": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.267,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 108.34,
+        "views": [
+          "first"
+        ]
+      },
+      "walk": {
+        "air_group": "requiemjumpwalk",
+        "phases": [
+          "rise",
+          "fall"
+        ],
+        "grounded_gait": "walkforward"
+      },
+      "walkSide": {
+        "air_group": "requiemjumpwalk",
+        "phases": [
+          "rise",
+          "fall"
+        ],
+        "grounded_gait": "walkforward"
+      },
+      "walkBack": {
+        "air_group": "requiemjumpwalk",
+        "phases": [
+          "rise",
+          "fall"
+        ],
+        "grounded_gait": "walkback"
+      },
+      "release": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.267,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 0.0,
+        "views": [
+          "third"
+        ]
+      },
+      "standStill": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.267,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 0.0,
+        "views": [
+          "third"
+        ]
+      },
+      "soft": {
+        "recovery": "rqlandsoft",
+        "contact_to_unlock_seconds": 0.819,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 16.92,
+        "views": [
+          "third"
+        ]
+      },
+      "hard": {
+        "recovery": "rqlandhard",
+        "contact_to_unlock_seconds": 1.956,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 28.11,
+        "views": [
+          "third"
+        ]
+      },
+      "run": {
+        "air_group": "requiemjumpforward",
+        "phases": [
+          "rise",
+          "fall"
+        ],
+        "grounded_gait": "runforward"
+      },
+      "fpSwitch": {
+        "recovery": "rqlandlight",
+        "contact_to_unlock_seconds": 0.243,
+        "max_horizontal_displacement_through_unlock": 0.0,
+        "after_unlock_travel": 90.78,
+        "views": [
+          "first",
+          "third"
+        ]
+      }
+    }
+  }
+}

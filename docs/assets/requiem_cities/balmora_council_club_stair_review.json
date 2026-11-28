@@ -1,0 +1,797 @@
+{
+  "date": "2026-11-15",
+  "status": "IMPLEMENTED / focused checks and isolated native walking/visual inspection TESTED / user acceptance pending",
+  "correction": "Earlier supported-centreline/native walking tests did not establish structural seam acceptance. User screenshots215..220 showed missing intermediate enclosure and a floor-corner wedge.",
+  "cause": "Second native L-flight added without east intermediate enclosure X256 and complete corner posts. Unused side ports exposed void/unrelated geometry. Flight transforms themselves are unchanged.",
+  "changes": {
+    "walls": 2,
+    "posts": 6,
+    "new_ref_range": "0x3100..0x3107",
+    "previous_refs_changed": 0,
+    "live_refs": 87
+  },
+  "checks": {
+    "front_face_enclosure_probes": 5640,
+    "failures": 0,
+    "old_version_failures": 782,
+    "scope": "Intermediate perimeter X0..256,Y0..512,Z-248..-16,8-unit raster, rendered front faces within56 units. Not exhaustive seam or actor-volume proof.",
+    "stock": "14 containers clear walls/each other",
+    "source": "NPC identities/services/Sovor key,14 containers/owners/locks/contents, portals and RU/EN PASS",
+    "binary_scope": "Remove only8 new refs to reconstruct previous main addon byte-for-byte; RU differs only in declared main-master byte size. Other10 enabled content hashes unchanged.",
+    "parser": "Both final addons accepted by esmtool",
+    "cities_tests": "PASS native yard, guilds and localization"
+  },
+  "native": {
+    "engine": "OpenMW0.51 f4bec41444",
+    "log": "/private/tmp/requiem-council-stairs-fix-20261115/native/after.log",
+    "log_sha256": "132cfa027ac2faa3bc23380d727d62ecb24469f6e6ee9bdb9bfc50ccc35a788e",
+    "walk": "Cellar to upper hall through both flights and back with ordinary W/A/D movement and collisions. Console changed only viewing angles during walk. No jumps, levitation, collision toggle or in-route teleport.",
+    "samples": [
+      {
+        "time": 0.156950625,
+        "position": [
+          320.0,
+          128.0,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 43.868864610005,
+        "position": [
+          289.7952880859375,
+          128.0,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 44.069351093005,
+        "position": [
+          263.7321472167969,
+          128.0,
+          -489.4527893066406
+        ],
+        "grounded": true
+      },
+      {
+        "time": 44.269645330005,
+        "position": [
+          237.6938934326172,
+          128.0,
+          -463.4145202636719
+        ],
+        "grounded": true
+      },
+      {
+        "time": 44.472978643005,
+        "position": [
+          211.26051330566406,
+          128.0,
+          -436.9811096191406
+        ],
+        "grounded": true
+      },
+      {
+        "time": 44.673738048005,
+        "position": [
+          185.16172790527344,
+          128.0,
+          -410.88232421875
+        ],
+        "grounded": true
+      },
+      {
+        "time": 44.877071361005,
+        "position": [
+          158.72833251953125,
+          128.0,
+          -384.4489440917969
+        ],
+        "grounded": true
+      },
+      {
+        "time": 45.077138213005,
+        "position": [
+          132.71958923339844,
+          128.0,
+          -358.440185546875
+        ],
+        "grounded": true
+      },
+      {
+        "time": 45.277642160005,
+        "position": [
+          106.65409088134766,
+          128.0,
+          -332.3746643066406
+        ],
+        "grounded": true
+      },
+      {
+        "time": 45.477800366005,
+        "position": [
+          80.63356018066406,
+          128.0,
+          -306.3541259765625
+        ],
+        "grounded": true
+      },
+      {
+        "time": 45.681133679005,
+        "position": [
+          60.518611907958984,
+          128.0,
+          -286.2391662597656
+        ],
+        "grounded": true
+      },
+      {
+        "time": 60.230206620007,
+        "position": [
+          60.518611907958984,
+          138.01243591308594,
+          -286.2391662597656
+        ],
+        "grounded": true
+      },
+      {
+        "time": 60.433539933007,
+        "position": [
+          60.518611907958984,
+          164.44583129882812,
+          -286.2391662597656
+        ],
+        "grounded": true
+      },
+      {
+        "time": 60.636873246007,
+        "position": [
+          60.518611907958984,
+          190.87921142578125,
+          -254.99951171875
+        ],
+        "grounded": true
+      },
+      {
+        "time": 60.840206559007,
+        "position": [
+          60.518611907958984,
+          217.31260681152344,
+          -254.99949645996094
+        ],
+        "grounded": true
+      },
+      {
+        "time": 61.043539872007,
+        "position": [
+          62.483253479003906,
+          242.14175415039062,
+          -239.57888793945312
+        ],
+        "grounded": true
+      },
+      {
+        "time": 61.243589764007,
+        "position": [
+          64.3886489868164,
+          283.5749816894531,
+          -198.1456298828125
+        ],
+        "grounded": true
+      },
+      {
+        "time": 61.443648342007,
+        "position": [
+          81.33351135253906,
+          284.8227844238281,
+          -196.89784240722656
+        ],
+        "grounded": true
+      },
+      {
+        "time": 61.644101421007,
+        "position": [
+          100.877685546875,
+          284.8227844238281,
+          -196.89784240722656
+        ],
+        "grounded": true
+      },
+      {
+        "time": 61.845112882007,
+        "position": [
+          119.6386489868164,
+          284.8227844238281,
+          -196.8978271484375
+        ],
+        "grounded": true
+      },
+      {
+        "time": 84.239555895011,
+        "position": [
+          119.6386489868164,
+          306.88348388671875,
+          -174.83714294433594
+        ],
+        "grounded": true
+      },
+      {
+        "time": 84.442505045011,
+        "position": [
+          119.6386489868164,
+          333.2667541503906,
+          -148.45387268066406
+        ],
+        "grounded": true
+      },
+      {
+        "time": 84.645838358011,
+        "position": [
+          119.6386489868164,
+          359.699951171875,
+          -122.0206527709961
+        ],
+        "grounded": true
+      },
+      {
+        "time": 84.849171671011,
+        "position": [
+          119.6386489868164,
+          386.1331481933594,
+          -95.58744049072266
+        ],
+        "grounded": true
+      },
+      {
+        "time": 85.052504984011,
+        "position": [
+          119.6386489868164,
+          412.56634521484375,
+          -69.15422821044922
+        ],
+        "grounded": true
+      },
+      {
+        "time": 85.254626930011,
+        "position": [
+          119.6386489868164,
+          438.8420715332031,
+          -42.87849044799805
+        ],
+        "grounded": true
+      },
+      {
+        "time": 85.457960243011,
+        "position": [
+          119.6386489868164,
+          450.4541015625,
+          -31.266456604003906
+        ],
+        "grounded": true
+      },
+      {
+        "time": 85.860599621011,
+        "position": [
+          148.7684783935547,
+          450.4541015625,
+          -31.26645278930664
+        ],
+        "grounded": true
+      },
+      {
+        "time": 86.062083877011,
+        "position": [
+          174.96148681640625,
+          450.4541015625,
+          -31.266448974609375
+        ],
+        "grounded": true
+      },
+      {
+        "time": 86.264116857011,
+        "position": [
+          201.225830078125,
+          450.4541015625,
+          1.0005035400390625
+        ],
+        "grounded": true
+      },
+      {
+        "time": 86.465232701011,
+        "position": [
+          227.37095642089844,
+          450.4541015625,
+          1.0005111694335938
+        ],
+        "grounded": true
+      },
+      {
+        "time": 86.668566014011,
+        "position": [
+          253.80435180664062,
+          450.4541015625,
+          1.0005111694335938
+        ],
+        "grounded": true
+      },
+      {
+        "time": 86.871899327011,
+        "position": [
+          280.237548828125,
+          450.4541015625,
+          1.0004873275756836
+        ],
+        "grounded": true
+      },
+      {
+        "time": 87.073494332011,
+        "position": [
+          306.4447937011719,
+          450.4541015625,
+          1.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 87.276207831011,
+        "position": [
+          325.4719543457031,
+          450.4541015625,
+          1.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 122.84492046402,
+        "position": [
+          307.04779052734375,
+          450.4541015625,
+          1.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 123.04825377702,
+        "position": [
+          280.61456298828125,
+          450.4541015625,
+          1.0004860162734985
+        ],
+        "grounded": true
+      },
+      {
+        "time": 123.24839785202,
+        "position": [
+          254.59596252441406,
+          450.4541015625,
+          1.0005111694335938
+        ],
+        "grounded": true
+      },
+      {
+        "time": 123.44915230602,
+        "position": [
+          228.49781799316406,
+          450.4541015625,
+          1.0005111694335938
+        ],
+        "grounded": true
+      },
+      {
+        "time": 123.65199451702,
+        "position": [
+          202.12828063964844,
+          450.4541015625,
+          1.0005035400390625
+        ],
+        "grounded": true
+      },
+      {
+        "time": 123.85532783002,
+        "position": [
+          175.69488525390625,
+          450.4541015625,
+          -31.266448974609375
+        ],
+        "grounded": true
+      },
+      {
+        "time": 124.05866114302,
+        "position": [
+          149.26150512695312,
+          450.4541015625,
+          -31.26645278930664
+        ],
+        "grounded": true
+      },
+      {
+        "time": 124.26123684402,
+        "position": [
+          134.80532836914062,
+          442.90875244140625,
+          -38.811790466308594
+        ],
+        "grounded": true
+      },
+      {
+        "time": 124.46134764102,
+        "position": [
+          134.80532836914062,
+          416.89447021484375,
+          -64.8260726928711
+        ],
+        "grounded": true
+      },
+      {
+        "time": 124.66468095402,
+        "position": [
+          134.80532836914062,
+          390.4612731933594,
+          -91.2593002319336
+        ],
+        "grounded": true
+      },
+      {
+        "time": 124.86476984802,
+        "position": [
+          134.80532836914062,
+          364.4498596191406,
+          -117.27073669433594
+        ],
+        "grounded": true
+      },
+      {
+        "time": 125.06810316102,
+        "position": [
+          134.80532836914062,
+          338.01666259765625,
+          -143.70394897460938
+        ],
+        "grounded": true
+      },
+      {
+        "time": 125.26916172302,
+        "position": [
+          134.80532836914062,
+          311.879150390625,
+          -169.84144592285156
+        ],
+        "grounded": true
+      },
+      {
+        "time": 125.46974325802,
+        "position": [
+          134.80532836914062,
+          285.8036804199219,
+          -195.91693115234375
+        ],
+        "grounded": true
+      },
+      {
+        "time": 125.67093926202,
+        "position": [
+          134.80532836914062,
+          259.6483459472656,
+          -222.07229614257812
+        ],
+        "grounded": true
+      },
+      {
+        "time": 125.87205597402,
+        "position": [
+          134.80532836914062,
+          233.50311279296875,
+          -248.21751403808594
+        ],
+        "grounded": true
+      },
+      {
+        "time": 126.07538928702,
+        "position": [
+          134.80532836914062,
+          207.06971740722656,
+          -254.99961853027344
+        ],
+        "grounded": true
+      },
+      {
+        "time": 148.85335503302,
+        "position": [
+          113.66505432128906,
+          201.2882080078125,
+          -254.9995880126953
+        ],
+        "grounded": true
+      },
+      {
+        "time": 149.05668834602,
+        "position": [
+          93.84005737304688,
+          201.2882080078125,
+          -254.9995574951172
+        ],
+        "grounded": true
+      },
+      {
+        "time": 149.26002165902,
+        "position": [
+          81.18032836914062,
+          193.9011688232422,
+          -254.99954223632812
+        ],
+        "grounded": true
+      },
+      {
+        "time": 149.46335497202,
+        "position": [
+          81.18032836914062,
+          167.4677734375,
+          -306.90087890625
+        ],
+        "grounded": true
+      },
+      {
+        "time": 149.66668828502,
+        "position": [
+          81.18032836914062,
+          141.0343780517578,
+          -306.90087890625
+        ],
+        "grounded": true
+      },
+      {
+        "time": 149.86672910202,
+        "position": [
+          82.67428588867188,
+          121.12138366699219,
+          -308.39483642578125
+        ],
+        "grounded": true
+      },
+      {
+        "time": 150.06927260202,
+        "position": [
+          109.0049057006836,
+          121.12138366699219,
+          -334.7254943847656
+        ],
+        "grounded": true
+      },
+      {
+        "time": 150.27336389302,
+        "position": [
+          135.53675842285156,
+          121.12138366699219,
+          -361.2573547363281
+        ],
+        "grounded": true
+      },
+      {
+        "time": 150.47384106002,
+        "position": [
+          161.59886169433594,
+          121.12138366699219,
+          -387.3194580078125
+        ],
+        "grounded": true
+      },
+      {
+        "time": 150.67412589402,
+        "position": [
+          187.63595581054688,
+          121.12138366699219,
+          -413.3565673828125
+        ],
+        "grounded": true
+      },
+      {
+        "time": 150.87732560202,
+        "position": [
+          214.05197143554688,
+          121.12138366699219,
+          -439.7725830078125
+        ],
+        "grounded": true
+      },
+      {
+        "time": 151.07831863802,
+        "position": [
+          240.18112182617188,
+          121.12138366699219,
+          -465.9017639160156
+        ],
+        "grounded": true
+      },
+      {
+        "time": 151.27835034202,
+        "position": [
+          266.18524169921875,
+          121.12138366699219,
+          -491.9058837890625
+        ],
+        "grounded": true
+      },
+      {
+        "time": 151.48168365502,
+        "position": [
+          292.6184387207031,
+          121.12138366699219,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 151.68219355902,
+        "position": [
+          318.6846008300781,
+          121.12138366699219,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 151.88312501502,
+        "position": [
+          343.3468322753906,
+          121.12138366699219,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 169.60954586102,
+        "position": [
+          363.4065856933594,
+          121.12138366699219,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 169.81287917402,
+        "position": [
+          389.83978271484375,
+          121.12138366699219,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 170.01364729402,
+        "position": [
+          414.84649658203125,
+          121.12138366699219,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 170.21698060702,
+        "position": [
+          414.84649658203125,
+          140.1411590576172,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 170.41724521402,
+        "position": [
+          414.84649658203125,
+          159.66696166992188,
+          -511.0
+        ],
+        "grounded": true
+      },
+      {
+        "time": 170.61745894402,
+        "position": [
+          414.84649658203125,
+          169.8713836669922,
+          -511.0
+        ],
+        "grounded": true
+      }
+    ],
+    "visual": "Base/floor wedge, upper opening and intermediate side enclosure inspected.",
+    "separate_visual_position": "One PositionCell to(128,300,-180) after time200 for side-wall inspection, excluded from walking samples.",
+    "limits": "Disposable fresh game excludes full gameplay Lua. One player rig and one round trip; running, all race/size variants, simultaneous NPC traffic, full quests/runtime/save-load not tested."
+  },
+  "active_content": [
+    {
+      "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm",
+      "sha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Tribunal.esm",
+      "sha256": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Bloodmoon.esm",
+      "sha256": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Games/mods/Tamriel Data (SD) 44537 26.08 2026-08-23T18-34Z 9AnoA0Zl/00 Data Files/Tamriel_Data.esm",
+      "sha256": "e94ca3a5c62e0228ac3782e813cae58c4e10da2e9e8b7611e0a8f5ff9a98d06f",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm",
+      "sha256": "b7e87201c2683415cafc3a23462acd32dd6c9b276b91da2813a6f17ef0412e5f",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "sha256": "ab985375b000b8c42cece8b0fae231f5117ba776918a02335553ecb3c6104458",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Downloads/Sun's Dusk/Sun's Dusk.omwaddon",
+      "sha256": "51b0f86746d62b95074277f56da5acb9a7e9fcb5dd8471375834fcb83594772f",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Robert's Bodies.ESP",
+      "sha256": "4da67fbf69a213825db905fe851012c3b8481ac823812fdd6e6d5bd94d0d8308",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/Requiem.omwaddon",
+      "sha256": "6abcc016226f57ea4352a1b45e96a3dddde7e7a816ce42a0d618b5ee6225f47e",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/generated/Reqtificator/Requiem_Reqtificator.omwaddon",
+      "sha256": "992f56dfad4aa63be9ea05cf9e6fd449581c64ae78202ac4037b888c413b97f9",
+      "changed": false
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities.omwaddon",
+      "sha256": "158cfc96edbd68ca9c0990682280b0d9d4b2f898103a079144ebcfb72ffcb784",
+      "changed": true
+    },
+    {
+      "path": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_cities/Requiem_Cities_RU.omwaddon",
+      "sha256": "3dac1714b56f01763094299fee4ed85763ed4cf43dac0cb7f619c35d187a5c9d",
+      "changed": true
+    }
+  ],
+  "screenshots": {
+    "before_base": {
+      "path": "docs/assets/requiem_cities/balmora_council_club_stair_before_base.png",
+      "sha256": "eec95827bc37e5e9f1988394a3303abfae2101a698a8dcbb1f5e9e8d67cd384f"
+    },
+    "before_landing": {
+      "path": "docs/assets/requiem_cities/balmora_council_club_stair_before_landing.png",
+      "sha256": "06245c7af6d1eeb2a7eb4b233c4c4267ec0f4cfce438e056727d86fbed2737c9"
+    },
+    "after_base": {
+      "path": "docs/assets/requiem_cities/balmora_council_club_stair_after_base.png",
+      "sha256": "87f7095ea509302826899bfaab7cb167febe220730d8a736c1123f94ac581a0c"
+    },
+    "after_upper": {
+      "path": "docs/assets/requiem_cities/balmora_council_club_stair_after_upper.png",
+      "sha256": "4f70d17b9a3191fe51bf26c418c7e64eb7c328136d68f67cf88f3a5d1b0354cb"
+    },
+    "after_side": {
+      "path": "docs/assets/requiem_cities/balmora_council_club_stair_after_side.png",
+      "sha256": "16e3c48c31abbf08a58e1e70ed0f66cd4d56753e7553cf1a9f3e960698a2a12b"
+    }
+  },
+  "normal_config": {
+    "sha256": "d6164210fdfe47c929c3e755e96c01445fccbb25a13e63dd7b847c5aa1d17b69",
+    "unchanged": true
+  },
+  "normal_settings": "No manual edits. Byte preservation not asserted: launcher wrote settings.cfg during window closure; no task-start snapshot.",
+  "deferred": "NPC routes/schedules until user review",
+  "remaining": [
+    "Exterior roof/reveal REVIEW",
+    "Full seam/lighting/dressing acceptance pending"
+  ],
+  "balance_or_external_dependency_changes": false,
+  "old_save_migration": false
+}

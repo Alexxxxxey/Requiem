@@ -1,0 +1,68 @@
+{
+  "retarget": {
+    "animation_group": "requiemsleepstudy",
+    "motion_kind": "furniture",
+    "source_frames": [
+      0,
+      191
+    ],
+    "duration": 6.366666666666666,
+    "source_to_native_scale": 81.57115042730784,
+    "ground_offset": 1.61708232041082,
+    "art_config": {
+      "status": "INSTALLED TRIAL / TEST / NOT FINAL",
+      "poseRefinementsEnabled": false,
+      "timingMode": "source",
+      "firstFrame": 0,
+      "lastFrame": 191,
+      "sampleFps": 60,
+      "trunkLeanDegrees": 0.0,
+      "neckLeanDegrees": 0.0,
+      "headLeanDegrees": 0.0,
+      "strideScale": 1.0,
+      "footOutwardDegrees": 0.0,
+      "footYawCorrectionStrength": 0.0,
+      "footYawCorrectionMaxDegrees": 0.0,
+      "legReachMargin": 0.02,
+      "swingThighDriveDegrees": 0.0,
+      "swingKneeFoldDegrees": 0.0,
+      "swingThighPeak": 0.65,
+      "swingKneePeak": 0.38,
+      "lateralAnkleMeanOutwardUnits": 0.0,
+      "lateralAnkleExcursionScale": 1.0,
+      "groundPercentile": 15,
+      "animationGroup": "requiemsleepstudy",
+      "movementMode": "sprint",
+      "motionKind": "furniture",
+      "targetRig": "xbase_animkna"
+    },
+    "lateral_origin_units": -0.7514561765893475,
+    "source_motion_sha256": null,
+    "channels": 33,
+    "validation": {
+      "native_kf_roundtrip": "PASS",
+      "cyclic_closure": "NOT APPLICABLE"
+    },
+    "scope": "OFFLINE furniture source study on original Robert; no installed chair/cushion override",
+    "weight_transfer": {
+      "order": "floor feet -> seated hip/thigh -> palm/back -> heels/mattress",
+      "reach_limited_targets": 163,
+      "prone_roll": null,
+      "edge_entry": true,
+      "baseline": {
+        "order": "floor feet -> seated hip/thigh -> palm/back -> heels/mattress",
+        "reach_limited_targets": 216,
+        "prone_roll": null,
+        "edge_entry": false,
+        "baseline": null,
+        "scope": "Geometric support fitting; offline Robert review; native visual acceptance pending"
+      },
+      "scope": "Geometric support fitting; offline Robert review; native visual acceptance pending"
+    }
+  },
+  "source_sha256": "5b4d25bfd5d658046c37930f4d49072ca48cd715f93618bac0277424aec1a2a4",
+  "reach_limited_targets": 0,
+  "anatomical_hinges": true,
+  "whole_body_timing": true,
+  "rest_refinement_settle_seconds": 1.6
+}

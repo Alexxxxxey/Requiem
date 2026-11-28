@@ -1,0 +1,110 @@
+{
+  "scope": "Regression for the ordinary lowpillow roll on unchanged Robert geometry.\n\nActual packed KF, both sexes/sides, 60 Hz bearing/twist and 30 Hz triangle\ncrossings. The rejected bank must reproduce the thigh and bearing defects.\nThis does not certify acting, clothing, replacement bodies or every placed bed.\n",
+  "status": "TESTED bounded offline",
+  "preservation": [
+    {
+      "rig": "xbase_anim",
+      "changedRollGroups": 194,
+      "retainedOtherGroups": 1358,
+      "preservedKnots": 1588260,
+      "maxUneditedComponentRounding": 0,
+      "reverseTranslationError": 6.852700481774221e-05
+    },
+    {
+      "rig": "xbase_animkna",
+      "changedRollGroups": 194,
+      "retainedOtherGroups": 1358,
+      "preservedKnots": 1538460,
+      "maxUneditedComponentRounding": 0,
+      "reverseTranslationError": 6.852700481774221e-05
+    }
+  ],
+  "metrics": [
+    {
+      "sex": "female",
+      "group": "requiembedsouthlowpillow",
+      "maxThighTwist": 72.37397576750655,
+      "unwrappedTwistSpan": 78.66302164602934,
+      "hipGap": [
+        0.5795189020849772,
+        0.8077619125339826
+      ],
+      "chestGap": [
+        0.053156059684123846,
+        1.3944666455861956
+      ],
+      "minimumPatchGap": 0.009676541184626686,
+      "peakLimbAngularSpeed": 394.93158570454534,
+      "preRollHandsAheadOfChest": 9.651308850740346,
+      "lateRollHandsAheadOfChest": -13.613788307119808
+    },
+    {
+      "sex": "female",
+      "group": "requiembednorthlowpillow",
+      "maxThighTwist": 72.37398276718196,
+      "unwrappedTwistSpan": 78.66300652874244,
+      "hipGap": [
+        0.5795280015030186,
+        0.807765615246635
+      ],
+      "chestGap": [
+        0.0531614299404044,
+        1.3944666157013508
+      ],
+      "minimumPatchGap": 0.009777920050327182,
+      "peakLimbAngularSpeed": 394.9326493971538,
+      "preRollHandsAheadOfChest": 9.65130303172587,
+      "lateRollHandsAheadOfChest": -13.613802253701948
+    },
+    {
+      "sex": "male",
+      "group": "requiembedsouthlowpillow",
+      "maxThighTwist": 72.37397576750655,
+      "unwrappedTwistSpan": 78.66302164602934,
+      "hipGap": [
+        1.1669361240064093,
+        1.5848539039137148
+      ],
+      "chestGap": [
+        0.23128139506907353,
+        2.0435029297057428
+      ],
+      "minimumPatchGap": 0.015503432689272456,
+      "peakLimbAngularSpeed": 394.93158570454534,
+      "preRollHandsAheadOfChest": 9.651308850740346,
+      "lateRollHandsAheadOfChest": -13.613788307119808
+    },
+    {
+      "sex": "male",
+      "group": "requiembednorthlowpillow",
+      "maxThighTwist": 72.37398276718196,
+      "unwrappedTwistSpan": 78.66300652874244,
+      "hipGap": [
+        1.166937195599417,
+        1.5848557350741337
+      ],
+      "chestGap": [
+        0.23129138083056944,
+        2.043502549548812
+      ],
+      "minimumPatchGap": 0.015605196407962763,
+      "peakLimbAngularSpeed": 394.9326493971538,
+      "preRollHandsAheadOfChest": 9.65130303172587,
+      "lateRollHandsAheadOfChest": -13.613802253701948
+    }
+  ],
+  "rejectedFailures": [
+    "thigh axial turn: requiembedsouthlowpillow",
+    "hip/chest bearing: requiembedsouthlowpillow",
+    "thigh axial turn: requiembednorthlowpillow",
+    "hip/chest bearing: requiembednorthlowpillow",
+    "thigh axial turn: requiembedsouthlowpillow",
+    "hip/chest bearing: requiembedsouthlowpillow",
+    "thigh axial turn: requiembednorthlowpillow",
+    "hip/chest bearing: requiembednorthlowpillow",
+    "surface crossing: female / ['L forearm', 'chest']",
+    "surface crossing: female / ['R forearm', 'chest']",
+    "surface crossing: male / ['L forearm', 'chest']",
+    "surface crossing: male / ['R forearm', 'chest']"
+  ]
+}

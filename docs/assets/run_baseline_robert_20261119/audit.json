@@ -1,0 +1,42 @@
+{
+  "status": "OFFLINE BASELINE / NO RUNTIME CHANGE",
+  "asset": "Animations/xbase_anim/zz_requiem_kimodo_run.kf",
+  "asset_sha256": "8560edd73bee98724b4fa2e5c4e9ed70acd83c89a186f980e00be8e30c55a859",
+  "loop_seconds": 0.7333333492279053,
+  "source_frames": 22,
+  "source_fps": 30,
+  "bind_rigs_identical": true,
+  "body_sources": {
+    "male": {
+      "nif_sha256": "0abe4a933dc8cc55e35db2e3c0c1b8168ce60e262a513c45e900405adea71362",
+      "meshes": 16,
+      "body_reference": "male_body.json"
+    },
+    "female": {
+      "nif_sha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+      "meshes": 17,
+      "body_reference": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json"
+    }
+  },
+  "skin": {
+    "male": {
+      "poses": 241,
+      "exact_sat_poses": 241,
+      "min_x_gap": -6.9749205550849664,
+      "intersections": []
+    },
+    "female": {
+      "poses": 241,
+      "exact_sat_poses": 241,
+      "min_x_gap": -6.974852264472018,
+      "intersections": []
+    }
+  },
+  "scope": "Original meshes, sparse weights and bind; full locomotion loop only; exact leg-triangle SAT at241 samples per body",
+  "limitations": [
+    "Offline body/leg review, not native footage",
+    "No ground-contact/sliding, torso/hand contact, equipment, transition or native gameplay certification"
+  ],
+  "installed_asset_unchanged": true,
+  "source_dependencies_unchanged": true
+}

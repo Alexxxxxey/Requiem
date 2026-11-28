@@ -1,0 +1,154 @@
+{
+  "status": "AUDITED / KNOWN ISSUE; NO ANIMATION FIX INSTALLED",
+  "bank": "Animations/xbase_anim/requiem_bed_lowpillow.kf",
+  "bankSha256": "c7e8532852fa3ad71e0aa73072d8db54a006bb9810753501e32146e2c97846e2",
+  "bankUnchanged": true,
+  "renderedImages": 388,
+  "reviewedImages": 388,
+  "framesPerCase30": 97,
+  "measurements": [
+    {
+      "sex": "female",
+      "group": "requiembedsouthlowpillow",
+      "frames60": 193,
+      "hipMaximumGap": 17.890741568871956,
+      "hipMaximumTime": 5.366666666666667,
+      "leftLowerLegMaximumGap": 37.0564570141012,
+      "leftLowerLegMaximumTime": 5.583333333333334,
+      "lowerLegMaximums": {
+        "L": {
+          "gap": 37.0564570141012,
+          "time": 5.583333333333334
+        },
+        "R": {
+          "gap": 2.7968713438819526,
+          "time": 5.966666666666667
+        }
+      },
+      "peakArmWorldAngularSpeed": [
+        438.7176312133428,
+        5.483333333333333,
+        "Bip01 R UpperArm"
+      ]
+    },
+    {
+      "sex": "female",
+      "group": "requiembednorthlowpillow",
+      "frames60": 193,
+      "hipMaximumGap": 17.89073866197064,
+      "hipMaximumTime": 5.366666666666667,
+      "leftLowerLegMaximumGap": 2.796880311681586,
+      "leftLowerLegMaximumTime": 5.966666666666667,
+      "lowerLegMaximums": {
+        "L": {
+          "gap": 2.796880311681586,
+          "time": 5.966666666666667
+        },
+        "R": {
+          "gap": 37.05646510358152,
+          "time": 5.583333333333334
+        }
+      },
+      "peakArmWorldAngularSpeed": [
+        438.7212638798705,
+        5.483333333333333,
+        "Bip01 L UpperArm"
+      ]
+    },
+    {
+      "sex": "male",
+      "group": "requiembedsouthlowpillow",
+      "frames60": 193,
+      "hipMaximumGap": 18.496106015503837,
+      "hipMaximumTime": 5.300000000000001,
+      "leftLowerLegMaximumGap": 37.032216239192834,
+      "leftLowerLegMaximumTime": 5.583333333333334,
+      "lowerLegMaximums": {
+        "L": {
+          "gap": 37.032216239192834,
+          "time": 5.583333333333334
+        },
+        "R": {
+          "gap": 2.8377700538938067,
+          "time": 5.966666666666667
+        }
+      },
+      "peakArmWorldAngularSpeed": [
+        438.7176312133428,
+        5.483333333333333,
+        "Bip01 R UpperArm"
+      ]
+    },
+    {
+      "sex": "male",
+      "group": "requiembednorthlowpillow",
+      "frames60": 193,
+      "hipMaximumGap": 18.496110333891416,
+      "hipMaximumTime": 5.300000000000001,
+      "leftLowerLegMaximumGap": 2.8377724421737915,
+      "leftLowerLegMaximumTime": 5.966666666666667,
+      "lowerLegMaximums": {
+        "L": {
+          "gap": 2.8377724421737915,
+          "time": 5.966666666666667
+        },
+        "R": {
+          "gap": 37.03222238817221,
+          "time": 5.583333333333334
+        }
+      },
+      "peakArmWorldAngularSpeed": [
+        438.7212638798705,
+        5.483333333333333,
+        "Bip01 L UpperArm"
+      ]
+    }
+  ],
+  "triangleCrossings": [
+    {
+      "sex": "female",
+      "pair": [
+        "L forearm",
+        "chest"
+      ],
+      "frames30": 3,
+      "first": 5.233333333333333,
+      "last": 5.300000000000001,
+      "maxTrianglePairs": 17
+    },
+    {
+      "sex": "female",
+      "pair": [
+        "R forearm",
+        "chest"
+      ],
+      "frames30": 14,
+      "first": 4.933333333333334,
+      "last": 5.366666666666667,
+      "maxTrianglePairs": 174
+    },
+    {
+      "sex": "male",
+      "pair": [
+        "L forearm",
+        "chest"
+      ],
+      "frames30": 6,
+      "first": 5.2,
+      "last": 5.366666666666667,
+      "maxTrianglePairs": 38
+    },
+    {
+      "sex": "male",
+      "pair": [
+        "R forearm",
+        "chest"
+      ],
+      "frames30": 15,
+      "first": 4.933333333333334,
+      "last": 5.4,
+      "maxTrianglePairs": 155
+    }
+  ],
+  "scope": "Ordinary male/female Robert, lowpillow ordinary bed south/north at60Hz; all south frames rendered side/top at30Hz. Offline audit, not a new native game test."
+}

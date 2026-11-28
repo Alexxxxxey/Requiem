@@ -1,0 +1,129 @@
+{
+  "status": "PASS SCOPED NATIVE WALKING PLAYBACK",
+  "original_robert_sex": "male",
+  "log_sha256": "8eeec8a06991926e07a60b024c1afd41356dce55864380699da77458ef6cf484",
+  "stages": {
+    "idle": {
+      "samples": 46,
+      "group": "idle",
+      "current_speed_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "walk": {
+      "samples": 45,
+      "group": "walkforward",
+      "current_speed_range": [
+        130.0,
+        130.0
+      ],
+      "loop": [
+        0,
+        0.9666666666666667
+      ],
+      "measured_clock_rate": 0.9886057720567819,
+      "measured_world_y_rate": 129.61497105542298
+    },
+    "walkBack": {
+      "samples": 43,
+      "group": "walkback",
+      "current_speed_range": [
+        130.0,
+        130.0
+      ],
+      "loop": [
+        0,
+        1.2333333333333334
+      ],
+      "measured_clock_rate": 1.3860869902797728,
+      "measured_world_y_rate": -130.0987725411
+    },
+    "run": {
+      "samples": 43,
+      "group": "runforward",
+      "current_speed_range": [
+        245.502594,
+        245.502594
+      ]
+    },
+    "walkAfterRun": {
+      "samples": 44,
+      "group": "walkforward",
+      "current_speed_range": [
+        130.0,
+        130.0
+      ],
+      "loop": [
+        0,
+        0.9666666666666667
+      ],
+      "measured_clock_rate": 0.9886055485943543,
+      "measured_world_y_rate": 130.0997919742138
+    },
+    "backAfterForward": {
+      "samples": 42,
+      "group": "walkback",
+      "current_speed_range": [
+        130.0,
+        130.0
+      ],
+      "loop": [
+        0,
+        1.2333333333333334
+      ],
+      "measured_clock_rate": 1.3860868764351566,
+      "measured_world_y_rate": -129.50749673747495
+    },
+    "stop": {
+      "samples": 42,
+      "group": "idle",
+      "current_speed_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "fpBack": {
+      "samples": 46,
+      "group": "walkback",
+      "current_speed_range": [
+        130.0,
+        130.0
+      ],
+      "loop": [
+        210.400009,
+        211.400009
+      ],
+      "measured_clock_rate": 0.8432715810345897,
+      "measured_world_y_rate": -130.2486648243262
+    },
+    "tpBack": {
+      "samples": 44,
+      "group": "walkback",
+      "current_speed_range": [
+        130.0,
+        130.0
+      ],
+      "loop": [
+        0,
+        1.2333333333333334
+      ],
+      "measured_clock_rate": 1.3860878486518515,
+      "measured_world_y_rate": -130.18446146757833
+    },
+    "finalIdle": {
+      "samples": 43,
+      "group": "idle",
+      "current_speed_range": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "limits": [
+    "Private OpenMW0.51 flat-floor profile with original Robert body and real Requiem movement owner",
+    "Private resource/readiness/input boundaries; not full-profile payment or save replay",
+    "Animation clocks, groups and physics only; no native visual/foot-surface capture",
+    "Gear, terrain, other directions/rigs, continuous sliding and user appearance acceptance remain untested"
+  ]
+}

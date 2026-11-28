@@ -1,0 +1,96 @@
+{
+  "engine": "OpenMW 0.51, isolated profile, Robert bodies, level gaze, exterior refractive water",
+  "method": "Measured relative to the flat cell water plane in game units. At each observed stroke phase a vertical rendering ray was cast at the elbow position derived from the KF, live actor origin and race scale. With the spear only the stroking left arm was sampled. Reported highs are on the first visible mesh at that position. The mouth measurement uses the head-specific lip landmark and a horizontal rendering ray. The 12 rear-view frames compare the same phase bins of unarmed ordinary forward swimming on the female Dunmer.",
+  "actors": {
+    "before-female": {
+      "ordinary": {
+        "elbowRayHits": 118,
+        "highestMeshAtElbow": 10.73,
+        "lowestLip": 3.83,
+        "mouthSamples": 59,
+        "mouthRenderingRayMatches": 59
+      },
+      "fast": {
+        "elbowRayHits": 72,
+        "highestMeshAtElbow": 10.48,
+        "lowestLip": 3.83,
+        "mouthSamples": 36,
+        "mouthRenderingRayMatches": 36
+      },
+      "ordinaryWithSpear": {
+        "elbowRayHits": 61,
+        "highestMeshAtElbow": 9.79,
+        "lowestLip": 3.85,
+        "mouthSamples": 61,
+        "mouthRenderingRayMatches": 61
+      },
+      "fastWithSpear": {
+        "elbowRayHits": 36,
+        "highestMeshAtElbow": 9.44,
+        "lowestLip": 3.83,
+        "mouthSamples": 36,
+        "mouthRenderingRayMatches": 36
+      }
+    },
+    "after-female": {
+      "ordinary": {
+        "elbowRayHits": 120,
+        "highestMeshAtElbow": -3.18,
+        "lowestLip": 3.77,
+        "mouthSamples": 60,
+        "mouthRenderingRayMatches": 60
+      },
+      "fast": {
+        "elbowRayHits": 72,
+        "highestMeshAtElbow": -3.36,
+        "lowestLip": 3.77,
+        "mouthSamples": 36,
+        "mouthRenderingRayMatches": 36
+      },
+      "ordinaryWithSpear": {
+        "elbowRayHits": 61,
+        "highestMeshAtElbow": -3.17,
+        "lowestLip": 3.79,
+        "mouthSamples": 61,
+        "mouthRenderingRayMatches": 61
+      },
+      "fastWithSpear": {
+        "elbowRayHits": 36,
+        "highestMeshAtElbow": -3.33,
+        "lowestLip": 3.77,
+        "mouthSamples": 36,
+        "mouthRenderingRayMatches": 36
+      }
+    },
+    "after-argonian": {
+      "ordinary": {
+        "elbowRayHits": 90,
+        "highestMeshAtElbow": -4.67,
+        "lowestLip": 3.13,
+        "mouthSamples": 45,
+        "mouthRenderingRayMatches": 45
+      },
+      "fast": {
+        "elbowRayHits": 58,
+        "highestMeshAtElbow": -4.72,
+        "lowestLip": 3.13,
+        "mouthSamples": 29,
+        "mouthRenderingRayMatches": 29
+      },
+      "ordinaryWithSpear": {
+        "elbowRayHits": 43,
+        "highestMeshAtElbow": -4.69,
+        "lowestLip": 3.14,
+        "mouthSamples": 43,
+        "mouthRenderingRayMatches": 43
+      },
+      "fastWithSpear": {
+        "elbowRayHits": 29,
+        "highestMeshAtElbow": -4.72,
+        "lowestLip": 3.13,
+        "mouthSamples": 29,
+        "mouthRenderingRayMatches": 29
+      }
+    }
+  }
+}

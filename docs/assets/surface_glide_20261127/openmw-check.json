@@ -1,0 +1,218 @@
+{
+  "engine": "OpenMW 0.51 isolated profile, Robert bodies, flat water at level gaze",
+  "measurements": "Each sample uses the active native group and its observed loop phase. The axis from pelvis to base of neck and stock lip-seam vertex come from the corresponding installed KF at 128 phases, scaled for the live race height/weight and positioned at the current actor origin. Lip height is measured relative to the cell water plane in OpenMW units. Independent horizontal rendering rays check the face mesh within 3 units of the lip reference. On the final Dunmer, a 3 by 3 grid casts vertical rendering rays down through the visible mesh around the pelvis (lateral offsets -2, 0, 2, along-body offsets -3, 0, 3 in model units); the highest surface hit is reported relative to the cell water plane. A static camera follows the actor from the side above refractive water.",
+  "actors": {
+    "female": {
+      "baseline": {
+        "unarmedOrdinary": {
+          "samples": 64,
+          "torsoAngleDegrees": [
+            28.91,
+            41.24
+          ],
+          "lipClearanceRange": [
+            3.21,
+            7.41
+          ],
+          "mouthMeshRayMatches": 64
+        },
+        "unarmedFast": {
+          "samples": 36,
+          "torsoAngleDegrees": [
+            30.04,
+            37.15
+          ],
+          "lipClearanceRange": [
+            3.21,
+            3.52
+          ],
+          "mouthMeshRayMatches": 36
+        },
+        "armedOrdinary": {
+          "samples": 61,
+          "torsoAngleDegrees": [
+            28.91,
+            41.05
+          ],
+          "lipClearanceRange": [
+            3.21,
+            7.36
+          ],
+          "mouthMeshRayMatches": 61
+        },
+        "armedFast": {
+          "samples": 36,
+          "torsoAngleDegrees": [
+            30.04,
+            37.15
+          ],
+          "lipClearanceRange": [
+            3.21,
+            3.52
+          ],
+          "mouthMeshRayMatches": 36
+        }
+      },
+      "candidate": {
+        "unarmedOrdinary": {
+          "samples": 64,
+          "torsoAngleDegrees": [
+            24.34,
+            35.27
+          ],
+          "lipClearanceRange": [
+            3.38,
+            7.58
+          ],
+          "mouthMeshRayMatches": 64,
+          "waistTopRelativeToWaterMax": -2.89,
+          "completeWaistGrids": 64
+        },
+        "unarmedFast": {
+          "samples": 36,
+          "torsoAngleDegrees": [
+            20.7,
+            36.64
+          ],
+          "lipClearanceRange": [
+            3.38,
+            3.69
+          ],
+          "mouthMeshRayMatches": 36,
+          "waistTopRelativeToWaterMax": -1.11,
+          "completeWaistGrids": 36
+        },
+        "armedOrdinary": {
+          "samples": 61,
+          "torsoAngleDegrees": [
+            24.34,
+            35.23
+          ],
+          "lipClearanceRange": [
+            3.4,
+            7.53
+          ],
+          "mouthMeshRayMatches": 61,
+          "waistTopRelativeToWaterMax": -2.91,
+          "completeWaistGrids": 61
+        },
+        "armedFast": {
+          "samples": 36,
+          "torsoAngleDegrees": [
+            20.69,
+            36.64
+          ],
+          "lipClearanceRange": [
+            3.38,
+            3.69
+          ],
+          "mouthMeshRayMatches": 36,
+          "waistTopRelativeToWaterMax": -1.11,
+          "completeWaistGrids": 36
+        }
+      }
+    },
+    "argonian": {
+      "baseline": {
+        "unarmedOrdinary": {
+          "samples": 45,
+          "torsoAngleDegrees": [
+            46.75,
+            52.41
+          ],
+          "lipClearanceRange": [
+            3.03,
+            3.72
+          ],
+          "mouthMeshRayMatches": 45
+        },
+        "unarmedFast": {
+          "samples": 29,
+          "torsoAngleDegrees": [
+            46.77,
+            52.34
+          ],
+          "lipClearanceRange": [
+            3.03,
+            3.72
+          ],
+          "mouthMeshRayMatches": 29
+        },
+        "armedOrdinary": {
+          "samples": 43,
+          "torsoAngleDegrees": [
+            46.69,
+            52.46
+          ],
+          "lipClearanceRange": [
+            3.04,
+            3.72
+          ],
+          "mouthMeshRayMatches": 43
+        },
+        "armedFast": {
+          "samples": 29,
+          "torsoAngleDegrees": [
+            46.77,
+            52.34
+          ],
+          "lipClearanceRange": [
+            3.03,
+            3.72
+          ],
+          "mouthMeshRayMatches": 29
+        }
+      },
+      "candidate": {
+        "unarmedOrdinary": {
+          "samples": 44,
+          "torsoAngleDegrees": [
+            35.99,
+            51.77
+          ],
+          "lipClearanceRange": [
+            2.92,
+            3.6
+          ],
+          "mouthMeshRayMatches": 44
+        },
+        "unarmedFast": {
+          "samples": 29,
+          "torsoAngleDegrees": [
+            29.45,
+            51.4
+          ],
+          "lipClearanceRange": [
+            2.92,
+            3.6
+          ],
+          "mouthMeshRayMatches": 29
+        },
+        "armedOrdinary": {
+          "samples": 43,
+          "torsoAngleDegrees": [
+            35.99,
+            51.78
+          ],
+          "lipClearanceRange": [
+            2.92,
+            3.6
+          ],
+          "mouthMeshRayMatches": 43
+        },
+        "armedFast": {
+          "samples": 29,
+          "torsoAngleDegrees": [
+            29.45,
+            51.4
+          ],
+          "lipClearanceRange": [
+            2.92,
+            3.6
+          ],
+          "mouthMeshRayMatches": 29
+        }
+      }
+    }
+  }
+}

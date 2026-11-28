@@ -1,0 +1,229 @@
+{
+  "setup": "OpenMW 0.51 isolated exterior. Rear and side recordings match 12 phase bins of the ordinary unarmed Dunmer stroke. Both speeds also ran with a steel spear, on the common and beast rigs.",
+  "geometryMethod": "Sampled 240 phases per exported loop. A closed glide has both knees above 171 degrees with the ankle centres less than 10 game units apart. Time is on the native KF clock before runtime speed scaling. Common-foot surface clearance uses the signed lateral separation of the two skinned male Robert feet at 161 phases. Positive values mean the meshes have disjoint lateral extents.",
+  "geometry": {
+    "before": {
+      "xbase_anim": {
+        "walk": {
+          "kneeAnglesAtLongestExtension": [
+            134.23,
+            132.02
+          ],
+          "ankleGapAtLongestExtension": 62.51,
+          "fractionInClosedGlide": 0.0,
+          "closedGlideSecondsOnKFClock": 0.0,
+          "minimumLateralGapBetweenBareFootMeshes": 2.84
+        },
+        "run": {
+          "kneeAnglesAtLongestExtension": [
+            134.3,
+            131.96
+          ],
+          "ankleGapAtLongestExtension": 62.02,
+          "fractionInClosedGlide": 0.0,
+          "closedGlideSecondsOnKFClock": 0.0,
+          "minimumLateralGapBetweenBareFootMeshes": 2.88
+        }
+      },
+      "xbase_animkna": {
+        "walk": {
+          "kneeAnglesAtLongestExtension": [
+            134.3,
+            131.96
+          ],
+          "ankleGapAtLongestExtension": 61.86,
+          "fractionInClosedGlide": 0.0,
+          "closedGlideSecondsOnKFClock": 0.0
+        },
+        "run": {
+          "kneeAnglesAtLongestExtension": [
+            134.3,
+            131.96
+          ],
+          "ankleGapAtLongestExtension": 61.88,
+          "fractionInClosedGlide": 0.0,
+          "closedGlideSecondsOnKFClock": 0.0
+        }
+      }
+    },
+    "after": {
+      "xbase_anim": {
+        "walk": {
+          "kneeAnglesAtLongestExtension": [
+            172.0,
+            172.0
+          ],
+          "ankleGapAtLongestExtension": 9.25,
+          "fractionInClosedGlide": 0.183,
+          "closedGlideSecondsOnKFClock": 0.306,
+          "minimumLateralGapBetweenBareFootMeshes": 3.18
+        },
+        "run": {
+          "kneeAnglesAtLongestExtension": [
+            172.0,
+            172.0
+          ],
+          "ankleGapAtLongestExtension": 9.37,
+          "fractionInClosedGlide": 0.092,
+          "closedGlideSecondsOnKFClock": 0.092,
+          "minimumLateralGapBetweenBareFootMeshes": 3.23
+        }
+      },
+      "xbase_animkna": {
+        "walk": {
+          "kneeAnglesAtLongestExtension": [
+            172.0,
+            172.0
+          ],
+          "ankleGapAtLongestExtension": 9.26,
+          "fractionInClosedGlide": 0.188,
+          "closedGlideSecondsOnKFClock": 0.375
+        },
+        "run": {
+          "kneeAnglesAtLongestExtension": [
+            172.0,
+            172.0
+          ],
+          "ankleGapAtLongestExtension": 9.21,
+          "fractionInClosedGlide": 0.1,
+          "closedGlideSecondsOnKFClock": 0.2
+        }
+      }
+    }
+  },
+  "nativeMethod": "At level gaze, vertical rendering rays span each knee, ankle and distal foot landmark in the running game. Reported immersion is the shallowest hit on the actor relative to the cell water plane, in game units. The mouth uses an animated lip landmark.",
+  "native": {
+    "male": {
+      "ordinary": {
+        "poseSamples": 60,
+        "minimumMouthHeight": 4.01,
+        "knee": {
+          "meshHits": 120,
+          "minimumImmersion": 21.09
+        },
+        "ankle": {
+          "meshHits": 120,
+          "minimumImmersion": 25.52
+        },
+        "forefoot": {
+          "meshHits": 120,
+          "minimumImmersion": 29.93
+        }
+      },
+      "fast": {
+        "poseSamples": 36,
+        "minimumMouthHeight": 4.01,
+        "knee": {
+          "meshHits": 72,
+          "minimumImmersion": 17.06
+        },
+        "ankle": {
+          "meshHits": 72,
+          "minimumImmersion": 22.41
+        },
+        "forefoot": {
+          "meshHits": 72,
+          "minimumImmersion": 28.8
+        }
+      },
+      "ordinaryWithSpear": {
+        "poseSamples": 61,
+        "minimumMouthHeight": 4.03,
+        "knee": {
+          "meshHits": 122,
+          "minimumImmersion": 21.09
+        },
+        "ankle": {
+          "meshHits": 122,
+          "minimumImmersion": 25.4
+        },
+        "forefoot": {
+          "meshHits": 122,
+          "minimumImmersion": 29.91
+        }
+      },
+      "fastWithSpear": {
+        "poseSamples": 36,
+        "minimumMouthHeight": 4.01,
+        "knee": {
+          "meshHits": 72,
+          "minimumImmersion": 17.01
+        },
+        "ankle": {
+          "meshHits": 72,
+          "minimumImmersion": 22.31
+        },
+        "forefoot": {
+          "meshHits": 71,
+          "minimumImmersion": 28.81
+        }
+      }
+    },
+    "argonian": {
+      "ordinary": {
+        "poseSamples": 45,
+        "minimumMouthHeight": 3.34,
+        "knee": {
+          "meshHits": 90,
+          "minimumImmersion": 38.04
+        },
+        "ankle": {
+          "meshHits": 90,
+          "minimumImmersion": 25.0
+        },
+        "forefoot": {
+          "meshHits": 90,
+          "minimumImmersion": 27.18
+        }
+      },
+      "fast": {
+        "poseSamples": 29,
+        "minimumMouthHeight": 3.35,
+        "knee": {
+          "meshHits": 58,
+          "minimumImmersion": 33.98
+        },
+        "ankle": {
+          "meshHits": 58,
+          "minimumImmersion": 22.1
+        },
+        "forefoot": {
+          "meshHits": 58,
+          "minimumImmersion": 26.12
+        }
+      },
+      "ordinaryWithSpear": {
+        "poseSamples": 43,
+        "minimumMouthHeight": 3.35,
+        "knee": {
+          "meshHits": 86,
+          "minimumImmersion": 37.99
+        },
+        "ankle": {
+          "meshHits": 86,
+          "minimumImmersion": 21.64
+        },
+        "forefoot": {
+          "meshHits": 86,
+          "minimumImmersion": 27.56
+        }
+      },
+      "fastWithSpear": {
+        "poseSamples": 29,
+        "minimumMouthHeight": 3.35,
+        "knee": {
+          "meshHits": 58,
+          "minimumImmersion": 33.98
+        },
+        "ankle": {
+          "meshHits": 58,
+          "minimumImmersion": 22.1
+        },
+        "forefoot": {
+          "meshHits": 58,
+          "minimumImmersion": 26.12
+        }
+      }
+    }
+  }
+}

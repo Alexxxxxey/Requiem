@@ -1,0 +1,48 @@
+{
+  "status": "PASS BOUNDED DIVE ASSET",
+  "installed": true,
+  "kf_sha256": "e934f74f63f0ff7136a075c0e38a9564d64264364a03834f6b93042ff451e4f3",
+  "markers": {
+    "requiemdive: start": 0.0,
+    "requiemdive: apex": 0.2666666805744171,
+    "requiemdive: land": 0.7666666507720947,
+    "requiemdive: stop": 0.800000011920929
+  },
+  "maximum_source_direction_error_degrees": 1.006584283732318e-05,
+  "torso_tilt_range_degrees": [
+    72.31038204746424,
+    146.96699976833466
+  ],
+  "root_xyz_constant": true,
+  "native_flight_unchanged": true,
+  "original_robert_leg_skin": {
+    "female": {
+      "poses": 121,
+      "exact_sat_poses": 121,
+      "min_x_gap": -9.936609852512996,
+      "intersections": []
+    },
+    "male": {
+      "poses": 121,
+      "exact_sat_poses": 101,
+      "min_x_gap": -9.127352418073965,
+      "intersections": []
+    }
+  },
+  "preserved_hashes": {
+    "Animations/xbase_anim/zz_requiem_kimodo_run.kf": "cc4931d49616d89919dbfb557d361d0349db90cfe13188aa0cf278db8250e729",
+    "Animations/xbase_anim/zz_requiem_sprint.kf": "62c3f583dda76be6a77cb0d06c678d161f1b0e866586807b8cc41517e2aff796",
+    "Animations/xbase_anim/zz_requiem_running_jump.kf": "100fbf6adbaa844043165bdf5c88387856bd8e27b391fdc68bc8c58255b8b198",
+    "Animations/xbase_anim/zz_requiem_directional_run.kf": "8624e1c22482d9e42cf6cff9352f471b187cc0f2d2bf1c0064366aa2f66397d3",
+    "Animations/xbase_anim/zz_requiem_walk.kf": "3d10fc6454177da8cfe493c148f18a8da5adcbb8183171b1c5a86d85363f2d8a",
+    "Animations/xbase_anim_female/zz_requiem_walk.kf": "3d10fc6454177da8cfe493c148f18a8da5adcbb8183171b1c5a86d85363f2d8a",
+    "Animations/xbase_anim/zz_requiem_walkback.kf": "0809d8abb143c485fdb4d91783dc56ac357f844aba1b10a2f4d913643bddea4a",
+    "Animations/xbase_anim_female/zz_requiem_walkback.kf": "0809d8abb143c485fdb4d91783dc56ac357f844aba1b10a2f4d913643bddea4a",
+    "Requiem.omwscripts": "197a99fcc16c91954fc353ffa889426c15c6fbacace430f7c7f00649df854703",
+    "scripts/Requiem/fall_damage.lua": "30c4c2f5d17fba4a047f83ec50d1818233e0afbff2541f9a6d48a31565d83d59",
+    "scripts/Requiem/sprint_animation.lua": "46680f3c48b3afb58e00b0666f717da056b2f54dd7aaed2bc31df1a9ec637c75"
+  },
+  "limits": [
+    "Sampled original-body legs and source pose only; no full-body/equipment/native art acceptance"
+  ]
+}

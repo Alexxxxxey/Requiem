@@ -1,0 +1,48 @@
+{
+  "status": "IMPLEMENTED / INSTALLED TRIAL / MODEL AND BOUNDED NATIVE TESTED / ART UNTESTED",
+  "kf_sha256": "e934f74f63f0ff7136a075c0e38a9564d64264364a03834f6b93042ff451e4f3",
+  "runtime_output": "Animations/xbase_anim/zz_requiem_dive.kf",
+  "source_profile": "tools/animation_assets/mixamo_dive_trial.json",
+  "configuration": "movement.runningJumpAnimation.dive",
+  "only_dive_config_added": true,
+  "protected_hashes": {
+    "Animations/xbase_anim/zz_requiem_kimodo_run.kf": "cc4931d49616d89919dbfb557d361d0349db90cfe13188aa0cf278db8250e729",
+    "Animations/xbase_anim/zz_requiem_sprint.kf": "62c3f583dda76be6a77cb0d06c678d161f1b0e866586807b8cc41517e2aff796",
+    "Animations/xbase_anim/zz_requiem_running_jump.kf": "100fbf6adbaa844043165bdf5c88387856bd8e27b391fdc68bc8c58255b8b198",
+    "Animations/xbase_anim/zz_requiem_directional_run.kf": "8624e1c22482d9e42cf6cff9352f471b187cc0f2d2bf1c0064366aa2f66397d3",
+    "Animations/xbase_anim/zz_requiem_walk.kf": "3d10fc6454177da8cfe493c148f18a8da5adcbb8183171b1c5a86d85363f2d8a",
+    "Animations/xbase_anim_female/zz_requiem_walk.kf": "3d10fc6454177da8cfe493c148f18a8da5adcbb8183171b1c5a86d85363f2d8a",
+    "Animations/xbase_anim/zz_requiem_walkback.kf": "0809d8abb143c485fdb4d91783dc56ac357f844aba1b10a2f4d913643bddea4a",
+    "Animations/xbase_anim_female/zz_requiem_walkback.kf": "0809d8abb143c485fdb4d91783dc56ac357f844aba1b10a2f4d913643bddea4a",
+    "Requiem.omwscripts": "197a99fcc16c91954fc353ffa889426c15c6fbacace430f7c7f00649df854703",
+    "scripts/Requiem/fall_damage.lua": "30c4c2f5d17fba4a047f83ec50d1818233e0afbff2541f9a6d48a31565d83d59",
+    "scripts/Requiem/sprint_animation.lua": "46680f3c48b3afb58e00b0666f717da056b2f54dd7aaed2bc31df1a9ec637c75"
+  },
+  "native_scripts_sha256": {
+    "SlowRunProbe.omwscripts": "c8bf31591100d19741a1cfa758a397d728e1afefd075fdd3dd8997650f7ca069",
+    "female_dive.omwaddon": "dd5a94fb97da4476d36ef7a46f559134d2dcdf497baa6d9f0ffb35688ccd9690",
+    "male_dive.omwaddon": "420cdfb87f983620c0be98237d8cb4a7468d871cb9159a5929ff3072a286c670",
+    "meshes/SlowRun/dive_platform.nif": "538789eda0f43fd616653dbff49d0130ac132d989808ad4d9b555dcfe7271dea",
+    "meshes/SlowRun/floor.nif": "835971af5a9bded7cb7d164c2d9a0ab3b7ed3e28a86f42bbce15985378217f35",
+    "openmw.cfg": "d868bdb414b82c0d081c985fdab86600550dd63db23ad0df06b6f0ace883b33c",
+    "scripts/slow_run/fatigue_boundary.lua": "98a6c3728cfbe95a6bfd8eb1f9ac7c6319cc82739436cc5bc6ea874bc816c107",
+    "scripts/slow_run/global.lua": "f554c41596caa2e7695eabd92e564cf3f5c0180883917eb1bc0209bf08f6d5c4",
+    "scripts/slow_run/input.lua": "0e04c18da640bf0b68924a13248fa8c8f3110dfe52ab77e339f43b7276c2ae7a",
+    "scripts/slow_run/player.lua": "2386c4d88f6d5b52ed203b9f990bf194f995f41210d5b5ce8ec11b74f8db373d",
+    "scripts/slow_run/ready.lua": "68b645ba07bf0ebdad8d2f2765850aaf7806a27c099498f720c6578e83a1ab47",
+    "settings.cfg": "5e915c9693a0509efafe7ec2104afd9ea4f690a8828be1990d6b3afec761a6ea",
+    "textures/Requiem/bodies/female_fit_cloth_preview.dds": "9d2ba8a8df99c2cd54069d762ab617c6649295781c42db844e656e2eea1fd093"
+  },
+  "limits": [
+    "Private original Robert PLAYER fixture; no native visual/equipment/cell-boundary/current-save/full-profile confirmation",
+    "No gameplay trajectory, costs or fall-damage change; transient presentation reset on load"
+  ],
+  "implementation_sha256": {
+    "scripts/Requiem/movement.lua": "e6f2857174526234e674c8bba7cfa7a13a5823e561d493ee8ce79f80502a56b8",
+    "scripts/Requiem/running_jump_animation.lua": "f13b203c0db753a8dca07e919fe53851e5feb44845c51a001110a1c2643a85be",
+    "scripts/Requiem/water_dive_target.lua": "552dab1f20f7f3480def57aed76dcc98edff773bfc34366746e9ad893c13f62c",
+    "scripts/Requiem/balance_config.lua": "fa8658be75540bdfdc6f4c08a01aac523c55dbf3257f2d54c8349d4dc497874e",
+    "tools/build_kimodo_run_animation.py": "18266f52c5ccbf538cedd229774cc4ffb9b130e4bb758973e2652ce5299f8c96",
+    "tools/animation_assets/mixamo_dive_trial.json": "c107e2ebf0730a9e918fd8de2b54f9420dcde7f2b1c134f6ab7f35dfd783ce55"
+  }
+}

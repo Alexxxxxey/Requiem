@@ -1,0 +1,141 @@
+{
+  "prompt": "",
+  "model": "Kimodo-SOMA-RP-v1.2",
+  "device": "cpu",
+  "duration_seconds": 1.5,
+  "steps": 70,
+  "seed": 71,
+  "threads": 8,
+  "post_processing": false,
+  "conditioning": "pose constraints only",
+  "constraints_sha256": "82254d79e8a67cd4954fda1756472c5cb8618d821bb95a35fce27456b7799ac0",
+  "status": "GENERATED",
+  "frames": 45,
+  "fps": 30,
+  "joints": 77,
+  "sdk_commit": "e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954",
+  "model_revision": "0e3c89024d896064b6851201373f7834784a386b",
+  "model_sha256": "fdcef624140a12c0a4840192ce0b75cafb4e73228a893da3864b4a990d3e919e",
+  "source_motion_sha256": "ddcd70f795c93deb39f46f0c8e34ffcf5337825420721bb7d2b43ee9e2cfa9b1",
+  "constraint_frames": [
+    0,
+    11,
+    22,
+    44
+  ],
+  "source": "Requiem swim and right-arm carry, ready, reach and return poses on the common rig",
+  "trials": {
+    "42": {
+      "strike_max_transverse_wrist_deviation_m": 0.103,
+      "passed_the_reach_before_impact": true
+    },
+    "71": {
+      "strike_max_transverse_wrist_deviation_m": 0.052,
+      "passed_the_reach_before_impact": false
+    }
+  },
+  "retarget": "Torso-relative wrist timing, elbow arc and shoulder protraction fitted to the two Morrowind rigs. Native locomotion supplies body and root.",
+  "openmw_0_51": {
+    "comparison": "Spear-shaft elevation fitted from side-on mesh samples in the final 3% of the native release, after correcting the elbow hinge. Travel elevation from actor displacement at the same sample. Positive is up.",
+    "scenarios": [
+      "look_level_at_depth",
+      "slow_descent",
+      "fast_ascent",
+      "fast_surface"
+    ],
+    "common_shaft_degrees": [
+      13.6,
+      -15.5,
+      39.4,
+      5.1
+    ],
+    "beast_shaft_degrees": [
+      10.2,
+      -16.9,
+      35.4,
+      0.0
+    ],
+    "target_check": {
+      "swimming_attacks": 7,
+      "victim_hits": 7,
+      "health_decreases": 7,
+      "tested_revision": "Original directional overlay, before the arm pose refits."
+    },
+    "common_travel_degrees": [
+      11.2,
+      -13.0,
+      34.1,
+      0.0
+    ],
+    "beast_travel_degrees": [
+      11.2,
+      -13.0,
+      34.0,
+      0.0
+    ],
+    "wrist_refit": {
+      "metric": "Angle between elbow-to-wrist and wrist-to-first-knuckle vectors at the reach key on the level, ordinary-speed weapon clip",
+      "common_degrees_before_after": [
+        92.0,
+        8.2
+      ],
+      "beast_degrees_before_after": [
+        90.9,
+        10.6
+      ],
+      "local_impacts": {
+        "weapon": "Swing from weapontwowide: thrust hit. Long-axis twist removed relative to idle: start.",
+        "fist": "handtohand: thrust hit"
+      },
+      "source": "Both swimming arm banks and separately captured OpenMW side and overhead views."
+    },
+    "axial_wrist_refit": {
+      "metric": "Twist around elbow-to-wrist axis relative to relaxed idle at reach, degrees before and after the earlier wrist refit",
+      "common": [
+        117.0,
+        0.0
+      ],
+      "beast": [
+        109.8,
+        0.0
+      ],
+      "skin_mesh": "male Robert, Tri Right Wrist and Tri Right Hand, weighted seam vertices",
+      "transverse_spans": 728,
+      "smallest_span_fraction_of_bind_at_reach_before_after": [
+        0.517,
+        0.965
+      ],
+      "median_span_fraction_of_bind_at_reach_before_after": [
+        0.635,
+        0.985
+      ],
+      "native_tests": "8 scenarios on each rig, including side and overhead at impact."
+    },
+    "elbow_refit": {
+      "metric": "Signed flexion and lateral deviation in the native elbow plane at reach, in degrees. Negative flexion bends backwards.",
+      "common_before": [
+        -50.5,
+        39.2
+      ],
+      "beast_before": [
+        -45.9,
+        46.5
+      ],
+      "both_after": [
+        22.0,
+        0.0
+      ],
+      "ready_flexion": 72.0,
+      "common_beast_wrist_bend_at_reach": [
+        20.1,
+        20.2
+      ],
+      "wrist_roll_ready_to_reach_degrees": 0.0,
+      "robert_wrist_span_fraction_at_reach": {
+        "minimum": 0.934,
+        "median": 0.97
+      },
+      "native_tests": "8 cases per rig, including matched side and overhead views. Full animated cycle recorded on the common rig."
+    }
+  }
+}

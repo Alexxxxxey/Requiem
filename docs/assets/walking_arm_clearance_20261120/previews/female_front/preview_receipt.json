@@ -1,0 +1,54 @@
+{
+  "scope": "OFFLINE KF preview; original Robert bind/weights; not native OpenMW footage",
+  "body_reference": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+  "body_reference_sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56",
+  "clips": [
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/walking_arm_clearance_20261120/before.kf",
+      "sha256": "26269239cceb43e8c633c073ae7eee6d23645c196a4dace7a2ec889901f069b3",
+      "loop_seconds": 0.9666666388511658,
+      "sampled_phases": 48,
+      "label": "Before: arms through body",
+      "min_leg_x_separating_gap_units": -6.531161596983306
+    },
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/mixamo_walking_20261120/walkforward.kf",
+      "sha256": "3d10fc6454177da8cfe493c148f18a8da5adcbb8183171b1c5a86d85363f2d8a",
+      "loop_seconds": 0.9666666388511658,
+      "sampled_phases": 48,
+      "label": "Walking: clear arm swing",
+      "min_leg_x_separating_gap_units": -6.531161596983306
+    }
+  ],
+  "view": "front",
+  "non_cyclic": false,
+  "timing": "normalized loop phase",
+  "preview_seconds": null,
+  "comparison_spacing_m": 0.96,
+  "study_scene": {
+    "name": "Run foot support at Z0; offline reference",
+    "boxes": [
+      {
+        "name": "Visible support plane",
+        "center": [
+          0,
+          0,
+          -0.01
+        ],
+        "size": [
+          1.4,
+          2.4,
+          0.02
+        ],
+        "color": [
+          0.26,
+          0.29,
+          0.33,
+          1
+        ]
+      }
+    ]
+  },
+  "gif_frames": 48,
+  "gif_cycle_ms": 970
+}

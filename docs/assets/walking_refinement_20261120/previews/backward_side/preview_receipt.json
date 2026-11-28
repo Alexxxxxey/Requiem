@@ -1,0 +1,45 @@
+{
+  "scope": "OFFLINE KF preview; original Robert bind/weights; not native OpenMW footage",
+  "body_reference": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+  "body_reference_sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56",
+  "clips": [
+    {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/mixamo_walking_backward_20261120/walkback.kf",
+      "sha256": "0809d8abb143c485fdb4d91783dc56ac357f844aba1b10a2f4d913643bddea4a",
+      "loop_seconds": 1.2333333492279053,
+      "sampled_phases": 48,
+      "label": "Walking Backward: Robert",
+      "min_leg_x_separating_gap_units": -0.6781880644467524
+    }
+  ],
+  "view": "side",
+  "non_cyclic": false,
+  "timing": "normalized loop phase",
+  "preview_seconds": null,
+  "study_scene": {
+    "name": "Run foot support at Z0; offline reference",
+    "boxes": [
+      {
+        "name": "Visible support plane",
+        "center": [
+          0,
+          0,
+          -0.01
+        ],
+        "size": [
+          1.4,
+          2.4,
+          0.02
+        ],
+        "color": [
+          0.26,
+          0.29,
+          0.33,
+          1
+        ]
+      }
+    ]
+  },
+  "gif_frames": 48,
+  "gif_cycle_ms": 1230
+}

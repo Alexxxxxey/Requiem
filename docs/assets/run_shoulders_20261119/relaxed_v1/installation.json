@@ -1,0 +1,39 @@
+{
+  "status": "IMPLEMENTED / INSTALLED TRIAL / TEST NOT FINAL",
+  "commit": "3c597cd",
+  "installed": {
+    "run": {
+      "path": "Animations/xbase_anim/zz_requiem_kimodo_run.kf",
+      "sha256": "cc4931d49616d89919dbfb557d361d0349db90cfe13188aa0cf278db8250e729",
+      "before_sha256": "4e88dd4b654c40c84d606e07fc918ef0c1b2041abf1afa394d32417908f89a9c"
+    },
+    "sprint": {
+      "path": "Animations/xbase_anim/zz_requiem_sprint.kf",
+      "sha256": "62c3f583dda76be6a77cb0d06c678d161f1b0e866586807b8cc41517e2aff796",
+      "before_sha256": "210b6526f4f33a7cc7930c93e5efd673962b064cb62b7a5085e23dbade59268b"
+    }
+  },
+  "art_values": {
+    "run_clavicle_depression_degrees": 4.0,
+    "sprint_clavicle_depression_degrees": 4.0
+  },
+  "preserved": {
+    "Animations/xbase_anim/zz_requiem_running_jump.kf": "100fbf6adbaa844043165bdf5c88387856bd8e27b391fdc68bc8c58255b8b198",
+    "Requiem.omwscripts": "197a99fcc16c91954fc353ffa889426c15c6fbacace430f7c7f00649df854703"
+  },
+  "original_bodies_unchanged": true,
+  "female_trial_bank_absent": true,
+  "runtime_lua_balance_registration_save_unchanged": true,
+  "offline_tests": "PASS scoped posture, source/cadence, leg surfaces, sampled arm-torso skin, original ground baseline, V4, forward jump, furniture byte identity and OpenMW parser",
+  "native_gameplay": "UNTESTED",
+  "user_visual_acceptance": "User reports ordinary Run looks better; Sprint and exact equipment/terrain/transition scope unspecified",
+  "limits": [
+    "Original body-only previews have no head or equipment",
+    "Sampled skin checks are not continuous whole-body/native contact certification",
+    "Old entrance/exit foot-floor issue remains unchanged"
+  ],
+  "user_feedback": {
+    "quote": "ок по моему бег стал лучше",
+    "scope": "ordinary Run subjective appearance; no additional direction/stop implementation authorized by the question"
+  }
+}

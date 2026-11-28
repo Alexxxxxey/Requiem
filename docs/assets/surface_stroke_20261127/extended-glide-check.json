@@ -1,0 +1,701 @@
+{
+  "engine": "OpenMW 0.51, isolated exterior test, Robert bodies, level gaze and refractive water",
+  "method": "A 10-unit vertical rendering ray spans each stroking wrist, elbow and distal finger joint landmark (5 units on either side). The ray origin follows the KF sampled at the observed stroke phase, the live actor position and race scaling. Depths are in game units below the flat cell water plane at ray hits. With a spear only the left arm is probed. Mouth heights are above the plane. The oblique recording pairs the same 12 bins of the ordinary unarmed stroke on the Dunmer.",
+  "runs": {
+    "before-female": {
+      "ordinary": {
+        "mouthSamples": 65,
+        "lowestMouth": 3.27,
+        "elbow": {
+          "rayHits": 130,
+          "landmarkDepthRange": [
+            8.83,
+            10.33
+          ],
+          "meshDepthRange": [
+            3.84,
+            8.25
+          ]
+        },
+        "wrist": {
+          "rayHits": 130,
+          "landmarkDepthRange": [
+            5.33,
+            12.34
+          ],
+          "meshDepthRange": [
+            3.79,
+            11.09
+          ]
+        },
+        "finger": {
+          "rayHits": 130,
+          "landmarkDepthRange": [
+            6.2,
+            18.1
+          ],
+          "meshDepthRange": [
+            4.56,
+            17.65
+          ]
+        }
+      },
+      "fast": {
+        "mouthSamples": 36,
+        "lowestMouth": 3.27,
+        "elbow": {
+          "rayHits": 72,
+          "landmarkDepthRange": [
+            8.83,
+            10.34
+          ],
+          "meshDepthRange": [
+            3.85,
+            8.26
+          ]
+        },
+        "wrist": {
+          "rayHits": 72,
+          "landmarkDepthRange": [
+            5.33,
+            12.34
+          ],
+          "meshDepthRange": [
+            3.76,
+            11.09
+          ]
+        },
+        "finger": {
+          "rayHits": 72,
+          "landmarkDepthRange": [
+            5.94,
+            18.08
+          ],
+          "meshDepthRange": [
+            4.27,
+            17.88
+          ]
+        }
+      },
+      "ordinaryWithSpear": {
+        "mouthSamples": 61,
+        "lowestMouth": 3.27,
+        "elbow": {
+          "rayHits": 61,
+          "landmarkDepthRange": [
+            8.83,
+            10.13
+          ],
+          "meshDepthRange": [
+            3.91,
+            7.68
+          ]
+        },
+        "wrist": {
+          "rayHits": 61,
+          "landmarkDepthRange": [
+            5.33,
+            11.4
+          ],
+          "meshDepthRange": [
+            3.74,
+            10.2
+          ]
+        },
+        "finger": {
+          "rayHits": 61,
+          "landmarkDepthRange": [
+            6.2,
+            16.82
+          ],
+          "meshDepthRange": [
+            4.19,
+            15.69
+          ]
+        }
+      },
+      "fastWithSpear": {
+        "mouthSamples": 36,
+        "lowestMouth": 3.27,
+        "elbow": {
+          "rayHits": 36,
+          "landmarkDepthRange": [
+            8.83,
+            10.13
+          ],
+          "meshDepthRange": [
+            3.84,
+            8.24
+          ]
+        },
+        "wrist": {
+          "rayHits": 36,
+          "landmarkDepthRange": [
+            5.33,
+            11.4
+          ],
+          "meshDepthRange": [
+            3.79,
+            10.21
+          ]
+        },
+        "finger": {
+          "rayHits": 36,
+          "landmarkDepthRange": [
+            5.94,
+            16.84
+          ],
+          "meshDepthRange": [
+            4.33,
+            15.34
+          ]
+        }
+      }
+    },
+    "before-argonian": {
+      "ordinary": {
+        "mouthSamples": 45,
+        "lowestMouth": 2.86,
+        "elbow": {
+          "rayHits": 90,
+          "landmarkDepthRange": [
+            9.11,
+            10.65
+          ],
+          "meshDepthRange": [
+            5.27,
+            7.13
+          ]
+        },
+        "wrist": {
+          "rayHits": 90,
+          "landmarkDepthRange": [
+            5.5,
+            12.72
+          ],
+          "meshDepthRange": [
+            4.44,
+            12.06
+          ]
+        },
+        "finger": {
+          "rayHits": 90,
+          "landmarkDepthRange": [
+            6.14,
+            17.86
+          ],
+          "meshDepthRange": [
+            4.41,
+            16.17
+          ]
+        }
+      },
+      "fast": {
+        "mouthSamples": 29,
+        "lowestMouth": 2.86,
+        "elbow": {
+          "rayHits": 58,
+          "landmarkDepthRange": [
+            9.11,
+            10.65
+          ],
+          "meshDepthRange": [
+            5.23,
+            7.15
+          ]
+        },
+        "wrist": {
+          "rayHits": 58,
+          "landmarkDepthRange": [
+            5.5,
+            12.72
+          ],
+          "meshDepthRange": [
+            4.45,
+            12.11
+          ]
+        },
+        "finger": {
+          "rayHits": 58,
+          "landmarkDepthRange": [
+            6.16,
+            17.87
+          ],
+          "meshDepthRange": [
+            4.23,
+            16.42
+          ]
+        }
+      },
+      "ordinaryWithSpear": {
+        "mouthSamples": 43,
+        "lowestMouth": 2.87,
+        "elbow": {
+          "rayHits": 43,
+          "landmarkDepthRange": [
+            9.11,
+            10.44
+          ],
+          "meshDepthRange": [
+            5.27,
+            6.91
+          ]
+        },
+        "wrist": {
+          "rayHits": 43,
+          "landmarkDepthRange": [
+            5.5,
+            11.75
+          ],
+          "meshDepthRange": [
+            4.5,
+            11.24
+          ]
+        },
+        "finger": {
+          "rayHits": 43,
+          "landmarkDepthRange": [
+            6.14,
+            17.75
+          ],
+          "meshDepthRange": [
+            4.48,
+            16.49
+          ]
+        }
+      },
+      "fastWithSpear": {
+        "mouthSamples": 29,
+        "lowestMouth": 2.86,
+        "elbow": {
+          "rayHits": 29,
+          "landmarkDepthRange": [
+            9.11,
+            10.44
+          ],
+          "meshDepthRange": [
+            5.23,
+            6.88
+          ]
+        },
+        "wrist": {
+          "rayHits": 29,
+          "landmarkDepthRange": [
+            5.5,
+            11.75
+          ],
+          "meshDepthRange": [
+            4.45,
+            11.19
+          ]
+        },
+        "finger": {
+          "rayHits": 29,
+          "landmarkDepthRange": [
+            6.16,
+            17.72
+          ],
+          "meshDepthRange": [
+            4.23,
+            15.65
+          ]
+        }
+      }
+    },
+    "final-female": {
+      "ordinary": {
+        "mouthSamples": 64,
+        "lowestMouth": 3.15,
+        "elbow": {
+          "rayHits": 128,
+          "landmarkDepthRange": [
+            8.12,
+            10.47
+          ],
+          "meshDepthRange": [
+            4.03,
+            8.33
+          ]
+        },
+        "wrist": {
+          "rayHits": 128,
+          "landmarkDepthRange": [
+            5.63,
+            12.46
+          ],
+          "meshDepthRange": [
+            4.22,
+            11.06
+          ]
+        },
+        "finger": {
+          "rayHits": 128,
+          "landmarkDepthRange": [
+            5.95,
+            18.14
+          ],
+          "meshDepthRange": [
+            5.26,
+            17.96
+          ]
+        }
+      },
+      "fast": {
+        "mouthSamples": 36,
+        "lowestMouth": 3.13,
+        "elbow": {
+          "rayHits": 72,
+          "landmarkDepthRange": [
+            8.12,
+            10.48
+          ],
+          "meshDepthRange": [
+            4.24,
+            8.47
+          ]
+        },
+        "wrist": {
+          "rayHits": 72,
+          "landmarkDepthRange": [
+            5.67,
+            12.48
+          ],
+          "meshDepthRange": [
+            4.15,
+            11.2
+          ]
+        },
+        "finger": {
+          "rayHits": 69,
+          "landmarkDepthRange": [
+            5.95,
+            17.35
+          ],
+          "meshDepthRange": [
+            4.14,
+            16.36
+          ]
+        }
+      },
+      "ordinaryWithSpear": {
+        "mouthSamples": 61,
+        "lowestMouth": 3.15,
+        "elbow": {
+          "rayHits": 61,
+          "landmarkDepthRange": [
+            8.12,
+            10.22
+          ],
+          "meshDepthRange": [
+            4.11,
+            8.05
+          ]
+        },
+        "wrist": {
+          "rayHits": 61,
+          "landmarkDepthRange": [
+            5.64,
+            11.4
+          ],
+          "meshDepthRange": [
+            4.06,
+            10.24
+          ]
+        },
+        "finger": {
+          "rayHits": 61,
+          "landmarkDepthRange": [
+            5.95,
+            16.8
+          ],
+          "meshDepthRange": [
+            4.08,
+            16.16
+          ]
+        }
+      },
+      "fastWithSpear": {
+        "mouthSamples": 36,
+        "lowestMouth": 3.13,
+        "elbow": {
+          "rayHits": 36,
+          "landmarkDepthRange": [
+            8.12,
+            10.22
+          ],
+          "meshDepthRange": [
+            4.43,
+            7.85
+          ]
+        },
+        "wrist": {
+          "rayHits": 36,
+          "landmarkDepthRange": [
+            5.65,
+            11.4
+          ],
+          "meshDepthRange": [
+            4.02,
+            10.19
+          ]
+        },
+        "finger": {
+          "rayHits": 36,
+          "landmarkDepthRange": [
+            5.95,
+            16.09
+          ],
+          "meshDepthRange": [
+            3.89,
+            15.18
+          ]
+        }
+      }
+    },
+    "final-argonian": {
+      "ordinary": {
+        "mouthSamples": 45,
+        "lowestMouth": 3.3,
+        "elbow": {
+          "rayHits": 90,
+          "landmarkDepthRange": [
+            7.79,
+            10.21
+          ],
+          "meshDepthRange": [
+            4.47,
+            6.73
+          ]
+        },
+        "wrist": {
+          "rayHits": 90,
+          "landmarkDepthRange": [
+            5.24,
+            12.26
+          ],
+          "meshDepthRange": [
+            4.44,
+            11.65
+          ]
+        },
+        "finger": {
+          "rayHits": 86,
+          "landmarkDepthRange": [
+            5.53,
+            17.73
+          ],
+          "meshDepthRange": [
+            3.55,
+            16.37
+          ]
+        }
+      },
+      "fast": {
+        "mouthSamples": 29,
+        "lowestMouth": 3.3,
+        "elbow": {
+          "rayHits": 58,
+          "landmarkDepthRange": [
+            7.79,
+            10.21
+          ],
+          "meshDepthRange": [
+            4.48,
+            6.73
+          ]
+        },
+        "wrist": {
+          "rayHits": 58,
+          "landmarkDepthRange": [
+            5.24,
+            12.26
+          ],
+          "meshDepthRange": [
+            4.37,
+            11.71
+          ]
+        },
+        "finger": {
+          "rayHits": 57,
+          "landmarkDepthRange": [
+            5.53,
+            17.73
+          ],
+          "meshDepthRange": [
+            3.64,
+            15.63
+          ]
+        }
+      },
+      "ordinaryWithSpear": {
+        "mouthSamples": 43,
+        "lowestMouth": 3.31,
+        "elbow": {
+          "rayHits": 43,
+          "landmarkDepthRange": [
+            7.79,
+            9.95
+          ],
+          "meshDepthRange": [
+            4.5,
+            6.51
+          ]
+        },
+        "wrist": {
+          "rayHits": 43,
+          "landmarkDepthRange": [
+            5.24,
+            11.17
+          ],
+          "meshDepthRange": [
+            3.98,
+            10.41
+          ]
+        },
+        "finger": {
+          "rayHits": 43,
+          "landmarkDepthRange": [
+            5.53,
+            16.44
+          ],
+          "meshDepthRange": [
+            3.65,
+            14.77
+          ]
+        }
+      },
+      "fastWithSpear": {
+        "mouthSamples": 29,
+        "lowestMouth": 3.3,
+        "elbow": {
+          "rayHits": 29,
+          "landmarkDepthRange": [
+            7.79,
+            9.95
+          ],
+          "meshDepthRange": [
+            4.48,
+            6.51
+          ]
+        },
+        "wrist": {
+          "rayHits": 29,
+          "landmarkDepthRange": [
+            5.24,
+            11.17
+          ],
+          "meshDepthRange": [
+            4.37,
+            10.47
+          ]
+        },
+        "finger": {
+          "rayHits": 29,
+          "landmarkDepthRange": [
+            5.53,
+            16.3
+          ],
+          "meshDepthRange": [
+            3.64,
+            15.06
+          ]
+        }
+      }
+    }
+  },
+  "kfMethod": "Sample 160 equally spaced phases per loop. Glide samples have leg length in the upper quartile and decreasing ankle separation. Elbow angle is measured at the forearm joint, with 180 degrees straight.",
+  "kfGeometry": {
+    "before": {
+      "xbase_animswimwalkforward": {
+        "angleRangeDuringGlide": [
+          116.82,
+          133.97
+        ],
+        "wristSeparationDuringGlide": [
+          57.7,
+          74.37
+        ],
+        "minimumElbowAngleDuringCycle": 53.97
+      },
+      "xbase_animswimrunforward": {
+        "angleRangeDuringGlide": [
+          116.99,
+          131.52
+        ],
+        "wristSeparationDuringGlide": [
+          57.47,
+          73.57
+        ],
+        "minimumElbowAngleDuringCycle": 51.72
+      },
+      "xbase_animknaswimrunforward": {
+        "angleRangeDuringGlide": [
+          105.92,
+          144.85
+        ],
+        "wristSeparationDuringGlide": [
+          61.0,
+          78.23
+        ],
+        "minimumElbowAngleDuringCycle": 39.68
+      },
+      "xbase_animknaswimwalkforward": {
+        "angleRangeDuringGlide": [
+          105.92,
+          144.85
+        ],
+        "wristSeparationDuringGlide": [
+          61.0,
+          78.23
+        ],
+        "minimumElbowAngleDuringCycle": 39.68
+      }
+    },
+    "final": {
+      "xbase_animswimwalkforward": {
+        "angleRangeDuringGlide": [
+          170.25,
+          170.26
+        ],
+        "wristSeparationDuringGlide": [
+          9.0,
+          9.01
+        ],
+        "minimumElbowAngleDuringCycle": 56.04
+      },
+      "xbase_animswimrunforward": {
+        "angleRangeDuringGlide": [
+          170.19,
+          170.27
+        ],
+        "wristSeparationDuringGlide": [
+          9.0,
+          9.02
+        ],
+        "minimumElbowAngleDuringCycle": 55.07
+      },
+      "xbase_animknaswimrunforward": {
+        "angleRangeDuringGlide": [
+          170.25,
+          170.26
+        ],
+        "wristSeparationDuringGlide": [
+          9.0,
+          9.02
+        ],
+        "minimumElbowAngleDuringCycle": 48.09
+      },
+      "xbase_animknaswimwalkforward": {
+        "angleRangeDuringGlide": [
+          170.25,
+          170.26
+        ],
+        "wristSeparationDuringGlide": [
+          9.0,
+          9.02
+        ],
+        "minimumElbowAngleDuringCycle": 48.09
+      }
+    }
+  }
+}

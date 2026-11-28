@@ -1,0 +1,26 @@
+{
+  "status": "PASS OFFLINE HEIGHT/POSE/TIMING CONTRACT",
+  "visual_root_lowering_units": 2.46431974771472,
+  "cycle_seconds": 0.7333333492279053,
+  "stride_units": 180.03522593169578,
+  "native_root_velocity": 245.50258081594882,
+  "same_pose_channels": true,
+  "same_horizontal_travel": true,
+  "same_marker_sound_times": true,
+  "bodies": {
+    "male": {
+      "loop_skin_floor_before": 2.4641693144992107,
+      "loop_skin_floor_after": -0.00014800727813302217,
+      "full_clip_minimum_before": -3.683503889356593,
+      "full_clip_minimum_after": -3.683503889356593
+    },
+    "female": {
+      "loop_skin_floor_before": 2.4643151925560876,
+      "loop_skin_floor_after": -2.129221256197411e-06,
+      "full_clip_minimum_before": -3.6834615925282055,
+      "full_clip_minimum_after": -3.6834615925282055
+    }
+  },
+  "known_issue": "Original native entrance/exit still contain below-floor foot poses; this height-only trial preserves those rather than deepening them.",
+  "native_gameplay": "UNTESTED"
+}

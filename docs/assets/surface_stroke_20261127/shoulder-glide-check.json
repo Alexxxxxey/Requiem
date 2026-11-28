@@ -1,0 +1,174 @@
+{
+  "setup": "OpenMW 0.51, isolated exterior with Robert bodies. Level gaze, bare upper back, fixed rear camera. The comparison aligns 12 phase bins of the ordinary unarmed male Dunmer cycle.",
+  "landmarks": "Distances in game units from the flat cell water plane. The mouth uses an animated stock lip vertex. The elbow, wrist and distal finger each use a 10-unit vertical rendering ray centred at the KF joint, the live actor position and race scale. Only the stroking left side is probed with a drawn spear.",
+  "upperBackProfile": "Mean vertical drop in original screenshot pixels from 83 to 145 pixels either side of the centre, median of seven columns per landmark. Includes bins 3 through 7 of the ordinary stroke. Original resolution 2992 x 1870. Positive values slope down towards the outer shoulder.",
+  "upperBackProfilePixels": {
+    "before": {
+      "5": 66.0,
+      "6": 71.0,
+      "7": 76.0,
+      "3": 55.5,
+      "4": 63.5
+    },
+    "after": {
+      "5": 11.5,
+      "6": 8.5,
+      "7": 4.5,
+      "3": 19.5,
+      "4": 15.5
+    }
+  },
+  "clavicleMeasurement": "Largest inward translation of the clavicle origin relative to the stock KF at the same time, projected perpendicular to the pelvis-to-neck line in the sagittal plane. Sampled both sides at 121 phases per loop.",
+  "clavicleDisplacementUnits": {
+    "before": {
+      "xbase_anim-walk": {
+        "maxInwardClavicleDisplacement": 12.86
+      },
+      "xbase_anim-run": {
+        "maxInwardClavicleDisplacement": 12.54
+      },
+      "xbase_animkna-walk": {
+        "maxInwardClavicleDisplacement": 8.52
+      },
+      "xbase_animkna-run": {
+        "maxInwardClavicleDisplacement": 9.26
+      }
+    },
+    "after": {
+      "xbase_anim-walk": {
+        "maxInwardClavicleDisplacement": 1.05
+      },
+      "xbase_anim-run": {
+        "maxInwardClavicleDisplacement": 0.83
+      },
+      "xbase_animkna-walk": {
+        "maxInwardClavicleDisplacement": 1.18
+      },
+      "xbase_animkna-run": {
+        "maxInwardClavicleDisplacement": 1.93
+      }
+    }
+  },
+  "inGame": {
+    "before-male": {
+      "ordinary": {
+        "observations": 61,
+        "lowestMouthAboveWater": 4.01,
+        "minimumElbowClearance": 5.97,
+        "minimumWristClearance": 3.39,
+        "minimumFingerClearance": 3.28
+      },
+      "fast": {
+        "observations": 36,
+        "lowestMouthAboveWater": 4.0,
+        "minimumElbowClearance": 6.0,
+        "minimumWristClearance": 3.52,
+        "minimumFingerClearance": 3.51
+      },
+      "ordinaryWithSpear": {
+        "observations": 61,
+        "lowestMouthAboveWater": 4.01,
+        "minimumElbowClearance": 5.73,
+        "minimumWristClearance": 3.4,
+        "minimumFingerClearance": 3.38
+      },
+      "fastWithSpear": {
+        "observations": 36,
+        "lowestMouthAboveWater": 4.0,
+        "minimumElbowClearance": 6.03,
+        "minimumWristClearance": 3.4,
+        "minimumFingerClearance": 3.59
+      }
+    },
+    "after-male": {
+      "ordinary": {
+        "observations": 64,
+        "lowestMouthAboveWater": 3.38,
+        "minimumElbowClearance": 2.36,
+        "minimumWristClearance": 4.01,
+        "minimumFingerClearance": 4.06
+      },
+      "fast": {
+        "observations": 36,
+        "lowestMouthAboveWater": 3.38,
+        "minimumElbowClearance": 2.3,
+        "minimumWristClearance": 4.14,
+        "minimumFingerClearance": 4.15
+      },
+      "ordinaryWithSpear": {
+        "observations": 61,
+        "lowestMouthAboveWater": 3.4,
+        "minimumElbowClearance": 2.6,
+        "minimumWristClearance": 4.02,
+        "minimumFingerClearance": 4.11
+      },
+      "fastWithSpear": {
+        "observations": 36,
+        "lowestMouthAboveWater": 3.38,
+        "minimumElbowClearance": 2.76,
+        "minimumWristClearance": 4.01,
+        "minimumFingerClearance": 4.2
+      }
+    },
+    "after-female": {
+      "ordinary": {
+        "observations": 64,
+        "lowestMouthAboveWater": 3.33,
+        "minimumElbowClearance": 2.23,
+        "minimumWristClearance": 3.85,
+        "minimumFingerClearance": 3.92
+      },
+      "fast": {
+        "observations": 36,
+        "lowestMouthAboveWater": 3.31,
+        "minimumElbowClearance": 2.21,
+        "minimumWristClearance": 3.98,
+        "minimumFingerClearance": 3.99
+      },
+      "ordinaryWithSpear": {
+        "observations": 61,
+        "lowestMouthAboveWater": 3.33,
+        "minimumElbowClearance": 2.49,
+        "minimumWristClearance": 3.86,
+        "minimumFingerClearance": 3.94
+      },
+      "fastWithSpear": {
+        "observations": 36,
+        "lowestMouthAboveWater": 3.31,
+        "minimumElbowClearance": 2.67,
+        "minimumWristClearance": 3.85,
+        "minimumFingerClearance": 4.04
+      }
+    },
+    "after-argonian": {
+      "ordinary": {
+        "observations": 45,
+        "lowestMouthAboveWater": 3.01,
+        "minimumElbowClearance": 4.11,
+        "minimumWristClearance": 4.69,
+        "minimumFingerClearance": 4.08
+      },
+      "fast": {
+        "observations": 29,
+        "lowestMouthAboveWater": 3.01,
+        "minimumElbowClearance": 4.16,
+        "minimumWristClearance": 4.66,
+        "minimumFingerClearance": 3.93
+      },
+      "ordinaryWithSpear": {
+        "observations": 43,
+        "lowestMouthAboveWater": 3.02,
+        "minimumElbowClearance": 4.66,
+        "minimumWristClearance": 4.21,
+        "minimumFingerClearance": 3.97
+      },
+      "fastWithSpear": {
+        "observations": 29,
+        "lowestMouthAboveWater": 3.01,
+        "minimumElbowClearance": 4.74,
+        "minimumWristClearance": 4.66,
+        "minimumFingerClearance": 3.93
+      }
+    }
+  }
+}

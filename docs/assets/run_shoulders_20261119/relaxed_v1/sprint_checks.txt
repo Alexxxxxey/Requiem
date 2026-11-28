@@ -1,0 +1,8 @@
+PASS original source cadence 0.533333s at neutral sprint 443.841554 units/s; no pose/stride refinement
+PASS source limb/torso directions on unrelaxed reference; explicit clavicle correction checked separately: maximum 0.56792 degrees difference
+PASS recovery metrics {"L": {"knee_flex": 133.0, "thigh_forward": 66.79, "ankle_height": 59.02}, "R": {"knee_flex": 127.41, "thigh_forward": 64.33, "ankle_height": 55.97}}
+PASS lateral joint centers: ankle width min/mean -6.575/-0.993; knee minimum 2.429; outward L/R -5.670/-8.354
+PASS original Robert leg surfaces:241 full-clip poses, X gap minimum -15.681156 units; triangle SAT used for195 overlapping projections
+PASS previous-KF non-clavicle local pose/root values at matched loop phase, hip anchors and foot orientation retained; max forward/vertical ankle drift 0.000000 units
+PASS native FK: constant leg lengths; forward trunk 19.07 degrees; projected foot yaw L/R 95.96/84.01 degrees
+PASS deterministic KF; native markers/bones; normalized finite tracks; closed local loop; configured native forward velocity and vanilla entrance

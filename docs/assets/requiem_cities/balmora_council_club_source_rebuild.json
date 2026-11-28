@@ -1,0 +1,209 @@
+{
+  "status": "IMPLEMENTED; focused checks TESTED; full native acceptance UNTESTED",
+  "date": "2026-11-16",
+  "cell": "Balmora, Council Club",
+  "sourceMasterSha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+  "plugins": {
+    "Requiem_Cities.omwaddon": "cb1165e0ea1af509b915b6d80548854af372b1e472bd5cf682fb6157e8513e0f",
+    "Requiem_Cities_RU.omwaddon": "c31c4f96df38b64a0df67a5b4793d8ea1f880b24b9adb1206702aca50010558b"
+  },
+  "footprint": {
+    "entrance": "original 2x2",
+    "main": "D-F/1-3, nine bays INCLUDING D1 stock",
+    "floorZ": [
+      5,
+      -251
+    ],
+    "stair": "original E1, Morrowind.esm 0x00a4d6, exact source pose",
+    "removed": "D0, C1-C4 side approach and entire bedroom wing"
+  },
+  "liveMasterRefCount": 105,
+  "newPlacementCount": 21,
+  "retainedContainers": [
+    {
+      "ref": "0xdf30",
+      "base": "crate_brandy",
+      "sourceBase": "crate_brandy",
+      "pose": [
+        -40.0,
+        -54.0,
+        -219.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ownershipLocksScale": "unchanged source",
+      "contents": "unchanged source"
+    },
+    {
+      "ref": "0xdf31",
+      "base": "rqcity_council_drinks_crate",
+      "sourceBase": "crate_01_food_misc01",
+      "pose": [
+        40.0,
+        -54.0,
+        -219.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ownershipLocksScale": "unchanged source",
+      "contents": "repurposed for existing drinks/prepared food"
+    },
+    {
+      "ref": "0xdf2c",
+      "base": "rqcity_council_bread_sack",
+      "sourceBase": "com_sack_02_chpfood3",
+      "pose": [
+        -54.0,
+        22.0,
+        -224.84500122070312,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ownershipLocksScale": "unchanged source",
+      "contents": "repurposed for existing drinks/prepared food"
+    },
+    {
+      "ref": "0xdf2d",
+      "base": "rqcity_council_jerky_sack",
+      "sourceBase": "com_sack_02_chpfood3",
+      "pose": [
+        0.0,
+        22.0,
+        -224.84500122070312,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ownershipLocksScale": "unchanged source",
+      "contents": "repurposed for existing drinks/prepared food"
+    },
+    {
+      "ref": "0xdf29",
+      "base": "barrel_01_drinks",
+      "sourceBase": "barrel_01_ingredients",
+      "pose": [
+        54.0,
+        20.0,
+        -217.6291961669922,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ownershipLocksScale": "unchanged source",
+      "contents": "repurposed for existing drinks/prepared food"
+    },
+    {
+      "ref": "0xdf2b",
+      "base": "Com_Basket_01_POS",
+      "sourceBase": "com_basket_01_pos",
+      "pose": [
+        165.0,
+        190.0,
+        -215.74899291992188,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ownershipLocksScale": "unchanged source",
+      "contents": "unchanged source"
+    },
+    {
+      "ref": "0x5c477",
+      "base": "chest_small_02_rndgold",
+      "sourceBase": "chest_small_02_rndgold",
+      "pose": [
+        223.55320739746094,
+        132.98158264160156,
+        -131.6719970703125,
+        0.0,
+        0.0,
+        2.949606418609619
+      ],
+      "ownershipLocksScale": "unchanged source",
+      "contents": "unchanged source"
+    }
+  ],
+  "removedUpperTableChairsAndSupportedClutter": [
+    "0xdee0",
+    "0xdf02",
+    "0xdf03",
+    "0xdf04",
+    "0xdf05",
+    "0xdf06",
+    "0xdf07",
+    "0xdf08",
+    "0xdf09",
+    "0xdf0a",
+    "0xdf0b",
+    "0xdf0c",
+    "0xdf0d"
+  ],
+  "residents": "unchanged: six native identities/services/inventory; five source poses; Madrale (520,360,-250,270deg); zero-radius idle; no routes",
+  "rental": "disabled RU/EN; original quest greetings/key/stock preserved",
+  "checks": {
+    "focusedSourceAndGeometry": "PASS",
+    "nativeAddonParsingBoth": "PASS",
+    "unrelatedRecordStability": "Latest seating/water update: only Council CELL changed; no definition or external edits",
+    "citiesSourceRegression": "PASS",
+    "pythonSyntax": "PASS",
+    "floorThresholdSamples": 14,
+    "warehouseDoorPositiveSweepPoses": 31,
+    "warehouseStandingDiameter": 52,
+    "warehouseStacking": "none; every moved container stands on the original main floor",
+    "warehouseVisibleIntersections": "PASS: all seven retained stock meshes against walls, one another and native STAT/ACTI furniture; source cash shelf unedited",
+    "ownedContentsLocalisation": "PASS: drink crate inherits native barrel stock, bread/jerky sacks inherit source bag quantities; RU/EN names/models",
+    "sharedGeometryConsumer": "PASS: existing Eight Plates placements",
+    "luaSyntaxAndFocusedSeatingModels": "PASS:2 syntax checks and5 focused model suites"
+  },
+  "nativeReview": {
+    "status": "Nov16 dining/water F12 views inspected; all8 ordinary/beast lateral sit-rise cycles and32 approach admissions PASS; full acceptance pending",
+    "engine": "OpenMW 0.51.0 f4bec41444",
+    "profile": "temporary isolated profile; installed Cities addon, no study addon",
+    "confirmed": "Earlier source CELL/office review plus latest seating/water receipt; actual in-game bottle refill still UNTESTED",
+    "approachImage": "balmora_council_club_source_upper_approach.jpg",
+    "imageScope": "Earlier upper approach only; not evidence for Nov16 supplies or complete stair/door acceptance",
+    "interruption": "computer use reported a test-window change before a complete walk/inspection could be captured",
+    "unverified": [
+      "full ordinary up/down staircase walk",
+      "upper/lower/side/beam seams and visible/collision assembly",
+      "stock-door activation and traversal both ways",
+      "all container/lid access",
+      "quests",
+      "current-version save/load",
+      "all actor sizes and simultaneous traffic"
+    ],
+    "furnishings": "Nov16: office/wash views inspected, new chair actual sit/rise PASS on ordinary and beast rigs; full player stair/door route remains UNTESTED"
+  },
+  "balanceChanges": "No gameplay balance changes. Central chairs.chairTableReach={16,30,43,56} added for chair-table detection; bench distances/clearance unchanged. Stock quantities still copied from native supplies.",
+  "engineOrDependencyChanges": null,
+  "oldSaveMigration": null,
+  "layoutDecisionDate": "2026-11-15",
+  "revision": "Compact lateral-entry dining chairs and existing Eight Plates water keg; bought ready food/drinks, no cooking",
+  "removedContainerRefs": [
+    "0xdef4",
+    "0xdf28",
+    "0xdf2a",
+    "0xdf2e",
+    "0xdf2f",
+    "0x4bdf6",
+    "0x51117"
+  ],
+  "barFormat": {
+    "decided": "Drinks and bought ready-to-eat food; no cooking/kitchen on site",
+    "implemented": "Two drink crates (one original quest), drink barrel, separate bread and scrib-jerky bags; original personal loot behind counter and cash on bar shelf; office desk/chair/cabinet/readable ledger and cupboard/wash set/serving wares; four compact dining chairs replace the two lower benches; table/clutter/rug move together; existing Eight Plates water keg by descent",
+    "proposedOnly": [
+      "future courtyard privy/housing decisions"
+    ]
+  },
+  "furnishingsReceipt": "balmora_council_club_furnishings.json",
+  "latestSeatingWaterReceipt": "balmora_council_club_seating_water.json",
+  "removedDiningBenchesAndWaterCorner": [
+    "0xdecd",
+    "0xdee2",
+    "0x5c458",
+    "0x5c459"
+  ]
+}

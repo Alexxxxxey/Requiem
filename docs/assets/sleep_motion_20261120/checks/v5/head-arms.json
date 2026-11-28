@@ -1,0 +1,49 @@
+{
+  "scope": "Native Head attachment parity and body-relative elbow direction.\n\nAn elbow hinge alone cannot detect an inverted upper-arm plane. Head-floor\nchecks are invalid if the offline mesh omits the native static Head node.\nUse the rejected v3 bank and its translation-only head as negative controls.\n",
+  "native_attachments": [
+    {
+      "rig": "xbase_anim",
+      "source_sha256": "64c358a5984c4bc753f844c38d57f9778b4d104a661aeb95c394331689c8ac3a",
+      "attachment_node": "Head",
+      "parent": "Bip01 Head",
+      "native_matrix_matches": true
+    },
+    {
+      "rig": "xbase_animkna",
+      "source_sha256": "23d3d89fe70cb224fe5cb1ff88b7b6d11f2c31a47ef8db28b2501f2788b9513f",
+      "attachment_node": "Head",
+      "parent": "Bip01 Head",
+      "native_matrix_matches": true
+    }
+  ],
+  "cases": [
+    {
+      "group": "requiembedsouth",
+      "max_native_head_vertex_error": 5.684341886080802e-14,
+      "min_head_front_alignment": 0.7153804120105325,
+      "minimum_outward_elbow_units": 8.281905082333356
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "max_native_head_vertex_error": 5.684341886080802e-14,
+      "min_head_front_alignment": 0.5070805600132415,
+      "minimum_outward_elbow_units": 8.281906934604587
+    },
+    {
+      "group": "requiembednorth",
+      "max_native_head_vertex_error": 7.105427357601002e-14,
+      "min_head_front_alignment": 0.7153811970832362,
+      "minimum_outward_elbow_units": 8.281900749666322
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "max_native_head_vertex_error": 5.684341886080802e-14,
+      "min_head_front_alignment": 0.5070815144081474,
+      "minimum_outward_elbow_units": 8.2819056887208
+    }
+  ],
+  "negative_controls": {
+    "legacy_translation_only_max_vertex_error": 16.732131979280393,
+    "rejected_v3_minimum_right_elbow_outward_units": -0.4889671459786047
+  }
+}

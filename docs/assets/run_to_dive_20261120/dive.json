@@ -1,0 +1,56 @@
+{
+  "animation_group": "requiemdive",
+  "motion_kind": "jump",
+  "source_frames": [
+    12,
+    36
+  ],
+  "duration": 0.8,
+  "source_to_native_scale": 78.46205915735682,
+  "ground_offset": -2.7338664179658387,
+  "art_config": {
+    "status": "INSTALLED DIVE TRIAL / NOT FINAL",
+    "poseRefinementsEnabled": false,
+    "timingMode": "source",
+    "firstFrame": 12,
+    "lastFrame": 36,
+    "sampleFps": 120,
+    "trunkLeanDegrees": 0.0,
+    "neckLeanDegrees": 0.0,
+    "headLeanDegrees": 0.0,
+    "strideScale": 1.0,
+    "footOutwardDegrees": 0.0,
+    "footYawCorrectionStrength": 0.0,
+    "footYawCorrectionMaxDegrees": 0.0,
+    "legReachMargin": 0.02,
+    "swingThighDriveDegrees": 0.0,
+    "swingKneeFoldDegrees": 0.0,
+    "swingThighPeak": 0.65,
+    "swingKneePeak": 0.38,
+    "lateralAnkleMeanOutwardUnits": 0.0,
+    "lateralAnkleExcursionScale": 1.0,
+    "groundPercentile": 15,
+    "animationGroup": "requiemdive",
+    "movementMode": "confirmed forward jump from height into deep water",
+    "motionKind": "jump",
+    "apexFrame": 20,
+    "landingFrame": 35,
+    "rootVerticalMode": "fixedTakeoff",
+    "groundReference": "takeoffFootSkin",
+    "fingerReferenceGroup": "swimwalkforward"
+  },
+  "markers": {
+    "start": 0.0,
+    "apex": 0.26666666666666666,
+    "land": 0.7666666666666667,
+    "stop": 0.8
+  },
+  "source_motion_sha256": "420e25993cb4dfc34ed002369d3dd3924fc50d0f5e056510fc96592896cdd2b3",
+  "channels": 33,
+  "validation": {
+    "native_kf_roundtrip": "PASS",
+    "cyclic_closure": "NOT APPLICABLE"
+  },
+  "scope": "Robert original; visual pose only; native jump trajectory/payment unchanged",
+  "kf_sha256": "e934f74f63f0ff7136a075c0e38a9564d64264364a03834f6b93042ff451e4f3"
+}

@@ -1,0 +1,85 @@
+{
+  "duration": 6.866666793823242,
+  "yaw_degrees": 157.80276519026015,
+  "vertical_shift": 8.310859393358895,
+  "minimum_visible_body_clearance": 0.6,
+  "scope": "Original Robert visible body above a flat mattress; head/outfits/native acceptance separate",
+  "support": {
+    "support_profile": "flat",
+    "support_fit": [
+      -0.41050273755677,
+      1.709245676787635,
+      -2.044970248916101,
+      -5.36500135599939,
+      -6.304398198643362,
+      -1.5838532901603903
+    ],
+    "head_clearance": [
+      0.5936630225129509,
+      0.6340838180855357
+    ],
+    "body_floor": 0.13071585492840176,
+    "bearing_start": {
+      "Groin": 0.6564401156463733,
+      "Chest": 0.5987415301082213
+    },
+    "scope": "Original Robert hip/chest/lower-leg bearing with measured pillow; native art acceptance pending"
+  },
+  "retarget": {
+    "animation_group": "requiemstudysleeping_idle",
+    "motion_kind": "furniture",
+    "source_frames": [
+      0,
+      206
+    ],
+    "duration": 6.866666666666666,
+    "source_to_native_scale": 78.46207330372066,
+    "ground_offset": 6.305687115166136,
+    "art_config": {
+      "status": "IMPLEMENTED / SUPPORT-LED BED ENTRY TRIAL / VISUAL ACCEPTANCE PENDING",
+      "poseRefinementsEnabled": false,
+      "timingMode": "source",
+      "firstFrame": 0,
+      "lastFrame": 206,
+      "sampleFps": 60,
+      "trunkLeanDegrees": 0.0,
+      "neckLeanDegrees": 0.0,
+      "headLeanDegrees": 0.0,
+      "strideScale": 1.0,
+      "footOutwardDegrees": 0.0,
+      "footYawCorrectionStrength": 0.0,
+      "footYawCorrectionMaxDegrees": 0.0,
+      "legReachMargin": 0.02,
+      "swingThighDriveDegrees": 0.0,
+      "swingKneeFoldDegrees": 0.0,
+      "swingThighPeak": 0.65,
+      "swingKneePeak": 0.38,
+      "lateralAnkleMeanOutwardUnits": 0.0,
+      "lateralAnkleExcursionScale": 1.0,
+      "groundPercentile": 15,
+      "animationGroup": "requiemstudysleeping_idle",
+      "movementMode": "sprint",
+      "motionKind": "furniture",
+      "targetRig": "xbase_anim",
+      "kneePoleOutwardUnits": 15,
+      "legLaneOffsetUnits": 2,
+      "legLaneHorizontalOnly": false,
+      "legLaneSides": [
+        "L"
+      ],
+      "thighTwistDegrees": {
+        "L": 30,
+        "R": -30
+      }
+    },
+    "lateral_origin_units": -1.2032306089602427,
+    "source_motion_sha256": null,
+    "channels": 33,
+    "validation": {
+      "native_kf_roundtrip": "PASS",
+      "cyclic_closure": "NOT APPLICABLE"
+    },
+    "scope": "OFFLINE furniture source study on original Robert; no installed chair/cushion override"
+  },
+  "body_scope": "Original Robert"
+}

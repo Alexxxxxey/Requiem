@@ -1,0 +1,176 @@
+{
+  "status": "PASS SCOPED OFFLINE POSTURE CONTRACT",
+  "clips": {
+    "run": {
+      "kf_sha256": "cc4931d49616d89919dbfb557d361d0349db90cfe13188aa0cf278db8250e729",
+      "cycle_seconds": 0.7333333492279053,
+      "stride_units": 180.03522593169578,
+      "native_root_velocity": 245.50258081594882,
+      "measured_clavicle_depression_degrees": [
+        3.999975790884612,
+        4.0000306046626015
+      ],
+      "mean_shoulder_joint_drop_units": 0.6491442583385398,
+      "only_two_clavicle_rotation_tracks_changed": true,
+      "exact_original_text_markers": true,
+      "controller_metadata_preserved": true,
+      "arm_motion_in_shoulder_frame_preserved": true,
+      "root_legs_grounding_torso_neck_unchanged": true,
+      "native_endpoints_preserved": true,
+      "arm_torso_skin": {
+        "male": {
+          "samples": 12,
+          "before_triangle_pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_triangle_pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "newly_intersecting_frames": []
+        },
+        "female": {
+          "samples": 12,
+          "before_triangle_pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_triangle_pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "newly_intersecting_frames": []
+        }
+      }
+    },
+    "sprint": {
+      "kf_sha256": "62c3f583dda76be6a77cb0d06c678d161f1b0e866586807b8cc41517e2aff796",
+      "cycle_seconds": 0.5333333611488342,
+      "stride_units": 236.71549537497046,
+      "native_root_velocity": 443.8415538280696,
+      "measured_clavicle_depression_degrees": [
+        3.99991903876505,
+        4.0000768548378804
+      ],
+      "mean_shoulder_joint_drop_units": 0.649534076127776,
+      "only_two_clavicle_rotation_tracks_changed": true,
+      "exact_original_text_markers": true,
+      "controller_metadata_preserved": true,
+      "arm_motion_in_shoulder_frame_preserved": true,
+      "root_legs_grounding_torso_neck_unchanged": true,
+      "native_endpoints_preserved": true,
+      "arm_torso_skin": {
+        "male": {
+          "samples": 12,
+          "before_triangle_pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_triangle_pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "newly_intersecting_frames": []
+        },
+        "female": {
+          "samples": 12,
+          "before_triangle_pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_triangle_pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "newly_intersecting_frames": []
+        }
+      }
+    }
+  },
+  "native_gameplay": "UNTESTED",
+  "limitations": [
+    "No full-head/equipment/native visual acceptance",
+    "12 loop poses per body/clip for hands/forearms versus chest; not continuous whole-body collision proof"
+  ]
+}

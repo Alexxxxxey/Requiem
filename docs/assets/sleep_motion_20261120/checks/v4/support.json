@@ -1,0 +1,423 @@
+{
+  "scope": "Check real skin support during ordinary-bed entry, not just nonintersection.\n\nThis fixture tests original Robert (both sexes), both approach sides and both\nsleep choices. It does not establish forces, balance, comfort or native visual\nacceptance. A two-unit contact band tolerates the different mesh density of\nmale/female heels; require two nearby vertices, not one isolated point. The\nrejected bank is a required negative control for support gaps.\n",
+  "candidate": [
+    {
+      "body": "female",
+      "group": "requiembedsouth",
+      "bearing_gap_range": [
+        1.6271582978788501e-06,
+        1.641442796459259
+      ],
+      "minimum_near_contact_vertices": 3,
+      "palm_gap_range": [
+        0.608827018165121,
+        0.6294775080425323
+      ],
+      "palm_horizontal_drift": 5.0827668882145865e-06,
+      "heel_gap_ranges": {
+        "L": [
+          0.5999260362060852,
+          0.6093005379101664
+        ],
+        "R": [
+          0.5887470876027536,
+          0.615373891800902
+        ]
+      },
+      "floor_ankle_height_drift": 0.14037435160764744,
+      "passed": true
+    },
+    {
+      "body": "female",
+      "group": "requiembedsouthsleep2",
+      "bearing_gap_range": [
+        1.5527655179425892e-06,
+        1.0505237096040752
+      ],
+      "minimum_near_contact_vertices": 3,
+      "palm_gap_range": [
+        0.6088270705064955,
+        0.6294774513201121
+      ],
+      "palm_horizontal_drift": 6.5209469622898034e-06,
+      "heel_gap_ranges": {
+        "L": [
+          0.599926106429364,
+          0.6092997536452787
+        ],
+        "R": [
+          0.588746518943859,
+          0.6152033318648318
+        ]
+      },
+      "floor_ankle_height_drift": 0.1403742156122405,
+      "passed": true
+    },
+    {
+      "body": "female",
+      "group": "requiembednorth",
+      "bearing_gap_range": [
+        0.00017894397260675987,
+        1.6414424349440662
+      ],
+      "minimum_near_contact_vertices": 3,
+      "palm_gap_range": [
+        0.6088254741235857,
+        0.6294755047160364
+      ],
+      "palm_horizontal_drift": 7.970517391943003e-06,
+      "heel_gap_ranges": {
+        "L": [
+          0.5999216049205858,
+          0.60930016074414
+        ],
+        "R": [
+          0.5887447146173446,
+          0.6153738795512949
+        ]
+      },
+      "floor_ankle_height_drift": 0.19163562215530305,
+      "passed": true
+    },
+    {
+      "body": "female",
+      "group": "requiembednorthsleep2",
+      "bearing_gap_range": [
+        0.00017934174169198513,
+        1.0505253594571808
+      ],
+      "minimum_near_contact_vertices": 3,
+      "palm_gap_range": [
+        0.6088263114940357,
+        0.6294755047160364
+      ],
+      "palm_horizontal_drift": 1.6941513747435946e-05,
+      "heel_gap_ranges": {
+        "L": [
+          0.5999216049249068,
+          0.609299514694178
+        ],
+        "R": [
+          0.5887447146173446,
+          0.6152025471303895
+        ]
+      },
+      "floor_ankle_height_drift": 0.19162889283555273,
+      "passed": true
+    },
+    {
+      "body": "male",
+      "group": "requiembedsouth",
+      "bearing_gap_range": [
+        1.6271699365688619e-06,
+        1.9130259042655533
+      ],
+      "minimum_near_contact_vertices": 2,
+      "palm_gap_range": [
+        0.6088648787727445,
+        0.6295152326734743
+      ],
+      "palm_horizontal_drift": 5.0827668882145865e-06,
+      "heel_gap_ranges": {
+        "L": [
+          0.6072638989487946,
+          0.617962361385972
+        ],
+        "R": [
+          0.5967304605519733,
+          0.6234296613320911
+        ]
+      },
+      "floor_ankle_height_drift": 0.14037435160764744,
+      "passed": true
+    },
+    {
+      "body": "male",
+      "group": "requiembedsouthsleep2",
+      "bearing_gap_range": [
+        1.5527771140000368e-06,
+        1.840254622672507
+      ],
+      "minimum_near_contact_vertices": 2,
+      "palm_gap_range": [
+        0.6088649311140837,
+        0.6295151759508439
+      ],
+      "palm_horizontal_drift": 6.5209469622898034e-06,
+      "heel_gap_ranges": {
+        "L": [
+          0.6072371001077802,
+          0.617959718834001
+        ],
+        "R": [
+          0.596729897353766,
+          0.6232598392505444
+        ]
+      },
+      "floor_ankle_height_drift": 0.1403742156122405,
+      "passed": true
+    },
+    {
+      "body": "male",
+      "group": "requiembednorth",
+      "bearing_gap_range": [
+        0.00018350253709797926,
+        1.9130262406365073
+      ],
+      "minimum_near_contact_vertices": 2,
+      "palm_gap_range": [
+        0.6088633347506034,
+        0.6295132293704992
+      ],
+      "palm_horizontal_drift": 7.970517391943003e-06,
+      "heel_gap_ranges": {
+        "L": [
+          0.6072633796121147,
+          0.6179619766981619
+        ],
+        "R": [
+          0.5967280806906679,
+          0.6234296753385343
+        ]
+      },
+      "floor_ankle_height_drift": 0.19163562215530305,
+      "passed": true
+    },
+    {
+      "body": "male",
+      "group": "requiembednorthsleep2",
+      "bearing_gap_range": [
+        0.00018390030641768362,
+        1.840240331732612
+      ],
+      "minimum_near_contact_vertices": 2,
+      "palm_gap_range": [
+        0.6088641721204848,
+        0.6295132293704992
+      ],
+      "palm_horizontal_drift": 1.6941513747435946e-05,
+      "heel_gap_ranges": {
+        "L": [
+          0.6072407606696477,
+          0.6179594695076308
+        ],
+        "R": [
+          0.5967280806906679,
+          0.6232590964114487
+        ]
+      },
+      "floor_ankle_height_drift": 0.19162889283555273,
+      "passed": true
+    }
+  ],
+  "negative_control": [
+    {
+      "body": "female",
+      "group": "requiembedsouth",
+      "bearing_gap_range": [
+        0.45000026933898285,
+        5.493642269276047
+      ],
+      "minimum_near_contact_vertices": 0,
+      "palm_gap_range": [
+        20.833358878786157,
+        23.947192420629754
+      ],
+      "palm_horizontal_drift": 6.697538745637546,
+      "heel_gap_ranges": {
+        "L": [
+          15.750650071237423,
+          16.774015000506566
+        ],
+        "R": [
+          15.328750455543146,
+          20.27339210768681
+        ]
+      },
+      "floor_ankle_height_drift": 4.657292828960301,
+      "passed": false
+    },
+    {
+      "body": "female",
+      "group": "requiembedsouthsleep2",
+      "bearing_gap_range": [
+        0.4500000538812756,
+        3.898088009486985
+      ],
+      "minimum_near_contact_vertices": 0,
+      "palm_gap_range": [
+        22.35252035754559,
+        26.245553464247084
+      ],
+      "palm_horizontal_drift": 9.23682311629519,
+      "heel_gap_ranges": {
+        "L": [
+          15.141571783949047,
+          1000.0
+        ],
+        "R": [
+          13.859781430421073,
+          1000.0
+        ]
+      },
+      "floor_ankle_height_drift": 2.2839739961615706,
+      "passed": false
+    },
+    {
+      "body": "female",
+      "group": "requiembednorth",
+      "bearing_gap_range": [
+        0.45000425456051474,
+        5.493594399611515
+      ],
+      "minimum_near_contact_vertices": 0,
+      "palm_gap_range": [
+        20.83336129050395,
+        23.947184477359137
+      ],
+      "palm_horizontal_drift": 6.697522146480068,
+      "heel_gap_ranges": {
+        "L": [
+          15.750656520487341,
+          16.77401933071435
+        ],
+        "R": [
+          15.328756294219584,
+          20.273368606992033
+        ]
+      },
+      "floor_ankle_height_drift": 4.482852203436771,
+      "passed": false
+    },
+    {
+      "body": "female",
+      "group": "requiembednorthsleep2",
+      "bearing_gap_range": [
+        0.4499929432731691,
+        3.898088320165396
+      ],
+      "minimum_near_contact_vertices": 0,
+      "palm_gap_range": [
+        22.352514761174618,
+        26.245562516482543
+      ],
+      "palm_horizontal_drift": 9.237059333665176,
+      "heel_gap_ranges": {
+        "L": [
+          15.141531399826526,
+          1000.0
+        ],
+        "R": [
+          13.859781379347895,
+          1000.0
+        ]
+      },
+      "floor_ankle_height_drift": 2.1094937612809943,
+      "passed": false
+    },
+    {
+      "body": "male",
+      "group": "requiembedsouth",
+      "bearing_gap_range": [
+        0.5387295732832922,
+        5.725692243669359
+      ],
+      "minimum_near_contact_vertices": 0,
+      "palm_gap_range": [
+        20.833674307189582,
+        23.94749470170344
+      ],
+      "palm_horizontal_drift": 6.697538745637546,
+      "heel_gap_ranges": {
+        "L": [
+          15.76373735013903,
+          16.78515272199852
+        ],
+        "R": [
+          15.3545131501002,
+          20.27358125721038
+        ]
+      },
+      "floor_ankle_height_drift": 4.657292828960301,
+      "passed": false
+    },
+    {
+      "body": "male",
+      "group": "requiembedsouthsleep2",
+      "bearing_gap_range": [
+        0.4745919943788004,
+        4.4827688174414355
+      ],
+      "minimum_near_contact_vertices": 0,
+      "palm_gap_range": [
+        22.352478301857563,
+        26.245489257295148
+      ],
+      "palm_horizontal_drift": 9.23682311629519,
+      "heel_gap_ranges": {
+        "L": [
+          14.921410167168327,
+          1000.0
+        ],
+        "R": [
+          13.64800438637094,
+          1000.0
+        ]
+      },
+      "floor_ankle_height_drift": 2.2839739961615706,
+      "passed": false
+    },
+    {
+      "body": "male",
+      "group": "requiembednorth",
+      "bearing_gap_range": [
+        0.5387340492428426,
+        5.725747121390848
+      ],
+      "minimum_near_contact_vertices": 0,
+      "palm_gap_range": [
+        20.833676719147128,
+        23.94748675868382
+      ],
+      "palm_horizontal_drift": 6.697522146480068,
+      "heel_gap_ranges": {
+        "L": [
+          15.76374377594011,
+          16.78515599498254
+        ],
+        "R": [
+          15.354518910049146,
+          20.27355775653462
+        ]
+      },
+      "floor_ankle_height_drift": 4.482852203436771,
+      "passed": false
+    },
+    {
+      "body": "male",
+      "group": "requiembednorthsleep2",
+      "bearing_gap_range": [
+        0.4745876872583137,
+        4.482768664981245
+      ],
+      "minimum_near_contact_vertices": 0,
+      "palm_gap_range": [
+        22.35247270550353,
+        26.245498309494756
+      ],
+      "palm_horizontal_drift": 9.237059333665176,
+      "heel_gap_ranges": {
+        "L": [
+          14.921369722350507,
+          1000.0
+        ],
+        "R": [
+          13.64800439565366,
+          1000.0
+        ]
+      },
+      "floor_ankle_height_drift": 2.1094937612809943,
+      "passed": false
+    }
+  ]
+}

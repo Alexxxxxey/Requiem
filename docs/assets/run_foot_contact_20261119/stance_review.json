@@ -1,0 +1,39 @@
+{
+  "status": "READ-ONLY OFFLINE MEASUREMENT; NO NEW ANIMATION INSTALLED",
+  "asset_sha256": "4e88dd4b654c40c84d606e07fc918ef0c1b2041abf1afa394d32417908f89a9c",
+  "samples_per_body": 241,
+  "loop_seconds": 0.7333333492279053,
+  "model": "Flat Z0 plane; original Robert skin; written KF root travel at calibrated neutral speed; central finite differences, one-unit low-surface selection band",
+  "bodies": {
+    "female": {
+      "L": {
+        "minimum_sole_z": 0.565046603377473,
+        "frames_with_surface_in_one_unit_band": 24,
+        "mean_low_surface_xy_speed_units_per_second": 48.470822439005964
+      },
+      "R": {
+        "minimum_sole_z": -2.129221256197411e-06,
+        "frames_with_surface_in_one_unit_band": 54,
+        "mean_low_surface_xy_speed_units_per_second": 31.065545848892352
+      }
+    },
+    "male": {
+      "L": {
+        "minimum_sole_z": 0.5649106088667839,
+        "frames_with_surface_in_one_unit_band": 24,
+        "mean_low_surface_xy_speed_units_per_second": 48.59257167390961
+      },
+      "R": {
+        "minimum_sole_z": -0.00014800727813302217,
+        "frames_with_surface_in_one_unit_band": 54,
+        "mean_low_surface_xy_speed_units_per_second": 31.065086645489572
+      }
+    }
+  },
+  "interpretation": "Nonzero surface velocity is a diagnostic; changing support patch, foot rotation, weighted calf deformation, sampling and native terrain/equipment must be considered before attributing visible sliding. No quality PASS or contact fix is claimed.",
+  "runtime_unchanged": true,
+  "user_confirmation": {
+    "quote": "в игре визуально выглядит норм",
+    "scope": "User accepts the current in-game appearance; exact sex/equipment/terrain/transition coverage unspecified."
+  }
+}

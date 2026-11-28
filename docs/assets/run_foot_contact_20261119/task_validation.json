@@ -1,0 +1,37 @@
+{
+  "status": "IMPLEMENTED / INSTALLED TRIAL; scoped offline checks PASS; user reports normal in-game appearance",
+  "commit": "3c597cd",
+  "runtime_hashes": {
+    "Animations/xbase_anim/zz_requiem_kimodo_run.kf": "4e88dd4b654c40c84d606e07fc918ef0c1b2041abf1afa394d32417908f89a9c",
+    "Animations/xbase_anim/zz_requiem_sprint.kf": "210b6526f4f33a7cc7930c93e5efd673962b064cb62b7a5085e23dbade59268b",
+    "Animations/xbase_anim/zz_requiem_running_jump.kf": "100fbf6adbaa844043165bdf5c88387856bd8e27b391fdc68bc8c58255b8b198",
+    "Requiem.omwscripts": "197a99fcc16c91954fc353ffa889426c15c6fbacace430f7c7f00649df854703"
+  },
+  "female_runtime_bank_absent": true,
+  "source_body_nifs_unchanged": {
+    "male": "0abe4a933dc8cc55e35db2e3c0c1b8168ce60e262a513c45e900405adea71362",
+    "female": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd"
+  },
+  "checked_consumers": [
+    "installed Slow Run",
+    "original Slow Run exact pre-fix bytes",
+    "Fast Run",
+    "historical Kimodo V4",
+    "forward running jump",
+    "Sit To Stand exact bytes",
+    "Sitting Idle exact bytes",
+    "actual PLAYER Sprint/jump Lua owner models",
+    "OpenMW niftest parser"
+  ],
+  "preview_scope": "Original raw Robert male/female meshes, loop only; 48 shared-clock phases; support plane top Z0 for contact comparison; not game footage",
+  "limitations": [
+    "No native game/collision/terrain/boots acceptance",
+    "Native entrance/exit already contain below-floor foot poses; those remain",
+    "No foot-roll, knee-path, or continuous foot-plant/sliding correction in this height-only trial"
+  ],
+  "user_visual_acceptance": {
+    "quote": "в игре визуально выглядит норм",
+    "scope": "User accepts the current in-game appearance; exact sex/equipment/terrain/transition coverage unspecified."
+  },
+  "instrumented_native_contact_tests": "UNTESTED"
+}
