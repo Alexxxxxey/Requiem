@@ -1,0 +1,111 @@
+test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) ... 
+  test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='prone_side_entry65', view='oblique', scope='known_visible_source_patch') ... FAIL
+  test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='prone_side_entry65', view='underhem', scope='known_visible_source_patch') ... FAIL
+  test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='supine_entry65', view='oblique', scope='known_visible_source_patch') ... FAIL
+  test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='supine_loop_mid', view='oblique', scope='known_visible_source_patch') ... FAIL
+  test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='supine_rise65', view='oblique', scope='known_visible_source_patch') ... FAIL
+test_all_skin_native_records_and_fp_assets_are_exact (__main__.UnderwearChecks.test_all_skin_native_records_and_fp_assets_are_exact) ... FAIL
+test_chest_and_pelvis_stay_covered_in_five_existing_poses (__main__.UnderwearChecks.test_chest_and_pelvis_stay_covered_in_five_existing_poses) ... ok
+test_chest_clearance_samples_do_not_cut_skin_in_a_and_raised (__main__.UnderwearChecks.test_chest_clearance_samples_do_not_cut_skin_in_a_and_raised) ... ok
+test_clothes_have_the_selected_compact_shape_and_new_texture (__main__.UnderwearChecks.test_clothes_have_the_selected_compact_shape_and_new_texture) ... ok
+test_concept_front_back_heights_and_raised_hip_edge (__main__.UnderwearChecks.test_concept_front_back_heights_and_raised_hip_edge) ... ok
+test_lower_body_side_coverage_is_closed_or_hidden (__main__.UnderwearChecks.test_lower_body_side_coverage_is_closed_or_hidden) ... ok
+test_native_clothes_match_all_authored_pieces_and_complete_weights (__main__.UnderwearChecks.test_native_clothes_match_all_authored_pieces_and_complete_weights) ... ok
+test_posterior_upper_edge_is_level_in_neutral_a_pose (__main__.UnderwearChecks.test_posterior_upper_edge_is_level_in_neutral_a_pose) ... FAIL
+test_rear_wrap_bridges_the_cleft_and_covers_rear_camera_views (__main__.UnderwearChecks.test_rear_wrap_bridges_the_cleft_and_covers_rear_camera_views) ... ok
+test_simple_pelvic_panel_has_broad_sides_and_three_body_openings (__main__.UnderwearChecks.test_simple_pelvic_panel_has_broad_sides_and_three_body_openings) ... ok
+test_upper_posterior_skin_follow_in_actual_bed_poses (__main__.UnderwearChecks.test_upper_posterior_skin_follow_in_actual_bed_poses) ... ok
+
+======================================================================
+FAIL: test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='prone_side_entry65', view='oblique', scope='known_visible_source_patch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_robert_underwear.py", line 1113, in test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation
+    self.assertEqual(row['visibleUncoveredSamples'],0,row)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 62 != 0 : {'sourceSamples': 436, 'frontFacingSourceSamples': 436, 'clothCoveredFrontSamples': 374, 'otherActorOccludedClothMisses': 0, 'visibleUncoveredSamples': 62, 'visibleUncoveredSourceFaces': [35, 51, 61, 260], 'misses': [{'sourceFace': 61, 'posedPoint': [5.8815762149822675, -0.619829730595066, 14.184532457192942]}, {'sourceFace': 61, 'posedPoint': [5.788884123351048, -0.6192863833320769, 14.315008536208042]}, {'sourceFace': 61, 'posedPoint': [5.696192031719829, -0.6187430360690878, 14.445484615223142]}, {'sourceFace': 61, 'posedPoint': [5.866405677943934, -0.5306420618453808, 14.453690492525824]}, {'sourceFace': 61, 'posedPoint': [5.773713586312716, -0.5300987145823917, 14.584166571540925]}, {'sourceFace': 61, 'posedPoint': [5.851235140905602, -0.4414543930956955, 14.722848527858705]}, {'sourceFace': 51, 'posedPoint': [4.5158732882409165, -1.3025006114990492, 14.762684345324992]}, {'sourceFace': 51, 'posedPoint': [4.492120123629243, -1.2679025231756074, 14.886695360458502]}, {'sourceFace': 51, 'posedPoint': [4.468366959017569, -1.2333044348521658, 15.010706375592013]}, {'sourceFace': 51, 'posedPoint': [4.596525603290134, -1.2836453581950775, 14.749081334889697]}, {'sourceFace': 51, 'posedPoint': [4.57277243867846, -1.249047269871636, 14.873092350023208]}, {'sourceFace': 51, 'posedPoint': [4.549019274066786, -1.2144491815481941, 14.997103365156718]}, {'sourceFace': 51, 'posedPoint': [4.677177918339352, -1.264790104891106, 14.735478324454402]}, {'sourceFace': 51, 'posedPoint': [4.653424753727678, -1.2301920165676643, 14.859489339587912]}, {'sourceFace': 51, 'posedPoint': [4.629671589116004, -1.1955939282442225, 14.983500354721425]}, {'sourceFace': 51, 'posedPoint': [4.60591842450433, -1.1609958399207807, 15.107511369854935]}, {'sourceFace': 51, 'posedPoint': [4.757830233388569, -1.2459348515871345, 14.721875314019107]}, {'sourceFace': 51, 'posedPoint': [4.734077068776895, -1.2113367632636927, 14.845886329152618]}, {'sourceFace': 51, 'posedPoint': [4.710323904165221, -1.1767386749402509, 14.96989734428613]}, {'sourceFace': 51, 'posedPoint': [4.686570739553547, -1.1421405866168093, 15.093908359419641]}, {'sourceFace': 51, 'posedPoint': [4.838482548437788, -1.2270795982831628, 14.708272303583813]}, {'sourceFace': 51, 'posedPoint': [4.814729383826113, -1.192481509959721, 14.832283318717323]}, {'sourceFace': 51, 'posedPoint': [4.790976219214439, -1.1578834216362792, 14.956294333850837]}, {'sourceFace': 51, 'posedPoint': [4.919134863487004, -1.2082243449791912, 14.694669293148516]}, {'sourceFace': 51, 'posedPoint': [4.8953816988753305, -1.1736262566557494, 14.818680308282028]}, {'sourceFace': 51, 'posedPoint': [4.999787178536222, -1.1893690916752195, 14.681066282713225]}, {'sourceFace': 51, 'posedPoint': [4.629671589116004, -1.1955939282442225, 14.983500354721425]}, {'sourceFace': 260, 'posedPoint': [4.22450117069093, -1.4017596580935034, 14.914804587579251]}, {'sourceFace': 260, 'posedPoint': [4.128942454649413, -1.4277936436691485, 14.96331603401693]}, {'sourceFace': 260, 'posedPoint': [4.033383738607897, -1.453827629244794, 15.011827480454608]}, {'sourceFace': 260, 'posedPoint': [3.937825022566381, -1.4798616148204393, 15.060338926892285]}, {'sourceFace': 260, 'posedPoint': [3.8422663065248646, -1.5058956003960846, 15.108850373329966]}, {'sourceFace': 260, 'posedPoint': [3.7467075904833482, -1.53192958597173, 15.157361819767642]}, {'sourceFace': 260, 'posedPoint': [3.651148874441832, -1.5579635715473754, 15.205873266205321]}, {'sourceFace': 260, 'posedPoint': [4.0855869196200025, -1.4215313774848986, 15.12882138809405]}, {'sourceFace': 260, 'posedPoint': [3.990028203578486, -1.447565363060544, 15.177332834531727]}, {'sourceFace': 260, 'posedPoint': [3.89446948753697, -1.4735993486361894, 15.225844280969406]}, {'sourceFace': 260, 'posedPoint': [3.7989107714954535, -1.4996333342118346, 15.274355727407086]}, {'sourceFace': 260, 'posedPoint': [3.7033520554539376, -1.5256673197874802, 15.322867173844763]}, {'sourceFace': 260, 'posedPoint': [3.607793339412421, -1.5517013053631252, 15.37137862028244]}, {'sourceFace': 260, 'posedPoint': [3.9466726685490756, -1.441303096876294, 15.342838188608848]}, {'sourceFace': 260, 'posedPoint': [3.8511139525075593, -1.4673370824519394, 15.391349635046526]}, {'sourceFace': 260, 'posedPoint': [3.755555236466043, -1.4933710680275847, 15.439861081484205]}, {'sourceFace': 260, 'posedPoint': [3.6599965204245266, -1.51940505360323, 15.488372527921882]}, {'sourceFace': 260, 'posedPoint': [3.5644378043830107, -1.5454390391788755, 15.536883974359561]}, {'sourceFace': 260, 'posedPoint': [3.8077584174781487, -1.4610748162676894, 15.556854989123645]}, {'sourceFace': 260, 'posedPoint': [3.7121997014366324, -1.4871088018433347, 15.605366435561324]}, {'sourceFace': 260, 'posedPoint': [3.616640985395116, -1.51314278741898, 15.653877881999001]}, {'sourceFace': 260, 'posedPoint': [3.5210822693535997, -1.5391767729946255, 15.70238932843668]}, {'sourceFace': 260, 'posedPoint': [3.6688441664072218, -1.480846535659085, 15.770871789638445]}, {'sourceFace': 260, 'posedPoint': [3.573285450365706, -1.5068805212347303, 15.819383236076122]}, {'sourceFace': 260, 'posedPoint': [3.477726734324189, -1.5329145068103756, 15.867894682513802]}, {'sourceFace': 260, 'posedPoint': [3.529929915336295, -1.50061825505048, 15.984888590153242]}, {'sourceFace': 260, 'posedPoint': [3.434371199294778, -1.5266522406261256, 16.03340003659092]}, {'sourceFace': 260, 'posedPoint': [3.391015664265368, -1.5203899744418756, 16.198905390668042]}, {'sourceFace': 260, 'posedPoint': [3.755555236466043, -1.4933710680275847, 15.439861081484205]}, {'sourceFace': 35, 'posedPoint': [3.2905111403955143, -1.6119169358760403, 15.857430378788198]}, {'sourceFace': 35, 'posedPoint': [3.3338666754249253, -1.6181792020602903, 15.691925024711077]}, {'sourceFace': 35, 'posedPoint': [3.377222210454336, -1.6244414682445403, 15.526419670633958]}, {'sourceFace': 35, 'posedPoint': [3.4205777454837465, -1.63070373442879, 15.360914316556837]}, {'sourceFace': 35, 'posedPoint': [3.242209797537767, -1.6711476455503098, 15.632949274547796]}, {'sourceFace': 35, 'posedPoint': [3.285565332567177, -1.6774099117345596, 15.467443920470675]}], 'knownReference': {'sourceFace': 259, 'frontFacing': True, 'otherActorOccluded': False, 'lowerOccluded': True}, 'case': 'prone_side_entry65', 'group': 'requiembedsouth', 'time': 4.160000061988831, 'view': 'oblique'}
+
+======================================================================
+FAIL: test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='prone_side_entry65', view='underhem', scope='known_visible_source_patch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_robert_underwear.py", line 1113, in test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation
+    self.assertEqual(row['visibleUncoveredSamples'],0,row)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0 : {'sourceSamples': 436, 'frontFacingSourceSamples': 320, 'clothCoveredFrontSamples': 314, 'otherActorOccludedClothMisses': 0, 'visibleUncoveredSamples': 6, 'visibleUncoveredSourceFaces': [61], 'misses': [{'sourceFace': 61, 'posedPoint': [5.8815762149822675, -0.619829730595066, 14.184532457192942]}, {'sourceFace': 61, 'posedPoint': [5.788884123351048, -0.6192863833320769, 14.315008536208042]}, {'sourceFace': 61, 'posedPoint': [5.696192031719829, -0.6187430360690878, 14.445484615223142]}, {'sourceFace': 61, 'posedPoint': [5.866405677943934, -0.5306420618453808, 14.453690492525824]}, {'sourceFace': 61, 'posedPoint': [5.773713586312716, -0.5300987145823917, 14.584166571540925]}, {'sourceFace': 61, 'posedPoint': [5.851235140905602, -0.4414543930956955, 14.722848527858705]}], 'knownReference': {'sourceFace': 259, 'frontFacing': True, 'otherActorOccluded': False, 'lowerOccluded': True}, 'case': 'prone_side_entry65', 'group': 'requiembedsouth', 'time': 4.160000061988831, 'view': 'underhem'}
+
+======================================================================
+FAIL: test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='supine_entry65', view='oblique', scope='known_visible_source_patch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_robert_underwear.py", line 1113, in test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation
+    self.assertEqual(row['visibleUncoveredSamples'],0,row)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {'sourceSamples': 436, 'frontFacingSourceSamples': 436, 'clothCoveredFrontSamples': 429, 'otherActorOccludedClothMisses': 5, 'visibleUncoveredSamples': 2, 'visibleUncoveredSourceFaces': [248], 'misses': [{'sourceFace': 248, 'posedPoint': [3.254379042378044, 5.113297153419944, 11.234820690370416]}, {'sourceFace': 248, 'posedPoint': [3.1722523395756164, 5.052165729849268, 11.361251308454015]}], 'knownReference': {'sourceFace': 259, 'frontFacing': True, 'otherActorOccluded': False, 'lowerOccluded': True}, 'case': 'supine_entry65', 'group': 'requiembedsouthsleep2', 'time': 45.11999950408936, 'view': 'oblique'}
+
+======================================================================
+FAIL: test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='supine_loop_mid', view='oblique', scope='known_visible_source_patch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_robert_underwear.py", line 1113, in test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation
+    self.assertEqual(row['visibleUncoveredSamples'],0,row)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'sourceSamples': 436, 'frontFacingSourceSamples': 436, 'clothCoveredFrontSamples': 429, 'otherActorOccludedClothMisses': 6, 'visibleUncoveredSamples': 1, 'visibleUncoveredSourceFaces': [248], 'misses': [{'sourceFace': 248, 'posedPoint': [6.207677837695212, -2.465917762479428, 11.496101167193642]}], 'knownReference': {'sourceFace': 259, 'frontFacing': True, 'otherActorOccluded': False, 'lowerOccluded': True}, 'case': 'supine_loop_mid', 'group': 'requiembedsouthsleep2', 'time': 47.64999961853027, 'view': 'oblique'}
+
+======================================================================
+FAIL: test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation (__main__.UnderwearChecks.test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation) (case='supine_rise65', view='oblique', scope='known_visible_source_patch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_robert_underwear.py", line 1113, in test_actual_bed_kf_lower_coverage_and_source_relative_face_orientation
+    self.assertEqual(row['visibleUncoveredSamples'],0,row)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 7 != 0 : {'sourceSamples': 436, 'frontFacingSourceSamples': 261, 'clothCoveredFrontSamples': 234, 'otherActorOccludedClothMisses': 20, 'visibleUncoveredSamples': 7, 'visibleUncoveredSourceFaces': [35], 'misses': [{'sourceFace': 35, 'posedPoint': [4.72461668798784, 36.64180455127004, 11.026690648643385]}, {'sourceFace': 35, 'posedPoint': [4.578439815194539, 36.596638622103995, 10.915840174407254]}, {'sourceFace': 35, 'posedPoint': [4.73574194480864, 36.59734121189542, 11.062522619371933]}, {'sourceFace': 35, 'posedPoint': [4.432262942401237, 36.551472692937935, 10.804989700171125]}, {'sourceFace': 35, 'posedPoint': [4.589565072015339, 36.552175282729365, 10.951672145135804]}, {'sourceFace': 35, 'posedPoint': [4.60069032883614, 36.50771194335475, 10.987504115864354]}, {'sourceFace': 35, 'posedPoint': [4.432262942401237, 36.551472692937935, 10.804989700171125]}], 'knownReference': {'sourceFace': 259, 'frontFacing': False, 'otherActorOccluded': True, 'lowerOccluded': False}, 'case': 'supine_rise65', 'group': 'requiembedsouthsleep2', 'time': 51.61999950408936, 'view': 'oblique'}
+
+======================================================================
+FAIL: test_all_skin_native_records_and_fp_assets_are_exact (__main__.UnderwearChecks.test_all_skin_native_records_and_fp_assets_are_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_robert_underwear.py", line 614, in test_all_skin_native_records_and_fp_assets_are_exact
+    np.testing.assert_array_equal(np.asarray(new[field])[mask],np.asarray(old[field])[mask],err_msg='Preserved anterior upper '+field)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/requiem-run-v4-20261119/venv/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/private/tmp/requiem-run-v4-20261119/venv/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+Preserved anterior upper vertices
+Mismatched elements: 311 / 25098 (1.24%)
+First 5 mismatches are at indices:
+ [141, 1]: 4.829077243804932 (ACTUAL), 4.829076766967773 (DESIRED)
+ [375, 0]: 8.786517143249512 (ACTUAL), 8.786516189575195 (DESIRED)
+ [375, 1]: 4.905713081359863 (ACTUAL), 4.905712604522705 (DESIRED)
+ [470, 1]: 4.9816718101501465 (ACTUAL), 4.981671333312988 (DESIRED)
+ [563, 0]: 8.9930419921875 (ACTUAL), 8.993041038513184 (DESIRED)
+Max absolute difference among violations: 7.62939453e-06
+Max relative difference among violations: 1.08917607e-07
+ ACTUAL: array([[ -8.5071  ,   4.773559,  99.763443],
+       [ -8.34108 ,   5.2084  ,  99.755554],
+       [ -8.170689,   5.647322,  99.747139],...
+ DESIRED: array([[ -8.5071  ,   4.773559,  99.763443],
+       [ -8.34108 ,   5.2084  ,  99.755554],
+       [ -8.170689,   5.647322,  99.747139],...
+
+======================================================================
+FAIL: test_posterior_upper_edge_is_level_in_neutral_a_pose (__main__.UnderwearChecks.test_posterior_upper_edge_is_level_in_neutral_a_pose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_robert_underwear.py", line 709, in test_posterior_upper_edge_is_level_in_neutral_a_pose
+    self.assertAlmostEqual(current['t']['centreBackMinimumZ'],104.8,places=3)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 104.79106140136719 != 104.8 within 3 places (0.008938598632809658 difference)
+
+----------------------------------------------------------------------
+Ran 12 tests in 164.630s
+
+FAILED (failures=7)

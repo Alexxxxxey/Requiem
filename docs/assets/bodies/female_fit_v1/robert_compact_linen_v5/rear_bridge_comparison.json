@@ -1,0 +1,2777 @@
+{
+  "scope": "Compare actual owned V4/V5 rear contours and bounded posed coverage.\n\nContours follow material points of the emitted triangle surfaces. Camera and\ngeometric-normal checks use the shared native-cull ray utility and unchanged\nactual native actor surfaces. This is authoring evidence, not game acceptance.\n",
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "v4GarmentsSha256": "fc074b0b801606840e8d12aa7515b189012514bf611f3a3dc8ff3db4d559375e",
+  "profileSha256": "b27300ae738a21798db2167cc8b2a171496c5fecafe1ae061e296a2e03f968e3",
+  "nativeSkinBaselineSha256": "478ed4c208d86b9a1f26066331e9456a996962f080cf04aed8e76dd290a134e9",
+  "bankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "contourMetric": "Positive depth = average posterior projection of material samples atX\u00b13.5 minus centre projection; smaller means less inward cleft indentation. Samples remain fixed in rest triangle barycentric coordinates.",
+  "rearCoverageSourceFaceIds": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    77,
+    80,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    107,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    123,
+    124,
+    125,
+    126,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    190,
+    191,
+    192,
+    193,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    376,
+    378,
+    380,
+    381,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    508,
+    511,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    538,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    554,
+    555,
+    556,
+    557,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    612,
+    613,
+    614,
+    616,
+    618,
+    620,
+    621,
+    622,
+    623,
+    624,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    807,
+    809,
+    811,
+    812
+  ],
+  "geometry": {
+    "status": "PASS bounded geometry, UV, declared surface construction and source-transfer checks",
+    "scope": "Own emitted garment geometry only; no assertion of pose clearance, native animation/contact or final visual acceptance",
+    "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "meshes": [
+      {
+        "mesh": "Pelvic linen full coverage",
+        "vertices": 1020,
+        "faces": 1700,
+        "minimumTriangleDoubleArea": 0.0012272183171897154,
+        "minimumUVDoubleArea": 7.223006465102078e-06,
+        "surfaceMode": "thin_paired",
+        "pairedFaceCount": 850,
+        "exactCoincidentBackfaces": true,
+        "zeroThicknessIntentional": true,
+        "logicalOpeningCount": 3,
+        "logicalBoundaryEdges": 156,
+        "signedSurfaceVolume": 1.8189894035458565e-12,
+        "maximumSourceBarycentricPointError": 0.0,
+        "maximumRawTransferredWeightError": 2.220446049250313e-16,
+        "maximumFinalWeightTotalError": 2.220446049250313e-16
+      }
+    ]
+  },
+  "poses": [
+    {
+      "pose": "t",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 2.4017665948424547,
+            "centrePoint": [
+              -8.271806125530277e-25,
+              -4.647436188068513,
+              72.00000000000001
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 2.102682152417736,
+            "centrePoint": [
+              4.1359030627651384e-25,
+              -5.30644577355103,
+              73.00000000000001
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.9289735088390563,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -5.6895922255938745,
+              74.0
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.6874488291514318,
+            "centrePoint": [
+              -6.462348535570529e-26,
+              -6.015935669077166,
+              75.0
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 1.4605062197179155,
+            "centrePoint": [
+              3.2311742677852644e-27,
+              -6.232430620785857,
+              76.0
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 1.2959160096967235,
+            "centrePoint": [
+              -6.581429417779571e-18,
+              -6.284178048628327,
+              77.0
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 1.1755190423403148,
+            "centrePoint": [
+              1.132000937306261e-17,
+              -6.12876831470438,
+              78.0
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 1.0047286053150408,
+            "centrePoint": [
+              0.0,
+              -5.929526951516863,
+              79.0
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.7560680463566509,
+            "centrePoint": [
+              5.686866711302065e-25,
+              -5.726048846860114,
+              79.99999999999999
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.44110032955797873,
+            "centrePoint": [
+              1.6543612251060553e-24,
+              -5.504955439544328,
+              81.0
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.9289735088390563,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 1.2553342548056676,
+            "centrePoint": [
+              -8.271806125530277e-25,
+              -5.852616122617269,
+              72.00000000000001
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 0.37556471319983675,
+            "centrePoint": [
+              4.1359030627651384e-25,
+              -7.1323516902894895,
+              73.00000000000001
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 0.11280433805111745,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -7.612243957327846,
+              74.0
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 0.08450178964800603,
+            "centrePoint": [
+              5.169878828456423e-26,
+              -7.729946989766064,
+              75.0
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 0.08467232062492513,
+            "centrePoint": [
+              3.2311742677852644e-27,
+              -7.710643651757726,
+              76.0
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 0.08365530353796569,
+            "centrePoint": [
+              1.2253501150796119e-17,
+              -7.598913615530892,
+              77.0
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 0.071901061528858,
+            "centrePoint": [
+              3.9304316459533565e-17,
+              -7.352497327277049,
+              78.0
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.02311717849090833,
+            "centrePoint": [
+              0.0,
+              -7.099504280944702,
+              79.00000000000001
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.0691107078834925,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -6.826683054877922,
+              80.0
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": -0.023068793155966993,
+            "centrePoint": [
+              -4.1359030627651384e-25,
+              -6.211908714966913,
+              81.0
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 0.11280433805111745,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    },
+    {
+      "pose": "a",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 2.4017665948424547,
+            "centrePoint": [
+              -8.271806125530277e-25,
+              -4.647436188068513,
+              72.00000000000001
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 2.102682152417736,
+            "centrePoint": [
+              4.1359030627651384e-25,
+              -5.30644577355103,
+              73.00000000000001
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.9289735088390563,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -5.6895922255938745,
+              74.0
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.6874488291514318,
+            "centrePoint": [
+              -6.462348535570529e-26,
+              -6.015935669077166,
+              75.0
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 1.4605062197179155,
+            "centrePoint": [
+              3.2311742677852644e-27,
+              -6.232430620785857,
+              76.0
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 1.2959160096967235,
+            "centrePoint": [
+              -6.581429417779571e-18,
+              -6.284178048628327,
+              77.0
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 1.1755190423403148,
+            "centrePoint": [
+              1.132000937306261e-17,
+              -6.12876831470438,
+              78.0
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 1.0047286053150408,
+            "centrePoint": [
+              0.0,
+              -5.929526951516863,
+              79.0
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.7560680463566509,
+            "centrePoint": [
+              5.686866711302065e-25,
+              -5.726048846860114,
+              79.99999999999999
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.44110032955797873,
+            "centrePoint": [
+              1.6543612251060553e-24,
+              -5.504955439544328,
+              81.0
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.9289735088390563,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 1.2553342548056676,
+            "centrePoint": [
+              -8.271806125530277e-25,
+              -5.852616122617269,
+              72.00000000000001
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 0.37556471319983675,
+            "centrePoint": [
+              4.1359030627651384e-25,
+              -7.1323516902894895,
+              73.00000000000001
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 0.11280433805111745,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -7.612243957327846,
+              74.0
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 0.08450178964800603,
+            "centrePoint": [
+              5.169878828456423e-26,
+              -7.729946989766064,
+              75.0
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 0.08467232062492513,
+            "centrePoint": [
+              3.2311742677852644e-27,
+              -7.710643651757726,
+              76.0
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 0.08365530353796569,
+            "centrePoint": [
+              1.2253501150796119e-17,
+              -7.598913615530892,
+              77.0
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 0.071901061528858,
+            "centrePoint": [
+              3.9304316459533565e-17,
+              -7.352497327277049,
+              78.0
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.02311717849090833,
+            "centrePoint": [
+              0.0,
+              -7.099504280944702,
+              79.00000000000001
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.0691107078834925,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -6.826683054877922,
+              80.0
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": -0.023068793155966993,
+            "centrePoint": [
+              -4.1359030627651384e-25,
+              -6.211908714966913,
+              81.0
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 0.11280433805111745,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    },
+    {
+      "pose": "raised",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 2.4017665948424547,
+            "centrePoint": [
+              -8.271806125530277e-25,
+              -4.647436188068513,
+              72.00000000000001
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 2.102682152417736,
+            "centrePoint": [
+              4.1359030627651384e-25,
+              -5.30644577355103,
+              73.00000000000001
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.9289735088390563,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -5.6895922255938745,
+              74.0
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.6874488291514318,
+            "centrePoint": [
+              -6.462348535570529e-26,
+              -6.015935669077166,
+              75.0
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 1.4605062197179155,
+            "centrePoint": [
+              3.2311742677852644e-27,
+              -6.232430620785857,
+              76.0
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 1.2959160096967235,
+            "centrePoint": [
+              -6.581429417779571e-18,
+              -6.284178048628327,
+              77.0
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 1.1755190423403148,
+            "centrePoint": [
+              1.132000937306261e-17,
+              -6.12876831470438,
+              78.0
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 1.0047286053150408,
+            "centrePoint": [
+              0.0,
+              -5.929526951516863,
+              79.0
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.7560680463566509,
+            "centrePoint": [
+              5.686866711302065e-25,
+              -5.726048846860114,
+              79.99999999999999
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.44110032955797873,
+            "centrePoint": [
+              1.6543612251060553e-24,
+              -5.504955439544328,
+              81.0
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.9289735088390563,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 1.2553342548056676,
+            "centrePoint": [
+              -8.271806125530277e-25,
+              -5.852616122617269,
+              72.00000000000001
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 0.37556471319983675,
+            "centrePoint": [
+              4.1359030627651384e-25,
+              -7.1323516902894895,
+              73.00000000000001
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 0.11280433805111745,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -7.612243957327846,
+              74.0
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 0.08450178964800603,
+            "centrePoint": [
+              5.169878828456423e-26,
+              -7.729946989766064,
+              75.0
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 0.08467232062492513,
+            "centrePoint": [
+              3.2311742677852644e-27,
+              -7.710643651757726,
+              76.0
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 0.08365530353796569,
+            "centrePoint": [
+              1.2253501150796119e-17,
+              -7.598913615530892,
+              77.0
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 0.071901061528858,
+            "centrePoint": [
+              3.9304316459533565e-17,
+              -7.352497327277049,
+              78.0
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.02311717849090833,
+            "centrePoint": [
+              0.0,
+              -7.099504280944702,
+              79.00000000000001
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.0691107078834925,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -6.826683054877922,
+              80.0
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": -0.023068793155966993,
+            "centrePoint": [
+              -4.1359030627651384e-25,
+              -6.211908714966913,
+              81.0
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 0.11280433805111745,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    },
+    {
+      "pose": "sit",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 1.6693476466259152,
+            "centrePoint": [
+              -8.271806125530277e-25,
+              -3.9106152710343216,
+              71.80616590422228
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 1.550158160243953,
+            "centrePoint": [
+              4.1359030627651384e-25,
+              -4.845331167191631,
+              72.79673645583874
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.4190517243769047,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -5.444427316825843,
+              73.84906683706242
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.221285466064261,
+            "centrePoint": [
+              -6.462348535570529e-26,
+              -5.9466528377786005,
+              74.94824829091641
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 1.0766752215754476,
+            "centrePoint": [
+              3.2311742677852644e-27,
+              -6.232430620785857,
+              76.0
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 0.9885158316586224,
+            "centrePoint": [
+              -6.581429417779571e-18,
+              -6.284178048628327,
+              77.0
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 0.9562829976738945,
+            "centrePoint": [
+              1.132000937306261e-17,
+              -6.12876831470438,
+              78.0
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.8705208730680525,
+            "centrePoint": [
+              0.0,
+              -5.916743962733424,
+              78.93240065741165
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.7030793027037419,
+            "centrePoint": [
+              5.686866711302065e-25,
+              -5.701123676870221,
+              79.86303514536112
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.41941655614016593,
+            "centrePoint": [
+              1.6543612251060553e-24,
+              -5.495924331838474,
+              80.85079639507885
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.4190517243769047,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 0.5969156905194231,
+            "centrePoint": [
+              -8.271806125530277e-25,
+              -5.035689246894875,
+              71.71069934016742
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": -0.10482691703597258,
+            "centrePoint": [
+              4.1359030627651384e-25,
+              -6.591228031276795,
+              72.70138537989914
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": -0.35410195653959065,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -7.317171807113379,
+              73.78958970277216
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": -0.37262497537083394,
+            "centrePoint": [
+              5.169878828456423e-26,
+              -7.646046161798167,
+              74.93082724086457
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": -0.3034960478802624,
+            "centrePoint": [
+              3.2311742677852644e-27,
+              -7.710643651757726,
+              76.0
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": -0.2277992673978364,
+            "centrePoint": [
+              1.2253501150796119e-17,
+              -7.598913615530892,
+              77.0
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": -0.1512660219283246,
+            "centrePoint": [
+              3.9304316459533565e-17,
+              -7.352497327277049,
+              78.0
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": -0.10994677897214622,
+            "centrePoint": [
+              0.0,
+              -7.080478307591903,
+              78.92496055812302
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.11602460532356851,
+            "centrePoint": [
+              7.754818242684634e-26,
+              -6.789398769638121,
+              79.84830612536076
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": -0.04205610345710653,
+            "centrePoint": [
+              -4.1359030627651384e-25,
+              -6.194804550405355,
+              80.84117530056781
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": -0.10994677897214622,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    },
+    {
+      "pose": "prone_side_entry65",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 2.041484956749527,
+            "centrePoint": [
+              5.763113277910645,
+              0.2837477693752124,
+              7.854911383736713
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 1.765484650684113,
+            "centrePoint": [
+              4.769532290135822,
+              0.26979154785939735,
+              7.035973227532932
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.5408617688358703,
+            "centrePoint": [
+              3.7629980509092245,
+              0.2957744498911368,
+              6.481954898008704
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.2719681280349,
+            "centrePoint": [
+              2.7535725979117185,
+              0.3119759372324217,
+              5.99425925621569
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 1.0595662836228585,
+            "centrePoint": [
+              1.757673131257001,
+              0.2910623554672589,
+              5.718548925795753
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 0.9035706890248717,
+            "centrePoint": [
+              0.7736001153252959,
+              0.2544322073494481,
+              5.687269955999408
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 0.8386246607643753,
+            "centrePoint": [
+              -0.20222488171546613,
+              0.2234875676502351,
+              5.895409742657179
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.8026536689346565,
+            "centrePoint": [
+              -1.148185612531405,
+              0.1615525700753924,
+              6.217942206699041
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.6990382173340887,
+            "centrePoint": [
+              -2.093649320597343,
+              0.09968467040987422,
+              6.543084499466344
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.3995655916467569,
+            "centrePoint": [
+              -3.0693581818836844,
+              0.07950704404095735,
+              6.764857056570653
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.5408617688358703,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 504,
+            "clothCoveredFrontSamples": 504,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 0.9681800933145425,
+            "centrePoint": [
+              5.803866915338697,
+              0.09590537856881645,
+              6.741882689413567
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 0.10902999698530214,
+            "centrePoint": [
+              4.823307008407226,
+              0.028415379605412776,
+              5.304058288906199
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": -0.23373774216317705,
+            "centrePoint": [
+              3.812620770875951,
+              0.0774295173026611,
+              4.620604621628157
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": -0.32226344795621126,
+            "centrePoint": [
+              2.7938767929229305,
+              0.1479830939021113,
+              4.30312143446586
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": -0.32001702147646827,
+            "centrePoint": [
+              1.7931023785501978,
+              0.16223236383038378,
+              4.247197633310152
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": -0.31181759898070566,
+            "centrePoint": [
+              0.8088219255912888,
+              0.1394280509979044,
+              4.3792157149312985
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": -0.26721482812196445,
+            "centrePoint": [
+              -0.16274210245923326,
+              0.11568285844136658,
+              4.678943831023097
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": -0.17474782419022186,
+            "centrePoint": [
+              -1.0992353061739943,
+              0.051495334754459554,
+              5.062449582461335
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.11507065747289186,
+            "centrePoint": [
+              -2.0363260550058553,
+              -0.01106390836721916,
+              5.463853860540073
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": -0.05899573096373011,
+            "centrePoint": [
+              -3.029818081653033,
+              0.00802138862561754,
+              6.0721957989895134
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": -0.11507065747289186,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 504,
+            "clothCoveredFrontSamples": 504,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    },
+    {
+      "pose": "prone_side_loop_mid",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 2.1243553348593402,
+            "centrePoint": [
+              3.828324541880548,
+              8.229151885760173,
+              13.205211240223244
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 1.900328698088332,
+            "centrePoint": [
+              2.993484363524896,
+              9.165462795377241,
+              13.634131177684418
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.70599229502949,
+            "centrePoint": [
+              2.086645769003844,
+              9.824017103313903,
+              13.95250294080492
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.4018918411928754,
+            "centrePoint": [
+              1.148172189961979,
+              10.431834081696234,
+              14.291745974002986
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 1.1758006517829807,
+            "centrePoint": [
+              0.18371779060155452,
+              10.858019826474914,
+              14.533641787550293
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 1.057923594833576,
+            "centrePoint": [
+              -0.8110166930376916,
+              11.069950672307774,
+              14.652353907794184
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 0.9846316554433264,
+            "centrePoint": [
+              -1.8581303135897742,
+              11.098086387789827,
+              14.713939490196308
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.9086560395342177,
+            "centrePoint": [
+              -2.9579016362825996,
+              11.004261022660883,
+              14.820049287186828
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.7639444393499152,
+            "centrePoint": [
+              -4.059592025522585,
+              10.902457462738928,
+              14.926890338977557
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.5009784772213473,
+            "centrePoint": [
+              -5.12638731592284,
+              10.819006324230754,
+              14.988466960262738
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.70599229502949,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 488,
+            "clothCoveredFrontSamples": 488,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 1.0331030185000525,
+            "centrePoint": [
+              4.0714448959138805,
+              9.24463126041292,
+              13.684082194374287
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 0.22765105742509373,
+            "centrePoint": [
+              3.343025315033642,
+              10.717092277736063,
+              14.405996240301393
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": -0.07715813187818747,
+            "centrePoint": [
+              2.439504568450016,
+              11.468690948241983,
+              14.80428644436414
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": -0.19229716476363445,
+            "centrePoint": [
+              1.44729943817214,
+              11.903878509754804,
+              15.090443707907474
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": -0.20000787933354525,
+            "centrePoint": [
+              0.432767165023766,
+              12.12711158746874,
+              15.242890945155313
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": -0.1528155084286774,
+            "centrePoint": [
+              -0.5933589641054029,
+              12.194581152132589,
+              15.28815559814894
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": -0.11490325649371651,
+            "centrePoint": [
+              -1.6624875297444859,
+              12.13744816617386,
+              15.314737983242738
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": -0.06045652632971381,
+            "centrePoint": [
+              -2.782076362464727,
+              11.983571194612448,
+              15.400124764307343
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.04113697266455779,
+            "centrePoint": [
+              -3.905520035028238,
+              11.809130252147648,
+              15.478018099220634
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.04804910051402694,
+            "centrePoint": [
+              -5.031163807685223,
+              11.397575224974844,
+              15.346575790961285
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": -0.04113697266455779,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 488,
+            "clothCoveredFrontSamples": 488,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    },
+    {
+      "pose": "prone_side_rise65",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 1.4828273040570905,
+            "centrePoint": [
+              -5.293649095199217,
+              19.726182863402794,
+              1.3267368908356494
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 1.372980203975254,
+            "centrePoint": [
+              -5.8423232331893376,
+              18.5002338167352,
+              1.6368562308959025
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.2197919871290077,
+            "centrePoint": [
+              -6.304096687848333,
+              17.51279854251264,
+              2.186479170792815
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.0280307642629531,
+            "centrePoint": [
+              -6.737284172281308,
+              16.593787804510526,
+              2.8427644826574356
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 0.9005941334836528,
+            "centrePoint": [
+              -7.078678319844738,
+              15.898223165932965,
+              3.594690549448214
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 0.8140206524934825,
+            "centrePoint": [
+              -7.323872975248063,
+              15.432890449353714,
+              4.435856412826718
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 0.8060238846310653,
+            "centrePoint": [
+              -7.48301121178151,
+              15.148753363473157,
+              5.386473672606282
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.7557717124403385,
+            "centrePoint": [
+              -7.609398022422725,
+              14.930204883606574,
+              6.306209185210699
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.6350379224684781,
+            "centrePoint": [
+              -7.735604765848504,
+              14.713750631248432,
+              7.225534295339901
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.36200840824542657,
+            "centrePoint": [
+              -7.90143374573891,
+              14.448597402004957,
+              8.177965765903888
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.2197919871290077,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 0.4312146389380237,
+            "centrePoint": [
+              -5.6420357666597285,
+              18.892363814265536,
+              0.6890394937709663
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": -0.262810813630363,
+            "centrePoint": [
+              -6.401050938504931,
+              17.172598928958703,
+              0.6852857339785879
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": -0.5429131680325072,
+            "centrePoint": [
+              -6.917986082926412,
+              16.061670983143507,
+              1.1968355500406969
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": -0.5642745640997128,
+            "centrePoint": [
+              -7.305732856969561,
+              15.255092581384886,
+              1.9707046619426352
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": -0.4810293064460318,
+            "centrePoint": [
+              -7.577117374930003,
+              14.725291490769271,
+              2.846108966035274
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": -0.4035669530495797,
+            "centrePoint": [
+              -7.766220185865806,
+              14.390264061614342,
+              3.768690050700779
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": -0.30249761656694013,
+            "centrePoint": [
+              -7.892989909520168,
+              14.17936184970539,
+              4.763013092178363
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": -0.2243296446135224,
+            "centrePoint": [
+              -7.994996025617462,
+              14.012948044681423,
+              5.705351631687329
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.18196163297422754,
+            "centrePoint": [
+              -8.091826241709393,
+              13.86071949625011,
+              6.655474114313519
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": -0.09859048604781348,
+            "centrePoint": [
+              -8.129515742289891,
+              13.901130949737713,
+              7.811154518828085
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": -0.18196163297422754,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    },
+    {
+      "pose": "supine_entry65",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 2.438204955969028,
+            "centrePoint": [
+              1.5749215544101456,
+              7.37650547853017,
+              3.629530308899668
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 2.113429427560038,
+            "centrePoint": [
+              0.6086816566873942,
+              7.399929744001967,
+              2.8908790812857657
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.9123505592340218,
+            "centrePoint": [
+              -0.36697444647119926,
+              7.366573946295087,
+              2.4246594129726415
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.6579856188815316,
+            "centrePoint": [
+              -1.3394722901253213,
+              7.30469825443558,
+              2.021629344114774
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 1.4275914891740842,
+            "centrePoint": [
+              -2.3130833698811033,
+              7.190089678505914,
+              1.7430038507704793
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 1.2578054334338926,
+            "centrePoint": [
+              -3.292746056826303,
+              7.026290077484406,
+              1.639817813098205
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 1.1413380735704912,
+            "centrePoint": [
+              -4.278655805431973,
+              6.814341797064805,
+              1.757520306482024
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.9899088361313504,
+            "centrePoint": [
+              -5.282683422054767,
+              6.582314623595912,
+              1.918171430067681
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.7651921787218305,
+            "centrePoint": [
+              -6.287758568812834,
+              6.350554447392961,
+              2.0824072598303665
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.4457391058674283,
+            "centrePoint": [
+              -7.287673533515731,
+              6.149757453941443,
+              2.2538849291064196
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.9123505592340218,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 1.2961211975425073,
+            "centrePoint": [
+              1.627712408776555,
+              7.550196280620417,
+              2.4425004430663324
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 0.39062947370833523,
+            "centrePoint": [
+              0.688934053065914,
+              7.677255094364815,
+              1.0925143698417086
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 0.09882713373217808,
+            "centrePoint": [
+              -0.28241623592191567,
+              7.67048920115058,
+              0.5310285658975795
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 0.0556492466846539,
+            "centrePoint": [
+              -1.2642510915816516,
+              7.585897796741746,
+              0.3334225456003525
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 0.05154614146064226,
+            "centrePoint": [
+              -2.248220957328557,
+              7.436697310020829,
+              0.2869663750867879
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 0.04535470767688114,
+            "centrePoint": [
+              -3.234811167846094,
+              7.245163929295743,
+              0.344747063132511
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 0.03763828496193879,
+            "centrePoint": [
+              -4.22428763995541,
+              7.0172326274697445,
+              0.551989626116459
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.009568754476927548,
+            "centrePoint": [
+              -5.231558322652293,
+              6.772738932746251,
+              0.7656900968053288
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.0571704376550705,
+            "centrePoint": [
+              -6.240601840367943,
+              6.526045679242333,
+              0.9983411451061215
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": -0.015945050987891392,
+            "centrePoint": [
+              -7.257731095803933,
+              6.26211252892956,
+              1.5575852413898277
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 0.09882713373217808,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    },
+    {
+      "pose": "supine_loop_mid",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 2.422788558217463,
+            "centrePoint": [
+              5.479758226968671,
+              -0.234489637309608,
+              3.41027518270227
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 2.1195764088826006,
+            "centrePoint": [
+              4.575252753142073,
+              -0.18775696971123415,
+              2.6775251029948848
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.9468760097498239,
+            "centrePoint": [
+              3.6429621808498736,
+              -0.1746083947735676,
+              2.201898590731321
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.6965881894278023,
+            "centrePoint": [
+              2.7016195875953675,
+              -0.1747844277276795,
+              1.765735593129508
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 1.4582885377874206,
+            "centrePoint": [
+              1.7354292092988803,
+              -0.18567903015864395,
+              1.4262916525519835
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 1.28619118539039,
+            "centrePoint": [
+              0.7402485797599591,
+              -0.21327065319382146,
+              1.245877691237061
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 1.1575478514124178,
+            "centrePoint": [
+              -0.2878401337722202,
+              -0.27290571495869653,
+              1.265704807562801
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.9877356773749364,
+            "centrePoint": [
+              -1.3387849220365327,
+              -0.3442861034261322,
+              1.3396297727003337
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.7391180961905319,
+            "centrePoint": [
+              -2.3905374557462227,
+              -0.4159569175579099,
+              1.4194010547489153
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.4253821566040411,
+            "centrePoint": [
+              -3.4266977929102183,
+              -0.47741126867377165,
+              1.5318260351013553
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.9468760097498239,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 1.2784805763278106,
+            "centrePoint": [
+              5.6035829673218815,
+              -0.07983654746430127,
+              2.2236260124590297
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 0.3945611406388354,
+            "centrePoint": [
+              4.773316707536256,
+              0.04505509673821202,
+              0.8796101613581851
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 0.13198653002075778,
+            "centrePoint": [
+              3.8602709064477474,
+              0.06927620442539953,
+              0.3086427072673906
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 0.0940211588292641,
+            "centrePoint": [
+              2.9016426177285264,
+              0.040894340491257064,
+              0.07768924866446675
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 0.08253685770835027,
+            "centrePoint": [
+              1.9094031760548666,
+              -0.0009154797899700978,
+              -0.029763950059629583
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 0.07410410771856067,
+            "centrePoint": [
+              0.8932167364012145,
+              -0.049651806712891114,
+              -0.04933509632654774
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 0.054282785204448715,
+            "centrePoint": [
+              -0.14864833801041455,
+              -0.12189705771368516,
+              0.05981460450855862
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.006923848345605946,
+            "centrePoint": [
+              -1.2123043725817202,
+              -0.2018944078424503,
+              0.1862112506134289
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.0849618566664069,
+            "centrePoint": [
+              -2.2782429965571596,
+              -0.2840040559561503,
+              0.33384517659458834
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": -0.03816146468719201,
+            "centrePoint": [
+              -3.3560557701607143,
+              -0.39332581969972363,
+              0.8343983625516744
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 0.13198653002075778,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    },
+    {
+      "pose": "supine_rise65",
+      "v4": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 1.9177850646300638,
+            "centrePoint": [
+              -0.9792023110459586,
+              26.673516574379363,
+              5.56478139859908
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 1.7267023458204238,
+            "centrePoint": [
+              -0.9991746561680441,
+              25.76050307820164,
+              6.545804748384414
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": 1.572946753458369,
+            "centrePoint": [
+              -0.997571377331239,
+              25.175446546315797,
+              7.579394764469991
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": 1.382602292028789,
+            "centrePoint": [
+              -0.9748117412621111,
+              24.703045618691675,
+              8.640247871434736
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": 1.2273244683987123,
+            "centrePoint": [
+              -0.9327824342833418,
+              24.4224983349383,
+              9.663108501405155
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": 1.111778688483016,
+            "centrePoint": [
+              -0.8758610487200059,
+              24.35374550427162,
+              10.651068714604719
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": 1.0549781928511999,
+            "centrePoint": [
+              -0.7922977659289654,
+              24.51357675636033,
+              11.640276005166822
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": 0.9417129838759126,
+            "centrePoint": [
+              -0.6801769419486028,
+              24.715469780568874,
+              12.582770645928482
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": 0.7452370142867023,
+            "centrePoint": [
+              -0.5681810238107847,
+              24.919383496063695,
+              13.524409404082174
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": 0.43202327453784495,
+            "centrePoint": [
+              -0.4957176849513697,
+              25.104047421257448,
+              14.511969551137913
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": 1.572946753458369,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      },
+      "v5": {
+        "contours": [
+          {
+            "restZ": 72.0,
+            "centreIndentDepth": 0.8137005096881266,
+            "centrePoint": [
+              -1.0434839148439825,
+              25.520096343134238,
+              5.437128164263829
+            ]
+          },
+          {
+            "restZ": 73.0,
+            "centreIndentDepth": 0.0408689848000002,
+            "centrePoint": [
+              -1.0995513166164592,
+              23.987841297575468,
+              6.3937608711932965
+            ]
+          },
+          {
+            "restZ": 74.0,
+            "centreIndentDepth": -0.2186012983748901,
+            "centrePoint": [
+              -1.105887578100882,
+              23.287959791210234,
+              7.453637685768385
+            ]
+          },
+          {
+            "restZ": 75.0,
+            "centreIndentDepth": -0.21505076019634006,
+            "centrePoint": [
+              -1.0731257259210698,
+              23.002351179887757,
+              8.556443747294422
+            ]
+          },
+          {
+            "restZ": 76.0,
+            "centreIndentDepth": -0.1507383766881814,
+            "centrePoint": [
+              -1.0176770421143881,
+              22.948280038027107,
+              9.601460236976683
+            ]
+          },
+          {
+            "restZ": 77.0,
+            "centreIndentDepth": -0.10244024516793383,
+            "centrePoint": [
+              -0.9503234370580044,
+              23.04273074411638,
+              10.594343616792267
+            ]
+          },
+          {
+            "restZ": 78.0,
+            "centreIndentDepth": -0.050200620660708364,
+            "centrePoint": [
+              -0.8597217784718258,
+              23.293614026784407,
+              11.584057102688819
+            ]
+          },
+          {
+            "restZ": 79.0,
+            "centreIndentDepth": -0.03739021626613307,
+            "centrePoint": [
+              -0.7407577782176684,
+              23.55326143793894,
+              12.518777187248716
+            ]
+          },
+          {
+            "restZ": 80.0,
+            "centreIndentDepth": -0.0733413955401113,
+            "centrePoint": [
+              -0.6212340462591946,
+              23.830371639522706,
+              13.453757914799908
+            ]
+          },
+          {
+            "restZ": 81.0,
+            "centreIndentDepth": -0.027299576495648226,
+            "centrePoint": [
+              -0.5288838354495271,
+              24.404757602955726,
+              14.46522228648309
+            ]
+          }
+        ],
+        "maximumCentreIndentZ74to80": -0.03739021626613307,
+        "rearFacetNormalSamples": 130,
+        "rearFacetNormalUncovered": 0,
+        "rearFacetNormalRawClothMisses": 0,
+        "rearFacetNormalOtherBodyOccluded": 0,
+        "rearFacetNormalVisibleMissSourceFaces": [],
+        "cameras": {
+          "back": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 520,
+            "clothCoveredFrontSamples": 520,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_right": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 500,
+            "clothCoveredFrontSamples": 500,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          },
+          "rear_left": {
+            "sourceSamples": 520,
+            "frontFacingSourceSamples": 492,
+            "clothCoveredFrontSamples": 492,
+            "otherActorOccludedClothMisses": 0,
+            "visibleUncoveredSamples": 0,
+            "visibleUncoveredSourceFaces": [],
+            "misses": []
+          }
+        }
+      }
+    }
+  ]
+}

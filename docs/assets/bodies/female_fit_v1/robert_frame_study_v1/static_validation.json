@@ -1,0 +1,82 @@
+{
+  "status": "PASS bounded static/native roundtrip checks",
+  "recordedAtUtc": "2026-11-18T19:03:48.879325+00:00",
+  "testCount": 9,
+  "passed": 9,
+  "failed": 0,
+  "tests": [
+    "test_raw_source_provenance_and_installed_resources_unchanged",
+    "test_raw_reference_and_all_source_nonposition_contracts",
+    "test_only_x_changes_in_bounded_shoulder_and_pelvis_regions",
+    "test_actual_width_increases_remain_a_small_trial",
+    "test_mirrored_field_and_existing_cross_part_seams_remain_coherent",
+    "test_existing_faces_do_not_newly_collapse_or_reverse",
+    "test_sampled_field_determinant_stays_positive_between_vertices",
+    "test_native_roundtrip_keeps_source_weights_binds_and_float32_shapes",
+    "test_native_bounds_and_only_own_flat_preview_textures"
+  ],
+  "testTool": "tools/test_requiem_frame_study.py",
+  "testToolSha256": "20bc97bbc6190247e6a31c1c5767a68728f30ce8a3a049f19ccb6eaa76bb0f91",
+  "command": "PYTHONPATH=/private/tmp/requiem-guild-facades-20261115/deps:tools python3 tools/test_requiem_frame_study.py --installed-baseline /private/tmp/requiem_frame_study_installed_baseline.json",
+  "executionEvidence": {
+    "exitCode": 0,
+    "unittestReportedSeconds": 0.39,
+    "note": "Recorded from the successful completed suite; tests were not rerun to create this receipt"
+  },
+  "inputs": {
+    "sourceNif": {
+      "path": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/de_f.nif",
+      "sha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd"
+    },
+    "sourceBodyJson": {
+      "path": "source_body.json",
+      "sha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56"
+    },
+    "candidateBodyJson": {
+      "path": "body.json",
+      "sha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811"
+    },
+    "profile": {
+      "path": "profile.json",
+      "sha256": "6bb07921a857504914e05ad9256f47c43af9f00609a969607b749a09b3a43e72"
+    },
+    "nativeNif": {
+      "path": "native/meshes/Requiem/bodies/robert_frame_study_v1.nif",
+      "sha256": "a175fb22e8c115c397065daa8f5058483e37a2c3a5dc02d1244f243cc46c5fe7"
+    }
+  },
+  "counts": {
+    "visibleMeshes": 17,
+    "vertices": 10730,
+    "triangles": 18148,
+    "bones": 39,
+    "fieldGridPoints": 63873,
+    "additionalFieldSamples": "Every source vertex and triangle centroid"
+  },
+  "scope": [
+    "Exact raw-source JSON reference; only bounded X shoulder/pelvis displacements",
+    "Y/Z, topology, UV, sparse weights, skeleton/bind and untouched normals preserved",
+    "Actual triangle sections show small width gains; source hand/foot/knee endpoints remain",
+    "Mirrored displacement and witnessed cross-part source seams remain coherent",
+    "No newly collapsed or reversed source triangle in rest geometry",
+    "Finite positive sampled field determinant on vertices/centroids/dense grid; not a global proof",
+    "Native float32 geometry/normal roundtrip and exact original weights/UV/faces/binds",
+    "Native bound spheres contain weighted vertices; only owned flat DDS previews",
+    "All four installed Visuals resources match the pre-build independent baseline"
+  ],
+  "installedPreviewPins": {
+    "optional/requiem_visuals/meshes/Requiem/bodies/female_fit_v1.nif": "daff10650c735eec965b304ebbc92464bdbce07487bcc400018d2c8dd5b41e22",
+    "optional/requiem_visuals/Requiem_Visuals_Test_RU.omwaddon": "cf3a8aeffe36d2b20a86670134999a45aa16f9df75c9047c32bbb7fd74858e37",
+    "optional/requiem_visuals/Requiem_Visuals_Test_EN.omwaddon": "2485261fcdcad0b654f0b4c4df3270cf741ea27c0988428f6d7dab4f9c505fdd",
+    "optional/requiem_visuals/metadata/female_fit_v1.json": "e9a324176a7d583c66bed2823b7b14bd3024275d002803184b9a3d68aa96bfe6"
+  },
+  "syntax": "PASS python3 -m py_compile tools/test_requiem_frame_study.py",
+  "diffCheck": "PASS git diff --check -- tools/test_requiem_frame_study.py",
+  "niftest": "NOT_RUN_BY_THIS_SUITE; parent records its separate actual parser result",
+  "limits": [
+    "No anatomical certification or preference conclusion",
+    "No native actor assembly, animation, equipment or collision acceptance",
+    "Retained source closure/cap and joint-binding limitations remain",
+    "This study is not installed and does not modify the active body preview"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "images": [
+    "before_a_front.png",
+    "before_a_back.png",
+    "before_a_side.png",
+    "before_a_oblique.png",
+    "after_a_front.png",
+    "after_a_back.png",
+    "after_a_side.png",
+    "after_a_oblique.png",
+    "after_t_oblique.png",
+    "after_raised_oblique.png",
+    "after_stride_oblique.png",
+    "after_sit_front.png",
+    "after_sit_oblique.png"
+  ],
+  "nativeGameScreenshot": false,
+  "body": "Actual native assemblies; skin unchanged",
+  "poses": "Existing frozen Robert frame recipes",
+  "camera": {
+    "front": [
+      0,
+      300,
+      89
+    ],
+    "back": [
+      0,
+      -300,
+      89
+    ],
+    "side": [
+      300,
+      0,
+      89
+    ],
+    "oblique": [
+      220,
+      270,
+      89
+    ]
+  },
+  "target": [
+    0,
+    0,
+    87
+  ],
+  "orthoScale": 82,
+  "sourceAndAfterSameLight": true,
+  "pelvisPreview": false,
+  "previewUnchangedParts": [],
+  "savedScenePose": "a",
+  "savedSceneCurrentOnly": true,
+  "bedPoses": null,
+  "nativeSurfaceRepresentations": [
+    {
+      "assembly": "before",
+      "mesh": "Tri Groin 1",
+      "representation": "Verified native coplanar reverse-face pair rendered as its unchanged front sheet with a two-sided material",
+      "reason": "Avoid Cycles transparent-backface self-occlusion artifacts; OpenGL culls backfaces before depth testing",
+      "nativeVertexCount": 12856,
+      "pairedSurfaceVertexCount": 6428,
+      "nativeFaceCount": 25108,
+      "displayFaceCount": 12554,
+      "positionsExact": true,
+      "uvExact": true,
+      "weightsExact": true,
+      "normalsExactOpposite": true,
+      "nativeFacesSha256": "06a5bfb827a0b6e903874cf29f519ec0455a018c19c0923ba908391af08297d4",
+      "posedNormals": "Unchanged actual native outer normals, existing linear skinning; no geometric or pose-specific normal substitution"
+    },
+    {
+      "assembly": "after",
+      "mesh": "Tri Groin 1",
+      "representation": "Verified native coplanar reverse-face pair rendered as its unchanged front sheet with a two-sided material",
+      "reason": "Avoid Cycles transparent-backface self-occlusion artifacts; OpenGL culls backfaces before depth testing",
+      "nativeVertexCount": 12856,
+      "pairedSurfaceVertexCount": 6428,
+      "nativeFaceCount": 25108,
+      "displayFaceCount": 12554,
+      "positionsExact": true,
+      "uvExact": true,
+      "weightsExact": true,
+      "normalsExactOpposite": true,
+      "nativeFacesSha256": "06a5bfb827a0b6e903874cf29f519ec0455a018c19c0923ba908391af08297d4",
+      "posedNormals": "Unchanged actual native outer normals, existing linear skinning; no geometric or pose-specific normal substitution"
+    }
+  ],
+  "nativeAssemblySha256": {
+    "before": "f8fc3d8e114fef474e53b2ccd9809cd35cf21ba453094fcf9c4f2bae396fc12c",
+    "after": "0108e38a3d780b741f42902e971990e2313065cd0e41ae523cddefd102f482b0"
+  }
+}

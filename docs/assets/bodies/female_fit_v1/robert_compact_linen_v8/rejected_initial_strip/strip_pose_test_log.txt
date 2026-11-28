@@ -1,0 +1,15 @@
+test_actual_strip_outer_surfaces_keep_orientation_in_bed_and_standard_poses (__main__.UnderwearChecks.test_actual_strip_outer_surfaces_keep_orientation_in_bed_and_standard_poses) ... FAIL
+
+======================================================================
+FAIL: test_actual_strip_outer_surfaces_keep_orientation_in_bed_and_standard_poses (__main__.UnderwearChecks.test_actual_strip_outer_surfaces_keep_orientation_in_bed_and_standard_poses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aleksey/Code/Requiem/Requiem/tools/test_robert_underwear.py", line 1190, in test_actual_strip_outer_surfaces_keep_orientation_in_bed_and_standard_poses
+    self.assertEqual(row['collapsedResolvedFaces'],0,row);self.assertEqual(row['flippedResolvedFaces'],0,row)
+                                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {'pose': 'prone_side_rise65', 'strip': 'Pelvic linen lower strip', 'outerFaces': 4213, 'minimumDoubleArea': 9.977254907135565e-06, 'subMicroBaseFaces': 0, 'collapsedResolvedFaces': 0, 'flippedResolvedFaces': 2, 'minimumResolvedNormalCosine': -0.9623838747334548}
+
+----------------------------------------------------------------------
+Ran 1 test in 3.188s
+
+FAILED (failures=1)

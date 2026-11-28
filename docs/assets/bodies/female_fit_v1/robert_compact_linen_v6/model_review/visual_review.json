@@ -1,0 +1,28 @@
+{
+  "status": "VISUALLY REVIEWED bounded lower-garment comparison; native appearance UNTESTED",
+  "nativeGameScreenshot": false,
+  "nativeModelSha256": "f8fc3d8e114fef474e53b2ccd9809cd35cf21ba453094fcf9c4f2bae396fc12c",
+  "bankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "renderCount": 61,
+  "bedBeforeAfterPairsReviewed": 24,
+  "comparisonBaseline": "Installed V5, same cameras/light. Automated negative controls retain original V4 fixtures separately.",
+  "sheetsReviewed": [
+    "bed_pair_review/prone_side_entry65.jpg",
+    "bed_pair_review/prone_side_loop_mid.jpg",
+    "bed_pair_review/prone_side_rise65.jpg",
+    "bed_pair_review/supine_entry65.jpg",
+    "bed_pair_review/supine_loop_mid.jpg",
+    "bed_pair_review/supine_rise65.jpg"
+  ],
+  "findings": [
+    "Compared all6 bed moments in4 cameras, before/after; no new lower skin islands, open seams, free hems or black inner cavities observed.",
+    "Two diagonal winding edges are clearer in standing/front/back and remain visible while seated/rising. The lower centre stays taut rather than copying the body cleft.",
+    "All16 skin/upper parts are exact; inherited upper-band posterior entry/rise intersections and small overlap shadows remain in both versions."
+  ],
+  "savedSceneReadback": "saved_scene_readback.json",
+  "limits": [
+    "Offline sampled actual-mesh/KF review; not native OpenMW screenshots or continuous motion certification.",
+    "Verified native coincident pairs use one mathematically equivalent two-sided sheet in Cycles; source faces/normals/UV/weights are preserved and read back.",
+    "Source-normal-ray contact misses remain near open seams; no global cloth/body/mattress collision-free claim."
+  ]
+}

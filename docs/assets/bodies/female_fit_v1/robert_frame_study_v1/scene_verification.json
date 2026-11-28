@@ -1,0 +1,26 @@
+{
+  "status": "PASS / 12 saved authoring scenes and paired neutral setup; visual/native acceptance UNTESTED",
+  "variants": {
+    "source": {
+      "bodyJsonSha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56",
+      "scenes": 6,
+      "sceneVerification": "source/scene_verification.json",
+      "sceneVerificationSha256": "7a40e13c33f47faa465f473c27b3f90799834f264a954b5e7556711bd5bd4a31",
+      "normalReadbackExceptions": []
+    },
+    "candidate": {
+      "bodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+      "scenes": 6,
+      "sceneVerification": "candidate/scene_verification.json",
+      "sceneVerificationSha256": "48925ee6fde0d3038b9a04118cdd93f6e07d316143de4127eb27d22957a2ced5",
+      "normalReadbackExceptions": []
+    }
+  },
+  "pairedReferenceSkeletonPoseCameraProxyAndMaterialsMatch": true,
+  "originalChest1AndGroin1Visible": true,
+  "geometryAlteredByReadback": false,
+  "normalExceptionScope": "No supplied-normal readback exceptions observed in this pair; older form7 exceptions are not inherited by assertion",
+  "diagnosticSelfShadows": "Disabled equally; no production surface/shadow claim",
+  "nativeAnimationEquipmentAndUserArtAcceptance": "UNTESTED",
+  "verifierSha256": "f83b959ce4646df9a1813756f6a4cfcee037952e6b2a139b34b4e1b0d299355b"
+}

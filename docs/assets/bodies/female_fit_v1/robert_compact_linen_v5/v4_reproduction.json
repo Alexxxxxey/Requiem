@@ -1,0 +1,11 @@
+{
+  "status": "PASS entire V4 owner output byte-identical after optional V5 helpers",
+  "generatedGarmentsSha256": "fc074b0b801606840e8d12aa7515b189012514bf611f3a3dc8ff3db4d559375e",
+  "canonicalGarmentsSha256": "fc074b0b801606840e8d12aa7515b189012514bf611f3a3dc8ff3db4d559375e",
+  "vertices": 23980,
+  "meshCount": 4,
+  "profileSha256": "a12268f1dea8a19bc6e93b0ab06e9740b2a666217a2e98e22f83b26cd5678a95",
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "command": "PYTHONPATH=tools /private/tmp/requiem-run-v4-20261119/venv/bin/python tools/body_study_wraps.py --body docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json --profile tools/body_assets/robert_compact_linen_v4.json --output /private/tmp/requiem-linen-v5-v4-reproduction/garments.json",
+  "verifiedAfterUpperRefinementHelper": true
+}

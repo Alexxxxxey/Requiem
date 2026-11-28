@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "nativeModelSha256": "560f7a5b650c964fa555a11bb0c7b0babac547c4d35410d45620d9df57bec322",
+  "bankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "bedPoseMatricesSha256": {
+    "prone_side_entry65": "01d00365a7d68830f64edb4d29ca8da23bc9aacbf6560188f8caca1ff374191d",
+    "prone_side_loop_mid": "491b4edb51ed1f1f45dc73cc36664eff7969be86e38ddbb6bfb3b89c6a5fa182",
+    "prone_side_rise65": "f4a3664aa59cf9b40e530df893ca2910032941225070e03b833e79360e516f2c",
+    "supine_entry65": "5ebd9388036edaf74ecb1b53292c054bd073802dd9ac19ad713db1e02a676d5d",
+    "supine_loop_mid": "80a61e674f1b38438670dead492252825590c10760e0a0e4d5eeef75b2a5b712",
+    "supine_rise65": "4242c01d2971ef46b4e6208dbea03cfffca2458f7265e16c8da7b9820de5b80f"
+  },
+  "allExisting17NativePartsExactV9": true,
+  "allSevenV9UnderwearPiecesExact": true,
+  "standing19Parts": [
+    "Tri Chest 1",
+    "Tri Groin 1",
+    "Tri Left hand",
+    "Tri Left Wrist",
+    "Tri Left Forearm",
+    "Tri Left Upper Arm",
+    "Tri Right Hand",
+    "Tri Right Wrist",
+    "Tri Right Forearm",
+    "Tri Right Upper Arm",
+    "Tri Neck",
+    "Tri Chest 0",
+    "Tri Groin 0",
+    "Tri Right Upper Leg",
+    "Tri Right Knee",
+    "Tri Right Ankle",
+    "Tri Right Foot",
+    "Tri Groin 1 Requiem Short Front",
+    "Tri Groin 1 Requiem Short Back"
+  ],
+  "hiddenBedSnapshots": [
+    {
+      "collection": "Bed snapshot \u2014 current \u2014 prone_side loop midpoint",
+      "parts": [
+        "Tri Chest 1",
+        "Tri Groin 1",
+        "Tri Left hand",
+        "Tri Left Wrist",
+        "Tri Left Forearm",
+        "Tri Left Upper Arm",
+        "Tri Right Hand",
+        "Tri Right Wrist",
+        "Tri Right Forearm",
+        "Tri Right Upper Arm",
+        "Tri Neck",
+        "Tri Chest 0",
+        "Tri Groin 0",
+        "Tri Right Upper Leg",
+        "Tri Right Knee",
+        "Tri Right Ankle",
+        "Tri Right Foot",
+        "Tri Groin 1 Requiem Short Front",
+        "Tri Groin 1 Requiem Short Back"
+      ],
+      "case": "prone_side_loop_mid"
+    },
+    {
+      "collection": "Bed snapshot \u2014 current \u2014 supine loop midpoint",
+      "parts": [
+        "Tri Chest 1",
+        "Tri Groin 1",
+        "Tri Left hand",
+        "Tri Left Wrist",
+        "Tri Left Forearm",
+        "Tri Left Upper Arm",
+        "Tri Right Hand",
+        "Tri Right Wrist",
+        "Tri Right Forearm",
+        "Tri Right Upper Arm",
+        "Tri Neck",
+        "Tri Chest 0",
+        "Tri Groin 0",
+        "Tri Right Upper Leg",
+        "Tri Right Knee",
+        "Tri Right Ankle",
+        "Tri Right Foot",
+        "Tri Groin 1 Requiem Short Front",
+        "Tri Groin 1 Requiem Short Back"
+      ],
+      "case": "supine_loop_mid"
+    }
+  ],
+  "imagesPacked": [
+    {
+      "name": "im_f.dds",
+      "packed": true
+    },
+    {
+      "name": "im_f.dds.001",
+      "packed": true
+    },
+    {
+      "name": "linen_wraps.dds",
+      "packed": true
+    },
+    {
+      "name": "linen_wraps.dds.001",
+      "packed": true
+    }
+  ],
+  "renderCount": 63,
+  "vertexComparison": "Exact float32 native pose_points",
+  "normalComparison": "Exact Blender custom-normal encoding of original native normals with existing linear blend",
+  "nativeSurfaceRepresentations": [
+    {
+      "assembly": "before",
+      "mesh": "Tri Groin 1",
+      "representation": "Verified native coplanar reverse-face pair rendered as its unchanged front sheet with a two-sided material",
+      "reason": "Avoid Cycles transparent-backface self-occlusion artifacts; OpenGL culls backfaces before depth testing",
+      "nativeVertexCount": 44456,
+      "pairedSurfaceVertexCount": 6428,
+      "nativeFaceCount": 65352,
+      "displayFaceCount": 52798,
+      "pairedOuterFaceCount": 12554,
+      "retainedSolidFaceCount": 40244,
+      "positionsExact": true,
+      "uvExact": true,
+      "weightsExact": true,
+      "normalsExactOpposite": true,
+      "nativeFacesSha256": "3732f57f5d2ce47ae761a314a56998bccb5fa11df7cdecb8a62c67eaeef4deea",
+      "posedNormals": "Unchanged actual native outer normals, existing linear skinning; no geometric or pose-specific normal substitution"
+    },
+    {
+      "assembly": "after",
+      "mesh": "Tri Groin 1",
+      "representation": "Verified native coplanar reverse-face pair rendered as its unchanged front sheet with a two-sided material",
+      "reason": "Avoid Cycles transparent-backface self-occlusion artifacts; OpenGL culls backfaces before depth testing",
+      "nativeVertexCount": 44456,
+      "pairedSurfaceVertexCount": 6428,
+      "nativeFaceCount": 65352,
+      "displayFaceCount": 52798,
+      "pairedOuterFaceCount": 12554,
+      "retainedSolidFaceCount": 40244,
+      "positionsExact": true,
+      "uvExact": true,
+      "weightsExact": true,
+      "normalsExactOpposite": true,
+      "nativeFacesSha256": "3732f57f5d2ce47ae761a314a56998bccb5fa11df7cdecb8a62c67eaeef4deea",
+      "posedNormals": "Unchanged actual native outer normals, existing linear skinning; no geometric or pose-specific normal substitution"
+    }
+  ],
+  "nativeGameScreenshot": false
+}

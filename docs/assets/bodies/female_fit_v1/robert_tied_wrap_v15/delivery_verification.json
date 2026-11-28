@@ -1,0 +1,61 @@
+{
+  "status": "TESTED",
+  "shippedSha256": {
+    "br": "fe4bcd13f0f57383323433d93cdeb7314372e1fdaf62cfff3b8441eb6f6d76db",
+    "de": "a1f2434f7eb1d7a885f7916b462bf781bcc2f43c15107042760ee421aa568dbb",
+    "he": "af58d33b8739efe63a39db11caa5cd4fc9392b686797ad3eab2b065669a23d06",
+    "im": "ffcdc606fdab7a5dc186e1589047085fbba5db92f66f2efbe20cbd64e325565d",
+    "no": "b9f4fbd6c6839fbcfa0c7e344b31f7ef172f66d563a4ee3b2e282214b78b476e",
+    "or": "d5d3a9228245babeb22fc00faad596b69433767a7b8012fe7a9cb1c61057e303",
+    "rg": "ef8134bc1ad80a43f9e719b6f447240fb0da8f57885e00e24e60d47b41468c82",
+    "we": "e276941d6d3c9f90e007cf3cfcadd9bb4d48cb814bbbcbc9f668041ee79f515a"
+  },
+  "previousSha256": {
+    "br": "defc1f666783726f649cc0053aa7472589885f4e437d9947d321a8a58d43f9a2",
+    "de": "5e1d4c155dda7cbfaaf6961d636e2e6acdba9a9f647f3fbf1418d90b45b28cb3",
+    "he": "55a3489d82209196a1a06619be9285870c69ea3f7b3a52ce79f21b4fde79bc6a",
+    "im": "72e997ecc2ab522696f9551eb83619e4b2d654186282505fb02d6bf227a20bb1",
+    "no": "5a854295a2e926e80d2ec11302f7e150fc1b30d2fb46f0df83c0fa9eae22abda",
+    "or": "06c9f1690e3088a0b9d8ef57f8995ea32d0df1990127bcd8453000ecb0db4551",
+    "rg": "33abcd3705ce9e3ceb20d74d12ffc42462c6e71a025beebc2a031e517f9134e0",
+    "we": "262155aa28ba8d480e7b253d32992b88823dc757c97a1f78255dcec61b8ebdd8"
+  },
+  "visibleShapesPerBody": 24,
+  "bonesPerBody": 39,
+  "addedNativeShapes": [
+    "Tri Groin 1 Requiem Bias Drape",
+    "Tri Groin 1 Requiem Tie Turn",
+    "Tri Groin 1 Requiem Tie Cross",
+    "Tri Groin 1 Requiem Tie Long",
+    "Tri Groin 1 Requiem Tie Short"
+  ],
+  "retainedV14ShapesPerBody": 19,
+  "retainedVerification": "Removing only the V15 nodes, root references and count recovered the previous installed V14 NIF byte-for-byte for each race.",
+  "newShapesMatchAcrossEightRaces": [
+    "vertices",
+    "normals",
+    "uv",
+    "faces",
+    "weights",
+    "sourceTexture"
+  ],
+  "profileResolvesAllEightThirdPersonMeshes": true,
+  "firstPersonNifUnchanged": 8,
+  "changedRuntimeFiles": [
+    "meshes/Requiem/bodies/robert_frame/br_f.nif",
+    "meshes/Requiem/bodies/robert_frame/de_f.nif",
+    "meshes/Requiem/bodies/robert_frame/he_f.nif",
+    "meshes/Requiem/bodies/robert_frame/im_f.nif",
+    "meshes/Requiem/bodies/robert_frame/no_f.nif",
+    "meshes/Requiem/bodies/robert_frame/or_f.nif",
+    "meshes/Requiem/bodies/robert_frame/rg_f.nif",
+    "meshes/Requiem/bodies/robert_frame/we_f.nif"
+  ],
+  "addonSha256": "9b4611c7684082956280f636daa07735b4bb40f4c0c2ccf8bbd73bc3dd8f7733",
+  "manifestChecks": {
+    "metadata/robert_frame_replacer.json": 39,
+    "resource_manifest.json": 48
+  },
+  "openmwNiftest": "0.51, eight shipped third-person meshes",
+  "reference": "Each complete shipped file matches the separately built preview at the pinned SHA-256."
+}

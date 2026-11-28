@@ -1,0 +1,384 @@
+{
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "reference": "docs/assets/character_visuals/body3_underwear_wraps_v1/simple_wraps_a.png",
+  "sectionAxisY": 0.75,
+  "sectionStep": 0.2,
+  "normalEpsilon": 1e-12,
+  "transferCandidateCount": 32,
+  "tileExtentNative": 14.0,
+  "id": "requiem_robert_short_outer_wrap_v10",
+  "status": "IMPLEMENTED separate short outer wrap trial; final appearance UNTESTED",
+  "skinParts": [
+    "Tri Groin 0"
+  ],
+  "lowerLoincloth": {
+    "sourceMesh": "Tri Groin 0",
+    "waistTopZ": 83.0,
+    "frontDip": 0.7,
+    "clearance": 0.022,
+    "thickness": 0.0,
+    "waistClearance": {
+      "amount": 0.09,
+      "startZ": 80.0,
+      "endZ": 82.0
+    },
+    "binding": {
+      "sourceThighScale": 0.99,
+      "frontGateCosine": [
+        0.1,
+        0.7
+      ],
+      "lateralFadeX": [
+        5.0,
+        9.0
+      ],
+      "upperFadeZ": [
+        78.0,
+        81.0
+      ],
+      "targetBone": "Bip01 Pelvis",
+      "leftThighBone": "Bip01 L Thigh",
+      "rightThighBone": "Bip01 R Thigh",
+      "reason": "Small static front-crotch cloth mass transfer toward pelvis prevents native skin folds from piercing linen."
+    },
+    "mode": "thin_paired",
+    "rearBridge": {
+      "strength": 0.95,
+      "lowerFadeZ": [
+        70.5,
+        73.5
+      ],
+      "upperFadeZ": [
+        81.5,
+        83.0
+      ],
+      "lateralFadeX": [
+        3.5,
+        7.5
+      ],
+      "rearGateCosine": [
+        0.15,
+        0.8
+      ],
+      "loft": 0.1
+    },
+    "wrapUV": {
+      "radiusNative": 10.0,
+      "seam": "left",
+      "windingDirection": {
+        "frontSlant": 1.6,
+        "rearSlant": -0.55,
+        "lowerFadeZ": [
+          76.0,
+          78.0
+        ]
+      }
+    },
+    "wrapRelief": {
+      "lowerFadeZ": [
+        77.0,
+        78.0
+      ],
+      "folds": [
+        {
+          "kind": "lap",
+          "height": 78.9,
+          "frontSlant": 1.6,
+          "rearSlant": -0.55,
+          "width": 0.8,
+          "heightNative": 0.19
+        },
+        {
+          "kind": "lap",
+          "height": 81.0,
+          "frontSlant": 1.6,
+          "rearSlant": -0.55,
+          "width": 0.8,
+          "heightNative": 0.17
+        }
+      ],
+      "waistRoll": {
+        "belowTop": 0.4,
+        "width": 0.5,
+        "heightNative": 0.045
+      },
+      "loftNative": 0.06,
+      "lateralFadeX": [
+        9.0,
+        10.5
+      ]
+    },
+    "refine": {
+      "aboveZ": 77.0,
+      "maxEdge": 0.35,
+      "levels": 3,
+      "maxAbsX": 10.5
+    },
+    "openingEdgeRoll": {
+      "heightNative": 0.025,
+      "widthNative": 0.35,
+      "lateralFadeX": [
+        6.0,
+        9.0
+      ],
+      "rearCosineFade": [
+        0.15,
+        0.7
+      ]
+    }
+  },
+  "nativeGarmentLayout": {
+    "Tri Chest 1": [
+      "Chest linen continuous wrap",
+      "Chest linen lower overlap",
+      "Chest linen upper overlap"
+    ],
+    "Tri Groin 1": [
+      "Pelvic linen full coverage",
+      "Pelvic linen lower strip",
+      "Pelvic linen middle strip",
+      "Pelvic linen upper strip"
+    ]
+  },
+  "designNote": "Keep all V9 underwear unchanged; add a very short front/rear outer wrap with overlapping open sides.",
+  "compactFit": {
+    "bodyJson": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+    "bodyFrozen": true,
+    "garmentsJson": "docs/assets/bodies/female_fit_v1/robert_short_wrap_v10/garments.json",
+    "linenSource": "docs/assets/bodies/female_fit_v1/robert_compact_linen_v2/textures/linen_albedo_tile.png",
+    "linenSourceSha256": "44026e197498b7de02f5f39cca13b4652ede1533cde44bacbeccc98e04783847",
+    "nativeTexture": "textures/Requiem/bodies/robert_frame/linen_wraps.dds",
+    "nativeTextureResolution": 2048,
+    "scope": "Only actual lower overlap strips; V7 base, upper, body, textures, rig, FP and addon exact",
+    "poseRecipes": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_study_report.json"
+  },
+  "upperBaselineGarments": {
+    "path": "docs/assets/bodies/female_fit_v1/robert_compact_linen_v4/garments.json",
+    "sha256": "fc074b0b801606840e8d12aa7515b189012514bf611f3a3dc8ff3db4d559375e"
+  },
+  "upperSkinParts": [
+    "Tri Chest 0",
+    "Tri Groin 0",
+    "Tri Right Upper Leg"
+  ],
+  "chest": {
+    "thetaSegments": 128,
+    "verticalSegments": 56,
+    "bottomZ": 99.8,
+    "frontBottomDrop": 0.2,
+    "topZ": 104.8,
+    "frontTopRise": 2.35,
+    "clearance": 0.18,
+    "thickness": 0.04,
+    "hemLift": 0.035,
+    "hemWidth": 0.028,
+    "wrinkleAmplitude": 0.035,
+    "wrinkleTurns": 2.0,
+    "wrinkleRows": 3.2,
+    "foldAmplitude": 0.07,
+    "foldWidth": 0.032,
+    "foldCenter": 0.48,
+    "foldSlant": 0.18,
+    "overlaps": [
+      {
+        "name": "Chest linen lower overlap",
+        "thetaStart": -3.141592653589793,
+        "thetaEnd": 3.141592653589793,
+        "center": 0.36,
+        "slant": 0.25,
+        "width": 0.22,
+        "clearance": 0.02,
+        "thickness": 0.025,
+        "verticalSegments": 9,
+        "backSlant": -0.075
+      },
+      {
+        "name": "Chest linen upper overlap",
+        "thetaStart": -3.141592653589793,
+        "thetaEnd": 3.141592653589793,
+        "center": 0.66,
+        "slant": -0.24,
+        "width": 0.2,
+        "clearance": 0.04,
+        "thickness": 0.025,
+        "verticalSegments": 9,
+        "backSlant": 0.085
+      }
+    ],
+    "sideTopDrop": 0.0,
+    "sideTopPower": 4,
+    "tensionFolds": [
+      {
+        "center": 0.19,
+        "slant": 0.15,
+        "phase": 0.0,
+        "amplitude": 0.08,
+        "width": 0.038
+      },
+      {
+        "center": 0.48,
+        "slant": -0.21,
+        "phase": 0.0,
+        "amplitude": 0.09,
+        "width": 0.036
+      },
+      {
+        "center": 0.79,
+        "slant": 0.13,
+        "phase": 0.0,
+        "amplitude": 0.07,
+        "width": 0.035
+      }
+    ],
+    "edgeTurn": {
+      "amplitude": 0.07,
+      "width": 0.018,
+      "centers": [
+        0.025,
+        0.975
+      ]
+    },
+    "neutralTopFit": {
+      "pose": "a",
+      "frontCosineFade": [
+        0.0,
+        0.5
+      ],
+      "maximumDropNative": 2.4,
+      "iterations": 16,
+      "toleranceNative": 0.002
+    }
+  },
+  "chestBinding": {
+    "redirectRoots": [
+      "Bip01 L Clavicle",
+      "Bip01 R Clavicle"
+    ],
+    "targetBone": "Bip01 Spine2",
+    "reason": "Retain actual source arm/Clavicle follow at both anterior and posterior cloth; torso-only redirection exposed skin in bed poses.",
+    "sharedOverlayBinding": {
+      "sourceMesh": "Chest linen continuous wrap",
+      "method": "Shared piecewise-linear full bone field on the chest core material coordinates; no independent overlap binding."
+    },
+    "sideArmRetentionSine": [
+      0.55,
+      0.9
+    ],
+    "anteriorArmRetention": {
+      "cosineFade": [
+        0.3,
+        0.7
+      ],
+      "strength": 1.0
+    },
+    "posteriorArmRetention": {
+      "cosineFade": [
+        0.3,
+        0.7
+      ],
+      "strength": 1.0
+    }
+  },
+  "modifiedNativeSlots": [
+    "Tri Groin 1"
+  ],
+  "pelvicOverlaps": [
+    {
+      "name": "Pelvic linen lower strip",
+      "centerZ": 78.65,
+      "widthNative": 2.45,
+      "frontSlant": 1.45,
+      "rearSlant": -0.32,
+      "clearanceNative": 0.03,
+      "thicknessNative": 0.04,
+      "minimumZ": 77.0,
+      "pathWave": {
+        "amplitudeNative": 0.08,
+        "turns": 2.0,
+        "phase": 0.2
+      },
+      "softEdge": {
+        "widthNative": 0.12,
+        "contactClearanceNative": 0.026,
+        "rimThicknessNative": 0.02
+      }
+    },
+    {
+      "name": "Pelvic linen middle strip",
+      "centerZ": 80.42,
+      "widthNative": 2.7,
+      "frontSlant": 1.62,
+      "rearSlant": 0.12,
+      "clearanceNative": 0.085,
+      "thicknessNative": 0.04,
+      "pathWave": {
+        "amplitudeNative": 0.11,
+        "turns": 2.0,
+        "phase": 1.1
+      },
+      "softEdge": {
+        "widthNative": 0.12,
+        "contactClearanceNative": 0.076,
+        "rimThicknessNative": 0.02
+      }
+    },
+    {
+      "name": "Pelvic linen upper strip",
+      "centerZ": 82.28,
+      "widthNative": 2.05,
+      "frontSlant": 1.25,
+      "rearSlant": -0.18,
+      "clearanceNative": 0.14,
+      "thicknessNative": 0.04,
+      "pathWave": {
+        "amplitudeNative": 0.07,
+        "turns": 2.0,
+        "phase": 2.0
+      },
+      "softEdge": {
+        "widthNative": 0.12,
+        "contactClearanceNative": 0.131,
+        "rimThicknessNative": 0.02
+      }
+    }
+  ],
+  "stripClipSnapNative": 0.0003,
+  "shortOuterWrap": {
+    "thetaSegments": 64,
+    "verticalSegments": 20,
+    "topZ": 79.35,
+    "hemSideRise": 1.25,
+    "topClearance": 0.58,
+    "hemClearance": 0.48,
+    "thicknessNative": 0.035,
+    "foldAmplitude": 0.035,
+    "foldTurns": 3.0,
+    "foldSlant": 1.2,
+    "panels": [
+      {
+        "name": "Short outer wrap front",
+        "thetaStart": -1.76,
+        "thetaEnd": 1.76,
+        "hemCenterZ": 70.4,
+        "topSlant": 0.65,
+        "layerOffset": 0.04
+      },
+      {
+        "name": "Short outer wrap back",
+        "thetaStart": 1.38,
+        "thetaEnd": 4.903185307179586,
+        "hemCenterZ": 69.95,
+        "topSlant": 0.15,
+        "layerOffset": 0.0
+      }
+    ]
+  },
+  "nativeAdditionalShapes": {
+    "Tri Groin 1 Requiem Short Front": [
+      "Short outer wrap front"
+    ],
+    "Tri Groin 1 Requiem Short Back": [
+      "Short outer wrap back"
+    ]
+  }
+}

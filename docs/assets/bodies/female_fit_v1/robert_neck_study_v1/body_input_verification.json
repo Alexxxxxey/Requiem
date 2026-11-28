@@ -1,0 +1,103 @@
+{
+  "status": "PASS approved neck-only BODY derivative",
+  "kind": "neck-shortening-v1",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "baselineBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "approvedParts": [
+    "Tri Neck",
+    "Tri Chest 0"
+  ],
+  "approvedROI": {
+    "z": [
+      115.0,
+      122.67
+    ],
+    "maxAbsX": 5.5,
+    "y": [
+      -3.94,
+      6.07
+    ]
+  },
+  "changedVerticesByPart": {
+    "Tri Chest 1": 0,
+    "Tri Groin 1": 0,
+    "Tri Left hand": 0,
+    "Tri Left Wrist": 0,
+    "Tri Left Forearm": 0,
+    "Tri Left Upper Arm": 0,
+    "Tri Right Hand": 0,
+    "Tri Right Wrist": 0,
+    "Tri Right Forearm": 0,
+    "Tri Right Upper Arm": 0,
+    "Tri Neck": 294,
+    "Tri Chest 0": 294,
+    "Tri Groin 0": 0,
+    "Tri Right Upper Leg": 0,
+    "Tri Right Knee": 0,
+    "Tri Right Ankle": 0,
+    "Tri Right Foot": 0
+  },
+  "changedNormalsByPart": {
+    "Tri Chest 1": 0,
+    "Tri Groin 1": 0,
+    "Tri Left hand": 0,
+    "Tri Left Wrist": 0,
+    "Tri Left Forearm": 0,
+    "Tri Left Upper Arm": 0,
+    "Tri Right Hand": 0,
+    "Tri Right Wrist": 0,
+    "Tri Right Forearm": 0,
+    "Tri Right Upper Arm": 0,
+    "Tri Neck": 294,
+    "Tri Chest 0": 294,
+    "Tri Groin 0": 0,
+    "Tri Right Upper Leg": 0,
+    "Tri Right Knee": 0,
+    "Tri Right Ankle": 0,
+    "Tri Right Foot": 0
+  },
+  "maximumDownwardNative": 1.5,
+  "maximumNormalChangeDegrees": 3.3508155081095214,
+  "unchangedTopologyUVFullWeightsBonesBindsSourceVerticesAndOtherMeshFields": true,
+  "axialCompression": {
+    "distinctBaselineZLevels": 1012,
+    "minimumObservedAxialRatio": 0.6274857742005381,
+    "maximumObservedAxialExpansion": 0.0,
+    "method": "Actual shared Z\u2192Z-prime data, equal-source-Z consistency, strictly ordered levels and nonincreasing translation; no shaping-function evaluation"
+  },
+  "meshGeometry": {
+    "affectedTriangles": 1052,
+    "minimumTriangleOrientationCosine": 0.9921474880678606,
+    "minimumTriangleAreaRatio": 0.6307128360291469,
+    "verticalEdges": 1084,
+    "minimumVerticalEdgeZRatio": 0.6292701931581847
+  },
+  "attachment": {
+    "sourceRimVertices": 37,
+    "maximumRigidTranslationErrorNative": 0.0
+  },
+  "existingSeams": {
+    "existingSeamPairs": 428,
+    "exactlyCoincidentPairs": 396,
+    "maximumNearSeamGapIncreaseNative": 0.0,
+    "maximumExactWeldDisplacementDifferenceNative": 0.0,
+    "scope": "Preservation of actual baseline coincident/near-coincident segmented BODY points, not a new weld or watertightness claim"
+  },
+  "headTranslationNative": [
+    0.0,
+    0.0,
+    -1.5
+  ],
+  "referenceScene": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+  "referenceSceneSha256": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+  "referenceProfile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json",
+  "referenceProfileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+  "protectedInputPaths": [
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json"
+  ],
+  "scope": "Pinned6158 delta, bounded actual discrete compression/face-orientation/seam witnesses; not all-volume injectivity, all-motion collision, native or artistic acceptance",
+  "checkerSha256": "25871c449e092c14055c5ac7c2d5e089991c5cf0ddc27fdfdcb4ed5f27f403cb",
+  "inputProfileSha256": "647ac5c24e6f3fb4f3055d77754d97c94b0592ecb61d9a87e4f1a2cf031227b5"
+}

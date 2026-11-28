@@ -1,0 +1,212 @@
+{
+  "status": "IMPLEMENTED bounded neck-only authoring derivative; independent review pending",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "profileSha256": "277238c98f082f9ac0aadb47b467b07d5476928c9c5ee8f3a361781ef903e9f5",
+  "parentBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "sourceUnchanged": true,
+  "bodyAsset": {
+    "id": "requiem_robert_neck_study_v1",
+    "selectedBuild": "Minimal Robert frame with a separately authorized bounded neck shortening",
+    "derivativeOf": "Robert's Bodies 0.3 female / Moranar adaptation",
+    "profileSha256": "49837cf79c8e8ecd2940206dbb1e7e47fe5a6006bdeac9af1bce15821bd167b7",
+    "unchanged": [
+      "topology",
+      "UV",
+      "skin weights",
+      "bone hierarchy",
+      "bind transforms",
+      "X/Y coordinates",
+      "source normals outside neck support",
+      "all mesh provenance/nativeLayout",
+      "source underwear cut"
+    ],
+    "movedVerticesByPart": {
+      "Tri Chest 1": 0,
+      "Tri Groin 1": 0,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 0,
+      "Tri Left Upper Arm": 0,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 0,
+      "Tri Right Upper Arm": 0,
+      "Tri Neck": 292,
+      "Tri Chest 0": 292,
+      "Tri Groin 0": 0,
+      "Tri Right Upper Leg": 0,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "maxDisplacementNativeUnits": 1.5,
+    "minimumFieldJacobianDeterminant": 0.62748467972533,
+    "surfaceNormals": {
+      "status": "BYPASSED neck-only study; inverse-Jacobian normals only"
+    },
+    "gameplayStatus": "UNTESTED",
+    "nativeScale": "unchanged",
+    "preview": {
+      "clothClearance": 0.45,
+      "legAdductionDegrees": 6.0,
+      "skinRGBA": [
+        160,
+        150,
+        160,
+        255
+      ],
+      "clothRGBA": [
+        50,
+        50,
+        55,
+        255
+      ]
+    },
+    "neckOnly": true,
+    "neckDerivative": {
+      "kind": "neck-shortening-v1",
+      "baseBodyJson": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+      "baseBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+      "approvedParts": [
+        "Tri Neck",
+        "Tri Chest 0"
+      ],
+      "roi": {
+        "z": [
+          115.0,
+          122.67
+        ],
+        "maxAbsX": 5.5,
+        "y": [
+          -3.94,
+          6.07
+        ]
+      },
+      "maximumDownwardNative": 1.5,
+      "headTranslationNative": [
+        0,
+        0,
+        -1.5
+      ],
+      "referenceScene": "docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+      "referenceSceneSha256": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+      "referenceProfile": "tools/body_assets/dark_seducer_frame_fit_v4.json",
+      "referenceProfileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682"
+    },
+    "parentBodyAsset": {
+      "id": "requiem_robert_frame_study_v1",
+      "selectedBuild": "Raw Robert baseline with a small frame-width trial",
+      "derivativeOf": "Robert's Bodies 0.3 female / Moranar adaptation",
+      "profileSha256": "8243977f84bccec1fc1158ceff5c4ff7d268ffd048066400862fba925194781f",
+      "unchanged": [
+        "topology",
+        "UV",
+        "skin weights",
+        "bone hierarchy",
+        "bind transforms",
+        "Y/Z coordinates",
+        "source normals where X is unchanged",
+        "source underwear cut"
+      ],
+      "movedVerticesByPart": {
+        "Tri Chest 1": 290,
+        "Tri Groin 1": 166,
+        "Tri Left hand": 0,
+        "Tri Left Wrist": 0,
+        "Tri Left Forearm": 159,
+        "Tri Left Upper Arm": 550,
+        "Tri Right Hand": 0,
+        "Tri Right Wrist": 0,
+        "Tri Right Forearm": 159,
+        "Tri Right Upper Arm": 550,
+        "Tri Neck": 0,
+        "Tri Chest 0": 770,
+        "Tri Groin 0": 316,
+        "Tri Right Upper Leg": 398,
+        "Tri Right Knee": 0,
+        "Tri Right Ankle": 0,
+        "Tri Right Foot": 0
+      },
+      "maxDisplacementNativeUnits": 0.8450808906555167,
+      "minimumFieldJacobianDeterminant": 0.8956522095330968,
+      "surfaceNormals": {
+        "status": "BYPASSED frame-only trial; inverse-Jacobian normals only"
+      },
+      "gameplayStatus": "UNTESTED",
+      "nativeScale": "unchanged",
+      "preview": {
+        "clothClearance": 0.45,
+        "legAdductionDegrees": 6.0,
+        "skinRGBA": [
+          160,
+          150,
+          160,
+          255
+        ],
+        "clothRGBA": [
+          50,
+          50,
+          55,
+          255
+        ]
+      },
+      "frameOnly": true,
+      "comparison": {
+        "skinBaseColorLinear": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "underwearBaseColorLinear": [
+          0.055,
+          0.055,
+          0.055
+        ],
+        "poseCameras": {
+          "t": {
+            "targetNative": [
+              0,
+              1,
+              70
+            ],
+            "orthographicScaleNative": 160
+          },
+          "a": {
+            "targetNative": [
+              0,
+              1,
+              70
+            ],
+            "orthographicScaleNative": 160
+          },
+          "raised": {
+            "targetNative": [
+              0,
+              1,
+              70
+            ],
+            "orthographicScaleNative": 200
+          },
+          "stride": {
+            "targetNative": [
+              0,
+              1,
+              70
+            ],
+            "orthographicScaleNative": 160
+          },
+          "sit": {
+            "targetNative": [
+              0,
+              1,
+              70
+            ],
+            "orthographicScaleNative": 160
+          }
+        }
+      }
+    }
+  },
+  "nativeDelivery": "NOT IMPLEMENTED",
+  "installedGameModified": false
+}

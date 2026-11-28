@@ -1,0 +1,1863 @@
+{
+  "scope": "Exact native side-facet winding/shading/visibility diagnostics; no waivers. Exact rejected c971 candidate model, all8reported outside-region pose failures, one-ring actor-skin coverage plus4targeted sideviews. Strict triangle-edge intersection audit excludes coplanar pairs and topological neighbors; no global contact or final shading acceptance.",
+  "modelSha256": "c971d4d1c865c46c1e315ad7b2451d74731439076972ab67d772e14707362a35",
+  "bankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "garmentsSha256": "13f71da5fa50026c8d32e05959d2b056539994965bc9aa9812be70b43cf5ac8b",
+  "exactCoincidentPosedPairs": true,
+  "poses": [
+    {
+      "group": "requiembedsouth",
+      "phase": "entry_fold_probe",
+      "nativeTime": 2.4,
+      "facets": [
+        {
+          "ownFace": 2255,
+          "sourceFace": 413,
+          "sourceRestTriangle": [
+            [
+              11.656363487243652,
+              2.605623960494995,
+              77.03988647460938
+            ],
+            [
+              11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ],
+            [
+              11.633659362792969,
+              1.0548311471939087,
+              77.68669891357422
+            ]
+          ],
+          "parentPosedArea": 0.020477230122437694,
+          "sourceChildPosedArea": 0.0012798268826524045,
+          "clothChildPosedArea": 0.0043632099918709455,
+          "sourceRelativeNormalCosine": -0.062133327611830144,
+          "shaderGeometricNormalCosine": 0.49511721894476113,
+          "adjacentFaces": [
+            {
+              "ownFace": 2008,
+              "sourceFace": 358,
+              "normalCosine": 0.8915137316382178
+            },
+            {
+              "ownFace": 2254,
+              "sourceFace": 413,
+              "normalCosine": 0.9762605755572799
+            },
+            {
+              "ownFace": 2256,
+              "sourceFace": 413,
+              "normalCosine": 0.9951583643596629
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            327,
+            358,
+            359,
+            360,
+            361,
+            412,
+            413,
+            414,
+            423,
+            424
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        },
+        {
+          "ownFace": 2256,
+          "sourceFace": 413,
+          "sourceRestTriangle": [
+            [
+              11.656363487243652,
+              2.605623960494995,
+              77.03988647460938
+            ],
+            [
+              11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ],
+            [
+              11.633659362792969,
+              1.0548311471939087,
+              77.68669891357422
+            ]
+          ],
+          "parentPosedArea": 0.020477230122437694,
+          "sourceChildPosedArea": 0.0012798268826524088,
+          "clothChildPosedArea": 0.004384758817089395,
+          "sourceRelativeNormalCosine": -0.09180407422166925,
+          "shaderGeometricNormalCosine": 0.5435568372034811,
+          "adjacentFaces": [
+            {
+              "ownFace": 2010,
+              "sourceFace": 358,
+              "normalCosine": 0.8831423259767159
+            },
+            {
+              "ownFace": 2255,
+              "sourceFace": 413,
+              "normalCosine": 0.9951583643596629
+            },
+            {
+              "ownFace": 2260,
+              "sourceFace": 414,
+              "normalCosine": 0.5980980431210621
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            327,
+            358,
+            359,
+            360,
+            361,
+            412,
+            413,
+            414,
+            423,
+            424
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "requiembedsouth",
+      "phase": "entry_70pct",
+      "nativeTime": 4.480000066757202,
+      "facets": [
+        {
+          "ownFace": 4563,
+          "sourceFace": 844,
+          "sourceRestTriangle": [
+            [
+              -11.656365394592285,
+              2.605623960494995,
+              77.03987884521484
+            ],
+            [
+              -11.633660316467285,
+              1.0548311471939087,
+              77.68669891357422
+            ],
+            [
+              -11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ]
+          ],
+          "parentPosedArea": 0.08973483111398446,
+          "sourceChildPosedArea": 0.0224337077784959,
+          "clothChildPosedArea": 0.01853271606650379,
+          "sourceRelativeNormalCosine": -0.20510424882576747,
+          "shaderGeometricNormalCosine": -0.727850457067356,
+          "adjacentFaces": [
+            {
+              "ownFace": 4562,
+              "sourceFace": 843,
+              "normalCosine": -0.9170240244299195
+            },
+            {
+              "ownFace": 4564,
+              "sourceFace": 844,
+              "normalCosine": 0.665597276216023
+            },
+            {
+              "ownFace": 4575,
+              "sourceFace": 845,
+              "normalCosine": 0.965085248984798
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            758,
+            789,
+            790,
+            791,
+            792,
+            843,
+            844,
+            845,
+            854,
+            855
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 0,
+          "oneRingNormalActorOccludedMisses": 0,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 0,
+              "frontWindingFacesView": false,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              },
+              "firstActorOccluders": [
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.008147285937787019
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.004888371562671144
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.004888371562671082
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.014665114688016375
+                }
+              ]
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 0,
+              "frontWindingFacesView": false,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 36,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              },
+              "firstActorOccluders": [
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.01545369106558904
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.009272214639351397
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.009272214639351283
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.02781664391805978
+                }
+              ]
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 0,
+              "frontWindingFacesView": false,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 24,
+                "clothCoveredFrontSamples": 24,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              },
+              "firstActorOccluders": [
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.006923879975538218
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.004154327985322023
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.004154327985321972
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.012462983955968572
+                }
+              ]
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 0,
+              "frontWindingFacesView": false,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              },
+              "firstActorOccluders": [
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.00929581010459408
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.005577486062755229
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.00557748606275516
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.01673245818826905
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "phase": "entry_fold_probe",
+      "nativeTime": 44.4,
+      "facets": [
+        {
+          "ownFace": 2255,
+          "sourceFace": 413,
+          "sourceRestTriangle": [
+            [
+              11.656363487243652,
+              2.605623960494995,
+              77.03988647460938
+            ],
+            [
+              11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ],
+            [
+              11.633659362792969,
+              1.0548311471939087,
+              77.68669891357422
+            ]
+          ],
+          "parentPosedArea": 0.0204766830685599,
+          "sourceChildPosedArea": 0.0012797926917849957,
+          "clothChildPosedArea": 0.004363195605508932,
+          "sourceRelativeNormalCosine": -0.06214740856795007,
+          "shaderGeometricNormalCosine": 0.4951247909698817,
+          "adjacentFaces": [
+            {
+              "ownFace": 2008,
+              "sourceFace": 358,
+              "normalCosine": 0.891515886191355
+            },
+            {
+              "ownFace": 2254,
+              "sourceFace": 413,
+              "normalCosine": 0.9762608825647443
+            },
+            {
+              "ownFace": 2256,
+              "sourceFace": 413,
+              "normalCosine": 0.9951582819636771
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            327,
+            358,
+            359,
+            360,
+            361,
+            412,
+            413,
+            414,
+            423,
+            424
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        },
+        {
+          "ownFace": 2256,
+          "sourceFace": 413,
+          "sourceRestTriangle": [
+            [
+              11.656363487243652,
+              2.605623960494995,
+              77.03988647460938
+            ],
+            [
+              11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ],
+            [
+              11.633659362792969,
+              1.0548311471939087,
+              77.68669891357422
+            ]
+          ],
+          "parentPosedArea": 0.0204766830685599,
+          "sourceChildPosedArea": 0.0012797926917850067,
+          "clothChildPosedArea": 0.004384753842768096,
+          "sourceRelativeNormalCosine": -0.09182043680834581,
+          "shaderGeometricNormalCosine": 0.5435659894944621,
+          "adjacentFaces": [
+            {
+              "ownFace": 2010,
+              "sourceFace": 358,
+              "normalCosine": 0.8831456002788636
+            },
+            {
+              "ownFace": 2255,
+              "sourceFace": 413,
+              "normalCosine": 0.9951582819636771
+            },
+            {
+              "ownFace": 2260,
+              "sourceFace": 414,
+              "normalCosine": 0.5981064294715366
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            327,
+            358,
+            359,
+            360,
+            361,
+            412,
+            413,
+            414,
+            423,
+            424
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "requiembedsouthsleep2",
+      "phase": "rise_mid",
+      "nativeTime": 50.89999961853027,
+      "facets": [
+        {
+          "ownFace": 2255,
+          "sourceFace": 413,
+          "sourceRestTriangle": [
+            [
+              11.656363487243652,
+              2.605623960494995,
+              77.03988647460938
+            ],
+            [
+              11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ],
+            [
+              11.633659362792969,
+              1.0548311471939087,
+              77.68669891357422
+            ]
+          ],
+          "parentPosedArea": 0.02047767817779439,
+          "sourceChildPosedArea": 0.0012798548861121565,
+          "clothChildPosedArea": 0.0043632352898301365,
+          "sourceRelativeNormalCosine": -0.0621161217554744,
+          "shaderGeometricNormalCosine": 0.4951093861071827,
+          "adjacentFaces": [
+            {
+              "ownFace": 2008,
+              "sourceFace": 358,
+              "normalCosine": 0.8915108933674369
+            },
+            {
+              "ownFace": 2254,
+              "sourceFace": 413,
+              "normalCosine": 0.9762605142656844
+            },
+            {
+              "ownFace": 2256,
+              "sourceFace": 413,
+              "normalCosine": 0.9951584984657814
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            327,
+            358,
+            359,
+            360,
+            361,
+            412,
+            413,
+            414,
+            423,
+            424
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        },
+        {
+          "ownFace": 2256,
+          "sourceFace": 413,
+          "sourceRestTriangle": [
+            [
+              11.656363487243652,
+              2.605623960494995,
+              77.03988647460938
+            ],
+            [
+              11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ],
+            [
+              11.633659362792969,
+              1.0548311471939087,
+              77.68669891357422
+            ]
+          ],
+          "parentPosedArea": 0.02047767817779439,
+          "sourceChildPosedArea": 0.0012798548861121665,
+          "clothChildPosedArea": 0.004384773800994211,
+          "sourceRelativeNormalCosine": -0.09178440130434222,
+          "shaderGeometricNormalCosine": 0.5435470307984488,
+          "adjacentFaces": [
+            {
+              "ownFace": 2010,
+              "sourceFace": 358,
+              "normalCosine": 0.8831385383492883
+            },
+            {
+              "ownFace": 2255,
+              "sourceFace": 413,
+              "normalCosine": 0.9951584984657814
+            },
+            {
+              "ownFace": 2260,
+              "sourceFace": 414,
+              "normalCosine": 0.5980892129820286
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            327,
+            358,
+            359,
+            360,
+            361,
+            412,
+            413,
+            414,
+            423,
+            424
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "requiembednorth",
+      "phase": "entry_fold_probe",
+      "nativeTime": 86.4,
+      "facets": [
+        {
+          "ownFace": 4570,
+          "sourceFace": 844,
+          "sourceRestTriangle": [
+            [
+              -11.656365394592285,
+              2.605623960494995,
+              77.03987884521484
+            ],
+            [
+              -11.633660316467285,
+              1.0548311471939087,
+              77.68669891357422
+            ],
+            [
+              -11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ]
+          ],
+          "parentPosedArea": 0.020474509702039078,
+          "sourceChildPosedArea": 0.0012796568563774344,
+          "clothChildPosedArea": 0.004362769960099843,
+          "sourceRelativeNormalCosine": -0.06198689547609324,
+          "shaderGeometricNormalCosine": 0.4950510201810739,
+          "adjacentFaces": [
+            {
+              "ownFace": 4319,
+              "sourceFace": 789,
+              "normalCosine": 0.8914678386832772
+            },
+            {
+              "ownFace": 4569,
+              "sourceFace": 844,
+              "normalCosine": 0.9762816945189686
+            },
+            {
+              "ownFace": 4571,
+              "sourceFace": 844,
+              "normalCosine": 0.9951566379831995
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            758,
+            789,
+            790,
+            791,
+            792,
+            843,
+            844,
+            845,
+            854,
+            855
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        },
+        {
+          "ownFace": 4571,
+          "sourceFace": 844,
+          "sourceRestTriangle": [
+            [
+              -11.656365394592285,
+              2.605623960494995,
+              77.03987884521484
+            ],
+            [
+              -11.633660316467285,
+              1.0548311471939087,
+              77.68669891357422
+            ],
+            [
+              -11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ]
+          ],
+          "parentPosedArea": 0.020474509702039078,
+          "sourceChildPosedArea": 0.0012796568563774348,
+          "clothChildPosedArea": 0.004384326648998714,
+          "sourceRelativeNormalCosine": -0.09166531904789928,
+          "shaderGeometricNormalCosine": 0.5435042678757367,
+          "adjacentFaces": [
+            {
+              "ownFace": 4320,
+              "sourceFace": 789,
+              "normalCosine": 0.8830990655070992
+            },
+            {
+              "ownFace": 4570,
+              "sourceFace": 844,
+              "normalCosine": 0.9951566379831995
+            },
+            {
+              "ownFace": 4572,
+              "sourceFace": 845,
+              "normalCosine": 0.5980292444629873
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            758,
+            789,
+            790,
+            791,
+            792,
+            843,
+            844,
+            845,
+            854,
+            855
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "requiembednorth",
+      "phase": "entry_70pct",
+      "nativeTime": 88.48000106811523,
+      "facets": [
+        {
+          "ownFace": 2248,
+          "sourceFace": 413,
+          "sourceRestTriangle": [
+            [
+              11.656363487243652,
+              2.605623960494995,
+              77.03988647460938
+            ],
+            [
+              11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ],
+            [
+              11.633659362792969,
+              1.0548311471939087,
+              77.68669891357422
+            ]
+          ],
+          "parentPosedArea": 0.0897351445544298,
+          "sourceChildPosedArea": 0.022433786138607092,
+          "clothChildPosedArea": 0.01853329586447831,
+          "sourceRelativeNormalCosine": -0.2050560115332144,
+          "shaderGeometricNormalCosine": -0.7278782349536725,
+          "adjacentFaces": [
+            {
+              "ownFace": 2247,
+              "sourceFace": 412,
+              "normalCosine": -0.91703886369809
+            },
+            {
+              "ownFace": 2249,
+              "sourceFace": 413,
+              "normalCosine": 0.665609846997277
+            },
+            {
+              "ownFace": 2257,
+              "sourceFace": 414,
+              "normalCosine": 0.9650937490322911
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            327,
+            358,
+            359,
+            360,
+            361,
+            412,
+            413,
+            414,
+            423,
+            424
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 0,
+          "oneRingNormalActorOccludedMisses": 0,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 0,
+              "frontWindingFacesView": false,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              },
+              "firstActorOccluders": [
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.008146794714950268
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.004888076828970136
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.00488807682897209
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.014664230486910288
+                }
+              ]
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 0,
+              "frontWindingFacesView": false,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 36,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              },
+              "firstActorOccluders": [
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.015452786856523092
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.009271672113913809
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.009271672113917512
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.027815016341741192
+                }
+              ]
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 0,
+              "frontWindingFacesView": false,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 24,
+                "clothCoveredFrontSamples": 24,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              },
+              "firstActorOccluders": [
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.00692344669866014
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.004154068019196063
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.004154068019197723
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.012462204057588085
+                }
+              ]
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 0,
+              "frontWindingFacesView": false,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              },
+              "firstActorOccluders": [
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.009295274167515837
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.005577164500509474
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.005577164500511702
+                },
+                {
+                  "part": "Tri Groin 1",
+                  "distance": 0.016731493501528284
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "phase": "entry_fold_probe",
+      "nativeTime": 128.4,
+      "facets": [
+        {
+          "ownFace": 4570,
+          "sourceFace": 844,
+          "sourceRestTriangle": [
+            [
+              -11.656365394592285,
+              2.605623960494995,
+              77.03987884521484
+            ],
+            [
+              -11.633660316467285,
+              1.0548311471939087,
+              77.68669891357422
+            ],
+            [
+              -11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ]
+          ],
+          "parentPosedArea": 0.02047641008719341,
+          "sourceChildPosedArea": 0.0012797756304496022,
+          "clothChildPosedArea": 0.004362863174970648,
+          "sourceRelativeNormalCosine": -0.06191981574564716,
+          "shaderGeometricNormalCosine": 0.4950194886818114,
+          "adjacentFaces": [
+            {
+              "ownFace": 4319,
+              "sourceFace": 789,
+              "normalCosine": 0.89145691320881
+            },
+            {
+              "ownFace": 4569,
+              "sourceFace": 844,
+              "normalCosine": 0.9762812378318834
+            },
+            {
+              "ownFace": 4571,
+              "sourceFace": 844,
+              "normalCosine": 0.9951571375194044
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            758,
+            789,
+            790,
+            791,
+            792,
+            843,
+            844,
+            845,
+            854,
+            855
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        },
+        {
+          "ownFace": 4571,
+          "sourceFace": 844,
+          "sourceRestTriangle": [
+            [
+              -11.656365394592285,
+              2.605623960494995,
+              77.03987884521484
+            ],
+            [
+              -11.633660316467285,
+              1.0548311471939087,
+              77.68669891357422
+            ],
+            [
+              -11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ]
+          ],
+          "parentPosedArea": 0.02047641008719341,
+          "sourceChildPosedArea": 0.0012797756304496024,
+          "clothChildPosedArea": 0.004384378828084208,
+          "sourceRelativeNormalCosine": -0.09158839539612126,
+          "shaderGeometricNormalCosine": 0.5434650708285743,
+          "adjacentFaces": [
+            {
+              "ownFace": 4320,
+              "sourceFace": 789,
+              "normalCosine": 0.8830841447209523
+            },
+            {
+              "ownFace": 4570,
+              "sourceFace": 844,
+              "normalCosine": 0.9951571375194044
+            },
+            {
+              "ownFace": 4572,
+              "sourceFace": 845,
+              "normalCosine": 0.5979938241980347
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            758,
+            789,
+            790,
+            791,
+            792,
+            843,
+            844,
+            845,
+            854,
+            855
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "requiembednorthsleep2",
+      "phase": "rise_mid",
+      "nativeTime": 134.9000015258789,
+      "facets": [
+        {
+          "ownFace": 4570,
+          "sourceFace": 844,
+          "sourceRestTriangle": [
+            [
+              -11.656365394592285,
+              2.605623960494995,
+              77.03987884521484
+            ],
+            [
+              -11.633660316467285,
+              1.0548311471939087,
+              77.68669891357422
+            ],
+            [
+              -11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ]
+          ],
+          "parentPosedArea": 0.020472176042549292,
+          "sourceChildPosedArea": 0.0012795110026592922,
+          "clothChildPosedArea": 0.004362708596298661,
+          "sourceRelativeNormalCosine": -0.06204697086860363,
+          "shaderGeometricNormalCosine": 0.4950833289952602,
+          "adjacentFaces": [
+            {
+              "ownFace": 4319,
+              "sourceFace": 789,
+              "normalCosine": 0.8914770341866882
+            },
+            {
+              "ownFace": 4569,
+              "sourceFace": 844,
+              "normalCosine": 0.9762830028917027
+            },
+            {
+              "ownFace": 4571,
+              "sourceFace": 844,
+              "normalCosine": 0.9951562863447574
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            758,
+            789,
+            790,
+            791,
+            792,
+            843,
+            844,
+            845,
+            854,
+            855
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        },
+        {
+          "ownFace": 4571,
+          "sourceFace": 844,
+          "sourceRestTriangle": [
+            [
+              -11.656365394592285,
+              2.605623960494995,
+              77.03987884521484
+            ],
+            [
+              -11.633660316467285,
+              1.0548311471939087,
+              77.68669891357422
+            ],
+            [
+              -11.557929039001465,
+              2.5561892986297607,
+              77.51870727539062
+            ]
+          ],
+          "parentPosedArea": 0.020472176042549292,
+          "sourceChildPosedArea": 0.0012795110026592763,
+          "clothChildPosedArea": 0.0043843054436831065,
+          "sourceRelativeNormalCosine": -0.09173513018062046,
+          "shaderGeometricNormalCosine": 0.5435433193608774,
+          "adjacentFaces": [
+            {
+              "ownFace": 4320,
+              "sourceFace": 789,
+              "normalCosine": 0.8831130397012519
+            },
+            {
+              "ownFace": 4570,
+              "sourceFace": 844,
+              "normalCosine": 0.9951562863447574
+            },
+            {
+              "ownFace": 4572,
+              "sourceFace": 845,
+              "normalCosine": 0.598065028835556
+            }
+          ],
+          "strictNonAdjacentClothIntersections": [],
+          "oneRingSourceFaces": [
+            758,
+            789,
+            790,
+            791,
+            792,
+            843,
+            844,
+            845,
+            854,
+            855
+          ],
+          "oneRingNormalSamples": 10,
+          "oneRingNormalVisibleMisses": 0,
+          "oneRingNormalRawClothMisses": 2,
+          "oneRingNormalActorOccludedMisses": 2,
+          "views": {
+            "side": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_front": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_back": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 32,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 0,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            },
+            "side_under": {
+              "clothSamples": 4,
+              "clothVisibleSamples": 4,
+              "frontWindingFacesView": true,
+              "localSourceRegionCoverage": {
+                "sourceSamples": 40,
+                "frontFacingSourceSamples": 36,
+                "clothCoveredFrontSamples": 32,
+                "otherActorOccludedClothMisses": 4,
+                "visibleUncoveredSamples": 0,
+                "visibleUncoveredSourceFaces": [],
+                "misses": []
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "candidateStatus": "HISTORICAL REJECTED or SUPERSEDED candidate; retained for failure/negative-control evidence, not accepted final V5",
+  "acceptedFinalCandidate": false
+}

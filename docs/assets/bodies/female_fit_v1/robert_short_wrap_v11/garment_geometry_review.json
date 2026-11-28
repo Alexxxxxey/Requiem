@@ -1,0 +1,121 @@
+{
+  "status": "PASS bounded geometry, UV, declared surface construction and source-transfer checks",
+  "scope": "Own emitted garment geometry only; no assertion of pose clearance, native animation/contact or final visual acceptance",
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "meshes": [
+    {
+      "mesh": "Chest linen continuous wrap",
+      "vertices": 15730,
+      "faces": 29184,
+      "minimumTriangleDoubleArea": 0.010999253014318306,
+      "minimumUVDoubleArea": 1.2276390077621438e-06,
+      "positiveShellVolume": 13.063540361968686,
+      "geometricBoundaryEdges": 0,
+      "maximumSourceBarycentricPointError": 1.467511591522657e-14,
+      "maximumRawTransferredWeightError": 0.0,
+      "maximumFinalWeightTotalError": 4.440892098500626e-16
+    },
+    {
+      "mesh": "Chest linen lower overlap",
+      "vertices": 3604,
+      "faces": 5120,
+      "minimumTriangleDoubleArea": 0.007259429101295318,
+      "minimumUVDoubleArea": 3.722944420288103e-05,
+      "positiveShellVolume": 1.7970666124897434,
+      "geometricBoundaryEdges": 0,
+      "maximumSourceBarycentricPointError": 1.443119118362539e-14,
+      "maximumRawTransferredWeightError": 0.0,
+      "maximumFinalWeightTotalError": 3.3306690738754696e-16
+    },
+    {
+      "mesh": "Chest linen upper overlap",
+      "vertices": 3604,
+      "faces": 5120,
+      "minimumTriangleDoubleArea": 0.00762207663497333,
+      "minimumUVDoubleArea": 3.909113956373714e-05,
+      "positiveShellVolume": 1.7099704832047753,
+      "geometricBoundaryEdges": 0,
+      "maximumSourceBarycentricPointError": 1.443119118362539e-14,
+      "maximumRawTransferredWeightError": 0.0,
+      "maximumFinalWeightTotalError": 3.3306690738754696e-16
+    },
+    {
+      "mesh": "Pelvic linen full coverage",
+      "vertices": 12856,
+      "faces": 25108,
+      "minimumTriangleDoubleArea": 0.00042261347420764257,
+      "minimumUVDoubleArea": 1.8924794245530574e-06,
+      "surfaceMode": "thin_paired",
+      "pairedFaceCount": 12554,
+      "exactCoincidentBackfaces": true,
+      "zeroThicknessIntentional": true,
+      "logicalOpeningCount": 3,
+      "logicalBoundaryEdges": 288,
+      "signedSurfaceVolume": 4.244308608273665e-12,
+      "maximumSourceBarycentricPointError": 2.847803213660973e-14,
+      "maximumRawTransferredWeightError": 2.220446049250313e-16,
+      "maximumFinalWeightTotalError": 2.220446049250313e-16
+    },
+    {
+      "mesh": "Pelvic linen lower strip",
+      "vertices": 8962,
+      "faces": 10968,
+      "minimumTriangleDoubleArea": 2.287215659323391e-07,
+      "minimumUVDoubleArea": 1.2009165322598157e-09,
+      "positiveShellVolume": 4.884665556493322,
+      "geometricBoundaryEdges": 0,
+      "maximumSourceBarycentricPointError": 1.434896150467636e-14,
+      "maximumRawTransferredWeightError": 0.0,
+      "maximumFinalWeightTotalError": 2.220446049250313e-16
+    },
+    {
+      "mesh": "Pelvic linen middle strip",
+      "vertices": 12578,
+      "faces": 16520,
+      "minimumTriangleDoubleArea": 7.930952989413569e-07,
+      "minimumUVDoubleArea": 3.820364717834384e-09,
+      "positiveShellVolume": 5.86097117217696,
+      "geometricBoundaryEdges": 0,
+      "maximumSourceBarycentricPointError": 1.434896150467636e-14,
+      "maximumRawTransferredWeightError": 0.0,
+      "maximumFinalWeightTotalError": 3.3306690738754696e-16
+    },
+    {
+      "mesh": "Pelvic linen upper strip",
+      "vertices": 10060,
+      "faces": 12756,
+      "minimumTriangleDoubleArea": 3.8927000928747664e-06,
+      "minimumUVDoubleArea": 1.7025102083851472e-08,
+      "positiveShellVolume": 3.2416758482263504,
+      "geometricBoundaryEdges": 0,
+      "maximumSourceBarycentricPointError": 1.434896150467636e-14,
+      "maximumRawTransferredWeightError": 0.0,
+      "maximumFinalWeightTotalError": 2.220446049250313e-16
+    },
+    {
+      "mesh": "Short outer wrap front",
+      "vertices": 3402,
+      "faces": 5456,
+      "minimumTriangleDoubleArea": 0.011807202034579698,
+      "minimumUVDoubleArea": 6.0613700610148846e-05,
+      "positiveShellVolume": 9.259779166142835,
+      "geometricBoundaryEdges": 0,
+      "maximumSourceBarycentricPointError": 1.434896150467636e-14,
+      "maximumRawTransferredWeightError": 0.0,
+      "maximumFinalWeightTotalError": 2.220446049250313e-16
+    },
+    {
+      "mesh": "Short outer wrap back",
+      "vertices": 3402,
+      "faces": 5456,
+      "minimumTriangleDoubleArea": 0.013496408110156758,
+      "minimumUVDoubleArea": 6.926141462726225e-05,
+      "positiveShellVolume": 10.880989674556076,
+      "geometricBoundaryEdges": 0,
+      "maximumSourceBarycentricPointError": 1.434896150467636e-14,
+      "maximumRawTransferredWeightError": 0.0,
+      "maximumFinalWeightTotalError": 2.220446049250313e-16
+    }
+  ],
+  "garmentSha256": "f9841e83509e8d55d91f9e440ed48f17d9ba938e214d85d7ab5f4513dfff1500"
+}

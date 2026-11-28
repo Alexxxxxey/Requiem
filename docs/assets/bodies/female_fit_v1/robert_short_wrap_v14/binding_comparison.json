@@ -1,0 +1,349 @@
+{
+  "status": "PASS",
+  "sourceProfile": "tools/body_assets/robert_short_wrap_v14.json",
+  "sourceProfileSha256": "8c88c04f4161c8f5b4deac0f361a0f72904dfbd05568af478f2d41cc6e180c96",
+  "filesCompared": {
+    "Imperial": {
+      "referenceV13Sha256": "b26947517fc1fa033f0c3669ba161c087ed8c88c9081b6c4af49cbbb3ffbeea5",
+      "candidateV14Sha256": "72e997ecc2ab522696f9551eb83619e4b2d654186282505fb02d6bf227a20bb1"
+    },
+    "Dunmer": {
+      "referenceV13Sha256": "ab8b0f9910230c733da97db330c6a244256ac6e4331ce02479b94a14037aceb6",
+      "candidateV14Sha256": "5e1d4c155dda7cbfaaf6961d636e2e6acdba9a9f647f3fbf1418d90b45b28cb3"
+    }
+  },
+  "sameMetricsForBothFiles": {
+    "method": "Compare the emitted NIF4 record payloads by block index and compare each decoded NiSkinData vector by bone name. A changed point has at least one absolute weight delta greater than 0.000001. Pattern points are the outer grid, counted once per panel. Native vertices also include inner surfaces and duplicated edge-wall vertices.",
+    "geometryAndBind": {
+      "geometryRecordsByteIdentical": 23,
+      "geometryDisplacementNativeMax": 0,
+      "skeletonAndMaterialsByteIdentical": true,
+      "restLbsVertexDisplacementNativeMax": 8.2547e-06,
+      "newBoneRestTimesInverseMaxIdentityError": {
+        "Bip01 Spine": 2.1739e-06
+      },
+      "skeletonBoneCount": 39,
+      "commonBoneInverseBindMatricesByteIdentical": true,
+      "fullRecordCount": 133,
+      "changedRecords": [
+        {
+          "index": 127,
+          "type": "NiSkinInstance"
+        },
+        {
+          "index": 128,
+          "type": "NiSkinData"
+        },
+        {
+          "index": 131,
+          "type": "NiSkinInstance"
+        },
+        {
+          "index": 132,
+          "type": "NiSkinData"
+        }
+      ],
+      "restLbsVertexDisplacementUnits": "native TES3 units, measured after multiplying rest world matrices, individual inverse binds and unnormalized float32 file weights"
+    },
+    "changedPatternPoints": 1631,
+    "totalPatternPoints": 1666,
+    "changedNativeVertices": 4270,
+    "totalNativeVertices": 4356,
+    "maxAbsWeightDelta": 0.94716322,
+    "maxNativeWeightSumError": 4.28e-08,
+    "duplicateWeights": "Inner surfaces and every matching wall duplicate carry the same weights as their source grid points.",
+    "panels": [
+      {
+        "panel": "Tri Groin 1 Requiem Linen Left",
+        "geometrySha256Both": "fc2d108f8a1fb2e5896f15bc430888ba1653957d9938b5bdd1b27683e20542dd",
+        "changedNativeVertices": 2144,
+        "nativeVertices": 2178,
+        "changedPatternPoints": 816,
+        "patternPoints": 833,
+        "maxAbsWeightDelta": 0.56610417,
+        "changedDominantBonePatternPoints": 25,
+        "perBonePatternPoints": {
+          "Bip01 L Calf": {
+            "V13": {
+              "nonzero": 0,
+              "mean": 0.0,
+              "range": [
+                0.0,
+                0.0
+              ]
+            },
+            "V14": {
+              "nonzero": 1,
+              "mean": 0.0,
+              "range": [
+                0.0,
+                1.05e-06
+              ]
+            }
+          },
+          "Bip01 L Thigh": {
+            "V13": {
+              "nonzero": 833,
+              "mean": 0.333186,
+              "range": [
+                0.00011428,
+                0.97923076
+              ]
+            },
+            "V14": {
+              "nonzero": 743,
+              "mean": 0.292634,
+              "range": [
+                0.0,
+                0.86987078
+              ]
+            }
+          },
+          "Bip01 Pelvis": {
+            "V13": {
+              "nonzero": 833,
+              "mean": 0.648175,
+              "range": [
+                0.02069799,
+                0.99484187
+              ]
+            },
+            "V14": {
+              "nonzero": 833,
+              "mean": 0.639993,
+              "range": [
+                0.07652305,
+                1.0
+              ]
+            }
+          },
+          "Bip01 R Thigh": {
+            "V13": {
+              "nonzero": 0,
+              "mean": 0.0,
+              "range": [
+                0.0,
+                0.0
+              ]
+            },
+            "V14": {
+              "nonzero": 3,
+              "mean": 0.000161,
+              "range": [
+                0.0,
+                0.07817235
+              ]
+            }
+          },
+          "Bip01 Spine": {
+            "V13": {
+              "nonzero": 0,
+              "mean": 0.0,
+              "range": [
+                0.0,
+                0.0
+              ]
+            },
+            "V14": {
+              "nonzero": 426,
+              "mean": 0.058287,
+              "range": [
+                0.0,
+                0.56610417
+              ]
+            }
+          },
+          "Bip01 Spine1": {
+            "V13": {
+              "nonzero": 833,
+              "mean": 0.018639,
+              "range": [
+                5.249e-05,
+                0.0899176
+              ]
+            },
+            "V14": {
+              "nonzero": 655,
+              "mean": 0.008924,
+              "range": [
+                0.0,
+                0.06389398
+              ]
+            }
+          }
+        }
+      },
+      {
+        "panel": "Tri Groin 1 Requiem Linen Right",
+        "geometrySha256Both": "9f6dae47eff822b4884db328bd72ad2a59af7200eeb16d3501b9505aabbd0eeb",
+        "changedNativeVertices": 2126,
+        "nativeVertices": 2178,
+        "changedPatternPoints": 815,
+        "patternPoints": 833,
+        "maxAbsWeightDelta": 0.94716322,
+        "changedDominantBonePatternPoints": 180,
+        "perBonePatternPoints": {
+          "Bip01 L Thigh": {
+            "V13": {
+              "nonzero": 0,
+              "mean": 0.0,
+              "range": [
+                0.0,
+                0.0
+              ]
+            },
+            "V14": {
+              "nonzero": 5,
+              "mean": 0.000197,
+              "range": [
+                0.0,
+                0.04526864
+              ]
+            }
+          },
+          "Bip01 Pelvis": {
+            "V13": {
+              "nonzero": 833,
+              "mean": 0.679183,
+              "range": [
+                0.0328989,
+                0.99865574
+              ]
+            },
+            "V14": {
+              "nonzero": 833,
+              "mean": 0.578621,
+              "range": [
+                0.05283677,
+                1.0
+              ]
+            }
+          },
+          "Bip01 R Calf": {
+            "V13": {
+              "nonzero": 0,
+              "mean": 0.0,
+              "range": [
+                0.0,
+                0.0
+              ]
+            },
+            "V14": {
+              "nonzero": 1,
+              "mean": 0.0,
+              "range": [
+                0.0,
+                1.13e-06
+              ]
+            }
+          },
+          "Bip01 R Thigh": {
+            "V13": {
+              "nonzero": 833,
+              "mean": 0.295943,
+              "range": [
+                0.000385,
+                0.96698725
+              ]
+            },
+            "V14": {
+              "nonzero": 671,
+              "mean": 0.212303,
+              "range": [
+                0.0,
+                0.85540301
+              ]
+            }
+          },
+          "Bip01 Spine": {
+            "V13": {
+              "nonzero": 0,
+              "mean": 0.0,
+              "range": [
+                0.0,
+                0.0
+              ]
+            },
+            "V14": {
+              "nonzero": 501,
+              "mean": 0.20137,
+              "range": [
+                0.0,
+                0.94716322
+              ]
+            }
+          },
+          "Bip01 Spine1": {
+            "V13": {
+              "nonzero": 833,
+              "mean": 0.024874,
+              "range": [
+                9.506e-05,
+                0.09899172
+              ]
+            },
+            "V14": {
+              "nonzero": 620,
+              "mean": 0.007509,
+              "range": [
+                0.0,
+                0.06237729
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "stockWeightVerification": {
+    "donorSha256": "c43618a61ce83510a23185d6197a490b60254433decde5974857d6eda996698c",
+    "donorShape": "Tri Groin",
+    "heightOffsetNative": 6.0,
+    "method": "Re-read stock native skin. Align hips and spine to target rest joints. Exhaustively project each target cloth midsurface point onto all stock triangles using a least-squares projection and segment fallback. Infer the coefficient of the projected stock vector in the resulting native weights relative to V13. Each material point contributes once.",
+    "materialPointsCompared": 1666,
+    "directStockMatchesAt1eMinus5": 392,
+    "pointsDistinctBetweenStockAndV13": 1666,
+    "stockFractionInferredQuantiles": {
+      "min": 0.0,
+      "p05": 0.0034214,
+      "median": 0.4467955,
+      "p95": 1.0000006,
+      "max": 1.0000603
+    },
+    "stockFractionInferredMean": 0.4922802,
+    "zones": "Front and back are 90-degree sectors about the bind pelvis in the native horizontal plane. Sides cover both remaining sectors. Hem and waist are the first and last grid rows.",
+    "stockFractionByZone": {
+      "front": {
+        "points": 413,
+        "mean": 0.26569,
+        "median": 0.05249
+      },
+      "sides": {
+        "points": 796,
+        "mean": 0.35299,
+        "median": 0.21593
+      },
+      "back": {
+        "points": 457,
+        "mean": 0.93967,
+        "median": 1.0
+      },
+      "hem": {
+        "points": 98,
+        "mean": 0.34403,
+        "median": 0.22282
+      },
+      "waist": {
+        "points": 98,
+        "mean": 0.63268,
+        "median": 0.70243
+      }
+    },
+    "inferredLinearMixMaxAbsWeightResidual": 3e-07,
+    "rounding": "Solving for a coefficient from serialized float32 weights and positions can return values just above one near identical stock and V13 weights. The sampled profile coefficients are bounded to [0,1].",
+    "identicalPanelGeometryInstanceAndSkinRecordsAcrossRaces": {
+      "V13": 6,
+      "V14": 6
+    }
+  }
+}

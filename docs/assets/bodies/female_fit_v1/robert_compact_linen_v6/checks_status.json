@@ -1,0 +1,52 @@
+{
+  "status": "TESTED bounded offline checks; native OpenMW appearance and user acceptance UNTESTED",
+  "stage": "/private/tmp/requiem-linen-v6-final",
+  "garmentTestsPassed": 11,
+  "otherFocusedTestsPassed": 12,
+  "totalFocusedTestsPassed": 23,
+  "nativeParserFilesPassed": 8,
+  "imFemaleNativeSha256": "f8fc3d8e114fef474e53b2ccd9809cd35cf21ba453094fcf9c4f2bae396fc12c",
+  "garmentsSha256": "908fb6b1e0c3ffcf5e5d02e8484c7a05bdea131fccf2d59eb43c38e59b5dde61",
+  "profileSha256": "06ecaeb97f947aebe23295b5bf46341d5f29610bc74549fd5308addb6a274749",
+  "testFileSha256": "093c61148cee649f322f4a90281e5238b0c4a02f3768caeb1ef225ef9155f6aa",
+  "animationBankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "bedCoverage": {
+    "actualKFPoses": 44,
+    "upperSamplesPerPose": 38,
+    "pelvicInteriorSamplesPerPose": 33,
+    "maxUpperUncovered": 0,
+    "maxPelvicUncovered": 0,
+    "outwardFaces": 12554,
+    "maxCollapsedFaces": 0,
+    "maxFlipsOutsideRearBridge": 0,
+    "insideRearBridgeDisagreementOccurrences": 57
+  },
+  "cameraCoverage": {
+    "frontViews": 12,
+    "rearViews": 24,
+    "sideViews": 18,
+    "historicalPixelWitnesses": 6,
+    "rearVisibleUncovered": 0,
+    "sideVisibleUncovered": 0
+  },
+  "rearEnvelope": {
+    "meanDepthReductionVsV4": 0.9664888863827431,
+    "measuredDepths": [
+      0.057974653668321885,
+      0.053540243738578575,
+      0.04216413735285407
+    ]
+  },
+  "contactDiagnostics": {
+    "certifiedZeroContact": false,
+    "sourceRaysPerPose": 798,
+    "maxNormalRayMisses": 72,
+    "scope": "One earliest child per original source parent; not a global visible-skin or collision claim"
+  },
+  "preservation": "All non-lower native records including15 skin sets and complete upper, rig, all21 DDS,8 FP NIF and BODY addon byte-exact; ten extreme side facets preserve V4 shape/full weights.",
+  "limits": [
+    "Offline static mesh/current-KF samples; full native materials, continuous motion, races/gear and mattress placements UNTESTED.",
+    "Inherited upper-band posterior bed intersections remain unchanged; anterior upper ROI success does not cover those rear views.",
+    "Source-normal agreement within the intentional rear bridge is diagnostic; outside agreement, real area, paired topology and visible coverage remain strict."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "clothingESM": "Morrowind.esm",
+  "esmSha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+  "archive": "Morrowind.bsa",
+  "archiveSha256": "3cbaf80b62aa94fe502567ef20697a732763b3817993f6a93bee18e7c3cb1173",
+  "clothingType": 7,
+  "skirtRecords": 16,
+  "distinctWornMeshes": 13,
+  "directTransfers": [
+    {
+      "wornBy": [
+        "common_skirt_01"
+      ],
+      "bodyPartId": "c_f_skirt_g_common01",
+      "archiveMesh": "meshes\\c\\c_f_skirt_g_common01.nif",
+      "meshSha256": "c43618a61ce83510a23185d6197a490b60254433decde5974857d6eda996698c",
+      "shape": "Tri Groin",
+      "vertices": 229,
+      "triangles": 336,
+      "weightedBones": [
+        "Bip01 L Calf",
+        "Bip01 R Calf",
+        "Bip01 L Thigh",
+        "Bip01 R Thigh",
+        "Bip01 Spine",
+        "Bip01 Pelvis",
+        "Bip01 Spine1"
+      ],
+      "directTrialNativeSHA256": "8bf65d3a80c18ffffbf7eda73ecb35cc53ebe0f15751b86ac6abbb6e78efff91",
+      "walkSkinCrossings": [
+        78,
+        61,
+        64,
+        74,
+        50,
+        32,
+        37,
+        69,
+        109,
+        106,
+        89,
+        70
+      ],
+      "chairSkinCrossings": 341
+    },
+    {
+      "wornBy": [
+        "common_skirt_02"
+      ],
+      "bodyPartId": "c_skirt_common_2",
+      "archiveMesh": "meshes\\c\\c_skirt_common_2.nif",
+      "meshSha256": "01305f747fa8ebf9d14e5ab867c968c0a10b1444c5a642dba861261e22c954c4",
+      "shape": "Tri Groin",
+      "vertices": 384,
+      "triangles": 604,
+      "weightedBones": [
+        "Bip01 R Calf",
+        "Bip01 Pelvis",
+        "Bip01 L Calf",
+        "Bip01 R Thigh",
+        "Bip01 L Thigh",
+        "Bip01 Spine"
+      ],
+      "directTrialNativeSHA256": "01fc2fc68f59e602695248627116385088eb793f14bd3e21208c6e5c323d67ec",
+      "walkSkinCrossings": [
+        99,
+        101,
+        136,
+        156,
+        74,
+        29,
+        54,
+        123,
+        152,
+        160,
+        130,
+        138
+      ],
+      "chairSkinCrossings": 409
+    },
+    {
+      "wornBy": [
+        "common_skirt_04",
+        "imperial skirt_clothing",
+        "therana's skirt"
+      ],
+      "bodyPartId": "imperial skirt",
+      "archiveMesh": "meshes\\a\\a_imperial_skirt.nif",
+      "meshSha256": "561d5ffec4a9ba1d626945a441c0cc5ff9338cc5c967a96974ed0a0a87363d5f",
+      "shape": "Tri Groin",
+      "vertices": 145,
+      "triangles": 220,
+      "weightedBones": [
+        "Bip01 L Thigh",
+        "Bip01 R Thigh",
+        "Bip01 L Calf",
+        "Bip01 R Calf",
+        "Bip01 Spine",
+        "Bip01 Pelvis"
+      ],
+      "directTrialNativeSHA256": "97258806cdc720b4ee388a86603392eb67018923899d24139a24246130ddeb83",
+      "walkSkinCrossings": [
+        194,
+        216,
+        286,
+        294,
+        223,
+        74,
+        116,
+        184,
+        222,
+        239,
+        223,
+        170
+      ],
+      "chairSkinCrossings": 302
+    }
+  ],
+  "method": "Direct transfer from the nearest triangle at the registered anatomical position. Walking counts cover 12 phases; the chair value is the settled loop midpoint. Each crossing count is the number of unique outer wrap facets intersecting the registered skin."
+}

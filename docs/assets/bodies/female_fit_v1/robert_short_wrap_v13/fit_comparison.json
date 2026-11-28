@@ -1,0 +1,112 @@
+{
+  "units": "native model units, neutral bind",
+  "method": "Unsigned shortest distance from each inner lower-half face centroid or inner hem-edge midpoint to actual pelvis, upper-leg and chest skin triangles. Means and medians use face area or hem-edge length. Front and back sectors are each 90 degrees around the pelvis origin. Outer hem width and depth use axis-aligned silhouette extents. Pose intersections are tested separately.",
+  "skinParts": [
+    "Tri Groin 0",
+    "Tri Right Upper Leg",
+    "Tri Chest 0"
+  ],
+  "reference": {
+    "pattern": "requiem_robert_short_wrap_v12",
+    "nifSha256": "e56f66c303d13711c05722d035a158482cab8e2f896a7749639f16c2c0a3bf5e",
+    "lowerHalfInnerClearance": {
+      "all": {
+        "samples": 1536,
+        "mean": 1.6674,
+        "median": 1.548
+      },
+      "front": {
+        "samples": 364,
+        "mean": 2.8712,
+        "median": 2.8502
+      },
+      "sides": {
+        "samples": 766,
+        "mean": 1.5099,
+        "median": 1.5396
+      },
+      "back": {
+        "samples": 406,
+        "mean": 1.0055,
+        "median": 0.9715
+      }
+    },
+    "hemInnerClearance": {
+      "all": {
+        "samples": 96,
+        "mean": 1.8264,
+        "median": 1.6913
+      },
+      "front": {
+        "samples": 22,
+        "mean": 3.2869,
+        "median": 3.3305
+      },
+      "sides": {
+        "samples": 50,
+        "mean": 1.52,
+        "median": 1.659
+      },
+      "back": {
+        "samples": 24,
+        "mean": 1.132,
+        "median": 0.8992
+      }
+    },
+    "lowerHalfOuterFacesCrossingUnderlyingGroinWrap": 0,
+    "outerHemFrontViewWidth": 29.0482,
+    "outerHemSideViewDepth": 18.3762
+  },
+  "candidate": {
+    "pattern": "requiem_robert_short_wrap_v13",
+    "nifSha256": "b26947517fc1fa033f0c3669ba161c087ed8c88c9081b6c4af49cbbb3ffbeea5",
+    "lowerHalfInnerClearance": {
+      "all": {
+        "samples": 1536,
+        "mean": 0.9254,
+        "median": 0.7552
+      },
+      "front": {
+        "samples": 363,
+        "mean": 1.8373,
+        "median": 1.8655
+      },
+      "sides": {
+        "samples": 767,
+        "mean": 0.7169,
+        "median": 0.6989
+      },
+      "back": {
+        "samples": 406,
+        "mean": 0.7048,
+        "median": 0.6519
+      }
+    },
+    "hemInnerClearance": {
+      "all": {
+        "samples": 96,
+        "mean": 0.8867,
+        "median": 0.5644
+      },
+      "front": {
+        "samples": 22,
+        "mean": 1.9929,
+        "median": 2.1641
+      },
+      "sides": {
+        "samples": 50,
+        "mean": 0.5093,
+        "median": 0.5064
+      },
+      "back": {
+        "samples": 24,
+        "mean": 0.9054,
+        "median": 0.8149
+      }
+    },
+    "lowerHalfOuterFacesCrossingUnderlyingGroinWrap": 0,
+    "outerHemFrontViewWidth": 26.8093,
+    "outerHemSideViewDepth": 16.2151
+  },
+  "maxCorrespondingHemHeightChange": 0.0
+}

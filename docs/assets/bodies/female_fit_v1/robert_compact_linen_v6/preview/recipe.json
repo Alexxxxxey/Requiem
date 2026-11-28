@@ -1,0 +1,104 @@
+{
+  "images": [
+    "before_a_front.png",
+    "before_a_back.png",
+    "before_a_rear_oblique.png",
+    "before_a_side.png",
+    "after_a_front.png",
+    "after_a_back.png",
+    "after_a_rear_oblique.png",
+    "after_a_side.png"
+  ],
+  "nativeGameScreenshot": false,
+  "body": "Actual native assemblies; skin unchanged",
+  "poses": "Existing frozen Robert frame recipes",
+  "camera": {
+    "front": [
+      0,
+      300,
+      78
+    ],
+    "back": [
+      0,
+      -300,
+      78
+    ],
+    "rear_oblique": [
+      190,
+      -240,
+      80
+    ],
+    "side": [
+      300,
+      0,
+      78
+    ]
+  },
+  "target": [
+    0,
+    0,
+    78
+  ],
+  "orthoScale": 48,
+  "sourceAndAfterSameLight": true,
+  "pelvisPreview": true,
+  "previewUnchangedParts": [
+    "Tri Chest 1",
+    "Tri Left hand",
+    "Tri Left Wrist",
+    "Tri Left Forearm",
+    "Tri Left Upper Arm",
+    "Tri Right Hand",
+    "Tri Right Wrist",
+    "Tri Right Forearm",
+    "Tri Right Upper Arm",
+    "Tri Neck",
+    "Tri Chest 0",
+    "Tri Groin 0",
+    "Tri Right Upper Leg",
+    "Tri Right Knee",
+    "Tri Right Ankle",
+    "Tri Right Foot"
+  ],
+  "savedScenePose": "a",
+  "savedSceneCurrentOnly": true,
+  "bedPoses": null,
+  "nativeSurfaceRepresentations": [
+    {
+      "assembly": "before",
+      "mesh": "Tri Groin 1",
+      "representation": "Verified native coplanar reverse-face pair rendered as its unchanged front sheet with a two-sided material",
+      "reason": "Avoid Cycles transparent-backface self-occlusion artifacts; OpenGL culls backfaces before depth testing",
+      "nativeVertexCount": 4132,
+      "pairedSurfaceVertexCount": 2066,
+      "nativeFaceCount": 7848,
+      "displayFaceCount": 3924,
+      "positionsExact": true,
+      "uvExact": true,
+      "weightsExact": true,
+      "normalsExactOpposite": true,
+      "nativeFacesSha256": "1e15064e015270c1fbd687bca9e942bd4584b21667e0ba4432abf1b66b32f7e4",
+      "posedNormals": "Unchanged actual native outer normals, existing linear skinning; no geometric or pose-specific normal substitution"
+    },
+    {
+      "assembly": "after",
+      "mesh": "Tri Groin 1",
+      "representation": "Verified native coplanar reverse-face pair rendered as its unchanged front sheet with a two-sided material",
+      "reason": "Avoid Cycles transparent-backface self-occlusion artifacts; OpenGL culls backfaces before depth testing",
+      "nativeVertexCount": 12856,
+      "pairedSurfaceVertexCount": 6428,
+      "nativeFaceCount": 25108,
+      "displayFaceCount": 12554,
+      "positionsExact": true,
+      "uvExact": true,
+      "weightsExact": true,
+      "normalsExactOpposite": true,
+      "nativeFacesSha256": "06a5bfb827a0b6e903874cf29f519ec0455a018c19c0923ba908391af08297d4",
+      "posedNormals": "Unchanged actual native outer normals, existing linear skinning; no geometric or pose-specific normal substitution"
+    }
+  ],
+  "nativeAssemblySha256": {
+    "before": "341f71763878a087f175c97a0c33ff835fecdae1298966d5abbb0dd7d9e384f0",
+    "after": "f8fc3d8e114fef474e53b2ccd9809cd35cf21ba453094fcf9c4f2bae396fc12c"
+  }
+}

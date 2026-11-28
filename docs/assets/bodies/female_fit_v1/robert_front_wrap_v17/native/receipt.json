@@ -1,0 +1,298 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "subject": "Ordinary female Dark Elf NPC in a private floor fixture.",
+  "relativeGameModel": "meshes/Requiem/bodies/robert_frame/de_f.nif",
+  "v16ModelSha256": "fd924009d778f3013b0810da302c71d750f20387b5cb331fa74f2b4fec2138e2",
+  "v17ModelSha256": "ee012a0b42b497659bad044de3beddd54f6e6b74ffe08630c79175b6823126f3",
+  "nativeParserExit": 0,
+  "sourceFramesCheckedPerModel": 10,
+  "nativeFrameSizePx": [
+    1500,
+    1000
+  ],
+  "method": "Paired screenshots at fixed native camera and animation phases. Identical floor fixture and lighting. The held idlehh upper-arm pose opens the view during close-ups. The underlying pelvis and legs remain in ordinary idle. No image retouching. The sheets use the same crop and resampling for each pair.",
+  "artReference": "Marked front and left-front areas from concept_comparison.jpg (1202 x 914). Approximate markup rectangles: front [930,103,1067,251] and left-front [880,394,1006,548]. Both include the outer drape and lower panels down to their opening. The right-front column shows the opposite view.",
+  "closeCameraWorldUnits": {
+    "target": [
+      -65,
+      0,
+      74
+    ],
+    "eyeFront": [
+      -65,
+      49,
+      77
+    ],
+    "eyeLeft": [
+      -90.5,
+      42,
+      77
+    ],
+    "eyeRight": [
+      -39.5,
+      42,
+      77
+    ]
+  },
+  "lighting": "Rear-right key at [6,-38,142] and fill at [-73,111,137]. Fixed NPC center [-65,0,1].",
+  "upperBodyControl": "For each native pair the 99.9th percentile maximum RGB-channel difference within the recorded control rectangle is at most 8 on the 0..255 scale.",
+  "scope": "Standing close-ups, back and knot profiles, two held walking phases, a held chair and chair-rise pose. Continuous motion, furniture contacts and a full clothing loadout require separate checks.",
+  "frames": {
+    "front.png": {
+      "animationAndCamera": "fitfront idle 0.0",
+      "v16SourceSha256": "03ea62678c5453c4563dc4f952355480ca564ec95fe91428905034ea914cc386",
+      "v17SourceSha256": "0ac098a14b5bc65724d5ed4f9299d45333be2601373fb56e3f96c6988378ecf7",
+      "upperBodyControlRectPx": [
+        480,
+        180,
+        1050,
+        260
+      ],
+      "controlP999Difference": 1.0
+    },
+    "focus_front.png": {
+      "animationAndCamera": "fitfocusfrontopenb idle 0.0",
+      "v16SourceSha256": "b7dc1fa69e55ac6080980b02ebea32fec7be8789ec36802f39f178d950620837",
+      "v17SourceSha256": "2d7710d0fa503bda67b251f9168dd0f8bdc6faab1222fd51ed5f483ada02b82b",
+      "upperBodyControlRectPx": [
+        490,
+        64,
+        1000,
+        145
+      ],
+      "controlP999Difference": 0.0
+    },
+    "focus_left.png": {
+      "animationAndCamera": "fitfocusleftopenl idle 0.0",
+      "v16SourceSha256": "5a1c32a55f930dce4151e62ad5d5b6f69ee33cd2722d2edd130afdd5a61fb7ac",
+      "v17SourceSha256": "865304d947353a51d3fa8e43afc4b42292f1d11b1aeab0f539cf4e394905880a",
+      "upperBodyControlRectPx": [
+        490,
+        64,
+        1000,
+        145
+      ],
+      "controlP999Difference": 0.0
+    },
+    "focus_right.png": {
+      "animationAndCamera": "fitfocusrightopenr idle 0.0",
+      "v16SourceSha256": "bc730c0aeb2fe6f8b9911e95dd1b205db8edbc1fb59f0d1876229e2640a4bc94",
+      "v17SourceSha256": "52b7709267037b0dc48293665571b7a0a6fd0114e735cee3f5e48d6717ddd78c",
+      "upperBodyControlRectPx": [
+        490,
+        64,
+        1000,
+        145
+      ],
+      "controlP999Difference": 0.0
+    },
+    "walk_right.png": {
+      "animationAndCamera": "fitwalkright walkforward 0.6666666667",
+      "v16SourceSha256": "85aca8326995dc94df3fa8d38025a5782eb77b264a68fd11859ad9a93c3804ce",
+      "v17SourceSha256": "97de4288864a8be06fe97410e5e6fd16434e4958f5c2166dd9b13a33b553911f",
+      "upperBodyControlRectPx": [
+        480,
+        180,
+        1050,
+        260
+      ],
+      "controlP999Difference": 0.0
+    },
+    "walk_left.png": {
+      "animationAndCamera": "fitwalkleft walkforward 0.25",
+      "v16SourceSha256": "06dd10a19ecd1717093a466eb5945e60c3782dd21714237efc949dd418a37a9b",
+      "v17SourceSha256": "fc582bfe2eb264c39b622553831e8056724bf420c5297abf52f004ad5ae6d142",
+      "upperBodyControlRectPx": [
+        480,
+        180,
+        1050,
+        260
+      ],
+      "controlP999Difference": 0.0
+    },
+    "chair_right.png": {
+      "animationAndCamera": "fitchairright requiemchair40 0.503",
+      "v16SourceSha256": "968268dc59e9e1ef85113f9630b895670f13669e1b19c3758c0893d579abe4e6",
+      "v17SourceSha256": "b8d487c353da541f1f19ed9c4ce78587285bb0a7d22a65dc03dabe17cb38c384",
+      "upperBodyControlRectPx": [
+        480,
+        180,
+        1050,
+        260
+      ],
+      "controlP999Difference": 0.0
+    },
+    "chair_exit.png": {
+      "animationAndCamera": "fitchairleft requiemchair40 0.81263",
+      "v16SourceSha256": "de577fdce20016c8025e610216fcfef9b38339f116651d65a7fd9054f516f037",
+      "v17SourceSha256": "bf5d8a6fde4c23df0bf85b8c76b9b0a91a81cbcb81072f5da4f43464d29546b2",
+      "upperBodyControlRectPx": [
+        480,
+        180,
+        1050,
+        260
+      ],
+      "controlP999Difference": 0.0
+    },
+    "knot.png": {
+      "animationAndCamera": "fitsideleftopenl idle 0.0",
+      "v16SourceSha256": "b16b6967507dd6db616d5d044674e802a931b5c044e348e5861ec9cb6a783485",
+      "v17SourceSha256": "2e7c10d4e76a28966dc8d7c45b37facf0e0318cba103df5e47436eb196a2674f",
+      "upperBodyControlRectPx": [
+        480,
+        180,
+        1050,
+        260
+      ],
+      "controlP999Difference": 1.0,
+      "clothControl": {
+        "region": "left-hip knot",
+        "rectPx": [
+          668,
+          332,
+          720,
+          380
+        ],
+        "pixelsCompared": 2496,
+        "identicalPixels": 2029,
+        "pixelsOver8": 1,
+        "meanMaximumChannelDifference": 0.205529
+      }
+    },
+    "back.png": {
+      "animationAndCamera": "fitbackopenb idle 0.0",
+      "v16SourceSha256": "7ec7634dd876d61c4c34ba6d490759f9e0a1041967430c6c4abacd8f4130b46b",
+      "v17SourceSha256": "faacb71f7b5fad49ec7b53d3c114496b04f2da62cbb7a37b0ace241b9deeb1b6",
+      "upperBodyControlRectPx": [
+        480,
+        180,
+        1050,
+        260
+      ],
+      "controlP999Difference": 0.0,
+      "clothControl": {
+        "region": "rear cloth",
+        "rectPx": [
+          510,
+          350,
+          990,
+          614
+        ],
+        "pixelsCompared": 126720,
+        "identicalPixels": 126695,
+        "pixelsOver8": 0,
+        "meanMaximumChannelDifference": 0.000205
+      }
+    }
+  },
+  "sheets": {
+    "marked_detail.jpg": {
+      "sha256": "3ef377d36f6782222f920defb60b2567ba822e8e674780e03e0c5cef7640c4fc",
+      "columns": {
+        "1": {
+          "frame": "focus_front",
+          "label": "Спереди",
+          "cropPx": [
+            573,
+            280,
+            947,
+            661
+          ],
+          "frameSha256": {
+            "v16": "b7dc1fa69e55ac6080980b02ebea32fec7be8789ec36802f39f178d950620837",
+            "v17": "2d7710d0fa503bda67b251f9168dd0f8bdc6faab1222fd51ed5f483ada02b82b"
+          }
+        },
+        "2": {
+          "frame": "focus_left",
+          "label": "Со стороны узла",
+          "cropPx": [
+            488,
+            274,
+            862,
+            655
+          ],
+          "frameSha256": {
+            "v16": "5a1c32a55f930dce4151e62ad5d5b6f69ee33cd2722d2edd130afdd5a61fb7ac",
+            "v17": "865304d947353a51d3fa8e43afc4b42292f1d11b1aeab0f539cf4e394905880a"
+          }
+        },
+        "3": {
+          "frame": "focus_right",
+          "label": "С противоположной стороны",
+          "cropPx": [
+            606,
+            274,
+            980,
+            655
+          ],
+          "frameSha256": {
+            "v16": "bc730c0aeb2fe6f8b9911e95dd1b205db8edbc1fb59f0d1876229e2640a4bc94",
+            "v17": "52b7709267037b0dc48293665571b7a0a6fd0114e735cee3f5e48d6717ddd78c"
+          }
+        }
+      }
+    },
+    "movement.jpg": {
+      "sha256": "f599f508c318849f65be124b192546dd72fd8c372485c0317b73c4187920a85a",
+      "columns": {
+        "1": {
+          "frame": "walk_left",
+          "label": "Шаг · левый бок",
+          "cropPx": [
+            488,
+            375,
+            989,
+            735
+          ],
+          "frameSha256": {
+            "v16": "06dd10a19ecd1717093a466eb5945e60c3782dd21714237efc949dd418a37a9b",
+            "v17": "fc582bfe2eb264c39b622553831e8056724bf420c5297abf52f004ad5ae6d142"
+          }
+        },
+        "2": {
+          "frame": "walk_right",
+          "label": "Шаг · правый бок",
+          "cropPx": [
+            490,
+            390,
+            991,
+            750
+          ],
+          "frameSha256": {
+            "v16": "85aca8326995dc94df3fa8d38025a5782eb77b264a68fd11859ad9a93c3804ce",
+            "v17": "97de4288864a8be06fe97410e5e6fd16434e4958f5c2166dd9b13a33b553911f"
+          }
+        },
+        "3": {
+          "frame": "chair_right",
+          "label": "Сидя",
+          "cropPx": [
+            324,
+            541,
+            825,
+            901
+          ],
+          "frameSha256": {
+            "v16": "968268dc59e9e1ef85113f9630b895670f13669e1b19c3758c0893d579abe4e6",
+            "v17": "b8d487c353da541f1f19ed9c4ce78587285bb0a7d22a65dc03dabe17cb38c384"
+          }
+        },
+        "4": {
+          "frame": "chair_exit",
+          "label": "Подъём со стула",
+          "cropPx": [
+            491,
+            433,
+            992,
+            793
+          ],
+          "frameSha256": {
+            "v16": "de577fdce20016c8025e610216fcfef9b38339f116651d65a7fd9054f516f037",
+            "v17": "bf5d8a6fde4c23df0bf85b8c76b9b0a91a81cbcb81072f5da4f43464d29546b2"
+          }
+        }
+      }
+    }
+  }
+}

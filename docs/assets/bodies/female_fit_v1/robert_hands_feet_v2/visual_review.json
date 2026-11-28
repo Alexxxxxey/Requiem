@@ -1,0 +1,18 @@
+{
+  "status": "Two paired actual-FP-mesh/KF comparison sheets manually inspected",
+  "images": {
+    "compare_fp_ready.png": "cc19d2f84e31ddf5b581d414883aac0c49531b781f984d4353dad0f81855ce96",
+    "compare_fp_cast.png": "25ee3e5b22e809075758f7f26060e5b59c9cf2e916ea2070adde3dd89a0810a6"
+  },
+  "nativeAfter": "UNTESTED: CUA removed from available tools",
+  "nativeBefore": {
+    "file": "native/cast_before.png",
+    "sha256": "829881c0f5b2a1e76e5972beab5887ca0df29d55fb7fa10776c7b446f94a4a5c",
+    "method": "OpenMW F12 through CUA, untouched PNG"
+  },
+  "notNative": [
+    "compare_fp_cast.png",
+    "compare_fp_ready.png"
+  ],
+  "generatedWith": "built-in image_gen; guide prompts saved; deterministic UV packing; Blender actual KF skinning"
+}

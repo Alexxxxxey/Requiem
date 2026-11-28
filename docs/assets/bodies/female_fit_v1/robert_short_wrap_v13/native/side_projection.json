@@ -1,0 +1,77 @@
+{
+  "method": "At 1500x1000, compare strict side silhouettes with the ordinary V9 body and underwrap in identical held native idle. For each scanline take the first and last opaque foreground edge runs (at least five consecutive pixels each). Y 500 through 569; near and far arms remain between the silhouette edges in this section.",
+  "selection": "This image-plane measure uses the complete V9 rendered silhouette. Perspective, body self occlusion and fixed NPC pose are part of the result; it does not report 3D mesh clearance.",
+  "versions": {
+    "v12": {
+      "frontMedianPixels": 37.0,
+      "backMedianPixels": 10.0,
+      "totalWidthMedianGainPixels": 47.0,
+      "fixedBodyRegionsComparedToV9": [
+        {
+          "rect": [
+            450,
+            100,
+            1050,
+            320
+          ],
+          "absDiffOverFive": 0,
+          "meanAbsoluteChannelMax": 0.0
+        },
+        {
+          "rect": [
+            450,
+            670,
+            1050,
+            920
+          ],
+          "absDiffOverFive": 0,
+          "meanAbsoluteChannelMax": 0.0
+        }
+      ]
+    },
+    "v13": {
+      "frontMedianPixels": 17.0,
+      "backMedianPixels": 7.0,
+      "totalWidthMedianGainPixels": 23.0,
+      "fixedBodyRegionsComparedToV9": [
+        {
+          "rect": [
+            450,
+            100,
+            1050,
+            320
+          ],
+          "absDiffOverFive": 0,
+          "meanAbsoluteChannelMax": 0.0
+        },
+        {
+          "rect": [
+            450,
+            670,
+            1050,
+            920
+          ],
+          "absDiffOverFive": 0,
+          "meanAbsoluteChannelMax": 0.0
+        }
+      ]
+    }
+  },
+  "rawCaptures": [
+    {
+      "label": "v9",
+      "sideCaptureSha256": "042bfac76fd1d9b9b1303773f277f0f4c5b8443f31d97e565d40f9caeb00e856",
+      "DarkElfMeshSha256": "e8a8152bc7c311c7e0f771121c3acd17a78ecb3dfc92099517ef8492fcad2af5"
+    },
+    {
+      "label": "v12",
+      "sideCaptureSha256": "8840a4c67ab476b091642fb57819245df4edada3b774ef3f18cd19a72bb5d3ca",
+      "DarkElfMeshSha256": "0098d691fb72e8817a5c3b8c29cd7c69a7251661d61439250a2f8dbe0cc17060"
+    },
+    {
+      "label": "v13",
+      "sideCaptureSha256": "9b51a68fd18d473d82459ada4dc5c1dc1729ee4763561eaef5f70de68c71b5b1",
+      "DarkElfMeshSha256": "ab8b0f9910230c733da97db330c6a244256ac6e4331ce02479b94a14037aceb6"
+    }
+  ]
+}

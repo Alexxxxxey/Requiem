@@ -1,0 +1,116 @@
+{
+  "status": "VISUALLY REVIEWED: bounded lower-garment review passed",
+  "nativeGameScreenshot": false,
+  "nativeModelSha256": "341f71763878a087f175c97a0c33ff835fecdae1298966d5abbb0dd7d9e384f0",
+  "bankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "beforeAfterPairsReviewed": 24,
+  "afterBedViewsReviewed": 24,
+  "renderCount": 61,
+  "cases": [
+    {
+      "name": "prone_side_entry65",
+      "time": 4.160000061988831,
+      "matricesSha256": "01d00365a7d68830f64edb4d29ca8da23bc9aacbf6560188f8caca1ff374191d",
+      "viewsReviewed": [
+        "oblique",
+        "underhem",
+        "rear_oblique",
+        "rear_underhem"
+      ],
+      "comparisonSheets": [
+        "bed_pair_review/prone_side_entry65_front.png",
+        "bed_pair_review/prone_side_entry65_rear.png"
+      ]
+    },
+    {
+      "name": "prone_side_loop_mid",
+      "time": 9.833333253860474,
+      "matricesSha256": "491b4edb51ed1f1f45dc73cc36664eff7969be86e38ddbb6bfb3b89c6a5fa182",
+      "viewsReviewed": [
+        "oblique",
+        "underhem",
+        "rear_oblique",
+        "rear_underhem"
+      ],
+      "comparisonSheets": [
+        "bed_pair_review/prone_side_loop_mid_front.png",
+        "bed_pair_review/prone_side_loop_mid_rear.png"
+      ]
+    },
+    {
+      "name": "prone_side_rise65",
+      "time": 17.426666164398192,
+      "matricesSha256": "f4a3664aa59cf9b40e530df893ca2910032941225070e03b833e79360e516f2c",
+      "viewsReviewed": [
+        "oblique",
+        "underhem",
+        "rear_oblique",
+        "rear_underhem"
+      ],
+      "comparisonSheets": [
+        "bed_pair_review/prone_side_rise65_front.png",
+        "bed_pair_review/prone_side_rise65_rear.png"
+      ]
+    },
+    {
+      "name": "supine_entry65",
+      "time": 45.11999950408936,
+      "matricesSha256": "5ebd9388036edaf74ecb1b53292c054bd073802dd9ac19ad713db1e02a676d5d",
+      "viewsReviewed": [
+        "oblique",
+        "underhem",
+        "rear_oblique",
+        "rear_underhem"
+      ],
+      "comparisonSheets": [
+        "bed_pair_review/supine_entry65_front.png",
+        "bed_pair_review/supine_entry65_rear.png"
+      ]
+    },
+    {
+      "name": "supine_loop_mid",
+      "time": 47.64999961853027,
+      "matricesSha256": "80a61e674f1b38438670dead492252825590c10760e0a0e4d5eeef75b2a5b712",
+      "viewsReviewed": [
+        "oblique",
+        "underhem",
+        "rear_oblique",
+        "rear_underhem"
+      ],
+      "comparisonSheets": [
+        "bed_pair_review/supine_loop_mid_front.png",
+        "bed_pair_review/supine_loop_mid_rear.png"
+      ]
+    },
+    {
+      "name": "supine_rise65",
+      "time": 51.61999950408936,
+      "matricesSha256": "4242c01d2971ef46b4e6208dbea03cfffca2458f7265e16c8da7b9820de5b80f",
+      "viewsReviewed": [
+        "oblique",
+        "underhem",
+        "rear_oblique",
+        "rear_underhem"
+      ],
+      "comparisonSheets": [
+        "bed_pair_review/supine_rise65_front.png",
+        "bed_pair_review/supine_rise65_rear.png"
+      ]
+    }
+  ],
+  "lowerFindings": [
+    "Reviewed each of the24 before/after bed-view pairs across both styles and entry/loop/rise. No new lower skin islands, open seam, protruding free hem, or layered black cavity observed in the final images.",
+    "The two rejected c971 lateral Groin0 islands on sourcefaces791/591 are absent. Exact fixed-camera material-ID tests return0Groin0pixels in both interior ROIs, with lowercloth at both known pixels; see diagnostics/known_speck_gate.json.",
+    "The diagonal wrap edge, modest raised cloth volume and taut rear bridge remain visible. Natural crease shading and shared body contacts are not treated as guarantees of whole-motion clearance."
+  ],
+  "inheritedUpperIssues": [
+    "Posterior cameras show substantial skin/upper-band intersections in entry poses and top-edge notches in rise poses. These are already present in V4-before and unchanged V5-after.",
+    "Small front upper-overlap dark shadow marks also remain. No upper or body correction is part of this lower-only change; all16 skin+upper native parts and their weights are verified unchanged."
+  ],
+  "savedSceneReadback": "PASS: exact float32 posed vertices, original native UV/custom-normal encoding, source paired faces/proof,39-bonebind,17currentAparts,two17-part hidden current loops,and packed textures.",
+  "limitations": [
+    "Offline Blender rendering using actual native NIF geometry and current owned bed KF samples; this is not native OpenMW visual confirmation.",
+    "Verified coplanar native front/back pairs use their mathematically equivalent front sheet with two-sided material in Cycles, retaining original native outer normals. Full native faces and proof remain in scene properties.",
+    "Six sampled bed moments/four cameras do not certify every animation time, mattress, race, equipment combination or global cloth/body containment. Native gameplay appearance remains UNTESTED."
+  ]
+}

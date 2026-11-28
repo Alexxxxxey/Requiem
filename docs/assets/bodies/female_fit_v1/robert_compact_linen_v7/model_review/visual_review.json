@@ -1,0 +1,29 @@
+{
+  "status": "VISUALLY REVIEWED bounded standing/bed comparison; native standing PARTIAL TESTED",
+  "nativeModelSha256": "a5215cbaaeda1c58f6429a66c776f3118e85a3b82de137677c88ee6e02bf0c40",
+  "animationBankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "renderCount": 61,
+  "bedPairsReviewed": 24,
+  "comparisonBaseline": "Installed V6; same cameras/light/current bed matrices",
+  "reviewSheets": [
+    "bed_pair_review/prone_side_entry65.jpg",
+    "bed_pair_review/prone_side_loop_mid.jpg",
+    "bed_pair_review/prone_side_rise65.jpg",
+    "bed_pair_review/supine_entry65.jpg",
+    "bed_pair_review/supine_loop_mid.jpg",
+    "bed_pair_review/supine_rise65.jpg"
+  ],
+  "findings": [
+    "The sharp front V-shaped winding is replaced by broad parallel cloth layers; weave follows their slope.",
+    "Posterior upper skin breaks and rise notches visible in V6 are absent in the current24bedviews; current band follows the back and retains its neutral level cut.",
+    "No new lower skin island, open seam or displaced inner-shell cavity was observed. The anterior leg rim retains its proven fit; the small opening roll is restricted to posterior regions.",
+    "The15skin parts, rig, textures and anterior upper geometry/binding are unchanged. Small source joint/UV artifacts and cloth-overlap shading remain."
+  ],
+  "readback": "saved_scene_readback.json",
+  "nativeStandingReceipt": "../native_review_receipt.json",
+  "limits": [
+    "Actual native-mesh/KF Blender samples are not native bed gameplay certification.",
+    "Native standing front/back inspected on one ordinary female Dark Elf PLAYER in an isolated fixture only.",
+    "No global cloth/body/mattress intersection-free or final art acceptance claim."
+  ]
+}

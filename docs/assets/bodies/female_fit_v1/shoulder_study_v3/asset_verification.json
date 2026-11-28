@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS / scoped asset and authoring-pose checks; native/user acceptance UNTESTED",
+  "bodyJsonSha256": "44094c993f76076033080df5a9176339c0551261543c853776e59379b9a05aba",
+  "profileFileSha256": "eac02b992fe26d811b6ecc4b2a251147bacf2c965ff7a6ff406ef1336367e471",
+  "focusedJointSuites": 4,
+  "sourceBodySuites": 14,
+  "sourceNifParsing": "PASS for original-weight preview only; no study3 NIF exists",
+  "priorStudy2Suites": 3,
+  "pythonSyntaxTargets": 8,
+  "restGeometry": {
+    "pairs": 4,
+    "positionsChanged": true,
+    "maximumDisplacement": 0.4612130239490332,
+    "minimumRestTriangleAreaRatio": 0.5788592069185573,
+    "minimumOldRestNormalCosine": 0.33203194797338575,
+    "normalFit": "Geometric outer angle-weighted normals across welded skin seam; source cap lanes separate",
+    "capsRetained": true
+  },
+  "weightsChangedByPart": {
+    "Tri Left Upper Arm": 291,
+    "Tri Right Upper Arm": 291,
+    "Tri Chest 0": 404
+  },
+  "maximumArmFractionDelta": 0.22015941129552807,
+  "originalBonePalettesRetained": true,
+  "sourceWeightProvenanceStored": true,
+  "sourceRigidArmFractionAtOrAbove_0_98RetainedExactly": true,
+  "sourceWeightsOutsideSupportRetainedExactly": true,
+  "posesDegrees": [
+    0,
+    45,
+    75,
+    -45
+  ],
+  "inwardOuterFacesAt75Before": 42,
+  "inwardOuterFacesAt75After": 0,
+  "strictOuterIntersectionPairs": {
+    "before": {
+      "0": 0,
+      "45": 0,
+      "75": 154,
+      "-45": 0
+    },
+    "after": {
+      "0": 0,
+      "45": 0,
+      "75": 0,
+      "-45": 0
+    }
+  },
+  "capsRetained": true,
+  "nativeWeightExport": "UNIMPLEMENTED / guarded rejection, no silent source-weight copy",
+  "nativeAnimation": "UNTESTED",
+  "anatomicalUserAcceptance": "UNTESTED",
+  "sourceDependencyModified": false,
+  "gameResourcesModified": false,
+  "userPreferencesModified": false
+}

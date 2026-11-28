@@ -1,0 +1,346 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "subject": "Ordinary female Dark Elf NPC, third-person world model, private floor fixture.",
+  "vfsModel": "meshes/Requiem/bodies/robert_frame/de_f.nif",
+  "v15Sha256": "a1f2434f7eb1d7a885f7916b462bf781bcc2f43c15107042760ee421aa568dbb",
+  "v16Sha256": "fd924009d778f3013b0810da302c71d750f20387b5cb331fa74f2b4fec2138e2",
+  "nativeParserExit": 0,
+  "nativeFrameSizePx": [
+    1500,
+    1000
+  ],
+  "sourceFramesCheckedPerModel": 17,
+  "lighting": "Identical illumination for both models. Soft rear-right key and a weaker front fill illuminate the right hip in this review.",
+  "viewControls": "Matching native pose, actor position, static camera and crop. For open standing views only the arms are lifted with the held native idlehh pose. Body and pelvis retain the same native idle.",
+  "controlPixels": "For upright poses the upper-body control rectangle is x=480..1049, y=180..259. For bed fold the chest and head rectangle is x=995..1249, y=660..819. The 99.9th percentile of the largest RGB-channel difference was <= 8/255 for each of the 17 pairs.",
+  "hipSilhouette": {
+    "description": "Cream linen boundary at the anatomical right hip, rows 390..550 inclusive, on the 1500x1000 source screenshots. Positive differences indicate inward displacement. Measured at one camera scale.",
+    "views": {
+      "front_open": {
+        "rows": [
+          390,
+          550
+        ],
+        "medianInwardPx": 4.0,
+        "minInwardPx": 0,
+        "maxInwardPx": 10,
+        "rowsMovedInward": 156,
+        "rowsCompared": 161
+      },
+      "front_right": {
+        "rows": [
+          390,
+          550
+        ],
+        "medianInwardPx": 5.0,
+        "minInwardPx": -1,
+        "maxInwardPx": 10,
+        "rowsMovedInward": 151,
+        "rowsCompared": 161
+      },
+      "back": {
+        "rows": [
+          390,
+          550
+        ],
+        "medianInwardPx": 5.0,
+        "minInwardPx": -2,
+        "maxInwardPx": 11,
+        "rowsMovedInward": 151,
+        "rowsCompared": 161
+      }
+    }
+  },
+  "coverage": "Held poses at five walking phases, chair, chair rise, bed fold, and neutral front, both front-obliques, back, back-right, right-side cameras. Continuous motion or furniture and equipment contact require a separate gameplay check.",
+  "criticalWalkFrames": {
+    "7/12": "walk_right_07.png",
+    "8/12": "walk_right_08.png",
+    "9/12": "walk_right_09.png"
+  },
+  "capturedFrames": {
+    "front.png": {
+      "command": "fitfront idle 0.0",
+      "v15SourceSha256": "2e410ee45b0143d05699a439cb382672efa60b8ccfe06697c0125bc055b237f5",
+      "v16SourceSha256": "d57254035d532238bd00a898e8732131eaf60d754958879facfe215b8f696cd5",
+      "controlPercentileDifference": 4
+    },
+    "front_open.png": {
+      "command": "fitfrontopenb idle 0.0",
+      "v15SourceSha256": "f2d72f3259beea5131f5d781867c0692bed5adce6f04f6ff96bc3a9612f1283f",
+      "v16SourceSha256": "2fadd8efb3fcaa7d0f6143187bca2d4fb1442c8ff9c10d940da35bf4a02fc3dc",
+      "controlPercentileDifference": 0
+    },
+    "front_right.png": {
+      "command": "fitfrontrightopenr idle 0.0",
+      "v15SourceSha256": "c1773f9798aa9192fd9fa444ed5693e2cd228d9c4ae82776b54dc98eab1b6e90",
+      "v16SourceSha256": "c0c10f4a8dbad29c847ff25ede0162674f26f766e420ee1076bb927fff1cb11a",
+      "controlPercentileDifference": 0
+    },
+    "front_left.png": {
+      "command": "fitfrontleftopenl idle 0.0",
+      "v15SourceSha256": "c48e4ca3ca9da9d98573cea6a245c5553991fd6c6e2e8e2951dd9be2e29668f6",
+      "v16SourceSha256": "efa7bac0e0c2f6f41997efe24094b4058064df665eb517a0c965f1cd75c8ac55",
+      "controlPercentileDifference": 0
+    },
+    "back.png": {
+      "command": "fitbackopenb idle 0.0",
+      "v15SourceSha256": "5f84109f9cb9b7bb628161049d965b0b7d01bf9a199aa3de5abbb4938c4f72cc",
+      "v16SourceSha256": "faacb71f7b5fad49ec7b53d3c114496b04f2da62cbb7a37b0ace241b9deeb1b6",
+      "controlPercentileDifference": 0
+    },
+    "back_right.png": {
+      "command": "fitbackrightopenr idle 0.0",
+      "v15SourceSha256": "a315c2a4a13c571528fb9f6084ed1a3db0332ee6def72d2f5d47d62c3e5d592e",
+      "v16SourceSha256": "6ca48d3d2535c06d2d673b28aee09771badfddf6eb62982c0729c5cbb103626a",
+      "controlPercentileDifference": 0
+    },
+    "side_right.png": {
+      "command": "fitsiderightopenr idle 0.0",
+      "v15SourceSha256": "71703136b010ffd751a795604a7b43fd03cd5233723662fd5b101eb01c81b93c",
+      "v16SourceSha256": "153b9b777388dbad15f3402a5f574773159b177deda538ac58db35aaa48b788c",
+      "controlPercentileDifference": 0
+    },
+    "walk_right_25.png": {
+      "command": "fitwalkright walkforward 0.25",
+      "v15SourceSha256": "a0272fc4ae3e0675d2fc7d0bdab59193870cf5b17a4bc8d2f3c264f7f6d87fab",
+      "v16SourceSha256": "7815df409818f041295d38a75c1aed9056db69d11870f4fc1f4541e11ff4aba4",
+      "controlPercentileDifference": 0
+    },
+    "walk_left_25.png": {
+      "command": "fitwalkleft walkforward 0.25",
+      "v15SourceSha256": "579611532c520aa68b7f9ffb1d922af79d7b7477b44fccaacb1257082ac80cff",
+      "v16SourceSha256": "a252d60583c25f6efb4b209501f53f044832be66c701b38f529ebdb426b2ff9b",
+      "controlPercentileDifference": 0
+    },
+    "walk_right_72.png": {
+      "command": "fitwalkright walkforward 0.72",
+      "v15SourceSha256": "73f12cbab61943cc4d01afc65bbd47e9ab1ed4570efeb714b407f36acb5fe89a",
+      "v16SourceSha256": "f71e5b4ae1b97dc5fb209544a07b6bc6b4e5cb7a69a36b110609fbdccd018314",
+      "controlPercentileDifference": 0
+    },
+    "chair_right.png": {
+      "command": "fitchairright requiemchair40 0.503",
+      "v15SourceSha256": "5b16bf775b182f8a519804148ebc73ce8baf2ddac48e90cb7d83b3be72f3575c",
+      "v16SourceSha256": "bb4317016fa3d9252bba14434517144ebce11df3a4398b6d5e2a7143f56335dd",
+      "controlPercentileDifference": 0
+    },
+    "chair_left.png": {
+      "command": "fitchairside requiemchair40 0.503",
+      "v15SourceSha256": "83be5314347046a22d08f46f93281b56ed3570f5e054cbcbbf048f669047c384",
+      "v16SourceSha256": "47d6effdb5eee8a0ec86a8cc21f464866cae50d4ae044d705e1ffb62f25ac068",
+      "controlPercentileDifference": 0
+    },
+    "chair_exit.png": {
+      "command": "fitchairleft requiemchair40 0.81263",
+      "v15SourceSha256": "ecd640e1301fff737d0259b568b368aa9f3c168cf2305d8a677931cba6218fad",
+      "v16SourceSha256": "509069eef4a6bcb5baf0992e30423353b0e61addc9b253c1c0cf7c46cc80bf1d",
+      "controlPercentileDifference": 0
+    },
+    "bed_fold.png": {
+      "command": "fitbedleft requiembedsouth 0.252542381",
+      "v15SourceSha256": "7d0a4c2fb12c96f65fb52c0f9d36e95eed1691a8e17e63b6946a23ddd9c14a30",
+      "v16SourceSha256": "907eb2391f1f3e93bda139b6af4a907a01b1346c8479ebd223e9535b23dba78f",
+      "controlPercentileDifference": 0
+    },
+    "walk_right_07.png": {
+      "command": "fitwalkright walkforward 0.5833333333",
+      "v15SourceSha256": "271d75455c7997b3dc4500ac052584dcb77f50405a92a6197927e5cdf152e19e",
+      "v16SourceSha256": "c9dff106ebb01c8d4532e07813bab0b40252edb35ba9617137873f38f9f2718e",
+      "controlPercentileDifference": 0
+    },
+    "walk_right_08.png": {
+      "command": "fitwalkright walkforward 0.6666666667",
+      "v15SourceSha256": "6f37dbe086a5ae8925e7534705a1b369b5f8bb99a85bb588bd375657a5edcd56",
+      "v16SourceSha256": "a919fa7e283209a25d281915a36a2bf2c47c3f37bc5162be466f8af7c87dc4d4",
+      "controlPercentileDifference": 0
+    },
+    "walk_right_09.png": {
+      "command": "fitwalkright walkforward 0.75",
+      "v15SourceSha256": "2aed4daaa4290d5541271f215de054748f2f72019a08cc8357b315ff09013d0c",
+      "v16SourceSha256": "493df548f15be1f4963458395fd0466cbd18f928df568bbb5e1e6485bffab67e",
+      "controlPercentileDifference": 0
+    }
+  },
+  "sheets": {
+    "standing.jpg": {
+      "sha256": "1f6ee1ea15e6cab5c7e68a8a2535c5746934404088121da813d1e524eb00b976",
+      "columns": {
+        "1": {
+          "frame": "front_open",
+          "label": "Спереди",
+          "cropPx": [
+            499,
+            287,
+            1000,
+            647
+          ],
+          "frameSha256": {
+            "v15": "f2d72f3259beea5131f5d781867c0692bed5adce6f04f6ff96bc3a9612f1283f",
+            "v16": "2fadd8efb3fcaa7d0f6143187bca2d4fb1442c8ff9c10d940da35bf4a02fc3dc"
+          },
+          "animationAndCamera": "fitfrontopenb idle 0.0"
+        },
+        "2": {
+          "frame": "front_left",
+          "label": "Спереди слева",
+          "cropPx": [
+            499,
+            287,
+            1000,
+            647
+          ],
+          "frameSha256": {
+            "v15": "c48e4ca3ca9da9d98573cea6a245c5553991fd6c6e2e8e2951dd9be2e29668f6",
+            "v16": "efa7bac0e0c2f6f41997efe24094b4058064df665eb517a0c965f1cd75c8ac55"
+          },
+          "animationAndCamera": "fitfrontleftopenl idle 0.0"
+        },
+        "3": {
+          "frame": "back",
+          "label": "Сзади",
+          "cropPx": [
+            499,
+            287,
+            1000,
+            647
+          ],
+          "frameSha256": {
+            "v15": "5f84109f9cb9b7bb628161049d965b0b7d01bf9a199aa3de5abbb4938c4f72cc",
+            "v16": "faacb71f7b5fad49ec7b53d3c114496b04f2da62cbb7a37b0ace241b9deeb1b6"
+          },
+          "animationAndCamera": "fitbackopenb idle 0.0"
+        },
+        "4": {
+          "frame": "front_right",
+          "label": "Спереди справа",
+          "cropPx": [
+            499,
+            287,
+            1000,
+            647
+          ],
+          "frameSha256": {
+            "v15": "c1773f9798aa9192fd9fa444ed5693e2cd228d9c4ae82776b54dc98eab1b6e90",
+            "v16": "c0c10f4a8dbad29c847ff25ede0162674f26f766e420ee1076bb927fff1cb11a"
+          },
+          "animationAndCamera": "fitfrontrightopenr idle 0.0"
+        }
+      }
+    },
+    "movement.jpg": {
+      "sha256": "60dbce009f1fc574cd78d8ecd39fe02f8ba46002cca4964ccb53912f88e711cf",
+      "columns": {
+        "1": {
+          "frame": "walk_right_08",
+          "label": "Шаг ⅔ · правый бок",
+          "cropPx": [
+            490,
+            390,
+            991,
+            750
+          ],
+          "frameSha256": {
+            "v15": "6f37dbe086a5ae8925e7534705a1b369b5f8bb99a85bb588bd375657a5edcd56",
+            "v16": "a919fa7e283209a25d281915a36a2bf2c47c3f37bc5162be466f8af7c87dc4d4"
+          },
+          "animationAndCamera": "fitwalkright walkforward 0.6666666667"
+        },
+        "2": {
+          "frame": "walk_left_25",
+          "label": "Шаг · левый бок",
+          "cropPx": [
+            499,
+            383,
+            1000,
+            743
+          ],
+          "frameSha256": {
+            "v15": "579611532c520aa68b7f9ffb1d922af79d7b7477b44fccaacb1257082ac80cff",
+            "v16": "a252d60583c25f6efb4b209501f53f044832be66c701b38f529ebdb426b2ff9b"
+          },
+          "animationAndCamera": "fitwalkleft walkforward 0.25"
+        },
+        "3": {
+          "frame": "chair_right",
+          "label": "Сидя · правый бок",
+          "cropPx": [
+            324,
+            541,
+            825,
+            901
+          ],
+          "frameSha256": {
+            "v15": "5b16bf775b182f8a519804148ebc73ce8baf2ddac48e90cb7d83b3be72f3575c",
+            "v16": "bb4317016fa3d9252bba14434517144ebce11df3a4398b6d5e2a7143f56335dd"
+          },
+          "animationAndCamera": "fitchairright requiemchair40 0.503"
+        },
+        "4": {
+          "frame": "chair_exit",
+          "label": "Подъём со стула",
+          "cropPx": [
+            491,
+            433,
+            992,
+            793
+          ],
+          "frameSha256": {
+            "v15": "ecd640e1301fff737d0259b568b368aa9f3c168cf2305d8a677931cba6218fad",
+            "v16": "509069eef4a6bcb5baf0992e30423353b0e61addc9b253c1c0cf7c46cc80bf1d"
+          },
+          "animationAndCamera": "fitchairleft requiemchair40 0.81263"
+        }
+      }
+    },
+    "marked_detail.jpg": {
+      "sha256": "a245905067b4955998551ac569dc1f542689eeb89ee5af93f088f66caa09e38a",
+      "columns": {
+        "1": {
+          "frame": "front_open",
+          "label": "Контур сбоку в фас",
+          "cropPx": [
+            470,
+            355,
+            710,
+            587
+          ],
+          "frameSha256": {
+            "v15": "f2d72f3259beea5131f5d781867c0692bed5adce6f04f6ff96bc3a9612f1283f",
+            "v16": "2fadd8efb3fcaa7d0f6143187bca2d4fb1442c8ff9c10d940da35bf4a02fc3dc"
+          },
+          "animationAndCamera": "fitfrontopenb idle 0.0"
+        },
+        "2": {
+          "frame": "front_open",
+          "label": "Край запаха спереди",
+          "cropPx": [
+            622,
+            374,
+            862,
+            606
+          ],
+          "frameSha256": {
+            "v15": "f2d72f3259beea5131f5d781867c0692bed5adce6f04f6ff96bc3a9612f1283f",
+            "v16": "2fadd8efb3fcaa7d0f6143187bca2d4fb1442c8ff9c10d940da35bf4a02fc3dc"
+          },
+          "animationAndCamera": "fitfrontopenb idle 0.0"
+        },
+        "3": {
+          "frame": "back",
+          "label": "Правый контур сзади",
+          "cropPx": [
+            806,
+            352,
+            1046,
+            584
+          ],
+          "frameSha256": {
+            "v15": "5f84109f9cb9b7bb628161049d965b0b7d01bf9a199aa3de5abbb4938c4f72cc",
+            "v16": "faacb71f7b5fad49ec7b53d3c114496b04f2da62cbb7a37b0ace241b9deeb1b6"
+          },
+          "animationAndCamera": "fitbackopenb idle 0.0"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "scope": "Repository optional/requiem_visuals, active ordinary-body component. Source files decoded from each final third-person NIF.",
+  "shippedNifSha256": {
+    "br": "defc1f666783726f649cc0053aa7472589885f4e437d9947d321a8a58d43f9a2",
+    "de": "5e1d4c155dda7cbfaaf6961d636e2e6acdba9a9f647f3fbf1418d90b45b28cb3",
+    "he": "55a3489d82209196a1a06619be9285870c69ea3f7b3a52ce79f21b4fde79bc6a",
+    "im": "72e997ecc2ab522696f9551eb83619e4b2d654186282505fb02d6bf227a20bb1",
+    "no": "5a854295a2e926e80d2ec11302f7e150fc1b30d2fb46f0df83c0fa9eae22abda",
+    "or": "06c9f1690e3088a0b9d8ef57f8995ea32d0df1990127bcd8453000ecb0db4551",
+    "rg": "33abcd3705ce9e3ceb20d74d12ffc42462c6e71a025beebc2a031e517f9134e0",
+    "we": "262155aa28ba8d480e7b253d32992b88823dc757c97a1f78255dcec61b8ebdd8"
+  },
+  "races": 8,
+  "visiblePartsPerRace": 19,
+  "retainedV9PartsPerRace": 17,
+  "retainedV9RecordsPerRace": 124,
+  "rootAndHeader": "The old 125-record NIF is retained with exactly two root children appended and its header count updated; old root transforms, child order and trailing effects are byte-identical.",
+  "newRecordsPerRace": 8,
+  "newRecordsByteIdenticalToApprovedImperialPreview": true,
+  "imperialAndDunmerFullFilesIdenticalToApprovedPreviews": true,
+  "allEightFullFilesIdenticalToIndependentAppendOfApprovedPanelsOnV9": true,
+  "bonesPerRace": 39,
+  "openmwNiftestFilesPassed": 8,
+  "motion": {
+    "oracle": "Approved Imperial preview",
+    "arithmetic": "Normalized linear blend skinning from decoded NIF weights and shared verified bind skeleton. All generated panel coordinates compared in native units.",
+    "verticesPerRacePerSample": 4356,
+    "sampleCounts": {
+      "authoredIncludingWideStride": 6,
+      "bedKF": 7,
+      "walkKF": 12,
+      "chairHoldKF": 1,
+      "chairDescentKF": 9,
+      "chairAscentKF": 9
+    },
+    "totalSamplesPerRace": 44,
+    "vertexPositionsCompared": 1533312,
+    "maximumAbsoluteCoordinateDifference": 0
+  },
+  "runtimeProtection": {
+    "runtimeFilesBeforeAndAfter": 46,
+    "onlyEightThirdPersonMeshesChanged": true,
+    "unchangedDDS": 24,
+    "unchangedFirstPersonModels": 8,
+    "unchangedPlugins": [
+      "RequiemBretonV4Preview.omwaddon",
+      "RequiemVisuals.omwaddon"
+    ],
+    "unchangedOtherMeshFiles": 4,
+    "visualsAddonSha256": "9b4611c7684082956280f636daa07735b4bb40f4c0c2ccf8bbd73bc3dd8f7733",
+    "femaleBODYRecords": 96,
+    "thirdPersonAndFirstPersonRecordsPerRace": [
+      11,
+      1
+    ],
+    "onlyMaster": "Morrowind.esm",
+    "readOnlyMasterBeforeAndAfterSha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+    "verifiedManifestFileCounts": {
+      "resource_manifest.json": 48,
+      "metadata/robert_frame_replacer.json": 39
+    }
+  },
+  "limits": "Pose equality transfers the approved V14 sampled behavior, including documented seated-transition and side-bed intersections. No new continuous gameplay coverage or equipment fitting is implied."
+}

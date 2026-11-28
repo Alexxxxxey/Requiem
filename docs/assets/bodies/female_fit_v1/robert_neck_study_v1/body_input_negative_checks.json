@@ -1,0 +1,84 @@
+{
+  "status": "PASS eleven independent invalid-input negative cases",
+  "positiveInputStatus": "PASS approved neck-only BODY derivative",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "cases": [
+    {
+      "case": "unapproved foot position",
+      "expectedRule": "All positions outside the two approved neck parts/ROI are exact",
+      "status": "PASS expected rejection",
+      "rejection": "('Tri Right Foot', 0, 'Position change outside approved neck ROI', [9.115742683410645, 3.9750659465789795, 6.948236465454102])"
+    },
+    {
+      "case": "source UV change",
+      "expectedRule": "All original UV values are exact",
+      "status": "PASS expected rejection",
+      "rejection": "('Tri Neck', 'Protected mesh data changed', 'uv')"
+    },
+    {
+      "case": "full skin weight change",
+      "expectedRule": "Full vertex weights and group membership are exact",
+      "status": "PASS expected rejection",
+      "rejection": "('Tri Neck', 'Protected mesh data changed', 'weights')"
+    },
+    {
+      "case": "native bind change",
+      "expectedRule": "All nativeLayout/bind data are exact",
+      "status": "PASS expected rejection",
+      "rejection": "('Tri Neck', 'Protected mesh data changed', 'nativeLayout')"
+    },
+    {
+      "case": "rest bone change",
+      "expectedRule": "All bone hierarchy/rest-transform JSON is exact",
+      "status": "PASS expected rejection",
+      "rejection": "Bone hierarchy/rest transforms changed"
+    },
+    {
+      "case": "source provenance vertices change",
+      "expectedRule": "Original sourceVertices are exact",
+      "status": "PASS expected rejection",
+      "rejection": "('Tri Neck', 'Protected mesh data changed', 'sourceVertices')"
+    },
+    {
+      "case": "ROI broadening declaration",
+      "expectedRule": "The profile cannot broaden the independently approved ROI",
+      "status": "PASS expected rejection",
+      "rejection": "The declared ROI must not broaden the approved neck exception"
+    },
+    {
+      "case": "X motion within neck",
+      "expectedRule": "The approved position exception permits only Z motion",
+      "status": "PASS expected rejection",
+      "rejection": "('Tri Neck', 7, 'Neck exception does not permit X/Y changes')"
+    },
+    {
+      "case": "upward neck motion",
+      "expectedRule": "The approved translation is downward and bounded",
+      "status": "PASS expected rejection",
+      "rejection": "('Tri Neck', 7, 'Invalid axial displacement', -0.010000000000005116)"
+    },
+    {
+      "case": "duplicate seam split",
+      "expectedRule": "Shared source points and Z levels receive the same displacement",
+      "status": "PASS expected rejection",
+      "rejection": "('The approved common Z compression varies with X/Y or mesh part', 118.79219055175781)"
+    },
+    {
+      "case": "non-monotonic compression sample",
+      "expectedRule": "Actual compressed Z ordering remains monotonic",
+      "status": "PASS expected rejection",
+      "rejection": "('Actual neck compression is not monotonic', 118.77017211914062, 118.79219055175781, 118.02197058273148, 117.88578687514556)"
+    }
+  ],
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json": "3cd7d3acc0d7c3a2fa3d987d93c4db22ae57a3f13e6871f0ea2ea1fab3de83f8",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_body_input.py": "4f9f79f25e2768bd473e331ac948319fa3f5f0b49c1490eb8b1ef8194067a3f5",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_body_input_checks.py": "25871c449e092c14055c5ac7c2d5e089991c5cf0ddc27fdfdcb4ed5f27f403cb",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682"
+  },
+  "inputFilesUnchanged": true,
+  "scope": "Only copies of parsed JSON were modified; no source/profile/model/reference files changed. This tests the bounded input contract, not native motion or artistic acceptance."
+}

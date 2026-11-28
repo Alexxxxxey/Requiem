@@ -1,0 +1,239 @@
+{
+  "method": "Same pose matrices, cameras, materials and light; identical per-pair crop and uniform resize only; no shape redraw/retouching",
+  "scope": "Bounded authoring comparison. Native KF motion, full contact/equipment and anatomical or user acceptance are not certified.",
+  "sourceBodyJsonSha256": "2aca01bf91297b00c886c26bf8d99feb964c133d611c7d6bd68e327a8f87fa56",
+  "candidateBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "matchedCameraViews": 7,
+  "sheets": [
+    {
+      "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/frame_front_comparison.png",
+      "sha256": "c2993d70965efecc01114a613cf314cfaa2a4ee82955516291a88a701dd6f2fc",
+      "canvasPixels": [
+        1160,
+        1075
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source/form_a_front.png",
+          "sha256": "6de87736ce20237b91f103193b849a8ea7805af332a502e4f2c21cf4c1fd59fa",
+          "crop": [
+            320,
+            0,
+            1180,
+            1400
+          ],
+          "displayPixels": [
+            534,
+            869
+          ],
+          "label": "Оригинал"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_front.png",
+          "sha256": "fc57edba0136545a30a48bf1644f0ce2e364a91d05d8fae02c0e207369cd328b",
+          "crop": [
+            320,
+            0,
+            1180,
+            1400
+          ],
+          "displayPixels": [
+            534,
+            869
+          ],
+          "label": "Плечи и таз чуть шире"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/frame_before_after.png",
+      "sha256": "4f59635f2019d09c6e1415118090a98ff9d926386cfa3caf55302302b03d4cf3",
+      "canvasPixels": [
+        1160,
+        2335
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source/form_a_front.png",
+          "sha256": "6de87736ce20237b91f103193b849a8ea7805af332a502e4f2c21cf4c1fd59fa",
+          "crop": [
+            320,
+            0,
+            1180,
+            1400
+          ],
+          "displayPixels": [
+            419,
+            682
+          ],
+          "label": "Спереди · Оригинал"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_front.png",
+          "sha256": "fc57edba0136545a30a48bf1644f0ce2e364a91d05d8fae02c0e207369cd328b",
+          "crop": [
+            320,
+            0,
+            1180,
+            1400
+          ],
+          "displayPixels": [
+            419,
+            682
+          ],
+          "label": "Спереди · Проба"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source/form_a_back.png",
+          "sha256": "b3df8e64d9a2bf2feb83c27af090092da45c8a033f0bef829b81c56e0a78fe8e",
+          "crop": [
+            320,
+            0,
+            1180,
+            1400
+          ],
+          "displayPixels": [
+            419,
+            682
+          ],
+          "label": "Сзади · Оригинал"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_back.png",
+          "sha256": "75d8eb543fc21f397e5aa945947214ec2b980d974b0ae4823084b05f3a6441a1",
+          "crop": [
+            320,
+            0,
+            1180,
+            1400
+          ],
+          "displayPixels": [
+            419,
+            682
+          ],
+          "label": "Сзади · Проба"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source/form_a_profile_right.png",
+          "sha256": "1062eb6b4b5edcc2b3732d187da798c45fdb1d348e4d1b0ed6432dcd94a0131c",
+          "crop": [
+            320,
+            0,
+            1180,
+            1400
+          ],
+          "displayPixels": [
+            419,
+            682
+          ],
+          "label": "Сбоку · Оригинал"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_a_profile_right.png",
+          "sha256": "c5f69a5bebfd2e38a5437407858109f6707398b0994a1884ef7186bdd382e70e",
+          "crop": [
+            320,
+            0,
+            1180,
+            1400
+          ],
+          "displayPixels": [
+            419,
+            682
+          ],
+          "label": "Сбоку · Проба"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/frame_pose_comparison.png",
+      "sha256": "1b93b9b927451f9814b3684b23e77b97c672bf31da31eae0a1317f7e3dce7978",
+      "canvasPixels": [
+        1160,
+        2545
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source/form_t_front.png",
+          "sha256": "beccaa94c2a4ecedf3931834616e787f3c3a07417e5172ec871a3167b69af37d",
+          "crop": null,
+          "displayPixels": [
+            534,
+            498
+          ],
+          "label": "T-поза · Оригинал"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_t_front.png",
+          "sha256": "eed3ae528b30af8c4ad1cc05e128986c15a1b6b927db6141afb24bc1cd735f8f",
+          "crop": null,
+          "displayPixels": [
+            534,
+            498
+          ],
+          "label": "T-поза · Проба"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source/pose_raised_front.png",
+          "sha256": "4ef36b2226c54614ff36fd048acdcde5a57a07b1fb92d59aa31820835d7aaeec",
+          "crop": null,
+          "displayPixels": [
+            534,
+            498
+          ],
+          "label": "Руки вверх · Оригинал"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/pose_raised_front.png",
+          "sha256": "0c8a416d48002774b840eda2627f0a8c5b96f78a1cbdab2292ccfb939c049dd9",
+          "crop": null,
+          "displayPixels": [
+            534,
+            498
+          ],
+          "label": "Руки вверх · Проба"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source/pose_stride_front.png",
+          "sha256": "acd1d7df365606a9e5757479c22e6267b52907a45c6da7503190c3e1c71cad54",
+          "crop": null,
+          "displayPixels": [
+            534,
+            498
+          ],
+          "label": "Шаг · Оригинал"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/pose_stride_front.png",
+          "sha256": "c16706afdfbc98abc698b44f62b5bd35c0773eab5ae700ea2821daa8cd78b628",
+          "crop": null,
+          "displayPixels": [
+            534,
+            498
+          ],
+          "label": "Шаг · Проба"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source/pose_sit_oblique_right.png",
+          "sha256": "ed3302a52547fa22c9e554f3bc3e99bfa429c6c05c1102dcf218a1b41d0c8c19",
+          "crop": null,
+          "displayPixels": [
+            534,
+            498
+          ],
+          "label": "Сидя · Оригинал"
+        },
+        {
+          "file": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/pose_sit_oblique_right.png",
+          "sha256": "177ab6bc0716b74330ea429e2c94a88c0b0f0db7b52fcec98cc619bc196f278d",
+          "crop": null,
+          "displayPixels": [
+            534,
+            498
+          ],
+          "label": "Сидя · Проба"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1454 @@
+{
+  "regionalShapeChange": {
+    "farRight": {
+      "p90RadialGap": {
+        "V15": 0.9541,
+        "V16": 0.4128,
+        "relativeChangePercent": -56.73
+      },
+      "meanPeakVerticalProfileProminence": {
+        "V15": 0.4543,
+        "V16": 0.3155,
+        "relativeChangePercent": -30.55
+      },
+      "averageMaterialStepAcrossDrapeEdge": {
+        "V15": 0.4681,
+        "V16": 0.305,
+        "relativeChangePercent": -34.84
+      }
+    },
+    "frontDiagonal": {
+      "p90RadialGap": {
+        "V15": 1.9025,
+        "V16": 1.5755,
+        "relativeChangePercent": -17.19
+      },
+      "meanPeakVerticalProfileProminence": {
+        "V15": 0.7779,
+        "V16": 0.6561,
+        "relativeChangePercent": -15.66
+      },
+      "averageMaterialStepAcrossDrapeEdge": {
+        "V15": 0.9365,
+        "V16": 1.0333,
+        "relativeChangePercent": 10.34
+      }
+    },
+    "centralNotchArea": {
+      "V15": 6.5085,
+      "V16": 4.1554
+    },
+    "anatomicalRight90DegreeSection": {
+      "V15": {
+        "lowerRidge": {
+          "nearZ": 73.2558,
+          "maximumGapInHeightWindow": 0.9939,
+          "heightWindow": [
+            72,
+            75
+          ]
+        },
+        "upperRidge": {
+          "nearZ": 78.745,
+          "maximumGapInHeightWindow": 0.7619,
+          "heightWindow": [
+            77,
+            80
+          ]
+        }
+      },
+      "V16": {
+        "lowerRidge": {
+          "nearZ": 74.7806,
+          "maximumGapInHeightWindow": 0.3094,
+          "heightWindow": [
+            72,
+            75
+          ]
+        },
+        "upperRidge": {
+          "nearZ": 79.9648,
+          "maximumGapInHeightWindow": 0.3634,
+          "heightWindow": [
+            77,
+            80
+          ]
+        }
+      }
+    }
+  },
+  "status": "TESTED bounded native mesh shape, material intersections and NIF linear skinning on the same current KF banks.",
+  "native": {
+    "SHA256": {
+      "im": [
+        "ffcdc606fdab7a5dc186e1589047085fbba5db92f66f2efbe20cbd64e325565d",
+        "d090c3ac1617fc32d6cd51fc55dfb100eb7e0e31cef41ec48253ccd51b3d8dd2"
+      ],
+      "de": [
+        "a1f2434f7eb1d7a885f7916b462bf781bcc2f43c15107042760ee421aa568dbb",
+        "fd924009d778f3013b0810da302c71d750f20387b5cb331fa74f2b4fec2138e2"
+      ]
+    },
+    "bothDunmerAndImperial": {
+      "changedRecordOwnerAndType": {
+        "Tri Groin 1 Requiem Linen Left": {
+          "126": "NiTriShapeData",
+          "128": "NiSkinData"
+        },
+        "Tri Groin 1 Requiem Bias Drape": {
+          "134": "NiTriShapeData",
+          "136": "NiSkinData"
+        }
+      },
+      "totalBlocks": 153,
+      "visibleMeshes": 24,
+      "meshStats": {
+        "Tri Groin 1 Requiem Linen Left": {
+          "vertices": 2178,
+          "changedAbove1eMinus5": 148,
+          "triangles": 3328,
+          "maxDisplacement": 0.84055,
+          "nativeWeightSumMaxError": 4.2e-08,
+          "closedGeometry": {
+            "geometricBoundaryEdges": 0,
+            "nonmanifoldEdges": 0,
+            "inconsistentlyOrientedEdges": 0,
+            "degenerateFaces": 0,
+            "signedVolume": 19.69284052645101
+          },
+          "changedBindBounds": {
+            "min": [
+              -2.9904,
+              8.4037,
+              69.075
+            ],
+            "max": [
+              1.3376,
+              9.7916,
+              74.7774
+            ]
+          }
+        },
+        "Tri Groin 1 Requiem Linen Right": {
+          "vertices": 2178,
+          "changedAbove1eMinus5": 0,
+          "triangles": 3328,
+          "maxDisplacement": 0.0,
+          "nativeWeightSumMaxError": 4.3e-08,
+          "closedGeometry": {
+            "geometricBoundaryEdges": 0,
+            "nonmanifoldEdges": 0,
+            "inconsistentlyOrientedEdges": 0,
+            "degenerateFaces": 0,
+            "signedVolume": 20.563544644493657
+          }
+        },
+        "Tri Groin 1 Requiem Bias Drape": {
+          "vertices": 6958,
+          "changedAbove1eMinus5": 4042,
+          "triangles": 11776,
+          "maxDisplacement": 0.90761,
+          "nativeWeightSumMaxError": 4.4e-08,
+          "closedGeometry": {
+            "geometricBoundaryEdges": 0,
+            "nonmanifoldEdges": 0,
+            "inconsistentlyOrientedEdges": 0,
+            "degenerateFaces": 0,
+            "signedVolume": 35.86232502440483
+          },
+          "changedBindBounds": {
+            "min": [
+              -8.6622,
+              -9.1996,
+              69.12
+            ],
+            "max": [
+              14.262,
+              11.3285,
+              82.0433
+            ]
+          }
+        }
+      }
+    },
+    "openmwNiftest": "Passed on both candidates."
+  },
+  "geometryMethod": {
+    "coordinateSystem": "Native bind coordinates, +X anatomical right, +Y front, Z up. Vertical planes are rays from (x=0,y=0.75).",
+    "radialSections": "Direct triangle/plane clipping on both bias-drape surfaces, both underpanels and the full V9 lower linen. Select the outermost radial crossing in each section.",
+    "sectorStatistics": "One cross-section per degree. Equal sampling by angle and fractional drape height. Actual available lower-envelope intersections only. Ranges in native game units.",
+    "visibleLocalProminencePerAngle": "For each angle take the largest visible radius minus the mean of the radii 1.5 native units above and below, over fixed heights sampled every 0.1 units. Visible radius includes the drape and the lower fabric. Summarize those angular maxima.",
+    "signedStepAcrossLowerDrapeEdge": "Outer drape radius 0.12 native units above its lower edge minus outermost undergarment radius 0.12 below it, sampled in the same angular sections.",
+    "frontNotch": "161 equally spaced frontal lines from x=-4 to +4. At each x take the lowest visible lower edge on the front half (y>0.75) of the drape or either lower panel. Compare the resulting curve with the straight chord joining both endpoints."
+  },
+  "neutralRadialShape": {
+    "V15": {
+      "farRight": {
+        "anglesDegrees": [
+          80.0,
+          100.0
+        ],
+        "drapeGapSampleFraction": [
+          0.12,
+          0.9
+        ],
+        "outerDrapeToOutermostUnderlayerGap": {
+          "mean": 0.6666,
+          "p50": 0.6481,
+          "p90": 0.9541,
+          "max": 1.0932
+        },
+        "largestGapPerAngle": {
+          "mean": 1.0185,
+          "p50": 1.0083,
+          "p90": 1.0774,
+          "max": 1.0932
+        },
+        "visibleLocalProminencePerAngle": {
+          "mean": 0.4543,
+          "p50": 0.4529,
+          "p90": 0.4604,
+          "max": 0.4674
+        },
+        "largestLocalProminence": {
+          "angle": 100.0,
+          "z": 73.6,
+          "prominence": 0.4674
+        },
+        "signedStepAcrossLowerDrapeEdge": {
+          "mean": 0.4681,
+          "p50": 0.4746,
+          "p90": 0.5079,
+          "max": 0.5159
+        }
+      },
+      "frontDiagonal": {
+        "anglesDegrees": [
+          10.0,
+          25.0
+        ],
+        "drapeGapSampleFraction": [
+          0.025,
+          0.45
+        ],
+        "outerDrapeToOutermostUnderlayerGap": {
+          "mean": 1.37,
+          "p50": 1.411,
+          "p90": 1.9025,
+          "max": 2.2398
+        },
+        "largestGapPerAngle": {
+          "mean": 1.8296,
+          "p50": 1.8103,
+          "p90": 2.1482,
+          "max": 2.2398
+        },
+        "visibleLocalProminencePerAngle": {
+          "mean": 0.7779,
+          "p50": 0.7455,
+          "p90": 0.9908,
+          "max": 1.0971
+        },
+        "largestLocalProminence": {
+          "angle": 10.0,
+          "z": 74.9,
+          "prominence": 1.0971
+        },
+        "signedStepAcrossLowerDrapeEdge": {
+          "mean": 0.9365,
+          "p50": 0.9416,
+          "p90": 1.2326,
+          "max": 1.3318
+        }
+      },
+      "nifSha256": "ffcdc606fdab7a5dc186e1589047085fbba5db92f66f2efbe20cbd64e325565d"
+    },
+    "V16": {
+      "farRight": {
+        "anglesDegrees": [
+          80.0,
+          100.0
+        ],
+        "drapeGapSampleFraction": [
+          0.12,
+          0.9
+        ],
+        "outerDrapeToOutermostUnderlayerGap": {
+          "mean": 0.3281,
+          "p50": 0.3163,
+          "p90": 0.4128,
+          "max": 0.481
+        },
+        "largestGapPerAngle": {
+          "mean": 0.425,
+          "p50": 0.4179,
+          "p90": 0.4554,
+          "max": 0.481
+        },
+        "visibleLocalProminencePerAngle": {
+          "mean": 0.3155,
+          "p50": 0.3175,
+          "p90": 0.3317,
+          "max": 0.3317
+        },
+        "largestLocalProminence": {
+          "angle": 98.0,
+          "z": 80.0,
+          "prominence": 0.3317
+        },
+        "signedStepAcrossLowerDrapeEdge": {
+          "mean": 0.305,
+          "p50": 0.3144,
+          "p90": 0.3569,
+          "max": 0.369
+        }
+      },
+      "frontDiagonal": {
+        "anglesDegrees": [
+          10.0,
+          25.0
+        ],
+        "drapeGapSampleFraction": [
+          0.025,
+          0.45
+        ],
+        "outerDrapeToOutermostUnderlayerGap": {
+          "mean": 1.1841,
+          "p50": 1.2196,
+          "p90": 1.5755,
+          "max": 1.7573
+        },
+        "largestGapPerAngle": {
+          "mean": 1.4212,
+          "p50": 1.3826,
+          "p90": 1.6991,
+          "max": 1.7573
+        },
+        "visibleLocalProminencePerAngle": {
+          "mean": 0.6561,
+          "p50": 0.5973,
+          "p90": 0.8556,
+          "max": 0.9327
+        },
+        "largestLocalProminence": {
+          "angle": 10.0,
+          "z": 74.9,
+          "prominence": 0.9327
+        },
+        "signedStepAcrossLowerDrapeEdge": {
+          "mean": 1.0333,
+          "p50": 0.9625,
+          "p90": 1.2882,
+          "max": 1.3666
+        }
+      },
+      "nifSha256": "d090c3ac1617fc32d6cd51fc55dfb100eb7e0e31cef41ec48253ccd51b3d8dd2"
+    }
+  },
+  "frontNotch": {
+    "V15": {
+      "lateralInterval": [
+        -4,
+        4
+      ],
+      "analysisPlane": "front half y>0.75; orthographic front view; lowest projected garment point across both lower V14-type panels and broad drape",
+      "centreHemZ": 71.6836,
+      "maximumLiftAboveChord": 3.5781,
+      "areaBetweenChordAndRaisedHem": 6.5085,
+      "widthWhereRiseExceedsOneUnit": 2.55,
+      "leftAndRightReferenceZ": [
+        68.8719,
+        69.1137
+      ]
+    },
+    "V16": {
+      "lateralInterval": [
+        -4,
+        4
+      ],
+      "analysisPlane": "front half y>0.75; orthographic front view; lowest projected garment point across both lower V14-type panels and broad drape",
+      "centreHemZ": 69.9463,
+      "maximumLiftAboveChord": 1.8779,
+      "areaBetweenChordAndRaisedHem": 4.1554,
+      "widthWhereRiseExceedsOneUnit": 1.3,
+      "leftAndRightReferenceZ": [
+        68.8719,
+        69.1137
+      ]
+    }
+  },
+  "movement": {
+    "method": "For each NIF deform every vertex using its actual native weights and the same current matrices. The two versions were measured afresh in this run. Triangle SAT uses 1e-6 native tolerance and counts distinct garment triangles. Drape-to-skin and old-lap-to-skin use both faces and edge walls versus every skin part. Cloth/cloth counts cover only exterior faces and include deliberate material contact. Equal counts do not certify identical contact locations.",
+    "sampleCountPerVersion": 47,
+    "sources": {
+      "walk": {
+        "path": "Animations/xbase_anim_female/zz_requiem_walk.kf",
+        "sha256": "115854c6a3e8ca3138240008752e758b4f6ed65f15671c845da792cf5d187470"
+      },
+      "chair": {
+        "path": "Animations/xbase_anim/requiem_chair.kf",
+        "sha256": "bfa983d801ee664b24dfc628929a3dc20875e7bcf58bdb8d5453c2d4cb2ba90c"
+      },
+      "bed": {
+        "path": "Animations/xbase_anim/requiem_bed.kf",
+        "sha256": "9302db8a78e2695c965a465d4ccb07ecdff34c82da15a5a4527c92b41630a0c9"
+      }
+    },
+    "samples": {
+      "neutral": {},
+      "walk_00": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.0
+      },
+      "walk_01": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.08055555
+      },
+      "walk_02": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.16111111
+      },
+      "walk_03": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.24166666
+      },
+      "walk_04": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.32222221
+      },
+      "walk_05": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.40277777
+      },
+      "walk_06": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.48333332
+      },
+      "walk_07": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.56388887
+      },
+      "walk_08": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.64444443
+      },
+      "walk_09": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.72499998
+      },
+      "walk_10": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.80555553
+      },
+      "walk_11": {
+        "file": "walk",
+        "group": "walkforward",
+        "seconds": 0.88611109
+      },
+      "chair_down_00": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 108.0
+      },
+      "chair_down_01": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 108.23250008
+      },
+      "chair_down_02": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 108.46500015
+      },
+      "chair_down_03": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 108.69750023
+      },
+      "chair_down_04": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 108.93000031
+      },
+      "chair_down_05": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 109.16250038
+      },
+      "chair_down_06": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 109.39500046
+      },
+      "chair_down_07": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 109.62750053
+      },
+      "chair_down_08": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 109.86000061
+      },
+      "chair_held": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 111.06000137
+      },
+      "chair_up_00": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 112.26000214
+      },
+      "chair_up_01": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 112.48800182
+      },
+      "chair_up_02": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 112.71600151
+      },
+      "chair_up_03": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 112.9440012
+      },
+      "chair_up_04": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 113.17200089
+      },
+      "chair_up_05": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 113.40000057
+      },
+      "chair_up_06": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 113.62800026
+      },
+      "chair_up_07": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 113.85599995
+      },
+      "chair_up_08": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 114.08399963
+      },
+      "chair_front_entry_0p09s": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 108.09
+      },
+      "chair_front_rise_minus_0p09s": {
+        "file": "chair",
+        "group": "requiemchair40",
+        "seconds": 113.99399963
+      },
+      "prone_side_entry65": {
+        "file": "bed",
+        "group": "requiembedsouth",
+        "seconds": 4.160000061988831
+      },
+      "prone_side_loop_mid": {
+        "file": "bed",
+        "group": "requiembedsouth",
+        "seconds": 9.833333253860474
+      },
+      "prone_side_rise65": {
+        "file": "bed",
+        "group": "requiembedsouth",
+        "seconds": 17.426666164398192
+      },
+      "prone_side_body_fold_probe": {
+        "file": "bed",
+        "group": "requiembedsouth",
+        "seconds": 4.966666666666667
+      },
+      "supine_entry65": {
+        "file": "bed",
+        "group": "requiembedsouthsleep2",
+        "seconds": 44.53500099182129
+      },
+      "supine_loop_mid": {
+        "file": "bed",
+        "group": "requiembedsouthsleep2",
+        "seconds": 46.75
+      },
+      "supine_rise65": {
+        "file": "bed",
+        "group": "requiembedsouthsleep2",
+        "seconds": 50.134999465942386
+      },
+      "t": {
+        "authoredRecipe": "t"
+      },
+      "a": {
+        "authoredRecipe": "a"
+      },
+      "raised": {
+        "authoredRecipe": "raised"
+      },
+      "stride": {
+        "authoredRecipe": "stride"
+      },
+      "sit": {
+        "authoredRecipe": "sit"
+      },
+      "wide_stride": {
+        "authoredRecipe": "wide_stride"
+      }
+    },
+    "groups": {
+      "V15": {
+        "neutralAndStanding": {
+          "samples": 4,
+          "drapeToSkinPeak": 0,
+          "drapeToLeftAndRightLapPeaks": [
+            0,
+            0
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            0,
+            0
+          ],
+          "knotParentsIntersectedByBothTailRoots": 4
+        },
+        "authoredStrideAndSeat": {
+          "samples": 3,
+          "drapeToSkinPeak": 38,
+          "drapeToLeftAndRightLapPeaks": [
+            59,
+            71
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            0,
+            17
+          ],
+          "knotParentsIntersectedByBothTailRoots": 3
+        },
+        "walk": {
+          "samples": 12,
+          "drapeToSkinPeak": 0,
+          "drapeToLeftAndRightLapPeaks": [
+            0,
+            0
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            58,
+            42
+          ],
+          "knotParentsIntersectedByBothTailRoots": 12
+        },
+        "chair": {
+          "samples": 21,
+          "drapeToSkinPeak": 330,
+          "drapeToLeftAndRightLapPeaks": [
+            78,
+            185
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            276,
+            177
+          ],
+          "knotParentsIntersectedByBothTailRoots": 21
+        },
+        "sideBed": {
+          "samples": 4,
+          "drapeToSkinPeak": 327,
+          "drapeToLeftAndRightLapPeaks": [
+            74,
+            257
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            457,
+            319
+          ],
+          "knotParentsIntersectedByBothTailRoots": 4
+        },
+        "supineBed": {
+          "samples": 3,
+          "drapeToSkinPeak": 186,
+          "drapeToLeftAndRightLapPeaks": [
+            75,
+            174
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            105,
+            164
+          ],
+          "knotParentsIntersectedByBothTailRoots": 3
+        }
+      },
+      "V16": {
+        "neutralAndStanding": {
+          "samples": 4,
+          "drapeToSkinPeak": 0,
+          "drapeToLeftAndRightLapPeaks": [
+            0,
+            0
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            0,
+            0
+          ],
+          "knotParentsIntersectedByBothTailRoots": 4
+        },
+        "authoredStrideAndSeat": {
+          "samples": 3,
+          "drapeToSkinPeak": 35,
+          "drapeToLeftAndRightLapPeaks": [
+            66,
+            71
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            0,
+            17
+          ],
+          "knotParentsIntersectedByBothTailRoots": 3
+        },
+        "walk": {
+          "samples": 12,
+          "drapeToSkinPeak": 0,
+          "drapeToLeftAndRightLapPeaks": [
+            0,
+            0
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            58,
+            42
+          ],
+          "knotParentsIntersectedByBothTailRoots": 12
+        },
+        "chair": {
+          "samples": 21,
+          "drapeToSkinPeak": 332,
+          "drapeToLeftAndRightLapPeaks": [
+            83,
+            172
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            276,
+            177
+          ],
+          "knotParentsIntersectedByBothTailRoots": 21
+        },
+        "sideBed": {
+          "samples": 4,
+          "drapeToSkinPeak": 331,
+          "drapeToLeftAndRightLapPeaks": [
+            78,
+            274
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            451,
+            319
+          ],
+          "knotParentsIntersectedByBothTailRoots": 4
+        },
+        "supineBed": {
+          "samples": 3,
+          "drapeToSkinPeak": 185,
+          "drapeToLeftAndRightLapPeaks": [
+            76,
+            184
+          ],
+          "originalLowerLapsToSkinPeaks": [
+            105,
+            164
+          ],
+          "knotParentsIntersectedByBothTailRoots": 3
+        }
+      }
+    },
+    "perPoseArrayFields": [
+      "drapeToSkin",
+      "drapeToLeftLap",
+      "drapeToRightLap",
+      "lowerLeftLapToSkin",
+      "lowerRightLapToSkin"
+    ],
+    "perPoseCounts": {
+      "V15": {
+        "neutral": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_00": [
+          0,
+          0,
+          0,
+          0,
+          17
+        ],
+        "walk_01": [
+          0,
+          0,
+          0,
+          58,
+          0
+        ],
+        "walk_02": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_03": [
+          0,
+          0,
+          0,
+          0,
+          42
+        ],
+        "walk_04": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_05": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_06": [
+          0,
+          0,
+          0,
+          51,
+          0
+        ],
+        "walk_07": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_08": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_09": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_10": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_11": [
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        "chair_down_00": [
+          80,
+          0,
+          0,
+          88,
+          42
+        ],
+        "chair_down_01": [
+          132,
+          0,
+          0,
+          121,
+          49
+        ],
+        "chair_down_02": [
+          0,
+          7,
+          0,
+          26,
+          0
+        ],
+        "chair_down_03": [
+          0,
+          10,
+          13,
+          0,
+          0
+        ],
+        "chair_down_04": [
+          96,
+          44,
+          74,
+          22,
+          0
+        ],
+        "chair_down_05": [
+          264,
+          48,
+          125,
+          250,
+          164
+        ],
+        "chair_down_06": [
+          259,
+          45,
+          103,
+          250,
+          135
+        ],
+        "chair_down_07": [
+          42,
+          55,
+          71,
+          24,
+          0
+        ],
+        "chair_down_08": [
+          0,
+          35,
+          15,
+          0,
+          0
+        ],
+        "chair_held": [
+          0,
+          39,
+          49,
+          0,
+          0
+        ],
+        "chair_up_00": [
+          0,
+          35,
+          15,
+          0,
+          0
+        ],
+        "chair_up_01": [
+          245,
+          42,
+          87,
+          269,
+          106
+        ],
+        "chair_up_02": [
+          330,
+          78,
+          185,
+          276,
+          149
+        ],
+        "chair_up_03": [
+          294,
+          61,
+          155,
+          265,
+          177
+        ],
+        "chair_up_04": [
+          180,
+          52,
+          80,
+          62,
+          8
+        ],
+        "chair_up_05": [
+          0,
+          10,
+          13,
+          0,
+          0
+        ],
+        "chair_up_06": [
+          0,
+          9,
+          0,
+          34,
+          0
+        ],
+        "chair_up_07": [
+          168,
+          0,
+          0,
+          131,
+          63
+        ],
+        "chair_up_08": [
+          80,
+          0,
+          0,
+          88,
+          42
+        ],
+        "chair_front_entry_0p09s": [
+          82,
+          0,
+          0,
+          90,
+          46
+        ],
+        "chair_front_rise_minus_0p09s": [
+          82,
+          0,
+          0,
+          88,
+          46
+        ],
+        "prone_side_entry65": [
+          287,
+          33,
+          52,
+          57,
+          107
+        ],
+        "prone_side_loop_mid": [
+          0,
+          22,
+          99,
+          38,
+          0
+        ],
+        "prone_side_rise65": [
+          327,
+          74,
+          252,
+          30,
+          319
+        ],
+        "prone_side_body_fold_probe": [
+          167,
+          2,
+          257,
+          457,
+          153
+        ],
+        "supine_entry65": [
+          186,
+          75,
+          174,
+          105,
+          164
+        ],
+        "supine_loop_mid": [
+          0,
+          3,
+          89,
+          0,
+          0
+        ],
+        "supine_rise65": [
+          0,
+          20,
+          119,
+          0,
+          0
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "raised": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stride": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sit": [
+          38,
+          59,
+          71,
+          0,
+          0
+        ],
+        "wide_stride": [
+          0,
+          0,
+          0,
+          0,
+          17
+        ]
+      },
+      "V16": {
+        "neutral": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_00": [
+          0,
+          0,
+          0,
+          0,
+          17
+        ],
+        "walk_01": [
+          0,
+          0,
+          0,
+          58,
+          0
+        ],
+        "walk_02": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_03": [
+          0,
+          0,
+          0,
+          0,
+          42
+        ],
+        "walk_04": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_05": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_06": [
+          0,
+          0,
+          0,
+          51,
+          0
+        ],
+        "walk_07": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_08": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_09": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_10": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "walk_11": [
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        "chair_down_00": [
+          60,
+          0,
+          0,
+          88,
+          42
+        ],
+        "chair_down_01": [
+          116,
+          0,
+          0,
+          121,
+          49
+        ],
+        "chair_down_02": [
+          0,
+          13,
+          0,
+          26,
+          0
+        ],
+        "chair_down_03": [
+          0,
+          20,
+          13,
+          0,
+          0
+        ],
+        "chair_down_04": [
+          105,
+          59,
+          67,
+          22,
+          0
+        ],
+        "chair_down_05": [
+          270,
+          59,
+          97,
+          250,
+          164
+        ],
+        "chair_down_06": [
+          257,
+          64,
+          73,
+          250,
+          135
+        ],
+        "chair_down_07": [
+          42,
+          66,
+          77,
+          28,
+          0
+        ],
+        "chair_down_08": [
+          0,
+          51,
+          20,
+          0,
+          0
+        ],
+        "chair_held": [
+          0,
+          53,
+          58,
+          0,
+          0
+        ],
+        "chair_up_00": [
+          0,
+          51,
+          20,
+          0,
+          0
+        ],
+        "chair_up_01": [
+          246,
+          58,
+          69,
+          267,
+          106
+        ],
+        "chair_up_02": [
+          332,
+          83,
+          172,
+          276,
+          149
+        ],
+        "chair_up_03": [
+          293,
+          66,
+          127,
+          265,
+          177
+        ],
+        "chair_up_04": [
+          163,
+          65,
+          68,
+          58,
+          8
+        ],
+        "chair_up_05": [
+          0,
+          20,
+          13,
+          0,
+          0
+        ],
+        "chair_up_06": [
+          0,
+          14,
+          0,
+          34,
+          0
+        ],
+        "chair_up_07": [
+          157,
+          0,
+          0,
+          131,
+          63
+        ],
+        "chair_up_08": [
+          60,
+          0,
+          0,
+          88,
+          42
+        ],
+        "chair_front_entry_0p09s": [
+          69,
+          0,
+          0,
+          90,
+          46
+        ],
+        "chair_front_rise_minus_0p09s": [
+          69,
+          0,
+          0,
+          88,
+          46
+        ],
+        "prone_side_entry65": [
+          288,
+          35,
+          61,
+          57,
+          107
+        ],
+        "prone_side_loop_mid": [
+          0,
+          40,
+          97,
+          38,
+          0
+        ],
+        "prone_side_rise65": [
+          331,
+          78,
+          261,
+          30,
+          319
+        ],
+        "prone_side_body_fold_probe": [
+          170,
+          16,
+          274,
+          451,
+          153
+        ],
+        "supine_entry65": [
+          185,
+          76,
+          184,
+          105,
+          164
+        ],
+        "supine_loop_mid": [
+          0,
+          3,
+          89,
+          0,
+          0
+        ],
+        "supine_rise65": [
+          0,
+          26,
+          125,
+          0,
+          0
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "raised": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stride": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sit": [
+          35,
+          66,
+          71,
+          0,
+          0
+        ],
+        "wide_stride": [
+          0,
+          0,
+          0,
+          0,
+          17
+        ]
+      }
+    },
+    "chairLimits": "The 21 chair frames include the named front chair40 descent, midpoint hold, ascent, and the 0.09-second frontal handoff samples. Runtime locomotion, actor/furniture collision, camera, cloth-to-equipment contacts and crossfades are outside this native shape test.",
+    "bedLimits": "Seven current prone-side and supine bank samples, including the deeper side-fold probe."
+  }
+}

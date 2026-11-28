@@ -1,0 +1,59 @@
+{
+  "status": "TESTED bounded offline/current-KF checks; PARTIAL native standing; full native motion and user acceptance UNTESTED",
+  "garmentTestsPassed": 12,
+  "otherFocusedTestsPassed": 12,
+  "totalFocusedTestsPassed": 24,
+  "nativeParserFilesPassed": 8,
+  "imFemaleNativeSha256": "a5215cbaaeda1c58f6429a66c776f3118e85a3b82de137677c88ee6e02bf0c40",
+  "garmentsSha256": "c49df56552b70e410674dae9f4ebf0b76a46421c6dda7566106e5479f4a41ce8",
+  "profileSha256": "84888f953a28ceb2580c988921b6ce9f77b52b4b453499c6fb17899e8b3f3d7c",
+  "testFileSha256": "ae02f5cfe85f610dbaa51cd0502d07e974594e55358b2055652e120a70d049de",
+  "animationBankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "modifiedNativeSlots": [
+    "Tri Chest 1",
+    "Tri Groin 1"
+  ],
+  "preserved": "All15 skin record sets/rig/materials/21DDS/8FP/addon exact; anterior upper positions/normals/full binding exact; ten protected extreme lower facets exact.",
+  "bedCoverage": {
+    "actualKFPoses": 44,
+    "maxUpperROIUncovered": 0,
+    "maxPelvicInteriorUncovered": 0,
+    "outerFaces": 12554,
+    "maxCollapsed": 0,
+    "maxFlipsOutsideRearBridge": 0
+  },
+  "cameraCoverage": {
+    "lowerFrontViews": 12,
+    "lowerRearViews": 24,
+    "lowerSideViews": 18,
+    "historicalSideWitnesses": 6,
+    "maxFrontVisibleUncovered": 0,
+    "maxRearVisibleUncovered": 0,
+    "maxSideVisibleUncovered": 0
+  },
+  "upperPosterior": {
+    "sourceSkinSamples": 66,
+    "depthViews": 18,
+    "maxVisibleUncovered": 0,
+    "beforeV6NegativeControlExposures": 72,
+    "innerCoreSamplesPerPose": 144,
+    "poses": 8,
+    "minimumSignedGap": 0.08226765093576971
+  },
+  "renderReview": {
+    "images": 61,
+    "bedPairsReviewed": 24,
+    "savedSceneReadback": "PASS",
+    "nativeStandingViews": 2
+  },
+  "contactDiagnostics": {
+    "certifiedZeroContact": false,
+    "sourceRaysPerPose": 798,
+    "maxNormalRayMisses": 61
+  },
+  "limits": [
+    "Static current-KF pose/ROI/depth gates and24visualpairs are bounded; not every continuous animation/race/gear/mattress placement.",
+    "Native standing front/back uses ordinary female Dark Elf PLAYER and production BODY records in a private fixture; bed transitions remain offline evidence.",
+    "Intentional rear bridge source-normal differences and near-opening ray misses remain diagnostics; no global collision-free claim."
+  ]
+}

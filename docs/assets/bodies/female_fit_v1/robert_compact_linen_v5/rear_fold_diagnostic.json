@@ -1,0 +1,142 @@
+{
+  "scope": "Inspect rear bridge facets where frozen skin folds face another direction. Historical candidate native positions/weights and actual bedKF; bounded selected rear facets, no global mesh/contact or final art assertion.",
+  "modelSha256": "578d6fdc6c755ded3ceb2d13f341576f170044d6d0653c66d2a9752695e9f3b6",
+  "bankSha256": "7698fc47f4fc67deea2848db660fe096c9fdb030f937be94b1d8c1b73535bf0f",
+  "group": "requiembedsouth",
+  "secondsFromStart": 4.966666666666667,
+  "facets": [
+    {
+      "ownFace": 484,
+      "sourceFace": 500,
+      "sourceRestCentre": [
+        -0.13792881738535856,
+        -5.9442057609558105,
+        79.33162434895833
+      ],
+      "sourcePosedDoubleArea": 0.017037755856571104,
+      "clothPosedDoubleArea": 0.21304842066069676,
+      "sourceRelativeNormalCosine": -0.13388522967254243,
+      "clothGeometricNormalDotPosterior": 0.09436132193355717,
+      "clothGeometricVsNativeShaderNormalCosine": 0.0885454399427095,
+      "adjacentFaces": [
+        {
+          "ownFace": 480,
+          "sourceFace": 496,
+          "normalCosine": 0.07022576953227087
+        },
+        {
+          "ownFace": 481,
+          "sourceFace": 497,
+          "normalCosine": 0.2341474713090401
+        },
+        {
+          "ownFace": 485,
+          "sourceFace": 501,
+          "normalCosine": 0.9992157210452183
+        }
+      ],
+      "strictNonAdjacentClothIntersections": [],
+      "centroidCameraVisibility": {
+        "back": {
+          "centroidOccludedByActualActor": false,
+          "frontWindingFacesView": true
+        },
+        "rear_right": {
+          "centroidOccludedByActualActor": true,
+          "frontWindingFacesView": false
+        },
+        "rear_left": {
+          "centroidOccludedByActualActor": false,
+          "frontWindingFacesView": true
+        }
+      },
+      "sourcePosedArea": 0.008518877928285552,
+      "clothPosedArea": 0.10652421033034838
+    },
+    {
+      "ownFace": 485,
+      "sourceFace": 501,
+      "sourceRestCentre": [
+        -0.0895224187357259,
+        -5.605958779652913,
+        80.51349639892578
+      ],
+      "sourcePosedDoubleArea": 0.016470013917408446,
+      "clothPosedDoubleArea": 0.20942092853927569,
+      "sourceRelativeNormalCosine": -0.4268939098967642,
+      "clothGeometricNormalDotPosterior": 0.08810864568990881,
+      "clothGeometricVsNativeShaderNormalCosine": 0.1099782742277605,
+      "adjacentFaces": [
+        {
+          "ownFace": 60,
+          "sourceFace": 70,
+          "normalCosine": -0.07678171446504942
+        },
+        {
+          "ownFace": 484,
+          "sourceFace": 500,
+          "normalCosine": 0.9992157210452183
+        },
+        {
+          "ownFace": 514,
+          "sourceFace": 527,
+          "normalCosine": 0.9962342903347942
+        }
+      ],
+      "strictNonAdjacentClothIntersections": [],
+      "centroidCameraVisibility": {
+        "back": {
+          "centroidOccludedByActualActor": false,
+          "frontWindingFacesView": true
+        },
+        "rear_right": {
+          "centroidOccludedByActualActor": true,
+          "frontWindingFacesView": false
+        },
+        "rear_left": {
+          "centroidOccludedByActualActor": false,
+          "frontWindingFacesView": true
+        }
+      },
+      "sourcePosedArea": 0.008235006958704223,
+      "clothPosedArea": 0.10471046426963784
+    }
+  ],
+  "exactCoincidentPairedPosedCoordinates": true,
+  "exactOppositeNativeFaceWinding": true,
+  "rearNormalSamples": 130,
+  "rearNormalVisibleMisses": 0,
+  "rearNormalRawClothMisses": 0,
+  "rearNormalActorOccludedMisses": 0,
+  "rearCameraCoverage": {
+    "back": {
+      "sourceSamples": 520,
+      "frontFacingSourceSamples": 520,
+      "clothCoveredFrontSamples": 520,
+      "otherActorOccludedClothMisses": 0,
+      "visibleUncoveredSamples": 0,
+      "visibleUncoveredSourceFaces": [],
+      "misses": []
+    },
+    "rear_right": {
+      "sourceSamples": 520,
+      "frontFacingSourceSamples": 516,
+      "clothCoveredFrontSamples": 516,
+      "otherActorOccludedClothMisses": 0,
+      "visibleUncoveredSamples": 0,
+      "visibleUncoveredSourceFaces": [],
+      "misses": []
+    },
+    "rear_left": {
+      "sourceSamples": 520,
+      "frontFacingSourceSamples": 516,
+      "clothCoveredFrontSamples": 516,
+      "otherActorOccludedClothMisses": 0,
+      "visibleUncoveredSamples": 0,
+      "visibleUncoveredSourceFaces": [],
+      "misses": []
+    }
+  },
+  "candidateStatus": "HISTORICAL REJECTED or SUPERSEDED candidate; retained for failure/negative-control evidence, not accepted final V5",
+  "acceptedFinalCandidate": false
+}

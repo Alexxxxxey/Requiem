@@ -1,0 +1,874 @@
+{
+  "referenceV14Sha256": "72e997ecc2ab522696f9551eb83619e4b2d654186282505fb02d6bf227a20bb1",
+  "candidateV15Sha256": "ffcdc606fdab7a5dc186e1589047085fbba5db92f66f2efbe20cbd64e325565d",
+  "scope": "Native Imperial NIF4 trial. Includes every skinned body part in the ordinary BODY mesh, including both hands, arms and the combined legs. Head and equipment are external to this NIF. No fabric vs fabric interlock is scored as a skin penetration.",
+  "previousParts": "133-block V14 source checked. Every old nonroot block is byte-identical. Header count and 5 new child links of the root change. Target has 39 bones and 24 visible meshes.",
+  "pieceOrder": [
+    "Bias Drape",
+    "Tie Turn",
+    "Tie Cross",
+    "Tie Long",
+    "Tie Short"
+  ],
+  "nativeMeshChecks": {
+    "Bias Drape": {
+      "vertices": 6958,
+      "triangles": 11776,
+      "weldedTopology": {
+        "geometricBoundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "inconsistentlyOrientedEdges": 0,
+        "degenerateFaces": 0,
+        "signedVolume": 36.19214643370045
+      },
+      "maximumWeightSumError": 4.4e-08,
+      "maximumNativeBoundsOvershoot": 0.0
+    },
+    "Tie Turn": {
+      "vertices": 393,
+      "triangles": 736,
+      "weldedTopology": {
+        "geometricBoundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "inconsistentlyOrientedEdges": 0,
+        "degenerateFaces": 0,
+        "signedVolume": 2.052673138525259
+      },
+      "maximumWeightSumError": 3.1e-08,
+      "maximumNativeBoundsOvershoot": 0.0
+    },
+    "Tie Cross": {
+      "vertices": 393,
+      "triangles": 736,
+      "weldedTopology": {
+        "geometricBoundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "inconsistentlyOrientedEdges": 0,
+        "degenerateFaces": 0,
+        "signedVolume": 2.2132628732370407
+      },
+      "maximumWeightSumError": 3.7e-08,
+      "maximumNativeBoundsOvershoot": 0.0
+    },
+    "Tie Long": {
+      "vertices": 393,
+      "triangles": 736,
+      "weldedTopology": {
+        "geometricBoundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "inconsistentlyOrientedEdges": 0,
+        "degenerateFaces": 0,
+        "signedVolume": 1.6591333448194447
+      },
+      "maximumWeightSumError": 3e-08,
+      "maximumNativeBoundsOvershoot": 0.0
+    },
+    "Tie Short": {
+      "vertices": 393,
+      "triangles": 736,
+      "weldedTopology": {
+        "geometricBoundaryEdges": 0,
+        "nonmanifoldEdges": 0,
+        "inconsistentlyOrientedEdges": 0,
+        "degenerateFaces": 0,
+        "signedVolume": 0.7179378891379417
+      },
+      "maximumWeightSumError": 2.8e-08,
+      "maximumNativeBoundsOvershoot": 0.0
+    }
+  },
+  "neutralMountCenters": {
+    "Tie Turn": [
+      -11.089,
+      4.3658,
+      81.8877
+    ],
+    "Tie Cross": [
+      -11.2996,
+      4.5853,
+      81.6602
+    ],
+    "Tie Long": [
+      -11.0836,
+      4.2675,
+      81.4385
+    ],
+    "Tie Short": [
+      -10.8023,
+      4.8559,
+      81.4791
+    ]
+  },
+  "nativeLeftHipPivot": [
+    -6.6194,
+    1.1918,
+    76.059
+  ],
+  "maxWeightDeltaFromNativeSourceBlend": {
+    "Bias Drape": 5.5e-08,
+    "Tie Turn": 4.8e-08,
+    "Tie Cross": 4.8e-08,
+    "Tie Long": 4.5e-08,
+    "Tie Short": 4e-08
+  },
+  "poseSources": {
+    "Animations/xbase_anim_female/zz_requiem_walk.kf": "115854c6a3e8ca3138240008752e758b4f6ed65f15671c845da792cf5d187470",
+    "Animations/xbase_anim/requiem_chair.kf": "bfa983d801ee664b24dfc628929a3dc20875e7bcf58bdb8d5453c2d4cb2ba90c",
+    "Animations/xbase_anim/requiem_bed.kf": "9302db8a78e2695c965a465d4ccb07ecdff34c82da15a5a4527c92b41630a0c9"
+  },
+  "methods": {
+    "skinContact": "Triangle SAT with 1e-6 tolerance on both surfaces and all thickness walls of each new piece against all 17,014 native skin triangles. Count distinct intersecting garment triangles in each sample. These counts include intersections and tangential contact.",
+    "rootInterlocksKnotSamples": "Number of samples with physical triangle contact of the first longitudinal ring-to-ring section or root cap against either knot ribbon. Intentional fabric interlock.",
+    "rootNearestKnotGap": "Exact unsigned distance, native units, from each tail root section centre to the closest triangle of either knot ribbon.",
+    "mountGap": "Distance, native units, between the posed tail root centre and the barycentric source point on the original V14 hip panel and/or V9 waistband whose field drives the root cross-section. The rest separation includes the thickness of the knot.",
+    "verticalDropRootToTip": "Difference between root and tip section centre heights in world native units. Negative values denote a tip above its root in a rotated pose.",
+    "tailSpanRatio": "Current straight-line root-to-tip length divided by the neutral root-to-tip length.",
+    "tipSignedSkinGap": "Nearest tip centre to any skin surface. Sign determined by the nearest native face winding is a local diagnostic, particularly at open body-piece boundaries. Native units.",
+    "endpoints": "Centres of the first and last physical cross-sections of each hanging cloth end from the authoring vertex mapping, read back in the emitted NIF.",
+    "skinTriangleRanges": "Maximum per piece in a pose group. Nonzero poses list the union of all touched skin parts. Other ranges give min and max over the group. Per-part counts may overlap at adjoining skin boundaries."
+  },
+  "groups": {
+    "nativeRestAndStanding": {
+      "samples": 4,
+      "maxIntersectingWrapTrianglesByPiece": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxDegenerateTriangles": 0,
+      "Tie Long": {
+        "rootNearestKnotGap": [
+          0.2631,
+          0.2631
+        ],
+        "mountGap": [
+          0.5665,
+          0.5665
+        ],
+        "verticalDropRootToTip": [
+          4.7209,
+          4.7209
+        ],
+        "tailSpanRatio": [
+          1.0,
+          1.0
+        ],
+        "tipSignedSkinGap": [
+          2.0752,
+          2.0752
+        ],
+        "rootInterlocksKnotSamples": 4
+      },
+      "Tie Short": {
+        "rootNearestKnotGap": [
+          0.099,
+          0.099
+        ],
+        "mountGap": [
+          0.5356,
+          0.5356
+        ],
+        "verticalDropRootToTip": [
+          3.2471,
+          3.2471
+        ],
+        "tailSpanRatio": [
+          1.0,
+          1.0
+        ],
+        "tipSignedSkinGap": [
+          1.6405,
+          1.6405
+        ],
+        "rootInterlocksKnotSamples": 4
+      }
+    },
+    "authoredStrideAndSeat": {
+      "samples": 3,
+      "maxIntersectingWrapTrianglesByPiece": [
+        38,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxDegenerateTriangles": 0,
+      "posesWithSkinContact": {
+        "sit": [
+          38,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "skinPartsTouched": {
+        "Bias Drape": [
+          "Tri Right Upper Leg"
+        ]
+      },
+      "perPiecePeakBySkinPart": {
+        "Bias Drape": {
+          "Tri Right Upper Leg": 38
+        }
+      },
+      "Tie Long": {
+        "rootNearestKnotGap": [
+          0.1393,
+          0.1957
+        ],
+        "mountGap": [
+          0.5603,
+          0.566
+        ],
+        "verticalDropRootToTip": [
+          4.1575,
+          4.9581
+        ],
+        "tailSpanRatio": [
+          0.89518,
+          1.00935
+        ],
+        "tipSignedSkinGap": [
+          0.9763,
+          2.0494
+        ],
+        "rootInterlocksKnotSamples": 3
+      },
+      "Tie Short": {
+        "rootNearestKnotGap": [
+          0.0825,
+          0.0897
+        ],
+        "mountGap": [
+          0.5282,
+          0.5353
+        ],
+        "verticalDropRootToTip": [
+          2.1984,
+          2.8817
+        ],
+        "tailSpanRatio": [
+          0.67593,
+          0.90059
+        ],
+        "tipSignedSkinGap": [
+          1.3496,
+          1.6269
+        ],
+        "rootInterlocksKnotSamples": 3
+      }
+    },
+    "walkKF": {
+      "samples": 12,
+      "maxIntersectingWrapTrianglesByPiece": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxDegenerateTriangles": 0,
+      "Tie Long": {
+        "rootNearestKnotGap": [
+          0.1955,
+          0.2619
+        ],
+        "mountGap": [
+          0.5643,
+          0.5662
+        ],
+        "verticalDropRootToTip": [
+          4.6444,
+          4.9128
+        ],
+        "tailSpanRatio": [
+          0.98046,
+          1.05306
+        ],
+        "tipSignedSkinGap": [
+          0.3325,
+          2.0997
+        ],
+        "rootInterlocksKnotSamples": 12
+      },
+      "Tie Short": {
+        "rootNearestKnotGap": [
+          0.0844,
+          0.1032
+        ],
+        "mountGap": [
+          0.5334,
+          0.5353
+        ],
+        "verticalDropRootToTip": [
+          2.718,
+          3.4102
+        ],
+        "tailSpanRatio": [
+          0.8513,
+          1.03767
+        ],
+        "tipSignedSkinGap": [
+          1.6264,
+          1.6854
+        ],
+        "rootInterlocksKnotSamples": 12
+      }
+    },
+    "chairKF": {
+      "samples": 19,
+      "maxIntersectingWrapTrianglesByPiece": [
+        330,
+        104,
+        74,
+        124,
+        96
+      ],
+      "maxDegenerateTriangles": 0,
+      "posesWithSkinContact": {
+        "sit_down_13": [
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sit_down_14": [
+          132,
+          104,
+          74,
+          92,
+          96
+        ],
+        "sit_down_17": [
+          96,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sit_down_18": [
+          264,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sit_down_19": [
+          259,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sit_down_20": [
+          42,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stand_up_23": [
+          245,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stand_up_24": [
+          330,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stand_up_25": [
+          294,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stand_up_26": [
+          180,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stand_up_29": [
+          168,
+          104,
+          74,
+          124,
+          64
+        ],
+        "stand_up_30": [
+          80,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "skinPartsTouched": {
+        "Bias Drape": [
+          "Tri Left Wrist",
+          "Tri Right Hand",
+          "Tri Right Upper Leg"
+        ],
+        "Tie Turn": [
+          "Tri Left Wrist"
+        ],
+        "Tie Cross": [
+          "Tri Left Wrist"
+        ],
+        "Tie Long": [
+          "Tri Left Wrist"
+        ],
+        "Tie Short": [
+          "Tri Left Wrist"
+        ]
+      },
+      "perPiecePeakBySkinPart": {
+        "Bias Drape": {
+          "Tri Left Wrist": 83,
+          "Tri Right Hand": 85,
+          "Tri Right Upper Leg": 330
+        },
+        "Tie Turn": {
+          "Tri Left Wrist": 104
+        },
+        "Tie Cross": {
+          "Tri Left Wrist": 74
+        },
+        "Tie Long": {
+          "Tri Left Wrist": 124
+        },
+        "Tie Short": {
+          "Tri Left Wrist": 96
+        }
+      },
+      "Tie Long": {
+        "rootNearestKnotGap": [
+          0.1532,
+          0.2606
+        ],
+        "mountGap": [
+          0.5615,
+          0.5657
+        ],
+        "verticalDropRootToTip": [
+          3.7217,
+          4.8081
+        ],
+        "tailSpanRatio": [
+          0.89595,
+          1.02893
+        ],
+        "tipSignedSkinGap": [
+          0.0867,
+          1.9916
+        ],
+        "rootInterlocksKnotSamples": 19
+      },
+      "Tie Short": {
+        "rootNearestKnotGap": [
+          0.0774,
+          0.0996
+        ],
+        "mountGap": [
+          0.5294,
+          0.5349
+        ],
+        "verticalDropRootToTip": [
+          2.2256,
+          3.3677
+        ],
+        "tailSpanRatio": [
+          0.70338,
+          1.03503
+        ],
+        "tipSignedSkinGap": [
+          0.0546,
+          1.6305
+        ],
+        "rootInterlocksKnotSamples": 19
+      }
+    },
+    "sideBedKF": {
+      "samples": 4,
+      "maxIntersectingWrapTrianglesByPiece": [
+        327,
+        18,
+        0,
+        0,
+        0
+      ],
+      "maxDegenerateTriangles": 0,
+      "posesWithSkinContact": {
+        "prone_side_entry65": [
+          287,
+          18,
+          0,
+          0,
+          0
+        ],
+        "prone_side_rise65": [
+          327,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prone_side_body_fold_probe": [
+          167,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "skinPartsTouched": {
+        "Bias Drape": [
+          "Tri Groin 0",
+          "Tri Left hand",
+          "Tri Right Upper Leg"
+        ],
+        "Tie Turn": [
+          "Tri Left hand"
+        ]
+      },
+      "perPiecePeakBySkinPart": {
+        "Bias Drape": {
+          "Tri Groin 0": 116,
+          "Tri Left hand": 191,
+          "Tri Right Upper Leg": 215
+        },
+        "Tie Turn": {
+          "Tri Left hand": 18
+        }
+      },
+      "Tie Long": {
+        "rootNearestKnotGap": [
+          0.0883,
+          0.2565
+        ],
+        "mountGap": [
+          0.4122,
+          0.5498
+        ],
+        "verticalDropRootToTip": [
+          -3.0276,
+          4.4873
+        ],
+        "tailSpanRatio": [
+          0.9145,
+          1.10982
+        ],
+        "tipSignedSkinGap": [
+          0.8618,
+          1.5935
+        ],
+        "rootInterlocksKnotSamples": 4
+      },
+      "Tie Short": {
+        "rootNearestKnotGap": [
+          0.0497,
+          0.0774
+        ],
+        "mountGap": [
+          0.4063,
+          0.5188
+        ],
+        "verticalDropRootToTip": [
+          -1.3146,
+          1.9597
+        ],
+        "tailSpanRatio": [
+          0.66465,
+          1.05143
+        ],
+        "tipSignedSkinGap": [
+          0.5806,
+          1.3034
+        ],
+        "rootInterlocksKnotSamples": 4
+      }
+    },
+    "supineBedKF": {
+      "samples": 3,
+      "maxIntersectingWrapTrianglesByPiece": [
+        186,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxDegenerateTriangles": 0,
+      "posesWithSkinContact": {
+        "supine_entry65": [
+          186,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "skinPartsTouched": {
+        "Bias Drape": [
+          "Tri Right Hand",
+          "Tri Right Upper Leg"
+        ]
+      },
+      "perPiecePeakBySkinPart": {
+        "Bias Drape": {
+          "Tri Right Hand": 58,
+          "Tri Right Upper Leg": 135
+        }
+      },
+      "Tie Long": {
+        "rootNearestKnotGap": [
+          0.0737,
+          0.2845
+        ],
+        "mountGap": [
+          0.5396,
+          0.5659
+        ],
+        "verticalDropRootToTip": [
+          0.6822,
+          4.3922
+        ],
+        "tailSpanRatio": [
+          0.90288,
+          0.97851
+        ],
+        "tipSignedSkinGap": [
+          1.3389,
+          2.0218
+        ],
+        "rootInterlocksKnotSamples": 3
+      },
+      "Tie Short": {
+        "rootNearestKnotGap": [
+          0.0692,
+          0.1024
+        ],
+        "mountGap": [
+          0.5094,
+          0.535
+        ],
+        "verticalDropRootToTip": [
+          -1.6214,
+          2.3688
+        ],
+        "tailSpanRatio": [
+          0.63076,
+          1.03568
+        ],
+        "tipSignedSkinGap": [
+          0.2318,
+          1.5667
+        ],
+        "rootInterlocksKnotSamples": 3
+      }
+    }
+  },
+  "limits": "Bounded frame samples without equipment, head, furniture or physical cloth simulation. Earlier V14 intersections are present in its original unchanged pieces and are reported in the V14 evidence.",
+  "status": "TESTED sampled native fit and attachment. Skin contacts in chair and bed transitions are retained in the per-pose measurements.",
+  "nativeReadback": {
+    "Imperial": "ffcdc606fdab7a5dc186e1589047085fbba5db92f66f2efbe20cbd64e325565d",
+    "Dunmer": "a1f2434f7eb1d7a885f7916b462bf781bcc2f43c15107042760ee421aa568dbb",
+    "preservedV14Hashes": {
+      "Imperial": "72e997ecc2ab522696f9551eb83619e4b2d654186282505fb02d6bf227a20bb1",
+      "Dunmer": "5e1d4c155dda7cbfaaf6961d636e2e6acdba9a9f647f3fbf1418d90b45b28cb3"
+    },
+    "newRecordsIdenticalAcrossRaces": 20,
+    "openmwNiftest": "Passed on both trial files."
+  },
+  "continuousDrape": {
+    "gridRowsAndColumns": [
+      23,
+      129
+    ],
+    "bindSeamAzimuthDegreesRelativeToForward": -71.0,
+    "maxPosedCircumferenceSeamGapAcrossBothFaces": 0.0,
+    "maxAdjacentLowerEdgeHeightChangeInFront20Degrees": 0.26589,
+    "frontLowerEdgeAzimuthSampleSpacingDegrees": 2.8125,
+    "closedWeldedSurface": true
+  },
+  "poseLabelMap": {
+    "walkforward_00": {
+      "fraction": 0.0,
+      "timeInKFSeconds": 0.0
+    },
+    "walkforward_01": {
+      "fraction": 0.083333,
+      "timeInKFSeconds": 0.080556
+    },
+    "walkforward_02": {
+      "fraction": 0.166667,
+      "timeInKFSeconds": 0.161111
+    },
+    "walkforward_03": {
+      "fraction": 0.25,
+      "timeInKFSeconds": 0.241667
+    },
+    "walkforward_04": {
+      "fraction": 0.333333,
+      "timeInKFSeconds": 0.322222
+    },
+    "walkforward_05": {
+      "fraction": 0.416667,
+      "timeInKFSeconds": 0.402778
+    },
+    "walkforward_06": {
+      "fraction": 0.5,
+      "timeInKFSeconds": 0.483333
+    },
+    "walkforward_07": {
+      "fraction": 0.583333,
+      "timeInKFSeconds": 0.563889
+    },
+    "walkforward_08": {
+      "fraction": 0.666667,
+      "timeInKFSeconds": 0.644444
+    },
+    "walkforward_09": {
+      "fraction": 0.75,
+      "timeInKFSeconds": 0.725
+    },
+    "walkforward_10": {
+      "fraction": 0.833333,
+      "timeInKFSeconds": 0.805556
+    },
+    "walkforward_11": {
+      "fraction": 0.916667,
+      "timeInKFSeconds": 0.886111
+    },
+    "requiemchair40_12": {
+      "fraction": 0.5,
+      "timeInKFSeconds": 111.060001
+    },
+    "sit_down_13": {
+      "fraction": 0.0,
+      "timeInKFSeconds": 108.0
+    },
+    "sit_down_14": {
+      "fraction": 0.125,
+      "timeInKFSeconds": 108.2325
+    },
+    "sit_down_15": {
+      "fraction": 0.25,
+      "timeInKFSeconds": 108.465
+    },
+    "sit_down_16": {
+      "fraction": 0.375,
+      "timeInKFSeconds": 108.6975
+    },
+    "sit_down_17": {
+      "fraction": 0.5,
+      "timeInKFSeconds": 108.93
+    },
+    "sit_down_18": {
+      "fraction": 0.625,
+      "timeInKFSeconds": 109.1625
+    },
+    "sit_down_19": {
+      "fraction": 0.75,
+      "timeInKFSeconds": 109.395
+    },
+    "sit_down_20": {
+      "fraction": 0.875,
+      "timeInKFSeconds": 109.627501
+    },
+    "sit_down_21": {
+      "fraction": 1.0,
+      "timeInKFSeconds": 109.860001
+    },
+    "stand_up_22": {
+      "fraction": 0.0,
+      "timeInKFSeconds": 112.260002
+    },
+    "stand_up_23": {
+      "fraction": 0.125,
+      "timeInKFSeconds": 112.488002
+    },
+    "stand_up_24": {
+      "fraction": 0.25,
+      "timeInKFSeconds": 112.716002
+    },
+    "stand_up_25": {
+      "fraction": 0.375,
+      "timeInKFSeconds": 112.944001
+    },
+    "stand_up_26": {
+      "fraction": 0.5,
+      "timeInKFSeconds": 113.172001
+    },
+    "stand_up_27": {
+      "fraction": 0.625,
+      "timeInKFSeconds": 113.400001
+    },
+    "stand_up_28": {
+      "fraction": 0.75,
+      "timeInKFSeconds": 113.628
+    },
+    "stand_up_29": {
+      "fraction": 0.875,
+      "timeInKFSeconds": 113.856
+    },
+    "stand_up_30": {
+      "fraction": 1.0,
+      "timeInKFSeconds": 114.084
+    }
+  },
+  "clothLayerDiagnostic": {
+    "method": "Distinct exterior triangles of Bias Drape intersecting exterior facets of each retained V14 lap; deliberate tucks and fabric interlocks are included.",
+    "layersInOrder": [
+      "V14 Left",
+      "V14 Right"
+    ],
+    "peakCrossingFacetsByGroup": {
+      "nativeRestAndStanding": [
+        0,
+        0
+      ],
+      "authoredStrideAndSeat": [
+        59,
+        71
+      ],
+      "walkKF": [
+        0,
+        0
+      ],
+      "chairKF": [
+        78,
+        185
+      ],
+      "sideBedKF": [
+        74,
+        257
+      ],
+      "supineBedKF": [
+        75,
+        174
+      ]
+    },
+    "settledChairMidHold": {
+      "secondsInShippedChairKF": 111.060001,
+      "newExteriorFacetsIntersectingV14Left": 39,
+      "newExteriorFacetsIntersectingV14Right": 49,
+      "newFacetsTouchingSkinAcrossAllFivePieces": 0
+    }
+  },
+  "attachmentSummary": {
+    "samplesWithBothTailRootsIntersectingKnot": 45,
+    "sampleCount": 45,
+    "notes": "Contact of the swept root section is intentional. The knot sits on the anatomical left. Some wrist/hand motion passes through it. The merged waist fabric can meet the thighs on chair transitions and during the fold into bed."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "engine": "OpenMW 0.51.0",
+  "subject": "Ordinary female Dark Elf NPC, third-person world model, isolated floor scene.",
+  "referenceModel": "meshes/Requiem/bodies/robert_frame/de_f.nif",
+  "v14ModelSha256": "5e1d4c155dda7cbfaaf6961d636e2e6acdba9a9f647f3fbf1418d90b45b28cb3",
+  "v15ModelSha256": "a1f2434f7eb1d7a885f7916b462bf781bcc2f43c15107042760ee421aa568dbb",
+  "nativeParserExit": 0,
+  "nativeFrameSizePx": [
+    1500,
+    1000
+  ],
+  "sourceFramesCheckedPerModel": 15,
+  "lighting": "Matched neutral interior daylight with a rear-left key and a softer front fill.",
+  "standingPose": "Held native idle. For the front-left, left and rear-left views an upper-left-arm-only idlehh pose reveals the hip while keeping the body in idle.",
+  "controls": "Matching original screenshot crop rectangles. The upper-body control region is x=520..979, y=170..274, 48300 pixels. Each view reports the number of pixels differing by more than 8/255 in a color channel.",
+  "motionScope": "Held native walk, chair and side-bed frames. Continuous gameplay and furniture or equipment contact require separate checks.",
+  "sheets": {
+    "standing.jpg": {
+      "sha256": "f28ec6b5b8ed41cf4609006f83df8587ae1d214d960dcfa9a798a32068e6c515",
+      "views": {
+        "front": {
+          "command": "fitfront idle 0.0",
+          "nativeCropRectPx": [
+            515,
+            271,
+            985,
+            661
+          ],
+          "v14FrameSha256": "6f6f7dad70c6ace926fa0a3b84d2da398059df363cbe21d421dcefb3013ef547",
+          "v15FrameSha256": "9a94fc3641823e2603296c9065ae169844e7db2a42390901f903a99e0e348ddd",
+          "upperBodyControlPixelsOverTolerance": 0
+        },
+        "frontleft_neutral": {
+          "command": "fitfrontleftopen idle 0.0",
+          "nativeCropRectPx": [
+            514,
+            273,
+            984,
+            663
+          ],
+          "v14FrameSha256": "00d6e829e1e12ee096aa9b9a0b9d2e2b5ef92821aebb9be5042985a2ecb090cb",
+          "v15FrameSha256": "c68a1d159d98e07b9e1f1ca591885807d4f1c8cfb1c6b9277ae737fdd5badf5b",
+          "upperBodyControlPixelsOverTolerance": 0
+        },
+        "side_neutral": {
+          "command": "fitsideleftopen idle 0.0",
+          "nativeCropRectPx": [
+            511,
+            285,
+            981,
+            675
+          ],
+          "v14FrameSha256": "5c4147a44204c5a1c337c151ac74ef518f5a060027fdb5b31db344039406aa61",
+          "v15FrameSha256": "7f3fa1289e11320f5e383a9a75f8351ff284c345e95e3ffdcb43dfaa207650ea",
+          "upperBodyControlPixelsOverTolerance": 3
+        },
+        "backleft_neutral": {
+          "command": "fitbackleftopen idle 0.0",
+          "nativeCropRectPx": [
+            515,
+            273,
+            985,
+            663
+          ],
+          "v14FrameSha256": "9f46976f21636193df3732667c48995a46f72cb59e55d879ba6b397f7bbdddfc",
+          "v15FrameSha256": "b358955ed1c14209992c834f11d3ffbf243cf76e3dba88e89112b698f8271ce9",
+          "upperBodyControlPixelsOverTolerance": 0
+        }
+      }
+    },
+    "movement.jpg": {
+      "sha256": "19feefc1aa68072f20cf7cb489eb0fefd18e75c2283bd6c46602c1e25a023168",
+      "views": {
+        "walk_25": {
+          "command": "fitwalkleft walkforward 0.25",
+          "nativeCropRectPx": [
+            530,
+            325,
+            1000,
+            715
+          ],
+          "v14FrameSha256": "ace5d22519f6abff2cb65150b39abbad6e2732fd03e2aa8216671ed42570b28a",
+          "v15FrameSha256": "3073a9174ac626774f01ee286a459eb13b3d8f38d8c602ca8fc2011188959594",
+          "upperBodyControlPixelsOverTolerance": 0
+        },
+        "walk_72": {
+          "command": "fitwalkleft walkforward 0.72",
+          "nativeCropRectPx": [
+            500,
+            365,
+            970,
+            755
+          ],
+          "v14FrameSha256": "ae6543808bd812984108f2a9273563f1b7d533e55780ad2c51a3bd09bed6823f",
+          "v15FrameSha256": "b5e23c74ed012f5fb2377d086110da0703c990914fbe5426874baa1ca2393faa",
+          "upperBodyControlPixelsOverTolerance": 0
+        },
+        "chair_side": {
+          "command": "fitchairside requiemchair40 0.503",
+          "nativeCropRectPx": [
+            664,
+            520,
+            1134,
+            910
+          ],
+          "v14FrameSha256": "148be9492c91c546cc7de2e317a9c8cfb12523aa0a1e2e24381b3e03328cf1e0",
+          "v15FrameSha256": "ab76005fdc5d2e14e6376ca1c7177ee535a4caf81b707f464f5847f4c788bc66",
+          "upperBodyControlPixelsOverTolerance": 0
+        },
+        "chair_exit": {
+          "command": "fitchairleft requiemchair40 0.81263",
+          "nativeCropRectPx": [
+            508,
+            375,
+            978,
+            765
+          ],
+          "v14FrameSha256": "eebf3d9254b441a37cce59ff98a4d7b0c777479347348bbcc5499fed81b1b37d",
+          "v15FrameSha256": "cfc2f9be3ba3aab9668714becc3f0928058e31f61bf459a1da18c167082e50b4",
+          "upperBodyControlPixelsOverTolerance": 0
+        }
+      }
+    }
+  }
+}

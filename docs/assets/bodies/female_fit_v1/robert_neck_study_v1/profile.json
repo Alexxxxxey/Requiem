@@ -1,0 +1,75 @@
+{
+  "id": "requiem_robert_neck_study_v1",
+  "revision": 1,
+  "status": "AUTHORING bounded neck shortening; native and final art acceptance UNTESTED",
+  "neckOnly": true,
+  "selectedBuild": "Minimal Robert frame with a separately authorized bounded neck shortening",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "bodyDerivative": {
+    "kind": "neck-shortening-v1",
+    "baseBodyJson": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+    "baseBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "approvedParts": [
+      "Tri Neck",
+      "Tri Chest 0"
+    ],
+    "roi": {
+      "z": [
+        115.0,
+        122.67
+      ],
+      "maxAbsX": 5.5,
+      "y": [
+        -3.94,
+        6.07
+      ]
+    },
+    "maximumDownwardNative": 1.5,
+    "headTranslationNative": [
+      0,
+      0,
+      -1.5
+    ],
+    "referenceScene": "docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+    "referenceSceneSha256": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+    "referenceProfile": "tools/body_assets/dark_seducer_frame_fit_v4.json",
+    "referenceProfileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682"
+  },
+  "neckShortening": {
+    "verticalFadeZ": [
+      115.0,
+      122.55
+    ],
+    "shorteningNative": 1.5,
+    "axisY": 1.062898,
+    "supportRadiiXY": [
+      5.5,
+      5.0
+    ],
+    "supportFadeRadius": [
+      0.85,
+      1.0
+    ]
+  },
+  "preview": {
+    "clothClearance": 0.45,
+    "legAdductionDegrees": 6.0,
+    "skinRGBA": [
+      160,
+      150,
+      160,
+      255
+    ],
+    "clothRGBA": [
+      50,
+      50,
+      55,
+      255
+    ]
+  },
+  "scope": {
+    "topologyUVWeightsBonesBinds": "unchanged",
+    "positions": "Z only inside declared neck support; original source body JSON stays read-only",
+    "native": "no new game asset or installation in this study"
+  }
+}
