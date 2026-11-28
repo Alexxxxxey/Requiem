@@ -1,0 +1,134 @@
+{
+  "revision": "Б4",
+  "selectedOn": "2026-11-17",
+  "image": "concept_b4_front_back.png",
+  "sourceGeneratedImage": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-70c5506c-81df-4be5-a463-bf501c69e9ba.png",
+  "sha256": "8d372a9517e04785fb2bcc4224045dae21bb6b621f75b5e49549594ac6237218",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "status": {
+    "artDirection": "DECIDED",
+    "conceptArchive": "IMPLEMENTED",
+    "gameModel": "NOT IMPLEMENTED",
+    "bodyFitAndAnimation": "TESTED V26: six exact protected BODY/head/other armor/Hair/39-bone rig scenes,35 CU source bindings; five CU poses/four Head cases no measured BODY/head crossings; straight rear band and14rear stations pass. V25 breast fit retained. Inherited lower-garment motion KNOWN ISSUE; native animation UNTESTED.",
+    "working2DReference": "IMPLEMENTED",
+    "offline3DBlockout": "IMPLEMENTED V26 visible rear leather: rounded arch, narrow supports, straight lower strap, real overlaps/holes and5square frames. Both bounded final readers TESTED PASS; user/native acceptance UNTESTED.",
+    "sharedBody": "IMPLEMENTED / bounded neck-only derivative6bf1 of minimal Robert6158; all other geometry/rig preserved, native motion UNTESTED",
+    "nativeCreatureReplacement": "NOT IMPLEMENTED",
+    "currentDrawnColorReferences": "IMPLEMENTED",
+    "plateConceptMatch": "TESTED bounded final actual review of three marked bend directions, broader rear shoulder without hook and front join. Projected proof is separate; whole-armor exact-copy and user art acceptance are not claimed. V19 art verdict superseded for signed curvature."
+  },
+  "purpose": "Original female Dark Seducer visual replacement for Requiem; approved 2D art direction only",
+  "bodyTarget": "Reusable neck-only derivative6bf1ebd5 of minimal Robert6158c3f5; explicitly authorized bounded Neck/Chest0 exception, no broad form7 reconstruction",
+  "approvedFeatures": [
+    "Dark-grey metal, dark-green skirt, silver edges and black leather; latest user palette overrides violet only",
+    "Б4 compact forward-oriented pauldrons; retain their reduced size",
+    "High-collar cropped cuirass with fully opaque chest and exposed abdomen",
+    "Open back with the narrow functional straps shown in the concept",
+    "Full-finger leather gloves; forearm metal ends at wrist, no metal over hands",
+    "Opaque short battle skirt and hip tassets; no trousers",
+    "Bare knees; metal only on shins, plain leather feet",
+    "Keep current helmet, natural adult body proportions and black hair direction"
+  ],
+  "rejectedRevision": {
+    "revision": "Б5",
+    "reason": "User preferred Б4; do not extend forearm metal onto hands"
+  },
+  "productionNext": [
+    "Review V26 visible leather back and retained V25 breast fit in actual comparisons and saved poses before adding front steel; no rear plate may conceal unresolved leather construction.",
+    "Develop proper rigid hip-plate articulation with cloth/hand clearance; current analytic binding remains provisional",
+    "Refine character-specific face/hair/material maps and production cloth/armor/neck binding",
+    "Verify native deformation and rendering before optional creature delivery; no global NPC replacement"
+  ],
+  "bodySource": {
+    "installedVersion": "0.3",
+    "readme": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/ReadMeEng.txt",
+    "permissionExcerpt": "All meshes, textures and esp-files from the mod can be used anywhere without asking, but don't forget about credits.",
+    "credits": [
+      "Robert",
+      "Razorpony",
+      "Bahamut",
+      "Moranar"
+    ],
+    "femaleAuthors": [
+      "Robert",
+      "Moranar"
+    ]
+  },
+  "boundaries": [
+    "No Oblivion/Fullrest game mesh or textures used in these concepts",
+    "No external dependency edited",
+    "No model, record, animation, balance or installed-game change made by this concept selection",
+    "No automatic or proven 2D-to-game-model pipeline is implied"
+  ],
+  "workingReferences": "working_reference_v1.json",
+  "offlineBlockout": "blockout_v1/provenance.json",
+  "paletteOverride": {
+    "date": "2026-11-17",
+    "decision": "dark-grey metal / dark-green skirt",
+    "source": "Explicit user instruction",
+    "geometrySourceRemains": "concept_b4_front_back.png",
+    "config": "tools/body_assets/dark_seducer_b4_palette.json"
+  },
+  "sharedBody": "../bodies/female_fit_v1/README.md",
+  "workingReferenceSet": "../character_visuals/dark_seducer_robert_frame_v1/README.md",
+  "currentArmorConsumer": "frame_fit_v26/README.md",
+  "optionalComponent": "optional/requiem_visuals",
+  "headFoundation": {
+    "asset": "tools/body_assets/seducer_head_v2/female_head.json",
+    "source": "MakeHuman / MPFB core graphical assets",
+    "license": "CC0-1.0",
+    "provenance": "tools/body_assets/seducer_head_v2/head_provenance.json",
+    "westly": "Read-only style/proportion reference from user-supplied Downloads; no mesh/texture copied",
+    "status": "Same CC0 recut head, V4 size retained, V5 assembly lowered1.5native on bounded body neck derivative; native face animation/export and final art acceptance UNTESTED"
+  },
+  "proposedBootShapeReference": {
+    "status": "DECIDED / user selected shape guidance; IMPLEMENTED in V8, final user art acceptance UNTESTED",
+    "readme": "../character_visuals/dark_seducer_boot_front_rear_v1/README.md",
+    "scope": "Front/rear heel-counter and ankle shape; not a replacement for approved B4 or proof of mesh fit",
+    "selectedOn": "2026-11-20"
+  },
+  "skirtConstructionReference": {
+    "status": "DECIDED C1 drawing guidance; IMPLEMENTED V20 cloth-facing short arcs, rear-root monotonicity, G1 notches and long rear S. Internal rear neck and return refit; whole-cut ends/teeth, upper/fair envelope/walls/config protected.11 focused receipts TESTED; full moving garment TESTED FAIL; native/user art acceptance UNTESTED.",
+    "date": "2026-11-21",
+    "image": "b4_construction_c1.png",
+    "colorDetail": "../character_visuals/body3_b4_reference_v1/color/armor_details.png",
+    "scope": "Curved belt, two unequal outward/downward leaves, overlapping cloth and short suspension; keep grey/green palette; not certified hinge mechanics"
+  },
+  "cuirassConstructionReference": {
+    "status": "DECIDED leather V2 construction plus close BODY breast fit and exposed rear leather; IMPLEMENTED V26 rear construction; bounded final QA TESTED PASS; user/native acceptance UNTESTED; steel deferred",
+    "date": "2026-11-24",
+    "readme": "frame_fit_v26/README.md",
+    "shape": "concept_b4_front_back.png",
+    "construction": "b4_construction_c1.png",
+    "colourDetails": "../character_visuals/body3_b4_reference_v1/color/armor_details.png",
+    "scope": "C1 leather understructure with rounded armholes and shoulder continuation; coherent front and open back. New drawings are proposals, not calibrated projections or approved replacement for B4.",
+    "previousTechnicalAssembly": "frame_fit_v21/README.md",
+    "rejectedDraft": "frame_fit_v22/README.md",
+    "drawnSheets": [
+      "cuirass_construction_v1/leather_foundation_v2.png",
+      "cuirass_construction_v1/metal_cuirass.png"
+    ],
+    "selectedFoundation": "cuirass_construction_v1/leather_foundation_v2.png",
+    "foundationSelectedOn": "2026-11-22",
+    "drawnStudy": "cuirass_construction_v1/README.md",
+    "breastFitOverride": {
+      "date": "2026-11-23",
+      "source": "Explicit user instruction",
+      "decision": "Leather cuirass follows the actual unchanged BODY breast form as closely as possible; replace prior smooth front-envelope drape.",
+      "profile": "tools/body_assets/dark_seducer_frame_fit_v25.json",
+      "bodyModified": false
+    },
+    "shoulderCorrection": "frame_fit_v24/README.md",
+    "rearConstruction": {
+      "date": "2026-11-24",
+      "source": "Explicit user request to match visible back closely to selected2D",
+      "rearMetalPlates": false,
+      "profile": "tools/body_assets/dark_seducer_frame_fit_v26.json",
+      "bodyAndRigChanged": false,
+      "rearBarBinding": "Single original central-back axial donor with a smooth local CU-only blend; independently verified"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "status": "INSPECTED / bounded authoring visual review; C1 resemblance is a candidate and user acceptance remains pending",
+  "date": "2026-11-20",
+  "profile": "tools/body_assets/dark_seducer_frame_fit_v9.json",
+  "profileSha256": "c6c626b5ace7c794927cec97c09a87ba54fa1da8da9bf8968058c6cdc9d261aa",
+  "scene": "docs/assets/dark_seducer/frame_fit_v9/armor_a_pose.blend",
+  "sceneSha256": "1306e129d7b91665b850ae7c1fefc5cdddc0c7ad5c5da524661a7d9ab51fe595",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "comparisonRecipe": "comparison_recipe.json",
+  "comparisonRecipeSha256": "1d7991c10852d2d279c7139af818c7ef9152523e12f05726285e577f11f390f9",
+  "images": [
+    {
+      "file": "detail_armor_skirt_front.png",
+      "sha256": "3c9d263c85fb75a7ebb2c590479ad3343cee56568b6f77c391a3cd535808adbe"
+    },
+    {
+      "file": "detail_armor_skirt_back.png",
+      "sha256": "ad2a4b661f7e9de3041f69b792d08244426d8f1eeb74824059b8c299eb672055"
+    },
+    {
+      "file": "detail_armor_skirt_profile.png",
+      "sha256": "2a416eb00329087748abcb2e56325832ee260798eaf0e567278665e29f4a72cd"
+    },
+    {
+      "file": "detail_armor_skirt_attachment.png",
+      "sha256": "d387b3f7414aad5e60c478e864ec4ba0196f8d5a88aef6a3fe3fb48aabeff1d7"
+    },
+    {
+      "file": "skirt_turnaround.png",
+      "sha256": "03fdcef076e659d948ed2e59d31587e77ef458fdeecce04009a08ccc0d400624"
+    },
+    {
+      "file": "skirt_concept_comparison.png",
+      "sha256": "3e4052d78b3d7643cc7d476bd1b1ed993d3092051377ea9530dd291cceee655f"
+    },
+    {
+      "file": "detail_armor_waist_before_after.png",
+      "sha256": "af07a73d2c8d9f57ef40b873c7ef12e1b7a1cee907972857fc882b1bf7b7f0ac"
+    },
+    {
+      "file": "armor_pose_gallery.png",
+      "sha256": "dbb140279e4c6e96c3fe4ae03e1e5d9b969efbdb07f82367429414e7a588fb4e"
+    }
+  ],
+  "observations": [
+    "Actual front/back/profile/attachment views show a dipping leather belt, two unequal metal leaves with outward/downward tips, green front/rear pointed textile overlays and short visible leather suspension tabs/rivets.",
+    "The earlier conspicuous torn-looking cloth intersections along the lower leaf edge are not apparent in these final static close-ups; no obvious new body exposure or floating rivet is visible in the reviewed rest views.",
+    "The outer cloth panels and faced overlaps now have visible separate edges; black leather, green textile and reflective grey metal remain distinguishable.",
+    "The C1 and colored detail drawings are explicitly labelled2D in the comparison sheet and are kept separate from real3D renders; the old C1 violet/brass palette is explicitly historical.",
+    "Before/after waist sheet uses the same camera and makes the change from three repeated scales/flat belt/metal front shield to the new main forms legible."
+  ],
+  "remainingArtDifferences": [
+    "C1 leaves have more flowing rounded contours and a narrower more sculpted tip; actual leaves still read as broader flatter shields with some angular turns.",
+    "Actual textile panels remain comparatively stiff and regular, with less gathering at the waistband than the drawing.",
+    "C1 has richer fine ornament and softer formed metal; the current restrained etching and strong reflections are not a finished sculpt/material match.",
+    "The current side view is partly occluded by the forearm/hand; it does not establish hidden clearance."
+  ],
+  "motionVisualReview": {
+    "status": "KNOWN ISSUE / not accepted as complete articulation",
+    "images": [
+      "armor_pose_gallery.png"
+    ],
+    "findings": [
+      "The step and seated poses visibly deform the hip metal with the existing cloth field rather than keeping the plates rigid.",
+      "Seated front/profile show the skirt and plates lifting/bending around the thighs; contact, overlap and production binding remain unfinished.",
+      "This receipt does not replace the independent actual contact diagnostics or claim all-motion/native acceptance."
+    ]
+  },
+  "counts": {
+    "rawGalleryViews": 48,
+    "composedSheets": 12,
+    "editableScenes": 7
+  },
+  "method": "Manual inspection of actual final PNGs and existing image-composition outputs. Crop, uniform resizing and labels only; no mesh contours painted into renders. No source/profile/BLEND edits by this review.",
+  "limits": [
+    "No precise2D-to3D metrology or exact silhouette match claimed.",
+    "Static visual review is not complete collision or native/OpenMW animation testing.",
+    "Final user artistic approval, production cloth/metal binding and native textures/export remain pending."
+  ]
+}

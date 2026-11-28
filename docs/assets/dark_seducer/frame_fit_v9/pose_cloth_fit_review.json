@@ -1,0 +1,516 @@
+{
+  "status": "PASS bounded posed-cloth ROIs",
+  "scope": "Only the observed stride upper-front-hip and seated posterior-pelvis regions; actual stored poses, visible source nodes and triangle interiors against continuous cloth only. Not all-animation or complete contact certification.",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "bodyInputReview": {
+    "status": "PASS approved neck-only BODY derivative",
+    "kind": "neck-shortening-v1",
+    "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+    "baselineBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "approvedParts": [
+      "Tri Neck",
+      "Tri Chest 0"
+    ],
+    "approvedROI": {
+      "z": [
+        115.0,
+        122.67
+      ],
+      "maxAbsX": 5.5,
+      "y": [
+        -3.94,
+        6.07
+      ]
+    },
+    "changedVerticesByPart": {
+      "Tri Chest 1": 0,
+      "Tri Groin 1": 0,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 0,
+      "Tri Left Upper Arm": 0,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 0,
+      "Tri Right Upper Arm": 0,
+      "Tri Neck": 294,
+      "Tri Chest 0": 294,
+      "Tri Groin 0": 0,
+      "Tri Right Upper Leg": 0,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "changedNormalsByPart": {
+      "Tri Chest 1": 0,
+      "Tri Groin 1": 0,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 0,
+      "Tri Left Upper Arm": 0,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 0,
+      "Tri Right Upper Arm": 0,
+      "Tri Neck": 294,
+      "Tri Chest 0": 294,
+      "Tri Groin 0": 0,
+      "Tri Right Upper Leg": 0,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "maximumDownwardNative": 1.5,
+    "maximumNormalChangeDegrees": 3.3508155081094126,
+    "unchangedTopologyUVFullWeightsBonesBindsSourceVerticesAndOtherMeshFields": true,
+    "axialCompression": {
+      "distinctBaselineZLevels": 1012,
+      "minimumObservedAxialRatio": 0.6274857742005381,
+      "maximumObservedAxialExpansion": 0.0,
+      "method": "Actual shared Z\u2192Z-prime data, equal-source-Z consistency, strictly ordered levels and nonincreasing translation; no shaping-function evaluation"
+    },
+    "meshGeometry": {
+      "affectedTriangles": 1052,
+      "minimumTriangleOrientationCosine": 0.9921474880678608,
+      "minimumTriangleAreaRatio": 0.6307128360291469,
+      "verticalEdges": 1084,
+      "minimumVerticalEdgeZRatio": 0.6292701931581847
+    },
+    "attachment": {
+      "sourceRimVertices": 37,
+      "maximumRigidTranslationErrorNative": 0.0
+    },
+    "existingSeams": {
+      "existingSeamPairs": 428,
+      "exactlyCoincidentPairs": 396,
+      "maximumNearSeamGapIncreaseNative": 0.0,
+      "maximumExactWeldDisplacementDifferenceNative": 0.0,
+      "scope": "Preservation of actual baseline coincident/near-coincident segmented BODY points, not a new weld or watertightness claim"
+    },
+    "headTranslationNative": [
+      0.0,
+      0.0,
+      -1.5
+    ],
+    "referenceScene": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+    "referenceSceneSha256": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+    "referenceProfile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json",
+    "referenceProfileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+    "protectedInputPaths": [
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json"
+    ],
+    "scope": "Pinned6158 delta, bounded actual discrete compression/face-orientation/seam witnesses; not all-volume injectivity, all-motion collision, native or artistic acceptance"
+  },
+  "checkerSha256": "2442c7332922e4ac1f83fba76591242956ac093bad792778e1c34e72f3e44df4",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v9.json": "c6c626b5ace7c794927cec97c09a87ba54fa1da8da9bf8968058c6cdc9d261aa",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_body_input_checks.py": "25871c449e092c14055c5ac7c2d5e089991c5cf0ddc27fdfdcb4ed5f27f403cb",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v9/armor_sit_pose.blend": "5cca23b6d49f7aa4e1a498b43f0b6b6d56d3e7f95274f130b4618ed258f4d65a",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v9/armor_stride_pose.blend": "b58f864f59c5006a1a2348e0db076719d2735b688ccd8e642fe09716964af32d"
+  },
+  "visibility": "First source-skin union hit from beyond full evaluated body+cloth bounds; hidden/interior source caps excluded. Existing visibility tolerance/epsilon unchanged.",
+  "sampleGridDenominator": 6,
+  "checks": [
+    {
+      "name": "seated_posterior_pelvis",
+      "pose": "sit",
+      "outward": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "roi": {
+        "name": "seated_posterior_pelvis",
+        "pose": "sit",
+        "sourceParts": [
+          "Tri Groin 0",
+          "Tri Groin 1"
+        ],
+        "restZ": [
+          72,
+          81.5
+        ],
+        "restAbsX": [
+          0,
+          12
+        ],
+        "restY": [
+          -20,
+          -3
+        ],
+        "directions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "rayPadNative": 134.999648255367,
+      "counts": {
+        "selectedNodes": 178,
+        "selectedTriangleInteriors": 3200,
+        "visibleNodes": 150,
+        "visibleTriangleInteriors": 2768,
+        "hiddenOrInterior": 460,
+        "missingClothHits": 0,
+        "sourceOutsideCloth": 0
+      },
+      "status": "PASS",
+      "minimumClothAheadNative": 1.216506165523242,
+      "examples": []
+    },
+    {
+      "name": "seated_posterior_pelvis",
+      "pose": "sit",
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "roi": {
+        "name": "seated_posterior_pelvis",
+        "pose": "sit",
+        "sourceParts": [
+          "Tri Groin 0",
+          "Tri Groin 1"
+        ],
+        "restZ": [
+          72,
+          81.5
+        ],
+        "restAbsX": [
+          0,
+          12
+        ],
+        "restY": [
+          -20,
+          -3
+        ],
+        "directions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "rayPadNative": 134.999648255367,
+      "counts": {
+        "selectedNodes": 178,
+        "selectedTriangleInteriors": 1392,
+        "visibleNodes": 40,
+        "visibleTriangleInteriors": 555,
+        "hiddenOrInterior": 975,
+        "missingClothHits": 0,
+        "sourceOutsideCloth": 0
+      },
+      "status": "PASS",
+      "minimumClothAheadNative": 1.7872916879841796,
+      "examples": []
+    },
+    {
+      "name": "seated_posterior_pelvis",
+      "pose": "sit",
+      "outward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "roi": {
+        "name": "seated_posterior_pelvis",
+        "pose": "sit",
+        "sourceParts": [
+          "Tri Groin 0",
+          "Tri Groin 1"
+        ],
+        "restZ": [
+          72,
+          81.5
+        ],
+        "restAbsX": [
+          0,
+          12
+        ],
+        "restY": [
+          -20,
+          -3
+        ],
+        "directions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "rayPadNative": 134.999648255367,
+      "counts": {
+        "selectedNodes": 178,
+        "selectedTriangleInteriors": 1392,
+        "visibleNodes": 36,
+        "visibleTriangleInteriors": 555,
+        "hiddenOrInterior": 979,
+        "missingClothHits": 0,
+        "sourceOutsideCloth": 0
+      },
+      "status": "PASS",
+      "minimumClothAheadNative": 1.788558167476367,
+      "examples": []
+    },
+    {
+      "name": "seated_posterior_pelvis",
+      "pose": "sit",
+      "outward": [
+        -0.7071067811865475,
+        -0.7071067811865475,
+        0.0
+      ],
+      "roi": {
+        "name": "seated_posterior_pelvis",
+        "pose": "sit",
+        "sourceParts": [
+          "Tri Groin 0",
+          "Tri Groin 1"
+        ],
+        "restZ": [
+          72,
+          81.5
+        ],
+        "restAbsX": [
+          0,
+          12
+        ],
+        "restY": [
+          -20,
+          -3
+        ],
+        "directions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "rayPadNative": 134.999648255367,
+      "counts": {
+        "selectedNodes": 178,
+        "selectedTriangleInteriors": 2758,
+        "visibleNodes": 125,
+        "visibleTriangleInteriors": 2334,
+        "hiddenOrInterior": 477,
+        "missingClothHits": 0,
+        "sourceOutsideCloth": 0
+      },
+      "status": "PASS",
+      "minimumClothAheadNative": 1.2218009653279296,
+      "examples": []
+    },
+    {
+      "name": "seated_posterior_pelvis",
+      "pose": "sit",
+      "outward": [
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0
+      ],
+      "roi": {
+        "name": "seated_posterior_pelvis",
+        "pose": "sit",
+        "sourceParts": [
+          "Tri Groin 0",
+          "Tri Groin 1"
+        ],
+        "restZ": [
+          72,
+          81.5
+        ],
+        "restAbsX": [
+          0,
+          12
+        ],
+        "restY": [
+          -20,
+          -3
+        ],
+        "directions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "rayPadNative": 134.999648255367,
+      "counts": {
+        "selectedNodes": 178,
+        "selectedTriangleInteriors": 2758,
+        "visibleNodes": 125,
+        "visibleTriangleInteriors": 2334,
+        "hiddenOrInterior": 477,
+        "missingClothHits": 0,
+        "sourceOutsideCloth": 0
+      },
+      "status": "PASS",
+      "minimumClothAheadNative": 1.2299491586873046,
+      "examples": []
+    },
+    {
+      "name": "stride_upper_front_hip",
+      "pose": "stride",
+      "outward": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "roi": {
+        "name": "stride_upper_front_hip",
+        "pose": "stride",
+        "sourceParts": [
+          "Tri Groin 0",
+          "Tri Groin 1"
+        ],
+        "restZ": [
+          80,
+          84.5
+        ],
+        "restAbsX": [
+          0,
+          12
+        ],
+        "restY": [
+          3,
+          20
+        ],
+        "directions": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "rayPadNative": 167.0299980945192,
+      "counts": {
+        "selectedNodes": 127,
+        "selectedTriangleInteriors": 1654,
+        "visibleNodes": 112,
+        "visibleTriangleInteriors": 1586,
+        "hiddenOrInterior": 83,
+        "missingClothHits": 0,
+        "sourceOutsideCloth": 0
+      },
+      "status": "PASS",
+      "minimumClothAheadNative": 0.6489403552613737,
+      "examples": []
+    }
+  ],
+  "inputFilesUnchanged": true
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-17",
+  "designRevision": "Б4",
+  "approvedDesign": "concept_b4_front_back.png",
+  "status": "IMPLEMENTED",
+  "approval": "REVIEW REQUIRED for derived construction; approved Б4 remains authoritative",
+  "tool": "built-in image_gen",
+  "promptSet": "working_prompts_v1.json",
+  "sheets": [
+    {
+      "id": "T1",
+      "image": "b4_turnaround_t1.png",
+      "sourceGeneratedImage": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-218ff3ca-c12d-4e58-8928-9766fff41e58.png",
+      "role": "Derived front/side/back 2D modeling reference",
+      "sha256": "057f360255efe4aad791669c594b623a57d1df950ec2f50c57b04eb22cdd9b60",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "C1",
+      "image": "b4_construction_c1.png",
+      "sourceGeneratedImage": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-7101ac51-41a7-4ce1-a1ae-ec35ae96df12.png",
+      "role": "Proposed shoulder, open-cuirass fastening and skirt-layer construction",
+      "sha256": "be42efd819814aca333cf4c015137a4f2d9ce157267fa2585993b194b240dbb1",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "visualReview": [
+    "Three full-body views with matching qualitative landmarks",
+    "Б4 compact forward-oriented shoulder family retained",
+    "Opaque closed chest, exposed abdomen and open back retained",
+    "Leather hands without Б5 extensions; skirt without trousers; bare knees and leather feet retained",
+    "C1 proposes shoulder attachment/mobility space, lateral cuirass buckles and tassets hanging over the opaque skirt"
+  ],
+  "constructionProposals": [
+    "Compact shoulder tab plus an upper-arm securing loop; clearance under shell needs actual motion checks",
+    "Narrow lateral shoulder straps and underbust back strap; no solid backplate",
+    "Hip tassets attached with short tabs to belt and overlapping the opaque cloth layer"
+  ],
+  "limitations": [
+    "Drawn 2D reference, not orthographic projection from an actual 3D mesh",
+    "No true dimensional calibration or numerical thickness established",
+    "Not fitted to or measured against Robert female geometry yet",
+    "Small shape/ornament differences in derived views are not new approved design changes; original Б4 wins",
+    "No skin weights, motion clearance, game model or native visual tests implemented"
+  ],
+  "next": "Fit the actual Robert female body/skeleton and build a simple separate-part 3D blockout using approved Б4 plus reviewed T1/C1 references",
+  "gameModel": "NOT IMPLEMENTED",
+  "bodyFitAndAnimation": "UNTESTED",
+  "runtimeOrBalanceChanges": false,
+  "externalDependencyEdits": false
+}
