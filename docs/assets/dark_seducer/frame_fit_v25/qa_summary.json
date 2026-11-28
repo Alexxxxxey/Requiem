@@ -1,0 +1,564 @@
+{
+  "focusedStatus": "PASS focused bounded leather foundation authoring QA",
+  "standardStatus": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+  "scope": "PASS",
+  "changedPaths": [
+    "geometry.cuirass.leatherFoundation.breastConformFit",
+    "geometry.cuirass.leatherFoundation.frontDrape",
+    "id",
+    "revision",
+    "status"
+  ],
+  "inputFilesUnchanged": true,
+  "protectedScenes": [
+    {
+      "scene": "armor_t_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 26,
+      "pauldronObjects": 0,
+      "finiteVertices": 645172,
+      "nonfiniteVertices": 0,
+      "nonfiniteShadingNormals": 0,
+      "nonfiniteGeometricNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_a_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 26,
+      "pauldronObjects": 0,
+      "finiteVertices": 645172,
+      "nonfiniteVertices": 0,
+      "nonfiniteShadingNormals": 0,
+      "nonfiniteGeometricNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_cast_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 26,
+      "pauldronObjects": 0,
+      "finiteVertices": 645172,
+      "nonfiniteVertices": 0,
+      "nonfiniteShadingNormals": 0,
+      "nonfiniteGeometricNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_stride_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 26,
+      "pauldronObjects": 0,
+      "finiteVertices": 645172,
+      "nonfiniteVertices": 0,
+      "nonfiniteShadingNormals": 0,
+      "nonfiniteGeometricNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_sit_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 26,
+      "pauldronObjects": 0,
+      "finiteVertices": 645172,
+      "nonfiniteVertices": 0,
+      "nonfiniteShadingNormals": 0,
+      "nonfiniteGeometricNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_full_body_view.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 26,
+      "pauldronObjects": 0,
+      "finiteVertices": 645172,
+      "nonfiniteVertices": 0,
+      "nonfiniteShadingNormals": 0,
+      "nonfiniteGeometricNormals": 0,
+      "materials": "PASS"
+    }
+  ],
+  "poses": [
+    {
+      "pose": "t",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverageRequired": true,
+      "coverageWitnesses": 7740,
+      "coverageFailures": 0,
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "shell": "PASS bounded physical-shell readback",
+      "maxSourceWeightError": 2.9801851764155174e-08,
+      "breastGap": {
+        "witnesses": 4420,
+        "nodes": 212,
+        "triangleInteriors": 4208,
+        "classifications": {
+          "withinMaximum": 4420,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08885773022969534,
+          "percentile95": 0.11794400215148926,
+          "maximum": 0.16191715995470712
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.0696258470416069,
+          "maximum": 0.09735390543937683
+        }
+      },
+      "breastGapStatus": "PASS actual inner-leather breast fit"
+    },
+    {
+      "pose": "a",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverageRequired": true,
+      "coverageWitnesses": 7716,
+      "coverageFailures": 0,
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "shell": "PASS bounded physical-shell readback",
+      "maxSourceWeightError": 2.9801851764155174e-08,
+      "breastGap": {
+        "witnesses": 4374,
+        "nodes": 212,
+        "triangleInteriors": 4162,
+        "classifications": {
+          "withinMaximum": 4374,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08836205800374497,
+          "percentile95": 0.11677810450395025,
+          "maximum": 0.16080830494562903
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.06964403763413429,
+          "maximum": 0.08673606067895889
+        }
+      },
+      "breastGapStatus": "PASS actual inner-leather breast fit"
+    },
+    {
+      "pose": "cast",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverageRequired": true,
+      "coverageWitnesses": 7734,
+      "coverageFailures": 0,
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "shell": "PASS bounded physical-shell readback",
+      "maxSourceWeightError": 2.9801851764155174e-08,
+      "breastGap": {
+        "witnesses": 4380,
+        "nodes": 212,
+        "triangleInteriors": 4168,
+        "classifications": {
+          "withinMaximum": 4380,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08838934699694434,
+          "percentile95": 0.11748212973276884,
+          "maximum": 0.16080830494562903
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.06965544074773788,
+          "maximum": 0.09438763558864594
+        }
+      },
+      "breastGapStatus": "PASS actual inner-leather breast fit"
+    },
+    {
+      "pose": "stride",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverageRequired": false,
+      "coverageWitnesses": 7712,
+      "coverageFailures": 0,
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "shell": "PASS bounded physical-shell readback",
+      "maxSourceWeightError": 2.9801851764155174e-08,
+      "breastGap": {
+        "witnesses": 4372,
+        "nodes": 212,
+        "triangleInteriors": 4160,
+        "classifications": {
+          "withinMaximum": 4372,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08831610282262226,
+          "percentile95": 0.11676944494247436,
+          "maximum": 0.16080830494562903
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.0696370117366314,
+          "maximum": 0.08601247519254684
+        }
+      },
+      "breastGapStatus": "PASS actual inner-leather breast fit"
+    },
+    {
+      "pose": "sit",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverageRequired": false,
+      "coverageWitnesses": 7716,
+      "coverageFailures": 0,
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "shell": "PASS bounded physical-shell readback",
+      "maxSourceWeightError": 2.9801851764155174e-08,
+      "breastGap": {
+        "witnesses": 4374,
+        "nodes": 212,
+        "triangleInteriors": 4162,
+        "classifications": {
+          "withinMaximum": 4374,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08836205800374497,
+          "percentile95": 0.11677810450395025,
+          "maximum": 0.16080830494562903
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.06964403763413429,
+          "maximum": 0.08673606067895889
+        }
+      },
+      "breastGapStatus": "PASS actual inner-leather breast fit"
+    }
+  ],
+  "headPoses": [
+    {
+      "pose": "nod_up",
+      "degrees": 15.0,
+      "status": "PASS bounded transverse contact probes",
+      "bodyRaw": 0,
+      "headRaw": 0
+    },
+    {
+      "pose": "nod_down",
+      "degrees": -15.0,
+      "status": "PASS bounded transverse contact probes",
+      "bodyRaw": 0,
+      "headRaw": 0
+    },
+    {
+      "pose": "turn_left",
+      "degrees": 30.0,
+      "status": "PASS bounded transverse contact probes",
+      "bodyRaw": 0,
+      "headRaw": 0
+    },
+    {
+      "pose": "turn_right",
+      "degrees": -30.0,
+      "status": "PASS bounded transverse contact probes",
+      "bodyRaw": 0,
+      "headRaw": 0
+    }
+  ],
+  "sumEvaluatedVertices": 3871032,
+  "requiredCoverageWitnesses": 23190,
+  "maxSourceWeightError": 2.9801851764155174e-08,
+  "standard": {
+    "maximumStoredBodyPositionErrorNative": 4.762051545981194e-06,
+    "maximumFullWeightError": 0.0,
+    "maximumSourceUVError": 0.0,
+    "maximumReferenceBoneHeadErrorNative": 4.539080109111637e-06,
+    "maximumReferenceBoneTailErrorNative": 4.440076040168606e-06,
+    "sourceBodyAndFrozenInputsModified": false,
+    "armorProfileSha256": "2009475bb397c607700590556af0f05ac52428f34cc3a1eaa633cee25d57f91f",
+    "verifierSha256": "bb25e3a27eda347aa18c890809e4f4c4965258dd953c85351138c2d972b250a6"
+  },
+  "breastFitComparison": {
+    "status": "PASS identical-body-witness breast-fit comparison",
+    "sameWitnesses": true,
+    "maximumPermittedInnerFrontGapNative": 0.5,
+    "baseline": {
+      "witnesses": 4420,
+      "nodes": 212,
+      "triangleInteriors": 4208,
+      "classifications": {
+        "withinMaximum": 1094,
+        "missing": 0,
+        "ambiguous": 0,
+        "behind": 0,
+        "aboveMaximum": 3326
+      },
+      "innerFrontGapNative": {
+        "minimum": 0.23418951034545898,
+        "median": 0.8609079917271938,
+        "percentile95": 1.612050598859787,
+        "maximum": 2.1432802478472404
+      },
+      "nearestPhysicalShellDistanceNative": {
+        "minimum": 0.23280635476112366,
+        "median": 0.7080167233943939,
+        "maximum": 1.3481088876724243
+      }
+    },
+    "current": {
+      "witnesses": 4420,
+      "nodes": 212,
+      "triangleInteriors": 4208,
+      "classifications": {
+        "withinMaximum": 4420,
+        "missing": 0,
+        "ambiguous": 0,
+        "behind": 0,
+        "aboveMaximum": 0
+      },
+      "innerFrontGapNative": {
+        "minimum": 0.06242771943410297,
+        "median": 0.08885773022969534,
+        "percentile95": 0.11794400215148926,
+        "maximum": 0.16191715995470712
+      },
+      "nearestPhysicalShellDistanceNative": {
+        "minimum": 0.061449769884347916,
+        "median": 0.0696258470416069,
+        "maximum": 0.09735390543937683
+      }
+    },
+    "regions": {
+      "left": {
+        "witnesses": 1876,
+        "nodes": 89,
+        "triangleInteriors": 1787,
+        "classifications": {
+          "withinMaximum": 1876,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.0680164098739624,
+          "median": 0.09087058901786804,
+          "percentile95": 0.11832275986671492,
+          "maximum": 0.16191715995470712
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.06166189908981323,
+          "median": 0.06965474411845207,
+          "maximum": 0.09735390543937683
+        }
+      },
+      "sternum": {
+        "witnesses": 668,
+        "nodes": 34,
+        "triangleInteriors": 634,
+        "classifications": {
+          "withinMaximum": 668,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.07671264807383249,
+          "percentile95": 0.09720546801885045,
+          "maximum": 0.10856223106384277
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.06948651373386383,
+          "maximum": 0.07019062340259552
+        }
+      },
+      "right": {
+        "witnesses": 1876,
+        "nodes": 89,
+        "triangleInteriors": 1787,
+        "classifications": {
+          "withinMaximum": 1876,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.067984938621521,
+          "median": 0.09087410569191068,
+          "percentile95": 0.11831226944923445,
+          "maximum": 0.16183533271153827
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061648041009902954,
+          "median": 0.06965302675962448,
+          "maximum": 0.09704042226076126
+        }
+      }
+    },
+    "currentRawFacets": {
+      "object": "Cuirass / complete leather foundation",
+      "status": "PASS raw leather-foundation facets",
+      "rawVertices": 13966,
+      "rawTriangles": 26294,
+      "minimumDoubleTriangleAreaNative": 3.5339138262943156e-05,
+      "degenerateFaces": 0,
+      "sharedEdgeWindingErrors": 0,
+      "nonManifoldEdges": 0,
+      "oppositeAdjacentNormalPairs": 0,
+      "minimumAdjacentNormalDot": 0.6939181104200416,
+      "oppositeNormalDotThreshold": -0.2,
+      "positiveAreaEpsilonNative": 1e-10,
+      "examples": {
+        "degenerateFaces": [],
+        "winding": [],
+        "oppositeNormals": []
+      },
+      "scope": "Actual main premodifier native/world triangles only; existing area1e-10 and adjacent-normal\u22120.2 predicates. No seam, decoration or solidify wall faces."
+    }
+  },
+  "metalTests": {
+    "rawCoons": "NOT APPLICABLE / explicit leather foundation stage; no formed metal leaves",
+    "innerSteelGap": "NOT APPLICABLE / explicit leather foundation stage; no inner-steel gap acceptance"
+  },
+  "negativeControls": "PASS",
+  "restSymmetry": {
+    "status": "MEASURED / visual symmetry review required",
+    "evaluatedPoints": 72524,
+    "maximumReflectedNearestVertexDistanceNative": 0.16045570373535156,
+    "medianReflectedNearestVertexDistanceNative": 0.004497300134971738,
+    "percentile95ReflectedNearestVertexDistanceNative": 0.05230129268020391,
+    "scope": "Whole actual cuirass union at rest, reflected across X=0. Source-body asymmetry and unequal ornament tessellation remain in the measured values; this is not an automatic art-acceptance bound."
+  },
+  "normalReadbackExceptions": 0,
+  "rendererSha256": "e24e9f7d20a1be67959e8d7a2fdefd405f9a8b26ff362f79fed42d1e0265ee5e",
+  "focusedHelperSha256": "8c8250d9778d6b3924e67dee70247fccc10cc1c71442e91c9dfb8902492e28f4",
+  "artNativeStatus": "Numeric bounded saved-scene evidence only; independent visual acceptance and native OpenMW/KF/swept-motion review remain outside these checks."
+}

@@ -1,0 +1,149 @@
+{
+  "status": "IMPLEMENTED / bounded final readers TESTED PASS; final user/native acceptance UNTESTED",
+  "date": "2026-11-23",
+  "blender": "/Applications/Blender.app/Contents/MacOS/Blender",
+  "script": "tools/render_dark_seducer_cuirass_review.py",
+  "arguments": [
+    "--scene",
+    "docs/assets/dark_seducer/frame_fit_v24/armor_a_pose.blend",
+    "--profile",
+    "tools/body_assets/dark_seducer_frame_fit_v25.json",
+    "--output",
+    "docs/assets/dark_seducer/frame_fit_v25/review",
+    "--rebuild-cuirass",
+    "--save-pose-set",
+    "docs/assets/dark_seducer/frame_fit_v25",
+    "--save-isolated-viewer",
+    "docs/assets/dark_seducer/frame_fit_v25/leather_foundation_view.blend",
+    "--leather-foundation",
+    "--isolate-foundation",
+    "--views",
+    "front,rightprofile,back,oblique,leftprofile,rear_oblique,armhole,collar,lower,shoulder_high_right,shoulder_high_left,shoulders_top_front",
+    "--pixels",
+    "1200",
+    "--samples",
+    "32"
+  ],
+  "compositorArguments": [
+    "--cuirass-study-dir",
+    "docs/assets/dark_seducer/frame_fit_v25/review",
+    "--leather-foundation",
+    "--cuirass-concept",
+    "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+    "--breast-fit-before-dir",
+    "docs/assets/dark_seducer/frame_fit_v24/review",
+    "--shoulder-contour-before-dir",
+    "docs/assets/dark_seducer/frame_fit_v24/review"
+  ],
+  "focusedCheck": {
+    "script": "tools/check_dark_seducer_cuirass.py",
+    "study": "docs/assets/dark_seducer/frame_fit_v25",
+    "profile": "tools/body_assets/dark_seducer_frame_fit_v25.json",
+    "before": "docs/assets/dark_seducer/frame_fit_v24",
+    "beforeProfile": "tools/body_assets/dark_seducer_frame_fit_v24.json"
+  },
+  "sourceSha256": {
+    "tools/blender_dark_seducer_blockout.py": "e24e9f7d20a1be67959e8d7a2fdefd405f9a8b26ff362f79fed42d1e0265ee5e",
+    "tools/render_dark_seducer_cuirass_review.py": "9820cf0e8d43cda3b24d777854e48843a778e022f5e758ff6f8312a71f46e261",
+    "tools/body_review_sheets.py": "ff9130b1c09adfb499439c1091f87df72cd181c8d7d764b6d045e8cdda423fb0",
+    "tools/check_dark_seducer_cuirass.py": "8c8250d9778d6b3924e67dee70247fccc10cc1c71442e91c9dfb8902492e28f4",
+    "tools/verify_requiem_body_scene.py": "bb25e3a27eda347aa18c890809e4f4c4965258dd953c85351138c2d972b250a6",
+    "tools/body_assets/dark_seducer_frame_fit_v25.json": "2009475bb397c607700590556af0f05ac52428f34cc3a1eaa633cee25d57f91f",
+    "tools/body_assets/dark_seducer_frame_fit_v24.json": "f750ee92d5c9f9f31769e3709348531aa32b6d32d287c4a39d7c4a8647e0448b",
+    "docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+    "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1"
+  },
+  "actualBuildOwnerSha256": "e24e9f7d20a1be67959e8d7a2fdefd405f9a8b26ff362f79fed42d1e0265ee5e",
+  "actualBuildReplacementRendererSha256": "9820cf0e8d43cda3b24d777854e48843a778e022f5e758ff6f8312a71f46e261",
+  "savedScenes": [
+    {
+      "file": "armor_t_pose.blend",
+      "sourceSha256": "8a60f5d317ef0b160514d0cc5d8ca26801f6552f04870e0fb5fb2c943b182175",
+      "sha256": "29fe0ed8fe0ba6e9f66b8e5e6b4f2f870725711b9315999acf46b0953d6ca8e2",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_a_pose.blend",
+      "sourceSha256": "4a0587b9bb8724c377a58ce31cd4986a12e3b53c378ae709c451b682ff70126a",
+      "sha256": "104c15b3e5987f8e8cc0f2f32802c1005396486a6ef510bb3a9a4e1508816f17",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_cast_pose.blend",
+      "sourceSha256": "acb0e33a146c53ebfbb1bba4d5f8a935fe6ef8d8fb37f3e60bdd893affced267",
+      "sha256": "d5012d820a14a3efaf06f436ed77b146410edaa319955e6cb9e972443928fe02",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_stride_pose.blend",
+      "sourceSha256": "7e5a1eafc9abde21623ed265d698e12fcd1a8f3109a0a79ff34efafa81dd7338",
+      "sha256": "e966b47e2dc14f95e46ba1eacaf6c532d1302431d21f104e41117805240761fe",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_sit_pose.blend",
+      "sourceSha256": "8a4fba1c1077bec5df77110af665c05e06d581821fadb4dd5dd9360452e8e2bc",
+      "sha256": "cfd4ec82bb13d4dac6d91859c97b622e496caa9c3f00ad938ea2b924717d7cb9",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_full_body_view.blend",
+      "sourceSha256": "163be8d01aac44f96da6dcf8c77ae13fa9f8dc1005441498855ed217ac1acb74",
+      "sha256": "9dfeb2bacedc8ae4e3ee89787a53d7274f343996c34f29acd86346787f783cde",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    }
+  ],
+  "sourcesUnchanged": true,
+  "result": {
+    "focused": "PASS focused bounded leather foundation authoring QA",
+    "standard": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback"
+  },
+  "outputsSha256": {
+    "armor_a_pose.blend": "104c15b3e5987f8e8cc0f2f32802c1005396486a6ef510bb3a9a4e1508816f17",
+    "armor_cast_pose.blend": "d5012d820a14a3efaf06f436ed77b146410edaa319955e6cb9e972443928fe02",
+    "armor_full_body_view.blend": "9dfeb2bacedc8ae4e3ee89787a53d7274f343996c34f29acd86346787f783cde",
+    "armor_sit_pose.blend": "cfd4ec82bb13d4dac6d91859c97b622e496caa9c3f00ad938ea2b924717d7cb9",
+    "armor_stride_pose.blend": "e966b47e2dc14f95e46ba1eacaf6c532d1302431d21f104e41117805240761fe",
+    "armor_study_report.json": "31665fa62f654636f04b829d31e6a18504e5598fe0ef5246efae987d2f94caf8",
+    "armor_t_pose.blend": "29fe0ed8fe0ba6e9f66b8e5e6b4f2f870725711b9315999acf46b0953d6ca8e2",
+    "leather_foundation_fit_review.json": "6f52c11b76521139f250c950fdf6dcc931e3c70fb7ada8f4db92f358a506132b",
+    "leather_foundation_view.blend": "8ead4ba0e74def64d6c024614c3c467477b4cc3948cafcee63fbd504d0f9fde9",
+    "qa_summary.json": "ef0da7586404ebe2c4ca3b43347b2d3fced0566d7f29da46d57ed0a623cf1c17",
+    "review/armhole.png": "4e90664d8b987b75621de3d46b4a8b59474317717c46d735cf28cf4e0b17ddf8",
+    "review/back.png": "ff1d2bb5c02d56e9d322f3c62b05094954d9b2e60db5b849238e5e6e2a1a7403",
+    "review/breast_fit_before_after.png": "59b1f730b2dd2a40ca6ae72d27da5a0ac259da5b8f08448284cdf4d8cf1620f4",
+    "review/breast_fit_comparison_recipe.json": "01aa960bc14076581561e599461df07ef2cd26c817de4b4a2fe9671994bbbdc3",
+    "review/collar.png": "6588c36fc5780d6e4edb872fe9f6cfbb195bd3a4bd737deb13883ff7492ce4ae",
+    "review/cuirass_review.json": "5defba0355dcca92450424ec99b001ba52fbac5643a0ecf952a7cdb90f0ec6b2",
+    "review/front.png": "a6cc84f899e1864edba5ece35f4b3a57942efcf4e8c3c3a13d50a20042fbc361",
+    "review/leather_foundation_comparison_recipe.json": "08bd5433226415924cff7df2dfdfbee601cbac5d834d607d9daa5679a36e4c05",
+    "review/leather_foundation_detail_comparison.png": "2648f4d8b3cc6f8c5d5b053f9413d5c3781f6a41abd50822eb34fdb07f5a72be",
+    "review/leather_foundation_front_profile_back.png": "db424d1541edd0cf974e40ee81c70f94b14acb2f19ceb23bfdb394d3ea90e888",
+    "review/leather_foundation_oblique_views.png": "fd11ed62aa58e36b72755d54ef6eea6133ff418cfd79094bc7d6ede4effc59c2",
+    "review/leftprofile.png": "50b4b3b740a0905a9b678c868dccc7f13b8049cd7b4ce85eb7ff0d1a65bc62b3",
+    "review/lower.png": "9f0e2a3d5b03645f8a6bac9926a0f89cdee63113133e7e1f18de09bd8255d775",
+    "review/oblique.png": "0e3ee12827b559f6787b3e61a27ba4259a98ef5b4e4f1c78e5759132e30b6ee6",
+    "review/rear_oblique.png": "200ca190a1bb68b1737df3d27206f2cf53caf76553b525ce746e6a113115986d",
+    "review/rightprofile.png": "ab96dcfd3c38436f5ae8d7731efd0ae1558370310d7ff831ffc60e9793ccc61f",
+    "review/shoulder_contour_before_after.png": "a8fc9298dac090224b2a46b1ebf30537509c9ba62e3437a70f288eb1b15c1bf2",
+    "review/shoulder_contour_comparison_recipe.json": "6f8559c5381e4a3674c7499df7099c80ee816829e13278dec30a41aeb37b4c45",
+    "review/shoulder_high_left.png": "49457a6a2a23ff27cc5bbe7be4ff7a7066af4bac1a9f3d74a0283049a8c85456",
+    "review/shoulder_high_right.png": "8bc01cdd6649b4cb21809bf51cf76225f2ed44c005410352b47ea5f3cd14019d",
+    "review/shoulders_top_front.png": "8e310738e4b37036509d6c3d42a97cb1570038303bcb15b24cdd5b9b79ba8342",
+    "scene_verification.json": "cd2a06c1e8357cd903ad5d524ef8e8fcb505df5377e85852a9845a63b65cb8a6",
+    "trial_selection.json": "347092a7b54d5e95f70de8a4dcf225e59bc44f42586713cc1e9c79a65e2544a1",
+    "visual_review.json": "c16a05623f217b3151839d6bdbfe2966b60334de7697f3743486b87abe9805ef"
+  }
+}

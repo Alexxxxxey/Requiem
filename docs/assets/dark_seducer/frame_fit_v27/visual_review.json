@@ -1,0 +1,47 @@
+{
+  "status": "IMPLEMENTED / visual comparison in Blender; OpenMW UNTESTED",
+  "reviewDate": "2026-11-24",
+  "subject": "Dark Seducer V27, marked upper and lower leather junctions",
+  "reference": {
+    "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+    "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+    "canvasPixels": [
+      1536,
+      1024
+    ]
+  },
+  "renderedProfile": {
+    "file": "tools/body_assets/dark_seducer_frame_fit_v27.json",
+    "sha256": "dd29bbd077133a0d54569218bc04006cf6a7aae35910d217429c73b798d59db7"
+  },
+  "finalRenderReceipt": {
+    "file": "review/cuirass_review.json",
+    "sha256": "1f08a7a80261bad0a99511204b8a6b86eb1de9b2a2dc0375f58c39677d5ec81e"
+  },
+  "matchedComparison": {
+    "file": "review/rear_junction_comparison_recipe.json",
+    "sha256": "4be9868dd3ca7e9f4042e58d13b542a2052ff5a26e2be42e28928bb9639dfeb8"
+  },
+  "scope": "Inspected the upper and lower junctions again on the final twelve-view V27 render. Compared both rear obliques, both side profiles and the five fixed crops with the drawing and V26. A further close inspection compared both upper rings with the preceding V27 build before frame rotation. The arm obscures part of the panel in true profile.",
+  "markedRegions": {
+    "upper_back": "The outer yoke turns inward closer to the neck and runs directly into the raised frame. Each upper metal frame reads as a tilted square across its strap. The crossbars now turn with the side rails and tongue. The slanted parallelogram seen from behind in the preceding V27 build is gone.",
+    "upper_oblique": "Both rear obliques show a rounded shoulder edge narrowing to the strap. The projected frame tilts more strongly than in the drawing. Its metal appears thinner, its tongue extends farther into the opening, and a small leather tab remains visible above the frame.",
+    "lower_back": "The two outer frames sit above the central one on the descending straps. The horizontal belt enters each from the side. The hem curves under the strap ends on both sides.",
+    "lower_oblique": "The visible side panel narrows toward the frame. The short visible upper edge slopes more gently and the panel is shallower than in the drawing. The lower strap and frame appear straighter than the oblique drawn detail.",
+    "lower_panel": "The upper panel edge reaches the level of the upper side rail. The lower edge curves back up beside the belt. A shallow notch and a faceted section of stitching remain just outside the frame."
+  },
+  "limits": "The drawing's oblique view shows a deeper flank than its construction inset. The rounded lower return follows the inset. The sheet uses illustrative cameras on different bodies. The images show an authoring pose. Physical clearances and other poses have separate checks.",
+  "imageSha256": {
+    "review/back.png": "3cdd812f2629d39613f903c4a6ff440016a90dc96d9f57a63fd5889358579462",
+    "review/rear_oblique.png": "f3d13eede9532f5d9a2258a15714b3e7d8bb507352ad8939e3a61351a85a160a",
+    "review/rear_oblique_right.png": "da66968c09aba419b5e5309a3f44400a0e9fee936043f668f0fc3ed0f5017765",
+    "review/rightprofile.png": "fb7b8a5c2c0a45a37d02b9806928f255a87e9bd3e168457e36fc3f41a553488c",
+    "review/leftprofile.png": "efcafa1f73ef7297d44cdb77979c4e64d4490f5ac18767024f911147dc385c20",
+    "review/rear_arch.png": "e4c263a02622ee0ab3f7a0fc8de63b7bca26000143f24229d0d0bc33334acb93",
+    "review/rear_bar.png": "f6fd42cda9aa1a96361ebcfd330057588b9b8c9c24dde0807129dd8fb1e0ce22",
+    "review/lower.png": "6d94c546f1d451cd6be73bc199189b7441bb13dfe10db42c07fca155b247eed3",
+    "review/rear_junction_upper_comparison.png": "32f9c83f9badb7aa030298b4edb5fb003ca969aaa72689fcfa7f41b3ff2434a3",
+    "review/rear_junction_lower_comparison.png": "b755ada77e18dd73e077ca8b8ba1f80005fc779d475c4d7d3dbece65b212b874",
+    "review/rear_junction_concept_before_after.png": "57ec1e2961512020d3e6f498d18058d8e19ef2093f8ebfb5d393b23825336b29"
+  }
+}

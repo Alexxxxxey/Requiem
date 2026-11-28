@@ -1,0 +1,261 @@
+{
+  "positive": {
+    "status": "PASS explicit rear opening/support stations",
+    "stations": [
+      {
+        "name": "actual open back",
+        "xNative": 0.0,
+        "zNative": 106.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -4.915241241455078,
+            106.0
+          ],
+          "distance": 22.79802131652832,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2106
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            9.42201042175293,
+            106.0
+          ],
+          "distance": 37.13527297973633,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 35455
+        },
+        "mainLeatherAheadOfBodyNative": -14.337251663208008,
+        "bodyBackNormalY": -0.9800930136539505,
+        "mainLeatherNormalY": -0.9399019099035855
+      },
+      {
+        "name": "actual lower support",
+        "xNative": 0.0,
+        "zNative": 99.7,
+        "expected": "covered",
+        "status": "PASS",
+        "classification": "covered",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -4.088338851928711,
+            99.69999694824219
+          ],
+          "distance": 23.624923706054688,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2100
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            -4.559793472290039,
+            99.69999694824219
+          ],
+          "distance": 23.15346908569336,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 17155
+        },
+        "mainLeatherAheadOfBodyNative": 0.4714546203613281,
+        "bodyBackNormalY": -0.9612362216587891,
+        "mainLeatherNormalY": -0.9782020410502588
+      }
+    ],
+    "counts": {
+      "total": 2,
+      "failures": 0,
+      "expectedOpen": 1,
+      "expectedCovered": 1
+    },
+    "skinRayFallback": {
+      "enabled": true,
+      "rayQueries": 2,
+      "bvhMisses": 0,
+      "broadPhaseCandidates": 0,
+      "fallbackHits": 0,
+      "fallbackMisses": 0,
+      "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+    },
+    "mainLeatherRayFallback": {
+      "enabled": true,
+      "rayQueries": 2,
+      "bvhMisses": 0,
+      "broadPhaseCandidates": 0,
+      "fallbackHits": 0,
+      "fallbackMisses": 0,
+      "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+    },
+    "scope": "Explicit rest-T native X/Z design witnesses, independent of the cut formula. +Y rays from outside the full visible BODY back compare actual BACK skin depth with only the physical main leather shell. Missing/unsupported BODY stations fail; covered stations also require an outward back-facing leather entry. Existing ray pad/epsilon/normal thresholds and original central openBack ROI remain unchanged."
+  },
+  "invertedExpectations": {
+    "status": "FAIL explicit rear opening/support stations",
+    "stations": [
+      {
+        "name": "actual open back",
+        "xNative": 0.0,
+        "zNative": 106.0,
+        "expected": "covered",
+        "status": "FAIL",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -4.915241241455078,
+            106.0
+          ],
+          "distance": 22.79802131652832,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2106
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            9.42201042175293,
+            106.0
+          ],
+          "distance": 37.13527297973633,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 35455
+        },
+        "mainLeatherAheadOfBodyNative": -14.337251663208008,
+        "bodyBackNormalY": -0.9800930136539505,
+        "mainLeatherNormalY": -0.9399019099035855
+      },
+      {
+        "name": "actual lower support",
+        "xNative": 0.0,
+        "zNative": 99.7,
+        "expected": "open",
+        "status": "FAIL",
+        "classification": "covered",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -4.088338851928711,
+            99.69999694824219
+          ],
+          "distance": 23.624923706054688,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2100
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            -4.559793472290039,
+            99.69999694824219
+          ],
+          "distance": 23.15346908569336,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 17155
+        },
+        "mainLeatherAheadOfBodyNative": 0.4714546203613281,
+        "bodyBackNormalY": -0.9612362216587891,
+        "mainLeatherNormalY": -0.9782020410502588
+      }
+    ],
+    "counts": {
+      "total": 2,
+      "failures": 2,
+      "expectedOpen": 1,
+      "expectedCovered": 1
+    },
+    "skinRayFallback": {
+      "enabled": true,
+      "rayQueries": 2,
+      "bvhMisses": 0,
+      "broadPhaseCandidates": 0,
+      "fallbackHits": 0,
+      "fallbackMisses": 0,
+      "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+    },
+    "mainLeatherRayFallback": {
+      "enabled": true,
+      "rayQueries": 2,
+      "bvhMisses": 0,
+      "broadPhaseCandidates": 0,
+      "fallbackHits": 0,
+      "fallbackMisses": 0,
+      "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+    },
+    "scope": "Explicit rest-T native X/Z design witnesses, independent of the cut formula. +Y rays from outside the full visible BODY back compare actual BACK skin depth with only the physical main leather shell. Missing/unsupported BODY stations fail; covered stations also require an outward back-facing leather entry. Existing ray pad/epsilon/normal thresholds and original central openBack ROI remain unchanged."
+  },
+  "missingBody": {
+    "status": "FAIL explicit rear opening/support stations",
+    "stations": [
+      {
+        "name": "missing BACK BODY",
+        "xNative": 100.0,
+        "zNative": 106.0,
+        "expected": "open",
+        "status": "FAIL",
+        "classification": "missingBackBody",
+        "bodyBackHit": null,
+        "mainLeatherHit": null,
+        "mainLeatherAheadOfBodyNative": null,
+        "bodyBackNormalY": null,
+        "mainLeatherNormalY": null
+      },
+      {
+        "name": "actual lower support",
+        "xNative": 0.0,
+        "zNative": 99.7,
+        "expected": "covered",
+        "status": "PASS",
+        "classification": "covered",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -4.088338851928711,
+            99.69999694824219
+          ],
+          "distance": 23.624923706054688,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2100
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            -4.559793472290039,
+            99.69999694824219
+          ],
+          "distance": 23.15346908569336,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 17155
+        },
+        "mainLeatherAheadOfBodyNative": 0.4714546203613281,
+        "bodyBackNormalY": -0.9612362216587891,
+        "mainLeatherNormalY": -0.9782020410502588
+      }
+    ],
+    "counts": {
+      "total": 2,
+      "failures": 1,
+      "expectedOpen": 1,
+      "expectedCovered": 1
+    },
+    "skinRayFallback": {
+      "enabled": true,
+      "rayQueries": 2,
+      "bvhMisses": 1,
+      "broadPhaseCandidates": 0,
+      "fallbackHits": 0,
+      "fallbackMisses": 1,
+      "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+    },
+    "mainLeatherRayFallback": {
+      "enabled": true,
+      "rayQueries": 2,
+      "bvhMisses": 1,
+      "broadPhaseCandidates": 0,
+      "fallbackHits": 0,
+      "fallbackMisses": 1,
+      "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+    },
+    "scope": "Explicit rest-T native X/Z design witnesses, independent of the cut formula. +Y rays from outside the full visible BODY back compare actual BACK skin depth with only the physical main leather shell. Missing/unsupported BODY stations fail; covered stations also require an outward back-facing leather entry. Existing ray pad/epsilon/normal thresholds and original central openBack ROI remain unchanged."
+  },
+  "status": "PASS"
+}

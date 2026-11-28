@@ -1,0 +1,339 @@
+{
+  "stage": "Actual breast-conforming leather before/after; visual acceptance remains a separate inspection",
+  "method": "Matched native cameras, fixed proportional crops, uniform resizing and labels only. No warping, mirroring, redraw, inpainting or surface cleanup.",
+  "composerSha256": "30da7d1f80fc5441f97df2f492acb6f3f9e9c1b01913eb844ff632a431b95f31",
+  "renderReceipts": {
+    "before": {
+      "file": "docs/assets/dark_seducer/frame_fit_v24/review/cuirass_review.json",
+      "sha256": "c4d0e04e280bf208e39b86cb843d8e76304f1a24e984ae1a109ea5e113a00ee5",
+      "sourceBefore": {
+        "scene": "f2de12e0586f1c75ee8287c0e62ceea2c3b31ec7efbab909a2644ab6e2e6390f",
+        "profile": "f750ee92d5c9f9f31769e3709348531aa32b6d32d287c4a39d7c4a8647e0448b"
+      },
+      "sourceAfter": {
+        "scene": "f2de12e0586f1c75ee8287c0e62ceea2c3b31ec7efbab909a2644ab6e2e6390f",
+        "profile": "f750ee92d5c9f9f31769e3709348531aa32b6d32d287c4a39d7c4a8647e0448b"
+      }
+    },
+    "after": {
+      "file": "docs/assets/dark_seducer/frame_fit_v25/trial_02/cuirass_review.json",
+      "sha256": "b8490b3b7d2b80598d31a75c8f67cb289b5b00e980343ba9cb55dbc73d3ed63c",
+      "sourceBefore": {
+        "scene": "4a0587b9bb8724c377a58ce31cd4986a12e3b53c378ae709c451b682ff70126a",
+        "profile": "e69cab42d13181a77785d4da7a0e7551e42e49df478d72c989604a36e1781c8a"
+      },
+      "sourceAfter": {
+        "scene": "4a0587b9bb8724c377a58ce31cd4986a12e3b53c378ae709c451b682ff70126a",
+        "profile": "e69cab42d13181a77785d4da7a0e7551e42e49df478d72c989604a36e1781c8a"
+      }
+    }
+  },
+  "viewPairs": [
+    {
+      "stage": "before",
+      "renderView": "front",
+      "cameraNative": {
+        "eyeNative": [
+          0,
+          361,
+          108
+        ],
+        "targetNative": [
+          0,
+          1,
+          108
+        ],
+        "orthographicScaleNative": 37
+      },
+      "cameraSha256": "3784f962b9e3edb3379f7978c2154ba9352079ee20c6be811003fe3ee9cbe040",
+      "sourcePixels": [
+        1200,
+        1200
+      ],
+      "cropAt1000Pixels": [
+        170,
+        285,
+        830,
+        870
+      ],
+      "actualCrop": [
+        204,
+        342,
+        996,
+        1044
+      ]
+    },
+    {
+      "stage": "after",
+      "renderView": "front",
+      "cameraNative": {
+        "eyeNative": [
+          0,
+          361,
+          108
+        ],
+        "targetNative": [
+          0,
+          1,
+          108
+        ],
+        "orthographicScaleNative": 37
+      },
+      "cameraSha256": "3784f962b9e3edb3379f7978c2154ba9352079ee20c6be811003fe3ee9cbe040",
+      "sourcePixels": [
+        1000,
+        1000
+      ],
+      "cropAt1000Pixels": [
+        170,
+        285,
+        830,
+        870
+      ],
+      "actualCrop": [
+        170,
+        285,
+        830,
+        870
+      ]
+    },
+    {
+      "stage": "before",
+      "renderView": "rightprofile",
+      "cameraNative": {
+        "eyeNative": [
+          360,
+          1,
+          108
+        ],
+        "targetNative": [
+          0,
+          1,
+          108
+        ],
+        "orthographicScaleNative": 37
+      },
+      "cameraSha256": "efe6202c4d9a60f0a1d754b69254afdfe514d83536aca83373da2b33fb85e6b5",
+      "sourcePixels": [
+        1200,
+        1200
+      ],
+      "cropAt1000Pixels": [
+        270,
+        285,
+        845,
+        870
+      ],
+      "actualCrop": [
+        324,
+        342,
+        1014,
+        1044
+      ]
+    },
+    {
+      "stage": "after",
+      "renderView": "rightprofile",
+      "cameraNative": {
+        "eyeNative": [
+          360,
+          1,
+          108
+        ],
+        "targetNative": [
+          0,
+          1,
+          108
+        ],
+        "orthographicScaleNative": 37
+      },
+      "cameraSha256": "efe6202c4d9a60f0a1d754b69254afdfe514d83536aca83373da2b33fb85e6b5",
+      "sourcePixels": [
+        1000,
+        1000
+      ],
+      "cropAt1000Pixels": [
+        270,
+        285,
+        845,
+        870
+      ],
+      "actualCrop": [
+        270,
+        285,
+        845,
+        870
+      ]
+    },
+    {
+      "stage": "before",
+      "renderView": "oblique",
+      "cameraNative": {
+        "eyeNative": [
+          255,
+          256,
+          108
+        ],
+        "targetNative": [
+          0,
+          1,
+          108
+        ],
+        "orthographicScaleNative": 37
+      },
+      "cameraSha256": "17de40c85c61bdf9fdc1ba5be5d3a62b674f4737493b62b9b9ec4beca63b3b4c",
+      "sourcePixels": [
+        1200,
+        1200
+      ],
+      "cropAt1000Pixels": [
+        180,
+        285,
+        910,
+        870
+      ],
+      "actualCrop": [
+        216,
+        342,
+        1092,
+        1044
+      ]
+    },
+    {
+      "stage": "after",
+      "renderView": "oblique",
+      "cameraNative": {
+        "eyeNative": [
+          255,
+          256,
+          108
+        ],
+        "targetNative": [
+          0,
+          1,
+          108
+        ],
+        "orthographicScaleNative": 37
+      },
+      "cameraSha256": "17de40c85c61bdf9fdc1ba5be5d3a62b674f4737493b62b9b9ec4beca63b3b4c",
+      "sourcePixels": [
+        1000,
+        1000
+      ],
+      "cropAt1000Pixels": [
+        180,
+        285,
+        910,
+        870
+      ],
+      "actualCrop": [
+        180,
+        285,
+        910,
+        870
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v25/trial_02/breast_fit_before_after.png",
+      "sha256": "0965f0713291fd020ada1f93ecc085ce4d5256428efafe06493fe01de9bcb73f",
+      "canvasPixels": [
+        1260,
+        1750
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v24/review/front.png",
+          "sha256": "0de2df954ee9460d75f29750df1d4ac1b51cef8d8bd299fef7586bdb8c29bd61",
+          "crop": [
+            204,
+            342,
+            996,
+            1044
+          ],
+          "displayPixels": [
+            549,
+            487
+          ],
+          "label": "До · Спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v25/trial_02/front.png",
+          "sha256": "90144f26f2aa6b429a7d1305a06904dd236471af42da876bb4aec70854a827ce",
+          "crop": [
+            170,
+            285,
+            830,
+            870
+          ],
+          "displayPixels": [
+            549,
+            487
+          ],
+          "label": "После · Спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v24/review/rightprofile.png",
+          "sha256": "115264a4c21b499d5a7a9172a93c118d736dfb35c3c34384cc5eebf0a559e3dd",
+          "crop": [
+            324,
+            342,
+            1014,
+            1044
+          ],
+          "displayPixels": [
+            479,
+            487
+          ],
+          "label": "До · В профиль"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v25/trial_02/rightprofile.png",
+          "sha256": "3766a10aeeec2c95ae3546ef0ae87009cc1cd9a4ca5bb52165d6b03311f05172",
+          "crop": [
+            270,
+            285,
+            845,
+            870
+          ],
+          "displayPixels": [
+            479,
+            487
+          ],
+          "label": "После · В профиль"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v24/review/oblique.png",
+          "sha256": "7b123677465f44528b7c741edf27c570d6a7abc33521c3e1bca1f4f5b40f7e76",
+          "crop": [
+            216,
+            342,
+            1092,
+            1044
+          ],
+          "displayPixels": [
+            584,
+            468
+          ],
+          "label": "До · Три четверти"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v25/trial_02/oblique.png",
+          "sha256": "80daf979f895b92dc83037a145f5118c1cea8a98823b7f878018565895be04fb",
+          "crop": [
+            180,
+            285,
+            910,
+            870
+          ],
+          "displayPixels": [
+            584,
+            468
+          ],
+          "label": "После · Три четверти"
+        }
+      ]
+    }
+  ]
+}

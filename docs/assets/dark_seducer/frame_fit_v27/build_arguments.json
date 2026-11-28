@@ -1,0 +1,93 @@
+{
+  "blenderCommand": [
+    "/Applications/Blender.app/Contents/MacOS/Blender",
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "tools/render_dark_seducer_cuirass_review.py",
+    "--",
+    "--scene",
+    "docs/assets/dark_seducer/frame_fit_v26/armor_a_pose.blend",
+    "--profile",
+    "tools/body_assets/dark_seducer_frame_fit_v27.json",
+    "--output",
+    "docs/assets/dark_seducer/frame_fit_v27/review",
+    "--rebuild-cuirass",
+    "--save-pose-set",
+    "docs/assets/dark_seducer/frame_fit_v27",
+    "--save-isolated-viewer",
+    "docs/assets/dark_seducer/frame_fit_v27/leather_back_view.blend",
+    "--viewer-direction",
+    "back",
+    "--leather-foundation",
+    "--isolate-foundation",
+    "--views",
+    "front,rightprofile,back,oblique,leftprofile,rear_oblique,armhole,collar,lower,rear_arch,rear_bar,rear_oblique_right",
+    "--pixels",
+    "1200",
+    "--samples",
+    "24"
+  ],
+  "sourceSha256": {
+    "tools/blender_dark_seducer_blockout.py": "5ef29b1763752b26170bc026aa2be89c72e45cd216da7213b1ce8ac814802b9b",
+    "tools/render_dark_seducer_cuirass_review.py": "2fbe23655fa84c44e491a276714c0c78ce00227ca7351d3b4b20e2fe17a640b6",
+    "tools/body_assets/dark_seducer_frame_fit_v27.json": "dd29bbd077133a0d54569218bc04006cf6a7aae35910d217429c73b798d59db7",
+    "docs/assets/dark_seducer/frame_fit_v26/armor_a_pose.blend": "d10b1cd07f7892e3183fd52dce015513b562f83b252145a0f0d66f5e65c088ad"
+  },
+  "body": "docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "savedScenes": [
+    {
+      "file": "armor_t_pose.blend",
+      "sourceSha256": "5f8a4da5180b6a73a170e22f7d8d8e062cf65013c01dd42f62f4e7e7c4ec405e",
+      "sha256": "0957c8f3280a9a6971ce552e5c8093f32d3af5e930232a755889fd0312ca18be",
+      "cuirassRebuilt": true,
+      "removedCuirass": 35,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_a_pose.blend",
+      "sourceSha256": "d10b1cd07f7892e3183fd52dce015513b562f83b252145a0f0d66f5e65c088ad",
+      "sha256": "6137f1454a587aec1498dc171914ad42d25faf8bb493c55cca977de8041117d7",
+      "cuirassRebuilt": true,
+      "removedCuirass": 35,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_cast_pose.blend",
+      "sourceSha256": "624a3ebfc36e40a82a5907bf5758cbdc617c7d3a48606767e43477ac67dff12a",
+      "sha256": "d9489056c43e1f064c5acc853f09d8464345a100fc844632e19f4e29d7fa259c",
+      "cuirassRebuilt": true,
+      "removedCuirass": 35,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_stride_pose.blend",
+      "sourceSha256": "d239bbe181e324273c0ade0f97e62e790a110a28f73a69645a1e40405e8bf928",
+      "sha256": "4c7acaf04865bedfa227408c422ddcfea52ef2008a935197b6a2f4660663fee9",
+      "cuirassRebuilt": true,
+      "removedCuirass": 35,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_sit_pose.blend",
+      "sourceSha256": "303e46d39cbcaa97c8aa69d5d5f50e4da958a49c61dfb911c7fe0f952e667d3f",
+      "sha256": "623278b8a03911e61bca412c789a5d27e269c621c779028169c905d8e91613ad",
+      "cuirassRebuilt": true,
+      "removedCuirass": 35,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_full_body_view.blend",
+      "sourceSha256": "c3b06eed273a856fcaa2147cf33caa2158a8231c2a08a4fc9136f106b6fa24a8",
+      "sha256": "6e778a996ed64fa5753fc2e9a75b38613dd5c17fe8dbd3dd5cdfe10d8ba5e9d7",
+      "cuirassRebuilt": true,
+      "removedCuirass": 35,
+      "removedPauldrons": 0
+    }
+  ],
+  "backViewerSha256": "2b80abfbd3e1cc1e8a20f3abdaea8ae997b994336e245b98b124777509b02a8a",
+  "renderReceiptSha256": "1f08a7a80261bad0a99511204b8a6b86eb1de9b2a2dc0375f58c39677d5ec81e"
+}

@@ -1,0 +1,339 @@
+{
+  "stage": "Local shoulder contour before/after; visual acceptance remains a separate inspection",
+  "method": "Matched native cameras, fixed proportional crops, uniform resizing and labels only. No warping, mirroring, redraw, inpainting or surface cleanup.",
+  "composerSha256": "79765534242cfa4f78a72a4652eb961a576683e0e97cf33f67a53aaa5f6a0aed",
+  "renderReceipts": {
+    "before": {
+      "file": "docs/assets/dark_seducer/frame_fit_v25/review/cuirass_review.json",
+      "sha256": "5defba0355dcca92450424ec99b001ba52fbac5643a0ecf952a7cdb90f0ec6b2",
+      "sourceBefore": {
+        "scene": "4a0587b9bb8724c377a58ce31cd4986a12e3b53c378ae709c451b682ff70126a",
+        "profile": "2009475bb397c607700590556af0f05ac52428f34cc3a1eaa633cee25d57f91f"
+      },
+      "sourceAfter": {
+        "scene": "4a0587b9bb8724c377a58ce31cd4986a12e3b53c378ae709c451b682ff70126a",
+        "profile": "2009475bb397c607700590556af0f05ac52428f34cc3a1eaa633cee25d57f91f"
+      }
+    },
+    "after": {
+      "file": "docs/assets/dark_seducer/frame_fit_v26/review/cuirass_review.json",
+      "sha256": "9dd1753cb48048f449f99443e5ac20bd14c5e72ce2748567a6db796e12c700e8",
+      "sourceBefore": {
+        "scene": "104c15b3e5987f8e8cc0f2f32802c1005396486a6ef510bb3a9a4e1508816f17",
+        "profile": "2996bd7d1b1787ae6dfa34b9f6f2fe4fee83886f716f9725ce802532382bd105"
+      },
+      "sourceAfter": {
+        "scene": "104c15b3e5987f8e8cc0f2f32802c1005396486a6ef510bb3a9a4e1508816f17",
+        "profile": "2996bd7d1b1787ae6dfa34b9f6f2fe4fee83886f716f9725ce802532382bd105"
+      }
+    }
+  },
+  "viewPairs": [
+    {
+      "stage": "before",
+      "renderView": "shoulder_high_right",
+      "cameraNative": {
+        "eyeNative": [
+          180,
+          240,
+          195
+        ],
+        "targetNative": [
+          10,
+          2,
+          117
+        ],
+        "orthographicScaleNative": 17
+      },
+      "cameraSha256": "16f5c5af17faeb879432991620bb88976da2d4d4cc7434c3de0854559e1601ca",
+      "sourcePixels": [
+        1200,
+        1200
+      ],
+      "cropAt1000Pixels": [
+        240,
+        420,
+        1000,
+        1000
+      ],
+      "actualCrop": [
+        288,
+        504,
+        1200,
+        1200
+      ]
+    },
+    {
+      "stage": "before",
+      "renderView": "shoulder_high_left",
+      "cameraNative": {
+        "eyeNative": [
+          -180,
+          240,
+          195
+        ],
+        "targetNative": [
+          -10,
+          2,
+          117
+        ],
+        "orthographicScaleNative": 17
+      },
+      "cameraSha256": "e8abfcf7db5e3b3273c2d0aed1def5cc689887b470a06ab234c9c22b9dfe7a6b",
+      "sourcePixels": [
+        1200,
+        1200
+      ],
+      "cropAt1000Pixels": [
+        0,
+        420,
+        760,
+        1000
+      ],
+      "actualCrop": [
+        0,
+        504,
+        912,
+        1200
+      ]
+    },
+    {
+      "stage": "before",
+      "renderView": "shoulders_top_front",
+      "cameraNative": {
+        "eyeNative": [
+          0,
+          90,
+          260
+        ],
+        "targetNative": [
+          0,
+          1,
+          116
+        ],
+        "orthographicScaleNative": 34
+      },
+      "cameraSha256": "b30bea64718e8154db467879f8c65946ecee2a913ebb818c97cacf597eaddcb2",
+      "sourcePixels": [
+        1200,
+        1200
+      ],
+      "cropAt1000Pixels": [
+        100,
+        390,
+        900,
+        850
+      ],
+      "actualCrop": [
+        120,
+        468,
+        1080,
+        1020
+      ]
+    },
+    {
+      "stage": "after",
+      "renderView": "shoulder_high_right",
+      "cameraNative": {
+        "eyeNative": [
+          180,
+          240,
+          195
+        ],
+        "targetNative": [
+          10,
+          2,
+          117
+        ],
+        "orthographicScaleNative": 17
+      },
+      "cameraSha256": "16f5c5af17faeb879432991620bb88976da2d4d4cc7434c3de0854559e1601ca",
+      "sourcePixels": [
+        1200,
+        1200
+      ],
+      "cropAt1000Pixels": [
+        240,
+        420,
+        1000,
+        1000
+      ],
+      "actualCrop": [
+        288,
+        504,
+        1200,
+        1200
+      ]
+    },
+    {
+      "stage": "after",
+      "renderView": "shoulder_high_left",
+      "cameraNative": {
+        "eyeNative": [
+          -180,
+          240,
+          195
+        ],
+        "targetNative": [
+          -10,
+          2,
+          117
+        ],
+        "orthographicScaleNative": 17
+      },
+      "cameraSha256": "e8abfcf7db5e3b3273c2d0aed1def5cc689887b470a06ab234c9c22b9dfe7a6b",
+      "sourcePixels": [
+        1200,
+        1200
+      ],
+      "cropAt1000Pixels": [
+        0,
+        420,
+        760,
+        1000
+      ],
+      "actualCrop": [
+        0,
+        504,
+        912,
+        1200
+      ]
+    },
+    {
+      "stage": "after",
+      "renderView": "shoulders_top_front",
+      "cameraNative": {
+        "eyeNative": [
+          0,
+          90,
+          260
+        ],
+        "targetNative": [
+          0,
+          1,
+          116
+        ],
+        "orthographicScaleNative": 34
+      },
+      "cameraSha256": "b30bea64718e8154db467879f8c65946ecee2a913ebb818c97cacf597eaddcb2",
+      "sourcePixels": [
+        1200,
+        1200
+      ],
+      "cropAt1000Pixels": [
+        100,
+        390,
+        900,
+        850
+      ],
+      "actualCrop": [
+        120,
+        468,
+        1080,
+        1020
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v26/review/shoulder_contour_before_after.png",
+      "sha256": "7af258edf2335ec65f9dee7d134d9ed647053f6d989bc4a5a4ffb24e080fe861",
+      "canvasPixels": [
+        1840,
+        1115
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v25/review/shoulder_high_right.png",
+          "sha256": "8bc01cdd6649b4cb21809bf51cf76225f2ed44c005410352b47ea5f3cd14019d",
+          "crop": [
+            288,
+            504,
+            1200,
+            1200
+          ],
+          "displayPixels": [
+            573,
+            437
+          ],
+          "label": "До · Правое плечо сверху"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v25/review/shoulder_high_left.png",
+          "sha256": "49457a6a2a23ff27cc5bbe7be4ff7a7066af4bac1a9f3d74a0283049a8c85456",
+          "crop": [
+            0,
+            504,
+            912,
+            1200
+          ],
+          "displayPixels": [
+            573,
+            437
+          ],
+          "label": "До · Левое плечо сверху"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v25/review/shoulders_top_front.png",
+          "sha256": "8e310738e4b37036509d6c3d42a97cb1570038303bcb15b24cdd5b9b79ba8342",
+          "crop": [
+            120,
+            468,
+            1080,
+            1020
+          ],
+          "displayPixels": [
+            574,
+            330
+          ],
+          "label": "До · Оба плеча сверху"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v26/review/shoulder_high_right.png",
+          "sha256": "b45a07af0a206270110894d38f76557829cc26b32ac7c09a6b7f26d78f8e7c7b",
+          "crop": [
+            288,
+            504,
+            1200,
+            1200
+          ],
+          "displayPixels": [
+            573,
+            437
+          ],
+          "label": "После · Правое плечо сверху"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v26/review/shoulder_high_left.png",
+          "sha256": "522ba6c71d6fba3ed250d2715ad0155013faa3ee10a87334fa8a5b2889d4d6df",
+          "crop": [
+            0,
+            504,
+            912,
+            1200
+          ],
+          "displayPixels": [
+            573,
+            437
+          ],
+          "label": "После · Левое плечо сверху"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v26/review/shoulders_top_front.png",
+          "sha256": "be61473a06aec62504e1181f36e5472930acca8d678f298fc8ed04fb79aca16d",
+          "crop": [
+            120,
+            468,
+            1080,
+            1020
+          ],
+          "displayPixels": [
+            574,
+            330
+          ],
+          "label": "После · Оба плеча сверху"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1214 @@
+{
+  "focusedStatus": "PASS focused bounded leather foundation authoring QA",
+  "standardStatus": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+  "scope": "PASS",
+  "changedPaths": [
+    "geometry.cuirass.leatherFoundation.armholeHalfDegrees",
+    "geometry.cuirass.leatherFoundation.buckleCentersAngleZ",
+    "geometry.cuirass.leatherFoundation.buckleHalfSizeNative",
+    "geometry.cuirass.leatherFoundation.buckleLiftNative",
+    "geometry.cuirass.leatherFoundation.buckleRadiusNative",
+    "geometry.cuirass.leatherFoundation.collarBaseSeam.z",
+    "geometry.cuirass.leatherFoundation.rearBarBinding",
+    "geometry.cuirass.leatherFoundation.rearChecks",
+    "geometry.cuirass.leatherFoundation.rearConstruction",
+    "geometry.cuirass.leatherFoundation.rearHardware",
+    "geometry.cuirass.leatherFoundation.rearSupportOuter",
+    "geometry.cuirass.leatherFoundation.rearWindowContour",
+    "geometry.cuirass.leatherFoundation.seamPathsAngleZ",
+    "id",
+    "revision",
+    "status"
+  ],
+  "inputsUnchanged": true,
+  "protected": [
+    {
+      "scene": "armor_t_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 35,
+      "pauldronObjects": 0,
+      "finiteVertices": 682998,
+      "nonfiniteVertices": 0,
+      "nonfiniteNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_a_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 35,
+      "pauldronObjects": 0,
+      "finiteVertices": 682998,
+      "nonfiniteVertices": 0,
+      "nonfiniteNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_cast_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 35,
+      "pauldronObjects": 0,
+      "finiteVertices": 682998,
+      "nonfiniteVertices": 0,
+      "nonfiniteNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_stride_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 35,
+      "pauldronObjects": 0,
+      "finiteVertices": 682998,
+      "nonfiniteVertices": 0,
+      "nonfiniteNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_sit_pose.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 35,
+      "pauldronObjects": 0,
+      "finiteVertices": 682998,
+      "nonfiniteVertices": 0,
+      "nonfiniteNormals": 0,
+      "materials": "PASS"
+    },
+    {
+      "scene": "armor_full_body_view.blend",
+      "status": "PASS",
+      "counts": {
+        "body": 17,
+        "head": 11,
+        "allOtherArmor": 260,
+        "exactFoundationHair": 35
+      },
+      "maxErrors": {
+        "body": 0.0,
+        "head": 0.0,
+        "allOtherArmor": 0.0,
+        "exactFoundationHair": 0.0
+      },
+      "rigBones": 39,
+      "rigMaxError": 0.0,
+      "cuirassObjects": 35,
+      "pauldronObjects": 0,
+      "finiteVertices": 682998,
+      "nonfiniteVertices": 0,
+      "nonfiniteNormals": 0,
+      "materials": "PASS"
+    }
+  ],
+  "poses": [
+    {
+      "pose": "t",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "requiredCoverageWitnesses": 7740,
+      "coverageFailures": 0,
+      "sourceBindingObjects": 35,
+      "maxSourceWeightError": 3.725615027594387e-08,
+      "unexpectedFullBarNonAxialWeights": 0,
+      "rearBar": {
+        "status": "PASS stable rear-bar boundaries",
+        "edges": [
+          {
+            "edge": "hem",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 111,
+            "semanticHalfWidthNative": 6.5,
+            "targetRawZNative": 99.0,
+            "maximumRawHeightErrorNative": 3.814697265625e-06,
+            "rawHeightRangeNative": 0.0,
+            "posedMinimumZNative": 98.99998664855957,
+            "posedMaximumZNative": 98.99998664855957,
+            "posedHeightRangeNative": 0.0,
+            "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+            "bestFitXZLineSlope": 1.08212762897072e-15,
+            "maximumXZLineResidualNative": 1.4210854715202004e-14,
+            "maximumBestFitPlaneResidualNative": 5.684341886080802e-14
+          },
+          {
+            "edge": "window",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 93,
+            "semanticHalfWidthNative": 5.7,
+            "targetRawZNative": 100.4,
+            "maximumRawHeightErrorNative": 0.0009356115455290137,
+            "rawHeightRangeNative": 0.0009359930152612606,
+            "posedMinimumZNative": 100.39999008178711,
+            "posedMaximumZNative": 100.40092607480237,
+            "posedHeightRangeNative": 0.0009359930152612606,
+            "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+            "bestFitXZLineSlope": -2.0790802724954654e-13,
+            "maximumXZLineResidualNative": 0.0009158641343987028,
+            "maximumBestFitPlaneResidualNative": 0.00085966606449972
+          }
+        ],
+        "missingFullWidthChains": [],
+        "precisionBoundNative": 0.001,
+        "scope": "Actual source-skinned main boundary vertices within the declared full rear-bar width, before SOLIDIFY thickness only. Complete contiguous rear hem/window chains are followed to both declared width limits without a raw-Z selection filter; edge crossings are interpolated on the actual boundary. Missing/short chains fail. Every selected raw height error and stored-pose height spread uses existing ray epsilon. Best-fit line/plane residuals remain separate diagnostics. All temporary modifier state is restored; BODY, rig and saved scene remain untouched."
+      },
+      "shells": "PASS bounded physical-shell readback",
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "gap": {
+        "witnesses": 4420,
+        "nodes": 212,
+        "triangleInteriors": 4208,
+        "classifications": {
+          "withinMaximum": 4420,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08885773022969534,
+          "percentile95": 0.11794400215148926,
+          "maximum": 0.16191668311754892
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.0696258470416069,
+          "maximum": 0.09735465794801712
+        }
+      }
+    },
+    {
+      "pose": "a",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "requiredCoverageWitnesses": 7716,
+      "coverageFailures": 0,
+      "sourceBindingObjects": 35,
+      "maxSourceWeightError": 3.725615027594387e-08,
+      "unexpectedFullBarNonAxialWeights": 0,
+      "rearBar": {
+        "status": "PASS stable rear-bar boundaries",
+        "edges": [
+          {
+            "edge": "hem",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 111,
+            "semanticHalfWidthNative": 6.5,
+            "targetRawZNative": 99.0,
+            "maximumRawHeightErrorNative": 3.814697265625e-06,
+            "rawHeightRangeNative": 0.0,
+            "posedMinimumZNative": 98.99998664855957,
+            "posedMaximumZNative": 99.0002745235623,
+            "posedHeightRangeNative": 0.0002878750027264232,
+            "maximumRawToPosedHeightChangeNative": 0.0002783382595623607,
+            "bestFitXZLineSlope": -5.402730970892763e-14,
+            "maximumXZLineResidualNative": 0.00028268806610753927,
+            "maximumBestFitPlaneResidualNative": 0.0002390867579862288
+          },
+          {
+            "edge": "window",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 93,
+            "semanticHalfWidthNative": 5.7,
+            "targetRawZNative": 100.4,
+            "maximumRawHeightErrorNative": 0.0009356115455290137,
+            "rawHeightRangeNative": 0.0009359930152612606,
+            "posedMinimumZNative": 100.39999008178711,
+            "posedMaximumZNative": 100.40093595857233,
+            "posedHeightRangeNative": 0.0009458767852237315,
+            "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+            "bestFitXZLineSlope": -2.108879443536048e-13,
+            "maximumXZLineResidualNative": 0.0009255353501487207,
+            "maximumBestFitPlaneResidualNative": 0.0008687438476471243
+          }
+        ],
+        "missingFullWidthChains": [],
+        "precisionBoundNative": 0.001,
+        "scope": "Actual source-skinned main boundary vertices within the declared full rear-bar width, before SOLIDIFY thickness only. Complete contiguous rear hem/window chains are followed to both declared width limits without a raw-Z selection filter; edge crossings are interpolated on the actual boundary. Missing/short chains fail. Every selected raw height error and stored-pose height spread uses existing ray epsilon. Best-fit line/plane residuals remain separate diagnostics. All temporary modifier state is restored; BODY, rig and saved scene remain untouched."
+      },
+      "shells": "PASS bounded physical-shell readback",
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "gap": {
+        "witnesses": 4374,
+        "nodes": 212,
+        "triangleInteriors": 4162,
+        "classifications": {
+          "withinMaximum": 4374,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08836205800374497,
+          "percentile95": 0.11677810450395025,
+          "maximum": 0.16080830494562903
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.06964403763413429,
+          "maximum": 0.08673574030399323
+        }
+      }
+    },
+    {
+      "pose": "cast",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "requiredCoverageWitnesses": 7734,
+      "coverageFailures": 0,
+      "sourceBindingObjects": 35,
+      "maxSourceWeightError": 3.725615027594387e-08,
+      "unexpectedFullBarNonAxialWeights": 0,
+      "rearBar": {
+        "status": "PASS stable rear-bar boundaries",
+        "edges": [
+          {
+            "edge": "hem",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 111,
+            "semanticHalfWidthNative": 6.5,
+            "targetRawZNative": 99.0,
+            "maximumRawHeightErrorNative": 3.814697265625e-06,
+            "rawHeightRangeNative": 0.0,
+            "posedMinimumZNative": 98.99998664855957,
+            "posedMaximumZNative": 99.00020133500229,
+            "posedHeightRangeNative": 0.00021468644271749326,
+            "maximumRawToPosedHeightChangeNative": 0.00020514969955343076,
+            "bestFitXZLineSlope": -4.490109383809084e-14,
+            "maximumXZLineResidualNative": 0.00021081821883228713,
+            "maximumBestFitPlaneResidualNative": 0.00017830198892454519
+          },
+          {
+            "edge": "window",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 93,
+            "semanticHalfWidthNative": 5.7,
+            "targetRawZNative": 100.4,
+            "maximumRawHeightErrorNative": 0.0009356115455290137,
+            "rawHeightRangeNative": 0.0009359930152612606,
+            "posedMinimumZNative": 100.39999008178711,
+            "posedMaximumZNative": 100.40093398181834,
+            "posedHeightRangeNative": 0.0009439000312312373,
+            "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+            "bestFitXZLineSlope": -2.1776605826827327e-13,
+            "maximumXZLineResidualNative": 0.0009236011069759797,
+            "maximumBestFitPlaneResidualNative": 0.000866928291060276
+          }
+        ],
+        "missingFullWidthChains": [],
+        "precisionBoundNative": 0.001,
+        "scope": "Actual source-skinned main boundary vertices within the declared full rear-bar width, before SOLIDIFY thickness only. Complete contiguous rear hem/window chains are followed to both declared width limits without a raw-Z selection filter; edge crossings are interpolated on the actual boundary. Missing/short chains fail. Every selected raw height error and stored-pose height spread uses existing ray epsilon. Best-fit line/plane residuals remain separate diagnostics. All temporary modifier state is restored; BODY, rig and saved scene remain untouched."
+      },
+      "shells": "PASS bounded physical-shell readback",
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "gap": {
+        "witnesses": 4380,
+        "nodes": 212,
+        "triangleInteriors": 4168,
+        "classifications": {
+          "withinMaximum": 4380,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08838934699694434,
+          "percentile95": 0.11748212973276884,
+          "maximum": 0.16080830494562903
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.06965544074773788,
+          "maximum": 0.09438705444335938
+        }
+      }
+    },
+    {
+      "pose": "stride",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "requiredCoverageWitnesses": 0,
+      "coverageFailures": 0,
+      "sourceBindingObjects": 35,
+      "maxSourceWeightError": 3.725615027594387e-08,
+      "unexpectedFullBarNonAxialWeights": 0,
+      "rearBar": {
+        "status": "PASS stable rear-bar boundaries",
+        "edges": [
+          {
+            "edge": "hem",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 111,
+            "semanticHalfWidthNative": 6.5,
+            "targetRawZNative": 99.0,
+            "maximumRawHeightErrorNative": 3.814697265625e-06,
+            "rawHeightRangeNative": 0.0,
+            "posedMinimumZNative": 98.99998664855957,
+            "posedMaximumZNative": 99.00029404051163,
+            "posedHeightRangeNative": 0.00030739195206308523,
+            "maximumRawToPosedHeightChangeNative": 0.00029785520889902273,
+            "bestFitXZLineSlope": -6.290572294240668e-14,
+            "maximumXZLineResidualNative": 0.00030185335870669405,
+            "maximumBestFitPlaneResidualNative": 0.00025529602966400944
+          },
+          {
+            "edge": "window",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 93,
+            "semanticHalfWidthNative": 5.7,
+            "targetRawZNative": 100.4,
+            "maximumRawHeightErrorNative": 0.0009356115455290137,
+            "rawHeightRangeNative": 0.0009359930152612606,
+            "posedMinimumZNative": 100.39999008178711,
+            "posedMaximumZNative": 100.40093694694933,
+            "posedHeightRangeNative": 0.0009468651622199786,
+            "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+            "bestFitXZLineSlope": -2.1200507626028063e-13,
+            "maximumXZLineResidualNative": 0.000926502471699564,
+            "maximumBestFitPlaneResidualNative": 0.0008696516260044973
+          }
+        ],
+        "missingFullWidthChains": [],
+        "precisionBoundNative": 0.001,
+        "scope": "Actual source-skinned main boundary vertices within the declared full rear-bar width, before SOLIDIFY thickness only. Complete contiguous rear hem/window chains are followed to both declared width limits without a raw-Z selection filter; edge crossings are interpolated on the actual boundary. Missing/short chains fail. Every selected raw height error and stored-pose height spread uses existing ray epsilon. Best-fit line/plane residuals remain separate diagnostics. All temporary modifier state is restored; BODY, rig and saved scene remain untouched."
+      },
+      "shells": "PASS bounded physical-shell readback",
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "gap": {
+        "witnesses": 4372,
+        "nodes": 212,
+        "triangleInteriors": 4160,
+        "classifications": {
+          "withinMaximum": 4372,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08831610282262226,
+          "percentile95": 0.11676944494247436,
+          "maximum": 0.16080830494562903
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.0696370117366314,
+          "maximum": 0.08601247519254684
+        }
+      }
+    },
+    {
+      "pose": "sit",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "requiredCoverageWitnesses": 0,
+      "coverageFailures": 0,
+      "sourceBindingObjects": 35,
+      "maxSourceWeightError": 3.725615027594387e-08,
+      "unexpectedFullBarNonAxialWeights": 0,
+      "rearBar": {
+        "status": "PASS stable rear-bar boundaries",
+        "edges": [
+          {
+            "edge": "hem",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 111,
+            "semanticHalfWidthNative": 6.5,
+            "targetRawZNative": 99.0,
+            "maximumRawHeightErrorNative": 3.814697265625e-06,
+            "rawHeightRangeNative": 0.0,
+            "posedMinimumZNative": 98.99998664855957,
+            "posedMaximumZNative": 99.0002745235623,
+            "posedHeightRangeNative": 0.0002878750027264232,
+            "maximumRawToPosedHeightChangeNative": 0.0002783382595623607,
+            "bestFitXZLineSlope": -5.402730970892763e-14,
+            "maximumXZLineResidualNative": 0.00028268806610753927,
+            "maximumBestFitPlaneResidualNative": 0.0002390867579862288
+          },
+          {
+            "edge": "window",
+            "status": "PASS straight rear-bar edge",
+            "vertices": 93,
+            "semanticHalfWidthNative": 5.7,
+            "targetRawZNative": 100.4,
+            "maximumRawHeightErrorNative": 0.0009356115455290137,
+            "rawHeightRangeNative": 0.0009359930152612606,
+            "posedMinimumZNative": 100.39999008178711,
+            "posedMaximumZNative": 100.40093595857233,
+            "posedHeightRangeNative": 0.0009458767852237315,
+            "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+            "bestFitXZLineSlope": -2.108879443536048e-13,
+            "maximumXZLineResidualNative": 0.0009255353501487207,
+            "maximumBestFitPlaneResidualNative": 0.0008687438476471243
+          }
+        ],
+        "missingFullWidthChains": [],
+        "precisionBoundNative": 0.001,
+        "scope": "Actual source-skinned main boundary vertices within the declared full rear-bar width, before SOLIDIFY thickness only. Complete contiguous rear hem/window chains are followed to both declared width limits without a raw-Z selection filter; edge crossings are interpolated on the actual boundary. Missing/short chains fail. Every selected raw height error and stored-pose height spread uses existing ray epsilon. Best-fit line/plane residuals remain separate diagnostics. All temporary modifier state is restored; BODY, rig and saved scene remain untouched."
+      },
+      "shells": "PASS bounded physical-shell readback",
+      "assembly": "PASS explicit leather foundation assembly",
+      "rawComponents": 1,
+      "rawOpeningLoops": 5,
+      "gap": {
+        "witnesses": 4374,
+        "nodes": 212,
+        "triangleInteriors": 4162,
+        "classifications": {
+          "withinMaximum": 4374,
+          "missing": 0,
+          "ambiguous": 0,
+          "behind": 0,
+          "aboveMaximum": 0
+        },
+        "innerFrontGapNative": {
+          "minimum": 0.06242771943410297,
+          "median": 0.08836205800374497,
+          "percentile95": 0.11677810450395025,
+          "maximum": 0.16080830494562903
+        },
+        "nearestPhysicalShellDistanceNative": {
+          "minimum": 0.061449769884347916,
+          "median": 0.06964403763413429,
+          "maximum": 0.08673574030399323
+        }
+      }
+    }
+  ],
+  "head": [
+    {
+      "pose": "nod_up",
+      "status": "PASS bounded transverse contact probes",
+      "bodyRaw": 0,
+      "headRaw": 0
+    },
+    {
+      "pose": "nod_down",
+      "status": "PASS bounded transverse contact probes",
+      "bodyRaw": 0,
+      "headRaw": 0
+    },
+    {
+      "pose": "turn_left",
+      "status": "PASS bounded transverse contact probes",
+      "bodyRaw": 0,
+      "headRaw": 0
+    },
+    {
+      "pose": "turn_right",
+      "status": "PASS bounded transverse contact probes",
+      "bodyRaw": 0,
+      "headRaw": 0
+    }
+  ],
+  "evaluatedVertices": 4097988,
+  "requiredCoverageWitnesses": 23190,
+  "maxSourceWeightError": 3.725615027594387e-08,
+  "standard": {
+    "maximumStoredBodyPositionErrorNative": 4.762051545981194e-06,
+    "maximumFullWeightError": 0.0,
+    "maximumSourceUVError": 0.0,
+    "maximumReferenceBoneHeadErrorNative": 4.539080109111637e-06,
+    "maximumReferenceBoneTailErrorNative": 4.440076040168606e-06,
+    "sourceBodyAndFrozenInputsModified": false,
+    "armorProfileSha256": "2996bd7d1b1787ae6dfa34b9f6f2fe4fee83886f716f9725ce802532382bd105",
+    "verifierSha256": "6c46e85460717c97ff0914e9b3da0a37fa4f0e8fe4ee95e79edab09a270cad03"
+  },
+  "normalReadbackExceptions": 0,
+  "rearChecks": {
+    "status": "PASS explicit rear opening/support stations",
+    "stations": [
+      {
+        "name": "open_-4_103",
+        "xNative": -4.0,
+        "zNative": 103.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            -4.0,
+            -5.224214553833008,
+            103.0
+          ],
+          "distance": 22.48904800415039,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 1978
+        },
+        "mainLeatherHit": {
+          "point": [
+            -4.0,
+            12.344743728637695,
+            103.0
+          ],
+          "distance": 40.058006286621094,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 45921
+        },
+        "mainLeatherAheadOfBodyNative": -17.568958282470703,
+        "bodyBackNormalY": -0.985458114389225,
+        "mainLeatherNormalY": -0.9699220462646895
+      },
+      {
+        "name": "open_-4_106",
+        "xNative": -4.0,
+        "zNative": 106.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            -4.0,
+            -5.49415397644043,
+            106.0
+          ],
+          "distance": 22.21910858154297,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 1947
+        },
+        "mainLeatherHit": {
+          "point": [
+            -4.0,
+            11.420652389526367,
+            106.0
+          ],
+          "distance": 39.133914947509766,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 45840
+        },
+        "mainLeatherAheadOfBodyNative": -16.914806365966797,
+        "bodyBackNormalY": -0.9978180422719676,
+        "mainLeatherNormalY": -0.7486622039158741
+      },
+      {
+        "name": "open_-4_110",
+        "xNative": -4.0,
+        "zNative": 110.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            -4.0,
+            -4.977350234985352,
+            110.0
+          ],
+          "distance": 22.735912322998047,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2010
+        },
+        "mainLeatherHit": {
+          "point": [
+            -4.0,
+            7.854448318481445,
+            110.0
+          ],
+          "distance": 35.567710876464844,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 39888
+        },
+        "mainLeatherAheadOfBodyNative": -12.831798553466797,
+        "bodyBackNormalY": -0.9658705171803107,
+        "mainLeatherNormalY": -0.7361047537156594
+      },
+      {
+        "name": "open_0_103",
+        "xNative": 0.0,
+        "zNative": 103.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -4.487863540649414,
+            103.0
+          ],
+          "distance": 23.225399017333984,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2097
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            10.10462760925293,
+            103.0
+          ],
+          "distance": 37.81789016723633,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 43109
+        },
+        "mainLeatherAheadOfBodyNative": -14.592491149902344,
+        "bodyBackNormalY": -0.9343049525522211,
+        "mainLeatherNormalY": -0.9988270129035135
+      },
+      {
+        "name": "open_0_106",
+        "xNative": 0.0,
+        "zNative": 106.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -4.915241241455078,
+            106.0
+          ],
+          "distance": 22.79802131652832,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2106
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            9.42201042175293,
+            106.0
+          ],
+          "distance": 37.13527297973633,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 34987
+        },
+        "mainLeatherAheadOfBodyNative": -14.337251663208008,
+        "bodyBackNormalY": -0.9800930136539505,
+        "mainLeatherNormalY": -0.9399019099035855
+      },
+      {
+        "name": "open_0_110",
+        "xNative": 0.0,
+        "zNative": 110.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -4.847208023071289,
+            110.0
+          ],
+          "distance": 22.86605453491211,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2103
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            7.917058944702148,
+            110.0
+          ],
+          "distance": 35.63032150268555,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 40160
+        },
+        "mainLeatherAheadOfBodyNative": -12.764266967773438,
+        "bodyBackNormalY": -0.9945267366080995,
+        "mainLeatherNormalY": -0.8043906888450325
+      },
+      {
+        "name": "open_4_103",
+        "xNative": 4.0,
+        "zNative": 103.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            4.0,
+            -5.224214553833008,
+            103.0
+          ],
+          "distance": 22.48904800415039,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 389
+        },
+        "mainLeatherHit": {
+          "point": [
+            4.0,
+            12.344743728637695,
+            103.0
+          ],
+          "distance": 40.058006286621094,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 32943
+        },
+        "mainLeatherAheadOfBodyNative": -17.568958282470703,
+        "bodyBackNormalY": -0.985458114389225,
+        "mainLeatherNormalY": -0.9699204593106723
+      },
+      {
+        "name": "open_4_106",
+        "xNative": 4.0,
+        "zNative": 106.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            4.0,
+            -5.49415397644043,
+            106.0
+          ],
+          "distance": 22.21910858154297,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 358
+        },
+        "mainLeatherHit": {
+          "point": [
+            4.0,
+            11.420648574829102,
+            106.0
+          ],
+          "distance": 39.1339111328125,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 32861
+        },
+        "mainLeatherAheadOfBodyNative": -16.91480255126953,
+        "bodyBackNormalY": -0.9978180412259671,
+        "mainLeatherNormalY": -0.748664724503576
+      },
+      {
+        "name": "open_4_110",
+        "xNative": 4.0,
+        "zNative": 110.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            4.0,
+            -4.977350234985352,
+            110.0
+          ],
+          "distance": 22.735912322998047,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 421
+        },
+        "mainLeatherHit": {
+          "point": [
+            4.0,
+            7.854452133178711,
+            110.0
+          ],
+          "distance": 35.56771469116211,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 26909
+        },
+        "mainLeatherAheadOfBodyNative": -12.831802368164062,
+        "bodyBackNormalY": -0.9658705158422132,
+        "mainLeatherNormalY": -0.7361211354514688
+      },
+      {
+        "name": "open_crown",
+        "xNative": 0.0,
+        "zNative": 113.0,
+        "expected": "open",
+        "status": "PASS",
+        "classification": "open",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -3.528615951538086,
+            113.0
+          ],
+          "distance": 24.184646606445312,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2437
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            5.696104049682617,
+            113.0
+          ],
+          "distance": 33.409366607666016,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 35158
+        },
+        "mainLeatherAheadOfBodyNative": -9.224720001220703,
+        "bodyBackNormalY": -0.889115447257473,
+        "mainLeatherNormalY": -0.7851381191975738
+      },
+      {
+        "name": "covered_yoke",
+        "xNative": 0.0,
+        "zNative": 114.9,
+        "expected": "covered",
+        "status": "PASS",
+        "classification": "covered",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -2.616241455078125,
+            114.9000015258789
+          ],
+          "distance": 25.097021102905273,
+          "object": "Requiem Fit / Tri Neck",
+          "evaluatedTriangle": 545
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            -3.0835933685302734,
+            114.9000015258789
+          ],
+          "distance": 24.629669189453125,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 25897
+        },
+        "mainLeatherAheadOfBodyNative": 0.46735191345214844,
+        "bodyBackNormalY": -0.9492180252667565,
+        "mainLeatherNormalY": -0.9308497654504522
+      },
+      {
+        "name": "covered_bar_-4",
+        "xNative": -4.0,
+        "zNative": 99.7,
+        "expected": "covered",
+        "status": "PASS",
+        "classification": "covered",
+        "bodyBackHit": {
+          "point": [
+            -4.0,
+            -4.358911514282227,
+            99.69999694824219
+          ],
+          "distance": 23.354351043701172,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2014
+        },
+        "mainLeatherHit": {
+          "point": [
+            -4.0,
+            -4.862445831298828,
+            99.69999694824219
+          ],
+          "distance": 22.85081672668457,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 15945
+        },
+        "mainLeatherAheadOfBodyNative": 0.5035343170166016,
+        "bodyBackNormalY": -0.9382827182706784,
+        "mainLeatherNormalY": -0.9409245589514987
+      },
+      {
+        "name": "covered_bar_0",
+        "xNative": 0.0,
+        "zNative": 99.7,
+        "expected": "covered",
+        "status": "PASS",
+        "classification": "covered",
+        "bodyBackHit": {
+          "point": [
+            0.0,
+            -4.088338851928711,
+            99.69999694824219
+          ],
+          "distance": 23.624923706054688,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 2100
+        },
+        "mainLeatherHit": {
+          "point": [
+            0.0,
+            -4.5553436279296875,
+            99.69999694824219
+          ],
+          "distance": 23.15791893005371,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 16859
+        },
+        "mainLeatherAheadOfBodyNative": 0.46700477600097656,
+        "bodyBackNormalY": -0.9612362216587891,
+        "mainLeatherNormalY": -0.979086908434566
+      },
+      {
+        "name": "covered_bar_4",
+        "xNative": 4.0,
+        "zNative": 99.7,
+        "expected": "covered",
+        "status": "PASS",
+        "classification": "covered",
+        "bodyBackHit": {
+          "point": [
+            4.0,
+            -4.358913421630859,
+            99.69999694824219
+          ],
+          "distance": 23.35434913635254,
+          "object": "Requiem Fit / Tri Chest 0",
+          "evaluatedTriangle": 425
+        },
+        "mainLeatherHit": {
+          "point": [
+            4.0,
+            -4.859296798706055,
+            99.69999694824219
+          ],
+          "distance": 22.853965759277344,
+          "object": "Cuirass / complete leather foundation",
+          "evaluatedTriangle": 2971
+        },
+        "mainLeatherAheadOfBodyNative": 0.5003833770751953,
+        "bodyBackNormalY": -0.9382827182706784,
+        "mainLeatherNormalY": -0.9410338259241439
+      }
+    ],
+    "counts": {
+      "total": 14,
+      "failures": 0,
+      "expectedOpen": 10,
+      "expectedCovered": 4
+    },
+    "skinRayFallback": {
+      "enabled": true,
+      "rayQueries": 14,
+      "bvhMisses": 0,
+      "broadPhaseCandidates": 0,
+      "fallbackHits": 0,
+      "fallbackMisses": 0,
+      "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+    },
+    "mainLeatherRayFallback": {
+      "enabled": true,
+      "rayQueries": 14,
+      "bvhMisses": 0,
+      "broadPhaseCandidates": 0,
+      "fallbackHits": 0,
+      "fallbackMisses": 0,
+      "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+    },
+    "scope": "Explicit rest-T native X/Z design witnesses, independent of the cut formula. +Y rays from outside the full visible BODY back compare actual BACK skin depth with only the physical main leather shell. Missing/unsupported BODY stations fail; covered stations also require an outward back-facing leather entry. Existing ray pad/epsilon/normal thresholds and original central openBack ROI remain unchanged."
+  },
+  "breastComparison": {
+    "status": "PASS identical-body-witness breast-fit comparison",
+    "sameWitnesses": true,
+    "baseline": {
+      "witnesses": 4420,
+      "nodes": 212,
+      "triangleInteriors": 4208,
+      "classifications": {
+        "withinMaximum": 4420,
+        "missing": 0,
+        "ambiguous": 0,
+        "behind": 0,
+        "aboveMaximum": 0
+      },
+      "innerFrontGapNative": {
+        "minimum": 0.06242771943410297,
+        "median": 0.08885773022969534,
+        "percentile95": 0.11794400215148926,
+        "maximum": 0.16191715995470712
+      },
+      "nearestPhysicalShellDistanceNative": {
+        "minimum": 0.061449769884347916,
+        "median": 0.0696258470416069,
+        "maximum": 0.09735390543937683
+      }
+    },
+    "current": {
+      "witnesses": 4420,
+      "nodes": 212,
+      "triangleInteriors": 4208,
+      "classifications": {
+        "withinMaximum": 4420,
+        "missing": 0,
+        "ambiguous": 0,
+        "behind": 0,
+        "aboveMaximum": 0
+      },
+      "innerFrontGapNative": {
+        "minimum": 0.06242771943410297,
+        "median": 0.08885773022969534,
+        "percentile95": 0.11794400215148926,
+        "maximum": 0.16191668311754892
+      },
+      "nearestPhysicalShellDistanceNative": {
+        "minimum": 0.061449769884347916,
+        "median": 0.0696258470416069,
+        "maximum": 0.09735465794801712
+      }
+    },
+    "delta": {
+      "overall": {
+        "pairedVerifiedWitnesses": 4420,
+        "minimumChangeNative": -4.76837158203125e-07,
+        "medianChangeNative": 0.0,
+        "maximumChangeNative": 9.5367431640625e-07,
+        "maximumAbsoluteChangeNative": 9.5367431640625e-07
+      },
+      "regions": {
+        "left": {
+          "pairedVerifiedWitnesses": 1876,
+          "minimumChangeNative": -4.76837158203125e-07,
+          "medianChangeNative": 0.0,
+          "maximumChangeNative": 4.76837158203125e-07,
+          "maximumAbsoluteChangeNative": 4.76837158203125e-07
+        },
+        "sternum": {
+          "pairedVerifiedWitnesses": 668,
+          "minimumChangeNative": 0.0,
+          "medianChangeNative": 0.0,
+          "maximumChangeNative": 0.0,
+          "maximumAbsoluteChangeNative": 0.0
+        },
+        "right": {
+          "pairedVerifiedWitnesses": 1876,
+          "minimumChangeNative": -4.76837158203125e-07,
+          "medianChangeNative": 0.0,
+          "maximumChangeNative": 9.5367431640625e-07,
+          "maximumAbsoluteChangeNative": 9.5367431640625e-07
+        }
+      },
+      "scope": "Signed current minus baseline inner +Y gaps on identical verified BODY witnesses only; no new preservation or art-acceptance threshold."
+    },
+    "raw": {
+      "object": "Cuirass / complete leather foundation",
+      "status": "PASS raw leather-foundation facets",
+      "rawVertices": 13798,
+      "rawTriangles": 25958,
+      "minimumDoubleTriangleAreaNative": 3.5339138262943156e-05,
+      "degenerateFaces": 0,
+      "sharedEdgeWindingErrors": 0,
+      "nonManifoldEdges": 0,
+      "oppositeAdjacentNormalPairs": 0,
+      "minimumAdjacentNormalDot": 0.6939181104200416,
+      "oppositeNormalDotThreshold": -0.2,
+      "positiveAreaEpsilonNative": 1e-10,
+      "examples": {
+        "degenerateFaces": [],
+        "winding": [],
+        "oppositeNormals": []
+      },
+      "scope": "Actual main premodifier native/world triangles only; existing area1e-10 and adjacent-normal\u22120.2 predicates. No seam, decoration or solidify wall faces."
+    }
+  },
+  "pins": {
+    "check_dark_seducer_cuirass.py": "3a346f8ef0353bf090379f3ec264527672343f3dac99d823831e3183966b59dd",
+    "verify_requiem_body_scene.py": "6c46e85460717c97ff0914e9b3da0a37fa4f0e8fe4ee95e79edab09a270cad03",
+    "blender_dark_seducer_blockout.py": "e513ad4a19d3f21718bb33c854f910da429024bed9dd28f22a3d3254225fc4b1"
+  },
+  "controls": {
+    "rearStations": "PASS",
+    "oldWaveAndBow": "PASS",
+    "isolatedBowPositiveFixture": "PASS",
+    "oldV25Reader": "PASS"
+  },
+  "rearBarSourcePolicy": {
+    "donor": {
+      "sourcePart": "Tri Chest 0",
+      "sourceTriangle": 2100,
+      "pointNative": [
+        0.0,
+        -4.088338851928711,
+        99.69999694824219
+      ],
+      "donorXZ": [
+        0,
+        99.7
+      ],
+      "allowedBones": [
+        "Bip01 Neck",
+        "Bip01 Pelvis",
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 Spine2"
+      ],
+      "normalizedAxialSourceWeights": {
+        "Bip01 Spine2": 0.8054112393117082,
+        "Bip01 Spine1": 0.1945887606882917
+      },
+      "scope": "Actual frozen-body backward ray, original source triangle barycentric weights, explicitly allowed axial bones only. Garment policy only; original BODY/rig data remain unchanged."
+    },
+    "fullAxialVerticesPerScene": 12920,
+    "nonAxialViolationsAcrossAllPoses": 0
+  }
+}

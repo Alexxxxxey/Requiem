@@ -1,0 +1,164 @@
+{
+  "old25A": {
+    "status": "FAIL stable rear-bar boundaries",
+    "edges": [
+      {
+        "edge": "hem",
+        "status": "FAIL bowed rear-bar edge",
+        "vertices": 111,
+        "semanticHalfWidthNative": 6.5,
+        "targetRawZNative": 99.0,
+        "maximumRawHeightErrorNative": 0.18178631976206816,
+        "rawHeightRangeNative": 0.0886371345814041,
+        "posedMinimumZNative": 98.8602024128457,
+        "posedMaximumZNative": 98.9988899230957,
+        "posedHeightRangeNative": 0.13868751025000847,
+        "maximumRawToPosedHeightChangeNative": 0.10232925415039062,
+        "bestFitXZLineSlope": 1.207505939260587e-08,
+        "maximumXZLineResidualNative": 0.07295929119604239,
+        "maximumBestFitPlaneResidualNative": 0.05832440638508274
+      },
+      {
+        "edge": "window",
+        "status": "FAIL bowed rear-bar edge",
+        "vertices": 91,
+        "semanticHalfWidthNative": 5.7,
+        "targetRawZNative": 100.4,
+        "maximumRawHeightErrorNative": 0.11052169799805256,
+        "rawHeightRangeNative": 0.04315376281738281,
+        "posedMinimumZNative": 100.31988143920898,
+        "posedMaximumZNative": 100.56591987609863,
+        "posedHeightRangeNative": 0.24603843688964844,
+        "maximumRawToPosedHeightChangeNative": 0.262908935546875,
+        "bestFitXZLineSlope": 8.695679096170686e-08,
+        "maximumXZLineResidualNative": 0.15045839748748335,
+        "maximumBestFitPlaneResidualNative": 0.13389049021849075
+      }
+    ],
+    "missingFullWidthChains": [],
+    "precisionBoundNative": 0.001,
+    "scope": "Actual source-skinned main boundary vertices within the declared full rear-bar width, before SOLIDIFY thickness only. Complete contiguous rear hem/window chains are followed to both declared width limits without a raw-Z selection filter; edge crossings are interpolated on the actual boundary. Missing/short chains fail. Every selected raw height error and stored-pose height spread uses existing ray epsilon. Best-fit line/plane residuals remain separate diagnostics. All temporary modifier state is restored; BODY, rig and saved scene remain untouched."
+  },
+  "oldPolicy26A": {
+    "status": "FAIL stable rear-bar boundaries",
+    "edges": [
+      {
+        "edge": "hem",
+        "status": "FAIL bowed rear-bar edge",
+        "vertices": 111,
+        "semanticHalfWidthNative": 6.5,
+        "targetRawZNative": 99.0,
+        "maximumRawHeightErrorNative": 0.0319931211836888,
+        "rawHeightRangeNative": 0.031989306486423175,
+        "posedMinimumZNative": 98.99998664855957,
+        "posedMaximumZNative": 99.11284446716309,
+        "posedHeightRangeNative": 0.11285781860351562,
+        "maximumRawToPosedHeightChangeNative": 0.11284828186035156,
+        "bestFitXZLineSlope": -3.1639766179500347e-10,
+        "maximumXZLineResidualNative": 0.07098413151916816,
+        "maximumBestFitPlaneResidualNative": 0.0712807707769656
+      },
+      {
+        "edge": "window",
+        "status": "FAIL bowed rear-bar edge",
+        "vertices": 93,
+        "semanticHalfWidthNative": 5.7,
+        "targetRawZNative": 100.4,
+        "maximumRawHeightErrorNative": 0.0009356115455290137,
+        "rawHeightRangeNative": 0.0009359930152612606,
+        "posedMinimumZNative": 100.39999008178711,
+        "posedMaximumZNative": 100.67207336425781,
+        "posedHeightRangeNative": 0.2720832824707031,
+        "maximumRawToPosedHeightChangeNative": 0.27207374572753906,
+        "bestFitXZLineSlope": 4.3356686607233905e-08,
+        "maximumXZLineResidualNative": 0.16570617121320197,
+        "maximumBestFitPlaneResidualNative": 0.1707716005935822
+      }
+    ],
+    "missingFullWidthChains": [],
+    "precisionBoundNative": 0.001,
+    "scope": "Actual source-skinned main boundary vertices within the declared full rear-bar width, before SOLIDIFY thickness only. Complete contiguous rear hem/window chains are followed to both declared width limits without a raw-Z selection filter; edge crossings are interpolated on the actual boundary. Missing/short chains fail. Every selected raw height error and stored-pose height spread uses existing ray epsilon. Best-fit line/plane residuals remain separate diagnostics. All temporary modifier state is restored; BODY, rig and saved scene remain untouched."
+  },
+  "oldPolicy26T": {
+    "status": "FAIL stable rear-bar boundaries",
+    "edges": [
+      {
+        "edge": "hem",
+        "status": "FAIL bowed rear-bar edge",
+        "vertices": 111,
+        "semanticHalfWidthNative": 6.5,
+        "targetRawZNative": 99.0,
+        "maximumRawHeightErrorNative": 0.0319931211836888,
+        "rawHeightRangeNative": 0.031989306486423175,
+        "posedMinimumZNative": 98.96799734207315,
+        "posedMaximumZNative": 98.99998664855957,
+        "posedHeightRangeNative": 0.031989306486423175,
+        "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+        "bestFitXZLineSlope": 1.6436031230571878e-11,
+        "maximumXZLineResidualNative": 0.030493443185036995,
+        "maximumBestFitPlaneResidualNative": 0.018848306998648923
+      },
+      {
+        "edge": "window",
+        "status": "PASS straight rear-bar edge",
+        "vertices": 93,
+        "semanticHalfWidthNative": 5.7,
+        "targetRawZNative": 100.4,
+        "maximumRawHeightErrorNative": 0.0009356115455290137,
+        "rawHeightRangeNative": 0.0009359930152612606,
+        "posedMinimumZNative": 100.39999008178711,
+        "posedMaximumZNative": 100.40092607480237,
+        "posedHeightRangeNative": 0.0009359930152612606,
+        "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+        "bestFitXZLineSlope": -2.0755996326522214e-13,
+        "maximumXZLineResidualNative": 0.0009158641344129137,
+        "maximumBestFitPlaneResidualNative": 0.0008596660645565635
+      }
+    ],
+    "missingFullWidthChains": [],
+    "precisionBoundNative": 0.001,
+    "scope": "Actual source-skinned main boundary vertices within the declared full rear-bar width, before SOLIDIFY thickness only. Complete contiguous rear hem/window chains are followed to both declared width limits without a raw-Z selection filter; edge crossings are interpolated on the actual boundary. Missing/short chains fail. Every selected raw height error and stored-pose height spread uses existing ray epsilon. Best-fit line/plane residuals remain separate diagnostics. All temporary modifier state is restored; BODY, rig and saved scene remain untouched."
+  },
+  "bowedRawT": {
+    "status": "FAIL stable rear-bar boundaries",
+    "edges": [
+      {
+        "edge": "hem",
+        "status": "FAIL bowed rear-bar edge",
+        "vertices": 111,
+        "semanticHalfWidthNative": 6.5,
+        "targetRawZNative": 99.0,
+        "maximumRawHeightErrorNative": 0.0319931211836888,
+        "rawHeightRangeNative": 0.031989306486423175,
+        "posedMinimumZNative": 98.96799734207315,
+        "posedMaximumZNative": 98.99998664855957,
+        "posedHeightRangeNative": 0.031989306486423175,
+        "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+        "bestFitXZLineSlope": 1.6436031230571878e-11,
+        "maximumXZLineResidualNative": 0.030493443185036995,
+        "maximumBestFitPlaneResidualNative": 0.018848306998648923
+      },
+      {
+        "edge": "window",
+        "status": "FAIL bowed rear-bar edge",
+        "vertices": 93,
+        "semanticHalfWidthNative": 5.7,
+        "targetRawZNative": 100.4,
+        "maximumRawHeightErrorNative": 0.010003662109369316,
+        "rawHeightRangeNative": 0.010004043579101562,
+        "posedMinimumZNative": 100.39999008178711,
+        "posedMaximumZNative": 100.40999412536621,
+        "posedHeightRangeNative": 0.010004043579101562,
+        "maximumRawToPosedHeightChangeNative": 9.5367431640625e-06,
+        "bestFitXZLineSlope": -1.1994805678536856e-12,
+        "maximumXZLineResidualNative": 0.009876344336007037,
+        "maximumBestFitPlaneResidualNative": 0.00960445662619236
+      }
+    ],
+    "missingFullWidthChains": [],
+    "precisionBoundNative": 0.001,
+    "scope": "Actual source-skinned main boundary vertices within the declared full rear-bar width, before SOLIDIFY thickness only. Complete contiguous rear hem/window chains are followed to both declared width limits without a raw-Z selection filter; edge crossings are interpolated on the actual boundary. Missing/short chains fail. Every selected raw height error and stored-pose height spread uses existing ray epsilon. Best-fit line/plane residuals remain separate diagnostics. All temporary modifier state is restored; BODY, rig and saved scene remain untouched."
+  },
+  "bowedVertex": 2489,
+  "status": "PASS"
+}
