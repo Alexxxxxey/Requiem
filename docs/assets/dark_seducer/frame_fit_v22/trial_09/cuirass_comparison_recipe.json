@@ -1,0 +1,295 @@
+{
+  "method": "Existing B4/C1/grey-green references and actual cuirass scene renders; fixed crops, uniform resizing and labels only. No redraw, inpainting or surface cleanup.",
+  "scope": "Cuirass without pauldrons. C1 shoulder inset is a partial construction study, not a complete no-pauldron design. Drawings are illustrative, not calibrated projections; no art or native-motion PASS follows.",
+  "composerSha256": "4efe3916b7aeb8eb202ba003ea291eefcc38414bdbb2d8576bc48cf2c633dd38",
+  "renderReceipt": {
+    "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/cuirass_review.json",
+    "sha256": "402e25e4910ad70662f8e44a4c9c1b0d883c99f6aeed1354592c88b020a5f3c9"
+  },
+  "sheets": [
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/cuirass_concept_comparison.png",
+      "sha256": "1c2fe4d35e8b8fc5dcb55757bb9b0e3695d1e4cae441e011793d88f51bd459ce",
+      "canvasPixels": [
+        1615,
+        1285
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/character_visuals/body3_b4_reference_v1/color/armor_details.png",
+          "sha256": "9d852a87f5ae1d0dfd6ad2f2a9367eed3a1e8749e39174295f5b539009d2db07",
+          "crop": [
+            10,
+            205,
+            240,
+            490
+          ],
+          "displayPixels": [
+            421,
+            522
+          ],
+          "label": "2D · грудь и нижний край"
+        },
+        {
+          "file": "docs/assets/character_visuals/dark_seducer_robert_frame_v1/armor_turnaround.png",
+          "sha256": "3f2fa61288b4bdefac1edfee7a94f9a54e6e2a04b7fb0b971ecc7a7360c6e3ec",
+          "crop": [
+            704,
+            180,
+            875,
+            365
+          ],
+          "displayPixels": [
+            482,
+            522
+          ],
+          "label": "2D · профиль"
+        },
+        {
+          "file": "docs/assets/character_visuals/body3_b4_reference_v1/color/armor_details.png",
+          "sha256": "9d852a87f5ae1d0dfd6ad2f2a9367eed3a1e8749e39174295f5b539009d2db07",
+          "crop": [
+            435,
+            175,
+            760,
+            490
+          ],
+          "displayPixels": [
+            499,
+            484
+          ],
+          "label": "2D · открытая спина"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/front.png",
+          "sha256": "11056497713dc00fa17e000b06b20231d00a340e3c035978d4a18555bd3db759",
+          "crop": [
+            160,
+            210,
+            745,
+            755
+          ],
+          "displayPixels": [
+            499,
+            465
+          ],
+          "label": "3D · спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/rightprofile.png",
+          "sha256": "95efaad5d62f36c944a90363b95985eb6e0c0e326b7a3a74a7614443456943a9",
+          "crop": [
+            310,
+            210,
+            740,
+            755
+          ],
+          "displayPixels": [
+            412,
+            522
+          ],
+          "label": "3D · сбоку"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/back.png",
+          "sha256": "b3b5962722df350b1e68ddc3800fd1d22ab200b9d0b0b11e9056a2a5dbe39e29",
+          "crop": [
+            160,
+            210,
+            750,
+            755
+          ],
+          "displayPixels": [
+            499,
+            461
+          ],
+          "label": "3D · сзади"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/cuirass_collar_armhole_comparison.png",
+      "sha256": "c91cf7228120bd5a01a731453047de11370f4f250a6fbdca5817a013d7ccf72a",
+      "canvasPixels": [
+        1615,
+        1285
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/concept_b4_front_back.png",
+          "sha256": "8d372a9517e04785fb2bcc4224045dae21bb6b621f75b5e49549594ac6237218",
+          "crop": [
+            365,
+            140,
+            585,
+            330
+          ],
+          "displayPixels": [
+            499,
+            431
+          ],
+          "label": "2D · исходная кираса B4"
+        },
+        {
+          "file": "docs/assets/dark_seducer/b4_construction_c1.png",
+          "sha256": "be42efd819814aca333cf4c015137a4f2d9ce157267fa2585993b194b240dbb1",
+          "crop": [
+            240,
+            550,
+            495,
+            855
+          ],
+          "displayPixels": [
+            436,
+            522
+          ],
+          "label": "2D · плечевой узел C1"
+        },
+        {
+          "file": "docs/assets/character_visuals/body3_b4_reference_v1/color/armor_details.png",
+          "sha256": "9d852a87f5ae1d0dfd6ad2f2a9367eed3a1e8749e39174295f5b539009d2db07",
+          "crop": [
+            15,
+            200,
+            285,
+            440
+          ],
+          "displayPixels": [
+            499,
+            444
+          ],
+          "label": "2D · воротник и пройма"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/collar.png",
+          "sha256": "cf51e2a83ae6a1883af0cabc9055789c2a4b4fccf76aca17414e7e4956e29308",
+          "crop": null,
+          "displayPixels": [
+            499,
+            499
+          ],
+          "label": "3D · разрез воротника"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/armhole.png",
+          "sha256": "99db7de8057be1299db7c4787b16a65c0ad80c380b1bc1a7539add02a36e462b",
+          "crop": null,
+          "displayPixels": [
+            499,
+            499
+          ],
+          "label": "3D · пройма"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/oblique.png",
+          "sha256": "fd2df9b0e13f48a8224a37acfa0d8ec8659d15c2f746ea91872ee35c6ec7315d",
+          "crop": [
+            235,
+            215,
+            780,
+            755
+          ],
+          "displayPixels": [
+            499,
+            494
+          ],
+          "label": "3D · три четверти"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/cuirass_before_after.png",
+      "sha256": "0db1dd2e1215511ff332ec782a118b46f20981f2697ffb758cc5b7d923659596",
+      "canvasPixels": [
+        1260,
+        2525
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v21/review/front.png",
+          "sha256": "5397c0681eccfc91baeed5617a7b7af432c8715b6b2e45b0f77ac73d04bba5a9",
+          "crop": null,
+          "displayPixels": [
+            547,
+            547
+          ],
+          "label": "Спереди · до"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/front.png",
+          "sha256": "11056497713dc00fa17e000b06b20231d00a340e3c035978d4a18555bd3db759",
+          "crop": null,
+          "displayPixels": [
+            547,
+            547
+          ],
+          "label": "Спереди · текущая модель"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v21/review/rightprofile.png",
+          "sha256": "9b3ca8dbdf9ea15f2d43f9db86c3ae41f943fb24123087d01fc93fb147f2a1c5",
+          "crop": null,
+          "displayPixels": [
+            547,
+            547
+          ],
+          "label": "Профиль · до"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/rightprofile.png",
+          "sha256": "95efaad5d62f36c944a90363b95985eb6e0c0e326b7a3a74a7614443456943a9",
+          "crop": null,
+          "displayPixels": [
+            547,
+            547
+          ],
+          "label": "Профиль · текущая модель"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v21/review/back.png",
+          "sha256": "9fe496edf6773d59cd54be75b811fa126c022dd5434cede51826d8ff3f254143",
+          "crop": null,
+          "displayPixels": [
+            547,
+            547
+          ],
+          "label": "Сзади · до"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/back.png",
+          "sha256": "b3b5962722df350b1e68ddc3800fd1d22ab200b9d0b0b11e9056a2a5dbe39e29",
+          "crop": null,
+          "displayPixels": [
+            547,
+            547
+          ],
+          "label": "Сзади · текущая модель"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v21/review/oblique.png",
+          "sha256": "2ec3e65377e06a1a7b2707ae77e92d6062f8339f5c0453e9696e3a680b4118a8",
+          "crop": null,
+          "displayPixels": [
+            547,
+            547
+          ],
+          "label": "Три четверти · до"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v22/trial_09/oblique.png",
+          "sha256": "fd2df9b0e13f48a8224a37acfa0d8ec8659d15c2f746ea91872ee35c6ec7315d",
+          "crop": null,
+          "displayPixels": [
+            547,
+            547
+          ],
+          "label": "Три четверти · текущая модель"
+        }
+      ]
+    }
+  ],
+  "baselineRenderReceipt": {
+    "file": "docs/assets/dark_seducer/frame_fit_v21/review/cuirass_review.json",
+    "sha256": "7444fadf5645853b3e5694d47945aca9dfcf09302aac71f8c96f185c56a90a17"
+  }
+}

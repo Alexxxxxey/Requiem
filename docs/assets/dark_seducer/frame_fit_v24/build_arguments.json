@@ -1,0 +1,92 @@
+{
+  "status": "Historical completed V24 build; source pins retained from build report, not current V25 helper",
+  "owner": "tools/blender_dark_seducer_blockout.py",
+  "renderer": "tools/render_dark_seducer_cuirass_review.py",
+  "arguments": [
+    "--scene",
+    "docs/assets/dark_seducer/frame_fit_v23/armor_a_pose.blend",
+    "--profile",
+    "tools/body_assets/dark_seducer_frame_fit_v24.json",
+    "--output",
+    "docs/assets/dark_seducer/frame_fit_v24/review",
+    "--rebuild-cuirass",
+    "--save-pose-set",
+    "docs/assets/dark_seducer/frame_fit_v24",
+    "--save-isolated-viewer",
+    "docs/assets/dark_seducer/frame_fit_v24/leather_foundation_view.blend",
+    "--leather-foundation",
+    "--isolate-foundation",
+    "--views",
+    "front,rightprofile,back,oblique,leftprofile,rear_oblique,armhole,collar,lower,shoulder_high_right,shoulder_high_left,shoulders_top_front",
+    "--pixels",
+    "1200",
+    "--samples",
+    "32"
+  ],
+  "buildTimeOwnerSha256": "857e2675f807fa7432eff7a54ff9103cf07c23cc3fa11489227d95028f56f3cf",
+  "buildTimeReplacementRendererSha256": "e67f724d8f63c01331cca555793406a127c78987b11d46beca54755f4129d59d",
+  "profileSha256": "f750ee92d5c9f9f31769e3709348531aa32b6d32d287c4a39d7c4a8647e0448b",
+  "bodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "savedScenes": [
+    {
+      "file": "armor_t_pose.blend",
+      "sourceSha256": "d42b52291f00104b8a73ab0241b5a72c5d01316bfe0225838ea780fb4c3a3da3",
+      "sha256": "8a60f5d317ef0b160514d0cc5d8ca26801f6552f04870e0fb5fb2c943b182175",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_a_pose.blend",
+      "sourceSha256": "f2de12e0586f1c75ee8287c0e62ceea2c3b31ec7efbab909a2644ab6e2e6390f",
+      "sha256": "4a0587b9bb8724c377a58ce31cd4986a12e3b53c378ae709c451b682ff70126a",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_cast_pose.blend",
+      "sourceSha256": "03461193ca036b999a8af58b936a567683359bdd2133dcf20ddbc83e1545ea16",
+      "sha256": "acb0e33a146c53ebfbb1bba4d5f8a935fe6ef8d8fb37f3e60bdd893affced267",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_stride_pose.blend",
+      "sourceSha256": "82dea24c22c622b2f1cef863a8d83324673ea179536affccb957d545dd3841cd",
+      "sha256": "7e5a1eafc9abde21623ed265d698e12fcd1a8f3109a0a79ff34efafa81dd7338",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_sit_pose.blend",
+      "sourceSha256": "42eac1ce93f58a449cbdacc5298de7c952e2c864cd4d0af8b696ffd64ebc7002",
+      "sha256": "8a4fba1c1077bec5df77110af665c05e06d581821fadb4dd5dd9360452e8e2bc",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    },
+    {
+      "file": "armor_full_body_view.blend",
+      "sourceSha256": "fc4f99098da1ff0ab7531957a820efb190f0085ae9508a3340e02283fecb7d37",
+      "sha256": "163be8d01aac44f96da6dcf8c77ae13fa9f8dc1005441498855ed217ac1acb74",
+      "cuirassRebuilt": true,
+      "removedCuirass": 26,
+      "removedPauldrons": 0
+    }
+  ],
+  "outputs": {
+    "armor_study_report.json": "0fa1219d83c75919e3cbdc633324d9f11db180a7ead9f367a1a2b619081a7e85",
+    "scene_verification.json": "de28cc3036fa3b316d761551d71bc493fee5c11d89710adee5185a0e2fdfa488",
+    "leather_foundation_fit_review.json": "5bf2a9a452d6d4c0d786d60cd3b86df0330541bb96fdfb2ec82cab2baabea5c7",
+    "cuirass_review.json": "c4d0e04e280bf208e39b86cb843d8e76304f1a24e984ae1a109ea5e113a00ee5",
+    "visual_review.json": "600136d35e247cee71f4838712fbef6b77331a7314b7c02f1f331787fe661879"
+  },
+  "comparisonOutputs": {
+    "review/leather_foundation_comparison_recipe.json": "627c85b340c143243178bd456bebe352be7f85e825358552994822a00211daa7",
+    "review/leather_foundation_detail_comparison.png": "4185508378c4aae667013889c0e19a0a642f29122b03d41cc474e9f47e6ba86a",
+    "review/shoulder_contour_comparison_recipe.json": "135d65be4e912b659ee7fc98e4c0051f8b102cfdd43f2d5f42eab48f5c0ddbea"
+  }
+}

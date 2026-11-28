@@ -1,0 +1,3874 @@
+{
+  "status": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "bodyInputReview": {
+    "status": "PASS approved neck-only BODY derivative",
+    "kind": "neck-shortening-v1",
+    "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+    "baselineBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "approvedParts": [
+      "Tri Neck",
+      "Tri Chest 0"
+    ],
+    "approvedROI": {
+      "z": [
+        115.0,
+        122.67
+      ],
+      "maxAbsX": 5.5,
+      "y": [
+        -3.94,
+        6.07
+      ]
+    },
+    "changedVerticesByPart": {
+      "Tri Chest 1": 0,
+      "Tri Groin 1": 0,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 0,
+      "Tri Left Upper Arm": 0,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 0,
+      "Tri Right Upper Arm": 0,
+      "Tri Neck": 294,
+      "Tri Chest 0": 294,
+      "Tri Groin 0": 0,
+      "Tri Right Upper Leg": 0,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "changedNormalsByPart": {
+      "Tri Chest 1": 0,
+      "Tri Groin 1": 0,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 0,
+      "Tri Left Upper Arm": 0,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 0,
+      "Tri Right Upper Arm": 0,
+      "Tri Neck": 294,
+      "Tri Chest 0": 294,
+      "Tri Groin 0": 0,
+      "Tri Right Upper Leg": 0,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "maximumDownwardNative": 1.5,
+    "maximumNormalChangeDegrees": 3.3508155081094126,
+    "unchangedTopologyUVFullWeightsBonesBindsSourceVerticesAndOtherMeshFields": true,
+    "axialCompression": {
+      "distinctBaselineZLevels": 1012,
+      "minimumObservedAxialRatio": 0.6274857742005381,
+      "maximumObservedAxialExpansion": 0.0,
+      "method": "Actual shared Z→Z-prime data, equal-source-Z consistency, strictly ordered levels and nonincreasing translation; no shaping-function evaluation"
+    },
+    "meshGeometry": {
+      "affectedTriangles": 1052,
+      "minimumTriangleOrientationCosine": 0.9921474880678608,
+      "minimumTriangleAreaRatio": 0.6307128360291469,
+      "verticalEdges": 1084,
+      "minimumVerticalEdgeZRatio": 0.6292701931581847
+    },
+    "attachment": {
+      "sourceRimVertices": 37,
+      "maximumRigidTranslationErrorNative": 0.0
+    },
+    "existingSeams": {
+      "existingSeamPairs": 428,
+      "exactlyCoincidentPairs": 396,
+      "maximumNearSeamGapIncreaseNative": 0.0,
+      "maximumExactWeldDisplacementDifferenceNative": 0.0,
+      "scope": "Preservation of actual baseline coincident/near-coincident segmented BODY points, not a new weld or watertightness claim"
+    },
+    "headTranslationNative": [
+      0.0,
+      0.0,
+      -1.5
+    ],
+    "referenceScene": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+    "referenceSceneSha256": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+    "referenceProfile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json",
+    "referenceProfileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+    "protectedInputPaths": [
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json"
+    ],
+    "scope": "Pinned6158 delta, bounded actual discrete compression/face-orientation/seam witnesses; not all-volume injectivity, all-motion collision, native or artistic acceptance"
+  },
+  "armorProfileSha256": "205ba1866d6a5a0b8696eb77aa444839bc6b11e950879a3cd3f32a64afa5b624",
+  "verifierSha256": "bb25e3a27eda347aa18c890809e4f4c4965258dd953c85351138c2d972b250a6",
+  "maximumStoredBodyPositionErrorNative": 4.762051545981194e-06,
+  "maximumFullWeightError": 0.0,
+  "maximumSourceUVError": 0.0,
+  "maximumReferenceBoneHeadErrorNative": 4.539080109111637e-06,
+  "maximumReferenceBoneTailErrorNative": 4.440076040168606e-06,
+  "sourceBodyAndFrozenInputsModified": false,
+  "scenes": [
+    {
+      "scene": "armor_t_pose.blend",
+      "sha256": "d42b52291f00104b8a73ab0241b5a72c5d01316bfe0225838ea780fb4c3a3da3",
+      "pose": "t",
+      "wearableObjects": 321,
+      "roles": {
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35,
+        "cuirass": 26
+      },
+      "bindings": {
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "rigid_reference_bone": 90,
+        "bone_parent": 47,
+        "source_skin_weights": 4,
+        "source_ankle": 12,
+        "source_torso_foundation": 26
+      },
+      "shoulderAssemblyEnabled": false,
+      "authoringStage": "leather_foundation",
+      "leatherFoundationAssembly": {
+        "status": "PASS explicit leather foundation assembly",
+        "stage": "leather_foundation",
+        "objects": 26,
+        "requiredMainObject": "Cuirass / complete leather foundation",
+        "missingRequiredObjects": [],
+        "unexpectedCuirassObjects": [],
+        "materialFailures": [],
+        "oversizedHardware": [],
+        "leatherAndThreadNonmetallic": true,
+        "rawConnectedComponents": 1,
+        "rawOpeningLoops": 5,
+        "rawBranchedBoundaryVertices": 0,
+        "rawNonManifoldEdges": 0,
+        "rawSharedEdgeWindingErrors": 0,
+        "declaredPhysicalLeatherThickness": true,
+        "evaluatedMainClosure": {
+          "status": "PASS",
+          "objects": [
+            "Cuirass / complete leather foundation"
+          ],
+          "roundedWeldKeySpacingNative": 1e-05,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "maximumEdgeIncidence": 2,
+          "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+        },
+        "scope": "One continuous front/shoulder/collar/rear foundation with five actual sheet openings; no old metal plates, crescents or pauldrons. Only named small fasteners use the hardware material."
+      },
+      "sourceTorsoFoundationBindings": [
+        {
+          "object": "Cuirass / complete leather foundation",
+          "status": "PASS original torso skin transfer",
+          "vertices": 13836,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9797988410074083e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2016,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9773659759868565e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4368,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788490119031508e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.979073543407651e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9772439735786804e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1740,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9792254996330314e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5256,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9798461032015666e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9762169506675207e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788259303664688e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2364,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9794747780087505e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5616,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9793487676954555e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 0 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1992,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977638768886237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 1 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 456,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9783895016954887e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam collar base",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2448,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9760211073259768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess -1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.976671198418046e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9774733345533377e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9152332992055108e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 1.6036827976684265e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977546886828719e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.687046707361418e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9653693278675064e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.8388988937422255e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9647217680839333e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9613301699704664e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9649968036338237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9015904234874768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        }
+      ],
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": {
+        "status": "PASS actual hip-material ownership negative controls",
+        "negativeControls": [
+          {
+            "name": "unrelatedEquipmentWithHipSteel",
+            "status": "PASS negative rejected",
+            "reason": "('QA unrelated boot with hip steel', 'Hip-only finish leaked to unrelated equipment')"
+          },
+          {
+            "name": "undeclaredPhysicalCurveWithHipSteel",
+            "status": "PASS negative rejected",
+            "reason": "('Hip -1 / leaf 1 / inlaid branch 999 / formed steel return', 'Hip-only finish leaked to unrelated equipment')"
+          },
+          {
+            "name": "physicalLayerWithoutAuthoredCut",
+            "status": "PASS negative rejected",
+            "reason": "('Hip -1 / leaf 1 / inlaid branch 5 / formed steel return', 'Hip-only finish leaked to unrelated equipment')"
+          },
+          {
+            "name": "declaredPhysicalLayerWrongActualMaterial",
+            "status": "PASS negative rejected",
+            "reason": "('Hip -1 / leaf 1 / inlaid branch 5 / formed steel return', 'Declared physical steel inlay material differs', {'Belt bound edge'}, 'Hip steel')"
+          }
+        ],
+        "scope": "Temporary in-memory changes only; unrelated names, undeclared curves, missing authored declaration and wrong actual material must fail the same production verifier."
+      },
+      "actualPoseBoneMatrixSha256": "651e65eec609df5794f334123a515cebaf60f5e237419c499706b3b85955dba9",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {},
+        "expectedLocalRotationDegrees": {}
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_a_pose.blend",
+      "sha256": "f2de12e0586f1c75ee8287c0e62ceea2c3b31ec7efbab909a2644ab6e2e6390f",
+      "pose": "a",
+      "wearableObjects": 321,
+      "roles": {
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35,
+        "cuirass": 26
+      },
+      "bindings": {
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "rigid_reference_bone": 90,
+        "bone_parent": 47,
+        "source_skin_weights": 4,
+        "source_ankle": 12,
+        "source_torso_foundation": 26
+      },
+      "shoulderAssemblyEnabled": false,
+      "authoringStage": "leather_foundation",
+      "leatherFoundationAssembly": {
+        "status": "PASS explicit leather foundation assembly",
+        "stage": "leather_foundation",
+        "objects": 26,
+        "requiredMainObject": "Cuirass / complete leather foundation",
+        "missingRequiredObjects": [],
+        "unexpectedCuirassObjects": [],
+        "materialFailures": [],
+        "oversizedHardware": [],
+        "leatherAndThreadNonmetallic": true,
+        "rawConnectedComponents": 1,
+        "rawOpeningLoops": 5,
+        "rawBranchedBoundaryVertices": 0,
+        "rawNonManifoldEdges": 0,
+        "rawSharedEdgeWindingErrors": 0,
+        "declaredPhysicalLeatherThickness": true,
+        "evaluatedMainClosure": {
+          "status": "PASS",
+          "objects": [
+            "Cuirass / complete leather foundation"
+          ],
+          "roundedWeldKeySpacingNative": 1e-05,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "maximumEdgeIncidence": 2,
+          "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+        },
+        "scope": "One continuous front/shoulder/collar/rear foundation with five actual sheet openings; no old metal plates, crescents or pauldrons. Only named small fasteners use the hardware material."
+      },
+      "sourceTorsoFoundationBindings": [
+        {
+          "object": "Cuirass / complete leather foundation",
+          "status": "PASS original torso skin transfer",
+          "vertices": 13836,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9797988410074083e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2016,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9773659759868565e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4368,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788490119031508e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.979073543407651e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9772439735786804e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1740,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9792254996330314e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5256,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9798461032015666e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9762169506675207e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788259303664688e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2364,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9794747780087505e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5616,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9793487676954555e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 0 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1992,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977638768886237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 1 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 456,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9783895016954887e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam collar base",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2448,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9760211073259768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess -1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.976671198418046e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9774733345533377e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9152332992055108e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 1.6036827976684265e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977546886828719e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.687046707361418e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9653693278675064e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.8388988937422255e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9647217680839333e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9613301699704664e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9649968036338237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9015904234874768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        }
+      ],
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "576f73dd6b813e0afd69cce21d07ded8f6827d34076539d3aa3571be56a33bf3",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 74.99999184178138,
+          "Bip01 R UpperArm": 74.99999184178138
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 75,
+          "Bip01 R UpperArm": 75
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_cast_pose.blend",
+      "sha256": "03461193ca036b999a8af58b936a567683359bdd2133dcf20ddbc83e1545ea16",
+      "pose": "cast",
+      "wearableObjects": 321,
+      "roles": {
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35,
+        "cuirass": 26
+      },
+      "bindings": {
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "rigid_reference_bone": 90,
+        "bone_parent": 47,
+        "source_skin_weights": 4,
+        "source_ankle": 12,
+        "source_torso_foundation": 26
+      },
+      "shoulderAssemblyEnabled": false,
+      "authoringStage": "leather_foundation",
+      "leatherFoundationAssembly": {
+        "status": "PASS explicit leather foundation assembly",
+        "stage": "leather_foundation",
+        "objects": 26,
+        "requiredMainObject": "Cuirass / complete leather foundation",
+        "missingRequiredObjects": [],
+        "unexpectedCuirassObjects": [],
+        "materialFailures": [],
+        "oversizedHardware": [],
+        "leatherAndThreadNonmetallic": true,
+        "rawConnectedComponents": 1,
+        "rawOpeningLoops": 5,
+        "rawBranchedBoundaryVertices": 0,
+        "rawNonManifoldEdges": 0,
+        "rawSharedEdgeWindingErrors": 0,
+        "declaredPhysicalLeatherThickness": true,
+        "evaluatedMainClosure": {
+          "status": "PASS",
+          "objects": [
+            "Cuirass / complete leather foundation"
+          ],
+          "roundedWeldKeySpacingNative": 1e-05,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "maximumEdgeIncidence": 2,
+          "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+        },
+        "scope": "One continuous front/shoulder/collar/rear foundation with five actual sheet openings; no old metal plates, crescents or pauldrons. Only named small fasteners use the hardware material."
+      },
+      "sourceTorsoFoundationBindings": [
+        {
+          "object": "Cuirass / complete leather foundation",
+          "status": "PASS original torso skin transfer",
+          "vertices": 13836,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9797988410074083e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2016,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9773659759868565e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4368,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788490119031508e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.979073543407651e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9772439735786804e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1740,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9792254996330314e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5256,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9798461032015666e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9762169506675207e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788259303664688e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2364,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9794747780087505e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5616,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9793487676954555e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 0 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1992,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977638768886237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 1 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 456,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9783895016954887e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam collar base",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2448,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9760211073259768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess -1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.976671198418046e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9774733345533377e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9152332992055108e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 1.6036827976684265e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977546886828719e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.687046707361418e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9653693278675064e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.8388988937422255e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9647217680839333e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9613301699704664e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9649968036338237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9015904234874768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        }
+      ],
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "4709cb8f998682d55a5dd3706bf91a59bfc6cd00a07e282f21f1f8bc9ceb1489",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 60.000001669652114,
+          "Bip01 L Forearm": 65.00000750061409,
+          "Bip01 R UpperArm": 60.000001669652114,
+          "Bip01 R Forearm": 65.00000750061409
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 60,
+          "Bip01 R UpperArm": 60,
+          "Bip01 L Forearm": 65,
+          "Bip01 R Forearm": 65
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_stride_pose.blend",
+      "sha256": "82dea24c22c622b2f1cef863a8d83324673ea179536affccb957d545dd3841cd",
+      "pose": "stride",
+      "wearableObjects": 321,
+      "roles": {
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35,
+        "cuirass": 26
+      },
+      "bindings": {
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "rigid_reference_bone": 90,
+        "bone_parent": 47,
+        "source_skin_weights": 4,
+        "source_ankle": 12,
+        "source_torso_foundation": 26
+      },
+      "shoulderAssemblyEnabled": false,
+      "authoringStage": "leather_foundation",
+      "leatherFoundationAssembly": {
+        "status": "PASS explicit leather foundation assembly",
+        "stage": "leather_foundation",
+        "objects": 26,
+        "requiredMainObject": "Cuirass / complete leather foundation",
+        "missingRequiredObjects": [],
+        "unexpectedCuirassObjects": [],
+        "materialFailures": [],
+        "oversizedHardware": [],
+        "leatherAndThreadNonmetallic": true,
+        "rawConnectedComponents": 1,
+        "rawOpeningLoops": 5,
+        "rawBranchedBoundaryVertices": 0,
+        "rawNonManifoldEdges": 0,
+        "rawSharedEdgeWindingErrors": 0,
+        "declaredPhysicalLeatherThickness": true,
+        "evaluatedMainClosure": {
+          "status": "PASS",
+          "objects": [
+            "Cuirass / complete leather foundation"
+          ],
+          "roundedWeldKeySpacingNative": 1e-05,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "maximumEdgeIncidence": 2,
+          "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+        },
+        "scope": "One continuous front/shoulder/collar/rear foundation with five actual sheet openings; no old metal plates, crescents or pauldrons. Only named small fasteners use the hardware material."
+      },
+      "sourceTorsoFoundationBindings": [
+        {
+          "object": "Cuirass / complete leather foundation",
+          "status": "PASS original torso skin transfer",
+          "vertices": 13836,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9797988410074083e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2016,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9773659759868565e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4368,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788490119031508e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.979073543407651e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9772439735786804e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1740,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9792254996330314e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5256,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9798461032015666e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9762169506675207e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788259303664688e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2364,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9794747780087505e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5616,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9793487676954555e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 0 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1992,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977638768886237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 1 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 456,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9783895016954887e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam collar base",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2448,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9760211073259768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess -1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.976671198418046e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9774733345533377e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9152332992055108e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 1.6036827976684265e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977546886828719e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.687046707361418e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9653693278675064e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.8388988937422255e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9647217680839333e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9613301699704664e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9649968036338237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9015904234874768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        }
+      ],
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "5cb4017f02442a0c62aa9b6f7a52d8bed6033847ac32b49c53e73d5137b0b7ca",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 79.99995669160835,
+          "Bip01 R UpperArm": 80.00000450293254,
+          "Bip01 L Thigh": 24.999936947256128,
+          "Bip01 L Calf": 9.999970680788948,
+          "Bip01 R Thigh": 19.999975512523747,
+          "Bip01 R Calf": 25.00000012650595
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 80,
+          "Bip01 R UpperArm": 80,
+          "Bip01 L Thigh": 25,
+          "Bip01 R Thigh": 20,
+          "Bip01 L Calf": 10,
+          "Bip01 R Calf": 25
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_sit_pose.blend",
+      "sha256": "42eac1ce93f58a449cbdacc5298de7c952e2c864cd4d0af8b696ffd64ebc7002",
+      "pose": "sit",
+      "wearableObjects": 321,
+      "roles": {
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35,
+        "cuirass": 26
+      },
+      "bindings": {
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "rigid_reference_bone": 90,
+        "bone_parent": 47,
+        "source_skin_weights": 4,
+        "source_ankle": 12,
+        "source_torso_foundation": 26
+      },
+      "shoulderAssemblyEnabled": false,
+      "authoringStage": "leather_foundation",
+      "leatherFoundationAssembly": {
+        "status": "PASS explicit leather foundation assembly",
+        "stage": "leather_foundation",
+        "objects": 26,
+        "requiredMainObject": "Cuirass / complete leather foundation",
+        "missingRequiredObjects": [],
+        "unexpectedCuirassObjects": [],
+        "materialFailures": [],
+        "oversizedHardware": [],
+        "leatherAndThreadNonmetallic": true,
+        "rawConnectedComponents": 1,
+        "rawOpeningLoops": 5,
+        "rawBranchedBoundaryVertices": 0,
+        "rawNonManifoldEdges": 0,
+        "rawSharedEdgeWindingErrors": 0,
+        "declaredPhysicalLeatherThickness": true,
+        "evaluatedMainClosure": {
+          "status": "PASS",
+          "objects": [
+            "Cuirass / complete leather foundation"
+          ],
+          "roundedWeldKeySpacingNative": 1e-05,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "maximumEdgeIncidence": 2,
+          "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+        },
+        "scope": "One continuous front/shoulder/collar/rear foundation with five actual sheet openings; no old metal plates, crescents or pauldrons. Only named small fasteners use the hardware material."
+      },
+      "sourceTorsoFoundationBindings": [
+        {
+          "object": "Cuirass / complete leather foundation",
+          "status": "PASS original torso skin transfer",
+          "vertices": 13836,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9797988410074083e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2016,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9773659759868565e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4368,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788490119031508e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.979073543407651e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9772439735786804e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1740,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9792254996330314e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5256,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9798461032015666e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9762169506675207e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788259303664688e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2364,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9794747780087505e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5616,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9793487676954555e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 0 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1992,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977638768886237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 1 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 456,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9783895016954887e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam collar base",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2448,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9760211073259768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess -1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.976671198418046e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9774733345533377e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9152332992055108e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 1.6036827976684265e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977546886828719e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.687046707361418e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9653693278675064e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.8388988937422255e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9647217680839333e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9613301699704664e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9649968036338237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9015904234874768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        }
+      ],
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "727078f4f29ba86db25729c2b75533c76b131dc103d5416da7fa055e7c412bac",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 74.99999184178138,
+          "Bip01 L Forearm": 65.00000750061409,
+          "Bip01 R UpperArm": 74.99999184178138,
+          "Bip01 R Forearm": 65.00000750061409,
+          "Bip01 L Thigh": 80.0000113331217,
+          "Bip01 L Calf": 84.99998984332701,
+          "Bip01 R Thigh": 80.00000450293254,
+          "Bip01 R Calf": 84.99998984332701
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 75,
+          "Bip01 R UpperArm": 75,
+          "Bip01 L Thigh": 80,
+          "Bip01 L Calf": 85,
+          "Bip01 L Forearm": 65,
+          "Bip01 R Thigh": 80,
+          "Bip01 R Calf": 85,
+          "Bip01 R Forearm": 65
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_full_body_view.blend",
+      "sha256": "fc4f99098da1ff0ab7531957a820efb190f0085ae9508a3340e02283fecb7d37",
+      "pose": "a",
+      "wearableObjects": 321,
+      "roles": {
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35,
+        "cuirass": 26
+      },
+      "bindings": {
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "rigid_reference_bone": 90,
+        "bone_parent": 47,
+        "source_skin_weights": 4,
+        "source_ankle": 12,
+        "source_torso_foundation": 26
+      },
+      "shoulderAssemblyEnabled": false,
+      "authoringStage": "leather_foundation",
+      "leatherFoundationAssembly": {
+        "status": "PASS explicit leather foundation assembly",
+        "stage": "leather_foundation",
+        "objects": 26,
+        "requiredMainObject": "Cuirass / complete leather foundation",
+        "missingRequiredObjects": [],
+        "unexpectedCuirassObjects": [],
+        "materialFailures": [],
+        "oversizedHardware": [],
+        "leatherAndThreadNonmetallic": true,
+        "rawConnectedComponents": 1,
+        "rawOpeningLoops": 5,
+        "rawBranchedBoundaryVertices": 0,
+        "rawNonManifoldEdges": 0,
+        "rawSharedEdgeWindingErrors": 0,
+        "declaredPhysicalLeatherThickness": true,
+        "evaluatedMainClosure": {
+          "status": "PASS",
+          "objects": [
+            "Cuirass / complete leather foundation"
+          ],
+          "roundedWeldKeySpacingNative": 1e-05,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "maximumEdgeIncidence": 2,
+          "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+        },
+        "scope": "One continuous front/shoulder/collar/rear foundation with five actual sheet openings; no old metal plates, crescents or pauldrons. Only named small fasteners use the hardware material."
+      },
+      "sourceTorsoFoundationBindings": [
+        {
+          "object": "Cuirass / complete leather foundation",
+          "status": "PASS original torso skin transfer",
+          "vertices": 13836,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9797988410074083e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2016,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9773659759868565e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4368,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788490119031508e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.979073543407651e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9772439735786804e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1740,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9792254996330314e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5256,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9798461032015666e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2010,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9762169506675207e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 4752,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9788259303664688e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather turned perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2364,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9794747780087505e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather sewn perimeter 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 5616,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9793487676954555e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 0 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 1992,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977638768886237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam 1 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 456,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9783895016954887e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam collar base",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2448,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9760211073259768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess -1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.976671198418046e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather construction seam princess 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 2472,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9774733345533377e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9152332992055108e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 0",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 1.6036827976684265e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.977546886828719e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 1",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.687046707361418e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9653693278675064e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 2",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.8388988937422255e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9647217680839333e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 3",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9613301699704664e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening buckle 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 192,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9649968036338237e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        },
+        {
+          "object": "Cuirass / leather fastening tongue 4",
+          "status": "PASS original torso skin transfer",
+          "vertices": 24,
+          "sourcePart": "Tri Chest 0",
+          "maximumWeightError": 2.9015904234874768e-08,
+          "sourceBodySha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+          "minimumWeightPruning": 1e-06,
+          "examples": [],
+          "scope": "Actual stored raw world/native vertices independently query frozen torso triangles; original barycentric weights are pruned and renormalized, then compared at existing1e-6 precision."
+        }
+      ],
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "576f73dd6b813e0afd69cce21d07ded8f6827d34076539d3aa3571be56a33bf3",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 74.99999184178138,
+          "Bip01 R UpperArm": 74.99999184178138
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 75,
+          "Bip01 R UpperArm": 75
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    }
+  ],
+  "normalReadbackExceptions": [],
+  "boundedRestCoverage": {
+    "regions": [
+      {
+        "region": "closed_front_chest",
+        "probes": [
+          {
+            "x": -4.0,
+            "z": 100.0,
+            "bodyDistance": 89.68669128417969,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2557296752929688
+          },
+          {
+            "x": -4.0,
+            "z": 102.0,
+            "bodyDistance": 87.98074340820312,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.6220474243164062
+          },
+          {
+            "x": -4.0,
+            "z": 104.0,
+            "bodyDistance": 87.7205581665039,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.49417877197265625
+          },
+          {
+            "x": -4.0,
+            "z": 106.0,
+            "bodyDistance": 88.67243194580078,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.945220947265625
+          },
+          {
+            "x": -4.0,
+            "z": 108.0,
+            "bodyDistance": 90.46504211425781,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.5086441040039062
+          },
+          {
+            "x": -4.0,
+            "z": 110.0,
+            "bodyDistance": 92.2400894165039,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.5085296630859375
+          },
+          {
+            "x": -4.0,
+            "z": 112.0,
+            "bodyDistance": 93.5648422241211,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0434036254882812
+          },
+          {
+            "x": -2.0,
+            "z": 100.0,
+            "bodyDistance": 89.94288635253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.8898162841796875
+          },
+          {
+            "x": -2.0,
+            "z": 102.0,
+            "bodyDistance": 89.17726135253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.158172607421875
+          },
+          {
+            "x": -2.0,
+            "z": 104.0,
+            "bodyDistance": 88.69973754882812,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.8837509155273438
+          },
+          {
+            "x": -2.0,
+            "z": 106.0,
+            "bodyDistance": 89.55957794189453,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2656936645507812
+          },
+          {
+            "x": -2.0,
+            "z": 108.0,
+            "bodyDistance": 90.82372283935547,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.3421554565429688
+          },
+          {
+            "x": -2.0,
+            "z": 110.0,
+            "bodyDistance": 92.18547058105469,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.1133270263671875
+          },
+          {
+            "x": -2.0,
+            "z": 112.0,
+            "bodyDistance": 93.6172866821289,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0861129760742188
+          },
+          {
+            "x": 0.0,
+            "z": 100.0,
+            "bodyDistance": 90.0299072265625,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.4989776611328125
+          },
+          {
+            "x": 0.0,
+            "z": 102.0,
+            "bodyDistance": 89.98457336425781,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.786590576171875
+          },
+          {
+            "x": 0.0,
+            "z": 104.0,
+            "bodyDistance": 90.05078125,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0247039794921875
+          },
+          {
+            "x": 0.0,
+            "z": 106.0,
+            "bodyDistance": 90.65182495117188,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2067718505859375
+          },
+          {
+            "x": 0.0,
+            "z": 108.0,
+            "bodyDistance": 91.31843566894531,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.78326416015625
+          },
+          {
+            "x": 0.0,
+            "z": 110.0,
+            "bodyDistance": 92.16942596435547,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.7936325073242188
+          },
+          {
+            "x": 0.0,
+            "z": 112.0,
+            "bodyDistance": 93.76412963867188,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.287078857421875
+          },
+          {
+            "x": 2.0,
+            "z": 100.0,
+            "bodyDistance": 89.94288635253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.8898544311523438
+          },
+          {
+            "x": 2.0,
+            "z": 102.0,
+            "bodyDistance": 89.17726135253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.1581649780273438
+          },
+          {
+            "x": 2.0,
+            "z": 104.0,
+            "bodyDistance": 88.69974517822266,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.883758544921875
+          },
+          {
+            "x": 2.0,
+            "z": 106.0,
+            "bodyDistance": 89.5595703125,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.26568603515625
+          },
+          {
+            "x": 2.0,
+            "z": 108.0,
+            "bodyDistance": 90.82372283935547,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.3421554565429688
+          },
+          {
+            "x": 2.0,
+            "z": 110.0,
+            "bodyDistance": 92.1854476928711,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.1133041381835938
+          },
+          {
+            "x": 2.0,
+            "z": 112.0,
+            "bodyDistance": 93.6172866821289,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0861282348632812
+          },
+          {
+            "x": 4.0,
+            "z": 100.0,
+            "bodyDistance": 89.68670654296875,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2557601928710938
+          },
+          {
+            "x": 4.0,
+            "z": 102.0,
+            "bodyDistance": 87.9807357788086,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.6220474243164062
+          },
+          {
+            "x": 4.0,
+            "z": 104.0,
+            "bodyDistance": 87.72056579589844,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.49417877197265625
+          },
+          {
+            "x": 4.0,
+            "z": 106.0,
+            "bodyDistance": 88.67242431640625,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.945220947265625
+          },
+          {
+            "x": 4.0,
+            "z": 108.0,
+            "bodyDistance": 90.46504974365234,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.5086669921875
+          },
+          {
+            "x": 4.0,
+            "z": 110.0,
+            "bodyDistance": 92.2400894165039,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.5085525512695312
+          },
+          {
+            "x": 4.0,
+            "z": 112.0,
+            "bodyDistance": 93.56483459472656,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.04339599609375
+          }
+        ],
+        "expectedCovered": true
+      },
+      {
+        "region": "open_central_back",
+        "probes": [
+          {
+            "x": -4.0,
+            "z": 102.0,
+            "bodyDistance": 94.98412322998047,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.470718383789062
+          },
+          {
+            "x": -4.0,
+            "z": 104.0,
+            "bodyDistance": 94.62660217285156,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.964492797851562
+          },
+          {
+            "x": -4.0,
+            "z": 106.0,
+            "bodyDistance": 94.50585174560547,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.56708526611328
+          },
+          {
+            "x": -4.0,
+            "z": 108.0,
+            "bodyDistance": 94.53256225585938,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.275718688964844
+          },
+          {
+            "x": -4.0,
+            "z": 110.0,
+            "bodyDistance": 95.02265167236328,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.997276306152344
+          },
+          {
+            "x": -4.0,
+            "z": 112.0,
+            "bodyDistance": 95.85830688476562,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.379249572753906
+          },
+          {
+            "x": -2.0,
+            "z": 102.0,
+            "bodyDistance": 95.01335906982422,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.757736206054688
+          },
+          {
+            "x": -2.0,
+            "z": 104.0,
+            "bodyDistance": 94.79814910888672,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.18212127685547
+          },
+          {
+            "x": -2.0,
+            "z": 106.0,
+            "bodyDistance": 94.66380310058594,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.830062866210938
+          },
+          {
+            "x": -2.0,
+            "z": 108.0,
+            "bodyDistance": 94.80036926269531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.474586486816406
+          },
+          {
+            "x": -2.0,
+            "z": 110.0,
+            "bodyDistance": 95.24262237548828,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.453018188476562
+          },
+          {
+            "x": -2.0,
+            "z": 112.0,
+            "bodyDistance": 95.99732971191406,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.235748291015625
+          },
+          {
+            "x": 0.0,
+            "z": 102.0,
+            "bodyDistance": 95.6420669555664,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -14.97357177734375
+          },
+          {
+            "x": 0.0,
+            "z": 104.0,
+            "bodyDistance": 95.35952758789062,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.434310913085938
+          },
+          {
+            "x": 0.0,
+            "z": 106.0,
+            "bodyDistance": 95.08475494384766,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.238746643066406
+          },
+          {
+            "x": 0.0,
+            "z": 108.0,
+            "bodyDistance": 94.944091796875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -14.318252563476562
+          },
+          {
+            "x": 0.0,
+            "z": 110.0,
+            "bodyDistance": 95.15279388427734,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.236221313476562
+          },
+          {
+            "x": 0.0,
+            "z": 112.0,
+            "bodyDistance": 95.99129486083984,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.250205993652344
+          },
+          {
+            "x": 2.0,
+            "z": 102.0,
+            "bodyDistance": 95.01335144042969,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.757736206054688
+          },
+          {
+            "x": 2.0,
+            "z": 104.0,
+            "bodyDistance": 94.79814910888672,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.18213653564453
+          },
+          {
+            "x": 2.0,
+            "z": 106.0,
+            "bodyDistance": 94.66380310058594,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.830062866210938
+          },
+          {
+            "x": 2.0,
+            "z": 108.0,
+            "bodyDistance": 94.80036926269531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.474594116210938
+          },
+          {
+            "x": 2.0,
+            "z": 110.0,
+            "bodyDistance": 95.24261474609375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.453025817871094
+          },
+          {
+            "x": 2.0,
+            "z": 112.0,
+            "bodyDistance": 95.99732208251953,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.235763549804688
+          },
+          {
+            "x": 4.0,
+            "z": 102.0,
+            "bodyDistance": 94.984130859375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.470741271972656
+          },
+          {
+            "x": 4.0,
+            "z": 104.0,
+            "bodyDistance": 94.62659454345703,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.964500427246094
+          },
+          {
+            "x": 4.0,
+            "z": 106.0,
+            "bodyDistance": 94.50585174560547,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.56707763671875
+          },
+          {
+            "x": 4.0,
+            "z": 108.0,
+            "bodyDistance": 94.53255462646484,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.275711059570312
+          },
+          {
+            "x": 4.0,
+            "z": 110.0,
+            "bodyDistance": 95.02264404296875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.997291564941406
+          },
+          {
+            "x": 4.0,
+            "z": 112.0,
+            "bodyDistance": 95.8582992553711,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.379257202148438
+          }
+        ],
+        "expectedCovered": false
+      },
+      {
+        "region": "open_abdomen",
+        "probes": [
+          {
+            "x": -4.0,
+            "z": 88.0,
+            "bodyDistance": 91.95670318603516,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 90.0,
+            "bodyDistance": 92.08356475830078,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 92.0,
+            "bodyDistance": 91.92073822021484,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 94.0,
+            "bodyDistance": 91.5223388671875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 94.5,
+            "bodyDistance": 91.34072875976562,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 88.0,
+            "bodyDistance": 90.84808349609375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 90.0,
+            "bodyDistance": 90.78070068359375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 92.0,
+            "bodyDistance": 90.6455078125,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 94.0,
+            "bodyDistance": 90.60211181640625,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 94.5,
+            "bodyDistance": 90.61707305908203,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 88.0,
+            "bodyDistance": 90.78890991210938,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 90.0,
+            "bodyDistance": 90.63679504394531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 92.0,
+            "bodyDistance": 90.48615264892578,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 94.0,
+            "bodyDistance": 90.4422836303711,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 94.5,
+            "bodyDistance": 90.45686340332031,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 88.0,
+            "bodyDistance": 90.84807586669922,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 90.0,
+            "bodyDistance": 90.78070068359375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 92.0,
+            "bodyDistance": 90.6455078125,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 94.0,
+            "bodyDistance": 90.60212707519531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 94.5,
+            "bodyDistance": 90.61708068847656,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 88.0,
+            "bodyDistance": 91.95670318603516,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 90.0,
+            "bodyDistance": 92.08356475830078,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 92.0,
+            "bodyDistance": 91.92073822021484,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 94.0,
+            "bodyDistance": 91.5223388671875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 94.5,
+            "bodyDistance": 91.34073638916016,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          }
+        ],
+        "expectedCovered": false
+      }
+    ],
+    "authorizedAbdomenPolicy": {
+      "status": "PASS explicitly authorized lower cuirass extension",
+      "declaredLowerExtension": true,
+      "studyStage": "leather_foundation",
+      "authorization": "Explicit user request: extend the lower cuirass and follow the ribcage; keep the midabdomen open.",
+      "oldOpeningZ": [
+        88.0,
+        97.5
+      ],
+      "newOpeningZ": [
+        88,
+        94.5
+      ],
+      "declaredHemZ": [
+        95.5,
+        97,
+        97.6,
+        97.3,
+        97,
+        98,
+        98.9,
+        99,
+        99
+      ],
+      "changedOpeningBandZ": [
+        94.5,
+        97.5
+      ],
+      "probeZ": [
+        88.0,
+        90.0,
+        92.0,
+        94.0,
+        94.5
+      ],
+      "retainedPolicy": "Existing ray/depth tolerances, X samples and legacy Z rows below the new top remain unchanged; add the declared top endpoint."
+    },
+    "forearmMetalMaximumAbsXNative": 45.699974060058594,
+    "nativeWristMinimumAbsX": 46.55265130544551,
+    "shinMetalZNative": [
+      12.19631576538086,
+      40.48576354980469
+    ],
+    "scope": "Small rest-T central coverage regions and evaluated metal endpoints, excluding deferred hair; not complete surface clearance"
+  },
+  "limits": [
+    "The small central rest coverage grid does not certify complete surface or every posed triangle clearance.",
+    "Plates, tassets and curves retain rigid reference-bone construction; skirt has a bounded analytic field.",
+    "The source body and glove/boot construction remain Robert/Moranar-derived; source closures are retained.",
+    "Head, hair and materials are provisional; this is not final Б4 shape or user art acceptance.",
+    "Native NIF armor export, game animations/equipment/lighting and installed replacement remain UNIMPLEMENTED/UNTESTED."
+  ]
+}

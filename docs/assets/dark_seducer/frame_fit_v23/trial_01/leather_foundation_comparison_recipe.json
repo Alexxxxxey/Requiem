@@ -1,0 +1,568 @@
+{
+  "stage": "Leather foundation alone; metal cuirass/pauldron art acceptance is not evaluated by these sheets",
+  "method": "Six drawn torso views plus three construction details paired with actual saved-scene renders. Fixed crops, uniform resizing and labels only; no warping, mirroring, redraw, inpainting or surface cleanup.",
+  "scope": "The accepted drawing defines appearance and one coherent garment, not metric orthographic calibration. Visual similarity, contact/pose checks and native/game acceptance remain separate.",
+  "sourceConcept": {
+    "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+    "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+    "canvasPixels": [
+      1536,
+      1024
+    ]
+  },
+  "composerSha256": "73a56cb7c72aa880977e6cb2f9e81a60685ec7acec9de4b8c3687e3456de5b4b",
+  "renderReceipt": {
+    "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/cuirass_review.json",
+    "sha256": "d5fc861565c67fa594d4e1c9a6fd54e5eb0d832087ef912a266085a9a495c4b7"
+  },
+  "sourceSceneSha256": "ecd0122900fb416e2dee0d19ee5a936cc998bc04ed42e0da6db175e4cda41b5a",
+  "sourceProfileSha256": "47532f0118c80f5b01f7ce1ff09c1d3d9163a93e1f80e060298204e6ee14fd73",
+  "sourceSceneUnchangedDuringRender": true,
+  "viewPairs": [
+    {
+      "renderView": "front",
+      "label": "Спереди",
+      "conceptCrop": [
+        150,
+        64,
+        435,
+        370
+      ],
+      "actualCropAt900Pixels": [
+        110,
+        135,
+        790,
+        845
+      ],
+      "eyeNative": [
+        0,
+        361,
+        108
+      ],
+      "targetNative": [
+        0,
+        1,
+        108
+      ],
+      "orthographicScaleNative": 37
+    },
+    {
+      "renderView": "rightprofile",
+      "label": "Справа",
+      "conceptCrop": [
+        675,
+        64,
+        925,
+        370
+      ],
+      "actualCropAt900Pixels": [
+        260,
+        135,
+        830,
+        845
+      ],
+      "eyeNative": [
+        360,
+        1,
+        108
+      ],
+      "targetNative": [
+        0,
+        1,
+        108
+      ],
+      "orthographicScaleNative": 37
+    },
+    {
+      "renderView": "back",
+      "label": "Сзади",
+      "conceptCrop": [
+        1125,
+        64,
+        1435,
+        370
+      ],
+      "actualCropAt900Pixels": [
+        100,
+        135,
+        800,
+        845
+      ],
+      "eyeNative": [
+        0,
+        -359,
+        108
+      ],
+      "targetNative": [
+        0,
+        1,
+        108
+      ],
+      "orthographicScaleNative": 37
+    },
+    {
+      "renderView": "oblique",
+      "label": "Три четверти спереди",
+      "conceptCrop": [
+        150,
+        406,
+        455,
+        720
+      ],
+      "actualCropAt900Pixels": [
+        150,
+        135,
+        830,
+        845
+      ],
+      "eyeNative": [
+        255,
+        256,
+        108
+      ],
+      "targetNative": [
+        0,
+        1,
+        108
+      ],
+      "orthographicScaleNative": 37
+    },
+    {
+      "renderView": "leftprofile",
+      "label": "Слева",
+      "conceptCrop": [
+        665,
+        406,
+        920,
+        720
+      ],
+      "actualCropAt900Pixels": [
+        70,
+        135,
+        640,
+        845
+      ],
+      "eyeNative": [
+        -360,
+        1,
+        108
+      ],
+      "targetNative": [
+        0,
+        1,
+        108
+      ],
+      "orthographicScaleNative": 37
+    },
+    {
+      "renderView": "rear_oblique",
+      "label": "Три четверти сзади",
+      "conceptCrop": [
+        1125,
+        406,
+        1455,
+        720
+      ],
+      "actualCropAt900Pixels": [
+        70,
+        135,
+        810,
+        845
+      ],
+      "eyeNative": [
+        -255,
+        -254,
+        108
+      ],
+      "targetNative": [
+        0,
+        1,
+        108
+      ],
+      "orthographicScaleNative": 37
+    },
+    {
+      "renderView": "armhole",
+      "label": "Пройма и плечо",
+      "conceptCrop": [
+        75,
+        785,
+        485,
+        1014
+      ],
+      "actualCropAt900Pixels": [
+        0,
+        235,
+        900,
+        855
+      ],
+      "eyeNative": [
+        200,
+        201,
+        116
+      ],
+      "targetNative": [
+        8,
+        2,
+        113
+      ],
+      "orthographicScaleNative": 15
+    },
+    {
+      "renderView": "collar",
+      "label": "Край и шов",
+      "conceptCrop": [
+        520,
+        785,
+        986,
+        1014
+      ],
+      "actualCropAt900Pixels": [
+        0,
+        275,
+        900,
+        875
+      ],
+      "eyeNative": [
+        100,
+        301,
+        122
+      ],
+      "targetNative": [
+        0,
+        1,
+        118
+      ],
+      "orthographicScaleNative": 15
+    },
+    {
+      "renderView": "lower",
+      "label": "Низ и крепление",
+      "conceptCrop": [
+        1020,
+        785,
+        1526,
+        1014
+      ],
+      "actualCropAt900Pixels": [
+        40,
+        300,
+        900,
+        825
+      ],
+      "eyeNative": [
+        -120,
+        -279,
+        104
+      ],
+      "targetNative": [
+        -5,
+        -3,
+        101
+      ],
+      "orthographicScaleNative": 15
+    }
+  ],
+  "sheets": [
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/leather_foundation_front_profile_back.png",
+      "sha256": "37fd9d34ec7a3b54b970c62560e31150da9b4b328d2092239d57a250ff954c14",
+      "canvasPixels": [
+        1690,
+        1275
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            150,
+            64,
+            435,
+            370
+          ],
+          "displayPixels": [
+            482,
+            517
+          ],
+          "label": "2D · Спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            675,
+            64,
+            925,
+            370
+          ],
+          "displayPixels": [
+            422,
+            517
+          ],
+          "label": "2D · Справа"
+        },
+        {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            1125,
+            64,
+            1435,
+            370
+          ],
+          "displayPixels": [
+            524,
+            517
+          ],
+          "label": "2D · Сзади"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/front.png",
+          "sha256": "a55d0be9816da51c7bf5476e9d5bcc9561074ac0279b8954cd27afcb553eed81",
+          "crop": [
+            110,
+            135,
+            790,
+            845
+          ],
+          "displayPixels": [
+            495,
+            517
+          ],
+          "label": "3D · Спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/rightprofile.png",
+          "sha256": "c7f0d21ec7e51bc751bf444c2a58e923492242f3c5211be735ac970b5669aa6d",
+          "crop": [
+            260,
+            135,
+            830,
+            845
+          ],
+          "displayPixels": [
+            415,
+            517
+          ],
+          "label": "3D · Справа"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/back.png",
+          "sha256": "c80e0b6dd4552c25882a3f26f2d06e17fd5eda110d640661041b340ef14ebf8f",
+          "crop": [
+            100,
+            135,
+            800,
+            845
+          ],
+          "displayPixels": [
+            510,
+            517
+          ],
+          "label": "3D · Сзади"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/leather_foundation_oblique_views.png",
+      "sha256": "8d89570c121023c61d20702416b5c46d2ab657bfa738d8fc18e817724056d86a",
+      "canvasPixels": [
+        1690,
+        1275
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            150,
+            406,
+            455,
+            720
+          ],
+          "displayPixels": [
+            502,
+            517
+          ],
+          "label": "2D · Три четверти спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            665,
+            406,
+            920,
+            720
+          ],
+          "displayPixels": [
+            420,
+            517
+          ],
+          "label": "2D · Слева"
+        },
+        {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            1125,
+            406,
+            1455,
+            720
+          ],
+          "displayPixels": [
+            524,
+            499
+          ],
+          "label": "2D · Три четверти сзади"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/oblique.png",
+          "sha256": "3338de73f291387aff403143d7462a10c74a60f86e7bc1b41c09e97f224e1398",
+          "crop": [
+            150,
+            135,
+            830,
+            845
+          ],
+          "displayPixels": [
+            495,
+            517
+          ],
+          "label": "3D · Три четверти спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/leftprofile.png",
+          "sha256": "f7669349fd628ea9fb2740c471d28fa2a1d28359c216319069ca8b226284754d",
+          "crop": [
+            70,
+            135,
+            640,
+            845
+          ],
+          "displayPixels": [
+            415,
+            517
+          ],
+          "label": "3D · Слева"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/rear_oblique.png",
+          "sha256": "123227183b87ee64d57a7f8afad0a236f91a8c4a145589357065b12f8654d0c9",
+          "crop": [
+            70,
+            135,
+            810,
+            845
+          ],
+          "displayPixels": [
+            524,
+            503
+          ],
+          "label": "3D · Три четверти сзади"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/leather_foundation_detail_comparison.png",
+      "sha256": "27c8a2584967b78b99423abda132c9cf174c61b985cc33dd82bc647238541304",
+      "canvasPixels": [
+        1690,
+        1275
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            75,
+            785,
+            485,
+            1014
+          ],
+          "displayPixels": [
+            524,
+            293
+          ],
+          "label": "2D · Пройма и плечо"
+        },
+        {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            520,
+            785,
+            986,
+            1014
+          ],
+          "displayPixels": [
+            524,
+            258
+          ],
+          "label": "2D · Край и шов"
+        },
+        {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            1020,
+            785,
+            1526,
+            1014
+          ],
+          "displayPixels": [
+            524,
+            237
+          ],
+          "label": "2D · Низ и крепление"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/armhole.png",
+          "sha256": "eff0821008a02b0228e886e55b07481c9acc0aac21a699137652ed3f94047ec5",
+          "crop": [
+            0,
+            235,
+            900,
+            855
+          ],
+          "displayPixels": [
+            524,
+            361
+          ],
+          "label": "3D · Пройма и плечо"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/collar.png",
+          "sha256": "cb4e91198cbc3a3b8ba8ae04d109dc7aa4b4631563fd2e02643243f9c5e193cb",
+          "crop": [
+            0,
+            275,
+            900,
+            875
+          ],
+          "displayPixels": [
+            524,
+            349
+          ],
+          "label": "3D · Край и шов"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v23/trial_01/lower.png",
+          "sha256": "d25ed15cfde3e4c2a8d71e2e84114d249613a94162f6505413f6af3daad56502",
+          "crop": [
+            40,
+            300,
+            900,
+            825
+          ],
+          "displayPixels": [
+            524,
+            320
+          ],
+          "label": "3D · Низ и крепление"
+        }
+      ]
+    }
+  ]
+}

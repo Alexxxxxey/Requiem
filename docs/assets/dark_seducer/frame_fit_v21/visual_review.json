@@ -1,0 +1,141 @@
+{
+  "status": "TESTED bounded actual final visual review; ready for user review of V21 cuirass, not exact-concept or production acceptance",
+  "reviewer": "root, personally inspected the current 12 images after final collar loft and full build",
+  "inputSha256": {
+    "tools/body_assets/dark_seducer_frame_fit_v21.json": "896219fa7dffe9135554ce42cea81eadcaf4ba948ffca13a668a280a7d4dc0ae",
+    "tools/blender_dark_seducer_blockout.py": "9f06cf53dab3769cc02efc983e512bf6a1b306e5b5bfb164a026efb5641df764",
+    "docs/assets/dark_seducer/frame_fit_v21/armor_a_pose.blend": "ecd0122900fb416e2dee0d19ee5a936cc998bc04ed42e0da6db175e4cda41b5a"
+  },
+  "inspectedImages": [
+    {
+      "path": "review/front.png",
+      "sha256": "5397c0681eccfc91baeed5617a7b7af432c8715b6b2e45b0f77ac73d04bba5a9"
+    },
+    {
+      "path": "review/rightprofile.png",
+      "sha256": "9b3ca8dbdf9ea15f2d43f9db86c3ae41f943fb24123087d01fc93fb147f2a1c5"
+    },
+    {
+      "path": "review/back.png",
+      "sha256": "9fe496edf6773d59cd54be75b811fa126c022dd5434cede51826d8ff3f254143"
+    },
+    {
+      "path": "review/oblique.png",
+      "sha256": "2ec3e65377e06a1a7b2707ae77e92d6062f8339f5c0453e9696e3a680b4118a8"
+    },
+    {
+      "path": "review/rear_oblique.png",
+      "sha256": "4d287a2df96d37b97fd158609c9329cf777bdb56952c4d5ee3581004f383d9cc"
+    },
+    {
+      "path": "review/lower.png",
+      "sha256": "54cf01cb571b25c11f4adb559f131623b3542e61fff341b7d72796de95479f2d"
+    },
+    {
+      "path": "review/armhole.png",
+      "sha256": "f500f6ab57bdf47c6650a4a66e9a87efd036aef2629926bcc0c9a11cce5b46b1"
+    },
+    {
+      "path": "review/collar.png",
+      "sha256": "19b047a0c3aa427710f181cd048aa37a2cda241528a579eb0d483dc8a3fc9532"
+    },
+    {
+      "path": "review/diagnostic_rightprofile_arm_hidden.png",
+      "sha256": "d701e4d6d98a7a76eca8f4310249898f7ebbf8910add2c1366e59d3228625e13"
+    },
+    {
+      "path": "review/cuirass_concept_comparison.png",
+      "sha256": "24cb4f851e2e58c2e62bd0f8f6314c8282879be8e1badd8a9421be2199bb2018"
+    },
+    {
+      "path": "review/cuirass_before_after.png",
+      "sha256": "a590c9394c792de38ec4e47663a6f64f86be84a704100ae62c9a2a8a59ad6a1b"
+    },
+    {
+      "path": "review/cuirass_collar_armhole_comparison.png",
+      "sha256": "aa70e031de07930162b968105a12e964d5cfbf914cd8675fe752f75190adec02"
+    }
+  ],
+  "findings": [
+    "Actual assembly has no pauldrons; front/side/back and armhole remain visible for evaluation",
+    "Split collar is smooth after final ruled loft; previous lower-front crumples removed",
+    "Narrowed front frees deltoids; supported shoulder bridges connect upper assembly and leave small clavicle standoff",
+    "Pressed chest is opaque; original body and head are not redesigned",
+    "Underbust arch and central V are readable; profile has one common lower cut instead of three hanging tips",
+    "Silver inlays follow evaluated metal and read continuously with directional reflection",
+    "Open central back, two narrow side straps and underbust strap with central buckle retained; no jagged intersections or long stray strips in final views"
+  ],
+  "residualLimits": [
+    "S-leaf outlines and ornament are simpler and rounder than B4; exact copying is not claimed",
+    "Some directional silver highlights darken; small clavicle bridge standoff remains",
+    "Comparisons are drawn guidance, not calibrated body/pose projections",
+    "Static contacts are evidenced separately; native/KF/swept motion and full hair contact not certified",
+    "Inherited lower garment stride/sit failures remain; user artistic acceptance UNTESTED",
+    "Metal remains smoother/glossier than the drawn finish"
+  ],
+  "artificialMeshRepainting": false,
+  "overlays": "crop, uniform scale and labels only",
+  "numericReceipts": [
+    "cuirass_fit_review.json",
+    "scene_verification.json"
+  ],
+  "independentArtReview": {
+    "reviewer": "cuirass_art_targets",
+    "status": "Bounded positive review of current no-pauldron version; exact art/user/native acceptance not claimed",
+    "sourceAFrameSha256": "ecd0122900fb416e2dee0d19ee5a936cc998bc04ed42e0da6db175e4cda41b5a",
+    "inspectedImages": [
+      {
+        "path": "review/front.png",
+        "sha256": "5397c0681eccfc91baeed5617a7b7af432c8715b6b2e45b0f77ac73d04bba5a9"
+      },
+      {
+        "path": "review/rightprofile.png",
+        "sha256": "9b3ca8dbdf9ea15f2d43f9db86c3ae41f943fb24123087d01fc93fb147f2a1c5"
+      },
+      {
+        "path": "review/back.png",
+        "sha256": "9fe496edf6773d59cd54be75b811fa126c022dd5434cede51826d8ff3f254143"
+      },
+      {
+        "path": "review/oblique.png",
+        "sha256": "2ec3e65377e06a1a7b2707ae77e92d6062f8339f5c0453e9696e3a680b4118a8"
+      },
+      {
+        "path": "review/rear_oblique.png",
+        "sha256": "4d287a2df96d37b97fd158609c9329cf777bdb56952c4d5ee3581004f383d9cc"
+      },
+      {
+        "path": "review/lower.png",
+        "sha256": "54cf01cb571b25c11f4adb559f131623b3542e61fff341b7d72796de95479f2d"
+      },
+      {
+        "path": "review/armhole.png",
+        "sha256": "f500f6ab57bdf47c6650a4a66e9a87efd036aef2629926bcc0c9a11cce5b46b1"
+      },
+      {
+        "path": "review/collar.png",
+        "sha256": "19b047a0c3aa427710f181cd048aa37a2cda241528a579eb0d483dc8a3fc9532"
+      },
+      {
+        "path": "review/diagnostic_rightprofile_arm_hidden.png",
+        "sha256": "d701e4d6d98a7a76eca8f4310249898f7ebbf8910add2c1366e59d3228625e13"
+      },
+      {
+        "path": "armor_a_front.png",
+        "sha256": "fde99159169f15c9b2ff7e70885caa7877355165536c0d60a6f582ffdd9d0a6b"
+      },
+      {
+        "path": "armor_a_back.png",
+        "sha256": "437a20877ababbe10ed0b41545a95a8b9ddd5ad6dfd960ffb05a282815431d8b"
+      },
+      {
+        "path": "armor_a_oblique_right.png",
+        "sha256": "1d69cd9fa4dfcfa6e4b3cb278609cff6bdbf7e3469e3cf662d7455b2219c8ec0"
+      },
+      {
+        "path": "armor_pose_cast_front.png",
+        "sha256": "6beda2a74161ac044f07dab5d731598e48cbeaa30d2b9caf5e667eaf1d74fa1b"
+      }
+    ]
+  }
+}

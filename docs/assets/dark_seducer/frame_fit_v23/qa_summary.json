@@ -1,0 +1,167 @@
+{
+  "status": "PASS focused bounded leather foundation authoring QA",
+  "standardVerifierStatus": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+  "authoringStage": "leather_foundation",
+  "savedScenes": 6,
+  "protectedObjectsPerScene": {
+    "body": 17,
+    "head": 11,
+    "allOtherArmor": 260,
+    "exactFoundationHair": 35
+  },
+  "maximumProtectedCoordinateErrorNative": 0.0,
+  "rigBones": 39,
+  "maximumRigMatrixError": 0.0,
+  "foundationObjectsPerScene": [
+    26,
+    26,
+    26,
+    26,
+    26,
+    26
+  ],
+  "pauldronsPerScene": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "finiteVertices": 3876744,
+  "nonfiniteVerticesOrNormals": 0,
+  "poses": [
+    {
+      "pose": "t",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      },
+      "rawComponents": 1,
+      "rawOpenings": 5,
+      "physicalClosure": "PASS",
+      "bindingStatus": "PASS",
+      "variantsExclusive": true,
+      "sourceTransferMaximumWeightError": 2.9798461032015666e-08
+    },
+    {
+      "pose": "a",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      },
+      "rawComponents": 1,
+      "rawOpenings": 5,
+      "physicalClosure": "PASS",
+      "bindingStatus": "PASS",
+      "variantsExclusive": true,
+      "sourceTransferMaximumWeightError": 2.9798461032015666e-08
+    },
+    {
+      "pose": "cast",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      },
+      "rawComponents": 1,
+      "rawOpenings": 5,
+      "physicalClosure": "PASS",
+      "bindingStatus": "PASS",
+      "variantsExclusive": true,
+      "sourceTransferMaximumWeightError": 2.9798461032015666e-08
+    },
+    {
+      "pose": "stride",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      },
+      "rawComponents": 1,
+      "rawOpenings": 5,
+      "physicalClosure": "PASS",
+      "bindingStatus": "PASS",
+      "variantsExclusive": true,
+      "sourceTransferMaximumWeightError": 2.9798461032015666e-08
+    },
+    {
+      "pose": "sit",
+      "status": "PASS",
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      },
+      "rawComponents": 1,
+      "rawOpenings": 5,
+      "physicalClosure": "PASS",
+      "bindingStatus": "PASS",
+      "variantsExclusive": true,
+      "sourceTransferMaximumWeightError": 2.9798461032015666e-08
+    }
+  ],
+  "headCases": [
+    {
+      "pose": "nod_up",
+      "body": 0,
+      "head": 0,
+      "target": "whole leather foundation"
+    },
+    {
+      "pose": "nod_down",
+      "body": 0,
+      "head": 0,
+      "target": "whole leather foundation"
+    },
+    {
+      "pose": "turn_left",
+      "body": 0,
+      "head": 0,
+      "target": "whole leather foundation"
+    },
+    {
+      "pose": "turn_right",
+      "body": 0,
+      "head": 0,
+      "target": "whole leather foundation"
+    }
+  ],
+  "requiredCoverageWitnesses": 23190,
+  "coverageFailures": 0,
+  "metalChecks": {
+    "rawCoonsPanels": "NOT APPLICABLE / explicit leather foundation stage; no formed metal leaves",
+    "lowerTorsoInnerMetalFit": "NOT APPLICABLE / explicit leather foundation stage; no inner-steel gap acceptance",
+    "rawCoonsFoldNegativeControl": "NOT APPLICABLE / explicit leather foundation stage; metal fixture not used"
+  },
+  "negativeControls": "PASS",
+  "inputFilesUnchanged": true,
+  "scope": "PASS",
+  "profileSha256": "205ba1866d6a5a0b8696eb77aa444839bc6b11e950879a3cd3f32a64afa5b624",
+  "rendererSha256": "18bcee2f8bef4551f6894686368b8b09c10ab944b83e66dd52f50a9cda1606a7",
+  "originalBodyReadbackMaximumErrorNative": 4.762051545981194e-06,
+  "originalFullWeightError": 0.0,
+  "originalUVError": 0.0,
+  "originalNormalExceptions": 0
+}
