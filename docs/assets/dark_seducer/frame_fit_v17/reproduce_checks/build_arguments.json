@@ -1,0 +1,30 @@
+{
+  "workingDirectory": "/Users/aleksey/Code/Requiem/Requiem",
+  "argv": [
+    "blender",
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "tools/blender_dark_seducer_blockout.py",
+    "--",
+    "--body-json",
+    "docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json",
+    "--output",
+    "docs/assets/dark_seducer/frame_fit_v17",
+    "--armor-study",
+    "--armor-profile",
+    "tools/body_assets/dark_seducer_frame_fit_v17.json",
+    "--form-poses",
+    "t,a,cast,stride,sit",
+    "--form-passes",
+    "views,poses,details",
+    "--form-view-filter",
+    "armor_a_front,armor_a_profile_right,armor_a_back,armor_a_oblique_right,armor_pose_cast_front,armor_pose_cast_profile_right,armor_pose_cast_oblique_right,armor_pose_cast_back,armor_pose_stride_front,armor_pose_stride_profile_right,armor_pose_stride_oblique_right,armor_pose_stride_back,armor_pose_sit_front,armor_pose_sit_profile_right,armor_pose_sit_oblique_right,armor_pose_sit_back,detail_armor_skirt_front,detail_armor_skirt_profile,detail_armor_skirt_back,detail_armor_hip_plate,detail_armor_upper_lip,detail_armor_plate_rear_tip,detail_armor_plate_underlap,detail_armor_above_front,detail_armor_waist"
+  ],
+  "executedBlender": "/Applications/Blender.app/Contents/MacOS/Blender",
+  "rendererSha256": "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+  "profileSha256": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+  "scope": "Exact focused authoring build arguments; source/model/QA receipts remain independent."
+}

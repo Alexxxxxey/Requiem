@@ -1,0 +1,33 @@
+{
+  "group": "finite",
+  "status": "PASS focused finite gates",
+  "clothScope": "refit",
+  "relativeTierNormalOffsetsAuthorized": false,
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430"
+  },
+  "checks": [
+    {
+      "name": "finite",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/reproduce_checks/finite_mesh_scan.py",
+      "scriptSha256": "5782825ed792b927bab22f9fd99cb3ed9acd54e13d76b76f17989ac44748dd85",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+        "--profile-sha",
+        "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+        "--renderer-sha",
+        "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 13.27
+    }
+  ],
+  "scope": "Current focused contour/placement evidence with explicit cloth mode. Profile/renderer scope, exact protected groups, physical shells, complete core/trim contacts and full canonical motion are separate receipts. No test acceptance threshold is changed."
+}

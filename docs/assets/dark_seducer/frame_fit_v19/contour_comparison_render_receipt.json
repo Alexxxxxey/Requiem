@@ -1,0 +1,313 @@
+{
+  "status": "RENDERED matched actual saved T scenes; individual inspection remains separate",
+  "scope": "Actual saved V17/V19 geometry and original armor material graphs. Equal camera, lighting and framing per pair. No mesh reconstruction, paint-over or contour fitting; not contact/native/user artistic acceptance.",
+  "sourceScenes": {
+    "V17": {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/armor_t_pose.blend",
+      "sha256": "cb308bd9e50d7b2ffb5e3b2f1ea39903bd305d555cbe0f08eda2b99977775a80"
+    },
+    "V19": {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/armor_t_pose.blend",
+      "sha256": "186b3bdc15ae9d1788c397da6599d126b1b3ab9b1272646d7c3f5744f8299620"
+    }
+  },
+  "profiles": {
+    "V17": {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+      "sha256": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c"
+    },
+    "V19": {
+      "file": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json",
+      "sha256": "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22"
+    }
+  },
+  "scriptSha256": "6d298eb4e9211a51f6270b5826409aee5658f8d8d09e1a662e5bc2684899c74d",
+  "canvasPixels": [
+    1200,
+    1200
+  ],
+  "views": [
+    {
+      "model": "V17",
+      "name": "front",
+      "file": "review_baseline/v17_contour_front.png",
+      "sha256": "a48545590c26821fc8bf77c27a31ec69041769cdc5f4c6a2df56fd64aae85d19",
+      "eyeNative": [
+        0,
+        220,
+        79
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "model": "V17",
+      "name": "profile",
+      "file": "review_baseline/v17_contour_profile.png",
+      "sha256": "1af2b18fd7a61a7c6587fcf6e40c767c3593d74825b5fcf4ce0dabe063724b03",
+      "eyeNative": [
+        220,
+        -20,
+        80
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "model": "V17",
+      "name": "oblique",
+      "file": "review_baseline/v17_contour_oblique.png",
+      "sha256": "dca207801c2ee9ec03612dd5aa734ffa13efa058f214af3602bbdeb064cde368",
+      "eyeNative": [
+        115,
+        180,
+        95
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "model": "V17",
+      "name": "back",
+      "file": "review_baseline/v17_contour_back.png",
+      "sha256": "04a5e21c6a44500db4a218c280d86aaac81db6257e5c6bd8020aa5ec7234cbed",
+      "eyeNative": [
+        0,
+        -220,
+        79
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "model": "V17",
+      "name": "rear_oblique",
+      "file": "review_baseline/v17_contour_rear_oblique.png",
+      "sha256": "7e20567b6060850bf325a95003ff186240b9b9358d9665140c4e538269500833",
+      "eyeNative": [
+        115,
+        -180,
+        95
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "model": "V19",
+      "name": "front",
+      "file": "contour_front.png",
+      "sha256": "09e5dc5c16c7c9b1ad396f5009d33bfba88fd39f60cfe9cfc4173372c2753a03",
+      "eyeNative": [
+        0,
+        220,
+        79
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "model": "V19",
+      "name": "profile",
+      "file": "contour_profile.png",
+      "sha256": "488abe6d43ab9781e6f6dbf960d435a339ed6ce056e9ffcdafb75d1fd58d9bf2",
+      "eyeNative": [
+        220,
+        -20,
+        80
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "model": "V19",
+      "name": "oblique",
+      "file": "contour_oblique.png",
+      "sha256": "9c4cd472efe189e73788887a5525ecca12bf8593f270e5f375da070751aefffd",
+      "eyeNative": [
+        115,
+        180,
+        95
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "model": "V19",
+      "name": "back",
+      "file": "contour_back.png",
+      "sha256": "0aeaf432c5370138ef09bb7b9df0423db7d4d1fbf45605da0baca0ba5d76bdb9",
+      "eyeNative": [
+        0,
+        -220,
+        79
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "model": "V19",
+      "name": "rear_oblique",
+      "file": "contour_rear_oblique.png",
+      "sha256": "9ee039390e949c9e676e4d1b5d37e0856e573c3c7f10e61c5ca0376aedc941aa",
+      "eyeNative": [
+        115,
+        -180,
+        95
+      ],
+      "targetNative": [
+        0,
+        0,
+        76
+      ],
+      "orthographicScaleNative": 43,
+      "canvasPixels": [
+        1200,
+        1200
+      ]
+    }
+  ],
+  "hiddenStateExplicit": {
+    "V17": [
+      "Requiem Fit / Tri Chest 1",
+      "Requiem Fit / Tri Groin 1",
+      "Requiem Fit / Tri Left Wrist",
+      "Requiem Fit / Tri Left hand",
+      "Requiem Fit / Tri Right Foot",
+      "Requiem Fit / Tri Right Hand",
+      "Requiem Fit / Tri Right Wrist",
+      "Studio floor"
+    ],
+    "V19": [
+      "Requiem Fit / Tri Chest 1",
+      "Requiem Fit / Tri Groin 1",
+      "Requiem Fit / Tri Left Wrist",
+      "Requiem Fit / Tri Left hand",
+      "Requiem Fit / Tri Right Foot",
+      "Requiem Fit / Tri Right Hand",
+      "Requiem Fit / Tri Right Wrist",
+      "Studio floor"
+    ]
+  },
+  "geometryVisibilityPolicy": "Preserve original per-object geometry hide_render flags. No arms or suspension hidden; T-pose arms lie outside the hip crop.",
+  "studio": {
+    "lights": [
+      {
+        "name": "Matched contour key",
+        "locationNative": [
+          55,
+          90,
+          145
+        ],
+        "energy": 60,
+        "sizeNative": 65
+      },
+      {
+        "name": "Matched contour fill",
+        "locationNative": [
+          -45,
+          -25,
+          120
+        ],
+        "energy": 22,
+        "sizeNative": 70
+      },
+      {
+        "name": "Matched contour rim",
+        "locationNative": [
+          15,
+          -70,
+          130
+        ],
+        "energy": 32,
+        "sizeNative": 55
+      }
+    ],
+    "exposure": -0.7,
+    "worldColor": [
+      0.05,
+      0.05,
+      0.05,
+      1
+    ],
+    "worldStrength": 0.3,
+    "cyclesSamples": 32,
+    "colorManagement": {
+      "view_transform": "AgX",
+      "look": "None",
+      "gamma": 1.0
+    }
+  },
+  "inputFilesUnchanged": true
+}

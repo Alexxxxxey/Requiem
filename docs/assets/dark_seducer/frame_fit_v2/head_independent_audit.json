@@ -1,0 +1,281 @@
+{
+  "status": "PASS / bounded head import and source-preservation audit; prototype neck/art/native acceptance UNTESTED",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v2/armor_full_body_view.blend": "3c43556f852f202bdace587fd16ff0921104b2932b2ced7c1622cb6bf866300e",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v2.json": "faaa00065b5ada7eeacbd35fd57cf0327816e6378363a93a7cbc7e17e2fa1e25",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v2/armor_study_report.json": "32838a0c162aaf329e2493c0656ed3e6a4334f86c81595ccdcd6fcf1499bae04",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/female_head.json": "c64fe01dec84ba480b38170ece21d37522360d4768e93bfaf55297f99de41166",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/MPFB_LICENSE.md": "5cefb60680cb9efd4550a2e65d719021cfbec9dad3658481d11d48ae863ce04d",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/provenance.json": "9ace9e422b470e298d45eea693936cf546644c954cb24b05020f2dbf55cdf514"
+  },
+  "sourceHeadSha256": "c64fe01dec84ba480b38170ece21d37522360d4768e93bfaf55297f99de41166",
+  "profileMatchesBuild": true,
+  "headSourceProvenance": {
+    "license": "CC0-1.0",
+    "licenseFile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/MPFB_LICENSE.md",
+    "licenseSha256": "5cefb60680cb9efd4550a2e65d719021cfbec9dad3658481d11d48ae863ce04d",
+    "provenanceFile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/provenance.json",
+    "repository": "https://github.com/makehumancommunity/mpfb2",
+    "commit": "9de0707fdc88438d7c53a1a2ac7937d9221e2431",
+    "noWestlyMeshOrTextureImported": true
+  },
+  "headUV": {
+    "maximumCornerError": 2.9773712162395327e-08,
+    "faceWindingAndUVReversedTogether": true
+  },
+  "headOnlyNormalTransfer": {
+    "target": "Requiem Fit / Tri Neck",
+    "mapping": "POLYINTERP_NEAREST",
+    "maximumOwnWeightError": 2.7477927933006185e-08,
+    "maximumUnchangedBodyNeckNormalAngleDegrees": 0.048085112584589876,
+    "bodyNormalsModified": false
+  },
+  "body": {
+    "storedParts": 17,
+    "maximumPositionErrorNative": 3.814697265625e-06,
+    "maximumUVError": 0.0,
+    "maximumFullWeightError": 0.0,
+    "sourceFilesUnchanged": true
+  },
+  "headGeometry": {
+    "evaluatedVertices": 17363,
+    "evaluatedTriangles": 34624,
+    "minimumDoubleAreaNative": 0.00015963089048107244,
+    "closedDiagnosticVolumeNative": 909.9782735864899,
+    "outwardWitnesses": [
+      {
+        "name": "forehead",
+        "point": [
+          0.0,
+          5.5734100341796875,
+          136.0
+        ],
+        "normal": [
+          0.06171376630663872,
+          0.8563525080680847,
+          0.5126907825469971
+        ],
+        "outwardAxisDot": 0.8563525080680847
+      },
+      {
+        "name": "back",
+        "point": [
+          0.0,
+          -6.073051452636719,
+          135.0
+        ],
+        "normal": [
+          -0.07191579788923264,
+          -0.9043694734573364,
+          0.42064714431762695
+        ],
+        "outwardAxisDot": 0.9043694734573364
+      },
+      {
+        "name": "right",
+        "point": [
+          4.117271423339844,
+          0.0,
+          134.0
+        ],
+        "normal": [
+          0.9876815676689148,
+          0.10945356637239456,
+          0.11182612180709839
+        ],
+        "outwardAxisDot": 0.9876815676689148
+      },
+      {
+        "name": "left",
+        "point": [
+          -4.117271423339844,
+          0.0,
+          134.0
+        ],
+        "normal": [
+          -0.9876814484596252,
+          0.10945884883403778,
+          0.1118224710226059
+        ],
+        "outwardAxisDot": 0.9876814484596252
+      },
+      {
+        "name": "top",
+        "point": [
+          0.0,
+          0.0,
+          138.75729370117188
+        ],
+        "normal": [
+          -0.045479562133550644,
+          0.0009757790830917656,
+          0.998964786529541
+        ],
+        "outwardAxisDot": 0.998964786529541
+      }
+    ]
+  },
+  "proxyParts": [
+    {
+      "object": "HEAD / CC0 female foundation + own character fit",
+      "evaluatedVertices": 17363,
+      "evaluatedTriangles": 34624,
+      "minimumDoubleAreaNative": 0.00015963089048107244
+    },
+    {
+      "object": "HEAD / own tapered eyebrow -1",
+      "evaluatedVertices": 130,
+      "evaluatedTriangles": 128,
+      "minimumDoubleAreaNative": 0.0019096363427596938
+    },
+    {
+      "object": "HEAD / eyeball -1",
+      "evaluatedVertices": 610,
+      "evaluatedTriangles": 1216,
+      "minimumDoubleAreaNative": 0.004726810119493858
+    },
+    {
+      "object": "HEAD / iris limbus -1",
+      "evaluatedVertices": 289,
+      "evaluatedTriangles": 528,
+      "minimumDoubleAreaNative": 0.0006706347311989798
+    },
+    {
+      "object": "HEAD / iris -1",
+      "evaluatedVertices": 289,
+      "evaluatedTriangles": 528,
+      "minimumDoubleAreaNative": 0.0005375241853094288
+    },
+    {
+      "object": "HEAD / pupil -1",
+      "evaluatedVertices": 289,
+      "evaluatedTriangles": 528,
+      "minimumDoubleAreaNative": 0.00013079464729663212
+    },
+    {
+      "object": "HEAD / own tapered eyebrow 1",
+      "evaluatedVertices": 130,
+      "evaluatedTriangles": 128,
+      "minimumDoubleAreaNative": 0.0019096872659012797
+    },
+    {
+      "object": "HEAD / eyeball 1",
+      "evaluatedVertices": 610,
+      "evaluatedTriangles": 1216,
+      "minimumDoubleAreaNative": 0.004726810119493858
+    },
+    {
+      "object": "HEAD / iris limbus 1",
+      "evaluatedVertices": 289,
+      "evaluatedTriangles": 528,
+      "minimumDoubleAreaNative": 0.0006706347311989798
+    },
+    {
+      "object": "HEAD / iris 1",
+      "evaluatedVertices": 289,
+      "evaluatedTriangles": 528,
+      "minimumDoubleAreaNative": 0.0005375241853094288
+    },
+    {
+      "object": "HEAD / pupil 1",
+      "evaluatedVertices": 289,
+      "evaluatedTriangles": 528,
+      "minimumDoubleAreaNative": 0.00013079464729663212
+    }
+  ],
+  "eyeApertureProbes": [
+    {
+      "side": -1,
+      "visibleSamples": 1372,
+      "skinOccludedSamples": 4593,
+      "outerEnvelopeLeaks": 0,
+      "visibleXZ": [
+        [
+          -2.447302325581395,
+          -1.0847441860465112
+        ],
+        [
+          130.9856857142857,
+          131.6036857142857
+        ]
+      ],
+      "centerNative": [
+        -1.7879999999999998,
+        4.453949999999999,
+        131.3609
+      ],
+      "scope": "Actual head/eye first-hit front rays; bounded samples only, images independently inspected"
+    },
+    {
+      "side": 1,
+      "visibleSamples": 1372,
+      "skinOccludedSamples": 4593,
+      "outerEnvelopeLeaks": 0,
+      "visibleXZ": [
+        [
+          1.0847441860465115,
+          2.4473023255813953
+        ],
+        [
+          130.9856857142857,
+          131.6036857142857
+        ]
+      ],
+      "centerNative": [
+        1.7879999999999998,
+        4.453949999999999,
+        131.3609
+      ],
+      "scope": "Actual head/eye first-hit front rays; bounded samples only, images independently inspected"
+    }
+  ],
+  "neck": {
+    "status": "MEASURED / separate overlapping meshes with head-only normal transfer; no native weld or pose acceptance",
+    "bodyUpperRingVertices": 36,
+    "storedHeadBoundaryVertices": 50,
+    "evaluatedHeadBoundaryVertices": 100,
+    "bodyRingZ": [
+      122.594345,
+      122.661308
+    ],
+    "storedHeadRingZ": [
+      122.53934860229492,
+      122.6063060760498
+    ],
+    "evaluatedHeadRingZ": [
+      122.53948211669922,
+      122.60022163391113
+    ],
+    "storedRingDistanceToBodyPolylineNative": [
+      0.05496204893315719,
+      0.05500451862173142
+    ],
+    "evaluatedRingDistanceToBodyPolylineNative": [
+      0.05387877658789385,
+      0.07683993992620274
+    ],
+    "knownIssue": "Separate50-node head and36-node BODY control rings are overlapped, not welded. Head-only normal transfer improves shading but does not certify native animation/attachment."
+  },
+  "visualInspection": {
+    "images": [
+      "detail_head_front.png",
+      "detail_head_profile.png",
+      "detail_head_oblique.png"
+    ],
+    "observations": [
+      "Both visible eyeballs are bounded by the proper eyelids in the reviewed front and oblique images.",
+      "Profile does not show exposed globe outside the eye aperture.",
+      "Neck remains a separate overlapping attachment; native motion and production attachment remain untested.",
+      "Hair/helmet are not shown in these bare-head review images; full-character likeness is not assessed.",
+      "The unchanged head form was checked again in the fresh final front render; head-only normal transfer softens the horizontal neck shading seam, while the separate attachment still has a small silhouette transition."
+    ],
+    "imageSha256": {
+      "detail_head_front.png": "34d4b1c200ccf328e8f69b3c4a3603625c785e379af5f27719f02ec84c5c9981",
+      "detail_head_profile.png": "b0d85e724660f197537c2af2450a7b547f48baa4565b24bba409dc120bad96e2",
+      "detail_head_oblique.png": "51e094c9d6dd88ebb2bcfe79e9216c765540e328e5ac415215d8da8d68b48915"
+    },
+    "scope": "Actual frame_fit_v2 bare-head images and fresh-final front inspected; head/source geometry unchanged, final native/art acceptance remains untested."
+  },
+  "inputFilesUnchanged": true
+}

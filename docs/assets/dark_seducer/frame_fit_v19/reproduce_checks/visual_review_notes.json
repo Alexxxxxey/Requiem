@@ -1,0 +1,75 @@
+{
+  "status": "REVIEWED actual final images; user art acceptance pending",
+  "method": "Independent individual inspection of the five final current saved-scene contour views, the new local concept comparison sheet, and three final detail renders. Original concept front and correct larger right rear crops were re-read. No paint-over, geometry hiding, model reconstruction, inferred every-output review, or reused trial G image hashes.",
+  "reviewedImageSha256": {
+    "contour_front.png": "09e5dc5c16c7c9b1ad396f5009d33bfba88fd39f60cfe9cfc4173372c2753a03",
+    "contour_profile.png": "488abe6d43ab9781e6f6dbf960d435a339ed6ce056e9ffcdafb75d1fd58d9bf2",
+    "contour_oblique.png": "9c4cd472efe189e73788887a5525ecca12bf8593f270e5f375da070751aefffd",
+    "contour_back.png": "0aeaf432c5370138ef09bb7b9df0423db7d4d1fbf45605da0baca0ba5d76bdb9",
+    "contour_rear_oblique.png": "9ee039390e949c9e676e4d1b5d37e0856e573c3c7f10e61c5ca0376aedc941aa",
+    "plate_root_concept_review.png": "10430c9a515f8f2f53b2691a4945b388919d33cca1d29e73cd576d2a8b2ab9a0",
+    "detail_armor_above_front.png": "bbb13e49340fbdd61ec7e5a4b6a4d426ec207ff165d8b3e82be45313726b7228",
+    "detail_armor_plate_rear_tip.png": "1b7bab2ca7d11ff53d4d44f5496b1686feba05c7a81815ed902e774a07f0cde7",
+    "detail_armor_plate_underlap.png": "2e0fe59e250331945e2966dc4896e97330dab5b3ab6b34f3f2c73889da976a42"
+  },
+  "observations": [
+    "Both user-circled local junctions pass a bounded structural/relative-placement art review of these final images; this is not a whole-model or user-acceptance PASS.",
+    "Front: continuous lower backing, visible shallow concavity, short raised point and broad smooth return sweep underneath the rounded upper nose; rejected free cap and elbow are absent.",
+    "Rear: use the larger right leaf of the slightly oblique drawing. The visible lower point is below/medial to the upper rounded nose, with a compact curved return under the upper leaf; no old vertical post or visible cloth pinhole.",
+    "Profile, both obliques, above-front and underlap details show coherent upper-over-lower layering. No visible local breakup or false planar junction was found.",
+    "Minor close-view segmented specular sheen remains on the front return. The physical outline stays continuous; it is a finishing note rather than a remaining structural placement mismatch.",
+    "Original illustration is not a calibrated projection. Decorative density, general leaf silhouette, complete animation, native rendering and user artistic acceptance are not certified by this local review."
+  ],
+  "localJunctionAssessment": {
+    "status": "PASS bounded local structural relation review of the two user-circled junctions",
+    "front": {
+      "status": "PASS bounded local relation",
+      "observations": [
+        "The lower backing continues behind the rounded upper nose.",
+        "The visible shallow concavity leads into a short raised point in the intended medial/lower relation to that nose.",
+        "The wide return sweep is continuous and its hidden end is beneath the upper leaf; no prior cap or elbow remains."
+      ]
+    },
+    "rear": {
+      "status": "PASS bounded local relation",
+      "observations": [
+        "The lower visible point lies below and medial to the upper rounded nose.",
+        "The compact diagonal neck and return sweep enter beneath the upper plate.",
+        "No former high vertical oblong root, detached stem or cloth pinhole appears in the inspected final back/rear-oblique views."
+      ]
+    },
+    "crossView": {
+      "status": "PASS bounded visible consistency",
+      "observations": [
+        "Final profile, front-oblique and rear-oblique show coherent upper-over-lower layering.",
+        "The above-front and underlap details retain continuous curved edges rather than the rejected elbow or a free-capped bar."
+      ]
+    },
+    "completionDecision": "No obvious unresolved structural difference in the two circled junctions was found in the explicitly inspected final images. This is not exact whole-model concept parity.",
+    "remainingFinishNotes": [
+      "A small segmented specular sheen remains on the front return at enlarged above-front detail. Its two visible edges stay continuous, without a geometric elbow, free cap or plate-placement discontinuity; this is a minor finishing difference."
+    ],
+    "remainingGeneralDifferences": [
+      "The drawing has a different decorative density, microfinish and illustrative perspective. This local structural review does not certify every ornament, whole lower-leaf silhouette or complete armor art."
+    ],
+    "userArtAcceptance": "UNTESTED / pending user review",
+    "nativeAndMotionAcceptance": "UNTESTED by this visual review; numeric and native checks remain separate"
+  },
+  "referenceCropInspection": {
+    "file": "docs/assets/character_visuals/body3_b4_reference_v1/color/armor_details.png",
+    "sha256": "9d852a87f5ae1d0dfd6ad2f2a9367eed3a1e8749e39174295f5b539009d2db07",
+    "frontCrop": [
+      10,
+      675,
+      155,
+      865
+    ],
+    "rearCorrectRightLeafCrop": [
+      655,
+      600,
+      775,
+      795
+    ],
+    "scope": "These named portions of the original image were inspected; not an assertion about every part of the sheet."
+  }
+}

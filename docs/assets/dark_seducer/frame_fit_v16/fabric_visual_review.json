@@ -1,0 +1,122 @@
+{
+  "status": "REVIEWED actual final images; user art acceptance pending",
+  "method": "Independent reviewer individually inspected the 22 named real raw/T clay/normal/top images. Root individually inspected the eight additional named final sheets/physical graphs; the QA reviewer also opened both physical graphs. Hashes enumerate only these 30 unique files. Generated comparison-sheet inputs were verified for provenance; this is not individual inspection of all 80 top-level outputs. No redraw, retouching, image cleanup or geometry-shaped paint-over.",
+  "frozenInputs": {
+    "tools/body_assets/dark_seducer_frame_fit_v16.json": "59c33e2cba4bd747609de38470b2cdc4eaa256525c3075573be1c56df9e8147b",
+    "tools/blender_dark_seducer_blockout.py": "cdde96a1d2ffc92f13c64747dbb515ade9010599168fad26e47e112c71cf54e5"
+  },
+  "comparisonRecipe": {
+    "file": "docs/assets/dark_seducer/frame_fit_v16/comparison_recipe.json",
+    "sha256": "c814f4474bcafcc4ddd4024a4b0d478b9e97207551e38f47656bdf585c8426e5",
+    "allInputAndOutputHashesVerified": true
+  },
+  "buildReport": {
+    "file": "docs/assets/dark_seducer/frame_fit_v16/armor_study_report.json",
+    "sha256": "5dbf62794ddbe9a4ade75f9e8092836e16d4f262cd547509d8c901957deab2b5"
+  },
+  "visualReviewNotes": {
+    "file": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/visual_review_notes.json",
+    "sha256": "d08126abf6c058246bc315565d07804811c611b005a211402c5914a6bb1a7723"
+  },
+  "coverage": {
+    "generatedRawRenders": 60,
+    "generatedComposedSheets": 18,
+    "generatedPhysicalDiagnosticGraphs": 2,
+    "totalGeneratedTopLevelPng": 80,
+    "rawRepresentedInGeneratedSheets": 48,
+    "rawNotRepresentedInGeneratedSheets": [
+      "armor_t_back.png",
+      "armor_t_back_oblique_left.png",
+      "armor_t_back_oblique_right.png",
+      "armor_t_front.png",
+      "armor_t_oblique_left.png",
+      "armor_t_oblique_right.png",
+      "armor_t_profile_left.png",
+      "armor_t_profile_right.png",
+      "detail_armor_boot_ankle.png",
+      "detail_armor_boot_back.png",
+      "detail_armor_boot_front.png",
+      "detail_armor_boot_profile.png"
+    ],
+    "explicitlyInspectedImageCount": 30,
+    "explicitlyInspectedTopLevelImages": [
+      "armor_all_angles.png",
+      "armor_pose_gallery.png",
+      "detail_armor_above_front.png",
+      "detail_armor_above_rear.png",
+      "detail_armor_hip_plate.png",
+      "detail_armor_plate_rear_tip.png",
+      "detail_armor_plate_underlap.png",
+      "detail_armor_skirt_back.png",
+      "detail_armor_skirt_front.png",
+      "detail_armor_skirt_profile.png",
+      "detail_armor_upper_lip.png",
+      "plate_above_before_after.png",
+      "plate_body_fit_gap_maps.png",
+      "plate_body_fit_sections.png",
+      "plate_rear_tip_before_after.png",
+      "skirt_construction_details.png",
+      "skirt_turnaround.png"
+    ],
+    "explicitlyInspectedNestedImages": [
+      "reproduce_checks/v16_above_front.png",
+      "reproduce_checks/v16_above_rear.png",
+      "reproduce_checks/v16_lower_only_clay.png",
+      "reproduce_checks/v16_lower_only_normals.png",
+      "reproduce_checks/v16_rear_oblique_clay.png",
+      "reproduce_checks/v16_rear_oblique_normals.png",
+      "reproduce_checks/v16_top_gap_close.png",
+      "reproduce_checks/v16_upper_only_clay.png",
+      "reproduce_checks/v16_upper_only_normals.png",
+      "reproduce_checks/v16_whole_side_left_clay.png",
+      "reproduce_checks/v16_whole_side_left_normals.png",
+      "reproduce_checks/v16_whole_side_right_clay.png",
+      "reproduce_checks/v16_whole_side_right_normals.png"
+    ],
+    "limits": "Generated counts and verified comparison inputs establish provenance only. Inspection is limited to the named subset and its stated viewing resolution; no all-80-image inspection or artistic acceptance is implied."
+  },
+  "observations": [
+    "Both independent plate faces show continuous curvature without the previous broad S-wave or local lower-face dent, including upper/lower alone and both lateral clay/normal views.",
+    "Unoccluded T top views show a close seating below the belt and a short deliberate outward lip at the high root, rather than the former broad open cup.",
+    "Final cloth support refit does not create conspicuous exposure or an empty pocket in the reviewed front/back/profile/hip assembly views.",
+    "The lower free edge follows the thigh more closely in the reviewed actual assembly; numerical physical-grid gaps are recorded independently.",
+    "Layer separation remains visible at the underlap; visual review alone does not certify all contacts or animation.",
+    "All nine final critical raw plate/skirt detail views were individually inspected, including lit rear-tip/underlap and the close upper-root curl.",
+    "The matched final above/rear comparison and skirt assembly sheets show the closer upper seating and smooth lower surface with the short turned high root.",
+    "The actual physical section/gap plots have readable common scales and preserve real coverage differences. The lower free rear edge has higher p95/max radial support gap than V15 despite the smaller median; these measurements are retained rather than replaced by a universal fit PASS.",
+    "The all-angle sheet preserves the established complete character silhouette. The stored-pose gallery visibly retains unfinished moving cloth and seated fit; no motion or production art PASS follows from these images."
+  ],
+  "scope": "Actual final authoring renders and shared physical angle/Z diagnostic review. Global surface fairness remains a visual judgement, not a consequence of contact PASS. Protected frozen geometry and authorized SOURCE cloth refit are independently checked. No native export, installed-game render, native animation, complete moving clearance or user art acceptance is certified.",
+  "inspectedImageSha256": {
+    "docs/assets/dark_seducer/frame_fit_v16/armor_all_angles.png": "598740745b5094692d34dbc04259a24a06329dc5ba139b255b5fbaed7ec2da69",
+    "docs/assets/dark_seducer/frame_fit_v16/armor_pose_gallery.png": "d18c37660524bf99939db3642e3565cfcfc629e604c7fe93761316bbc791f530",
+    "docs/assets/dark_seducer/frame_fit_v16/detail_armor_above_front.png": "e205fc6d2969b37b23957d129f7445b39c80077a6aba27ed9627438d77143d6e",
+    "docs/assets/dark_seducer/frame_fit_v16/detail_armor_above_rear.png": "bcec6295e6f8d0ffd2cfa809daa5286b345ee9fd7ae91d65d138a6abb5324993",
+    "docs/assets/dark_seducer/frame_fit_v16/detail_armor_hip_plate.png": "ceeee5f44da4c35b269dab7f79c5aa8467580199e64aa754c19afa872c82a464",
+    "docs/assets/dark_seducer/frame_fit_v16/detail_armor_plate_rear_tip.png": "d57c1dc327c359f4ba0f519cc608399c6f1373c0bb08ffa5eb287f541887f703",
+    "docs/assets/dark_seducer/frame_fit_v16/detail_armor_plate_underlap.png": "0bc79b67a4d4aba56f9157bcc14c67db29c6bac0322f568b5e488d639957670a",
+    "docs/assets/dark_seducer/frame_fit_v16/detail_armor_skirt_back.png": "6110144efd12b217621dd95a45c3efea5e9be9df7b439ba8c28562b933b5eb38",
+    "docs/assets/dark_seducer/frame_fit_v16/detail_armor_skirt_front.png": "04faf7b83a1e26b863766fe2a9489af748cb765bd96600c7b413fff0f0d1bde3",
+    "docs/assets/dark_seducer/frame_fit_v16/detail_armor_skirt_profile.png": "6af776bf3de50c5001217775a6d2aa8f6a716a707e45831afb6082da90a7e88e",
+    "docs/assets/dark_seducer/frame_fit_v16/detail_armor_upper_lip.png": "b8e27f773f5e026cbb94ba312c495131f36f8a549f4993ed75f663deb5b912ea",
+    "docs/assets/dark_seducer/frame_fit_v16/plate_above_before_after.png": "f186357609f2cfaee31b2914426a11ac628932952d871996ad6bf934cd99f907",
+    "docs/assets/dark_seducer/frame_fit_v16/plate_body_fit_gap_maps.png": "3d96bd6e9f9d559f5a1a4a24cdf5cb90f034d7dc54317a3bf7fc49fb1df208a7",
+    "docs/assets/dark_seducer/frame_fit_v16/plate_body_fit_sections.png": "586f7aa16ea1d9f9c997d4b36d01a317c341c34c1116fbb76383cf2a0a9405cc",
+    "docs/assets/dark_seducer/frame_fit_v16/plate_rear_tip_before_after.png": "3ec3ab315f94ea63b3495d69f59cb7bfe3f59c7cb81064437ab57a7393430ca8",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_above_front.png": "131aee4d98254adcedd62797a3d00254abb8a1d3c53bc4020e16355d99230555",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_above_rear.png": "c9ebb18f2a90623919d2f6723d362bae7e988274b2bd980b712dde180e5998dd",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_lower_only_clay.png": "1a81bc788aafba639210036516b4fb6a0f8a03989e7ee81ffa594ded02cf15b9",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_lower_only_normals.png": "dfc0134e0f573ff510774fcb83e622fad364a768be0f5c3be054fe941a20e519",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_rear_oblique_clay.png": "ad85338adb9ad7cf2d5ea84163a2b57060a650ee252d6eec13348074aed3f9e4",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_rear_oblique_normals.png": "e83b49892cb3607c53c2abd8d585a2e9cb81f6c336d1839f6c924fbdd342c66a",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_top_gap_close.png": "ae6265eb162f24633345e245f0a281775e327a63a71aab932ba989439cebcfbb",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_upper_only_clay.png": "4b323cf58759e1cbd74905f42daba18719b5d0e0fc1aac452038c6e1e6928cb9",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_upper_only_normals.png": "15127e676b297ca0b80dd26463a5a9a092bbdd936528f4a299afd43c1f93680b",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_whole_side_left_clay.png": "9018d852cba40d1f194e1ebd5c43665412564eb1abfeff6d68077fa347d277c0",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_whole_side_left_normals.png": "c076bd7fd9b5d14fd3c570f4ee052e846035223aa3b745bfbb7d9b14d3311f8f",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_whole_side_right_clay.png": "8ca3fa2eedb649c7b4e717926845c2bac20ed833f2b54c8fb7216ab28330c791",
+    "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_whole_side_right_normals.png": "c36814c96a2ab0cb43687b823fd872b40bf3e1b752155421aeda74a74429c5ce",
+    "docs/assets/dark_seducer/frame_fit_v16/skirt_construction_details.png": "06b41d3a9671fa7ae02b648c977f2d0963b34853142076d923b34bb42d53e0f9",
+    "docs/assets/dark_seducer/frame_fit_v16/skirt_turnaround.png": "e1166cda31f8f7089bf7dc3fbe75aa4f904cefa449321fdfc9d01f61250b6805"
+  }
+}

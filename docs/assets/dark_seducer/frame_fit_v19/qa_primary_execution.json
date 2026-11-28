@@ -1,0 +1,318 @@
+{
+  "group": "primary",
+  "status": "PASS focused primary gates",
+  "clothScope": "refit",
+  "relativeTierNormalOffsetsAuthorized": true,
+  "suspensionProgressAuthorized": false,
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json": "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "a9fb1e1651310fec228301cf73c72807ef7db79d1a409115dd8fb202d23dc171",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_plate_chart.py": "f885d4e9736fdcec1370f2a50d4b3fa2db347ab3f12ba97d7e3e245fd611f036",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/bake_dark_seducer_plate_chart.py": "42bd28c11080401eb504e876b87cd4629edaeeb112ec78a1b648599dc1ae0166",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19_lower_chart.json": "e0970acf3db8ccf161703293d9b9620703b4b559156ee72701ccd7da98ea8c96"
+  },
+  "checks": [
+    {
+      "name": "profile_scope",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/scope_audit.py",
+      "scriptSha256": "208a55e2fffb8ace2c2d67ef257401163769a68b60d2a4fe690145cb671fea97",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json",
+        "--profile-sha",
+        "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+        "--renderer-sha",
+        "a9fb1e1651310fec228301cf73c72807ef7db79d1a409115dd8fb202d23dc171",
+        "--cloth-scope",
+        "refit",
+        "--allow-function",
+        "sculpted_hip_chart",
+        "--allow-function",
+        "hip_inlaid_ornaments",
+        "--allow-function",
+        "hip_flat_rim_band",
+        "--allow-function",
+        "hip_leaf_normals",
+        "--allow-function",
+        "lower_leaf_rims",
+        "--allow-function",
+        "lower_leaf_ornament",
+        "--allow-function",
+        "concept_hip_plate",
+        "--allow-function",
+        "hip_fair_body_rows",
+        "--allow-function",
+        "concept_hip_leaf_rows",
+        "--new-function",
+        "hip_physical_chart_parameters",
+        "--new-function",
+        "hip_physical_rim_band",
+        "--new-function",
+        "hip_physical_inlaid_curve",
+        "--new-function",
+        "hip_analytic_paired_wall",
+        "--new-function",
+        "hip_physical_surface_sample",
+        "--new-global",
+        "HIP_PHYSICAL_CHART_CACHE",
+        "--new-global",
+        "HIP_PHYSICAL_SURFACE_CACHE",
+        "--owned-source",
+        "tools/dark_seducer_plate_chart.py=f885d4e9736fdcec1370f2a50d4b3fa2db347ab3f12ba97d7e3e245fd611f036",
+        "--owned-source",
+        "tools/bake_dark_seducer_plate_chart.py=42bd28c11080401eb504e876b87cd4629edaeeb112ec78a1b648599dc1ae0166",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.tiers.1.leftBoundary",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.tiers.1.rightBoundary",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.tiers.1.authoredChart",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.tiers.1.rows",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.tiers.1.columns",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.rimLiftNativeByTier",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.rimBand.physicalLiftNative",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.smoothRestNesting.tiers.1.trimHiddenRoot",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1",
+        "--profile-change-prefix",
+        "geometry.skirt.garmentConstruction.outerPanels.liftNative",
+        "--profile-change-prefix",
+        "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.2",
+        "--profile-change-prefix",
+        "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.3",
+        "--profile-change-prefix",
+        "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.4",
+        "--profile-change-prefix",
+        "geometry.skirt.sculptedPlates.fairBodySurface.tierNormalOffsetsNative.1"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 0.39
+    },
+    {
+      "name": "scene",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/verify_requiem_body_scene.py",
+      "scriptSha256": "90c77ce889fc287f5a578c8c871368061a45c186469657f04c2075d1bf519e5c",
+      "arguments": [
+        "--armor-study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19",
+        "--armor-profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 104.36,
+      "priorAttempts": [
+        {
+          "name": "scene",
+          "script": "/Users/aleksey/Code/Requiem/Requiem/tools/verify_requiem_body_scene.py",
+          "scriptSha256": "10b727988ca9cf95f6735894054110b3fcffe5b048a88e32e4a5742c8b49fc36",
+          "arguments": [
+            "--armor-study-dir",
+            "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19",
+            "--armor-profile",
+            "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json"
+          ],
+          "exitCode": 1,
+          "acceptedBoundedOutcome": false,
+          "error": "('Hip -1 / leaf 1 / inlaid branch 5 / formed steel return', 'Hip-only finish leaked to unrelated equipment')",
+          "elapsedSeconds": 18.21
+        }
+      ]
+    },
+    {
+      "name": "frozen",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_boot_revision.py",
+      "scriptSha256": "243ee740210df61e44fda8bbe81298e3eba168410afc7929f67ce336b54ff614",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json",
+        "--change-scope",
+        "fit",
+        "--before-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 146.92
+    },
+    {
+      "name": "upper_plate",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/check_upper_plate_preservation.py",
+      "scriptSha256": "c40bc494a58c78fcce7f43e00645110d413695701820e873ad9a011818fc75f0",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json",
+        "--before-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 37.1
+    },
+    {
+      "name": "authored_chart",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/authored_chart_regression.py",
+      "scriptSha256": "6361229cf2670be8c545bc0e79041751ab4eb5f5775f22e5ba0e5d7b912b1bf5",
+      "arguments": [
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json",
+        "--profile-sha",
+        "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+        "--renderer-sha",
+        "a9fb1e1651310fec228301cf73c72807ef7db79d1a409115dd8fb202d23dc171",
+        "--chart-helper-sha",
+        "f885d4e9736fdcec1370f2a50d4b3fa2db347ab3f12ba97d7e3e245fd611f036",
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/armor_t_pose.blend",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/authored_chart_regression.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 13.46,
+      "priorAttempts": [
+        {
+          "name": "authored_chart",
+          "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/authored_chart_regression.py",
+          "scriptSha256": "1c8072288482377223c3a6bf69d8e1ab827b1f070b03b60339546abe06dc6fb8",
+          "arguments": [
+            "--profile",
+            "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json",
+            "--profile-sha",
+            "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+            "--renderer-sha",
+            "a9fb1e1651310fec228301cf73c72807ef7db79d1a409115dd8fb202d23dc171",
+            "--chart-helper-sha",
+            "f885d4e9736fdcec1370f2a50d4b3fa2db347ab3f12ba97d7e3e245fd611f036",
+            "--scene",
+            "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/armor_t_pose.blend",
+            "--output",
+            "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/authored_chart_regression.json"
+          ],
+          "exitCode": 1,
+          "acceptedBoundedOutcome": false,
+          "error": "(-1, {'status': 'FAIL physical projection contract', 'flags': {'finitePointsAndNormals': True, 'unitNormals': True, 'actualOuterTriangleMembership': False, 'onlyAnalyticNormalDisplacement': True, 'withinExistingNormalRayPad': True}, 'samples': 896, 'float32UlpNative': 7.62939453125e-06, 'numericalBoundNative': 6.103515625e-05, 'maximumDistanceToActualOuterTrianglesNative': 8.513512875651941e-05, 'maximumTangentialDriftNative': 7.221088855310808e-06, 'maximumNormalProjectionNative': 0.1747386197738782})",
+          "elapsedSeconds": 9.22,
+          "priorAttempts": [
+            {
+              "name": "authored_chart",
+              "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/authored_chart_regression.py",
+              "scriptSha256": "5a3ec5eafebfc6ee0f65dbfe41dad1a777aa20f58cd1768fbc4775b273cc55f2",
+              "arguments": [
+                "--profile",
+                "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json",
+                "--profile-sha",
+                "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+                "--renderer-sha",
+                "a9fb1e1651310fec228301cf73c72807ef7db79d1a409115dd8fb202d23dc171",
+                "--chart-helper-sha",
+                "f885d4e9736fdcec1370f2a50d4b3fa2db347ab3f12ba97d7e3e245fd611f036",
+                "--scene",
+                "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/armor_t_pose.blend",
+                "--output",
+                "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/authored_chart_regression.json"
+              ],
+              "exitCode": 1,
+              "acceptedBoundedOutcome": false,
+              "error": "('Actual saved analytic wall differs', -1, {'status': 'FAIL analytic paired-wall contract', 'flags': {'outerCoordinatesExact': False, 'analyticInnerStoredCoordinatesExact': False, 'closedTopologyExact': True, 'materialSlotsAndPolygonAssignmentsExact': True, 'uvLayersExact': True, 'closedEdgeIncidence2': True, 'allCoordinatesFinite': True, 'analyticNormalsFiniteAndUnit': True}, 'pairedVertices': 8181, 'nominalThicknessNative': 0.4, 'maximumOuterCoordinateErrorNative': 9.5367431640625e-06, 'maximumStoredInnerCoordinateErrorNative': 9.5367431640625e-06, 'maximumAnalyticVectorErrorNative': 4.781043730547668e-06, 'minimumPairedOffsetNative': 0.39999785061275256, 'maximumPairedOffsetNative': 0.4000026688731897, 'scope': 'Every inner coordinate must exactly equal the correctly rounded float32 analytic offset; no loose vector/thickness tolerance. Old inner coordinates intentionally differ.', 'actualV17FullVertexGroupsExact': True, 'side': -1, 'baselineV17BindingVertexCount': 5586, 'actualBindingVertexCount': 16362, 'bindingScope': 'Actual V17 palette first proved uniform across ALL old vertices; identical full names/weights then required on EVERY new vertex. Density may differ; no sampled or truncated comparison.'})",
+              "elapsedSeconds": 11.07
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/reproduce_checks/test_source_cloth_weights.py",
+      "scriptSha256": "66493897b3a7fdc16d418d886b09a6b4c3c61782cc65c160f9ef5c86fb89c61d",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/source_binding_regression.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 10.49
+    }
+  ],
+  "scope": "Current focused contour/placement evidence with explicit cloth mode. Profile/renderer scope, exact protected groups, physical shells, complete core/trim contacts and full canonical motion are separate receipts. No test acceptance threshold is changed.",
+  "requiredExactFrozenGates": {
+    "status": "PASS",
+    "receipt": "fit_revision_review.json",
+    "changeScope": "fit",
+    "exactByPose": {
+      "t": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      },
+      "a": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      },
+      "cast": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      },
+      "stride": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      },
+      "sit": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      }
+    },
+    "scope": "Tolerance PASS is insufficient: actual coordinates and rig numeric values must be exactly0.0. Full topology/UV/shading/binding/visibility equality comes from the standard saved-surface guard."
+  },
+  "requiredExactUpperPlateGates": {
+    "status": "PASS",
+    "receipt": "upper_plate_preservation_review.json"
+  },
+  "requiredRefitSourceGates": {
+    "status": "PASS full source cloth weights and actual negative controls",
+    "receipt": "source_binding_regression.json",
+    "scope": "Authorized Skirt coordinate changes do not waive actual complete SOURCE maps, triangle correspondence and full-weight negative controls."
+  },
+  "retryScope": "Only failed classifier/wall/projection witnesses corrected; all attempts retained. Exact .40 before bake, exact canonical rest-bake coordinate readback, independent float64 triangle membership with original8ULP bound. No runtime inputs or acceptance thresholds changed.",
+  "requiredOwnedChartGates": {
+    "status": "PASS",
+    "receipt": "authored_chart_regression.json"
+  }
+}

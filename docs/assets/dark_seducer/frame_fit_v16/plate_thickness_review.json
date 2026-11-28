@@ -1,0 +1,64 @@
+{
+  "status": "PASS closed actual shells; bounded thickness measured",
+  "checkerSha256": "7730f8a1664e38156a4b80bf139ed2f62865666e5bbb82ece08db72a32a5b726",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_t_pose.blend": "5e8bb973a4c12d7792af7e09eb90ab4cd9d8b58611c5586af318769ef89667e0",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json": "59c33e2cba4bd747609de38470b2cdc4eaa256525c3075573be1c56df9e8147b"
+  },
+  "plates": [
+    {
+      "object": "Hip -1 / curved leaf 0",
+      "closedMeshEdgeIncidence2": true,
+      "sampledOuterTriangles": 256,
+      "missingOppositeFace": 0,
+      "nominalProfileThicknessNative": 0.4,
+      "oppositeSurfaceDistanceNative": {
+        "min": 0.051839953458309176,
+        "median": 0.3997882140636444,
+        "max": 0.40925846824645995
+      },
+      "scope": "Actual outward-facing interior triangle centroids and their opposite shell faces. Finite measured distances; no inferred generator thickness or acceptance claim for bevel corners."
+    },
+    {
+      "object": "Hip -1 / curved leaf 1",
+      "closedMeshEdgeIncidence2": true,
+      "sampledOuterTriangles": 256,
+      "missingOppositeFace": 0,
+      "nominalProfileThicknessNative": 0.4,
+      "oppositeSurfaceDistanceNative": {
+        "min": 0.397192342376709,
+        "median": 0.399535892701149,
+        "max": 0.4002299440860748
+      },
+      "scope": "Actual outward-facing interior triangle centroids and their opposite shell faces. Finite measured distances; no inferred generator thickness or acceptance claim for bevel corners."
+    },
+    {
+      "object": "Hip 1 / curved leaf 0",
+      "closedMeshEdgeIncidence2": true,
+      "sampledOuterTriangles": 256,
+      "missingOppositeFace": 0,
+      "nominalProfileThicknessNative": 0.4,
+      "oppositeSurfaceDistanceNative": {
+        "min": 0.14522068033218383,
+        "median": 0.39989079365730285,
+        "max": 0.400544358587265
+      },
+      "scope": "Actual outward-facing interior triangle centroids and their opposite shell faces. Finite measured distances; no inferred generator thickness or acceptance claim for bevel corners."
+    },
+    {
+      "object": "Hip 1 / curved leaf 1",
+      "closedMeshEdgeIncidence2": true,
+      "sampledOuterTriangles": 256,
+      "missingOppositeFace": 0,
+      "nominalProfileThicknessNative": 0.4,
+      "oppositeSurfaceDistanceNative": {
+        "min": 0.39902879128456115,
+        "median": 0.3999189866542816,
+        "max": 0.40019760856628417
+      },
+      "scope": "Actual outward-facing interior triangle centroids and their opposite shell faces. Finite measured distances; no inferred generator thickness or acceptance claim for bevel corners."
+    }
+  ],
+  "inputFilesUnchanged": true,
+  "scope": "Four evaluated saved-mesh shells, edge-incidence closure and up to 1024 actual opposite-face probes. Thickness distribution is measured, not inferred from metadata; native delivery and other poses are not certified."
+}

@@ -1,0 +1,1358 @@
+{
+  "status": "PASS bounded protected body-fit authoring gates; canonical full motion FAIL; user art acceptance pending",
+  "scope": "V16 authoring evidence only. Sixteen positive receipts retain their own bounded scopes. Declared fit changes only Hip/Skirt coordinates; protected BODY/head/rig/Belt/other armor are exact. All five actual stacks, four stride attachments, twenty rivet axes and all-Belt T/stride contacts are explicit completion witnesses. Canonical full-motion status remains unchanged, and neither contact PASS nor section plots certify global artistic fairness. No native export/game acceptance.",
+  "frozenSourcePins": {
+    "tools/body_assets/dark_seducer_frame_fit_v16.json": "59c33e2cba4bd747609de38470b2cdc4eaa256525c3075573be1c56df9e8147b",
+    "tools/blender_dark_seducer_blockout.py": "cdde96a1d2ffc92f13c64747dbb515ade9010599168fad26e47e112c71cf54e5",
+    "tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430",
+    "tools/check_dark_seducer_construction.py": "6cf15edfac1808ccdd40cf321714f32fde2dd756785a8cd98e4ca934758ef784",
+    "tools/check_dark_seducer_boot_revision.py": "243ee740210df61e44fda8bbe81298e3eba168410afc7929f67ce336b54ff614"
+  },
+  "baseline": "docs/assets/dark_seducer/frame_fit_v15",
+  "assetCounts": {
+    "rawRenders": 60,
+    "composedSheets": 18,
+    "physicalDiagnosticGraphs": 2,
+    "totalTopLevelPng": 80,
+    "savedBlendScenes": 7,
+    "historicalAboveBaselinePng": 2
+  },
+  "positiveReceiptCount": 16,
+  "positiveReceipts": [
+    {
+      "file": "scene_verification.json",
+      "sha256": "b968108126b11247e8e67a15e4f018ecd66c2b68273d42e607064258cdfcefa1",
+      "status": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+      "scope": null
+    },
+    {
+      "file": "fit_revision_review.json",
+      "sha256": "310d8d71501b0afcb54498f8c6d7f08fbd3d52a3efd55a5dfc04119d6388ec78",
+      "status": "PASS frozen five-pose surfaces and rig",
+      "scope": "Read-only actual evaluated surfaces, canonical oriented edge/polygon/triangle topology, geometric normals, UV, source binding metadata/full weights and rest/posed rig in stored T/A/cast/stride/sit. This is not a fit/collision, native animation or artistic acceptance certificate."
+    },
+    {
+      "file": "material_graph_review.json",
+      "sha256": "4f51b73de56b0e13e6e0cfeb8dd5686478122f537dd83dd4bf795cce648f1c16",
+      "status": "PASS material graph regression and negative controls",
+      "scope": "Actual serialized source shader graph versus fresh legacy factory, active candidate link/value checks and 11 rejected graph mutations. Unused declared materials absent from the saved scene are recorded separately, not claimed as tested actual graphs. Visual contrast is separately inspected in paired real renders; native materials remain UNTESTED."
+    },
+    {
+      "file": "geometry_fit_review.json",
+      "sha256": "387603221ad01fcfa88dc9c9e44aae61d211ac4db858f8c462bfb8f24d15c5d3",
+      "status": "PASS bounded T-pose probes",
+      "scope": "Read-only evaluated geometry only; UV, skin weights, shaders and frozen-body equality are independently reviewed elsewhere."
+    },
+    {
+      "file": "pose_cloth_fit_review.json",
+      "sha256": "74bdead0fa5205e6a2f1513c332fb121951b904fde30a95b57f96d34cabd9b56",
+      "status": "PASS bounded posed-cloth ROIs",
+      "scope": "Only the observed stride upper-front-hip and seated posterior-pelvis regions; actual stored poses, visible source nodes and triangle interiors against continuous cloth only. Not all-animation or complete contact certification."
+    },
+    {
+      "file": "plate_thickness_review.json",
+      "sha256": "e9c3570a1a4a13dfddac6d7ad6079ae38414b3bcf6f22ff1de35cb3c98b3c60e",
+      "status": "PASS closed actual shells; bounded thickness measured",
+      "scope": "Four evaluated saved-mesh shells, edge-incidence closure and up to 1024 actual opposite-face probes. Thickness distribution is measured, not inferred from metadata; native delivery and other poses are not certified."
+    },
+    {
+      "file": "source_binding_regression.json",
+      "sha256": "b70b2208795e2e742d62ccf13a7e83fe685000bfa34e6117d1c2f3eda8f7e938",
+      "status": "PASS full source cloth weights and actual negative controls",
+      "scope": "Mutations only in loaded memory; the saved BLEND/profile are never changed. Full-field accuracy is independent of normalization and source-surface choice."
+    },
+    {
+      "file": "waist_probe_regression.json",
+      "sha256": "73ffc52078461e7009fa79e1d899b1a419d5ec6f8e719c9ccaf0d77108b97e4d",
+      "status": "PASS actual curved-waist ROI, below-waist hole rejection and historical flat-waist regression",
+      "scope": "Actual saved neutral scenes and an in-memory removed surface patch; not full solid containment, animation, native or artistic acceptance"
+    },
+    {
+      "file": "strict_ray_regression.json",
+      "sha256": "19be1d7e02b2078e8acccb4f06a540d34bc805b8af87f04777a63d5548c6a246",
+      "status": "PASS strict actual ray recovery and real-hole/outside-triangle rejection",
+      "scope": "QA precision only: strict original evaluated triangles on an opt-in BVH miss. Actual saved neutral geometry and in-memory negative controls; not full collision, motion, native or artistic acceptance."
+    },
+    {
+      "file": "hem_scope_regression.json",
+      "sha256": "66b74e491a8a69828528c12260475e60a6fba4884519ba2c942da7a13b73adc0",
+      "status": "PASS actual lower-hem scope and retained above-cut/hole demands",
+      "scope": "Actual neutral lower source boundary and visible BODY probes; no global ROI change, ignored hole or expanded tolerance. No motion, native or art acceptance."
+    },
+    {
+      "file": "shell_offset_regression.json",
+      "sha256": "7df66d064c524c3d306c829bfc8cdc08aaa1610ec7b985f11b6fb470b48ef507",
+      "status": "PASS actual full-shell boundary and corner controls",
+      "scope": "All actual evaluated paired vertices and verified boundary walls; historical/rejected scenes read only and one temporary actual mesh mutation. No metadata-only acceptance, native, full-contact or all-motion claim."
+    },
+    {
+      "file": "plate_finish_regression.json",
+      "sha256": "93f0df21cd19a61f6b1e757737cd7957747be55b342036f4c4cc6c5fefb8a8f6",
+      "status": "PASS actual forged-plate face finishes and negative controls",
+      "scope": "Actual saved paired shell polygons, all four cores; legacy exact single-finish contract retained. Wrong physical wall/crown assignments rejected in memory only. No saved scene, profile or material graph is modified; not native or full-clearance acceptance."
+    },
+    {
+      "file": "panel_lap_regression.json",
+      "sha256": "bebe51bc4117de36130d862fb88abdd7662b203fa13018bd29d402445deebc11",
+      "status": "PASS actual sewn-panel laps and real crossed-edge negative control",
+      "scope": "The same canonical outer-panel lap gate used by full construction, over actual saved/evaluated meshes. One temporary real vertex is pushed through an adjacent lap while retaining closed topology. No profile/scene saved, threshold changed, or full/native/moving acceptance inferred."
+    },
+    {
+      "file": "plate_nesting_regression.json",
+      "sha256": "713a01e24709b5c89f1852e625c8ee7de4d74c948d664cd47a6fd446e475df47",
+      "status": "PASS actual full plate stack and rejected closed-core vertex-only fixture",
+      "scope": "The same canonical whole upper/lower plate-stack owner over actual saved/evaluated geometry. The accepted scene includes real trim; the compact negative fixture contains four closed cores baked from a genuinely failed build. No scene/profile saved, contact excluded, or threshold changed. Not full motion, native or artistic acceptance."
+    },
+    {
+      "file": "body_input_regression.json",
+      "sha256": "e583b66325ce74e791713560e9ce2e62e8ebbe7f038a9e528df60fb301646aee",
+      "status": "PASS eleven independent invalid-input negative cases",
+      "scope": "Only copies of parsed JSON were modified; no source/profile/model/reference files changed. This tests the bounded input contract, not native motion or artistic acceptance."
+    },
+    {
+      "file": "finite_mesh_review.json",
+      "sha256": "70d4a3a86789698c85a2c70bb7bfbd7527eeff0916e11e5ad6c9384401ee9b03",
+      "status": "PASS all actual geometry and rig coordinates finite",
+      "scope": "All saved Blender MESH/CURVE raw geometry and actual evaluated world-coordinate vertices, object matrices and armature rest/pose matrices. Read-only finite numeric audit; does not certify collision-free full motion or native-game behavior."
+    }
+  ],
+  "canonicalConstruction": {
+    "file": "skirt_construction_review.json",
+    "sha256": "f52c3bff1a86fc7e9a2e55e91b67dd38efb077029646d34a42cae5d21b3168dd",
+    "status": "FAIL",
+    "requiredProtectedPoseGates": {
+      "status": "PASS",
+      "checks": {
+        "t": true,
+        "a": true,
+        "cast": true,
+        "strideHipBodyZero": true,
+        "strideHipArmZero": true,
+        "strideNewGarmentBodyZero": true,
+        "strideNewGarmentArmZero": true,
+        "tActualPlateStackPass": true,
+        "aActualPlateStackPass": true,
+        "castActualPlateStackPass": true,
+        "strideActualPlateStackPass": true,
+        "sitActualPlateStackPass": true,
+        "strideFourAttachmentsPass": true,
+        "allFivePoseRivetAxesPass": true
+      },
+      "strideActualHipBodyPairs": 0,
+      "strideActualHipArmPairs": 0,
+      "actualPlateStackStatuses": {
+        "t": "PASS actual formed plate nesting",
+        "a": "PASS actual formed plate nesting",
+        "cast": "PASS actual formed plate nesting",
+        "stride": "PASS actual formed plate nesting",
+        "sit": "PASS actual formed plate nesting"
+      },
+      "strideAttachmentStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "actualRivetAxisDotsByPose": {
+        "t": [
+          0.9999999704038677,
+          0.9991696825567721,
+          0.9999999958328889,
+          0.9999999668886677
+        ],
+        "a": [
+          0.9999999704038677,
+          0.9991696825567721,
+          0.9999999958328889,
+          0.9999999668886677
+        ],
+        "cast": [
+          0.9999999704038677,
+          0.9991696825567721,
+          0.9999999958328889,
+          0.9999999668886677
+        ],
+        "stride": [
+          1.0000000708675754,
+          0.9991684969222467,
+          1.000000028959542,
+          1.0000000800076572
+        ],
+        "sit": [
+          1.0000000422443653,
+          0.9991700583601729,
+          0.9999999678183362,
+          0.9999999665142205
+        ]
+      },
+      "scope": "Additional explicit completion witnesses; does not replace or upgrade the canonical overall full-motion FAIL."
+    },
+    "poses": {
+      "t": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "outerPanelLapStatus": "PASS",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        },
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "actualRivetAxisDots": [
+          0.9999999704038677,
+          0.9991696825567721,
+          0.9999999958328889,
+          0.9999999668886677
+        ]
+      },
+      "a": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "outerPanelLapStatus": "PASS",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        },
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "actualRivetAxisDots": [
+          0.9999999704038677,
+          0.9991696825567721,
+          0.9999999958328889,
+          0.9999999668886677
+        ]
+      },
+      "cast": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "outerPanelLapStatus": "PASS",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        },
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "actualRivetAxisDots": [
+          0.9999999704038677,
+          0.9991696825567721,
+          0.9999999958328889,
+          0.9999999668886677
+        ]
+      },
+      "stride": {
+        "status": "FAIL",
+        "hipBodyTrianglePairs": 0,
+        "hipClothTrianglePairs": 2781,
+        "hipAllClothTrianglePairs": 6333,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "waistStatus": "FAIL",
+        "outerPanelLapStatus": "PASS",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        },
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "actualRivetAxisDots": [
+          1.0000000708675754,
+          0.9991684969222467,
+          1.000000028959542,
+          1.0000000800076572
+        ]
+      },
+      "sit": {
+        "status": "FAIL",
+        "hipBodyTrianglePairs": 885,
+        "hipClothTrianglePairs": 6676,
+        "hipAllClothTrianglePairs": 14113,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 1583,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 678,
+        "waistStatus": "FAIL",
+        "outerPanelLapStatus": "FAIL",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        },
+        "attachmentStatuses": [
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "actualRivetAxisDots": [
+          1.0000000422443653,
+          0.9991700583601729,
+          0.9999999678183362,
+          0.9999999665142205
+        ]
+      }
+    }
+  },
+  "requiredAllBeltContactGates": {
+    "file": "all_belt_contact_review.json",
+    "sha256": "87909429fd58ce0890dd85462252fc8b5c9f7fe1296994afcb38c9f636d85767",
+    "status": "PASS all-Belt contacts T/stride",
+    "execution": {
+      "status": "PASS",
+      "helper": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/all_belt_contacts.py",
+      "helperSha256": "e3821c3e12099bdc177002e2e0f27c04412438bd5d06cd1046ebc9b85cf1e4c6",
+      "exitCode": 0,
+      "receipt": "all_belt_contact_review.json",
+      "receiptSha256": "87909429fd58ce0890dd85462252fc8b5c9f7fe1296994afcb38c9f636d85767",
+      "actualCrossingsByPose": {
+        "t": 0,
+        "stride": 0
+      },
+      "scope": "Canonical pack/intersections and EPS on every actual Belt / versus side core/trim object in saved T/stride. Additional explicit completion witness; does not upgrade canonical full-motion status."
+    },
+    "crossingEpsilonNative": 1e-05,
+    "actualCrossingsByPose": {
+      "t": 0,
+      "stride": 0
+    },
+    "scope": "Every Belt / object, including hidden originals, versus canonical actual Hip side core/trim prefixes in saved T and stride. Actual evaluated triangles; unchanged canonical pack/intersections and EPS. Skirt suspension tabs intentionally touching metal are excluded by their own names. Not general collision, all-pose belt or art acceptance."
+  },
+  "frozenPreservation": {
+    "file": "fit_revision_review.json",
+    "sha256": "310d8d71501b0afcb54498f8c6d7f08fbd3d52a3efd55a5dfc04119d6388ec78",
+    "changeScope": "fit",
+    "allowedChangePrefixes": [
+      "Hip ",
+      "Skirt /"
+    ],
+    "status": "PASS frozen five-pose surfaces and rig",
+    "bodyHeadBeltNonFitCoordinateErrorNative": 0.0,
+    "allFivePoses": [
+      "t",
+      "a",
+      "cast",
+      "stride",
+      "sit"
+    ],
+    "preserved": "BODY/head/Belt/every non-Hip/non-Skirt armor topology, UV, complete weights, shading, visibility and 39-bone rig. Exact coordinates for protected surfaces/rig; no original-underwear visibility exception.",
+    "authorizedClothRefit": "Owned Skirt coordinates may change to fit under new shells. Existing SOURCE maps/full weights/triangle correspondence/rig ownership independently require source_binding_regression.json and canonical construction checks. Coordinate exclusion is not cloth acceptance.",
+    "requiredFrozenFitGates": {
+      "status": "PASS",
+      "exactCoordinatesByPose": {
+        "t": true,
+        "a": true,
+        "cast": true,
+        "stride": true,
+        "sit": true
+      },
+      "scope": "Only Hip/Skirt forms are excluded by declared V16 fit scope. BODY/head/rig/Belt/other armor must remain exact; cloth SOURCE maps are independently required in the existing source-binding suite."
+    },
+    "requiredSourceClothMaps": {
+      "status": "PASS full source cloth weights and actual negative controls",
+      "receipt": "source_binding_regression.json",
+      "scope": "Existing actual full SOURCE cloth weights/maps and negative controls remain required after authorized coordinate refit; coordinate exclusion does not waive them."
+    },
+    "materialScope": "Separate actual shader graph and shell-face finish gates; frozen snapshots retain their existing bounded material scope."
+  },
+  "physicalShell": {
+    "closedCores": 4,
+    "retainedNominalThicknessNative": 0.4,
+    "retainedNominalThicknessMm": 5.0,
+    "actualPairedVertices": 11172,
+    "actualPairedOffsetRangeNative": [
+      0.39999662096653005,
+      0.4000032670532532
+    ],
+    "maximumOffsetFactorApplied": 1.1,
+    "oppositeFaceRayMediansNative": [
+      0.3997882140636444,
+      0.399535892701149,
+      0.39989079365730285,
+      0.3999189866542816
+    ],
+    "limits": "Actual paired front/inner saved-mesh offsets and closed walls checked with unchanged 1.1 factor. Projected gap rays do not substitute for the physical wall-thickness gate."
+  },
+  "physicalBodyFitDiagnostic": {
+    "file": "plate_body_fit_sections.json",
+    "sha256": "fd7c72f32c6678529e18154f7dde46b741758960631b92ca52e93a4f9e78dfe1",
+    "status": "MEASURED actual paired surfaces; no fit or art acceptance",
+    "physicalGrid": {
+      "coordinateSystem": "angleDegrees/zNative",
+      "sameAcrossModels": true,
+      "shapePerPlate": [
+        81,
+        97
+      ],
+      "origin": "Fixed V15 exponential centerY(z), identical for both actual models",
+      "rayLengthNative": 70.25460709008512,
+      "sectionHeightsNative": [
+        70.0,
+        74.0,
+        79.0,
+        83.5,
+        84.4
+      ],
+      "millimetersPerNative": 12.5
+    },
+    "actualStatisticsNative": {
+      "-1/0": {
+        "V15": {
+          "bodyGap": {
+            "valid": 2449,
+            "missing": 5408,
+            "minimumNative": 1.5273017883300781,
+            "p50Native": 2.3961830139160156,
+            "p95Native": 2.801372528076172,
+            "maximumNative": 2.9406700134277344,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -42.90364578398791,
+              "zNative": 79.8078056678772
+            },
+            "minimumAt": {
+              "angleDegrees": -94.29749556482753,
+              "zNative": 83.79362733516693
+            }
+          },
+          "garmentGap": {
+            "valid": 2449,
+            "missing": 5408,
+            "minimumNative": 0.6116981506347656,
+            "p50Native": 1.5703315734863281,
+            "p95Native": 1.9748085021972657,
+            "maximumNative": 2.367115020751953,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -44.020903387919205,
+              "zNative": 80.04226576595306
+            },
+            "minimumAt": {
+              "angleDegrees": -99.883783584484,
+              "zNative": 82.15240664863586
+            }
+          },
+          "outermostSupportGap": {
+            "valid": 2449,
+            "missing": 5408,
+            "minimumNative": 0.6116981506347656,
+            "p50Native": 1.5703315734863281,
+            "p95Native": 1.9748085021972657,
+            "maximumNative": 2.367115020751953,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -44.020903387919205,
+              "zNative": 80.04226576595306
+            },
+            "minimumAt": {
+              "angleDegrees": -99.883783584484,
+              "zNative": 82.15240664863586
+            }
+          }
+        },
+        "V16": {
+          "bodyGap": {
+            "valid": 2408,
+            "missing": 5449,
+            "minimumNative": 0.7284889221191406,
+            "p50Native": 1.5213165283203125,
+            "p95Native": 2.373329925537109,
+            "maximumNative": 2.8014297485351562,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -111.05635962379696,
+              "zNative": 74.18076331405639
+            },
+            "minimumAt": {
+              "angleDegrees": -78.65588910978938,
+              "zNative": 83.55916723709106
+            }
+          },
+          "garmentGap": {
+            "valid": 2408,
+            "missing": 5449,
+            "minimumNative": 0.19709396362304688,
+            "p50Native": 0.7530078887939453,
+            "p95Native": 1.2018388748168947,
+            "maximumNative": 1.8126106262207031,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -105.47007160414047,
+              "zNative": 74.64968351020813
+            },
+            "minimumAt": {
+              "angleDegrees": -27.262039328949776,
+              "zNative": 80.5111859621048
+            }
+          },
+          "outermostSupportGap": {
+            "valid": 2408,
+            "missing": 5449,
+            "minimumNative": 0.19709396362304688,
+            "p50Native": 0.7530078887939453,
+            "p95Native": 1.2018388748168947,
+            "maximumNative": 1.8126106262207031,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -105.47007160414047,
+              "zNative": 74.64968351020813
+            },
+            "minimumAt": {
+              "angleDegrees": -27.262039328949776,
+              "zNative": 80.5111859621048
+            }
+          }
+        }
+      },
+      "-1/1": {
+        "V15": {
+          "bodyGap": {
+            "valid": 3482,
+            "missing": 4375,
+            "minimumNative": 0.8253669738769531,
+            "p50Native": 1.5412273406982422,
+            "p95Native": 3.411294937133789,
+            "maximumNative": 7.559093475341797,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -126.29770866596037,
+              "zNative": 66.4435800775528
+            },
+            "minimumAt": {
+              "angleDegrees": -133.3492726622526,
+              "zNative": 76.9942844909668
+            }
+          },
+          "garmentGap": {
+            "valid": 3487,
+            "missing": 4370,
+            "minimumNative": 0.032135009765625,
+            "p50Native": 0.39868927001953125,
+            "p95Native": 0.8687576293945309,
+            "maximumNative": 1.3573188781738281,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -44.02946204255132,
+              "zNative": 79.8078056678772
+            },
+            "minimumAt": {
+              "angleDegrees": -88.68936735240194,
+              "zNative": 75.11860370635986
+            }
+          },
+          "outermostSupportGap": {
+            "valid": 3487,
+            "missing": 4370,
+            "minimumNative": 0.032135009765625,
+            "p50Native": 0.39868927001953125,
+            "p95Native": 0.8687576293945309,
+            "maximumNative": 1.3573188781738281,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -44.02946204255132,
+              "zNative": 79.8078056678772
+            },
+            "minimumAt": {
+              "angleDegrees": -88.68936735240194,
+              "zNative": 75.11860370635986
+            }
+          }
+        },
+        "V16": {
+          "bodyGap": {
+            "valid": 3554,
+            "missing": 4303,
+            "minimumNative": 0.48870086669921875,
+            "p50Native": 1.5199470520019531,
+            "p95Native": 3.6697774887084953,
+            "maximumNative": 7.762020111083984,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -126.29770866596037,
+              "zNative": 66.4435800775528
+            },
+            "minimumAt": {
+              "angleDegrees": -71.06045736167144,
+              "zNative": 80.98010615825653
+            }
+          },
+          "garmentGap": {
+            "valid": 3558,
+            "missing": 4299,
+            "minimumNative": 0.040618896484375,
+            "p50Native": 0.23061180114746094,
+            "p95Native": 1.0253740310668942,
+            "maximumNative": 1.7028045654296875,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -106.31827734313246,
+              "zNative": 68.78818105831147
+            },
+            "minimumAt": {
+              "angleDegrees": -86.33884602030454,
+              "zNative": 71.13278203907014
+            }
+          },
+          "outermostSupportGap": {
+            "valid": 3558,
+            "missing": 4299,
+            "minimumNative": 0.040618896484375,
+            "p50Native": 0.23061180114746094,
+            "p95Native": 1.0253740310668942,
+            "maximumNative": 1.7028045654296875,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": -106.31827734313246,
+              "zNative": 68.78818105831147
+            },
+            "minimumAt": {
+              "angleDegrees": -86.33884602030454,
+              "zNative": 71.13278203907014
+            }
+          }
+        }
+      },
+      "1/0": {
+        "V15": {
+          "bodyGap": {
+            "valid": 2449,
+            "missing": 5408,
+            "minimumNative": 1.527801513671875,
+            "p50Native": 2.3975677490234375,
+            "p95Native": 2.8037757873535156,
+            "maximumNative": 2.9532318115234375,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 42.903645783987905,
+              "zNative": 79.8078056678772
+            },
+            "minimumAt": {
+              "angleDegrees": 93.18023796089624,
+              "zNative": 83.79362733516693
+            }
+          },
+          "garmentGap": {
+            "valid": 2449,
+            "missing": 5408,
+            "minimumNative": 0.6870689392089844,
+            "p50Native": 1.5785102844238281,
+            "p95Native": 2.0035087585449216,
+            "maximumNative": 2.4289932250976562,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 44.0209033879192,
+              "zNative": 80.04226576595306
+            },
+            "minimumAt": {
+              "angleDegrees": 99.88378358448401,
+              "zNative": 81.91794655056
+            }
+          },
+          "outermostSupportGap": {
+            "valid": 2449,
+            "missing": 5408,
+            "minimumNative": 0.6870689392089844,
+            "p50Native": 1.5785102844238281,
+            "p95Native": 2.0035087585449216,
+            "maximumNative": 2.4289932250976562,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 44.0209033879192,
+              "zNative": 80.04226576595306
+            },
+            "minimumAt": {
+              "angleDegrees": 99.88378358448401,
+              "zNative": 81.91794655056
+            }
+          }
+        },
+        "V16": {
+          "bodyGap": {
+            "valid": 2408,
+            "missing": 5449,
+            "minimumNative": 0.73382568359375,
+            "p50Native": 1.524190902709961,
+            "p95Native": 2.3735729217529298,
+            "maximumNative": 2.8014183044433594,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 111.05635962379698,
+              "zNative": 74.18076331405639
+            },
+            "minimumAt": {
+              "angleDegrees": 78.65588910978938,
+              "zNative": 83.55916723709106
+            }
+          },
+          "garmentGap": {
+            "valid": 2408,
+            "missing": 5449,
+            "minimumNative": 0.1924285888671875,
+            "p50Native": 0.7250156402587891,
+            "p95Native": 1.2240909576416017,
+            "maximumNative": 1.8375015258789062,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 105.47007160414049,
+              "zNative": 74.64968351020813
+            },
+            "minimumAt": {
+              "angleDegrees": 21.67575130929328,
+              "zNative": 81.44902635440826
+            }
+          },
+          "outermostSupportGap": {
+            "valid": 2408,
+            "missing": 5449,
+            "minimumNative": 0.1924285888671875,
+            "p50Native": 0.7250156402587891,
+            "p95Native": 1.2240909576416017,
+            "maximumNative": 1.8375015258789062,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 105.47007160414049,
+              "zNative": 74.64968351020813
+            },
+            "minimumAt": {
+              "angleDegrees": 21.67575130929328,
+              "zNative": 81.44902635440826
+            }
+          }
+        }
+      },
+      "1/1": {
+        "V15": {
+          "bodyGap": {
+            "valid": 3482,
+            "missing": 4375,
+            "minimumNative": 0.8272895812988281,
+            "p50Native": 1.5437240600585938,
+            "p95Native": 3.414428329467773,
+            "maximumNative": 7.559169769287109,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 126.29771033260397,
+              "zNative": 66.4435800775528
+            },
+            "minimumAt": {
+              "angleDegrees": 133.34927444937642,
+              "zNative": 76.9942844909668
+            }
+          },
+          "garmentGap": {
+            "valid": 3487,
+            "missing": 4370,
+            "minimumNative": 0.01564788818359375,
+            "p50Native": 0.3845062255859375,
+            "p95Native": 0.9319698333740234,
+            "maximumNative": 1.45294189453125,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 105.1430179822866,
+              "zNative": 69.9604815486908
+            },
+            "minimumAt": {
+              "angleDegrees": 133.34927444937642,
+              "zNative": 76.9942844909668
+            }
+          },
+          "outermostSupportGap": {
+            "valid": 3487,
+            "missing": 4370,
+            "minimumNative": 0.01564788818359375,
+            "p50Native": 0.3845062255859375,
+            "p95Native": 0.9319698333740234,
+            "maximumNative": 1.45294189453125,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 105.1430179822866,
+              "zNative": 69.9604815486908
+            },
+            "minimumAt": {
+              "angleDegrees": 133.34927444937642,
+              "zNative": 76.9942844909668
+            }
+          }
+        },
+        "V16": {
+          "bodyGap": {
+            "valid": 3554,
+            "missing": 4303,
+            "minimumNative": 0.4888153076171875,
+            "p50Native": 1.5216255187988281,
+            "p95Native": 3.6721616744995114,
+            "maximumNative": 7.761852264404297,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 126.29771033260397,
+              "zNative": 66.4435800775528
+            },
+            "minimumAt": {
+              "angleDegrees": 71.060458084553,
+              "zNative": 80.98010615825653
+            }
+          },
+          "garmentGap": {
+            "valid": 3558,
+            "missing": 4299,
+            "minimumNative": 0.04300689697265625,
+            "p50Native": 0.24721145629882812,
+            "p95Native": 1.0494556427001949,
+            "maximumNative": 1.8793067932128906,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 105.1430179822866,
+              "zNative": 68.78818105831147
+            },
+            "minimumAt": {
+              "angleDegrees": 93.39041112099915,
+              "zNative": 70.19494164676667
+            }
+          },
+          "outermostSupportGap": {
+            "valid": 3558,
+            "missing": 4299,
+            "minimumNative": 0.04300689697265625,
+            "p50Native": 0.24721145629882812,
+            "p95Native": 1.0494556427001949,
+            "maximumNative": 1.8793067932128906,
+            "negativeSamples": 0,
+            "maximumAt": {
+              "angleDegrees": 105.1430179822866,
+              "zNative": 68.78818105831147
+            },
+            "minimumAt": {
+              "angleDegrees": 93.39041112099915,
+              "zNative": 70.19494164676667
+            }
+          }
+        }
+      }
+    },
+    "commonCoverageComparison": {
+      "-1/0": {
+        "bodyGap": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5762748718261719,
+            "p50Native": -0.7643013000488281,
+            "p95Native": -0.13676147460937513,
+            "maximumNative": 0.26213836669921875,
+            "negativeSamples": 2281,
+            "maximumAt": {
+              "angleDegrees": -101.00104118841529,
+              "zNative": 75.11860370635986
+            },
+            "minimumAt": {
+              "angleDegrees": -65.24879786261383,
+              "zNative": 83.09024704093933
+            }
+          },
+          "commonSampleCount": 2329
+        },
+        "garmentGap": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5598373413085938,
+            "p50Native": -0.7867279052734375,
+            "p95Native": -0.13857650756835938,
+            "maximumNative": 0.09859466552734375,
+            "negativeSamples": 2323,
+            "maximumAt": {
+              "angleDegrees": -104.35281400020918,
+              "zNative": 74.88414360828399
+            },
+            "minimumAt": {
+              "angleDegrees": -65.24879786261383,
+              "zNative": 83.09024704093933
+            }
+          },
+          "commonSampleCount": 2329
+        },
+        "outermostSupportGap": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5598373413085938,
+            "p50Native": -0.7867279052734375,
+            "p95Native": -0.13857650756835938,
+            "maximumNative": 0.09859466552734375,
+            "negativeSamples": 2323,
+            "maximumAt": {
+              "angleDegrees": -104.35281400020918,
+              "zNative": 74.88414360828399
+            },
+            "minimumAt": {
+              "angleDegrees": -65.24879786261383,
+              "zNative": 83.09024704093933
+            }
+          },
+          "commonSampleCount": 2329
+        },
+        "frontRadius": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5788421630859375,
+            "p50Native": -0.754791259765625,
+            "p95Native": -0.11910095214843752,
+            "maximumNative": 0.2812919616699219,
+            "negativeSamples": 2275,
+            "maximumAt": {
+              "angleDegrees": -101.00104118841529,
+              "zNative": 75.11860370635986
+            },
+            "minimumAt": {
+              "angleDegrees": -65.24879786261383,
+              "zNative": 83.09024704093933
+            }
+          },
+          "commonSampleCount": 2329
+        },
+        "innerRadius": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5762748718261719,
+            "p50Native": -0.7643013000488281,
+            "p95Native": -0.13676147460937513,
+            "maximumNative": 0.26213836669921875,
+            "negativeSamples": 2281,
+            "maximumAt": {
+              "angleDegrees": -101.00104118841529,
+              "zNative": 75.11860370635986
+            },
+            "minimumAt": {
+              "angleDegrees": -65.24879786261383,
+              "zNative": 83.09024704093933
+            }
+          },
+          "commonSampleCount": 2329
+        }
+      },
+      "-1/1": {
+        "bodyGap": {
+          "deltaStatistics": {
+            "valid": 3451,
+            "missing": 4406,
+            "minimumNative": -0.828338623046875,
+            "p50Native": 0.02599334716796875,
+            "p95Native": 0.36170005798339844,
+            "maximumNative": 0.4451713562011719,
+            "negativeSamples": 1659,
+            "maximumAt": {
+              "angleDegrees": -107.49353800918117,
+              "zNative": 68.5537209602356
+            },
+            "minimumAt": {
+              "angleDegrees": -83.98832468820714,
+              "zNative": 80.27672586402893
+            }
+          },
+          "commonSampleCount": 3451
+        },
+        "garmentGap": {
+          "deltaStatistics": {
+            "valid": 3454,
+            "missing": 4403,
+            "minimumNative": -0.6896133422851562,
+            "p50Native": -0.1026458740234375,
+            "p95Native": 0.35656490325927737,
+            "maximumNative": 0.4451713562011719,
+            "negativeSamples": 2468,
+            "maximumAt": {
+              "angleDegrees": -107.49353800918117,
+              "zNative": 68.5537209602356
+            },
+            "minimumAt": {
+              "angleDegrees": -75.76150002586624,
+              "zNative": 80.04226576595306
+            }
+          },
+          "commonSampleCount": 3454
+        },
+        "outermostSupportGap": {
+          "deltaStatistics": {
+            "valid": 3454,
+            "missing": 4403,
+            "minimumNative": -0.6896133422851562,
+            "p50Native": -0.1026458740234375,
+            "p95Native": 0.35656490325927737,
+            "maximumNative": 0.4451713562011719,
+            "negativeSamples": 2468,
+            "maximumAt": {
+              "angleDegrees": -107.49353800918117,
+              "zNative": 68.5537209602356
+            },
+            "minimumAt": {
+              "angleDegrees": -75.76150002586624,
+              "zNative": 80.04226576595306
+            }
+          },
+          "commonSampleCount": 3454
+        },
+        "frontRadius": {
+          "deltaStatistics": {
+            "valid": 3454,
+            "missing": 4403,
+            "minimumNative": -0.829132080078125,
+            "p50Native": 0.0272674560546875,
+            "p95Native": 0.3640300750732422,
+            "maximumNative": 0.4436988830566406,
+            "negativeSamples": 1665,
+            "maximumAt": {
+              "angleDegrees": -106.31827734313246,
+              "zNative": 68.78818105831147
+            },
+            "minimumAt": {
+              "angleDegrees": -85.16358535425586,
+              "zNative": 80.5111859621048
+            }
+          },
+          "commonSampleCount": 3454
+        },
+        "innerRadius": {
+          "deltaStatistics": {
+            "valid": 3454,
+            "missing": 4403,
+            "minimumNative": -0.828338623046875,
+            "p50Native": 0.02692413330078125,
+            "p95Native": 0.3616777420043945,
+            "maximumNative": 0.4451713562011719,
+            "negativeSamples": 1659,
+            "maximumAt": {
+              "angleDegrees": -107.49353800918117,
+              "zNative": 68.5537209602356
+            },
+            "minimumAt": {
+              "angleDegrees": -83.98832468820714,
+              "zNative": 80.27672586402893
+            }
+          },
+          "commonSampleCount": 3454
+        }
+      },
+      "1/0": {
+        "bodyGap": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5750770568847656,
+            "p50Native": -0.7642745971679688,
+            "p95Native": -0.13512878417968766,
+            "maximumNative": 0.2667808532714844,
+            "negativeSamples": 2280,
+            "maximumAt": {
+              "angleDegrees": 101.0010411884153,
+              "zNative": 75.11860370635986
+            },
+            "minimumAt": {
+              "angleDegrees": 66.36605546654512,
+              "zNative": 82.85578694286346
+            }
+          },
+          "commonSampleCount": 2329
+        },
+        "garmentGap": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5685844421386719,
+            "p50Native": -0.7966384887695312,
+            "p95Native": -0.139404296875,
+            "maximumNative": 0.13275527954101562,
+            "negativeSamples": 2323,
+            "maximumAt": {
+              "angleDegrees": 104.3528140002092,
+              "zNative": 74.88414360828399
+            },
+            "minimumAt": {
+              "angleDegrees": 65.24879786261383,
+              "zNative": 83.09024704093933
+            }
+          },
+          "commonSampleCount": 2329
+        },
+        "outermostSupportGap": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5685844421386719,
+            "p50Native": -0.7966384887695312,
+            "p95Native": -0.139404296875,
+            "maximumNative": 0.13275527954101562,
+            "negativeSamples": 2323,
+            "maximumAt": {
+              "angleDegrees": 104.3528140002092,
+              "zNative": 74.88414360828399
+            },
+            "minimumAt": {
+              "angleDegrees": 65.24879786261383,
+              "zNative": 83.09024704093933
+            }
+          },
+          "commonSampleCount": 2329
+        },
+        "frontRadius": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5762901306152344,
+            "p50Native": -0.7542304992675781,
+            "p95Native": -0.11766433715820322,
+            "maximumNative": 0.2835426330566406,
+            "negativeSamples": 2275,
+            "maximumAt": {
+              "angleDegrees": 101.0010411884153,
+              "zNative": 75.11860370635986
+            },
+            "minimumAt": {
+              "angleDegrees": 66.36605546654512,
+              "zNative": 83.09024704093933
+            }
+          },
+          "commonSampleCount": 2329
+        },
+        "innerRadius": {
+          "deltaStatistics": {
+            "valid": 2329,
+            "missing": 5528,
+            "minimumNative": -1.5750770568847656,
+            "p50Native": -0.7642745971679688,
+            "p95Native": -0.13512878417968766,
+            "maximumNative": 0.2667808532714844,
+            "negativeSamples": 2280,
+            "maximumAt": {
+              "angleDegrees": 101.0010411884153,
+              "zNative": 75.11860370635986
+            },
+            "minimumAt": {
+              "angleDegrees": 66.36605546654512,
+              "zNative": 82.85578694286346
+            }
+          },
+          "commonSampleCount": 2329
+        }
+      },
+      "1/1": {
+        "bodyGap": {
+          "deltaStatistics": {
+            "valid": 3451,
+            "missing": 4406,
+            "minimumNative": -0.8297920227050781,
+            "p50Native": 0.027416229248046875,
+            "p95Native": 0.36330413818359375,
+            "maximumNative": 0.445648193359375,
+            "negativeSamples": 1664,
+            "maximumAt": {
+              "angleDegrees": 107.49353935454407,
+              "zNative": 68.5537209602356
+            },
+            "minimumAt": {
+              "angleDegrees": 85.16358631809794,
+              "zNative": 80.27672586402893
+            }
+          },
+          "commonSampleCount": 3451
+        },
+        "garmentGap": {
+          "deltaStatistics": {
+            "valid": 3454,
+            "missing": 4403,
+            "minimumNative": -0.6837806701660156,
+            "p50Native": -0.1053314208984375,
+            "p95Native": 0.35631847381591786,
+            "maximumNative": 0.445648193359375,
+            "negativeSamples": 2522,
+            "maximumAt": {
+              "angleDegrees": 107.49353935454407,
+              "zNative": 68.5537209602356
+            },
+            "minimumAt": {
+              "angleDegrees": 74.58624014293923,
+              "zNative": 80.04226576595306
+            }
+          },
+          "commonSampleCount": 3454
+        },
+        "outermostSupportGap": {
+          "deltaStatistics": {
+            "valid": 3454,
+            "missing": 4403,
+            "minimumNative": -0.6837806701660156,
+            "p50Native": -0.1053314208984375,
+            "p95Native": 0.35631847381591786,
+            "maximumNative": 0.445648193359375,
+            "negativeSamples": 2522,
+            "maximumAt": {
+              "angleDegrees": 107.49353935454407,
+              "zNative": 68.5537209602356
+            },
+            "minimumAt": {
+              "angleDegrees": 74.58624014293923,
+              "zNative": 80.04226576595306
+            }
+          },
+          "commonSampleCount": 3454
+        },
+        "frontRadius": {
+          "deltaStatistics": {
+            "valid": 3454,
+            "missing": 4403,
+            "minimumNative": -0.8303070068359375,
+            "p50Native": 0.02725982666015625,
+            "p95Native": 0.36494140624999993,
+            "maximumNative": 0.446807861328125,
+            "negativeSamples": 1661,
+            "maximumAt": {
+              "angleDegrees": 107.49353935454407,
+              "zNative": 68.5537209602356
+            },
+            "minimumAt": {
+              "angleDegrees": 85.16358631809794,
+              "zNative": 80.5111859621048
+            }
+          },
+          "commonSampleCount": 3454
+        },
+        "innerRadius": {
+          "deltaStatistics": {
+            "valid": 3454,
+            "missing": 4403,
+            "minimumNative": -0.8297920227050781,
+            "p50Native": 0.0279083251953125,
+            "p95Native": 0.3632938385009766,
+            "maximumNative": 0.445648193359375,
+            "negativeSamples": 1664,
+            "maximumAt": {
+              "angleDegrees": 107.49353935454407,
+              "zNative": 68.5537209602356
+            },
+            "minimumAt": {
+              "angleDegrees": 85.16358631809794,
+              "zNative": 80.27672586402893
+            }
+          },
+          "commonSampleCount": 3454
+        }
+      }
+    },
+    "graphs": [
+      {
+        "file": "plate_body_fit_sections.png",
+        "sha256": "586f7aa16ea1d9f9c997d4b36d01a317c341c34c1116fbb76383cf2a0a9405cc"
+      },
+      {
+        "file": "plate_body_fit_gap_maps.png",
+        "sha256": "3d96bd6e9f9d559f5a1a4a24cdf5cb90f034d7dc54317a3bf7fc49fb1df208a7"
+      }
+    ],
+    "scope": "Actual evaluated saved T-pose triangles: BODY excluding original underwear, actual Skirt/Belt, four closed metal front/inner faces. Shared fixed physical angle/Z samples and fixed ray centers; no source t/q registration. Rays go from outside toward hip center and stop at center. Misses remain null. Positive gaps are radial separations, not normal distances; low lower-plate BODY coverage between legs is not a universal closeness target. True horizontal sections intersect actual triangles, not generator envelopes. Common-coverage deltas exclude rays absent in either model. No geometry, profile, thresholds, visibility, shading, normals or source changes. Measures spatial fit; global artistic fairness and complete motion require separate review."
+  },
+  "hangerLeafProgress": 0.24,
+  "finiteGeometry": {
+    "file": "finite_mesh_review.json",
+    "totalEvaluatedVertices": 4197480,
+    "nonfiniteScalarCount": 0,
+    "checker": "reproduce_checks/finite_mesh_scan.py",
+    "checkerSha256": "5782825ed792b927bab22f9fd99cb3ed9acd54e13d76b76f17989ac44748dd85"
+  },
+  "visualEvidence": {
+    "file": "fabric_visual_review.json",
+    "sha256": "de7879cca564f82ed9f382a6abb80121e3e2f7555d3459590e0226e6fb92c7ec",
+    "status": "REVIEWED actual final images; user art acceptance pending",
+    "comparisonRecipe": "comparison_recipe.json",
+    "recipeSha256": "c814f4474bcafcc4ddd4024a4b0d478b9e97207551e38f47656bdf585c8426e5",
+    "inspectedImageCount": 30,
+    "inspectedImageSha256": {
+      "docs/assets/dark_seducer/frame_fit_v16/armor_all_angles.png": "598740745b5094692d34dbc04259a24a06329dc5ba139b255b5fbaed7ec2da69",
+      "docs/assets/dark_seducer/frame_fit_v16/armor_pose_gallery.png": "d18c37660524bf99939db3642e3565cfcfc629e604c7fe93761316bbc791f530",
+      "docs/assets/dark_seducer/frame_fit_v16/detail_armor_above_front.png": "e205fc6d2969b37b23957d129f7445b39c80077a6aba27ed9627438d77143d6e",
+      "docs/assets/dark_seducer/frame_fit_v16/detail_armor_above_rear.png": "bcec6295e6f8d0ffd2cfa809daa5286b345ee9fd7ae91d65d138a6abb5324993",
+      "docs/assets/dark_seducer/frame_fit_v16/detail_armor_hip_plate.png": "ceeee5f44da4c35b269dab7f79c5aa8467580199e64aa754c19afa872c82a464",
+      "docs/assets/dark_seducer/frame_fit_v16/detail_armor_plate_rear_tip.png": "d57c1dc327c359f4ba0f519cc608399c6f1373c0bb08ffa5eb287f541887f703",
+      "docs/assets/dark_seducer/frame_fit_v16/detail_armor_plate_underlap.png": "0bc79b67a4d4aba56f9157bcc14c67db29c6bac0322f568b5e488d639957670a",
+      "docs/assets/dark_seducer/frame_fit_v16/detail_armor_skirt_back.png": "6110144efd12b217621dd95a45c3efea5e9be9df7b439ba8c28562b933b5eb38",
+      "docs/assets/dark_seducer/frame_fit_v16/detail_armor_skirt_front.png": "04faf7b83a1e26b863766fe2a9489af748cb765bd96600c7b413fff0f0d1bde3",
+      "docs/assets/dark_seducer/frame_fit_v16/detail_armor_skirt_profile.png": "6af776bf3de50c5001217775a6d2aa8f6a716a707e45831afb6082da90a7e88e",
+      "docs/assets/dark_seducer/frame_fit_v16/detail_armor_upper_lip.png": "b8e27f773f5e026cbb94ba312c495131f36f8a549f4993ed75f663deb5b912ea",
+      "docs/assets/dark_seducer/frame_fit_v16/plate_above_before_after.png": "f186357609f2cfaee31b2914426a11ac628932952d871996ad6bf934cd99f907",
+      "docs/assets/dark_seducer/frame_fit_v16/plate_body_fit_gap_maps.png": "3d96bd6e9f9d559f5a1a4a24cdf5cb90f034d7dc54317a3bf7fc49fb1df208a7",
+      "docs/assets/dark_seducer/frame_fit_v16/plate_body_fit_sections.png": "586f7aa16ea1d9f9c997d4b36d01a317c341c34c1116fbb76383cf2a0a9405cc",
+      "docs/assets/dark_seducer/frame_fit_v16/plate_rear_tip_before_after.png": "3ec3ab315f94ea63b3495d69f59cb7bfe3f59c7cb81064437ab57a7393430ca8",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_above_front.png": "131aee4d98254adcedd62797a3d00254abb8a1d3c53bc4020e16355d99230555",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_above_rear.png": "c9ebb18f2a90623919d2f6723d362bae7e988274b2bd980b712dde180e5998dd",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_lower_only_clay.png": "1a81bc788aafba639210036516b4fb6a0f8a03989e7ee81ffa594ded02cf15b9",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_lower_only_normals.png": "dfc0134e0f573ff510774fcb83e622fad364a768be0f5c3be054fe941a20e519",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_rear_oblique_clay.png": "ad85338adb9ad7cf2d5ea84163a2b57060a650ee252d6eec13348074aed3f9e4",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_rear_oblique_normals.png": "e83b49892cb3607c53c2abd8d585a2e9cb81f6c336d1839f6c924fbdd342c66a",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_top_gap_close.png": "ae6265eb162f24633345e245f0a281775e327a63a71aab932ba989439cebcfbb",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_upper_only_clay.png": "4b323cf58759e1cbd74905f42daba18719b5d0e0fc1aac452038c6e1e6928cb9",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_upper_only_normals.png": "15127e676b297ca0b80dd26463a5a9a092bbdd936528f4a299afd43c1f93680b",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_whole_side_left_clay.png": "9018d852cba40d1f194e1ebd5c43665412564eb1abfeff6d68077fa347d277c0",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_whole_side_left_normals.png": "c076bd7fd9b5d14fd3c570f4ee052e846035223aa3b745bfbb7d9b14d3311f8f",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_whole_side_right_clay.png": "8ca3fa2eedb649c7b4e717926845c2bac20ed833f2b54c8fb7216ab28330c791",
+      "docs/assets/dark_seducer/frame_fit_v16/reproduce_checks/v16_whole_side_right_normals.png": "c36814c96a2ab0cb43687b823fd872b40bf3e1b752155421aeda74a74429c5ce",
+      "docs/assets/dark_seducer/frame_fit_v16/skirt_construction_details.png": "06b41d3a9671fa7ae02b648c977f2d0963b34853142076d923b34bb42d53e0f9",
+      "docs/assets/dark_seducer/frame_fit_v16/skirt_turnaround.png": "e1166cda31f8f7089bf7dc3fbe75aa4f904cefa449321fdfc9d01f61250b6805"
+    },
+    "scope": "Only explicitly enumerated actual images were inspected. Full output count and comparison-recipe hashes are provenance, not a claim that every image was individually inspected or artistically accepted."
+  },
+  "rejectedNestingFixture": {
+    "scene": "docs/assets/dark_seducer/frame_fit_v14/reproduce_checks/rejected_vertex_only_nesting.blend",
+    "sha256": "7e6aa5a2c45dd2aa47ad5dd50a91367c40e7d44ca79608ed6b6cbcb27194a608",
+    "negativeCrossingsBySide": {
+      "-1": 348,
+      "1": 252
+    },
+    "positiveFinalFullStackCrossingsBySide": {
+      "-1": 0,
+      "1": 0
+    }
+  },
+  "nativeOpenMW": "UNTESTED; no production export or installed-game changes",
+  "allQaProcessesClosed": true
+}

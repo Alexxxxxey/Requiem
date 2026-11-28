@@ -1,0 +1,760 @@
+{
+  "status": "PASS focused contour/placement gates; canonical full motion FAIL; user art acceptance UNTESTED",
+  "scope": "V19 authoring only. Complete current plate/contour checks and protected pose witnesses are separate from canonical full-motion FAIL, measured overlap and artistic acceptance. No native export or game acceptance.",
+  "frozenSourcePins": {
+    "tools/body_assets/dark_seducer_frame_fit_v19.json": "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+    "tools/blender_dark_seducer_blockout.py": "a9fb1e1651310fec228301cf73c72807ef7db79d1a409115dd8fb202d23dc171",
+    "tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430",
+    "tools/check_dark_seducer_construction.py": "82524ff8c6f42bccb1653366e05d33ac2584dead91b25f082f2aba3f58c5b046",
+    "tools/check_dark_seducer_boot_revision.py": "243ee740210df61e44fda8bbe81298e3eba168410afc7929f67ce336b54ff614",
+    "tools/dark_seducer_plate_chart.py": "f885d4e9736fdcec1370f2a50d4b3fa2db347ab3f12ba97d7e3e245fd611f036",
+    "tools/bake_dark_seducer_plate_chart.py": "42bd28c11080401eb504e876b87cd4629edaeeb112ec78a1b648599dc1ae0166"
+  },
+  "baseline": "docs/assets/dark_seducer/frame_fit_v17",
+  "clothScope": "refit",
+  "scopeAudit": {
+    "file": "profile_scope_review.json",
+    "sha256": "16230b4a97d594a70c6f8792f8d316bed2c98c8bf0b36bf47e69adb69bccadbc",
+    "algorithmChangeScope": {
+      "status": "PASS bounded AST source scope",
+      "flags": {
+        "exactProtectedModuleAst": true,
+        "oneNormalizedDefaultEach": true,
+        "declaredFunctionsExist": true,
+        "declaredChangedNodesAreFunctions": true,
+        "declaredFunctionsRetained": true,
+        "exactDeclaredNewNodes": true,
+        "addedNodesAreFunctions": true,
+        "newCacheGlobalsAreLiteralEmptyDicts": true
+      },
+      "allowedChangedFunctions": [
+        "concept_hip_leaf_rows",
+        "concept_hip_plate",
+        "hip_fair_body_rows",
+        "hip_flat_rim_band",
+        "hip_inlaid_ornaments",
+        "hip_leaf_normals",
+        "lower_leaf_ornament",
+        "lower_leaf_rims",
+        "sculpted_hip_chart"
+      ],
+      "declaredNewFunctions": [
+        "hip_analytic_paired_wall",
+        "hip_physical_chart_parameters",
+        "hip_physical_inlaid_curve",
+        "hip_physical_rim_band",
+        "hip_physical_surface_sample"
+      ],
+      "declaredNewCacheGlobals": [
+        "HIP_PHYSICAL_CHART_CACHE",
+        "HIP_PHYSICAL_SURFACE_CACHE"
+      ],
+      "actualNewNamedNodes": [
+        "HIP_PHYSICAL_CHART_CACHE",
+        "HIP_PHYSICAL_SURFACE_CACHE",
+        "hip_analytic_paired_wall",
+        "hip_physical_chart_parameters",
+        "hip_physical_inlaid_curve",
+        "hip_physical_rim_band",
+        "hip_physical_surface_sample"
+      ],
+      "changes": [
+        {
+          "function": "hip_leaf_normals",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "6c4404d010f54ad8738e625ca44c865318c1eefbb8ae39567bbc7cf987b35978",
+          "afterAstSha256": "9395b2dfb25094f84dd07f5bf3cc3e3510bb8705c1778898f97555a7b00f6eab"
+        },
+        {
+          "function": "hip_flat_rim_band",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "a7be3197bd1ed74cd5b020675dffc6ea35a8fee0d98a0ebbd70d0f5307b1bbb6",
+          "afterAstSha256": "a8d42d7a9532b1a08c455e18c43f51ae08854f17d2d0255509cde643a56ceadb"
+        },
+        {
+          "function": "hip_inlaid_ornaments",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "916f9b525e1b6b3218ff3eeb86d37697f4c42d0137e32c0a1eceac2b3868d071",
+          "afterAstSha256": "654219b9db606af7746f778b8956b15d58002ed46e6d610ec03af30e97415931"
+        },
+        {
+          "function": "lower_leaf_rims",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "90f3d227e2005a1e0e6fcad86f558b345165fbc9c3e196d9add06e466ef439c5",
+          "afterAstSha256": "38663996885e3251bd20678cf24a3001fd6ba327ad4171a3eec0bcdf3c6df9a4"
+        },
+        {
+          "function": "lower_leaf_ornament",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "548215b72ffda2470b242ae0ec39b613695f53a768d5a127342416d96100f342",
+          "afterAstSha256": "aeae06ae0a8ae28ec26749ec075d2f5e1e7d579147fc6c52d6268f1dee550ec5"
+        },
+        {
+          "function": "sculpted_hip_chart",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "ddba826afa1d7fabe6c45e32359f60a8ea9dcb69a7bda893d0bb53247aeea157",
+          "afterAstSha256": "1556fc474b787b7abae99132d8668222b46cbc800dc1aa952938de4625989639"
+        },
+        {
+          "function": "hip_fair_body_rows",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "1c648827407142fa3bf2481f7cba397e0ff1a69dd61ab33958a1df68e0fb4b29",
+          "afterAstSha256": "4d10dbe9257b576274892f629df7259441d636400ce1a74ae48f3cf3e4948951"
+        },
+        {
+          "function": "concept_hip_leaf_rows",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "86e007680f181f9af17000184369d3fde007b8feedcb180d736587e4bb961d88",
+          "afterAstSha256": "e3fee7def5f3f8ce2bb54061a80e8655b1a40000b4c833204959d2b82f90cedc"
+        },
+        {
+          "function": "concept_hip_plate",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "b8c60440c9b3fc965bb8926f897e16689c765ad3737014c5635719087665ea3e",
+          "afterAstSha256": "4350607244223846bba1643cde5986c8a73e2a112f4289eccf88ddf72253b1ad"
+        }
+      ]
+    },
+    "ownedSourceSha256": {
+      "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_plate_chart.py": "f885d4e9736fdcec1370f2a50d4b3fa2db347ab3f12ba97d7e3e245fd611f036",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/bake_dark_seducer_plate_chart.py": "42bd28c11080401eb504e876b87cd4629edaeeb112ec78a1b648599dc1ae0166"
+    },
+    "authoredChartSha256": {
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19_lower_chart.json": "e0970acf3db8ccf161703293d9b9620703b4b559156ee72701ccd7da98ea8c96"
+    },
+    "changedProfilePaths": [
+      "geometry.skirt.garmentConstruction.outerPanels.liftNative",
+      "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.2",
+      "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.3",
+      "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.4",
+      "geometry.skirt.sculptedPlates.fairBodySurface.tierNormalOffsetsNative.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.controls",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.coordinateSpace",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.halfWidthNative",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.name",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.tipWidthFraction",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.controls",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.coordinateSpace",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.halfWidthNative",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.name",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.tipWidthFraction",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.controls",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.coordinateSpace",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.halfWidthNative",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.name",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.tipWidthFraction",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.controls",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.coordinateSpace",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.halfWidthNative",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.name",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.tipWidthFraction",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.controls",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.coordinateSpace",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.halfWidthNative",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.name",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.taperPower",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.tipWidthFraction",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.0.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.0.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.1.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.1.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.2.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.2.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.3.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.3.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.4.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.4.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.5.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.5.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.6.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.6.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.coordinateSpace",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.crossProfile",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.halfWidthNative",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.layers",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.name",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.taperPower",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.tipWidthFraction",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.0.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.0.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.1.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.1.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.2.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.2.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.3.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.3.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.4.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.4.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.5.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.5.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.6.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.6.1",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.coordinateSpace",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.crossProfile",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.halfWidthNative",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.layers",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.name",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.taperPower",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.tipWidthFraction",
+      "geometry.skirt.sculptedPlates.rimBand.physicalLiftNative",
+      "geometry.skirt.sculptedPlates.rimLiftNativeByTier",
+      "geometry.skirt.sculptedPlates.tiers.1.authoredChart",
+      "geometry.skirt.sculptedPlates.tiers.1.columns",
+      "geometry.skirt.sculptedPlates.tiers.1.leftBoundary",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary",
+      "geometry.skirt.sculptedPlates.tiers.1.rows",
+      "id",
+      "revision",
+      "status"
+    ],
+    "relativeTierNormalOffsetsAuthorized": true,
+    "suspensionProgressAuthorized": false
+  },
+  "positiveReceiptCount": 11,
+  "positiveReceipts": [
+    {
+      "file": "profile_scope_review.json",
+      "sha256": "16230b4a97d594a70c6f8792f8d316bed2c98c8bf0b36bf47e69adb69bccadbc",
+      "status": "PASS explicit source/profile scope",
+      "scope": "Explicit changed-function review plus immutable config, not byte-identical-algorithm or behavior proof. Actual saved BODY/Belt/head/rig/other armor/upper plate and SOURCE/shell/contact guards remain mandatory."
+    },
+    {
+      "file": "scene_verification.json",
+      "sha256": "6b7b832707742d5b9f54b0e50ae436d9e99f7d13c389c4565e6529de17a12a6c",
+      "status": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+      "scope": null
+    },
+    {
+      "file": "fit_revision_review.json",
+      "sha256": "8b71afdebdc01319f99a03009306691da4cb1cfcdd98acbc1f6ac005c47c9ca1",
+      "status": "PASS frozen five-pose surfaces and rig",
+      "scope": "Read-only actual evaluated surfaces, canonical oriented edge/polygon/triangle topology, geometric normals, UV, source binding metadata/full weights and rest/posed rig in stored T/A/cast/stride/sit. This is not a fit/collision, native animation or artistic acceptance certificate."
+    },
+    {
+      "file": "upper_plate_preservation_review.json",
+      "sha256": "3f10471323f76f05d0fa27bf2394b12d61a93ec7284994b1345cebf7de391e65",
+      "status": "PASS exact upper plate across five poses",
+      "scope": "Actual evaluated saved upper core and every matching trim/inlay, exact0.0 coordinates, oriented triangles, topology, UVs, shading and full bindings; no reconstruction, no native/art acceptance."
+    },
+    {
+      "file": "authored_chart_regression.json",
+      "sha256": "6dd8e44131fa65c323d76d50a4674a633698ff5ea3aeb1bea856990ffa801444",
+      "status": "PASS owned authored-chart regression",
+      "scope": "New owned loader/physical inverse and analytic paired-wall contract with negative fixtures. Existing four-shell/1.1/contact/SOURCE/native/art checks remain separate. Smoke/component-only modes cannot satisfy final QA; intentional lower inner-wall correction is tested explicitly."
+    },
+    {
+      "file": "plate_thickness_review.json",
+      "sha256": "9319a2daad613c0b900e7ea252dca90ccb9246d393add419a7f59a3b18f90c1a",
+      "status": "PASS closed actual shells; bounded thickness measured",
+      "scope": "Four evaluated saved-mesh shells, edge-incidence closure and up to 1024 actual opposite-face probes. Thickness distribution is measured, not inferred from metadata; native delivery and other poses are not certified."
+    },
+    {
+      "file": "shell_offset_regression.json",
+      "sha256": "9b6e78130f51940f643943d496abd557d687cad66a832422579ee2af0244804c",
+      "status": "PASS actual full-shell boundary and corner controls",
+      "scope": "All actual evaluated paired vertices and verified boundary walls; historical/rejected scenes read only and one temporary actual mesh mutation. No metadata-only acceptance, native, full-contact or all-motion claim."
+    },
+    {
+      "file": "plate_finish_regression.json",
+      "sha256": "321c29b0baaac266f6dca4433978e9394b0254d97d9f34b64f78e1aa4cac3b9f",
+      "status": "PASS actual forged-plate face finishes and negative controls",
+      "scope": "Actual saved paired shell polygons, all four cores; legacy exact single-finish contract retained. Wrong physical wall/crown assignments rejected in memory only. No saved scene, profile or material graph is modified; not native or full-clearance acceptance."
+    },
+    {
+      "file": "plate_nesting_regression.json",
+      "sha256": "48cf89dafbdbfa333d77b152ab89c5a7532830aa653fe469628d59d4115a8acf",
+      "status": "PASS actual full plate stack and rejected closed-core vertex-only fixture",
+      "scope": "The same canonical whole upper/lower plate-stack owner over actual saved/evaluated geometry. The accepted scene includes real trim; the compact negative fixture contains four closed cores baked from a genuinely failed build. No scene/profile saved, contact excluded, or threshold changed. Not full motion, native or artistic acceptance."
+    },
+    {
+      "file": "finite_mesh_review.json",
+      "sha256": "69b5b435bb7c4efb9e6e112f99edddbbcc96a30eceb0cf6df3b457db1503f389",
+      "status": "PASS all actual geometry and rig coordinates finite",
+      "scope": "All saved Blender MESH/CURVE raw geometry and actual evaluated world-coordinate vertices, object matrices and armature rest/pose matrices. Read-only finite numeric audit; does not certify collision-free full motion or native-game behavior."
+    },
+    {
+      "file": "source_binding_regression.json",
+      "sha256": "cdfdb447507c0694a9463f4042865eb94e755d926d89baaee67243d6cf19b72b",
+      "status": "PASS full source cloth weights and actual negative controls",
+      "scope": "Mutations only in loaded memory; the saved BLEND/profile are never changed. Full-field accuracy is independent of normalization and source-surface choice."
+    }
+  ],
+  "assetCounts": {
+    "rawRenders": 25,
+    "supplementalMatchedRenders": 5,
+    "historicalMatchedBaselineRenders": 5,
+    "composedSheets": 7,
+    "totalTopLevelPng": 37,
+    "savedBlendScenes": 7,
+    "additionalContourGraphs": 0
+  },
+  "frozenPreservation": {
+    "file": "fit_revision_review.json",
+    "sha256": "8b71afdebdc01319f99a03009306691da4cb1cfcdd98acbc1f6ac005c47c9ca1",
+    "status": "PASS frozen five-pose surfaces and rig",
+    "requiredExactFrozenGates": {
+      "status": "PASS",
+      "receipt": "fit_revision_review.json",
+      "changeScope": "fit",
+      "exactByPose": {
+        "t": {
+          "body": true,
+          "head": true,
+          "allNonFitArmor": true,
+          "frozenBelt": true,
+          "rig": true
+        },
+        "a": {
+          "body": true,
+          "head": true,
+          "allNonFitArmor": true,
+          "frozenBelt": true,
+          "rig": true
+        },
+        "cast": {
+          "body": true,
+          "head": true,
+          "allNonFitArmor": true,
+          "frozenBelt": true,
+          "rig": true
+        },
+        "stride": {
+          "body": true,
+          "head": true,
+          "allNonFitArmor": true,
+          "frozenBelt": true,
+          "rig": true
+        },
+        "sit": {
+          "body": true,
+          "head": true,
+          "allNonFitArmor": true,
+          "frozenBelt": true,
+          "rig": true
+        }
+      },
+      "scope": "Tolerance PASS is insufficient: actual coordinates and rig numeric values must be exactly0.0. Full topology/UV/shading/binding/visibility equality comes from the standard saved-surface guard."
+    },
+    "clothPolicy": "Owned Skirt coordinates may refit through existing owner; BODY/head/rig/Belt/other armor remain exact. Actual SOURCE map/weight/negative controls are separately required.",
+    "sourceBindingReceipt": "source_binding_regression.json"
+  },
+  "physicalShell": {
+    "nominalNative": 0.4,
+    "nominalMillimeters": 5.0,
+    "closedCoreCount": 4,
+    "pairedVertexCount": 21948,
+    "actualPairedOffsetRangeNative": [
+      0.39999660661999564,
+      0.4000030677848972
+    ],
+    "maximumOffsetFactorApplied": 1.1,
+    "oppositeFaceRayMediansNative": [
+      0.3998335135936737,
+      0.39992633292675017,
+      0.3998908681631088,
+      0.39996389875411986
+    ],
+    "scope": "Actual saved closed shells, paired offsets and unchanged1.1 factor with original rejected fixture. Rays are bounded witnesses, not uniform signed-thickness proof at acute tips."
+  },
+  "canonicalConstruction": {
+    "file": "skirt_construction_review.json",
+    "sha256": "576e7b2b093d81c385b8b131d342155fc3e998fb7c0de6dd92e4c52a004e0740",
+    "status": "FAIL",
+    "actualV19PoseCounts": {
+      "t": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipPrimaryClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "newAttachmentLiningTrianglePairs": 0,
+        "outerPanelLapTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "rivetAxisDots": [
+          0.9999999658244558,
+          0.940710646171694,
+          0.9999999977315477,
+          1.0000000769282622
+        ]
+      },
+      "a": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipPrimaryClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "newAttachmentLiningTrianglePairs": 0,
+        "outerPanelLapTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "rivetAxisDots": [
+          0.9999999658244558,
+          0.940710646171694,
+          0.9999999977315477,
+          1.0000000769282622
+        ]
+      },
+      "cast": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipPrimaryClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "newAttachmentLiningTrianglePairs": 0,
+        "outerPanelLapTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "rivetAxisDots": [
+          0.9999999658244558,
+          0.940710646171694,
+          0.9999999977315477,
+          1.0000000769282622
+        ]
+      },
+      "stride": {
+        "status": "FAIL",
+        "hipBodyTrianglePairs": 0,
+        "hipPrimaryClothTrianglePairs": 3234,
+        "hipAllClothTrianglePairs": 7788,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "newAttachmentLiningTrianglePairs": 12,
+        "outerPanelLapTrianglePairs": 0,
+        "waistStatus": "FAIL",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "rivetAxisDots": [
+          0.999999972055607,
+          0.9407118594048213,
+          0.9999999714494482,
+          0.9999999918644566
+        ]
+      },
+      "sit": {
+        "status": "FAIL",
+        "hipBodyTrianglePairs": 1289,
+        "hipPrimaryClothTrianglePairs": 7234,
+        "hipAllClothTrianglePairs": 15644,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 1545,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 678,
+        "newAttachmentLiningTrianglePairs": 12007,
+        "outerPanelLapTrianglePairs": 1759,
+        "waistStatus": "FAIL",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "rivetAxisDots": [
+          1.000000092423366,
+          0.9407229468103928,
+          1.0000000415201191,
+          1.0000000064676604
+        ]
+      }
+    },
+    "baselineV17PoseCounts": {
+      "t": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipPrimaryClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "newAttachmentLiningTrianglePairs": 0,
+        "outerPanelLapTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "rivetAxisDots": [
+          0.9999999658244558,
+          0.940710646171694,
+          0.9999999977315477,
+          1.0000000769282622
+        ]
+      },
+      "a": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipPrimaryClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "newAttachmentLiningTrianglePairs": 0,
+        "outerPanelLapTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "rivetAxisDots": [
+          0.9999999658244558,
+          0.940710646171694,
+          0.9999999977315477,
+          1.0000000769282622
+        ]
+      },
+      "cast": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipPrimaryClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "newAttachmentLiningTrianglePairs": 0,
+        "outerPanelLapTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "rivetAxisDots": [
+          0.9999999658244558,
+          0.940710646171694,
+          0.9999999977315477,
+          1.0000000769282622
+        ]
+      },
+      "stride": {
+        "status": "FAIL",
+        "hipBodyTrianglePairs": 0,
+        "hipPrimaryClothTrianglePairs": 2388,
+        "hipAllClothTrianglePairs": 5742,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "newAttachmentLiningTrianglePairs": 0,
+        "outerPanelLapTrianglePairs": 0,
+        "waistStatus": "FAIL",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "rivetAxisDots": [
+          0.999999972055607,
+          0.9407118594048213,
+          0.9999999714494482,
+          0.9999999918644566
+        ]
+      },
+      "sit": {
+        "status": "FAIL",
+        "hipBodyTrianglePairs": 611,
+        "hipPrimaryClothTrianglePairs": 6401,
+        "hipAllClothTrianglePairs": 13778,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 1583,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 678,
+        "newAttachmentLiningTrianglePairs": 9571,
+        "outerPanelLapTrianglePairs": 1769,
+        "waistStatus": "FAIL",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "attachmentStatuses": [
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "rivetAxisDots": [
+          1.000000092423366,
+          0.9407229468103928,
+          1.0000000415201191,
+          1.0000000064676604
+        ]
+      }
+    },
+    "requiredProtectedPoseGates": {
+      "status": "PASS",
+      "checks": {
+        "t": true,
+        "a": true,
+        "cast": true,
+        "strideHipBodyZero": true,
+        "strideHipArmZero": true,
+        "strideNewGarmentBodyZero": true,
+        "strideNewGarmentArmZero": true,
+        "tActualPlateStackPass": true,
+        "aActualPlateStackPass": true,
+        "castActualPlateStackPass": true,
+        "strideActualPlateStackPass": true,
+        "sitActualPlateStackPass": true,
+        "strideFourAttachmentsPass": true,
+        "allTwentyRivetAxesPass": true
+      },
+      "actualPlateStackStatuses": {
+        "t": "PASS actual formed plate nesting",
+        "a": "PASS actual formed plate nesting",
+        "cast": "PASS actual formed plate nesting",
+        "stride": "PASS actual formed plate nesting",
+        "sit": "PASS actual formed plate nesting"
+      },
+      "strideAttachmentStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "actualRivetAxisDotsByPose": {
+        "t": [
+          0.9999999658244558,
+          0.940710646171694,
+          0.9999999977315477,
+          1.0000000769282622
+        ],
+        "a": [
+          0.9999999658244558,
+          0.940710646171694,
+          0.9999999977315477,
+          1.0000000769282622
+        ],
+        "cast": [
+          0.9999999658244558,
+          0.940710646171694,
+          0.9999999977315477,
+          1.0000000769282622
+        ],
+        "stride": [
+          0.999999972055607,
+          0.9407118594048213,
+          0.9999999714494482,
+          0.9999999918644566
+        ],
+        "sit": [
+          1.000000092423366,
+          0.9407229468103928,
+          1.0000000415201191,
+          1.0000000064676604
+        ]
+      },
+      "scope": "Explicit bounded completion witnesses only; canonical full-motion status below is retained exactly."
+    },
+    "scope": "Actual counts for both versions are retained; full-motion FAIL is not relabeled as inherited/unchanged or converted into a PASS."
+  },
+  "allBeltContactGates": {
+    "file": "all_belt_contact_review.json",
+    "sha256": "5eb7185f07de3d822fac53cf17893b62b8180dd4427a6ce8193862d2ec66748d",
+    "status": "PASS all-Belt contacts T/stride",
+    "requiredWitness": {
+      "status": "PASS",
+      "receipt": "all_belt_contact_review.json",
+      "crossingsByPose": {
+        "t": 0,
+        "stride": 0
+      },
+      "helperSha256": "e3821c3e12099bdc177002e2e0f27c04412438bd5d06cd1046ebc9b85cf1e4c6",
+      "scope": "Every Belt / object, including hidden originals, versus canonical actual Hip side core/trim prefixes in saved T and stride. Actual evaluated triangles; unchanged canonical pack/intersections and EPS. Skirt suspension tabs intentionally touching metal are excluded by their own names. Not general collision, all-pose belt or art acceptance."
+    },
+    "crossingEpsilonNative": 1e-05
+  },
+  "pairedActualRenderWitness": {
+    "file": "contour_comparison_render_receipt.json",
+    "sha256": "d1d2e26a1887b50d73f3615a229ed45bf11b9bb217ab4ee64c2a343a8b169f8c",
+    "status": "RENDERED matched actual saved T scenes; individual inspection remains separate",
+    "scope": "Actual saved V17/V19 geometry and original armor material graphs. Equal camera, lighting and framing per pair. No mesh reconstruction, paint-over or contour fitting; not contact/native/user artistic acceptance."
+  },
+  "actualContourDiagnostic": {
+    "status": "NOT RUN optional projected-overlap diagnostic; local artistic junction comparison is separate"
+  },
+  "finiteGeometry": {
+    "file": "finite_mesh_review.json",
+    "sha256": "69b5b435bb7c4efb9e6e112f99edddbbcc96a30eceb0cf6df3b457db1503f389",
+    "totalEvaluatedVertices": 4428088,
+    "nonfiniteScalarCount": 0
+  },
+  "visualEvidence": {
+    "file": "fabric_visual_review.json",
+    "sha256": "7706e0b3bbe73d83f0d196044900a2e042b6d2bd416c2ec5706f26644010ee0d",
+    "status": "REVIEWED actual final images; user art acceptance pending",
+    "individuallyInspectedImageCount": 9,
+    "inspectedImageSha256": {
+      "docs/assets/dark_seducer/frame_fit_v19/contour_front.png": "09e5dc5c16c7c9b1ad396f5009d33bfba88fd39f60cfe9cfc4173372c2753a03",
+      "docs/assets/dark_seducer/frame_fit_v19/contour_profile.png": "488abe6d43ab9781e6f6dbf960d435a339ed6ce056e9ffcdafb75d1fd58d9bf2",
+      "docs/assets/dark_seducer/frame_fit_v19/contour_oblique.png": "9c4cd472efe189e73788887a5525ecca12bf8593f270e5f375da070751aefffd",
+      "docs/assets/dark_seducer/frame_fit_v19/contour_back.png": "0aeaf432c5370138ef09bb7b9df0423db7d4d1fbf45605da0baca0ba5d76bdb9",
+      "docs/assets/dark_seducer/frame_fit_v19/contour_rear_oblique.png": "9ee039390e949c9e676e4d1b5d37e0856e573c3c7f10e61c5ca0376aedc941aa",
+      "docs/assets/dark_seducer/frame_fit_v19/plate_root_concept_review.png": "10430c9a515f8f2f53b2691a4945b388919d33cca1d29e73cd576d2a8b2ab9a0",
+      "docs/assets/dark_seducer/frame_fit_v19/detail_armor_above_front.png": "bbb13e49340fbdd61ec7e5a4b6a4d426ec207ff165d8b3e82be45313726b7228",
+      "docs/assets/dark_seducer/frame_fit_v19/detail_armor_plate_rear_tip.png": "1b7bab2ca7d11ff53d4d44f5496b1686feba05c7a81815ed902e774a07f0cde7",
+      "docs/assets/dark_seducer/frame_fit_v19/detail_armor_plate_underlap.png": "2e0fe59e250331945e2966dc4896e97330dab5b3ab6b34f3f2c73889da976a42"
+    },
+    "comparisonRecipeSha256": "cfd38c892d7e50325ad53d49ca1f71fd7065565b67c7183e8672e29fa90e2d38",
+    "scope": "Only explicitly enumerated hashes prove which images were inspected. Generated counts/recipes do not imply every image was inspected, motion passed or user accepted the art."
+  },
+  "notRepeatedChecks": {
+    "bodyInputNegativeControls": "NOT RERUN: frozen identical BODY input and current scene/source readback plus exact protected rig/geometry. V17 controls remain historical evidence only.",
+    "materialGraphNegativeControls": "NOT RERUN: exact protected module AST outside explicitly allowed lower-chart/rim/inlay functions and identical material config; current actual shell face assignments/negative controls rerun. V17 shader-negative tests are historical only.",
+    "unrelatedSourceAndTextileAlgorithms": "Explicit AST/source/config scope, exact saved protected BODY/head/Belt/rig/other armor AND upper plates, plus exact legacy V17 leaf path replace the old byte-equivalence precondition. Refit mode additionally runs complete actual SOURCE maps/weights. New loader/inverse controls and physical sampler diagnostic are separate; canonical whole garment/waist/laps remain measured in all five poses."
+  },
+  "nativeOpenMW": "UNTESTED; no production/game export implied",
+  "allQaProcessesClosed": true
+}

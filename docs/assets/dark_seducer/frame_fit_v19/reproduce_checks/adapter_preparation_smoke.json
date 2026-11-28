@@ -1,0 +1,687 @@
+{
+  "status": "PASS adapter preparation controls only; final V19 geometry UNTESTED",
+  "astScopeSmoke": {
+    "checkerSha256": "0842e815c4f9392c44b50e5035027265fc851c0daff39fa6bafc12cce169e51b",
+    "caseCount": 12,
+    "cases": [
+      {
+        "name": "scope_same_v19_adapter",
+        "expectedScopePass": true,
+        "observedStatus": "PASS bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": true,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_default19_v19_adapter",
+        "expectedScopePass": true,
+        "observedStatus": "PASS bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": true,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_declared_function_v19_adapter",
+        "expectedScopePass": true,
+        "observedStatus": "PASS bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": true,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_undeclared_function_v19_adapter",
+        "expectedScopePass": false,
+        "observedStatus": "FAIL bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": false,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_global_change_v19_adapter",
+        "expectedScopePass": false,
+        "observedStatus": "FAIL bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": false,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_declared_new_v19_adapter",
+        "expectedScopePass": true,
+        "observedStatus": "PASS bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": true,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_undeclared_new_v19_adapter",
+        "expectedScopePass": false,
+        "observedStatus": "FAIL bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": false,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": false,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_declared_cache",
+        "expectedScopePass": true,
+        "observedStatus": "PASS bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": true,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_nonempty_cache",
+        "expectedScopePass": false,
+        "observedStatus": "FAIL bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": true,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": false
+        }
+      },
+      {
+        "name": "scope_undeclared_cache",
+        "expectedScopePass": false,
+        "observedStatus": "FAIL bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": false,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": false,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_new_class_not_helper",
+        "expectedScopePass": false,
+        "observedStatus": "FAIL bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": true,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": false,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      },
+      {
+        "name": "scope_undeclared_import",
+        "expectedScopePass": false,
+        "observedStatus": "FAIL bounded AST source scope",
+        "flags": {
+          "exactProtectedModuleAst": false,
+          "oneNormalizedDefaultEach": true,
+          "declaredFunctionsExist": true,
+          "declaredChangedNodesAreFunctions": true,
+          "declaredFunctionsRetained": true,
+          "exactDeclaredNewNodes": true,
+          "addedNodesAreFunctions": true,
+          "newCacheGlobalsAreLiteralEmptyDicts": true
+        }
+      }
+    ]
+  },
+  "loaderInverseHistoricalSmoke": {
+    "status": "PASS prepared loader/inverse smoke only",
+    "inputSha256": {
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json": "5f8db8837a7d4b3011f864f26230e6806f211cb29fb265856aa524026cd945ce",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "e196ca27eaa9d5d6530a9f5997f8b2f3f1a206749e8c35300b5554732e805086",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_plate_chart.py": "409ee0115797238b1e8564552ba75d351ae97ec6e1c1edfcd309f76d6a1d940c",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/baseline_renderer_v17.py": "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/authored_chart_regression.py": "0ad57039733784b77cd692797c6eb9b49beef8867711c2740aca32316a1b9b44"
+    },
+    "smokeOnly": true,
+    "negativeControlCount": 17,
+    "legacyResults": [
+      {
+        "side": -1,
+        "tier": 0,
+        "exactLeafCoordinates": true,
+        "maximumCoordinateErrorNative": 0.0
+      },
+      {
+        "side": -1,
+        "tier": 1,
+        "exactLeafCoordinates": true,
+        "maximumCoordinateErrorNative": 0.0
+      },
+      {
+        "side": 1,
+        "tier": 0,
+        "exactLeafCoordinates": true,
+        "maximumCoordinateErrorNative": 0.0
+      },
+      {
+        "side": 1,
+        "tier": 1,
+        "exactLeafCoordinates": true,
+        "maximumCoordinateErrorNative": 0.0
+      }
+    ]
+  },
+  "syntax": "PASS all reproduction Python scripts parsed",
+  "scope": "Adapter tests only. Historical loader smoke pins may differ from ongoing authoring source; no final scene, SOURCE, contact, art or native PASS.",
+  "latestNormalAwareLoaderSmoke": {
+    "status": "PASS prepared loader/inverse smoke only",
+    "inputSha256": {
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "6be3a5038a1855a9176f8a4ff3ca5393c9c3e6152a07a513df264d5a57ee90e6",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_plate_chart.py": "409ee0115797238b1e8564552ba75d351ae97ec6e1c1edfcd309f76d6a1d940c",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/baseline_renderer_v17.py": "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/authored_chart_regression.py": "4e805d734474766979f0c8b67f8562f0e9b011fb60a5af451d744ef84065bdd8"
+    },
+    "smokeOnly": true,
+    "negativeControlCount": 17,
+    "legacyPath": {
+      "status": "PASS exact V17 legacy leaf path",
+      "results": [
+        {
+          "side": -1,
+          "tier": 0,
+          "exactLeafCoordinates": true,
+          "maximumCoordinateErrorNative": 0.0
+        },
+        {
+          "side": -1,
+          "tier": 1,
+          "exactLeafCoordinates": true,
+          "maximumCoordinateErrorNative": 0.0
+        },
+        {
+          "side": 1,
+          "tier": 0,
+          "exactLeafCoordinates": true,
+          "maximumCoordinateErrorNative": 0.0
+        },
+        {
+          "side": 1,
+          "tier": 1,
+          "exactLeafCoordinates": true,
+          "maximumCoordinateErrorNative": 0.0
+        }
+      ]
+    },
+    "actualNormalGeometry": "NOT RUN (requires actual final authored candidate)"
+  },
+  "currentAllowedChangedFunctions": [
+    "sculpted_hip_chart",
+    "hip_inlaid_ornaments",
+    "hip_flat_rim_band",
+    "hip_leaf_normals",
+    "lower_leaf_rims",
+    "lower_leaf_ornament",
+    "concept_hip_plate"
+  ],
+  "latestPairedWallComponentSmoke": {
+    "status": "PASS authored-chart component controls only",
+    "inputSha256": {
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json": "195b5234d04bf19b0d5b54a59b12c6ee3fcba6ce69b33210d3aa3054bc5af469",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "caee5bd060a06b89f90b923d8d316b67202d86bd9c66849fc45837ff79df2a1c",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_plate_chart.py": "409ee0115797238b1e8564552ba75d351ae97ec6e1c1edfcd309f76d6a1d940c",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/baseline_renderer_v17.py": "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/authored_chart_regression.py": "b38b4802004a4a8d15e622a0700303366035546db45eb7ab86691a235e042d87",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19_lower_chart.json": "1c025701188c73d7c374ec38d68e1771691fd84a1ed7a7a83e9486ec09297522",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/armor_t_pose.blend": "cb308bd9e50d7b2ffb5e3b2f1ea39903bd305d555cbe0f08eda2b99977775a80"
+    },
+    "componentOnly": true,
+    "actualAnalyticWall": {
+      "status": "PASS full analytic paired-wall contract",
+      "baselineScene": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/armor_t_pose.blend",
+      "baselineSceneSha256": "cb308bd9e50d7b2ffb5e3b2f1ea39903bd305d555cbe0f08eda2b99977775a80",
+      "constructorResults": [
+        {
+          "status": "PASS full analytic paired-wall contract",
+          "flags": {
+            "outerCoordinatesExact": true,
+            "analyticInnerStoredCoordinatesExact": true,
+            "closedTopologyExact": true,
+            "materialSlotsAndPolygonAssignmentsExact": true,
+            "uvLayersExact": true,
+            "closedEdgeIncidence2": true,
+            "allCoordinatesFinite": true,
+            "analyticNormalsFiniteAndUnit": true,
+            "fullVertexGroupsExact": true
+          },
+          "pairedVertices": 2793,
+          "nominalThicknessNative": 0.4,
+          "maximumOuterCoordinateErrorNative": 0.0,
+          "maximumStoredInnerCoordinateErrorNative": 0.0,
+          "maximumAnalyticVectorErrorNative": 4.774606503968804e-06,
+          "minimumPairedOffsetNative": 0.3999980925754304,
+          "maximumPairedOffsetNative": 0.40000225787104604,
+          "scope": "Every inner coordinate must exactly equal the correctly rounded float32 analytic offset; no loose vector/thickness tolerance. Old inner coordinates intentionally differ.",
+          "side": -1,
+          "seededFullDeformGroups": true
+        },
+        {
+          "status": "PASS full analytic paired-wall contract",
+          "flags": {
+            "outerCoordinatesExact": true,
+            "analyticInnerStoredCoordinatesExact": true,
+            "closedTopologyExact": true,
+            "materialSlotsAndPolygonAssignmentsExact": true,
+            "uvLayersExact": true,
+            "closedEdgeIncidence2": true,
+            "allCoordinatesFinite": true,
+            "analyticNormalsFiniteAndUnit": true,
+            "fullVertexGroupsExact": true
+          },
+          "pairedVertices": 2793,
+          "nominalThicknessNative": 0.4,
+          "maximumOuterCoordinateErrorNative": 0.0,
+          "maximumStoredInnerCoordinateErrorNative": 0.0,
+          "maximumAnalyticVectorErrorNative": 4.774606503968804e-06,
+          "minimumPairedOffsetNative": 0.3999980925754304,
+          "maximumPairedOffsetNative": 0.40000225787104604,
+          "scope": "Every inner coordinate must exactly equal the correctly rounded float32 analytic offset; no loose vector/thickness tolerance. Old inner coordinates intentionally differ.",
+          "side": 1,
+          "seededFullDeformGroups": true
+        }
+      ],
+      "negativeControls": [
+        {
+          "side": -1,
+          "name": "sameThicknessWrongDirection",
+          "status": "PASS negative rejected",
+          "flags": {
+            "outerCoordinatesExact": true,
+            "analyticInnerStoredCoordinatesExact": false,
+            "closedTopologyExact": true,
+            "materialSlotsAndPolygonAssignmentsExact": true,
+            "uvLayersExact": true,
+            "closedEdgeIncidence2": true,
+            "allCoordinatesFinite": true,
+            "analyticNormalsFiniteAndUnit": true,
+            "fullVertexGroupsExact": true
+          }
+        },
+        {
+          "side": -1,
+          "name": "halfThickness",
+          "status": "PASS negative rejected",
+          "flags": {
+            "outerCoordinatesExact": true,
+            "analyticInnerStoredCoordinatesExact": false,
+            "closedTopologyExact": true,
+            "materialSlotsAndPolygonAssignmentsExact": true,
+            "uvLayersExact": true,
+            "closedEdgeIncidence2": true,
+            "allCoordinatesFinite": true,
+            "analyticNormalsFiniteAndUnit": true,
+            "fullVertexGroupsExact": true
+          }
+        },
+        {
+          "side": -1,
+          "name": "movedOuter",
+          "status": "PASS negative rejected",
+          "flags": {
+            "outerCoordinatesExact": false,
+            "analyticInnerStoredCoordinatesExact": true,
+            "closedTopologyExact": true,
+            "materialSlotsAndPolygonAssignmentsExact": true,
+            "uvLayersExact": true,
+            "closedEdgeIncidence2": true,
+            "allCoordinatesFinite": true,
+            "analyticNormalsFiniteAndUnit": true,
+            "fullVertexGroupsExact": true
+          }
+        },
+        {
+          "side": 1,
+          "name": "sameThicknessWrongDirection",
+          "status": "PASS negative rejected",
+          "flags": {
+            "outerCoordinatesExact": true,
+            "analyticInnerStoredCoordinatesExact": false,
+            "closedTopologyExact": true,
+            "materialSlotsAndPolygonAssignmentsExact": true,
+            "uvLayersExact": true,
+            "closedEdgeIncidence2": true,
+            "allCoordinatesFinite": true,
+            "analyticNormalsFiniteAndUnit": true,
+            "fullVertexGroupsExact": true
+          }
+        },
+        {
+          "side": 1,
+          "name": "halfThickness",
+          "status": "PASS negative rejected",
+          "flags": {
+            "outerCoordinatesExact": true,
+            "analyticInnerStoredCoordinatesExact": false,
+            "closedTopologyExact": true,
+            "materialSlotsAndPolygonAssignmentsExact": true,
+            "uvLayersExact": true,
+            "closedEdgeIncidence2": true,
+            "allCoordinatesFinite": true,
+            "analyticNormalsFiniteAndUnit": true,
+            "fullVertexGroupsExact": true
+          }
+        },
+        {
+          "side": 1,
+          "name": "movedOuter",
+          "status": "PASS negative rejected",
+          "flags": {
+            "outerCoordinatesExact": false,
+            "analyticInnerStoredCoordinatesExact": true,
+            "closedTopologyExact": true,
+            "materialSlotsAndPolygonAssignmentsExact": true,
+            "uvLayersExact": true,
+            "closedEdgeIncidence2": true,
+            "allCoordinatesFinite": true,
+            "analyticNormalsFiniteAndUnit": true,
+            "fullVertexGroupsExact": true
+          }
+        }
+      ],
+      "savedScene": null,
+      "scope": "Outer coordinates, closed topology, materials, UVs and seeded groups retained; every new inner vertex is a full analytic normal offset. Actual saved T additionally matches the analytic wall and V17 lower bindings. Inner geometry is intentionally corrected, never claimed unchanged. Existing four-shell,1.1, contact and motion checks remain mandatory."
+    },
+    "actualSavedScene": "NOT RUN",
+    "note": "Historical component smoke of pinned195b/caee; later checker-only diagnostic changes do not turn it into final saved-scene proof."
+  },
+  "intentionalInnerWallChange": "The previous normal-only Solidify-geometry equality guard is obsolete for authored lower walls. The new guard preserves outer/topology/weights/materials and requires every inner analytic0.40 offset; no unchanged-old-inner claim.",
+  "currentSourceScopeSmoke": {
+    "status": "PASS bounded AST source scope",
+    "allowedChangedFunctions": [
+      "concept_hip_plate",
+      "hip_flat_rim_band",
+      "hip_inlaid_ornaments",
+      "hip_leaf_normals",
+      "lower_leaf_ornament",
+      "lower_leaf_rims",
+      "sculpted_hip_chart"
+    ],
+    "declaredNewFunctions": [
+      "hip_analytic_paired_wall",
+      "hip_physical_chart_parameters",
+      "hip_physical_inlaid_curve",
+      "hip_physical_rim_band"
+    ],
+    "flags": {
+      "exactProtectedModuleAst": true,
+      "oneNormalizedDefaultEach": true,
+      "declaredFunctionsExist": true,
+      "declaredChangedNodesAreFunctions": true,
+      "declaredFunctionsRetained": true,
+      "exactDeclaredNewNodes": true,
+      "addedNodesAreFunctions": true,
+      "newCacheGlobalsAreLiteralEmptyDicts": true
+    }
+  },
+  "currentCandidateBScopeSmoke": {
+    "status": "PASS explicit source/profile scope",
+    "profileSha256": "44b2dbf935a3143567a34066342674190aa69ccfe154a19f9bf6a8b78638c267",
+    "rendererSha256": "e61535b35acb285280259a13b21d0a359a5b70e1d9570537278f36637eec368c",
+    "source": {
+      "status": "PASS bounded AST source scope",
+      "flags": {
+        "exactProtectedModuleAst": true,
+        "oneNormalizedDefaultEach": true,
+        "declaredFunctionsExist": true,
+        "declaredChangedNodesAreFunctions": true,
+        "declaredFunctionsRetained": true,
+        "exactDeclaredNewNodes": true,
+        "addedNodesAreFunctions": true,
+        "newCacheGlobalsAreLiteralEmptyDicts": true
+      },
+      "allowedChangedFunctions": [
+        "concept_hip_plate",
+        "hip_flat_rim_band",
+        "hip_inlaid_ornaments",
+        "hip_leaf_normals",
+        "lower_leaf_ornament",
+        "lower_leaf_rims",
+        "sculpted_hip_chart"
+      ],
+      "declaredNewFunctions": [
+        "hip_analytic_paired_wall",
+        "hip_physical_chart_parameters",
+        "hip_physical_inlaid_curve",
+        "hip_physical_rim_band",
+        "hip_physical_surface_sample"
+      ],
+      "declaredNewCacheGlobals": [
+        "HIP_PHYSICAL_CHART_CACHE",
+        "HIP_PHYSICAL_SURFACE_CACHE"
+      ],
+      "actualNewNamedNodes": [
+        "HIP_PHYSICAL_CHART_CACHE",
+        "HIP_PHYSICAL_SURFACE_CACHE",
+        "hip_analytic_paired_wall",
+        "hip_physical_chart_parameters",
+        "hip_physical_inlaid_curve",
+        "hip_physical_rim_band",
+        "hip_physical_surface_sample"
+      ],
+      "changes": [
+        {
+          "function": "hip_leaf_normals",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "3726f1ee727ff235d023f8c2f1bd05013a9e16df914db99aeb71e373dd9817ee",
+          "afterAstSha256": "60ffe2e423c372a04e528122eda8bfa17623778be7a877a8dea87512dec21624"
+        },
+        {
+          "function": "hip_flat_rim_band",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "ebb5d6c2430dbab57bc198ab65a396088a3a2984f82a926fcb6b90db688b64b1",
+          "afterAstSha256": "461706aa1be56fedd90a59fae14ad92a294bbd0551102f7c1f130c4502c02035"
+        },
+        {
+          "function": "hip_inlaid_ornaments",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "24549366f5d8c8d0daf7a5517392431ad3b160e9c77fe5bcb5e2602d4c238405",
+          "afterAstSha256": "299941fee0c46df384850050c20235bd7adfe0734270646ae81a1846b3eb9d3d"
+        },
+        {
+          "function": "lower_leaf_rims",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "bdf711aa60fbe0b0a84aaa3f66b132c46b0d12315eac2e1d09e6c5273378c1ff",
+          "afterAstSha256": "9fe6789287d5ed729912d73465787cf3d1e52adf68b28102ba2bdc2da54e6f56"
+        },
+        {
+          "function": "lower_leaf_ornament",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "b1ec8306e0b29918454361cce369c5272352110a0041143d9699c1f46c937d09",
+          "afterAstSha256": "82838235787fcca0590a04e0e1992d9a3e39912d8eeff1265940b43651f4037b"
+        },
+        {
+          "function": "sculpted_hip_chart",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "2cb439d3435e67f8f9cac396123e454a7356a55d00160a9f6b4ba949eb14d852",
+          "afterAstSha256": "e01c99447c1de681ac2c1ebd03f57f04ddca9c6167e035645adcab9add427559"
+        },
+        {
+          "function": "concept_hip_plate",
+          "present": true,
+          "changed": true,
+          "beforeAstSha256": "321c57b65fbaf923dc8e806b920f7667f356275e78dd1e8a41349baf0905e667",
+          "afterAstSha256": "cbbdc0bcea6e55372d4ec39031d155b909de6666e9ebcba703ac2032689fb181"
+        }
+      ]
+    },
+    "immutableInputs": {
+      "bodyJson": true,
+      "bodyJsonSha256": true,
+      "materials": true,
+      "fitChecks": true,
+      "constructionChecks": true,
+      "allNonSkirtGeometryConfig": true,
+      "upperLeafConfig": true,
+      "upperInlayCurveConfig": true,
+      "upperRolledRimLift": true,
+      "gridRowsColumns": true,
+      "wallThicknessAndShellPolicy": true,
+      "upperCommonFairSurfaceAndCurl": true,
+      "tabardOtherWidthEntries": true,
+      "tabardOtherConstructionSettings": true,
+      "declaredClothModeMatches": true,
+      "ownedChartPresent": true
+    },
+    "projectionGuard": "PREPARED, NOT RUN awaiting source freeze"
+  },
+  "currentCandidateGScopeAndCounts": {
+    "status": "PASS pure AST/config/count controls only; no Blender geometry acceptance",
+    "scopeStatus": "PASS explicit source/profile scope",
+    "profileSha256": "1e0a78c68750513a5ef8cb6c292323d777d17f296040da264cf07a28e57a005b",
+    "rendererSha256": "4743db03942e501e8b7da9c09efc629a83cc93c1423163e9a1f30628b873159d",
+    "resolvedPlateGridShapes": {
+      "baselineV17": {
+        "0": [
+          57,
+          49
+        ],
+        "1": [
+          57,
+          49
+        ]
+      },
+      "candidate": {
+        "0": [
+          57,
+          49
+        ],
+        "1": [
+          101,
+          81
+        ]
+      }
+    },
+    "upperOuterPanelOtherSettingsFrozen": true,
+    "actual2dChart": {
+      "sourceCutDigest": "7c465b605dc26e2c1ff6fd6d319f02f041df5c83e6a49db1a49db3098612e101",
+      "maximumBoundaryError": 0.0,
+      "minimumSignedDoubleTriangleArea": 2.0170098496561837e-06,
+      "maximumSignedDoubleTriangleArea": 0.04307043954454601,
+      "positiveTriangles": 16000,
+      "scope": "Pinned finite 2D cut chart, fixed boundary and positive existing grid triangles; not 3D shell/contact/art/native acceptance"
+    },
+    "legacyFixtures": [
+      {
+        "file": "tools/body_assets/dark_seducer_frame_fit_v11.json",
+        "sha256": "af899670e110159a48cb643956b662af2fdeecf6e9039e445ffc227df552cccf",
+        "tierGrids": [
+          [
+            57,
+            49
+          ],
+          [
+            57,
+            49
+          ]
+        ]
+      },
+      {
+        "file": "docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter_profile.json",
+        "sha256": "9a341db922fabbe88d98f7b72fb6eb545490488a401f9ced03f82b193bbc2518",
+        "tierGrids": [
+          [
+            57,
+            49
+          ],
+          [
+            57,
+            49
+          ]
+        ]
+      },
+      {
+        "file": "docs/assets/dark_seducer/frame_fit_v14/reproduce_checks/rejected_vertex_only_nesting_profile.json",
+        "sha256": "478f67270ed55c49052a05f1478519f42fabbceedfb70a30be84c6d2ce9f881d",
+        "tierGrids": [
+          [
+            57,
+            49
+          ],
+          [
+            57,
+            49
+          ]
+        ]
+      }
+    ],
+    "expectedPairedCountsByTier": {
+      "0": 2793,
+      "1": 8181
+    },
+    "expectedClosedVerticesByTier": {
+      "0": 5586,
+      "1": 16362
+    }
+  }
+}

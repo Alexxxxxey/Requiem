@@ -1,0 +1,142 @@
+{
+  "group": "regression",
+  "status": "PASS execution",
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json": "59c33e2cba4bd747609de38470b2cdc4eaa256525c3075573be1c56df9e8147b",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "cdde96a1d2ffc92f13c64747dbb515ade9010599168fad26e47e112c71cf54e5",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430"
+  },
+  "checks": [
+    {
+      "name": "source",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/reproduce_checks/test_source_cloth_weights.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/source_binding_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 11.79,
+      "error": null
+    },
+    {
+      "name": "waist",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/reproduce_checks/test_waist_probe.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/waist_probe_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 7.08,
+      "error": null
+    },
+    {
+      "name": "strict_ray",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_strict_rays.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/strict_ray_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 6.15,
+      "error": null
+    },
+    {
+      "name": "hem",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_hem_scope.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/hem_scope_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 4.96,
+      "error": null
+    },
+    {
+      "name": "shell",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_shell_offsets.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--rejected-scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter.blend",
+        "--rejected-profile",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter_profile.json",
+        "--maximum-offset-factor",
+        "1.1",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/shell_offset_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 7.18,
+      "error": null
+    },
+    {
+      "name": "plate_finish",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_plate_finishes.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/plate_finish_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.67,
+      "error": null
+    },
+    {
+      "name": "panel_lap",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_panel_laps.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/panel_lap_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 10.45,
+      "error": null
+    },
+    {
+      "name": "nesting",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_plate_nesting.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/plate_nesting_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 4.18,
+      "error": null
+    }
+  ],
+  "requiredSourceClothMaps": {
+    "status": "PASS full source cloth weights and actual negative controls",
+    "receipt": "source_binding_regression.json",
+    "scope": "Existing actual full SOURCE cloth weights/maps and negative controls remain required after authorized coordinate refit; coordinate exclusion does not waive them."
+  }
+}

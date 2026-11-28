@@ -1,0 +1,119 @@
+{
+  "status": "PASS material graph regression and negative controls",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/armor_a_pose.blend": "e58cc6eecc707179779baf457450b66d0686cbd60ba9a8142e555d002bf0e5e5",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json": "3cd7d3acc0d7c3a2fa3d987d93c4db22ae57a3f13e6871f0ea2ea1fab3de83f8",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_a_pose.blend": "893fe9911b506a534258dd7405726696543fa8d60870d58b65bd02593765969e",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json": "59c33e2cba4bd747609de38470b2cdc4eaa256525c3075573be1c56df9e8147b"
+  },
+  "checkerSha256": "d52ec9802c4f32ddffb42e936051054d06c5bbf0568aac224429ccc84c0215ba",
+  "legacyGraphEquality": {
+    "Metal": true,
+    "Edge": true,
+    "Leather": true,
+    "Skirt cloth": true,
+    "Cloth facing": true,
+    "Hip steel": true,
+    "Hip inlay silver": true,
+    "Belt leather": true,
+    "Belt silver": true
+  },
+  "retainedCandidateGraphEquality": {
+    "Metal": true,
+    "Edge": true,
+    "Leather": true,
+    "Skirt cloth": true,
+    "Cloth facing": true,
+    "Hip steel": true,
+    "Hip inlay silver": true,
+    "Belt leather": true,
+    "Belt silver": true
+  },
+  "activeModels": {
+    "Metal": "brushed_metal_v1",
+    "Edge": "brushed_metal_v1",
+    "Leather": "pebbled_leather_v1",
+    "Skirt cloth": "woven_textile_v1",
+    "Cloth facing": "woven_textile_v1",
+    "Hip steel": "brushed_metal_v1",
+    "Hip inlay silver": "brushed_metal_v1",
+    "Belt leather": "pebbled_leather_v1",
+    "Belt silver": "brushed_metal_v1"
+  },
+  "negativeControls": [
+    {
+      "case": "disconnected base pigment",
+      "material": "Leather",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Leather.001', 'Base Color', 'Missing active shader link')"
+    },
+    {
+      "case": "wrong pigment anchor",
+      "material": "Leather",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "disconnected roughness",
+      "material": "Metal",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Metal.001', 'Roughness', 'Missing active shader link')"
+    },
+    {
+      "case": "wrong brushing stretch",
+      "material": "Metal",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "oversized normal relief",
+      "material": "Metal",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "wrong pore model",
+      "material": "Leather",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "disconnected textile chart",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Skirt cloth.001', 'Vector', 'Missing active shader link')"
+    },
+    {
+      "case": "wrong textile chart",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "wrong physical yarn pitch",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "wrong fibre sheen",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "disconnected interlaced yarn relief",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Skirt cloth.001', 'Value', 'Missing active shader link')"
+    }
+  ],
+  "declaredReferenceModelsAbsentFromScene": [
+    "Cloth seam"
+  ],
+  "declaredModelsAbsentFromScene": [
+    "Cloth seam"
+  ],
+  "inputFilesUnchanged": true,
+  "scope": "Actual serialized source shader graph versus fresh legacy factory, active candidate link/value checks and 11 rejected graph mutations. Unused declared materials absent from the saved scene are recorded separately, not claimed as tested actual graphs. Visual contrast is separately inspected in paired real renders; native materials remain UNTESTED."
+}

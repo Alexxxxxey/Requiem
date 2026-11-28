@@ -1,0 +1,31 @@
+{
+  "workingDirectory": "/Users/aleksey/Code/Requiem/Requiem",
+  "argv": [
+    "blender",
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "tools/blender_dark_seducer_blockout.py",
+    "--",
+    "--body-json",
+    "docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json",
+    "--output",
+    "docs/assets/dark_seducer/frame_fit_v18",
+    "--armor-study",
+    "--armor-profile",
+    "tools/body_assets/dark_seducer_frame_fit_v18.json",
+    "--form-poses",
+    "t,a,cast,stride,sit",
+    "--form-passes",
+    "views,poses,details",
+    "--form-view-filter",
+    "armor_a_front,armor_a_profile_right,armor_a_back,armor_a_oblique_right,armor_pose_cast_front,armor_pose_cast_profile_right,armor_pose_cast_oblique_right,armor_pose_cast_back,armor_pose_stride_front,armor_pose_stride_profile_right,armor_pose_stride_oblique_right,armor_pose_stride_back,armor_pose_sit_front,armor_pose_sit_profile_right,armor_pose_sit_oblique_right,armor_pose_sit_back,detail_armor_skirt_front,detail_armor_skirt_profile,detail_armor_skirt_back,detail_armor_hip_plate,detail_armor_upper_lip,detail_armor_plate_rear_tip,detail_armor_plate_underlap,detail_armor_above_front,detail_armor_waist"
+  ],
+  "executedBlender": "/Applications/Blender.app/Contents/MacOS/Blender",
+  "rendererSha256": "ec654ec838b358772221d41108ed7d043b13275b8371627ea83cae924fd8eef5",
+  "profileSha256": "ad36a67b23e90a99e7b02213b80535b4f5ef650d17d9fc730e3d0bc5bc1ef425",
+  "scope": "Exact arguments for saved ad36 V18 trial. Renderer later restored default V17 only; explicit profile reproduces the trial. No completed QA claim.",
+  "status": "EXECUTED authoring build; artistic mismatch and canonical construction FAIL; not selected"
+}

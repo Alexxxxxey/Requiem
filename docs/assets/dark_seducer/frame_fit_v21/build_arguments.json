@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETED exit 0",
+  "cwd": "/Users/aleksey/Code/Requiem/Requiem",
+  "argv": [
+    "/Applications/Blender.app/Contents/MacOS/Blender",
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "tools/blender_dark_seducer_blockout.py",
+    "--",
+    "--body-json",
+    "docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json",
+    "--armor-study",
+    "--armor-profile",
+    "tools/body_assets/dark_seducer_frame_fit_v21.json",
+    "--output",
+    "docs/assets/dark_seducer/frame_fit_v21",
+    "--form-poses",
+    "t,a,cast,stride,sit",
+    "--form-passes",
+    "views,poses,details",
+    "--form-view-filter",
+    "armor_t_front,armor_a_front,armor_a_profile_right,armor_a_back,armor_a_oblique_right,armor_pose_cast_front,armor_pose_cast_profile_right,detail_armor_chest,detail_armor_open_back,detail_armor_shoulder,detail_cuirass_profile,detail_cuirass_rear_oblique,detail_cuirass_collar,detail_cuirass_lower_edge"
+  ],
+  "inputSha256": {
+    "tools/body_assets/dark_seducer_frame_fit_v21.json": "896219fa7dffe9135554ce42cea81eadcaf4ba948ffca13a668a280a7d4dc0ae",
+    "tools/blender_dark_seducer_blockout.py": "9f06cf53dab3769cc02efc983e512bf6a1b306e5b5bfb164a026efb5641df764",
+    "docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd"
+  },
+  "productionOutputsWritten": false,
+  "nativeOpenMW": "UNTESTED",
+  "baseline": "frame_fit_v20",
+  "focusedComparison": "review",
+  "externalFilesModified": false,
+  "completedBuildLog": "/private/tmp/requiem_cuirass_v21_final_build.log",
+  "finalCollar": "Clean ruled loft between actual shared front attachment and fitted top neck ring"
+}

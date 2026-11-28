@@ -1,0 +1,330 @@
+{
+  "status": "PASS explicit source/profile scope",
+  "baselineProfile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+  "baselineProfileSha256": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+  "baselineRenderer": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/baseline_renderer_v17.py",
+  "baselineRendererSha256": "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+  "profile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v20.json",
+  "profileSha256": "2c0fd6609ad4bdf6ec0ff852873e1cac9046404a7dacd23024ae98d8c7790de6",
+  "renderer": "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py",
+  "rendererSha256": "90944aab520ac4c45214a2f61a104cf88edd214a14f1e2ac48a8ed62b35262b8",
+  "clothScope": "refit",
+  "relativeTierNormalOffsetsAuthorized": true,
+  "suspensionProgressAuthorized": false,
+  "ownedSourceSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_plate_chart.py": "f885d4e9736fdcec1370f2a50d4b3fa2db347ab3f12ba97d7e3e245fd611f036",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/bake_dark_seducer_plate_chart.py": "42bd28c11080401eb504e876b87cd4629edaeeb112ec78a1b648599dc1ae0166"
+  },
+  "authoredChartSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v20_lower_chart.json": "63763c8cae6ee09f67518b2f42b1ae0457829a873dedd55d6a030b8d9d4ea03a"
+  },
+  "allowedProfilePrefixes": [
+    "geometry.skirt.sculptedPlates.tiers.1.leftBoundary",
+    "geometry.skirt.sculptedPlates.tiers.1.rightBoundary",
+    "geometry.skirt.sculptedPlates.tiers.1.authoredChart",
+    "geometry.skirt.sculptedPlates.tiers.1.rows",
+    "geometry.skirt.sculptedPlates.tiers.1.columns",
+    "geometry.skirt.sculptedPlates.rimLiftNativeByTier",
+    "geometry.skirt.sculptedPlates.rimBand.physicalLiftNative",
+    "geometry.skirt.sculptedPlates.smoothRestNesting.tiers.1.trimHiddenRoot",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1",
+    "geometry.skirt.garmentConstruction.outerPanels.liftNative",
+    "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.2",
+    "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.3",
+    "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.4",
+    "geometry.skirt.sculptedPlates.fairBodySurface.tierNormalOffsetsNative.1"
+  ],
+  "changedProfilePaths": [
+    "geometry.skirt.garmentConstruction.outerPanels.liftNative",
+    "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.2",
+    "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.3",
+    "geometry.skirt.garmentConstruction.tailoredTabardSurface.halfWidthsNative.4",
+    "geometry.skirt.sculptedPlates.fairBodySurface.tierNormalOffsetsNative.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.controls",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.coordinateSpace",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.halfWidthNative",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.name",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.0.tipWidthFraction",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.controls",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.coordinateSpace",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.halfWidthNative",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.name",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.1.tipWidthFraction",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.controls",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.coordinateSpace",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.halfWidthNative",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.name",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.2.tipWidthFraction",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.controls",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.coordinateSpace",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.halfWidthNative",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.name",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.3.tipWidthFraction",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.controls",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.coordinateSpace",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.halfWidthNative",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.name",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.taperPower",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.4.tipWidthFraction",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.0.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.0.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.1.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.1.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.2.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.2.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.3.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.3.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.4.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.4.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.5.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.5.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.6.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.controls.6.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.coordinateSpace",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.crossProfile",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.halfWidthNative",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.layers",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.name",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.taperPower",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.5.tipWidthFraction",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.0.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.0.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.1.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.1.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.2.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.2.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.3.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.3.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.4.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.4.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.5.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.5.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.6.0",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.6.1",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.coordinateSpace",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.crossProfile",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.halfWidthNative",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.layers",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.name",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.taperPower",
+    "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.tipWidthFraction",
+    "geometry.skirt.sculptedPlates.rimBand.physicalLiftNative",
+    "geometry.skirt.sculptedPlates.rimLiftNativeByTier",
+    "geometry.skirt.sculptedPlates.tiers.1.authoredChart",
+    "geometry.skirt.sculptedPlates.tiers.1.columns",
+    "geometry.skirt.sculptedPlates.tiers.1.leftBoundary",
+    "geometry.skirt.sculptedPlates.tiers.1.rightBoundary",
+    "geometry.skirt.sculptedPlates.tiers.1.rows",
+    "id",
+    "revision",
+    "status"
+  ],
+  "unexpectedChangedProfilePaths": [],
+  "immutableInputs": {
+    "bodyJson": true,
+    "bodyJsonSha256": true,
+    "materials": true,
+    "fitChecks": true,
+    "constructionChecks": true,
+    "allNonSkirtGeometryConfig": true,
+    "upperLeafConfig": true,
+    "upperInlayCurveConfig": true,
+    "upperRolledRimLift": true,
+    "upperLegacyFlatRimLiftAndCrown": true,
+    "globalGridRowsColumns": true,
+    "wallThicknessAndShellPolicy": true,
+    "upperCommonFairSurfaceAndCurl": true,
+    "tabardOtherWidthEntries": true,
+    "tabardOtherConstructionSettings": true,
+    "outerPanelConstructionExceptDeclaredLift": true,
+    "declaredClothModeMatches": true,
+    "upperResolvedGridExact": true,
+    "ownedChartPresent": true
+  },
+  "source": {
+    "status": "PASS bounded AST source scope",
+    "flags": {
+      "exactProtectedModuleAst": true,
+      "oneNormalizedDefaultEach": true,
+      "declaredFunctionsExist": true,
+      "declaredChangedNodesAreFunctions": true,
+      "declaredFunctionsRetained": true,
+      "exactDeclaredNewNodes": true,
+      "addedNodesAreFunctions": true,
+      "newCacheGlobalsAreLiteralEmptyDicts": true
+    },
+    "allowedChangedFunctions": [
+      "concept_hip_leaf_rows",
+      "concept_hip_plate",
+      "hip_fair_body_rows",
+      "hip_flat_rim_band",
+      "hip_inlaid_ornaments",
+      "hip_leaf_normals",
+      "lower_leaf_ornament",
+      "lower_leaf_rims",
+      "sculpted_hip_chart"
+    ],
+    "declaredNewFunctions": [
+      "hip_analytic_paired_wall",
+      "hip_physical_chart_parameters",
+      "hip_physical_inlaid_curve",
+      "hip_physical_rim_band",
+      "hip_physical_surface_sample"
+    ],
+    "declaredNewCacheGlobals": [
+      "HIP_PHYSICAL_CHART_CACHE",
+      "HIP_PHYSICAL_SURFACE_CACHE"
+    ],
+    "actualNewNamedNodes": [
+      "HIP_PHYSICAL_CHART_CACHE",
+      "HIP_PHYSICAL_SURFACE_CACHE",
+      "hip_analytic_paired_wall",
+      "hip_physical_chart_parameters",
+      "hip_physical_inlaid_curve",
+      "hip_physical_rim_band",
+      "hip_physical_surface_sample"
+    ],
+    "changes": [
+      {
+        "function": "hip_leaf_normals",
+        "present": true,
+        "changed": true,
+        "beforeAstSha256": "6c4404d010f54ad8738e625ca44c865318c1eefbb8ae39567bbc7cf987b35978",
+        "afterAstSha256": "9395b2dfb25094f84dd07f5bf3cc3e3510bb8705c1778898f97555a7b00f6eab"
+      },
+      {
+        "function": "hip_flat_rim_band",
+        "present": true,
+        "changed": true,
+        "beforeAstSha256": "a7be3197bd1ed74cd5b020675dffc6ea35a8fee0d98a0ebbd70d0f5307b1bbb6",
+        "afterAstSha256": "a8d42d7a9532b1a08c455e18c43f51ae08854f17d2d0255509cde643a56ceadb"
+      },
+      {
+        "function": "hip_inlaid_ornaments",
+        "present": true,
+        "changed": true,
+        "beforeAstSha256": "916f9b525e1b6b3218ff3eeb86d37697f4c42d0137e32c0a1eceac2b3868d071",
+        "afterAstSha256": "654219b9db606af7746f778b8956b15d58002ed46e6d610ec03af30e97415931"
+      },
+      {
+        "function": "lower_leaf_rims",
+        "present": true,
+        "changed": true,
+        "beforeAstSha256": "90f3d227e2005a1e0e6fcad86f558b345165fbc9c3e196d9add06e466ef439c5",
+        "afterAstSha256": "38663996885e3251bd20678cf24a3001fd6ba327ad4171a3eec0bcdf3c6df9a4"
+      },
+      {
+        "function": "lower_leaf_ornament",
+        "present": true,
+        "changed": true,
+        "beforeAstSha256": "548215b72ffda2470b242ae0ec39b613695f53a768d5a127342416d96100f342",
+        "afterAstSha256": "aeae06ae0a8ae28ec26749ec075d2f5e1e7d579147fc6c52d6268f1dee550ec5"
+      },
+      {
+        "function": "sculpted_hip_chart",
+        "present": true,
+        "changed": true,
+        "beforeAstSha256": "ddba826afa1d7fabe6c45e32359f60a8ea9dcb69a7bda893d0bb53247aeea157",
+        "afterAstSha256": "1556fc474b787b7abae99132d8668222b46cbc800dc1aa952938de4625989639"
+      },
+      {
+        "function": "hip_fair_body_rows",
+        "present": true,
+        "changed": true,
+        "beforeAstSha256": "1c648827407142fa3bf2481f7cba397e0ff1a69dd61ab33958a1df68e0fb4b29",
+        "afterAstSha256": "4d10dbe9257b576274892f629df7259441d636400ce1a74ae48f3cf3e4948951"
+      },
+      {
+        "function": "concept_hip_leaf_rows",
+        "present": true,
+        "changed": true,
+        "beforeAstSha256": "86e007680f181f9af17000184369d3fde007b8feedcb180d736587e4bb961d88",
+        "afterAstSha256": "e3fee7def5f3f8ce2bb54061a80e8655b1a40000b4c833204959d2b82f90cedc"
+      },
+      {
+        "function": "concept_hip_plate",
+        "present": true,
+        "changed": true,
+        "beforeAstSha256": "b8c60440c9b3fc965bb8926f897e16689c765ad3737014c5635719087665ea3e",
+        "afterAstSha256": "4350607244223846bba1643cde5986c8a73e2a112f4289eccf88ddf72253b1ad"
+      }
+    ]
+  },
+  "resolvedPlateGridShapes": {
+    "baselineV17": {
+      "0": [
+        57,
+        49
+      ],
+      "1": [
+        57,
+        49
+      ]
+    },
+    "candidate": {
+      "0": [
+        57,
+        49
+      ],
+      "1": [
+        101,
+        81
+      ]
+    }
+  },
+  "scope": "Explicit changed-function review plus immutable config, not byte-identical-algorithm or behavior proof. Actual saved BODY/Belt/head/rig/other armor/upper plate and SOURCE/shell/contact guards remain mandatory.",
+  "candidateRevision": 20,
+  "priorRevisionScope": {
+    "status": "PASS narrow prior-revision delta",
+    "priorRevision": 19,
+    "candidateRevision": 20,
+    "priorProfile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json",
+    "priorProfileSha256": "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+    "priorRendererSha256": "a9fb1e1651310fec228301cf73c72807ef7db79d1a409115dd8fb202d23dc171",
+    "rendererAfterDefaultNormalizationSha256": "a9fb1e1651310fec228301cf73c72807ef7db79d1a409115dd8fb202d23dc171",
+    "flags": {
+      "onlyDeclaredLowerProfileChanges": true,
+      "onePriorDefaultAfterNormalization": true,
+      "rendererExactPriorExceptDefault": true
+    },
+    "allowedProfilePrefixes": [
+      "geometry.skirt.sculptedPlates.tiers.1.leftBoundary",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary",
+      "geometry.skirt.sculptedPlates.tiers.1.authoredChart",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1"
+    ],
+    "changedProfilePaths": [
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.0.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.1.0",
+      "geometry.skirt.sculptedPlates.inlayOrnament.curvesByTier.1.6.controls.1.1",
+      "geometry.skirt.sculptedPlates.tiers.1.authoredChart.file",
+      "geometry.skirt.sculptedPlates.tiers.1.authoredChart.sha256",
+      "geometry.skirt.sculptedPlates.tiers.1.leftBoundary.1.0",
+      "geometry.skirt.sculptedPlates.tiers.1.leftBoundary.1.1",
+      "geometry.skirt.sculptedPlates.tiers.1.leftBoundary.2.0",
+      "geometry.skirt.sculptedPlates.tiers.1.leftBoundary.2.1",
+      "geometry.skirt.sculptedPlates.tiers.1.leftBoundary.4.0",
+      "geometry.skirt.sculptedPlates.tiers.1.leftBoundary.4.1",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.4.0",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.4.1",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.5.0",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.5.1",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.6.0",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.7.0",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.7.1",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.8.0",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.10.0",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.11.0",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.12.0",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.12.1",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.13.0",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.13.1",
+      "geometry.skirt.sculptedPlates.tiers.1.rightBoundary.14.0",
+      "id",
+      "revision",
+      "status"
+    ],
+    "unexpectedChangedProfilePaths": [],
+    "scope": "Additional exact previous-revision profile and runtime witness. Only declared lower boundary/chart/inlay and existing review metadata may change; numeric/body/upper baseline remains V17."
+  }
+}

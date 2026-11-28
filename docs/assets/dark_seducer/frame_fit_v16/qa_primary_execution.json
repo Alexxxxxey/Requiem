@@ -1,0 +1,113 @@
+{
+  "group": "primary",
+  "status": "PASS execution",
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json": "59c33e2cba4bd747609de38470b2cdc4eaa256525c3075573be1c56df9e8147b",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "cdde96a1d2ffc92f13c64747dbb515ade9010599168fad26e47e112c71cf54e5",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430"
+  },
+  "checks": [
+    {
+      "name": "scene",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/verify_requiem_body_scene.py",
+      "arguments": [
+        "--armor-study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16",
+        "--armor-profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 113.34,
+      "error": null
+    },
+    {
+      "name": "frozen",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_boot_revision.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--change-scope",
+        "fit",
+        "--before-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 187.89,
+      "error": null
+    },
+    {
+      "name": "material",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_material_graph.py",
+      "arguments": [
+        "--reference-scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/armor_a_pose.blend",
+        "--reference-profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_a_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/material_graph_review.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.21,
+      "error": null
+    },
+    {
+      "name": "rest",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_fit.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 11.06,
+      "error": null
+    },
+    {
+      "name": "selected_pose",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_fit.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--pose-only"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 5.08,
+      "error": null
+    },
+    {
+      "name": "thickness",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/reproduce_checks/check_actual_plate_thickness.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/plate_thickness_review.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.38,
+      "error": null
+    }
+  ],
+  "requiredFrozenFitGates": {
+    "status": "PASS",
+    "exactCoordinatesByPose": {
+      "t": true,
+      "a": true,
+      "cast": true,
+      "stride": true,
+      "sit": true
+    },
+    "scope": "Only Hip/Skirt forms are excluded by declared V16 fit scope. BODY/head/rig/Belt/other armor must remain exact; cloth SOURCE maps are independently required in the existing source-binding suite."
+  }
+}

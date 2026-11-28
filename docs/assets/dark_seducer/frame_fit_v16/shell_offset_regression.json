@@ -1,0 +1,920 @@
+{
+  "status": "PASS actual full-shell boundary and corner controls",
+  "checkerSha256": "77aecef02ad37982c6e691c9f5297b82caa502b1cc920966a1b1bf9350c0432d",
+  "constructionCheckerSha256": "6cf15edfac1808ccdd40cf321714f32fde2dd756785a8cd98e4ca934758ef784",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16/armor_t_pose.blend": "5e8bb973a4c12d7792af7e09eb90ab4cd9d8b58611c5586af318769ef89667e0",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v16.json": "59c33e2cba4bd747609de38470b2cdc4eaa256525c3075573be1c56df9e8147b",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter.blend": "a834609cb013c5fd5d6ddf7a7394b301488625eec1dabb39f1cf6179adab8b43",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter_profile.json": "9a341db922fabbe88d98f7b72fb6eb545490488a401f9ced03f82b193bbc2518",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v11/armor_t_pose.blend": "ab55ac2676ca5c22de2989f119f0005f2b8ab79746a9ed67c196f631dca89599",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v11.json": "af899670e110159a48cb643956b662af2fdeecf6e9039e445ffc227df552cccf"
+  },
+  "maximumOffsetFactorApplied": 1.1,
+  "positiveRepairedActual": {
+    "status": "PASS actual full plate shell offsets",
+    "plates": [
+      {
+        "object": "Hip -1 / curved leaf 0",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.4,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.44000000000000006,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.39999662096653005,
+        "medianOffsetNative": 0.39999997662267717,
+        "maximumOffsetNative": 0.4000030804219137,
+        "maximumBoundaryOffsetNative": 0.4000030804219137,
+        "maximumInteriorOffsetNative": 0.40000298383413085,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 930,
+          "innerVertex": 3723,
+          "boundaryVertex": true,
+          "frontPointNative": [
+            -9.627708792686462,
+            -3.1512323021888733,
+            83.30406188964844
+          ],
+          "innerPointNative": [
+            -9.400875568389893,
+            -2.9702913761138916,
+            83.02872657775879
+          ],
+          "offsetNative": 0.4000030804219137
+        }
+      },
+      {
+        "object": "Hip -1 / curved leaf 1",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.4,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.44000000000000006,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.3999975755697737,
+        "medianOffsetNative": 0.4000000030282223,
+        "maximumOffsetNative": 0.40000229389186753,
+        "maximumBoundaryOffsetNative": 0.40000159501735794,
+        "maximumInteriorOffsetNative": 0.40000229389186753,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 1271,
+          "innerVertex": 4064,
+          "boundaryVertex": false,
+          "frontPointNative": [
+            -11.558345556259155,
+            -1.2274844199419022,
+            81.00693702697754
+          ],
+          "innerPointNative": [
+            -11.199519634246826,
+            -1.1621598899364471,
+            80.84268569946289
+          ],
+          "offsetNative": 0.40000229389186753
+        }
+      },
+      {
+        "object": "Hip 1 / curved leaf 0",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.4,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.44000000000000006,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.3999967307150975,
+        "medianOffsetNative": 0.3999999767878784,
+        "maximumOffsetNative": 0.4000032670532532,
+        "maximumBoundaryOffsetNative": 0.4000026405467033,
+        "maximumInteriorOffsetNative": 0.4000032670532532,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 1124,
+          "innerVertex": 3917,
+          "boundaryVertex": false,
+          "frontPointNative": [
+            9.491743445396423,
+            -4.03227299451828,
+            82.82257080078125
+          ],
+          "innerPointNative": [
+            9.28629219532013,
+            -3.8352027535438538,
+            82.54158020019531
+          ],
+          "offsetNative": 0.4000032670532532
+        }
+      },
+      {
+        "object": "Hip 1 / curved leaf 1",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.4,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.44000000000000006,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.3999979494835169,
+        "medianOffsetNative": 0.4000000049022787,
+        "maximumOffsetNative": 0.400002231941657,
+        "maximumBoundaryOffsetNative": 0.40000145702052087,
+        "maximumInteriorOffsetNative": 0.400002231941657,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 1314,
+          "innerVertex": 4107,
+          "boundaryVertex": false,
+          "frontPointNative": [
+            12.002428770065308,
+            -0.3401622548699379,
+            80.2061939239502
+          ],
+          "innerPointNative": [
+            11.632435321807861,
+            -0.3157868981361389,
+            80.05615234375
+          ],
+          "offsetNative": 0.400002231941657
+        }
+      }
+    ],
+    "maximumOffsetFactor": 1.1,
+    "scope": "Every actual evaluated front/inner core pair, including all boundary corners, with verified source-boundary wall correspondence. This bounds Solidify miter extension missed by interior face probes; not uniform signed thickness, full contact, native or art acceptance."
+  },
+  "positiveHistoricalV11": {
+    "status": "PASS actual full plate shell offsets",
+    "plates": [
+      {
+        "object": "Hip -1 / curved leaf 0",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.16,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.17600000000000002,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.15999604162744643,
+        "medianOffsetNative": 0.16009590052759515,
+        "maximumOffsetNative": 0.1634497394715315,
+        "maximumBoundaryOffsetNative": 0.1634497394715315,
+        "maximumInteriorOffsetNative": 0.16245313445630485,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 196,
+          "innerVertex": 2989,
+          "boundaryVertex": true,
+          "frontPointNative": [
+            -7.191070914268494,
+            9.010316729545593,
+            84.40059661865234
+          ],
+          "innerPointNative": [
+            -7.160267233848572,
+            8.899387121200562,
+            84.28457260131836
+          ],
+          "offsetNative": 0.1634497394715315
+        }
+      },
+      {
+        "object": "Hip -1 / curved leaf 1",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.16,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.17600000000000002,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.15999877468442433,
+        "medianOffsetNative": 0.16010460477332517,
+        "maximumOffsetNative": 0.16126622010232558,
+        "maximumBoundaryOffsetNative": 0.16058721491805675,
+        "maximumInteriorOffsetNative": 0.16126622010232558,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 1005,
+          "innerVertex": 3798,
+          "boundaryVertex": false,
+          "frontPointNative": [
+            -10.968190431594849,
+            6.673383116722107,
+            78.58430862426758
+          ],
+          "innerPointNative": [
+            -10.851413011550903,
+            6.565622687339783,
+            78.5567855834961
+          ],
+          "offsetNative": 0.16126622010232558
+        }
+      },
+      {
+        "object": "Hip 1 / curved leaf 0",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.16,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.17600000000000002,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.15999606711879572,
+        "medianOffsetNative": 0.1600957662255314,
+        "maximumOffsetNative": 0.1634497394715315,
+        "maximumBoundaryOffsetNative": 0.1634497394715315,
+        "maximumInteriorOffsetNative": 0.162446053622187,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 196,
+          "innerVertex": 2989,
+          "boundaryVertex": true,
+          "frontPointNative": [
+            7.191070914268494,
+            9.010316729545593,
+            84.40059661865234
+          ],
+          "innerPointNative": [
+            7.160267233848572,
+            8.899387121200562,
+            84.28457260131836
+          ],
+          "offsetNative": 0.1634497394715315
+        }
+      },
+      {
+        "object": "Hip 1 / curved leaf 1",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.16,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.17600000000000002,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.15999877468442433,
+        "medianOffsetNative": 0.16010485189820467,
+        "maximumOffsetNative": 0.16126661838982448,
+        "maximumBoundaryOffsetNative": 0.16058723819864446,
+        "maximumInteriorOffsetNative": 0.16126661838982448,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 1005,
+          "innerVertex": 3798,
+          "boundaryVertex": false,
+          "frontPointNative": [
+            10.968190431594849,
+            6.673383116722107,
+            78.58430862426758
+          ],
+          "innerPointNative": [
+            10.851413011550903,
+            6.565622091293335,
+            78.5567855834961
+          ],
+          "offsetNative": 0.16126661838982448
+        }
+      }
+    ],
+    "maximumOffsetFactor": 1.1,
+    "scope": "Every actual evaluated front/inner core pair, including all boundary corners, with verified source-boundary wall correspondence. This bounds Solidify miter extension missed by interior face probes; not uniform signed thickness, full contact, native or art acceptance."
+  },
+  "negativeActualRejectedMiter": {
+    "status": "PASS rejected actual old miter spikes",
+    "review": {
+      "status": "FAIL actual full plate shell offsets",
+      "plates": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "expectedFrontVertices": 2793,
+          "expectedEvaluatedVertices": 5586,
+          "nominalThicknessNative": 0.16,
+          "maximumOffsetFactor": 1.1,
+          "maximumAllowedOffsetNative": 0.17600000000000002,
+          "actualSourceVertices": 5586,
+          "actualEvaluatedVertices": 5586,
+          "status": "PASS actual full shell offsets",
+          "actualWallCorrespondence": {
+            "status": "PASS",
+            "sourceBoundaryEdges": 208,
+            "sourceBoundaryVertices": 208,
+            "actualWallTriangles": 416,
+            "malformedCrossShellTriangles": 0,
+            "invalidBoundaryWalls": []
+          },
+          "pairedVerticesMeasured": 2793,
+          "finiteCoordinatesAndOffsets": true,
+          "minimumOffsetNative": 0.15999604162744643,
+          "medianOffsetNative": 0.16008963084774183,
+          "maximumOffsetNative": 0.1634497394715315,
+          "maximumBoundaryOffsetNative": 0.1634497394715315,
+          "maximumInteriorOffsetNative": 0.16245313445630485,
+          "exceedingVertices": 0,
+          "worstPair": {
+            "frontVertex": 196,
+            "innerVertex": 2989,
+            "boundaryVertex": true,
+            "frontPointNative": [
+              -7.191070914268494,
+              9.010316729545593,
+              84.40059661865234
+            ],
+            "innerPointNative": [
+              -7.160267233848572,
+              8.899387121200562,
+              84.28457260131836
+            ],
+            "offsetNative": 0.1634497394715315
+          }
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "expectedFrontVertices": 2793,
+          "expectedEvaluatedVertices": 5586,
+          "nominalThicknessNative": 0.16,
+          "maximumOffsetFactor": 1.1,
+          "maximumAllowedOffsetNative": 0.17600000000000002,
+          "actualSourceVertices": 5586,
+          "actualEvaluatedVertices": 5586,
+          "status": "FAIL actual full shell offsets",
+          "actualWallCorrespondence": {
+            "status": "PASS",
+            "sourceBoundaryEdges": 208,
+            "sourceBoundaryVertices": 208,
+            "actualWallTriangles": 416,
+            "malformedCrossShellTriangles": 0,
+            "invalidBoundaryWalls": []
+          },
+          "pairedVerticesMeasured": 2793,
+          "finiteCoordinatesAndOffsets": true,
+          "minimumOffsetNative": 0.15999741097817496,
+          "medianOffsetNative": 0.16013581744854347,
+          "maximumOffsetNative": 6.976690792343604,
+          "maximumBoundaryOffsetNative": 0.7244149263228854,
+          "maximumInteriorOffsetNative": 6.976690792343604,
+          "exceedingVertices": 32,
+          "worstPair": {
+            "frontVertex": 171,
+            "innerVertex": 2964,
+            "boundaryVertex": false,
+            "frontPointNative": [
+              -4.458983540534973,
+              8.91225814819336,
+              81.09013557434082
+            ],
+            "innerPointNative": [
+              -5.3649550676345825,
+              2.0003515481948853,
+              80.80910682678223
+            ],
+            "offsetNative": 6.976690792343604
+          }
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "expectedFrontVertices": 2793,
+          "expectedEvaluatedVertices": 5586,
+          "nominalThicknessNative": 0.16,
+          "maximumOffsetFactor": 1.1,
+          "maximumAllowedOffsetNative": 0.17600000000000002,
+          "actualSourceVertices": 5586,
+          "actualEvaluatedVertices": 5586,
+          "status": "PASS actual full shell offsets",
+          "actualWallCorrespondence": {
+            "status": "PASS",
+            "sourceBoundaryEdges": 208,
+            "sourceBoundaryVertices": 208,
+            "actualWallTriangles": 416,
+            "malformedCrossShellTriangles": 0,
+            "invalidBoundaryWalls": []
+          },
+          "pairedVerticesMeasured": 2793,
+          "finiteCoordinatesAndOffsets": true,
+          "minimumOffsetNative": 0.15999606711879572,
+          "medianOffsetNative": 0.16008966444286352,
+          "maximumOffsetNative": 0.1634497394715315,
+          "maximumBoundaryOffsetNative": 0.1634497394715315,
+          "maximumInteriorOffsetNative": 0.162446053622187,
+          "exceedingVertices": 0,
+          "worstPair": {
+            "frontVertex": 196,
+            "innerVertex": 2989,
+            "boundaryVertex": true,
+            "frontPointNative": [
+              7.191070914268494,
+              9.010316729545593,
+              84.40059661865234
+            ],
+            "innerPointNative": [
+              7.160267233848572,
+              8.899387121200562,
+              84.28457260131836
+            ],
+            "offsetNative": 0.1634497394715315
+          }
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "expectedFrontVertices": 2793,
+          "expectedEvaluatedVertices": 5586,
+          "nominalThicknessNative": 0.16,
+          "maximumOffsetFactor": 1.1,
+          "maximumAllowedOffsetNative": 0.17600000000000002,
+          "actualSourceVertices": 5586,
+          "actualEvaluatedVertices": 5586,
+          "status": "FAIL actual full shell offsets",
+          "actualWallCorrespondence": {
+            "status": "PASS",
+            "sourceBoundaryEdges": 208,
+            "sourceBoundaryVertices": 208,
+            "actualWallTriangles": 416,
+            "malformedCrossShellTriangles": 0,
+            "invalidBoundaryWalls": []
+          },
+          "pairedVerticesMeasured": 2793,
+          "finiteCoordinatesAndOffsets": true,
+          "minimumOffsetNative": 0.15999733398960525,
+          "medianOffsetNative": 0.16013610604226056,
+          "maximumOffsetNative": 6.975486637847961,
+          "maximumBoundaryOffsetNative": 0.7245929360594661,
+          "maximumInteriorOffsetNative": 6.975486637847961,
+          "exceedingVertices": 32,
+          "worstPair": {
+            "frontVertex": 171,
+            "innerVertex": 2964,
+            "boundaryVertex": false,
+            "frontPointNative": [
+              4.458983540534973,
+              8.91225814819336,
+              81.09013557434082
+            ],
+            "innerPointNative": [
+              5.364828109741211,
+              2.001548409461975,
+              80.80915451049805
+            ],
+            "offsetNative": 6.975486637847961
+          }
+        }
+      ],
+      "maximumOffsetFactor": 1.1,
+      "scope": "Every actual evaluated front/inner core pair, including all boundary corners, with verified source-boundary wall correspondence. This bounds Solidify miter extension missed by interior face probes; not uniform signed thickness, full contact, native or art acceptance."
+    }
+  },
+  "negativeTemporaryInnerCorner": {
+    "status": "PASS rejected actual evaluated inner-boundary displacement",
+    "object": "Hip -1 / curved leaf 1",
+    "frontVertex": 0,
+    "innerVertex": 2793,
+    "review": {
+      "status": "FAIL actual full plate shell offsets",
+      "plates": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "expectedFrontVertices": 2793,
+          "expectedEvaluatedVertices": 5586,
+          "nominalThicknessNative": 0.4,
+          "maximumOffsetFactor": 1.1,
+          "maximumAllowedOffsetNative": 0.44000000000000006,
+          "actualSourceVertices": 5586,
+          "actualEvaluatedVertices": 5586,
+          "status": "PASS actual full shell offsets",
+          "actualWallCorrespondence": {
+            "status": "PASS",
+            "sourceBoundaryEdges": 208,
+            "sourceBoundaryVertices": 208,
+            "actualWallTriangles": 416,
+            "malformedCrossShellTriangles": 0,
+            "invalidBoundaryWalls": []
+          },
+          "pairedVerticesMeasured": 2793,
+          "finiteCoordinatesAndOffsets": true,
+          "minimumOffsetNative": 0.39999662096653005,
+          "medianOffsetNative": 0.39999997662267717,
+          "maximumOffsetNative": 0.4000030804219137,
+          "maximumBoundaryOffsetNative": 0.4000030804219137,
+          "maximumInteriorOffsetNative": 0.40000298383413085,
+          "exceedingVertices": 0,
+          "worstPair": {
+            "frontVertex": 930,
+            "innerVertex": 3723,
+            "boundaryVertex": true,
+            "frontPointNative": [
+              -9.627708792686462,
+              -3.1512323021888733,
+              83.30406188964844
+            ],
+            "innerPointNative": [
+              -9.400875568389893,
+              -2.9702913761138916,
+              83.02872657775879
+            ],
+            "offsetNative": 0.4000030804219137
+          }
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "expectedFrontVertices": 2793,
+          "expectedEvaluatedVertices": 5586,
+          "nominalThicknessNative": 0.4,
+          "maximumOffsetFactor": 1.1,
+          "maximumAllowedOffsetNative": 0.44000000000000006,
+          "actualSourceVertices": 5586,
+          "actualEvaluatedVertices": 5586,
+          "status": "FAIL actual full shell offsets",
+          "actualWallCorrespondence": {
+            "status": "PASS",
+            "sourceBoundaryEdges": 208,
+            "sourceBoundaryVertices": 208,
+            "actualWallTriangles": 416,
+            "malformedCrossShellTriangles": 0,
+            "invalidBoundaryWalls": []
+          },
+          "pairedVerticesMeasured": 2793,
+          "finiteCoordinatesAndOffsets": true,
+          "minimumOffsetNative": 0.3999975755697737,
+          "medianOffsetNative": 0.4000000030282223,
+          "maximumOffsetNative": 3.6222369113939465,
+          "maximumBoundaryOffsetNative": 3.6222369113939465,
+          "maximumInteriorOffsetNative": 0.40000229389186753,
+          "exceedingVertices": 1,
+          "worstPair": {
+            "frontVertex": 0,
+            "innerVertex": 2793,
+            "boundaryVertex": true,
+            "frontPointNative": [
+              -5.096264481544495,
+              9.440333247184753,
+              78.6021614074707
+            ],
+            "innerPointNative": [
+              -1.4952701330184937,
+              9.052067995071411,
+              78.55029582977295
+            ],
+            "offsetNative": 3.6222369113939465
+          }
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "expectedFrontVertices": 2793,
+          "expectedEvaluatedVertices": 5586,
+          "nominalThicknessNative": 0.4,
+          "maximumOffsetFactor": 1.1,
+          "maximumAllowedOffsetNative": 0.44000000000000006,
+          "actualSourceVertices": 5586,
+          "actualEvaluatedVertices": 5586,
+          "status": "PASS actual full shell offsets",
+          "actualWallCorrespondence": {
+            "status": "PASS",
+            "sourceBoundaryEdges": 208,
+            "sourceBoundaryVertices": 208,
+            "actualWallTriangles": 416,
+            "malformedCrossShellTriangles": 0,
+            "invalidBoundaryWalls": []
+          },
+          "pairedVerticesMeasured": 2793,
+          "finiteCoordinatesAndOffsets": true,
+          "minimumOffsetNative": 0.3999967307150975,
+          "medianOffsetNative": 0.3999999767878784,
+          "maximumOffsetNative": 0.4000032670532532,
+          "maximumBoundaryOffsetNative": 0.4000026405467033,
+          "maximumInteriorOffsetNative": 0.4000032670532532,
+          "exceedingVertices": 0,
+          "worstPair": {
+            "frontVertex": 1124,
+            "innerVertex": 3917,
+            "boundaryVertex": false,
+            "frontPointNative": [
+              9.491743445396423,
+              -4.03227299451828,
+              82.82257080078125
+            ],
+            "innerPointNative": [
+              9.28629219532013,
+              -3.8352027535438538,
+              82.54158020019531
+            ],
+            "offsetNative": 0.4000032670532532
+          }
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "expectedFrontVertices": 2793,
+          "expectedEvaluatedVertices": 5586,
+          "nominalThicknessNative": 0.4,
+          "maximumOffsetFactor": 1.1,
+          "maximumAllowedOffsetNative": 0.44000000000000006,
+          "actualSourceVertices": 5586,
+          "actualEvaluatedVertices": 5586,
+          "status": "PASS actual full shell offsets",
+          "actualWallCorrespondence": {
+            "status": "PASS",
+            "sourceBoundaryEdges": 208,
+            "sourceBoundaryVertices": 208,
+            "actualWallTriangles": 416,
+            "malformedCrossShellTriangles": 0,
+            "invalidBoundaryWalls": []
+          },
+          "pairedVerticesMeasured": 2793,
+          "finiteCoordinatesAndOffsets": true,
+          "minimumOffsetNative": 0.3999979494835169,
+          "medianOffsetNative": 0.4000000049022787,
+          "maximumOffsetNative": 0.400002231941657,
+          "maximumBoundaryOffsetNative": 0.40000145702052087,
+          "maximumInteriorOffsetNative": 0.400002231941657,
+          "exceedingVertices": 0,
+          "worstPair": {
+            "frontVertex": 1314,
+            "innerVertex": 4107,
+            "boundaryVertex": false,
+            "frontPointNative": [
+              12.002428770065308,
+              -0.3401622548699379,
+              80.2061939239502
+            ],
+            "innerPointNative": [
+              11.632435321807861,
+              -0.3157868981361389,
+              80.05615234375
+            ],
+            "offsetNative": 0.400002231941657
+          }
+        }
+      ],
+      "maximumOffsetFactor": 1.1,
+      "scope": "Every actual evaluated front/inner core pair, including all boundary corners, with verified source-boundary wall correspondence. This bounds Solidify miter extension missed by interior face probes; not uniform signed thickness, full contact, native or art acceptance."
+    }
+  },
+  "restoredOriginalActual": {
+    "status": "PASS actual full plate shell offsets",
+    "plates": [
+      {
+        "object": "Hip -1 / curved leaf 0",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.4,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.44000000000000006,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.39999662096653005,
+        "medianOffsetNative": 0.39999997662267717,
+        "maximumOffsetNative": 0.4000030804219137,
+        "maximumBoundaryOffsetNative": 0.4000030804219137,
+        "maximumInteriorOffsetNative": 0.40000298383413085,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 930,
+          "innerVertex": 3723,
+          "boundaryVertex": true,
+          "frontPointNative": [
+            -9.627708792686462,
+            -3.1512323021888733,
+            83.30406188964844
+          ],
+          "innerPointNative": [
+            -9.400875568389893,
+            -2.9702913761138916,
+            83.02872657775879
+          ],
+          "offsetNative": 0.4000030804219137
+        }
+      },
+      {
+        "object": "Hip -1 / curved leaf 1",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.4,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.44000000000000006,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.3999975755697737,
+        "medianOffsetNative": 0.4000000030282223,
+        "maximumOffsetNative": 0.40000229389186753,
+        "maximumBoundaryOffsetNative": 0.40000159501735794,
+        "maximumInteriorOffsetNative": 0.40000229389186753,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 1271,
+          "innerVertex": 4064,
+          "boundaryVertex": false,
+          "frontPointNative": [
+            -11.558345556259155,
+            -1.2274844199419022,
+            81.00693702697754
+          ],
+          "innerPointNative": [
+            -11.199519634246826,
+            -1.1621598899364471,
+            80.84268569946289
+          ],
+          "offsetNative": 0.40000229389186753
+        }
+      },
+      {
+        "object": "Hip 1 / curved leaf 0",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.4,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.44000000000000006,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.3999967307150975,
+        "medianOffsetNative": 0.3999999767878784,
+        "maximumOffsetNative": 0.4000032670532532,
+        "maximumBoundaryOffsetNative": 0.4000026405467033,
+        "maximumInteriorOffsetNative": 0.4000032670532532,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 1124,
+          "innerVertex": 3917,
+          "boundaryVertex": false,
+          "frontPointNative": [
+            9.491743445396423,
+            -4.03227299451828,
+            82.82257080078125
+          ],
+          "innerPointNative": [
+            9.28629219532013,
+            -3.8352027535438538,
+            82.54158020019531
+          ],
+          "offsetNative": 0.4000032670532532
+        }
+      },
+      {
+        "object": "Hip 1 / curved leaf 1",
+        "expectedFrontVertices": 2793,
+        "expectedEvaluatedVertices": 5586,
+        "nominalThicknessNative": 0.4,
+        "maximumOffsetFactor": 1.1,
+        "maximumAllowedOffsetNative": 0.44000000000000006,
+        "actualSourceVertices": 5586,
+        "actualEvaluatedVertices": 5586,
+        "status": "PASS actual full shell offsets",
+        "actualWallCorrespondence": {
+          "status": "PASS",
+          "sourceBoundaryEdges": 208,
+          "sourceBoundaryVertices": 208,
+          "actualWallTriangles": 416,
+          "malformedCrossShellTriangles": 0,
+          "invalidBoundaryWalls": []
+        },
+        "pairedVerticesMeasured": 2793,
+        "finiteCoordinatesAndOffsets": true,
+        "minimumOffsetNative": 0.3999979494835169,
+        "medianOffsetNative": 0.4000000049022787,
+        "maximumOffsetNative": 0.400002231941657,
+        "maximumBoundaryOffsetNative": 0.40000145702052087,
+        "maximumInteriorOffsetNative": 0.400002231941657,
+        "exceedingVertices": 0,
+        "worstPair": {
+          "frontVertex": 1314,
+          "innerVertex": 4107,
+          "boundaryVertex": false,
+          "frontPointNative": [
+            12.002428770065308,
+            -0.3401622548699379,
+            80.2061939239502
+          ],
+          "innerPointNative": [
+            11.632435321807861,
+            -0.3157868981361389,
+            80.05615234375
+          ],
+          "offsetNative": 0.400002231941657
+        }
+      }
+    ],
+    "maximumOffsetFactor": 1.1,
+    "scope": "Every actual evaluated front/inner core pair, including all boundary corners, with verified source-boundary wall correspondence. This bounds Solidify miter extension missed by interior face probes; not uniform signed thickness, full contact, native or art acceptance."
+  },
+  "inputFilesUnchanged": true,
+  "scope": "All actual evaluated paired vertices and verified boundary walls; historical/rejected scenes read only and one temporary actual mesh mutation. No metadata-only acceptance, native, full-contact or all-motion claim."
+}

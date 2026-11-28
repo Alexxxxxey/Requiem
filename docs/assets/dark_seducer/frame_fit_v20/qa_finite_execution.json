@@ -1,0 +1,39 @@
+{
+  "group": "finite",
+  "status": "PASS focused finite gates",
+  "clothScope": "refit",
+  "relativeTierNormalOffsetsAuthorized": true,
+  "suspensionProgressAuthorized": false,
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v20.json": "2c0fd6609ad4bdf6ec0ff852873e1cac9046404a7dacd23024ae98d8c7790de6",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "90944aab520ac4c45214a2f61a104cf88edd214a14f1e2ac48a8ed62b35262b8",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_plate_chart.py": "f885d4e9736fdcec1370f2a50d4b3fa2db347ab3f12ba97d7e3e245fd611f036",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/bake_dark_seducer_plate_chart.py": "42bd28c11080401eb504e876b87cd4629edaeeb112ec78a1b648599dc1ae0166",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v19.json": "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v20_lower_chart.json": "63763c8cae6ee09f67518b2f42b1ae0457829a873dedd55d6a030b8d9d4ea03a"
+  },
+  "checks": [
+    {
+      "name": "finite",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v19/reproduce_checks/finite_mesh_scan.py",
+      "scriptSha256": "5782825ed792b927bab22f9fd99cb3ed9acd54e13d76b76f17989ac44748dd85",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v20",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v20.json",
+        "--profile-sha",
+        "2c0fd6609ad4bdf6ec0ff852873e1cac9046404a7dacd23024ae98d8c7790de6",
+        "--renderer-sha",
+        "90944aab520ac4c45214a2f61a104cf88edd214a14f1e2ac48a8ed62b35262b8"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 14.06
+    }
+  ],
+  "scope": "Current focused contour/placement evidence with explicit cloth mode. Profile/renderer scope, exact protected groups, physical shells, complete core/trim contacts and full canonical motion are separate receipts. No test acceptance threshold is changed.",
+  "candidateRevision": 20
+}

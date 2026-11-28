@@ -1,0 +1,98 @@
+{
+  "status": "PASS all actual geometry and rig coordinates finite",
+  "scope": "All saved Blender MESH/CURVE raw geometry and actual evaluated world-coordinate vertices, object matrices and armature rest/pose matrices. Read-only finite numeric audit; does not certify collision-free full motion or native-game behavior.",
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v20.json": "2c0fd6609ad4bdf6ec0ff852873e1cac9046404a7dacd23024ae98d8c7790de6",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "90944aab520ac4c45214a2f61a104cf88edd214a14f1e2ac48a8ed62b35262b8",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v20/armor_a_pose.blend": "dd0d4f79361634f8a952f3850974509134086d6c154969401854c1b04b76b6bc",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v20/armor_cast_pose.blend": "9d6def6b0b0452935e3da6508a1f807983bc400f6bec1bc273aaa39abf6058fb",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v20/armor_full_body_view.blend": "f12c843792d2e6a0b02ed731ccffddb28368d8347a5bec415f3e8712d0379cd0",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v20/armor_sit_pose.blend": "f2b96ab6b84d31d065c3aced6cf78865bb16bab8c29a9af973657320827d3a8a",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v20/armor_stride_pose.blend": "9f9c4fd3bb129005d3bebbd89a56a4369b68b2c36efc6aee149444aa8e4eaa73",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v20/armor_t_pose.blend": "be35893f0a36976e29fe2702a1b63e647c924208fdedc68e81b805426f1e1dca",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v20/head_review.blend": "6cf91bf83a40be20d545831fa7fae4b1793d88b46b193e154717b39ae13c5bc9"
+  },
+  "scenes": [
+    {
+      "scene": "armor_a_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 441555,
+      "evaluatedVertexCount": 632584,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_cast_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 441555,
+      "evaluatedVertexCount": 632584,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_full_body_view.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 441555,
+      "evaluatedVertexCount": 632584,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_sit_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 441555,
+      "evaluatedVertexCount": 632584,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_stride_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 441555,
+      "evaluatedVertexCount": 632584,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_t_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 441555,
+      "evaluatedVertexCount": 632584,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "head_review.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 441555,
+      "evaluatedVertexCount": 632584,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    }
+  ],
+  "nonfiniteScalarCount": 0,
+  "inputFilesUnchanged": true,
+  "totalEvaluatedVertexCount": 4428088,
+  "checkerSha256": "5782825ed792b927bab22f9fd99cb3ed9acd54e13d76b76f17989ac44748dd85"
+}

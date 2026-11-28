@@ -1,0 +1,1958 @@
+{
+  "status": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "bodyInputReview": {
+    "status": "PASS approved neck-only BODY derivative",
+    "kind": "neck-shortening-v1",
+    "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+    "baselineBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "approvedParts": [
+      "Tri Neck",
+      "Tri Chest 0"
+    ],
+    "approvedROI": {
+      "z": [
+        115.0,
+        122.67
+      ],
+      "maxAbsX": 5.5,
+      "y": [
+        -3.94,
+        6.07
+      ]
+    },
+    "changedVerticesByPart": {
+      "Tri Chest 1": 0,
+      "Tri Groin 1": 0,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 0,
+      "Tri Left Upper Arm": 0,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 0,
+      "Tri Right Upper Arm": 0,
+      "Tri Neck": 294,
+      "Tri Chest 0": 294,
+      "Tri Groin 0": 0,
+      "Tri Right Upper Leg": 0,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "changedNormalsByPart": {
+      "Tri Chest 1": 0,
+      "Tri Groin 1": 0,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 0,
+      "Tri Left Upper Arm": 0,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 0,
+      "Tri Right Upper Arm": 0,
+      "Tri Neck": 294,
+      "Tri Chest 0": 294,
+      "Tri Groin 0": 0,
+      "Tri Right Upper Leg": 0,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "maximumDownwardNative": 1.5,
+    "maximumNormalChangeDegrees": 3.3508155081094126,
+    "unchangedTopologyUVFullWeightsBonesBindsSourceVerticesAndOtherMeshFields": true,
+    "axialCompression": {
+      "distinctBaselineZLevels": 1012,
+      "minimumObservedAxialRatio": 0.6274857742005381,
+      "maximumObservedAxialExpansion": 0.0,
+      "method": "Actual shared Z→Z-prime data, equal-source-Z consistency, strictly ordered levels and nonincreasing translation; no shaping-function evaluation"
+    },
+    "meshGeometry": {
+      "affectedTriangles": 1052,
+      "minimumTriangleOrientationCosine": 0.9921474880678608,
+      "minimumTriangleAreaRatio": 0.6307128360291469,
+      "verticalEdges": 1084,
+      "minimumVerticalEdgeZRatio": 0.6292701931581847
+    },
+    "attachment": {
+      "sourceRimVertices": 37,
+      "maximumRigidTranslationErrorNative": 0.0
+    },
+    "existingSeams": {
+      "existingSeamPairs": 428,
+      "exactlyCoincidentPairs": 396,
+      "maximumNearSeamGapIncreaseNative": 0.0,
+      "maximumExactWeldDisplacementDifferenceNative": 0.0,
+      "scope": "Preservation of actual baseline coincident/near-coincident segmented BODY points, not a new weld or watertightness claim"
+    },
+    "headTranslationNative": [
+      0.0,
+      0.0,
+      -1.5
+    ],
+    "referenceScene": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+    "referenceSceneSha256": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+    "referenceProfile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json",
+    "referenceProfileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+    "protectedInputPaths": [
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json"
+    ],
+    "scope": "Pinned6158 delta, bounded actual discrete compression/face-orientation/seam witnesses; not all-volume injectivity, all-motion collision, native or artistic acceptance"
+  },
+  "armorProfileSha256": "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+  "verifierSha256": "90c77ce889fc287f5a578c8c871368061a45c186469657f04c2075d1bf519e5c",
+  "maximumStoredBodyPositionErrorNative": 4.762051545981194e-06,
+  "maximumFullWeightError": 0.0,
+  "maximumSourceUVError": 0.0,
+  "maximumReferenceBoneHeadErrorNative": 4.539080109111637e-06,
+  "maximumReferenceBoneTailErrorNative": 4.440076040168606e-06,
+  "sourceBodyAndFrozenInputsModified": false,
+  "scenes": [
+    {
+      "scene": "armor_t_pose.blend",
+      "sha256": "186b3bdc15ae9d1788c397da6599d126b1b3ab9b1272646d7c3f5744f8299620",
+      "pose": "t",
+      "wearableObjects": 364,
+      "roles": {
+        "cuirass": 43,
+        "pauldron": 26,
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35
+      },
+      "bindings": {
+        "rigid_reference_bone": 113,
+        "bone_parent": 93,
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "source_skin_weights": 4,
+        "source_ankle": 12
+      },
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": {
+        "status": "PASS actual hip-material ownership negative controls",
+        "negativeControls": [
+          {
+            "name": "unrelatedEquipmentWithHipSteel",
+            "status": "PASS negative rejected",
+            "reason": "('QA unrelated boot with hip steel', 'Hip-only finish leaked to unrelated equipment')"
+          },
+          {
+            "name": "undeclaredPhysicalCurveWithHipSteel",
+            "status": "PASS negative rejected",
+            "reason": "('Hip -1 / leaf 1 / inlaid branch 999 / formed steel return', 'Hip-only finish leaked to unrelated equipment')"
+          },
+          {
+            "name": "physicalLayerWithoutAuthoredCut",
+            "status": "PASS negative rejected",
+            "reason": "('Hip -1 / leaf 1 / inlaid branch 5 / formed steel return', 'Hip-only finish leaked to unrelated equipment')"
+          },
+          {
+            "name": "declaredPhysicalLayerWrongActualMaterial",
+            "status": "PASS negative rejected",
+            "reason": "('Hip -1 / leaf 1 / inlaid branch 5 / formed steel return', 'Declared physical steel inlay material differs', {'Belt bound edge'}, 'Hip steel')"
+          }
+        ],
+        "scope": "Temporary in-memory changes only; unrelated names, undeclared curves, missing authored declaration and wrong actual material must fail the same production verifier."
+      },
+      "actualPoseBoneMatrixSha256": "651e65eec609df5794f334123a515cebaf60f5e237419c499706b3b85955dba9",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {},
+        "expectedLocalRotationDegrees": {}
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_a_pose.blend",
+      "sha256": "f4d3240e9284f2598a30d1f5070b2e66b0f533ffafa476bb7888cb7d13fc00d0",
+      "pose": "a",
+      "wearableObjects": 364,
+      "roles": {
+        "cuirass": 43,
+        "pauldron": 26,
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35
+      },
+      "bindings": {
+        "rigid_reference_bone": 113,
+        "bone_parent": 93,
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "source_skin_weights": 4,
+        "source_ankle": 12
+      },
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "576f73dd6b813e0afd69cce21d07ded8f6827d34076539d3aa3571be56a33bf3",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 74.99999184178138,
+          "Bip01 R UpperArm": 74.99999184178138
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 75,
+          "Bip01 R UpperArm": 75
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_cast_pose.blend",
+      "sha256": "09446c18661eff4d461a2e5ecbc6148d14bd64558ee6188fea2b8c88f48d5b37",
+      "pose": "cast",
+      "wearableObjects": 364,
+      "roles": {
+        "cuirass": 43,
+        "pauldron": 26,
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35
+      },
+      "bindings": {
+        "rigid_reference_bone": 113,
+        "bone_parent": 93,
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "source_skin_weights": 4,
+        "source_ankle": 12
+      },
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "4709cb8f998682d55a5dd3706bf91a59bfc6cd00a07e282f21f1f8bc9ceb1489",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 60.000001669652114,
+          "Bip01 L Forearm": 65.00000750061409,
+          "Bip01 R UpperArm": 60.000001669652114,
+          "Bip01 R Forearm": 65.00000750061409
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 60,
+          "Bip01 R UpperArm": 60,
+          "Bip01 L Forearm": 65,
+          "Bip01 R Forearm": 65
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_stride_pose.blend",
+      "sha256": "08887c343ccdb9173eacc913a6a235c3be1fb1419ee3642e4fe5e78b9de56bde",
+      "pose": "stride",
+      "wearableObjects": 364,
+      "roles": {
+        "cuirass": 43,
+        "pauldron": 26,
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35
+      },
+      "bindings": {
+        "rigid_reference_bone": 113,
+        "bone_parent": 93,
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "source_skin_weights": 4,
+        "source_ankle": 12
+      },
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "5cb4017f02442a0c62aa9b6f7a52d8bed6033847ac32b49c53e73d5137b0b7ca",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 79.99995669160835,
+          "Bip01 R UpperArm": 80.00000450293254,
+          "Bip01 L Thigh": 24.999936947256128,
+          "Bip01 L Calf": 9.999970680788948,
+          "Bip01 R Thigh": 19.999975512523747,
+          "Bip01 R Calf": 25.00000012650595
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 80,
+          "Bip01 R UpperArm": 80,
+          "Bip01 L Thigh": 25,
+          "Bip01 R Thigh": 20,
+          "Bip01 L Calf": 10,
+          "Bip01 R Calf": 25
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_sit_pose.blend",
+      "sha256": "51455c6cf574c72c2417e8b6fab7ca67dea75ed081dfed80cf44e76fd9230d87",
+      "pose": "sit",
+      "wearableObjects": 364,
+      "roles": {
+        "cuirass": 43,
+        "pauldron": 26,
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35
+      },
+      "bindings": {
+        "rigid_reference_bone": 113,
+        "bone_parent": 93,
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "source_skin_weights": 4,
+        "source_ankle": 12
+      },
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "727078f4f29ba86db25729c2b75533c76b131dc103d5416da7fa055e7c412bac",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 74.99999184178138,
+          "Bip01 L Forearm": 65.00000750061409,
+          "Bip01 R UpperArm": 74.99999184178138,
+          "Bip01 R Forearm": 65.00000750061409,
+          "Bip01 L Thigh": 80.0000113331217,
+          "Bip01 L Calf": 84.99998984332701,
+          "Bip01 R Thigh": 80.00000450293254,
+          "Bip01 R Calf": 84.99998984332701
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 75,
+          "Bip01 R UpperArm": 75,
+          "Bip01 L Thigh": 80,
+          "Bip01 L Calf": 85,
+          "Bip01 L Forearm": 65,
+          "Bip01 R Thigh": 80,
+          "Bip01 R Calf": 85,
+          "Bip01 R Forearm": 65
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_full_body_view.blend",
+      "sha256": "b0bc43ce9157c049e95ab1261c5c7e2aed2f21beb18d4a6cdfb479a27c84d260",
+      "pose": "a",
+      "wearableObjects": 364,
+      "roles": {
+        "cuirass": 43,
+        "pauldron": 26,
+        "cloth": 9,
+        "belt": 41,
+        "tasset": 92,
+        "glove": 30,
+        "forearmMetal": 14,
+        "boot": 40,
+        "shinMetal": 14,
+        "helmet": 20,
+        "hair": 35
+      },
+      "bindings": {
+        "rigid_reference_bone": 113,
+        "bone_parent": 93,
+        "source_cloth": 62,
+        "rigid_attachment": 80,
+        "source_skin_weights": 4,
+        "source_ankle": 12
+      },
+      "formedPlateSurfaceFinishes": [
+        {
+          "object": "Hip -1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip -1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 0",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 5586,
+          "expectedPairedVertices": 5586,
+          "actualFaceCounts": {
+            "front": 2688,
+            "inner": 2688,
+            "wall": 208
+          },
+          "sourceGridShape": [
+            57,
+            49
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        },
+        {
+          "object": "Hip 1 / curved leaf 1",
+          "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+          "materials": [
+            "Hip inlay silver",
+            "Hip steel"
+          ],
+          "actualStoredVertices": 16362,
+          "expectedPairedVertices": 16362,
+          "actualFaceCounts": {
+            "front": 8000,
+            "inner": 8000,
+            "wall": 360
+          },
+          "sourceGridShape": [
+            101,
+            81
+          ],
+          "frontMaterial": "Hip steel",
+          "innerMaterial": "Hip steel",
+          "wallMaterial": "Hip inlay silver",
+          "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+        }
+      ],
+      "declaredPhysicalHipSteelInlays": [
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip -1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 5 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 5,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        },
+        {
+          "object": "Hip 1 / leaf 1 / inlaid branch 6 / formed steel return",
+          "status": "PASS exact declared physical hip-steel inlay",
+          "tier": 1,
+          "curveIndex": 6,
+          "layer": "formed steel return",
+          "material": "Hip steel",
+          "actualPolygons": 2294,
+          "scope": "Exact authored profile layer and actual single-material faces; does not relax core wall/crown finishes or unrelated equipment restrictions."
+        }
+      ],
+      "hipMaterialOwnershipNegativeControls": null,
+      "actualPoseBoneMatrixSha256": "576f73dd6b813e0afd69cce21d07ded8f6827d34076539d3aa3571be56a33bf3",
+      "poseActivity": {
+        "actualLocalRotationDegrees": {
+          "Bip01 L UpperArm": 74.99999184178138,
+          "Bip01 R UpperArm": 74.99999184178138
+        },
+        "expectedLocalRotationDegrees": {
+          "Bip01 L UpperArm": 75,
+          "Bip01 R UpperArm": 75
+        }
+      },
+      "neckDerivativeReferenceRig": {
+        "status": "PASS exact V4 authoring rest rig",
+        "bones": 39,
+        "fullRestMatricesHeadsTailsParentsFlagsAndWorldTransformEqual": true
+      },
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    }
+  ],
+  "normalReadbackExceptions": [],
+  "boundedRestCoverage": {
+    "regions": [
+      {
+        "region": "closed_front_chest",
+        "probes": [
+          {
+            "x": -4.0,
+            "z": 100.0,
+            "bodyDistance": 89.68669128417969,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.1871566772460938
+          },
+          {
+            "x": -4.0,
+            "z": 102.0,
+            "bodyDistance": 87.98074340820312,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.970703125
+          },
+          {
+            "x": -4.0,
+            "z": 104.0,
+            "bodyDistance": 87.7205581665039,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0809326171875
+          },
+          {
+            "x": -4.0,
+            "z": 106.0,
+            "bodyDistance": 88.67243194580078,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.135498046875
+          },
+          {
+            "x": -4.0,
+            "z": 108.0,
+            "bodyDistance": 90.46504211425781,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2361602783203125
+          },
+          {
+            "x": -4.0,
+            "z": 110.0,
+            "bodyDistance": 92.2400894165039,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2924118041992188
+          },
+          {
+            "x": -4.0,
+            "z": 112.0,
+            "bodyDistance": 93.5648422241211,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.9751434326171875
+          },
+          {
+            "x": -2.0,
+            "z": 100.0,
+            "bodyDistance": 89.94288635253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2710952758789062
+          },
+          {
+            "x": -2.0,
+            "z": 102.0,
+            "bodyDistance": 89.17726135253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0696792602539062
+          },
+          {
+            "x": -2.0,
+            "z": 104.0,
+            "bodyDistance": 88.69973754882812,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.045318603515625
+          },
+          {
+            "x": -2.0,
+            "z": 106.0,
+            "bodyDistance": 89.55957794189453,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.1250228881835938
+          },
+          {
+            "x": -2.0,
+            "z": 108.0,
+            "bodyDistance": 90.82372283935547,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2165756225585938
+          },
+          {
+            "x": -2.0,
+            "z": 110.0,
+            "bodyDistance": 92.18547058105469,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2723617553710938
+          },
+          {
+            "x": -2.0,
+            "z": 112.0,
+            "bodyDistance": 93.6172866821289,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2559890747070312
+          },
+          {
+            "x": 0.0,
+            "z": 100.0,
+            "bodyDistance": 90.0299072265625,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.1871109008789062
+          },
+          {
+            "x": 0.0,
+            "z": 102.0,
+            "bodyDistance": 89.98457336425781,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.974578857421875
+          },
+          {
+            "x": 0.0,
+            "z": 104.0,
+            "bodyDistance": 90.05078125,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.9754257202148438
+          },
+          {
+            "x": 0.0,
+            "z": 106.0,
+            "bodyDistance": 90.65182495117188,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0513992309570312
+          },
+          {
+            "x": 0.0,
+            "z": 108.0,
+            "bodyDistance": 91.31843566894531,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.9828643798828125
+          },
+          {
+            "x": 0.0,
+            "z": 110.0,
+            "bodyDistance": 92.16942596435547,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.9244918823242188
+          },
+          {
+            "x": 0.0,
+            "z": 112.0,
+            "bodyDistance": 93.76412963867188,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0094680786132812
+          },
+          {
+            "x": 2.0,
+            "z": 100.0,
+            "bodyDistance": 89.94288635253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2745895385742188
+          },
+          {
+            "x": 2.0,
+            "z": 102.0,
+            "bodyDistance": 89.17726135253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0696792602539062
+          },
+          {
+            "x": 2.0,
+            "z": 104.0,
+            "bodyDistance": 88.69974517822266,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0453109741210938
+          },
+          {
+            "x": 2.0,
+            "z": 106.0,
+            "bodyDistance": 89.5595703125,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.1250076293945312
+          },
+          {
+            "x": 2.0,
+            "z": 108.0,
+            "bodyDistance": 90.82372283935547,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2165908813476562
+          },
+          {
+            "x": 2.0,
+            "z": 110.0,
+            "bodyDistance": 92.1854476928711,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2723541259765625
+          },
+          {
+            "x": 2.0,
+            "z": 112.0,
+            "bodyDistance": 93.6172866821289,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2559890747070312
+          },
+          {
+            "x": 4.0,
+            "z": 100.0,
+            "bodyDistance": 89.68670654296875,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2131118774414062
+          },
+          {
+            "x": 4.0,
+            "z": 102.0,
+            "bodyDistance": 87.9807357788086,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.9706802368164062
+          },
+          {
+            "x": 4.0,
+            "z": 104.0,
+            "bodyDistance": 87.72056579589844,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0809478759765625
+          },
+          {
+            "x": 4.0,
+            "z": 106.0,
+            "bodyDistance": 88.67242431640625,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.135498046875
+          },
+          {
+            "x": 4.0,
+            "z": 108.0,
+            "bodyDistance": 90.46504974365234,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2361679077148438
+          },
+          {
+            "x": 4.0,
+            "z": 110.0,
+            "bodyDistance": 92.2400894165039,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2924041748046875
+          },
+          {
+            "x": 4.0,
+            "z": 112.0,
+            "bodyDistance": 93.56483459472656,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.9751358032226562
+          }
+        ],
+        "expectedCovered": true
+      },
+      {
+        "region": "open_central_back",
+        "probes": [
+          {
+            "x": -4.0,
+            "z": 102.0,
+            "bodyDistance": 94.98412322998047,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.442047119140625
+          },
+          {
+            "x": -4.0,
+            "z": 104.0,
+            "bodyDistance": 94.62660217285156,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -18.075759887695312
+          },
+          {
+            "x": -4.0,
+            "z": 106.0,
+            "bodyDistance": 94.50585174560547,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.200576782226562
+          },
+          {
+            "x": -4.0,
+            "z": 108.0,
+            "bodyDistance": 94.53256225585938,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.448379516601562
+          },
+          {
+            "x": -4.0,
+            "z": 110.0,
+            "bodyDistance": 95.02265167236328,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.267921447753906
+          },
+          {
+            "x": -4.0,
+            "z": 112.0,
+            "bodyDistance": 95.85830688476562,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -10.976959228515625
+          },
+          {
+            "x": -2.0,
+            "z": 102.0,
+            "bodyDistance": 95.01335906982422,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.25023651123047
+          },
+          {
+            "x": -2.0,
+            "z": 104.0,
+            "bodyDistance": 94.79814910888672,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.837120056152344
+          },
+          {
+            "x": -2.0,
+            "z": 106.0,
+            "bodyDistance": 94.66380310058594,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.178001403808594
+          },
+          {
+            "x": -2.0,
+            "z": 108.0,
+            "bodyDistance": 94.80036926269531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -14.849563598632812
+          },
+          {
+            "x": -2.0,
+            "z": 110.0,
+            "bodyDistance": 95.24262237548828,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.087936401367188
+          },
+          {
+            "x": -2.0,
+            "z": 112.0,
+            "bodyDistance": 95.99732971191406,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -10.880302429199219
+          },
+          {
+            "x": 0.0,
+            "z": 102.0,
+            "bodyDistance": 95.6420669555664,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -14.997047424316406
+          },
+          {
+            "x": 0.0,
+            "z": 104.0,
+            "bodyDistance": 95.35952758789062,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.209640502929688
+          },
+          {
+            "x": 0.0,
+            "z": 106.0,
+            "bodyDistance": 95.08475494384766,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -14.941551208496094
+          },
+          {
+            "x": 0.0,
+            "z": 108.0,
+            "bodyDistance": 94.944091796875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -14.345314025878906
+          },
+          {
+            "x": 0.0,
+            "z": 110.0,
+            "bodyDistance": 95.15279388427734,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.170669555664062
+          },
+          {
+            "x": 0.0,
+            "z": 112.0,
+            "bodyDistance": 95.99129486083984,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -10.785507202148438
+          },
+          {
+            "x": 2.0,
+            "z": 102.0,
+            "bodyDistance": 95.01335144042969,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.287818908691406
+          },
+          {
+            "x": 2.0,
+            "z": 104.0,
+            "bodyDistance": 94.79814910888672,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.82746124267578
+          },
+          {
+            "x": 2.0,
+            "z": 106.0,
+            "bodyDistance": 94.66380310058594,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.173171997070312
+          },
+          {
+            "x": 2.0,
+            "z": 108.0,
+            "bodyDistance": 94.80036926269531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -14.844291687011719
+          },
+          {
+            "x": 2.0,
+            "z": 110.0,
+            "bodyDistance": 95.24261474609375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.086051940917969
+          },
+          {
+            "x": 2.0,
+            "z": 112.0,
+            "bodyDistance": 95.99732208251953,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -10.884269714355469
+          },
+          {
+            "x": 4.0,
+            "z": 102.0,
+            "bodyDistance": 94.984130859375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.431190490722656
+          },
+          {
+            "x": 4.0,
+            "z": 104.0,
+            "bodyDistance": 94.62659454345703,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -18.064682006835938
+          },
+          {
+            "x": 4.0,
+            "z": 106.0,
+            "bodyDistance": 94.50585174560547,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.199172973632812
+          },
+          {
+            "x": 4.0,
+            "z": 108.0,
+            "bodyDistance": 94.53255462646484,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.445083618164062
+          },
+          {
+            "x": 4.0,
+            "z": 110.0,
+            "bodyDistance": 95.02264404296875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.267524719238281
+          },
+          {
+            "x": 4.0,
+            "z": 112.0,
+            "bodyDistance": 95.8582992553711,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -10.976692199707031
+          }
+        ],
+        "expectedCovered": false
+      },
+      {
+        "region": "open_abdomen",
+        "probes": [
+          {
+            "x": -4.0,
+            "z": 88.0,
+            "bodyDistance": 91.95670318603516,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 90.0,
+            "bodyDistance": 92.08356475830078,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 92.0,
+            "bodyDistance": 91.92073822021484,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 94.0,
+            "bodyDistance": 91.5223388671875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 96.0,
+            "bodyDistance": 90.92501068115234,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 97.5,
+            "bodyDistance": 90.80677032470703,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 88.0,
+            "bodyDistance": 90.84808349609375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 90.0,
+            "bodyDistance": 90.78070068359375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 92.0,
+            "bodyDistance": 90.6455078125,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 94.0,
+            "bodyDistance": 90.60211181640625,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 96.0,
+            "bodyDistance": 90.59230041503906,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 97.5,
+            "bodyDistance": 90.28070068359375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 88.0,
+            "bodyDistance": 90.78890991210938,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 90.0,
+            "bodyDistance": 90.63679504394531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 92.0,
+            "bodyDistance": 90.48615264892578,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 94.0,
+            "bodyDistance": 90.4422836303711,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 96.0,
+            "bodyDistance": 90.47769927978516,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 97.5,
+            "bodyDistance": 90.46607971191406,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 88.0,
+            "bodyDistance": 90.84807586669922,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 90.0,
+            "bodyDistance": 90.78070068359375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 92.0,
+            "bodyDistance": 90.6455078125,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 94.0,
+            "bodyDistance": 90.60212707519531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 96.0,
+            "bodyDistance": 90.5923080444336,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 97.5,
+            "bodyDistance": 90.28070831298828,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 88.0,
+            "bodyDistance": 91.95670318603516,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 90.0,
+            "bodyDistance": 92.08356475830078,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 92.0,
+            "bodyDistance": 91.92073822021484,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 94.0,
+            "bodyDistance": 91.5223388671875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 96.0,
+            "bodyDistance": 90.92501068115234,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 97.5,
+            "bodyDistance": 90.80677032470703,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          }
+        ],
+        "expectedCovered": false
+      }
+    ],
+    "forearmMetalMaximumAbsXNative": 45.699974060058594,
+    "nativeWristMinimumAbsX": 46.55265130544551,
+    "shinMetalZNative": [
+      12.19631576538086,
+      40.48576354980469
+    ],
+    "scope": "Small rest-T central coverage regions and evaluated metal endpoints, excluding deferred hair; not complete surface clearance"
+  },
+  "limits": [
+    "The small central rest coverage grid does not certify complete surface or every posed triangle clearance.",
+    "Plates, tassets and curves retain rigid reference-bone construction; skirt has a bounded analytic field.",
+    "The source body and glove/boot construction remain Robert/Moranar-derived; source closures are retained.",
+    "Head, hair and materials are provisional; this is not final Б4 shape or user art acceptance.",
+    "Native NIF armor export, game animations/equipment/lighting and installed replacement remain UNIMPLEMENTED/UNTESTED."
+  ]
+}

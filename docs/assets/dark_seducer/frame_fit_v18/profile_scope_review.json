@@ -1,0 +1,36 @@
+{
+  "status": "PASS bounded contour/placement input scope",
+  "baselineProfile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+  "baselineProfileSha256": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+  "profile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v18.json",
+  "profileSha256": "ad36a67b23e90a99e7b02213b80535b4f5ef650d17d9fc730e3d0bc5bc1ef425",
+  "rendererSha256": "ec654ec838b358772221d41108ed7d043b13275b8371627ea83cae924fd8eef5",
+  "baselineRendererSha256": "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+  "rendererNormalizedSha256": "f70368c0266c5de3cf8e00972a454af763fc14aafd159a6e76da5a90361a3dd9",
+  "expectedNormalizedRendererSha256": "f70368c0266c5de3cf8e00972a454af763fc14aafd159a6e76da5a90361a3dd9",
+  "rendererCodeUnchangedExceptDefault": true,
+  "normalizationPolicy": "Only the one parser default profile filename V17/V18 is replaced before comparison. Every other renderer byte must match V17; material/textile/body/casting code changes invalidate this focused scope.",
+  "clothScope": "refit",
+  "clothModeMatches": true,
+  "pinnedV17ClothSupport": false,
+  "relativeTierNormalOffsetsAuthorized": true,
+  "suspensionProgressAuthorized": false,
+  "immutableInputs": {
+    "bodyJson": true,
+    "bodyJsonSha256": true,
+    "materials": true,
+    "fitChecks": true,
+    "constructionChecks": true,
+    "allNonSkirtGeometryConfig": true
+  },
+  "changedProfilePaths": [
+    "geometry.skirt.sculptedPlates.fairBodySurface.tierNormalOffsetsNative[1]",
+    "geometry.skirt.sculptedPlates.tiers[1].leftBoundary",
+    "geometry.skirt.sculptedPlates.tiers[1].rightBoundary",
+    "id",
+    "revision",
+    "status"
+  ],
+  "unexpectedChangedProfilePaths": [],
+  "scope": "Input-scope proof only. With frozen cloth, complete non-Hip actual geometry/UV/full bindings must independently match V17. With refit cloth, exact protected groups and the existing actual SOURCE map suite are required. No contact/art/native PASS follows from this receipt."
+}

@@ -1,0 +1,88 @@
+{
+  "group": "plates",
+  "status": "PASS focused plates gates",
+  "clothScope": "refit",
+  "relativeTierNormalOffsetsAuthorized": false,
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430"
+  },
+  "checks": [
+    {
+      "name": "thickness",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/reproduce_checks/check_actual_plate_thickness.py",
+      "scriptSha256": "7730f8a1664e38156a4b80bf139ed2f62865666e5bbb82ece08db72a32a5b726",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/plate_thickness_review.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 32.44
+    },
+    {
+      "name": "shell",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_shell_offsets.py",
+      "scriptSha256": "77aecef02ad37982c6e691c9f5297b82caa502b1cc920966a1b1bf9350c0432d",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+        "--rejected-scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter.blend",
+        "--rejected-profile",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter_profile.json",
+        "--maximum-offset-factor",
+        "1.1",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/shell_offset_regression.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 36.49
+    },
+    {
+      "name": "plate_finish",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_plate_finishes.py",
+      "scriptSha256": "fb13e4f3d358503dcff5d8dd7d56305a1b8992015b30f2d7df88afb7596d36d4",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/plate_finish_regression.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 7.41
+    },
+    {
+      "name": "nesting",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_plate_nesting.py",
+      "scriptSha256": "0ebbb9c074676a2ca209b075e39b622bb989e8f112b9ff9a5775e6660b4fcd7b",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/plate_nesting_regression.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 9.62
+    }
+  ],
+  "scope": "Current focused contour/placement evidence with explicit cloth mode. Profile/renderer scope, exact protected groups, physical shells, complete core/trim contacts and full canonical motion are separate receipts. No test acceptance threshold is changed."
+}

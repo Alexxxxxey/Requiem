@@ -1,0 +1,129 @@
+{
+  "group": "construction",
+  "status": "FAIL focused construction gates; canonical full motion FAIL",
+  "clothScope": "refit",
+  "relativeTierNormalOffsetsAuthorized": true,
+  "suspensionProgressAuthorized": false,
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v18.json": "ad36a67b23e90a99e7b02213b80535b4f5ef650d17d9fc730e3d0bc5bc1ef425",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "ec654ec838b358772221d41108ed7d043b13275b8371627ea83cae924fd8eef5",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430"
+  },
+  "checks": [
+    {
+      "name": "full_construction",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_construction.py",
+      "scriptSha256": "6cf15edfac1808ccdd40cf321714f32fde2dd756785a8cd98e4ca934758ef784",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v18",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v18.json",
+        "--groups",
+        "skirt",
+        "--before-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v18/skirt_construction_review.json"
+      ],
+      "exitCode": 1,
+      "acceptedBoundedOutcome": false,
+      "error": null,
+      "elapsedSeconds": 175.42
+    },
+    {
+      "name": "all_belt",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v18/reproduce_checks/all_belt_contacts.py",
+      "scriptSha256": "e3821c3e12099bdc177002e2e0f27c04412438bd5d06cd1046ebc9b85cf1e4c6",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v18",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v18.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 4.51
+    }
+  ],
+  "scope": "Current focused contour/placement evidence with explicit cloth mode. Profile/renderer scope, exact protected groups, physical shells, complete core/trim contacts and full canonical motion are separate receipts. No test acceptance threshold is changed.",
+  "requiredProtectedPoseGates": {
+    "status": "FAIL protected pose regression",
+    "checks": {
+      "t": false,
+      "a": false,
+      "cast": false,
+      "strideHipBodyZero": true,
+      "strideHipArmZero": true,
+      "strideNewGarmentBodyZero": true,
+      "strideNewGarmentArmZero": true,
+      "tActualPlateStackPass": true,
+      "aActualPlateStackPass": true,
+      "castActualPlateStackPass": true,
+      "strideActualPlateStackPass": true,
+      "sitActualPlateStackPass": true,
+      "strideFourAttachmentsPass": true,
+      "allTwentyRivetAxesPass": true
+    },
+    "actualPlateStackStatuses": {
+      "t": "PASS actual formed plate nesting",
+      "a": "PASS actual formed plate nesting",
+      "cast": "PASS actual formed plate nesting",
+      "stride": "PASS actual formed plate nesting",
+      "sit": "PASS actual formed plate nesting"
+    },
+    "strideAttachmentStatuses": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ],
+    "actualRivetAxisDotsByPose": {
+      "t": [
+        0.9999999658244558,
+        0.940710646171694,
+        0.9999999977315477,
+        1.0000000769282622
+      ],
+      "a": [
+        0.9999999658244558,
+        0.940710646171694,
+        0.9999999977315477,
+        1.0000000769282622
+      ],
+      "cast": [
+        0.9999999658244558,
+        0.940710646171694,
+        0.9999999977315477,
+        1.0000000769282622
+      ],
+      "stride": [
+        0.999999972055607,
+        0.9407118594048213,
+        0.9999999714494482,
+        0.9999999918644566
+      ],
+      "sit": [
+        1.000000092423366,
+        0.9407229468103928,
+        1.0000000415201191,
+        1.0000000064676604
+      ]
+    },
+    "scope": "Explicit bounded completion witnesses only; canonical full-motion status below is retained exactly."
+  },
+  "canonicalFullMotionStatus": "FAIL",
+  "canonicalExitCode": 1,
+  "canonicalOverallWasNotUpgraded": true,
+  "requiredAllBeltContactGates": {
+    "status": "PASS",
+    "receipt": "all_belt_contact_review.json",
+    "crossingsByPose": {
+      "t": 0,
+      "stride": 0
+    },
+    "helperSha256": "e3821c3e12099bdc177002e2e0f27c04412438bd5d06cd1046ebc9b85cf1e4c6",
+    "scope": "Every Belt / object, including hidden originals, versus canonical actual Hip side core/trim prefixes in saved T and stride. Actual evaluated triangles; unchanged canonical pack/intersections and EPS. Skirt suspension tabs intentionally touching metal are excluded by their own names. Not general collision, all-pose belt or art acceptance."
+  }
+}

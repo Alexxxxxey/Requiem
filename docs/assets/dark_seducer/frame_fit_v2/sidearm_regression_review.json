@@ -1,0 +1,287 @@
+{
+  "date": "2026-11-19",
+  "status": "PASS / final frozen A-pose visible rear-sidearm regression",
+  "scope": "Exact same72 source-camera pixels through evaluated final scene; bounded visible-region regression, not global/all-motion clearance",
+  "sourceBuildReportSha256": "32838a0c162aaf329e2493c0656ed3e6a4334f86c81595ccdcd6fcf1499bae04",
+  "profileSha256": "faaa00065b5ada7eeacbd35fd57cf0327816e6378363a93a7cbc7e17e2fa1e25",
+  "rendererSha256": "b5e654ce577cc2f102a7adeb767f1179c092ba6d14e8e137131b60904770f358",
+  "bodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "sourceScene": {
+    "path": "armor_a_pose.blend",
+    "sha256": "4b49cecfa7ad25d67cf29dd24da7d6d3a0b38063d9d47f28cde6c8a9a4d54fea"
+  },
+  "camera": {
+    "name": "armor_open_back",
+    "eyeNative": [
+      0,
+      -220,
+      109
+    ],
+    "targetNative": [
+      0,
+      0,
+      108
+    ],
+    "orthographicScaleNative": 48
+  },
+  "before": {
+    "image": "sidearm_regression/before_open_back.png",
+    "imageSha256": "35445d666a5601b6f84141a26d553edcb1c37d5cb3c9e96b285e7e3a4db1adce",
+    "pixelHits": "sidearm_regression/before_pixel_hits.json",
+    "pixelHitsSha256": "7613c32dc8f65836a24dcd181ee0ce81901af5298c4ecf714923e79241a731e6",
+    "historicalSourceSceneSha256": "dcad7239072b1bd1f07c2e22eb48e4e4368fce44bb7bef73a543f3d56084b336",
+    "sourceSceneNote": "Before scene has been superseded at its original path; archived image and exact hit evidence are retained"
+  },
+  "after": {
+    "image": "sidearm_regression/after_open_back.png",
+    "imageSha256": "0fb28605048719a7dee70545e1f86bb6599ded32338a93c3dfe9ffca590ce99c",
+    "pixelHits": "sidearm_regression/after_pixel_hits.json",
+    "pixelHitsSha256": "6fc8075a8ba84465e5c43bead52f4223f675e0ee428cf11019492768ab69a69f"
+  },
+  "sampledPixels": 72,
+  "visibleMetalBefore": 26,
+  "visibleMetalAfter": 0,
+  "bodyFirstHitsAfter": 72,
+  "metalPixelsReplacedByBody": 26,
+  "bodyHitPositionToleranceNative": 0.0001,
+  "maximumBodyHitPositionChangeNative": 4.482269287109375e-05,
+  "pairs": [
+    {
+      "pixel": [
+        306,
+        629
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 3.314018249511719e-05
+    },
+    {
+      "pixel": [
+        306,
+        631
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 1.2971373089538044e-05
+    },
+    {
+      "pixel": [
+        306,
+        633
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 2.011919445971468e-05
+    },
+    {
+      "pixel": [
+        307,
+        635
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 1.1306672765139938e-05
+    },
+    {
+      "pixel": [
+        307,
+        637
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 2.5272369384765625e-05
+    },
+    {
+      "pixel": [
+        307,
+        639
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 2.09808349609375e-05
+    },
+    {
+      "pixel": [
+        307,
+        641
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 3.9577484130859375e-05
+    },
+    {
+      "pixel": [
+        309,
+        641
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 3.3855438232421875e-05
+    },
+    {
+      "pixel": [
+        309,
+        643
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 4.482269287109375e-05
+    },
+    {
+      "pixel": [
+        309,
+        645
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 1.1444091796875e-05
+    },
+    {
+      "pixel": [
+        311,
+        645
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 1.3953089607619793e-05
+    },
+    {
+      "pixel": [
+        311,
+        648
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 2.4240264453263963e-05
+    },
+    {
+      "pixel": [
+        313,
+        650
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 4.315376281738281e-05
+    },
+    {
+      "pixel": [
+        313,
+        652
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 1.3359952665445232e-05
+    },
+    {
+      "pixel": [
+        321,
+        664
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 7.152557373046875e-06
+    },
+    {
+      "pixel": [
+        323,
+        664
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 2.86102294921875e-06
+    },
+    {
+      "pixel": [
+        323,
+        666
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 1.5735626220703125e-05
+    },
+    {
+      "pixel": [
+        323,
+        668
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 7.688768146799611e-06
+    },
+    {
+      "pixel": [
+        327,
+        676
+      ],
+      "metalBefore": "Cuirass / continuous closed front",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 4.410743713378906e-05
+    },
+    {
+      "pixel": [
+        329,
+        676
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 2.6702880859375e-05
+    },
+    {
+      "pixel": [
+        327,
+        678
+      ],
+      "metalBefore": "Cuirass / continuous closed front",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 1.0251998901367188e-05
+    },
+    {
+      "pixel": [
+        329,
+        678
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim L",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 4.027580718037664e-05
+    },
+    {
+      "pixel": [
+        327,
+        680
+      ],
+      "metalBefore": "Cuirass / continuous closed front",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 2.1918954724428566e-05
+    },
+    {
+      "pixel": [
+        329,
+        680
+      ],
+      "metalBefore": "Cuirass / continuous closed front",
+      "bodyAfter": "Requiem Fit / Tri Left Upper Arm",
+      "bodyHitPositionErrorNative": 2.0321600282058748e-05
+    },
+    {
+      "pixel": [
+        893,
+        635
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim R",
+      "bodyAfter": "Requiem Fit / Tri Right Upper Arm",
+      "bodyHitPositionErrorNative": 3.62396240234375e-05
+    },
+    {
+      "pixel": [
+        893,
+        637
+      ],
+      "metalBefore": "Cuirass / sculpted leaf edge / side rim R",
+      "bodyAfter": "Requiem Fit / Tri Right Upper Arm",
+      "bodyHitPositionErrorNative": 1.2874603271484375e-05
+    }
+  ],
+  "visualReview": "Final detail_armor_open_back.png inspected after the combined build; earlier small metallic slivers and sharp sidearm plates are absent in the reviewed region.",
+  "repairScope": "Owned cuirass sector/edge/strap trimming; source BODY input remains frozen. Body-hit positions agree within native BVH float precision in the repaired pixel set.",
+  "nativeMotionAndAllSurfaceAcceptance": "UNTESTED"
+}

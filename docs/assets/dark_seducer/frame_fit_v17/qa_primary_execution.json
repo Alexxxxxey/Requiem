@@ -1,0 +1,134 @@
+{
+  "group": "primary",
+  "status": "PASS focused primary gates",
+  "clothScope": "refit",
+  "relativeTierNormalOffsetsAuthorized": false,
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json": "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430"
+  },
+  "checks": [
+    {
+      "name": "profile_scope",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/reproduce_checks/scope_audit.py",
+      "scriptSha256": "b169c23a8025c266c57ec8a56f4aaec69c0a32f3aa1fe4799c0c09c49dea3b82",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+        "--profile-sha",
+        "cc9ab871657b43eb8ac259b56d56c1333fd3d27791b0762c0458380eb3d3367c",
+        "--renderer-sha",
+        "5acda70e9e2667a0557d7459132b1488d50189414a9b0e5c6fac95a74351754d",
+        "--cloth-scope",
+        "refit"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 0.02
+    },
+    {
+      "name": "scene",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/verify_requiem_body_scene.py",
+      "scriptSha256": "674a9826277e98f68b5e113356171e2cb809d700b278fdfefc970a46f5c0ad56",
+      "arguments": [
+        "--armor-study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17",
+        "--armor-profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 111.5
+    },
+    {
+      "name": "frozen",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_boot_revision.py",
+      "scriptSha256": "243ee740210df61e44fda8bbe81298e3eba168410afc7929f67ce336b54ff614",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+        "--change-scope",
+        "fit",
+        "--before-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v16"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 167.01
+    },
+    {
+      "name": "source",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/reproduce_checks/test_source_cloth_weights.py",
+      "scriptSha256": "66493897b3a7fdc16d418d886b09a6b4c3c61782cc65c160f9ef5c86fb89c61d",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v17.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v17/source_binding_regression.json"
+      ],
+      "exitCode": 0,
+      "acceptedBoundedOutcome": true,
+      "error": null,
+      "elapsedSeconds": 11.45
+    }
+  ],
+  "scope": "Current focused contour/placement evidence with explicit cloth mode. Profile/renderer scope, exact protected groups, physical shells, complete core/trim contacts and full canonical motion are separate receipts. No test acceptance threshold is changed.",
+  "requiredExactFrozenGates": {
+    "status": "PASS",
+    "receipt": "fit_revision_review.json",
+    "changeScope": "fit",
+    "exactByPose": {
+      "t": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      },
+      "a": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      },
+      "cast": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      },
+      "stride": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      },
+      "sit": {
+        "body": true,
+        "head": true,
+        "allNonFitArmor": true,
+        "frozenBelt": true,
+        "rig": true
+      }
+    },
+    "scope": "Tolerance PASS is insufficient: actual coordinates and rig numeric values must be exactly0.0. Full topology/UV/shading/binding/visibility equality comes from the standard saved-surface guard."
+  },
+  "requiredRefitSourceGates": {
+    "status": "PASS full source cloth weights and actual negative controls",
+    "receipt": "source_binding_regression.json",
+    "scope": "Authorized Skirt coordinate changes do not waive actual complete SOURCE maps, triangle correspondence and full-weight negative controls."
+  }
+}

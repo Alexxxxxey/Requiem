@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-19",
+  "status": "TESTED / independent visual review of the final combined frozen authoring build; final character/native art acceptance UNTESTED",
+  "scope": "Actual final bare head in four views; helmet/profile, cuirass/open back and four full-outfit rest views. No source/edit/redraw of final images. This is qualitative art QA, not anatomical certification or complete motion clearance.",
+  "profileSha256": "faaa00065b5ada7eeacbd35fd57cf0327816e6378363a93a7cbc7e17e2fa1e25",
+  "rendererSha256": "b5e654ce577cc2f102a7adeb767f1179c092ba6d14e8e137131b60904770f358",
+  "sourceBuildReportSha256": "32838a0c162aaf329e2493c0656ed3e6a4334f86c81595ccdcd6fcf1499bae04",
+  "conceptReference": {
+    "path": "docs/assets/character_visuals/dark_seducer_robert_frame_v1/armor_turnaround.png",
+    "sha256": "3f2fa61288b4bdefac1edfee7a94f9a54e6e2a04b7fb0b971ecc7a7360c6e3ec",
+    "use": "Qualitative latest drawn color/shape target; no exact image-to-mesh or identical body-projection claim"
+  },
+  "imagesReviewed": [
+    {
+      "path": "detail_head_front.png",
+      "sha256": "34d4b1c200ccf328e8f69b3c4a3603625c785e379af5f27719f02ec84c5c9981"
+    },
+    {
+      "path": "detail_head_profile.png",
+      "sha256": "b0d85e724660f197537c2af2450a7b547f48baa4565b24bba409dc120bad96e2"
+    },
+    {
+      "path": "detail_head_back.png",
+      "sha256": "1c2bb152b2d2618c896a04fe68d8f84e73eeb8382d82662adf3cec8f016525c7"
+    },
+    {
+      "path": "detail_head_oblique.png",
+      "sha256": "51e094c9d6dd88ebb2bcfe79e9216c765540e328e5ac415215d8da8d68b48915"
+    },
+    {
+      "path": "detail_armor_helmet.png",
+      "sha256": "9681aaa7cd7d3dab1bb80e6714c8d84f167e237318bfc5051b6de07976fea35d"
+    },
+    {
+      "path": "detail_armor_face_profile.png",
+      "sha256": "054e2057a04a3a6000c02abc73bdec77185f97e3c41319360dc264f8cbec53a4"
+    },
+    {
+      "path": "detail_armor_chest.png",
+      "sha256": "93e098da925e2b9a8e1f7c4699bafd4d7a401d99d841345f064fa3f5fe728bda"
+    },
+    {
+      "path": "detail_armor_open_back.png",
+      "sha256": "0fb28605048719a7dee70545e1f86bb6599ded32338a93c3dfe9ffca590ce99c"
+    },
+    {
+      "path": "armor_a_front.png",
+      "sha256": "e6d5da27d48a03541332e318369e0ff20a6af2a4a4ecd9b981d6caadc37f1dbc"
+    },
+    {
+      "path": "armor_a_profile_right.png",
+      "sha256": "1c1b6fd1a461870f8dc7711afac7a80d5ef321d61b0939d1b847f4d1bbc2502b"
+    },
+    {
+      "path": "armor_a_back.png",
+      "sha256": "82976ff58be80244a6a837852d8f5845cff7b812e733151a499aae3805cfd72b"
+    },
+    {
+      "path": "armor_a_oblique_right.png",
+      "sha256": "5be389a1962869bc63dc13755de1a462a7a9573d95aa652b46d434c61ddca90b"
+    }
+  ],
+  "improvements": [
+    "Connected CC0-derived adult face topology with embedded eyes, nose, lips, jaw and ears replaces the earlier analytic oval; no Westly mesh/texture is used.",
+    "Crown follows the actual evaluated skull. The reviewed views show no earlier polar gap, exposed hair-root caps or upper-ear strips through the helmet.",
+    "Hair has overlapping dark volumetric strand groups with unequal length and restrained waves; it leaves the central back open.",
+    "Closed cropped chest, open abdomen/back, compact paired pauldrons, leather fingers/feet, green skirt and bare knees preserve the accepted outfit coverage and palette.",
+    "Chest crescent and pendant are visible; leaf outlines, buckles and metallic edges read more clearly than the first fitting."
+  ],
+  "remainingArtLimitations": [
+    {
+      "id": "face-finish",
+      "status": "KNOWN ISSUE / unfinished art",
+      "observation": "The face remains a neutral CC0-based foundation with simple color study. Mouth is slightly parted; skin, eyebrows, eyes and exact character likeness are not final."
+    },
+    {
+      "id": "bare-neck-transition",
+      "status": "KNOWN ISSUE / unfinished fit",
+      "observation": "Bare head back/profile views retain a transverse transition at the own neck-to-BODY join. The worn collar hides it in the outfit views."
+    },
+    {
+      "id": "hair-style",
+      "status": "KNOWN ISSUE / unfinished art",
+      "observation": "Hair is still stylized coarse groups rather than a dense finished hair groom or production hair-card texture set."
+    },
+    {
+      "id": "concept-contours",
+      "status": "KNOWN ISSUE / qualitative mismatch",
+      "observation": "Collar is taller/more cylindrical, pauldrons more rounded and greaves/tassets straighter/simpler than the drawn target; no exact-concept-match claim."
+    },
+    {
+      "id": "surface-detail",
+      "status": "KNOWN ISSUE / unfinished art",
+      "observation": "Skirt pleats, organic metal ornament and material maps remain simplified. Procedural microdetail is not a finished baked texture/UV delivery."
+    }
+  ],
+  "crownClearanceReceipt": {
+    "path": "crown_clearance_review.json",
+    "sha256": "a552f07ff984336231d70e635210b3dd07496e7e5616b27e6ff7bccf7580bc08",
+    "scope": "Independent final saved-scene readback, evaluated rest crown/cap nodes and face-centroid radial probes only; not horns/hair/all poses"
+  },
+  "thirdPartyReferenceBoundary": "Westly heads were inspected/rendered separately in /private/tmp as read-only style references. No Westly head/texture data is copied into the reviewed model or this gallery.",
+  "installedGameModifiedByReview": false,
+  "codeOrProfileModifiedByReview": false,
+  "summaryRU": "Версия заметно ближе к рисунку по составу и силуэту брони, цветам и открытой спине. Голова теперь связная человеческая основа, шлем посажен на её фактическую поверхность. Полного сходства с концептом, готовых лица/волос/текстур или нативной анимационной проверки эта ревизия не подтверждает.",
+  "resolvedVisibleIssues": [
+    {
+      "id": "rear-underarm-edge",
+      "status": "TESTED / repaired in final owned cuirass",
+      "observation": "Earlier rear-sidearm slivers are absent; the same26 formerly metallic pixels now hit unchanged BODY surfaces within BVH float tolerance.",
+      "receipt": "sidearm_regression_review.json",
+      "receiptSha256": "72bd6e19982408802be45def0727423652855046066cb0474f5a13b6e51951f9"
+    }
+  ],
+  "finalCombinedBuildReinspection": "All12 final PNGs re-inspected in temporary unretouched contact sheets after the fresh ARMOR_STUDY_DONE. Source full-size images and their current hashes are listed above."
+}

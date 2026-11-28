@@ -1,0 +1,620 @@
+{
+  "status": "PASS projected curvature-direction controls only",
+  "scope": "Analytic projected curves including hidden roots; not actual rendered-pixel, 3D wall/contact, artistic or native-game acceptance.",
+  "inputSha256": {
+    "tools/body_assets/dark_seducer_frame_fit_v19.json": "d2d69c2b6c20fcd5d224ce6189e113098454582c41ab0a5da3d755cf8c3f6c22",
+    "tools/body_assets/dark_seducer_frame_fit_v20.json": "2c0fd6609ad4bdf6ec0ff852873e1cac9046404a7dacd23024ae98d8c7790de6",
+    "tools/blender_dark_seducer_blockout.py": "90944aab520ac4c45214a2f61a104cf88edd214a14f1e2ac48a8ed62b35262b8",
+    "tools/body_assets/dark_seducer_frame_fit_v20_lower_chart.json": "63763c8cae6ee09f67518b2f42b1ae0457829a873dedd55d6a030b8d9d4ea03a"
+  },
+  "reproductionScriptSha256": "1cd0457bbf246032d61d72f17fc7d542b9aa0860d1bf9ece02ad1718aa34804d",
+  "image": "docs/assets/dark_seducer/frame_fit_v20/curvature_projection_review.png",
+  "imageSha256": "a8add19c61491fb6d3081be63e8b9dde1d7ab422fd6c06d39ae0b62d659a1a95",
+  "unchanged": [
+    "shared fair body envelope",
+    "entire upper tier",
+    "nominal wall thickness",
+    "both complete lower-boundary first/last endpoints",
+    "both raised teeth"
+  ],
+  "internalRearCavityMoved": {
+    "V19RelativeAngleZNative": [
+      1.1,
+      78.8
+    ],
+    "V20RelativeAngleZNative": [
+      1.18,
+      78.8
+    ],
+    "scope": "This internal knot intentionally moves to remove the reentrant hook; it is not a preserved overall cut endpoint."
+  },
+  "records": [
+    {
+      "name": "Front neck",
+      "cameraEyeNative": [
+        0.0,
+        220.0,
+        79.0
+      ],
+      "expected": "RIGHT to cloth",
+      "V19": {
+        "controlsRelativeAngleZNative": [
+          [
+            -0.62,
+            83.15
+          ],
+          [
+            -0.72,
+            81.9
+          ],
+          [
+            -0.955,
+            79.7
+          ],
+          [
+            -0.995,
+            79.7
+          ]
+        ],
+        "minimumSignedScreenXBowNative": -0.41939885459224513,
+        "maximumSignedScreenXBowNative": 0.0,
+        "screenXEndpointDeltaNative": 2.724722577222058,
+        "screenYEndpointDeltaNative": 3.426140736630984,
+        "minimumScreenXStepNative": 0.0011464373675567074,
+        "minimumScreenYStepNative": 9.227868787320403e-06
+      },
+      "V20": {
+        "controlsRelativeAngleZNative": [
+          [
+            -0.62,
+            83.15
+          ],
+          [
+            -0.9,
+            82.5
+          ],
+          [
+            -0.995,
+            80.6
+          ],
+          [
+            -0.995,
+            79.7
+          ]
+        ],
+        "minimumSignedScreenXBowNative": 0.0,
+        "maximumSignedScreenXBowNative": 0.9373310985506431,
+        "screenXEndpointDeltaNative": 2.724722577222058,
+        "screenYEndpointDeltaNative": 3.426140736630984,
+        "minimumScreenXStepNative": -0.0002473697607867642,
+        "minimumScreenYStepNative": 0.001985318145997894
+      }
+    },
+    {
+      "name": "Rear root",
+      "cameraEyeNative": [
+        0.0,
+        -220.0,
+        79.0
+      ],
+      "expected": "LEFT to cloth",
+      "V19": {
+        "controlsRelativeAngleZNative": [
+          [
+            0.78,
+            81.15
+          ],
+          [
+            0.93,
+            81.2
+          ],
+          [
+            1.06,
+            79.2
+          ],
+          [
+            1.1,
+            78.8
+          ]
+        ],
+        "minimumSignedScreenXBowNative": -0.5731827584413391,
+        "maximumSignedScreenXBowNative": 0.0,
+        "screenXEndpointDeltaNative": -2.529448322051409,
+        "screenYEndpointDeltaNative": 2.4342552122774634,
+        "minimumScreenXStepNative": -0.003812288616742876,
+        "minimumScreenYStepNative": -0.00011080829106902002
+      },
+      "V20": {
+        "controlsRelativeAngleZNative": [
+          [
+            0.78,
+            81.15
+          ],
+          [
+            1.15,
+            81.15
+          ],
+          [
+            1.16,
+            79.7
+          ],
+          [
+            1.18,
+            78.8
+          ]
+        ],
+        "minimumSignedScreenXBowNative": -1.8232788235522115,
+        "maximumSignedScreenXBowNative": 0.0,
+        "screenXEndpointDeltaNative": -3.4028532583389026,
+        "screenYEndpointDeltaNative": 2.4400399772114127,
+        "minimumScreenXStepNative": -0.00925151263780144,
+        "minimumScreenYStepNative": 8.434850326466403e-05
+      }
+    },
+    {
+      "name": "Rear long edge",
+      "cameraEyeNative": [
+        0.0,
+        -220.0,
+        79.0
+      ],
+      "expected": "RIGHT monotone, S curve",
+      "V19": {
+        "controlsRelativeAngleZNative": [
+          [
+            1.22,
+            79.5
+          ],
+          [
+            1.22,
+            77.8
+          ],
+          [
+            1.08,
+            76.0
+          ],
+          [
+            1.03,
+            74.9
+          ],
+          [
+            0.98,
+            73.8
+          ],
+          [
+            0.9,
+            69.0
+          ],
+          [
+            0.78,
+            65.8
+          ]
+        ],
+        "minimumSignedScreenXBowNative": -0.11870195736892875,
+        "maximumSignedScreenXBowNative": 0.8041936566162491,
+        "screenXEndpointDeltaNative": 5.783532930995032,
+        "screenYEndpointDeltaNative": 13.811212618026417,
+        "minimumScreenXStepNative": 0.0017839286714691482,
+        "minimumScreenYStepNative": 0.006663075545930042
+      },
+      "V20": {
+        "controlsRelativeAngleZNative": [
+          [
+            1.22,
+            79.5
+          ],
+          [
+            1.247988,
+            77.8
+          ],
+          [
+            1.137467,
+            76.0
+          ],
+          [
+            1.137467,
+            75.37161
+          ],
+          [
+            1.137467,
+            74.74322
+          ],
+          [
+            0.800307,
+            69.0
+          ],
+          [
+            0.78,
+            65.8
+          ]
+        ],
+        "minimumSignedScreenXBowNative": -0.3923192304111982,
+        "maximumSignedScreenXBowNative": 0.5155834275824223,
+        "screenXEndpointDeltaNative": 5.783532930995032,
+        "screenYEndpointDeltaNative": 13.811212618026417,
+        "minimumScreenXStepNative": 1.5325507086494383e-05,
+        "minimumScreenYStepNative": 0.00384040700222954,
+        "normalizedDxDyAtY": {
+          "0.01": 0.0895109926403388,
+          "0.1": 0.7281259118557972,
+          "0.25": 1.1633561451256078,
+          "0.35": 1.3584941308828924,
+          "0.5": 1.4513477111250774,
+          "0.65": 1.2874260599360177,
+          "0.8": 0.9552041917900195,
+          "0.95": 0.3398055102408633,
+          "0.99": 0.07786887551241932
+        },
+        "monotoneScreenX": true,
+        "monotoneScreenY": true,
+        "earlyChordDeviation": -0.06419149014672137,
+        "lateChordDeviation": 0.08879852028926793
+      },
+      "conceptTraceNormalized": {
+        "source": "User-marked rear-long-edge sheet samples, endpoint normalized; drawing is not a calibrated projection",
+        "x": [
+          0.0,
+          0.087,
+          0.391,
+          0.739,
+          0.913,
+          1.0
+        ],
+        "y": [
+          0.0,
+          0.154,
+          0.413,
+          0.676,
+          0.858,
+          1.0
+        ],
+        "V20XAtSameY": [
+          0.0,
+          0.08616851179725794,
+          0.3833647305111867,
+          0.7510169504019923,
+          0.9388539777695254,
+          1.0
+        ],
+        "maximumNormalizedXDifference": 0.02585397776952536
+      }
+    }
+  ],
+  "notchG1DirectionContinuity": [
+    {
+      "name": "Front notch",
+      "pointRelativeAngleZNative": [
+        -0.995,
+        79.7
+      ],
+      "incomingCutTangent": [
+        0.0,
+        -0.8999999999999915
+      ],
+      "outgoingCutTangent": [
+        0.0,
+        -0.10000000000000853
+      ],
+      "unitCutTangentDot": 1.0,
+      "unitCutTangentCrossMagnitude": 0.0,
+      "unitPhysicalTangentDot": 1.0,
+      "unitPhysicalTangentCrossMagnitude": 1.734723475976807e-18,
+      "outgoingToIncomingParameterSpeedRatio": 0.11111111111112164,
+      "geometricG1PositiveParallel": true,
+      "equalParametricSpeedC1": false,
+      "scope": "G1 geometric direction continuity. Incoming/outgoing parameter speeds intentionally differ; C1 speed equality is not claimed."
+    },
+    {
+      "name": "Rear notch",
+      "pointRelativeAngleZNative": [
+        1.18,
+        78.8
+      ],
+      "incomingCutTangent": [
+        0.020000000000000018,
+        -0.9000000000000057
+      ],
+      "outgoingCutTangent": [
+        0.0020000000000000018,
+        -0.09000000000000341
+      ],
+      "unitCutTangentDot": 1.0,
+      "unitCutTangentCrossMagnitude": 7.003282455434075e-16,
+      "unitPhysicalTangentDot": 1.0,
+      "unitPhysicalTangentCrossMagnitude": 7.099137047683143e-15,
+      "outgoingToIncomingParameterSpeedRatio": 0.10000000000000317,
+      "geometricG1PositiveParallel": true,
+      "equalParametricSpeedC1": false,
+      "scope": "G1 geometric direction continuity. Incoming/outgoing parameter speeds intentionally differ; C1 speed equality is not claimed."
+    }
+  ],
+  "rearSAspectAndProjection": {
+    "markedConceptEndpointSpanPixels": [
+      230,
+      247
+    ],
+    "markedConceptHorizontalToVerticalAspect": 0.9311740890688259,
+    "actualRearCameraEndpointSpanNative": [
+      5.783532930995032,
+      13.811212618026417
+    ],
+    "actualRearHorizontalToVerticalAspect": 0.4187563460898687,
+    "normalizedEarlySagV20": -0.06783148820274205,
+    "normalizedEarlySagMarkedConcept": -0.067,
+    "scope": "The illustration and actual rear camera have different endpoint aspect ratios. Endpoint-normalized curvature direction is checked separately; no calibrated pixel-contour or amplitude identity is claimed."
+  },
+  "rearRootMonotonicity": [
+    {
+      "camera": "back",
+      "cameraEyeNative": [
+        0.0,
+        -220.0,
+        79.0
+      ],
+      "portion": "root_only",
+      "samples": 10001,
+      "actualControlsRelativeAngleZNative": [
+        [
+          0.78,
+          81.15
+        ],
+        [
+          1.15,
+          81.15
+        ],
+        [
+          1.16,
+          79.7
+        ],
+        [
+          1.18,
+          78.8
+        ]
+      ],
+      "strictScreenXDecreasing": true,
+      "positiveScreenXStepCount": 0,
+      "maximumScreenXStepNative": -1.6946606819168153e-05,
+      "minimumScreenXStepNative": -0.0009253860275304504,
+      "rejectedHookNegative": {
+        "status": "PASS rejected",
+        "controlsRelativeAngleZNative": [
+          [
+            0.78,
+            81.15
+          ],
+          [
+            1.25,
+            81.15
+          ],
+          [
+            1.2,
+            79.7
+          ],
+          [
+            1.1,
+            78.8
+          ]
+        ],
+        "nonDecreasingScreenXStepCount": 4112,
+        "maximumScreenXStepNative": 0.0003789621243681651
+      },
+      "scope": "Finite analytic projection samples in this stated camera. Actual rendered visibility, shell contacts and native game behavior remain separate."
+    },
+    {
+      "camera": "back",
+      "cameraEyeNative": [
+        0.0,
+        -220.0,
+        79.0
+      ],
+      "portion": "root_through_tooth",
+      "samples": 10001,
+      "actualControlsRelativeAngleZNative": [
+        [
+          0.78,
+          81.15
+        ],
+        [
+          1.15,
+          81.15
+        ],
+        [
+          1.16,
+          79.7
+        ],
+        [
+          1.18,
+          78.8
+        ],
+        [
+          1.182,
+          78.71
+        ],
+        [
+          1.2,
+          79.1
+        ],
+        [
+          1.22,
+          79.5
+        ]
+      ],
+      "strictScreenXDecreasing": true,
+      "positiveScreenXStepCount": 0,
+      "maximumScreenXStepNative": -4.358572763152324e-06,
+      "minimumScreenXStepNative": -0.001850720241208137,
+      "rejectedHookNegative": {
+        "status": "PASS rejected",
+        "controlsRelativeAngleZNative": [
+          [
+            0.78,
+            81.15
+          ],
+          [
+            1.25,
+            81.15
+          ],
+          [
+            1.2,
+            79.7
+          ],
+          [
+            1.1,
+            78.8
+          ],
+          [
+            1.09,
+            78.71
+          ],
+          [
+            1.18,
+            79.1
+          ],
+          [
+            1.22,
+            79.5
+          ]
+        ],
+        "nonDecreasingScreenXStepCount": 2334,
+        "maximumScreenXStepNative": 0.0007578947037538697
+      },
+      "scope": "Finite analytic projection samples in this stated camera. Actual rendered visibility, shell contacts and native game behavior remain separate."
+    },
+    {
+      "camera": "rear_oblique",
+      "cameraEyeNative": [
+        115.0,
+        -180.0,
+        95.0
+      ],
+      "portion": "root_only",
+      "samples": 10001,
+      "actualControlsRelativeAngleZNative": [
+        [
+          0.78,
+          81.15
+        ],
+        [
+          1.15,
+          81.15
+        ],
+        [
+          1.16,
+          79.7
+        ],
+        [
+          1.18,
+          78.8
+        ]
+      ],
+      "strictScreenXDecreasing": true,
+      "positiveScreenXStepCount": 0,
+      "maximumScreenXStepNative": -7.558113252148502e-05,
+      "minimumScreenXStepNative": -0.0012790245322342741,
+      "rejectedHookNegative": {
+        "status": "PASS rejected",
+        "controlsRelativeAngleZNative": [
+          [
+            0.78,
+            81.15
+          ],
+          [
+            1.25,
+            81.15
+          ],
+          [
+            1.2,
+            79.7
+          ],
+          [
+            1.1,
+            78.8
+          ]
+        ],
+        "nonDecreasingScreenXStepCount": 3543,
+        "maximumScreenXStepNative": 0.00033908458986076084
+      },
+      "scope": "Finite analytic projection samples in this stated camera. Actual rendered visibility, shell contacts and native game behavior remain separate."
+    },
+    {
+      "camera": "rear_oblique",
+      "cameraEyeNative": [
+        115.0,
+        -180.0,
+        95.0
+      ],
+      "portion": "root_through_tooth",
+      "samples": 10001,
+      "actualControlsRelativeAngleZNative": [
+        [
+          0.78,
+          81.15
+        ],
+        [
+          1.15,
+          81.15
+        ],
+        [
+          1.16,
+          79.7
+        ],
+        [
+          1.18,
+          78.8
+        ],
+        [
+          1.182,
+          78.71
+        ],
+        [
+          1.2,
+          79.1
+        ],
+        [
+          1.22,
+          79.5
+        ]
+      ],
+      "strictScreenXDecreasing": true,
+      "positiveScreenXStepCount": 0,
+      "maximumScreenXStepNative": -1.5225604482971278e-05,
+      "minimumScreenXStepNative": -0.002557830891388946,
+      "rejectedHookNegative": {
+        "status": "PASS rejected",
+        "controlsRelativeAngleZNative": [
+          [
+            0.78,
+            81.15
+          ],
+          [
+            1.25,
+            81.15
+          ],
+          [
+            1.2,
+            79.7
+          ],
+          [
+            1.1,
+            78.8
+          ],
+          [
+            1.09,
+            78.71
+          ],
+          [
+            1.18,
+            79.1
+          ],
+          [
+            1.22,
+            79.5
+          ]
+        ],
+        "nonDecreasingScreenXStepCount": 2030,
+        "maximumScreenXStepNative": 0.0006781220150955392
+      },
+      "scope": "Finite analytic projection samples in this stated camera. Actual rendered visibility, shell contacts and native game behavior remain separate."
+    }
+  ]
+}
