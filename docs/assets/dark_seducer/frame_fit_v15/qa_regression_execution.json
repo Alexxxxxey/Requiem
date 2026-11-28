@@ -1,0 +1,140 @@
+{
+  "group": "regression",
+  "status": "PASS execution",
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json": "3cd7d3acc0d7c3a2fa3d987d93c4db22ae57a3f13e6871f0ea2ea1fab3de83f8",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "51d526701fb298ca1d71f2fd2f09097eec09e626bbc9149ddb8087afb44f1d1a",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430"
+  },
+  "checks": [
+    {
+      "name": "source",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/reproduce_checks/test_source_cloth_weights.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/source_binding_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 11.78,
+      "error": null
+    },
+    {
+      "name": "waist",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/reproduce_checks/test_waist_probe.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/waist_probe_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 6.99,
+      "error": null
+    },
+    {
+      "name": "strict_ray",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_strict_rays.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/strict_ray_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 6.18,
+      "error": null
+    },
+    {
+      "name": "hem",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_hem_scope.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/hem_scope_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 4.94,
+      "error": null
+    },
+    {
+      "name": "shell",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_shell_offsets.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--rejected-scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter.blend",
+        "--rejected-profile",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter_profile.json",
+        "--maximum-offset-factor",
+        "1.1",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/shell_offset_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 6.97,
+      "error": null
+    },
+    {
+      "name": "plate_finish",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_plate_finishes.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/plate_finish_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.6,
+      "error": null
+    },
+    {
+      "name": "panel_lap",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_panel_laps.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/panel_lap_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 10.07,
+      "error": null
+    },
+    {
+      "name": "nesting",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/test_dark_seducer_plate_nesting.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/plate_nesting_regression.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 4.09,
+      "error": null
+    }
+  ],
+  "reproductionRunner": "docs/assets/dark_seducer/frame_fit_v15/reproduce_checks/final_authoring_qa.py",
+  "reproductionRunnerSha256": "5e6ed3d2aab0d1d1f4206ad91bd7c83adecfcb291c6c4052dc7fb58036d9027f",
+  "reproductionCommand": "/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python docs/assets/dark_seducer/frame_fit_v15/reproduce_checks/final_authoring_qa.py -- --group regression --study-dir docs/assets/dark_seducer/frame_fit_v15 --profile tools/body_assets/dark_seducer_frame_fit_v15.json --profile-sha 3cd7d3acc0d7c3a2fa3d987d93c4db22ae57a3f13e6871f0ea2ea1fab3de83f8 --renderer-sha 51d526701fb298ca1d71f2fd2f09097eec09e626bbc9149ddb8087afb44f1d1a"
+}

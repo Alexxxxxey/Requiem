@@ -1,0 +1,294 @@
+{
+  "status": "PASS requested plate-thickness refinement and protected authoring gates; canonical full motion remains FAIL",
+  "scope": "Current V14 authoring evidence only. Sixteen independent positive receipts retain their original bounded scopes; none upgrades failing cloth/seated construction, native-game export, native animations, or user art approval.",
+  "frozenSourcePins": {
+    "tools/body_assets/dark_seducer_frame_fit_v14.json": "1a3a2a8150b3aa98bfefe7f1ef12a739ffd13ba35639d37b60f41c01e555917d",
+    "tools/blender_dark_seducer_blockout.py": "4d5ad69d259a74739d846af8e69137b74df6d9d6ae3f662ee3a215cd195cf586",
+    "tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430",
+    "tools/check_dark_seducer_construction.py": "6cf15edfac1808ccdd40cf321714f32fde2dd756785a8cd98e4ca934758ef784"
+  },
+  "baseline": "docs/assets/dark_seducer/frame_fit_v13",
+  "assetCounts": {
+    "rawRenders": 55,
+    "composedSheets": 16,
+    "totalPng": 71,
+    "savedBlendScenes": 7
+  },
+  "positiveReceiptCount": 16,
+  "positiveReceipts": [
+    {
+      "file": "scene_verification.json",
+      "sha256": "dda4b63beb8595c9b207767ba2c2e917eb90fb4003733b5d25c3f59eed513684",
+      "status": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+      "scope": null
+    },
+    {
+      "file": "plate_revision_review.json",
+      "sha256": "e6e1dc370686d7b3b9eb5765a990315df63171d000b464bcc3237a887259c644",
+      "status": "PASS frozen five-pose surfaces and rig",
+      "scope": "Read-only actual evaluated surfaces, canonical oriented edge/polygon/triangle topology, geometric normals, UV, source binding metadata/full weights and rest/posed rig in stored T/A/cast/stride/sit. This is not a fit/collision, native animation or artistic acceptance certificate."
+    },
+    {
+      "file": "material_graph_review.json",
+      "sha256": "1634de6091f4bfd6ae0168752345b96cec74591f2429ad7e466319e6d167d68c",
+      "status": "PASS material graph regression and negative controls",
+      "scope": "Actual serialized source shader graph versus fresh legacy factory, active candidate link/value checks and 11 rejected graph mutations. Unused declared materials absent from the saved scene are recorded separately, not claimed as tested actual graphs. Visual contrast is separately inspected in paired real renders; native materials remain UNTESTED."
+    },
+    {
+      "file": "geometry_fit_review.json",
+      "sha256": "c345b5714bc83735f51966430ed23a4e7615eb1564280e852a5eb6751f86bb92",
+      "status": "PASS bounded T-pose probes",
+      "scope": "Read-only evaluated geometry only; UV, skin weights, shaders and frozen-body equality are independently reviewed elsewhere."
+    },
+    {
+      "file": "pose_cloth_fit_review.json",
+      "sha256": "2f09e3f763c31a1c3796843fbcc214d63d859b91fe3c79dccabe804e4a560c9f",
+      "status": "PASS bounded posed-cloth ROIs",
+      "scope": "Only the observed stride upper-front-hip and seated posterior-pelvis regions; actual stored poses, visible source nodes and triangle interiors against continuous cloth only. Not all-animation or complete contact certification."
+    },
+    {
+      "file": "plate_thickness_review.json",
+      "sha256": "1fa2e0d8040bd6a8756d9d5dd8fadcf1026e6ef07bd325ab22d44da36e0613a5",
+      "status": "PASS closed actual shells; bounded thickness measured",
+      "scope": "Four evaluated saved-mesh shells, edge-incidence closure and up to 1024 actual opposite-face probes. Thickness distribution is measured, not inferred from metadata; native delivery and other poses are not certified."
+    },
+    {
+      "file": "source_binding_regression.json",
+      "sha256": "341891f41d0ce0b8b37c8ed6873e610bd4a3833c66709328f350498193213d7b",
+      "status": "PASS full source cloth weights and actual negative controls",
+      "scope": "Mutations only in loaded memory; the saved BLEND/profile are never changed. Full-field accuracy is independent of normalization and source-surface choice."
+    },
+    {
+      "file": "waist_probe_regression.json",
+      "sha256": "6788f5b41c9839c8182cf439754f257181e7dadf919ad1741645c2c3295a1391",
+      "status": "PASS actual curved-waist ROI, below-waist hole rejection and historical flat-waist regression",
+      "scope": "Actual saved neutral scenes and an in-memory removed surface patch; not full solid containment, animation, native or artistic acceptance"
+    },
+    {
+      "file": "strict_ray_regression.json",
+      "sha256": "88fc503b031e113a971097165d24508793b82bb9b7c9d481bfcd1a592d2ec419",
+      "status": "PASS strict actual ray recovery and real-hole/outside-triangle rejection",
+      "scope": "QA precision only: strict original evaluated triangles on an opt-in BVH miss. Actual saved neutral geometry and in-memory negative controls; not full collision, motion, native or artistic acceptance."
+    },
+    {
+      "file": "hem_scope_regression.json",
+      "sha256": "c1a65c56b1b079039b6b7917ae8816fc50715328bf73b36c6b4a60379d7537a9",
+      "status": "PASS actual lower-hem scope and retained above-cut/hole demands",
+      "scope": "Actual neutral lower source boundary and visible BODY probes; no global ROI change, ignored hole or expanded tolerance. No motion, native or art acceptance."
+    },
+    {
+      "file": "shell_offset_regression.json",
+      "sha256": "7290873a6fae1431e6d801bf8e2601799f3186beec28d80e3054f1536f6c56bd",
+      "status": "PASS actual full-shell boundary and corner controls",
+      "scope": "All actual evaluated paired vertices and verified boundary walls; historical/rejected scenes read only and one temporary actual mesh mutation. No metadata-only acceptance, native, full-contact or all-motion claim."
+    },
+    {
+      "file": "plate_finish_regression.json",
+      "sha256": "508b1f124c7d6512acb4110cddd601c27de247c950b1c6f607657846aebcddd2",
+      "status": "PASS actual forged-plate face finishes and negative controls",
+      "scope": "Actual saved paired shell polygons, all four cores; legacy exact single-finish contract retained. Wrong physical wall/crown assignments rejected in memory only. No saved scene, profile or material graph is modified; not native or full-clearance acceptance."
+    },
+    {
+      "file": "panel_lap_regression.json",
+      "sha256": "b21da4089910e7369c8f0065ec4e76ef1f178786fe6ff2a2efbdc3bf558a8c12",
+      "status": "PASS actual sewn-panel laps and real crossed-edge negative control",
+      "scope": "The same canonical outer-panel lap gate used by full construction, over actual saved/evaluated meshes. One temporary real vertex is pushed through an adjacent lap while retaining closed topology. No profile/scene saved, threshold changed, or full/native/moving acceptance inferred."
+    },
+    {
+      "file": "plate_nesting_regression.json",
+      "sha256": "92d71ba1c20f1abd57e587dcdb48c3debc9d24b9488484d15aacafc60c8d9008",
+      "status": "PASS actual full plate stack and rejected closed-core vertex-only fixture",
+      "scope": "The same canonical whole upper/lower plate-stack owner over actual saved/evaluated geometry. The accepted scene includes real trim; the compact negative fixture contains four closed cores baked from a genuinely failed build. No scene/profile saved, contact excluded, or threshold changed. Not full motion, native or artistic acceptance."
+    },
+    {
+      "file": "body_input_regression.json",
+      "sha256": "8bc3212cc922051972a8ffc40a64121723e0de0cab96da2be5eb59c08cc72dad",
+      "status": "PASS eleven independent invalid-input negative cases",
+      "scope": "Only copies of parsed JSON were modified; no source/profile/model/reference files changed. This tests the bounded input contract, not native motion or artistic acceptance."
+    },
+    {
+      "file": "finite_mesh_review.json",
+      "sha256": "04bad10fc37a06c249bb6efef99cc67fdd757c74d41ac68d4aac6e32c6e4ab62",
+      "status": "PASS all actual geometry and rig coordinates finite",
+      "scope": "All saved Blender MESH/CURVE raw geometry and actual evaluated world-coordinate vertices, object matrices and armature rest/pose matrices. Read-only finite numeric audit; does not certify collision-free full motion or native-game behavior."
+    }
+  ],
+  "canonicalConstruction": {
+    "file": "skirt_construction_review.json",
+    "sha256": "e4be1b4c0029faf21072ce4eb52e867e6ea4561531556e9cc6c747a2dd4cbcc6",
+    "status": "FAIL",
+    "requiredProtectedPoseGates": {
+      "status": "PASS",
+      "checks": {
+        "t": true,
+        "a": true,
+        "cast": true,
+        "strideHipBodyZero": true,
+        "strideHipArmZero": true,
+        "strideNewGarmentBodyZero": true,
+        "strideNewGarmentArmZero": true
+      },
+      "strideActualHipBodyPairs": 0,
+      "strideActualHipArmPairs": 0,
+      "scope": "Additional explicit completion witnesses; does not replace or upgrade the canonical overall full-motion FAIL."
+    },
+    "poses": {
+      "t": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "outerPanelLapStatus": "PASS",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        }
+      },
+      "a": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "outerPanelLapStatus": "PASS",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        }
+      },
+      "cast": {
+        "status": "PASS bounded garment construction",
+        "hipBodyTrianglePairs": 0,
+        "hipClothTrianglePairs": 0,
+        "hipAllClothTrianglePairs": 0,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "waistStatus": "PASS actual fitted waistband",
+        "outerPanelLapStatus": "PASS",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        }
+      },
+      "stride": {
+        "status": "FAIL",
+        "hipBodyTrianglePairs": 0,
+        "hipClothTrianglePairs": 2339,
+        "hipAllClothTrianglePairs": 4987,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 0,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 0,
+        "waistStatus": "FAIL",
+        "outerPanelLapStatus": "PASS",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        }
+      },
+      "sit": {
+        "status": "FAIL",
+        "hipBodyTrianglePairs": 650,
+        "hipClothTrianglePairs": 8695,
+        "hipAllClothTrianglePairs": 17624,
+        "hipArmArmorTrianglePairs": 0,
+        "newGarmentBodyTrianglePairs": 1583,
+        "newGarmentArmTrianglePairs": 0,
+        "continuousClothBodyTrianglePairs": 678,
+        "waistStatus": "FAIL",
+        "outerPanelLapStatus": "FAIL",
+        "actualPlateStackStatus": "PASS actual formed plate nesting",
+        "actualPlateStackCrossings": {
+          "-1": 0,
+          "1": 0
+        }
+      }
+    }
+  },
+  "frozenPreservation": {
+    "file": "plate_revision_review.json",
+    "sha256": "e6e1dc370686d7b3b9eb5765a990315df63171d000b464bcc3237a887259c644",
+    "changeScope": "plate",
+    "changedPrefix": "Hip ",
+    "status": "PASS frozen five-pose surfaces and rig",
+    "bodyHeadNonPlateCoordinateErrorNative": 0.0,
+    "allFivePoses": [
+      "t",
+      "a",
+      "cast",
+      "stride",
+      "sit"
+    ],
+    "preserved": "BODY, head, all non-Hip armor including Skirt/Belt geometry, topology, UV, complete source weights, shading, visibility and 39-bone rig.",
+    "materialScope": "Material graph equality and actual hip crown/inner/cut-wall material finishes are independently checked. The frozen geometry snapshot does not assert per-polygon material assignments for unrelated non-Hip surfaces."
+  },
+  "physicalShell": {
+    "closedCores": 4,
+    "nominalThicknessNative": 0.4,
+    "nominalThicknessMm": 5.0,
+    "previousNominalThicknessNative": 0.24,
+    "previousNominalThicknessMm": 3.0,
+    "increasePercent": 66.6666666667,
+    "actualPairedVertices": 11172,
+    "actualPairedOffsetRangeNative": [
+      0.3999953069953296,
+      0.4000047513439435
+    ],
+    "maximumOffsetFactorApplied": 1.1,
+    "oppositeFaceRayMediansNative": [
+      0.39969022402763366,
+      0.3993883265018463,
+      0.3998739106416702,
+      0.39974693784713744
+    ],
+    "oppositeFaceRayRangeNative": [
+      0.001749596611969173,
+      0.5929601622581482
+    ],
+    "limits": "The all-pair front/inner offset and closed boundary wall checks are actual saved-mesh measurements. Opposite-face ray distances vary near corners/curvature; this is not a certificate of uniform signed wall thickness."
+  },
+  "finiteGeometry": {
+    "file": "finite_mesh_review.json",
+    "totalEvaluatedVertices": 4197480,
+    "nonfiniteScalarCount": 0,
+    "checker": "reproduce_checks/finite_mesh_scan.py",
+    "checkerSha256": "5782825ed792b927bab22f9fd99cb3ed9acd54e13d76b76f17989ac44748dd85"
+  },
+  "visualEvidence": {
+    "file": "fabric_visual_review.json",
+    "sha256": "1721f15d5d7857a8120aaaba6f48ff0035da8d8bea0b1dcaadf5caccd9f69a9c",
+    "comparisonRecipe": "comparison_recipe.json",
+    "recipeSha256": "a74d98601b27dd95f7988ba66a21abe41fa0257ee80e0b7d6fc411b4d073d778",
+    "all71PngInspected": true
+  },
+  "rejectedNestingFixture": {
+    "scene": "reproduce_checks/rejected_vertex_only_nesting.blend",
+    "sha256": "7e6aa5a2c45dd2aa47ad5dd50a91367c40e7d44ca79608ed6b6cbcb27194a608",
+    "bytes": 832813,
+    "negativeCrossingsBySide": {
+      "-1": 348,
+      "1": 252
+    },
+    "positiveFinalFullStackCrossingsBySide": {
+      "-1": 0,
+      "1": 0
+    }
+  },
+  "nativeOpenMW": "UNTESTED; no production export or installed-game changes",
+  "allQaProcessesClosed": true
+}

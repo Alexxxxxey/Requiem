@@ -1,0 +1,759 @@
+{
+  "status": "PASS actual full plate stack and rejected closed-core vertex-only fixture",
+  "checkerSha256": "0ebbb9c074676a2ca209b075e39b622bb989e8f112b9ff9a5775e6660b4fcd7b",
+  "canonicalCheckerSha256": "6cf15edfac1808ccdd40cf321714f32fde2dd756785a8cd98e4ca934758ef784",
+  "contactOwnerSha256": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/armor_t_pose.blend": "d647ab3e2c1657c3d8729b34b0131cddf2452c43309de88d25322460b1f69e0b",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json": "3cd7d3acc0d7c3a2fa3d987d93c4db22ae57a3f13e6871f0ea2ea1fab3de83f8",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14/reproduce_checks/rejected_vertex_only_nesting.blend": "7e6aa5a2c45dd2aa47ad5dd50a91367c40e7d44ca79608ed6b6cbcb27194a608",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14/reproduce_checks/rejected_vertex_only_nesting_profile.json": "478f67270ed55c49052a05f1478519f42fabbceedfb70a30be84c6d2ce9f881d"
+  },
+  "positiveActualFullStack": {
+    "review": {
+      "status": "PASS actual formed plate nesting",
+      "sides": {
+        "-1": {
+          "status": "PASS",
+          "upperObjects": [
+            "Hip -1 / curved leaf 0",
+            "Hip -1 / leaf 0 / silver contour",
+            "Hip -1 / leaf 0 / flat silver border",
+            "Hip -1 / leaf 0 / recessed border reveal",
+            "Hip -1 / leaf 0 / inlaid branch 0 / dark surround",
+            "Hip -1 / leaf 0 / inlaid branch 0 / silver face",
+            "Hip -1 / leaf 0 / inlaid branch 1 / dark surround",
+            "Hip -1 / leaf 0 / inlaid branch 1 / silver face",
+            "Hip -1 / leaf 0 / inlaid branch 2 / dark surround",
+            "Hip -1 / leaf 0 / inlaid branch 2 / silver face",
+            "Hip -1 / leaf 0 / inlaid branch 3 / dark surround",
+            "Hip -1 / leaf 0 / inlaid branch 3 / silver face",
+            "Hip -1 / leaf 0 / inlaid branch 4 / dark surround",
+            "Hip -1 / leaf 0 / inlaid branch 4 / silver face",
+            "Hip -1 / leaf 0 / inlaid branch 5 / dark surround",
+            "Hip -1 / leaf 0 / inlaid branch 5 / silver face",
+            "Hip -1 / leaf 0 / inlaid branch 6 / dark surround",
+            "Hip -1 / leaf 0 / inlaid branch 6 / silver face",
+            "Hip -1 / leaf 0 / inlaid branch 7 / dark surround",
+            "Hip -1 / leaf 0 / inlaid branch 7 / silver face"
+          ],
+          "lowerObjects": [
+            "Hip -1 / curved leaf 1",
+            "Hip -1 / leaf 1 / silver contour",
+            "Hip -1 / leaf 1 / flat silver border",
+            "Hip -1 / leaf 1 / recessed border reveal",
+            "Hip -1 / leaf 1 / inlaid branch 0 / dark surround",
+            "Hip -1 / leaf 1 / inlaid branch 0 / silver face",
+            "Hip -1 / leaf 1 / inlaid branch 1 / dark surround",
+            "Hip -1 / leaf 1 / inlaid branch 1 / silver face",
+            "Hip -1 / leaf 1 / inlaid branch 2 / dark surround",
+            "Hip -1 / leaf 1 / inlaid branch 2 / silver face",
+            "Hip -1 / leaf 1 / inlaid branch 3 / dark surround",
+            "Hip -1 / leaf 1 / inlaid branch 3 / silver face",
+            "Hip -1 / leaf 1 / inlaid branch 4 / dark surround",
+            "Hip -1 / leaf 1 / inlaid branch 4 / silver face",
+            "Hip -1 / leaf 1 / inlaid branch 5 / dark surround",
+            "Hip -1 / leaf 1 / inlaid branch 5 / silver face",
+            "Hip -1 / leaf 1 / inlaid branch 6 / dark surround",
+            "Hip -1 / leaf 1 / inlaid branch 6 / silver face"
+          ],
+          "actualTransverseCrossings": {
+            "crossingTrianglePairs": 0,
+            "groups": {}
+          },
+          "nonTransverseCandidates": 0,
+          "candidatePairs": 0
+        },
+        "1": {
+          "status": "PASS",
+          "upperObjects": [
+            "Hip 1 / curved leaf 0",
+            "Hip 1 / leaf 0 / silver contour",
+            "Hip 1 / leaf 0 / flat silver border",
+            "Hip 1 / leaf 0 / recessed border reveal",
+            "Hip 1 / leaf 0 / inlaid branch 0 / dark surround",
+            "Hip 1 / leaf 0 / inlaid branch 0 / silver face",
+            "Hip 1 / leaf 0 / inlaid branch 1 / dark surround",
+            "Hip 1 / leaf 0 / inlaid branch 1 / silver face",
+            "Hip 1 / leaf 0 / inlaid branch 2 / dark surround",
+            "Hip 1 / leaf 0 / inlaid branch 2 / silver face",
+            "Hip 1 / leaf 0 / inlaid branch 3 / dark surround",
+            "Hip 1 / leaf 0 / inlaid branch 3 / silver face",
+            "Hip 1 / leaf 0 / inlaid branch 4 / dark surround",
+            "Hip 1 / leaf 0 / inlaid branch 4 / silver face",
+            "Hip 1 / leaf 0 / inlaid branch 5 / dark surround",
+            "Hip 1 / leaf 0 / inlaid branch 5 / silver face",
+            "Hip 1 / leaf 0 / inlaid branch 6 / dark surround",
+            "Hip 1 / leaf 0 / inlaid branch 6 / silver face",
+            "Hip 1 / leaf 0 / inlaid branch 7 / dark surround",
+            "Hip 1 / leaf 0 / inlaid branch 7 / silver face"
+          ],
+          "lowerObjects": [
+            "Hip 1 / curved leaf 1",
+            "Hip 1 / leaf 1 / silver contour",
+            "Hip 1 / leaf 1 / flat silver border",
+            "Hip 1 / leaf 1 / recessed border reveal",
+            "Hip 1 / leaf 1 / inlaid branch 0 / dark surround",
+            "Hip 1 / leaf 1 / inlaid branch 0 / silver face",
+            "Hip 1 / leaf 1 / inlaid branch 1 / dark surround",
+            "Hip 1 / leaf 1 / inlaid branch 1 / silver face",
+            "Hip 1 / leaf 1 / inlaid branch 2 / dark surround",
+            "Hip 1 / leaf 1 / inlaid branch 2 / silver face",
+            "Hip 1 / leaf 1 / inlaid branch 3 / dark surround",
+            "Hip 1 / leaf 1 / inlaid branch 3 / silver face",
+            "Hip 1 / leaf 1 / inlaid branch 4 / dark surround",
+            "Hip 1 / leaf 1 / inlaid branch 4 / silver face",
+            "Hip 1 / leaf 1 / inlaid branch 5 / dark surround",
+            "Hip 1 / leaf 1 / inlaid branch 5 / silver face",
+            "Hip 1 / leaf 1 / inlaid branch 6 / dark surround",
+            "Hip 1 / leaf 1 / inlaid branch 6 / silver face"
+          ],
+          "actualTransverseCrossings": {
+            "crossingTrianglePairs": 0,
+            "groups": {}
+          },
+          "nonTransverseCandidates": 0,
+          "candidatePairs": 0
+        }
+      },
+      "scope": "Actual upper/lower closed plate shells plus silver rims and engraving. Noncoplanar transverse crossings fail; exact tangent contact is not penetration. No assumed generator spacing or metadata thickness."
+    },
+    "actualClosedCores": [
+      {
+        "status": "PASS",
+        "objects": [
+          "Hip -1 / curved leaf 0"
+        ],
+        "roundedWeldKeySpacingNative": 1e-05,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "maximumEdgeIncidence": 2,
+        "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+      },
+      {
+        "status": "PASS",
+        "objects": [
+          "Hip -1 / curved leaf 1"
+        ],
+        "roundedWeldKeySpacingNative": 1e-05,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "maximumEdgeIncidence": 2,
+        "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+      },
+      {
+        "status": "PASS",
+        "objects": [
+          "Hip 1 / curved leaf 0"
+        ],
+        "roundedWeldKeySpacingNative": 1e-05,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "maximumEdgeIncidence": 2,
+        "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+      },
+      {
+        "status": "PASS",
+        "objects": [
+          "Hip 1 / curved leaf 1"
+        ],
+        "roundedWeldKeySpacingNative": 1e-05,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "maximumEdgeIncidence": 2,
+        "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+      }
+    ],
+    "actualCoreVertices": 22344,
+    "actualCoreTriangles": 44672
+  },
+  "negativeActualVertexOnlyStack": {
+    "status": "PASS rejected actual closed-core crossings",
+    "review": {
+      "status": "FAIL actual plate nesting",
+      "sides": {
+        "-1": {
+          "status": "FAIL",
+          "upperObjects": [
+            "Hip -1 / curved leaf 0"
+          ],
+          "lowerObjects": [
+            "Hip -1 / curved leaf 1"
+          ],
+          "actualTransverseCrossings": {
+            "crossingTrianglePairs": 348,
+            "groups": {
+              "Hip -1 / curved leaf 1": {
+                "crossingTrianglePairs": 348,
+                "maximumSegmentNative": 0.19344112700460717,
+                "counterpartObjects": {
+                  "Hip -1 / curved leaf 0": 348
+                },
+                "examples": [
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 11095,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3261,
+                    "midpointNative": [
+                      -9.269474590270754,
+                      -6.437408224464123,
+                      78.72616197806957
+                    ],
+                    "segmentLengthNative": 0.173645673438101
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 11095,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3262,
+                    "midpointNative": [
+                      -9.216306381170872,
+                      -6.393888707194527,
+                      78.79360540145049
+                    ],
+                    "segmentLengthNative": 0.01891391319441508
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 11095,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3260,
+                    "midpointNative": [
+                      -9.310076373860575,
+                      -6.4453032191177915,
+                      78.62418023249116
+                    ],
+                    "segmentLengthNative": 0.10416226710987575
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9118,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3261,
+                    "midpointNative": [
+                      -9.301175395895072,
+                      -6.351553650761479,
+                      78.76383809144339
+                    ],
+                    "segmentLengthNative": 0.1847342299677324
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9118,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3262,
+                    "midpointNative": [
+                      -9.216256468269874,
+                      -6.38717864772152,
+                      78.79832473928141
+                    ],
+                    "segmentLengthNative": 0.011956519635449641
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9118,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3260,
+                    "midpointNative": [
+                      -9.341827092385891,
+                      -6.366158704888154,
+                      78.65713700803406
+                    ],
+                    "segmentLengthNative": 0.19284317569612666
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 10787,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3354,
+                    "midpointNative": [
+                      -9.479594801126254,
+                      -6.441784730106076,
+                      78.18739031853758
+                    ],
+                    "segmentLengthNative": 0.010412259294148494
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 10787,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3353,
+                    "midpointNative": [
+                      -9.51554175221083,
+                      -6.466306088571973,
+                      78.1443938220187
+                    ],
+                    "segmentLengthNative": 0.11193514084888562
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 10786,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3353,
+                    "midpointNative": [
+                      -9.561671575530045,
+                      -6.497676719136603,
+                      78.0891775379244
+                    ],
+                    "segmentLengthNative": 0.04504791205347273
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9310,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3354,
+                    "midpointNative": [
+                      -9.479382438805596,
+                      -6.438319514257344,
+                      78.1899274077934
+                    ],
+                    "segmentLengthNative": 0.006678843661192689
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9310,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3353,
+                    "midpointNative": [
+                      -9.534338467144217,
+                      -6.4132357933806805,
+                      78.16716553721447
+                    ],
+                    "segmentLengthNative": 0.12243615412619148
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9311,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3353,
+                    "midpointNative": [
+                      -9.616766187702716,
+                      -6.375097814618474,
+                      78.13325493227725
+                    ],
+                    "segmentLengthNative": 0.07146642525818131
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9311,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3352,
+                    "midpointNative": [
+                      -9.651128010612231,
+                      -6.368389230745535,
+                      78.08715111768814
+                    ],
+                    "segmentLengthNative": 0.06992534390766254
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9406,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3351,
+                    "midpointNative": [
+                      -9.695653796140515,
+                      -6.3840824109177525,
+                      77.93901610205035
+                    ],
+                    "segmentLengthNative": 0.06792510530526573
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9406,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3352,
+                    "midpointNative": [
+                      -9.661531993812414,
+                      -6.3861668990419185,
+                      78.00381740458289
+                    ],
+                    "segmentLengthNative": 0.10176978633866593
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 9406,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3350,
+                    "midpointNative": [
+                      -9.673673391459872,
+                      -6.428191388486425,
+                      77.82839061001428
+                    ],
+                    "segmentLengthNative": 0.0654698955450276
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 10839,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3353,
+                    "midpointNative": [
+                      -9.584121776793936,
+                      -6.512307063994696,
+                      78.06274305366411
+                    ],
+                    "segmentLengthNative": 0.030243035431852444
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 10839,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3351,
+                    "midpointNative": [
+                      -9.655188961468271,
+                      -6.482973325363991,
+                      77.86859729385162
+                    ],
+                    "segmentLengthNative": 0.028493885478488593
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 10839,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3352,
+                    "midpointNative": [
+                      -9.620388763903165,
+                      -6.49896409817992,
+                      77.96616737715982
+                    ],
+                    "segmentLengthNative": 0.18424948436791794
+                  },
+                  {
+                    "aObject": "Hip -1 / curved leaf 0",
+                    "aTriangle": 10839,
+                    "bObject": "Hip -1 / curved leaf 1",
+                    "bTriangle": 3350,
+                    "midpointNative": [
+                      -9.660036939857163,
+                      -6.465231545604452,
+                      77.83115377193398
+                    ],
+                    "segmentLengthNative": 0.06655155175253778
+                  }
+                ]
+              }
+            }
+          },
+          "nonTransverseCandidates": 0,
+          "candidatePairs": 350
+        },
+        "1": {
+          "status": "FAIL",
+          "upperObjects": [
+            "Hip 1 / curved leaf 0"
+          ],
+          "lowerObjects": [
+            "Hip 1 / curved leaf 1"
+          ],
+          "actualTransverseCrossings": {
+            "crossingTrianglePairs": 252,
+            "groups": {
+              "Hip 1 / curved leaf 1": {
+                "crossingTrianglePairs": 252,
+                "maximumSegmentNative": 0.3416785493056514,
+                "counterpartObjects": {
+                  "Hip 1 / curved leaf 0": 252
+                },
+                "examples": [
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9119,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3263,
+                    "midpointNative": [
+                      9.214660019227582,
+                      -6.386843893382009,
+                      78.80171314527828
+                    ],
+                    "segmentLengthNative": 0.017380315054629534
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9119,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3260,
+                    "midpointNative": [
+                      9.222645003010712,
+                      -6.388984543487879,
+                      78.7828284895024
+                    ],
+                    "segmentLengthNative": 0.028319429735553493
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 11095,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3263,
+                    "midpointNative": [
+                      9.214713219478108,
+                      -6.393343337267775,
+                      78.7971442844854
+                    ],
+                    "segmentLengthNative": 0.025639923855467053
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 11095,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3260,
+                    "midpointNative": [
+                      9.222698203261238,
+                      -6.395483987373646,
+                      78.77825962870953
+                    ],
+                    "segmentLengthNative": 0.01877143656018142
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 10787,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3355,
+                    "midpointNative": [
+                      9.47838417881605,
+                      -6.441558807434071,
+                      78.18985539502148
+                    ],
+                    "segmentLengthNative": 0.01508714105917286
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 10787,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3352,
+                    "midpointNative": [
+                      9.513186600610208,
+                      -6.449037554330674,
+                      78.12095997868668
+                    ],
+                    "segmentLengthNative": 0.14042286053574046
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9311,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3355,
+                    "midpointNative": [
+                      9.47818151535884,
+                      -6.43828384668497,
+                      78.19225217911068
+                    ],
+                    "segmentLengthNative": 0.010826453114623496
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9311,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3352,
+                    "midpointNative": [
+                      9.516411640307798,
+                      -6.437340859044383,
+                      78.12186294691243
+                    ],
+                    "segmentLengthNative": 0.15022095760329768
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 10838,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3352,
+                    "midpointNative": [
+                      9.545900929048381,
+                      -6.45455993059035,
+                      78.05414446644374
+                    ],
+                    "segmentLengthNative": 0.008784811333456242
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 10839,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3353,
+                    "midpointNative": [
+                      9.62239045644963,
+                      -6.469132464642366,
+                      77.91620666586914
+                    ],
+                    "segmentLengthNative": 0.0903693965251547
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 10839,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3350,
+                    "midpointNative": [
+                      9.651808685681905,
+                      -6.4622142494415735,
+                      77.84384476117779
+                    ],
+                    "segmentLengthNative": 0.08139203924082307
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 10839,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3352,
+                    "midpointNative": [
+                      9.572584720376327,
+                      -6.456511014041068,
+                      78.0012079281664
+                    ],
+                    "segmentLengthNative": 0.10984249689830457
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9406,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3352,
+                    "midpointNative": [
+                      9.55479323702868,
+                      -6.437230160662521,
+                      78.04750460696812
+                    ],
+                    "segmentLengthNative": 0.017154866184961856
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9407,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3353,
+                    "midpointNative": [
+                      9.626876314357029,
+                      -6.414850856440367,
+                      77.97259512885844
+                    ],
+                    "segmentLengthNative": 0.0981664330803597
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9407,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3350,
+                    "midpointNative": [
+                      9.662211934044146,
+                      -6.41947824049294,
+                      77.88169454283337
+                    ],
+                    "segmentLengthNative": 0.15712819925725946
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9407,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3352,
+                    "midpointNative": [
+                      9.57213193474698,
+                      -6.436057379397065,
+                      78.01460056588792
+                    ],
+                    "segmentLengthNative": 0.057268795210320626
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9599,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3445,
+                    "midpointNative": [
+                      9.898787796217919,
+                      -6.391791928814214,
+                      77.42265787390555
+                    ],
+                    "segmentLengthNative": 0.14659500053665092
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 9599,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3442,
+                    "midpointNative": [
+                      9.95291374117841,
+                      -6.3791574281342,
+                      77.3323568971214
+                    ],
+                    "segmentLengthNative": 0.140033154064004
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 10943,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3445,
+                    "midpointNative": [
+                      9.89471902220448,
+                      -6.445233608207019,
+                      77.37696035987932
+                    ],
+                    "segmentLengthNative": 0.18396505896365042
+                  },
+                  {
+                    "aObject": "Hip 1 / curved leaf 0",
+                    "aTriangle": 10943,
+                    "bObject": "Hip 1 / curved leaf 1",
+                    "bTriangle": 3442,
+                    "midpointNative": [
+                      9.949371909998884,
+                      -6.448593315300663,
+                      77.28932749123615
+                    ],
+                    "segmentLengthNative": 0.049957732238696755
+                  }
+                ]
+              }
+            }
+          },
+          "nonTransverseCandidates": 0,
+          "candidatePairs": 253
+        }
+      },
+      "scope": "Actual upper/lower closed plate shells plus silver rims and engraving. Noncoplanar transverse crossings fail; exact tangent contact is not penetration. No assumed generator spacing or metadata thickness."
+    },
+    "actualClosedCores": [
+      {
+        "status": "PASS",
+        "objects": [
+          "Hip -1 / curved leaf 0"
+        ],
+        "roundedWeldKeySpacingNative": 1e-05,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "maximumEdgeIncidence": 2,
+        "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+      },
+      {
+        "status": "PASS",
+        "objects": [
+          "Hip -1 / curved leaf 1"
+        ],
+        "roundedWeldKeySpacingNative": 1e-05,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "maximumEdgeIncidence": 2,
+        "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+      },
+      {
+        "status": "PASS",
+        "objects": [
+          "Hip 1 / curved leaf 0"
+        ],
+        "roundedWeldKeySpacingNative": 1e-05,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "maximumEdgeIncidence": 2,
+        "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+      },
+      {
+        "status": "PASS",
+        "objects": [
+          "Hip 1 / curved leaf 1"
+        ],
+        "roundedWeldKeySpacingNative": 1e-05,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "maximumEdgeIncidence": 2,
+        "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+      }
+    ],
+    "actualCoreVertices": 22344,
+    "actualCoreTriangles": 44672
+  },
+  "inputFilesUnchanged": true,
+  "scope": "The same canonical whole upper/lower plate-stack owner over actual saved/evaluated geometry. The accepted scene includes real trim; the compact negative fixture contains four closed cores baked from a genuinely failed build. No scene/profile saved, contact excluded, or threshold changed. Not full motion, native or artistic acceptance."
+}

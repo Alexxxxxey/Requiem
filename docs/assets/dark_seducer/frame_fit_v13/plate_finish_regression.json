@@ -1,0 +1,156 @@
+{
+  "status": "PASS actual forged-plate face finishes and negative controls",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13/armor_t_pose.blend": "c4a9c6c89fabc862e981b0493930a38636a94852d85a06648b89141cadd3996c",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json": "b75d074e92e0e58d06b1814f1e7b65ce9ad8555a2b72d6d8a2b79a9490b6f4d4",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/armor_t_pose.blend": "5ad180a9d7a2b6b830fa7e5aa8f091bb250a2eda189e22eed78956cd5d9d91a0",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v12.json": "2c1c0526507d65357996024915c55d734f3c6955a86e91feadefd8bdd1ccfdb7"
+  },
+  "checkerSha256": "fb13e4f3d358503dcff5d8dd7d56305a1b8992015b30f2d7df88afb7596d36d4",
+  "verifierSha256": "674a9826277e98f68b5e113356171e2cb809d700b278fdfefc970a46f5c0ad56",
+  "currentActualPlateFinishes": [
+    {
+      "object": "Hip -1 / curved leaf 0",
+      "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+      "materials": [
+        "Hip inlay silver",
+        "Hip steel"
+      ],
+      "actualStoredVertices": 5586,
+      "expectedPairedVertices": 5586,
+      "actualFaceCounts": {
+        "front": 2688,
+        "inner": 2688,
+        "wall": 208
+      },
+      "frontMaterial": "Hip steel",
+      "innerMaterial": "Hip steel",
+      "wallMaterial": "Hip inlay silver",
+      "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+    },
+    {
+      "object": "Hip -1 / curved leaf 1",
+      "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+      "materials": [
+        "Hip inlay silver",
+        "Hip steel"
+      ],
+      "actualStoredVertices": 5586,
+      "expectedPairedVertices": 5586,
+      "actualFaceCounts": {
+        "front": 2688,
+        "inner": 2688,
+        "wall": 208
+      },
+      "frontMaterial": "Hip steel",
+      "innerMaterial": "Hip steel",
+      "wallMaterial": "Hip inlay silver",
+      "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+    },
+    {
+      "object": "Hip 1 / curved leaf 0",
+      "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+      "materials": [
+        "Hip inlay silver",
+        "Hip steel"
+      ],
+      "actualStoredVertices": 5586,
+      "expectedPairedVertices": 5586,
+      "actualFaceCounts": {
+        "front": 2688,
+        "inner": 2688,
+        "wall": 208
+      },
+      "frontMaterial": "Hip steel",
+      "innerMaterial": "Hip steel",
+      "wallMaterial": "Hip inlay silver",
+      "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+    },
+    {
+      "object": "Hip 1 / curved leaf 1",
+      "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+      "materials": [
+        "Hip inlay silver",
+        "Hip steel"
+      ],
+      "actualStoredVertices": 5586,
+      "expectedPairedVertices": 5586,
+      "actualFaceCounts": {
+        "front": 2688,
+        "inner": 2688,
+        "wall": 208
+      },
+      "frontMaterial": "Hip steel",
+      "innerMaterial": "Hip steel",
+      "wallMaterial": "Hip inlay silver",
+      "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+    }
+  ],
+  "historicalSingleFinishV12": [
+    {
+      "object": "Hip -1 / curved leaf 0",
+      "status": "PASS historical single plate finish",
+      "materials": [
+        "Hip steel"
+      ]
+    },
+    {
+      "object": "Hip -1 / curved leaf 1",
+      "status": "PASS historical single plate finish",
+      "materials": [
+        "Hip steel"
+      ]
+    },
+    {
+      "object": "Hip 1 / curved leaf 0",
+      "status": "PASS historical single plate finish",
+      "materials": [
+        "Hip steel"
+      ]
+    },
+    {
+      "object": "Hip 1 / curved leaf 1",
+      "status": "PASS historical single plate finish",
+      "materials": [
+        "Hip steel"
+      ]
+    }
+  ],
+  "negativeControls": [
+    {
+      "case": "wrong cut-wall material",
+      "object": "Hip -1 / curved leaf 0",
+      "actualPolygon": 5376,
+      "status": "PASS rejected actual shell-face material mutation",
+      "reason": "('Hip -1 / curved leaf 0', 5376, 'wall', 'Wrong actual shell face finish', 'Hip steel', 'Hip inlay silver')"
+    },
+    {
+      "case": "wrong crown material",
+      "object": "Hip -1 / curved leaf 0",
+      "actualPolygon": 0,
+      "status": "PASS rejected actual shell-face material mutation",
+      "reason": "('Hip -1 / curved leaf 0', 0, 'front', 'Wrong actual shell face finish', 'Hip inlay silver', 'Hip steel')"
+    }
+  ],
+  "restoredActualPlateFinish": {
+    "object": "Hip -1 / curved leaf 0",
+    "status": "PASS actual formed plate crown, inner and cut-wall finishes",
+    "materials": [
+      "Hip inlay silver",
+      "Hip steel"
+    ],
+    "actualStoredVertices": 5586,
+    "expectedPairedVertices": 5586,
+    "actualFaceCounts": {
+      "front": 2688,
+      "inner": 2688,
+      "wall": 208
+    },
+    "frontMaterial": "Hip steel",
+    "innerMaterial": "Hip steel",
+    "wallMaterial": "Hip inlay silver",
+    "scope": "All actual baked mesh polygons classified by paired-shell vertex topology; unused material slots alone cannot establish the wall finish."
+  },
+  "inputFilesUnchanged": true,
+  "scope": "Actual saved paired shell polygons, all four cores; legacy exact single-finish contract retained. Wrong physical wall/crown assignments rejected in memory only. No saved scene, profile or material graph is modified; not native or full-clearance acceptance."
+}

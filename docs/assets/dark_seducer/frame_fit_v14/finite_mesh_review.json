@@ -1,0 +1,100 @@
+{
+  "status": "PASS all actual geometry and rig coordinates finite",
+  "scope": "All saved Blender MESH/CURVE raw geometry and actual evaluated world-coordinate vertices, object matrices and armature rest/pose matrices. Read-only finite numeric audit; does not certify collision-free full motion or native-game behavior.",
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v14.json": "1a3a2a8150b3aa98bfefe7f1ef12a739ffd13ba35639d37b60f41c01e555917d",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "4d5ad69d259a74739d846af8e69137b74df6d9d6ae3f662ee3a215cd195cf586",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14/armor_a_pose.blend": "49f80f10158a203fd652b4c4e4c55a4b81e3d48e2193629dca024ed52c412d6f",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14/armor_cast_pose.blend": "1f24e83eef76150930b54cfd12e455581c97454990cfbf680544491d985451b0",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14/armor_full_body_view.blend": "74f274f7bf6e260c4074896d0978fff2cfcbf48dd9ae813cd9d9141a1981f28a",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14/armor_sit_pose.blend": "a8bce74073dd105dc484fc99e5023be89ddd8227e8c09c320c383cc7e5bc9582",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14/armor_stride_pose.blend": "021b5ea4a8dfd69ac8aae591cb17ade099cac747fd5252f2b5e75e93691442a8",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14/armor_t_pose.blend": "02aa0f99cd414d8adc49622ecf220561879cf27edbe7bb9082184bf908711910",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14/head_review.blend": "e06138f86b6b8bb7973e5a4d116c0a9cd160ca25f0461153ba9270858baccc68"
+  },
+  "scenes": [
+    {
+      "scene": "armor_a_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 408611,
+      "evaluatedVertexCount": 599640,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_cast_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 408611,
+      "evaluatedVertexCount": 599640,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_full_body_view.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 408611,
+      "evaluatedVertexCount": 599640,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_sit_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 408611,
+      "evaluatedVertexCount": 599640,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_stride_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 408611,
+      "evaluatedVertexCount": 599640,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "armor_t_pose.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 408611,
+      "evaluatedVertexCount": 599640,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    },
+    {
+      "scene": "head_review.blend",
+      "geometryObjects": 393,
+      "rawVertexCount": 408611,
+      "evaluatedVertexCount": 599640,
+      "armatureCount": 1,
+      "boneMatrixCount": 78,
+      "nonfiniteScalarCount": 0,
+      "failures": [],
+      "status": "PASS all finite"
+    }
+  ],
+  "nonfiniteScalarCount": 0,
+  "inputFilesUnchanged": true,
+  "totalEvaluatedVertexCount": 4197480,
+  "checkerSha256": "5782825ed792b927bab22f9fd99cb3ed9acd54e13d76b76f17989ac44748dd85",
+  "checker": "docs/assets/dark_seducer/frame_fit_v14/reproduce_checks/finite_mesh_scan.py",
+  "reproductionCommand": "/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python docs/assets/dark_seducer/frame_fit_v14/reproduce_checks/finite_mesh_scan.py -- --study-dir docs/assets/dark_seducer/frame_fit_v14 --profile tools/body_assets/dark_seducer_frame_fit_v14.json --profile-sha 1a3a2a8150b3aa98bfefe7f1ef12a739ffd13ba35639d37b60f41c01e555917d --renderer-sha 4d5ad69d259a74739d846af8e69137b74df6d9d6ae3f662ee3a215cd195cf586"
+}

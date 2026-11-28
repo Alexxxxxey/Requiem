@@ -1,0 +1,356 @@
+{
+  "status": "PASS strict actual ray recovery and real-hole/outside-triangle rejection",
+  "checkerSha256": "27bbf1699650f6ffeb75a6c2f768c7e8effe32787c34c9746f497edd36acfb4d",
+  "fitCheckerSha256": "f09718ff2bdcf791c7a68bc691b6f522ada3cf8c791563248da2415f0e810016",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12_integrated_trial/armor_t_pose.blend": "d8cd64988c2d1a27dd289c68b375fab26475c325455b784140462bbba8abd19c",
+    "/private/tmp/requiem_v12_integrated_trial_profile.json": "906726f062f6aa621f566a3965e34c5d3248cf477705a520d36d37e6e019709d"
+  },
+  "actualClosedEdges": 222912,
+  "originalBodyPointNative": [
+    -2.026828704870809e-08,
+    3.391830623149872,
+    70.28346538543701
+  ],
+  "legacyBVHMissRequired": true,
+  "legacyBVHHit": null,
+  "strictOriginalRayHit": {
+    "point": [
+      -2.2791393572417687e-07,
+      9.460826770869556,
+      70.28346538543701
+    ],
+    "distance": 13.931003852280313,
+    "object": "Skirt / continuous opaque cloth",
+    "evaluatedTriangle": 19582,
+    "rayMethod": "strictFloat64TriangleFallback",
+    "strictBarycentric": [
+      0.35557409700166887,
+      0.6444257185596338,
+      1.844386973480969e-07
+    ]
+  },
+  "currentOriginalRayHit": {
+    "point": [
+      -2.2791393572417687e-07,
+      9.460826770869556,
+      70.28346538543701
+    ],
+    "distance": 13.931003852280313,
+    "object": "Skirt / continuous opaque cloth",
+    "evaluatedTriangle": 19582,
+    "rayMethod": "strictFloat64TriangleFallback",
+    "strictBarycentric": [
+      0.35557409700166887,
+      0.6444257185596338,
+      1.844386973480969e-07
+    ]
+  },
+  "originalRayCounters": {
+    "enabled": true,
+    "rayQueries": 1,
+    "bvhMisses": 1,
+    "broadPhaseCandidates": 16,
+    "fallbackHits": 1,
+    "fallbackMisses": 0,
+    "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+  },
+  "positiveActualCoverage": {
+    "status": "PASS",
+    "zNative": [
+      64.5,
+      87
+    ],
+    "warningClearanceNative": 0.2,
+    "samples": {
+      "node": {
+        "counts": {
+          "selected": 1023,
+          "visible": 945,
+          "hiddenOrInterior": 78,
+          "missingClothHits": 0,
+          "outsideCloth": 0,
+          "belowWarningClearance": 0,
+          "aboveActualWaistBoundary": 33,
+          "belowActualHemBoundary": 0,
+          "unresolvedActualHemProjection": 0
+        },
+        "minimumClothAheadNative": 0.2401123046875,
+        "maximumClothAheadNative": 9.805768013000488,
+        "examples": [],
+        "status": "PASS"
+      },
+      "triangleInterior": {
+        "counts": {
+          "selected": 16622,
+          "visible": 14474,
+          "hiddenOrInterior": 2148,
+          "missingClothHits": 0,
+          "outsideCloth": 0,
+          "belowWarningClearance": 0,
+          "aboveActualWaistBoundary": 640,
+          "belowActualHemBoundary": 0,
+          "unresolvedActualHemProjection": 0
+        },
+        "minimumClothAheadNative": 0.24624061584472656,
+        "maximumClothAheadNative": 10.551019668579102,
+        "examples": [],
+        "status": "PASS"
+      }
+    },
+    "clothRayPrecision": {
+      "enabled": true,
+      "rayQueries": 15419,
+      "bvhMisses": 1,
+      "broadPhaseCandidates": 8,
+      "fallbackHits": 1,
+      "fallbackMisses": 0,
+      "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+    },
+    "scope": "Horizontal radial first hits on actual continuous cloth, testing visible source skin only. Explicitly hidden original underwear is replaced by the owned closed garment; original geometry/weights remain protected. No skin/thigh exclusion or signed body winding.; authorised curved-waist opening uses its actual measured upper boundary; selected covered nodes/interiors must remain nonempty; actual camera-side lower hem excludes only strictly lower source samples, while holes above that real cut remain required coverage",
+    "coveredOriginalUnderwear": [
+      "Tri Chest 1",
+      "Tri Groin 1"
+    ],
+    "actualWaistBoundary": {
+      "method": "Actual source quad-boundary upper loop with evaluated outer-face positions; cyclic radial interpolation, not the generator sag formula",
+      "measuredVertices": 288,
+      "minimumHeightNative": 85.60000419616699,
+      "maximumHeightNative": 86.99999809265137,
+      "measuredOriginXYNative": [
+        -1.3262338656422393e-14,
+        2.799436434708898
+      ]
+    },
+    "actualHemBoundary": {
+      "method": "Actual lower source boundary loop at evaluated outer-face positions; each coverage view projects its real edges onto screen X and selects the foremost camera-side edge. No generator height or global raised minimum-Z ROI.",
+      "measuredVertices": 288,
+      "minimumHeightNative": 64.37999725341797,
+      "maximumHeightNative": 64.38001155853271,
+      "belowRule": "Strictly below the interpolated actual camera-side hem only; exact boundary points and every point above remain required coverage. No expanded epsilon."
+    }
+  },
+  "negativeActualFrontHole": {
+    "status": "PASS rejected actual removed front faces",
+    "removedTriangles": 168,
+    "originalRayHit": {
+      "point": [
+        3.974503590721973e-07,
+        -8.817107393657007,
+        70.28346538543701
+      ],
+      "distance": 32.20893801680689,
+      "object": "Skirt / continuous opaque cloth",
+      "evaluatedTriangle": 92897,
+      "rayMethod": "strictFloat64TriangleFallback",
+      "strictBarycentric": [
+        2.2983080576466364e-06,
+        0.3517623125622683,
+        0.648235389129674
+      ]
+    },
+    "review": {
+      "status": "FAIL",
+      "zNative": [
+        64.5,
+        87
+      ],
+      "warningClearanceNative": 0.2,
+      "samples": {
+        "node": {
+          "counts": {
+            "selected": 1023,
+            "visible": 945,
+            "hiddenOrInterior": 78,
+            "missingClothHits": 0,
+            "outsideCloth": 2,
+            "belowWarningClearance": 2,
+            "aboveActualWaistBoundary": 33,
+            "belowActualHemBoundary": 0,
+            "unresolvedActualHemProjection": 0
+          },
+          "minimumClothAheadNative": -13.20538330078125,
+          "maximumClothAheadNative": 9.805768013000488,
+          "examples": [
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 71,
+              "pointNative": [
+                -2.026828704870809e-08,
+                3.391830623149872,
+                70.28346538543701
+              ],
+              "clothAheadNative": -12.20893801680689,
+              "clothHit": {
+                "point": [
+                  3.974503590721973e-07,
+                  -8.817107393657007,
+                  70.28346538543701
+                ],
+                "distance": 32.20893801680689,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 92897,
+                "rayMethod": "strictFloat64TriangleFallback",
+                "strictBarycentric": [
+                  2.2983080576466364e-06,
+                  0.3517623125622683,
+                  0.648235389129674
+                ]
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 72,
+              "pointNative": [
+                -1.0034459929642026e-08,
+                4.402557015419006,
+                70.77255249023438
+              ],
+              "clothAheadNative": -13.20538330078125,
+              "clothHit": {
+                "point": [
+                  7.262227086357598e-08,
+                  -8.802825927734375,
+                  70.77255249023438
+                ],
+                "distance": 33.20538330078125,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 94589
+              }
+            }
+          ],
+          "status": "FAIL"
+        },
+        "triangleInterior": {
+          "counts": {
+            "selected": 16622,
+            "visible": 14474,
+            "hiddenOrInterior": 2148,
+            "missingClothHits": 0,
+            "outsideCloth": 2,
+            "belowWarningClearance": 2,
+            "aboveActualWaistBoundary": 640,
+            "belowActualHemBoundary": 0,
+            "unresolvedActualHemProjection": 0
+          },
+          "minimumClothAheadNative": -13.06100082397461,
+          "maximumClothAheadNative": 10.551019668579102,
+          "examples": [
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 385,
+              "barycentric": [
+                0.6666666666666666,
+                0.16666666666666666,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                0.12834913021875782,
+                4.201269447803497,
+                70.69749673207602
+              ],
+              "clothAheadNative": -13.06100082397461,
+              "clothHit": {
+                "point": [
+                  -1.0625102519989014,
+                  -8.805334091186523,
+                  70.69749450683594
+                ],
+                "distance": 33.06100082397461,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 94036
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 815,
+              "barycentric": [
+                0.16666666666666666,
+                0.16666666666666666,
+                0.6666666666666666
+              ],
+              "pointNative": [
+                -0.1283491503541334,
+                4.201269447803497,
+                70.697496732076
+              ],
+              "clothAheadNative": -13.06100082397461,
+              "clothHit": {
+                "point": [
+                  1.062510371208191,
+                  -8.805334091186523,
+                  70.69749450683594
+                ],
+                "distance": 33.06100082397461,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 94014
+              }
+            }
+          ],
+          "status": "FAIL"
+        }
+      },
+      "clothRayPrecision": {
+        "enabled": true,
+        "rayQueries": 15419,
+        "bvhMisses": 1,
+        "broadPhaseCandidates": 4,
+        "fallbackHits": 1,
+        "fallbackMisses": 0,
+        "method": "On BVH miss only: original triangle AABB slabs and strict float64 Moller-Trumbore; no ray jitter or expanded triangle/coverage tolerance"
+      },
+      "scope": "Horizontal radial first hits on actual continuous cloth, testing visible source skin only. Explicitly hidden original underwear is replaced by the owned closed garment; original geometry/weights remain protected. No skin/thigh exclusion or signed body winding.; authorised curved-waist opening uses its actual measured upper boundary; selected covered nodes/interiors must remain nonempty; actual camera-side lower hem excludes only strictly lower source samples, while holes above that real cut remain required coverage",
+      "coveredOriginalUnderwear": [
+        "Tri Chest 1",
+        "Tri Groin 1"
+      ],
+      "actualWaistBoundary": {
+        "method": "Actual source quad-boundary upper loop with evaluated outer-face positions; cyclic radial interpolation, not the generator sag formula",
+        "measuredVertices": 288,
+        "minimumHeightNative": 85.60000419616699,
+        "maximumHeightNative": 86.99999809265137,
+        "measuredOriginXYNative": [
+          -1.3262338656422393e-14,
+          2.799436434708898
+        ]
+      },
+      "actualHemBoundary": {
+        "method": "Actual lower source boundary loop at evaluated outer-face positions; each coverage view projects its real edges onto screen X and selects the foremost camera-side edge. No generator height or global raised minimum-Z ROI.",
+        "measuredVertices": 288,
+        "minimumHeightNative": 64.37999725341797,
+        "maximumHeightNative": 64.38001155853271,
+        "belowRule": "Strictly below the interpolated actual camera-side hem only; exact boundary points and every point above remain required coverage. No expanded epsilon."
+      }
+    }
+  },
+  "exactTriangleBoundaryHit": {
+    "point": [
+      0.5,
+      0.5,
+      0.0
+    ],
+    "distance": 1.0,
+    "object": "Strict negative-control triangle",
+    "evaluatedTriangle": 0,
+    "rayMethod": "strictFloat64TriangleFallback",
+    "strictBarycentric": [
+      0.0,
+      0.5,
+      0.5
+    ]
+  },
+  "rejectedStrictNegativeCases": [
+    "outsideHypotenuse",
+    "outsideAABB",
+    "behindOrigin",
+    "parallel",
+    "zeroDirection",
+    "nonfiniteOrigin"
+  ],
+  "inputFilesUnchanged": true,
+  "scope": "QA precision only: strict original evaluated triangles on an opt-in BVH miss. Actual saved neutral geometry and in-memory negative controls; not full collision, motion, native or artistic acceptance."
+}

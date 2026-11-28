@@ -1,0 +1,44 @@
+{
+  "group": "construction",
+  "status": "FAIL reported checks; inspect actual receipts",
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json": "b75d074e92e0e58d06b1814f1e7b65ce9ad8555a2b72d6d8a2b79a9490b6f4d4",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "8d90d5a122f58ae86a71e30bff3fcc8d6dcdcdc9e57667645b55066288093935"
+  },
+  "checks": [
+    {
+      "name": "full_construction",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_construction.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json",
+        "--groups",
+        "skirt",
+        "--before-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13/skirt_construction_review.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 162.0,
+      "error": null
+    }
+  ],
+  "requiredProtectedPoseGates": {
+    "status": "PASS",
+    "checks": {
+      "t": true,
+      "a": true,
+      "cast": true,
+      "strideHipBodyZero": true,
+      "strideHipArmZero": true,
+      "strideNewGarmentBodyZero": true,
+      "strideNewGarmentArmZero": true
+    },
+    "strideActualHipBodyPairs": 0,
+    "strideActualHipArmPairs": 0,
+    "scope": "Additional explicit completion witnesses; does not replace or upgrade the canonical overall full-motion FAIL."
+  }
+}

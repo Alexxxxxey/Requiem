@@ -1,0 +1,101 @@
+{
+  "group": "primary",
+  "status": "PASS execution",
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json": "b75d074e92e0e58d06b1814f1e7b65ce9ad8555a2b72d6d8a2b79a9490b6f4d4",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "8d90d5a122f58ae86a71e30bff3fcc8d6dcdcdc9e57667645b55066288093935"
+  },
+  "checks": [
+    {
+      "name": "scene",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/verify_requiem_body_scene.py",
+      "arguments": [
+        "--armor-study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13",
+        "--armor-profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 104.07,
+      "error": null
+    },
+    {
+      "name": "frozen",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_boot_revision.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json",
+        "--change-scope",
+        "skirt",
+        "--before-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 153.51,
+      "error": null
+    },
+    {
+      "name": "material",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_material_graph.py",
+      "arguments": [
+        "--reference-scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v12/armor_a_pose.blend",
+        "--reference-profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v12.json",
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13/armor_a_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13/material_graph_review.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.03,
+      "error": null
+    },
+    {
+      "name": "rest",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_fit.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 9.73,
+      "error": null
+    },
+    {
+      "name": "selected_pose",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_fit.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json",
+        "--pose-only"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 4.68,
+      "error": null
+    },
+    {
+      "name": "thickness",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/reproduce_checks/check_actual_plate_thickness.py",
+      "arguments": [
+        "--scene",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13/armor_t_pose.blend",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13/plate_thickness_review.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.32,
+      "error": null
+    }
+  ]
+}

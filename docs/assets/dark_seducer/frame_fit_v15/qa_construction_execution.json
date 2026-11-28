@@ -1,0 +1,100 @@
+{
+  "group": "construction",
+  "status": "FAIL reported checks; inspect actual receipts",
+  "frozenInputs": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json": "3cd7d3acc0d7c3a2fa3d987d93c4db22ae57a3f13e6871f0ea2ea1fab3de83f8",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/blender_dark_seducer_blockout.py": "51d526701fb298ca1d71f2fd2f09097eec09e626bbc9149ddb8087afb44f1d1a",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/armor_mesh_contacts.py": "56f1fc33ca545d66bacef12b648c8df2fcb9d8cd7d3c3df523337dc3eb5c7430"
+  },
+  "checks": [
+    {
+      "name": "full_construction",
+      "script": "/Users/aleksey/Code/Requiem/Requiem/tools/check_dark_seducer_construction.py",
+      "arguments": [
+        "--study-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15",
+        "--profile",
+        "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v15.json",
+        "--groups",
+        "skirt",
+        "--before-dir",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v14",
+        "--output",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v15/skirt_construction_review.json"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 180.44,
+      "error": null
+    }
+  ],
+  "requiredProtectedPoseGates": {
+    "status": "PASS",
+    "checks": {
+      "t": true,
+      "a": true,
+      "cast": true,
+      "strideHipBodyZero": true,
+      "strideHipArmZero": true,
+      "strideNewGarmentBodyZero": true,
+      "strideNewGarmentArmZero": true,
+      "tActualPlateStackPass": true,
+      "aActualPlateStackPass": true,
+      "castActualPlateStackPass": true,
+      "strideActualPlateStackPass": true,
+      "sitActualPlateStackPass": true,
+      "strideFourAttachmentsPass": true,
+      "allFivePoseRivetAxesPass": true
+    },
+    "strideActualHipBodyPairs": 0,
+    "strideActualHipArmPairs": 0,
+    "actualPlateStackStatuses": {
+      "t": "PASS actual formed plate nesting",
+      "a": "PASS actual formed plate nesting",
+      "cast": "PASS actual formed plate nesting",
+      "stride": "PASS actual formed plate nesting",
+      "sit": "PASS actual formed plate nesting"
+    },
+    "strideAttachmentStatuses": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ],
+    "actualRivetAxisDotsByPose": {
+      "t": [
+        0.9984822660625405,
+        0.9999999914736369,
+        0.999999996587823,
+        1.0000000619713993
+      ],
+      "a": [
+        0.9984822660625405,
+        0.9999999914736369,
+        0.999999996587823,
+        1.0000000619713993
+      ],
+      "cast": [
+        0.9984822660625405,
+        0.9999999914736369,
+        0.999999996587823,
+        1.0000000619713993
+      ],
+      "stride": [
+        0.9984833408614741,
+        1.0000000447261137,
+        0.9999999908528072,
+        1.000000028667061
+      ],
+      "sit": [
+        0.9984818676378377,
+        0.9999999782124991,
+        0.9999999731984852,
+        0.9999999516560487
+      ]
+    },
+    "scope": "Additional explicit completion witnesses; does not replace or upgrade the canonical overall full-motion FAIL."
+  },
+  "reproductionRunner": "docs/assets/dark_seducer/frame_fit_v15/reproduce_checks/final_authoring_qa.py",
+  "reproductionRunnerSha256": "5e6ed3d2aab0d1d1f4206ad91bd7c83adecfcb291c6c4052dc7fb58036d9027f",
+  "reproductionCommand": "/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python docs/assets/dark_seducer/frame_fit_v15/reproduce_checks/final_authoring_qa.py -- --group construction --study-dir docs/assets/dark_seducer/frame_fit_v15 --profile tools/body_assets/dark_seducer_frame_fit_v15.json --profile-sha 3cd7d3acc0d7c3a2fa3d987d93c4db22ae57a3f13e6871f0ea2ea1fab3de83f8 --renderer-sha 51d526701fb298ca1d71f2fd2f09097eec09e626bbc9149ddb8087afb44f1d1a"
+}

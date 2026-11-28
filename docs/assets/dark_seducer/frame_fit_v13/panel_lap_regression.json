@@ -1,0 +1,310 @@
+{
+  "status": "PASS actual sewn-panel laps and real crossed-edge negative control",
+  "checkerSha256": "266b877e1c003ef77d0a3849f109dd6c5d7609902e96695b85d9fc75ca913dcf",
+  "canonicalCheckerSha256": "b495a3eda4af72554109abbb70732fd47124056f18804941384ae865f972b365",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v13/armor_t_pose.blend": "c4a9c6c89fabc862e981b0493930a38636a94852d85a06648b89141cadd3996c",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v13.json": "b75d074e92e0e58d06b1814f1e7b65ce9ad8555a2b72d6d8a2b79a9490b6f4d4"
+  },
+  "positiveActualClosedPanelPairs": {
+    "status": "PASS",
+    "crossingTrianglePairs": 0,
+    "groups": {},
+    "scope": "Actual closed outer-panel pairs, including exposed lap edges and hem walls; tangent contact is not a transverse crossing."
+  },
+  "negativeActualPiercedNeighbour": {
+    "status": "PASS rejected actual closed-panel vertex displacement",
+    "mutation": {
+      "object": "Skirt / overlapping outer panel 1",
+      "sourceLiningVertex": 14424,
+      "actualRawVertex": 2493,
+      "originalLocalNative": [
+        5.128813982009888,
+        8.549501895904541,
+        77.46382236480713
+      ],
+      "alteredLocalNative": [
+        5.455507040023804,
+        9.089611768722534,
+        77.5002384185791
+      ],
+      "retainedRawVertexCount": 4505,
+      "retainedRawPolygonCount": 8736,
+      "closedActualPanel": {
+        "status": "PASS",
+        "objects": [
+          "Skirt / overlapping outer panel 1"
+        ],
+        "roundedWeldKeySpacingNative": 1e-05,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "maximumEdgeIncidence": 2,
+        "scope": "Actual evaluated component union after configured coordinate welding; every retained edge must have incidence two. Deliberately omitted surfaces are outside this closure witness."
+      }
+    },
+    "review": {
+      "status": "FAIL",
+      "crossingTrianglePairs": 48,
+      "groups": {
+        "Skirt / overlapping outer panel 1": {
+          "crossingTrianglePairs": 48,
+          "maximumSegmentNative": 0.21478797844323794,
+          "counterpartObjects": {
+            "Skirt / overlapping outer panel 0": 48
+          },
+          "examples": [
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5145,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4893,
+              "midpointNative": [
+                5.326726114402968,
+                8.581786190335773,
+                77.55026648069722
+              ],
+              "segmentLengthNative": 0.11523600064181341
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5145,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4892,
+              "midpointNative": [
+                5.300487000073938,
+                8.579978203247235,
+                77.6065730832936
+              ],
+              "segmentLengthNative": 0.03778779411149798
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5145,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13628,
+              "midpointNative": [
+                5.28620848212265,
+                8.593374889032109,
+                77.58395131277805
+              ],
+              "segmentLengthNative": 0.04779812510910127
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5145,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13629,
+              "midpointNative": [
+                5.312286536399857,
+                8.592007901227102,
+                77.53970857845995
+              ],
+              "segmentLengthNative": 0.09161789246274618
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5144,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4892,
+              "midpointNative": [
+                5.229851119314882,
+                8.612946408809147,
+                77.60870363160302
+              ],
+              "segmentLengthNative": 0.11819581325963731
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5144,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13627,
+              "midpointNative": [
+                5.18305837923014,
+                8.64287530165629,
+                77.58202852029808
+              ],
+              "segmentLengthNative": 0.0035051781515657208
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5144,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13628,
+              "midpointNative": [
+                5.224530870138188,
+                8.62317268408917,
+                77.5834076272962
+              ],
+              "segmentLengthNative": 0.08922660337885355
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5143,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4892,
+              "midpointNative": [
+                5.175948108363008,
+                8.637493374570358,
+                77.61043626827811
+              ],
+              "segmentLengthNative": 0.00031537194095372683
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5143,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4891,
+              "midpointNative": [
+                5.131217763812346,
+                8.682725610747768,
+                77.55666872606511
+              ],
+              "segmentLengthNative": 0.16635333680605902
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5143,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13627,
+              "midpointNative": [
+                5.149417338950247,
+                8.676728368397429,
+                77.54153954082568
+              ],
+              "segmentLengthNative": 0.12168254055710587
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5040,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4893,
+              "midpointNative": [
+                5.338274265161408,
+                8.59472538665724,
+                77.48183011037978
+              ],
+              "segmentLengthNative": 0.025969833129942197
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5040,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13629,
+              "midpointNative": [
+                5.318592026850528,
+                8.604658734410423,
+                77.48229269270144
+              ],
+              "segmentLengthNative": 0.02664881315467582
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5040,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4788,
+              "midpointNative": [
+                5.284456515410543,
+                8.645670088492903,
+                77.40346730183933
+              ],
+              "segmentLengthNative": 0.19803057596286433
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 5040,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13524,
+              "midpointNative": [
+                5.272017597940646,
+                8.6484084781411,
+                77.41560941636654
+              ],
+              "segmentLengthNative": 0.16562119326336786
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 14088,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4892,
+              "midpointNative": [
+                5.2181475721306505,
+                8.569979701930933,
+                77.61751522836458
+              ],
+              "segmentLengthNative": 0.14069275079545596
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 14088,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13627,
+              "midpointNative": [
+                5.1606933837396,
+                8.605049660417095,
+                77.59021703821308
+              ],
+              "segmentLengthNative": 0.0023181207275111445
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 14088,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13628,
+              "midpointNative": [
+                5.212025417276896,
+                8.58087695670023,
+                77.5912727752584
+              ],
+              "segmentLengthNative": 0.11175792968877592
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 14089,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4893,
+              "midpointNative": [
+                5.3168938892636755,
+                8.540829601024438,
+                77.54979920432841
+              ],
+              "segmentLengthNative": 0.13414172947096356
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 14089,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 4892,
+              "midpointNative": [
+                5.294074649949225,
+                8.534867157606332,
+                77.61516827771086
+              ],
+              "segmentLengthNative": 0.026697789745256443
+            },
+            {
+              "aObject": "Skirt / overlapping outer panel 0",
+              "aTriangle": 14089,
+              "bObject": "Skirt / overlapping outer panel 1",
+              "bTriangle": 13628,
+              "midpointNative": [
+                5.2793772652560715,
+                8.54866180474269,
+                77.59181302247183
+              ],
+              "segmentLengthNative": 0.037587123615638075
+            }
+          ]
+        }
+      },
+      "scope": "Actual closed outer-panel pairs, including exposed lap edges and hem walls; tangent contact is not a transverse crossing."
+    }
+  },
+  "restoredActualClosedPanelPairs": {
+    "status": "PASS",
+    "crossingTrianglePairs": 0,
+    "groups": {},
+    "scope": "Actual closed outer-panel pairs, including exposed lap edges and hem walls; tangent contact is not a transverse crossing."
+  },
+  "inputFilesUnchanged": true,
+  "scope": "The same canonical outer-panel lap gate used by full construction, over actual saved/evaluated meshes. One temporary real vertex is pushed through an adjacent lap while retaining closed topology. No profile/scene saved, threshold changed, or full/native/moving acceptance inferred."
+}
