@@ -1,0 +1,304 @@
+{
+  "date": "2026-11-18",
+  "status": "PARTIAL TESTED / native assembly, selected animation playback and material views; known art limits",
+  "scope": "Actual OpenMW gamebuffer captures of staged native surface8 on delivered test-race BODY registrations. No full-animation, cloth-clearance, furniture-contact or final user-art acceptance.",
+  "bodySha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7",
+  "garmentSha256": "91844103ba2bf8617d1129b8d41f04e2647f37a3b9baf2b2394a060cd000190d",
+  "materialProfileSha256": "84203760a926ca5b4d40e72ff0275cfcbfe1440adf24f9cf23fab4bb5d80fc37",
+  "nativeProfile": {
+    "path": "tools/body_assets/body3_native_v1.json",
+    "sha256": "7d418b66d47bdef4093107dbe398d88727f01ef78c1e2f514b21aafbfc54364a"
+  },
+  "nativeModel": {
+    "path": "meshes/Requiem/bodies/female_fit_v1.nif",
+    "sha256": "daff10650c735eec965b304ebbc92464bdbce07487bcc400018d2c8dd5b41e22",
+    "bytes": 2462812
+  },
+  "nativeTextures": {
+    "skin": {
+      "sourcePath": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_basecolor.png",
+      "sourceSha256": "e2c619a2bab0c67172f536d3ed3ad756da78e5625aae93005b4ff529f9084bbd",
+      "nativePath": "textures/Requiem/bodies/female_fit_surface_skin.png",
+      "orientation": "flipY",
+      "nativeSha256": "a733e9700853f17f68ccaeddf267971b27a3328c29cde3bcdde04f058eefe949",
+      "pixelSha256": "9c238c6d3247158f31363a0a7988f4895197a09851eabf454542ca29724bad4d",
+      "width": 4096,
+      "height": 4096
+    },
+    "cloth": {
+      "sourcePath": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/linen_albedo_tile.png",
+      "sourceSha256": "d0ae8fcdf393939332a6d5a0ccd2a3fdd52cff80340e84e208be2e4a120b019f",
+      "nativePath": "textures/Requiem/bodies/female_fit_linen.png",
+      "orientation": "flipY",
+      "nativeSha256": "fc265ca4e247878f95ca63a7dd018bd0921b930bb34ac1f88c49dfaf99d380c4",
+      "pixelSha256": "8fba7ee6f0ab811f8ce9ffc1059aa6ea95fa572176c23355972922afb5f8be1c",
+      "width": 1254,
+      "height": 1254
+    }
+  },
+  "privateFixture": "/private/tmp/requiem-surface8-native-review-20261118",
+  "privateEngine": "/private/tmp/requiem-surface8-native-review-20261118/Requiem Body Study.app/Contents/MacOS/requiem-body-study",
+  "privatePIDLeftForUser": 44719,
+  "privateViewerState": "OPEN / fitfront idle 0.0; actual user game profile not modified by this review",
+  "nativeChecks": {
+    "niftestExitCode": 0,
+    "privateAndStagedAndInstalledModelHashesMatch": true,
+    "privateTexturesMatchStagedHashes": true,
+    "deliveredRUAddonRegistrationsUsed": true,
+    "selectedGroupsActuallyPlaying": true,
+    "nativeTwoSecondWalkAndFreezeObserved": true,
+    "heldChairAnimationActuallyPlaying": true,
+    "missingSelectedAnimationGroups": []
+  },
+  "captureMethod": "Native F12 through CGEventPostToPid for explicitly launched own process only; original PNGs copied unchanged. System Events timed out and was not used for capture.",
+  "captures": [
+    {
+      "file": "front_idle.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot002.png",
+      "command": "fitfront idle 0.0",
+      "waitSeconds": 1.3,
+      "sha256": "391aa8967f9722f384fd24d298ba0a19940b5b91a38482876eee5c2a23f4ad8b",
+      "bytes": 153123,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44476,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "back_idle.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot003.png",
+      "command": "fitback idle 0.0",
+      "waitSeconds": 1.2,
+      "sha256": "9540897cece614b72fb3a7207a86fef185a4c6dac7186b0744d01a7d6bbbfe19",
+      "bytes": 120441,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44476,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "side_idle.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot004.png",
+      "command": "fitside idle 0.0",
+      "waitSeconds": 1.2,
+      "sha256": "66dee4357551d4b1532debf5743e1f1c5bc2b1a93e7a3bf4de14535dcf1f3456",
+      "bytes": 108284,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44476,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "raised_front.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot005.png",
+      "command": "fitshoulder_front spellcast_self 0.55",
+      "waitSeconds": 1.2,
+      "sha256": "88536068073f8bb4777dcb7ea959db3b5181ce5224d050bf3acb0beb3655b95e",
+      "bytes": 393642,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44476,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "raised_side.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot006.png",
+      "command": "fitshoulder_side spellcast_self 0.55",
+      "waitSeconds": 1.2,
+      "sha256": "a9026c30aa9c7ed2db928047722fd0d59b2f431ac2b4ec547d8d75f9b792d5c8",
+      "bytes": 244765,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44476,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "walk_front.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot007.png",
+      "command": "fitfront walkforward 0.25 1",
+      "waitSeconds": 3.2,
+      "sha256": "f8619eac0648166d1fce56a6fac53bf40f9f970a38bccd33a1a311240d76c8ac",
+      "bytes": 162519,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44476,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "walk_side.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot008.png",
+      "command": "fitside walkforward 0.25 1",
+      "waitSeconds": 3.2,
+      "sha256": "c73263007a9d7fad0931ac61bc5160da770af235dd2ea2eb34b2f41336e9fc7a",
+      "bytes": 125355,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44476,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "sit_front.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot010.png",
+      "command": "fitfront requiemchair45up45 0.5",
+      "waitSeconds": 1.2,
+      "sha256": "8fd91048971cbc2f3a160178716667c4747e1dbe41111b66f77338f174e93499",
+      "bytes": 129857,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44719,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "sit_side.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot011.png",
+      "command": "fitside requiemchair45up45 0.5",
+      "waitSeconds": 1.2,
+      "sha256": "2494c7d62f498d4329e391c6d4d8e3bbb4f1d56b7b527d11bdd85047c9b98605",
+      "bytes": 112454,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44719,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "sit_back.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot012.png",
+      "command": "fitback requiemchair45up45 0.5",
+      "waitSeconds": 1.2,
+      "sha256": "3788ff1c6f46fcbe7acd98f1fd8a4d1ce118acf4a71d63649d17bfe5f2e03bf5",
+      "bytes": 119660,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44719,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "hand_material.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot013.png",
+      "command": "fitnative_hand_front idle 0.0",
+      "waitSeconds": 1.2,
+      "sha256": "deab32e165c694b6eae152450b379724fe1660b475fb6b498078bf98ac915d43",
+      "bytes": 504847,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44719,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    },
+    {
+      "file": "feet_material.png",
+      "sourceNativeScreenshot": "/private/tmp/requiem-surface8-native-review-20261118/user/screenshots/screenshot014.png",
+      "command": "fitnative_feet idle 0.0",
+      "waitSeconds": 1.2,
+      "sha256": "ca3f0c3a817d4021586c8fd8ff4bf4a6072000ac727721f2588e6f0ffb1b462f",
+      "bytes": 149241,
+      "captureMethod": "Native F12 via CGEventPostToPid, untouched gamebuffer PNG",
+      "privatePID": 44719,
+      "pixels": [
+        1500,
+        1000
+      ],
+      "retouched": false
+    }
+  ],
+  "rootReviewedCaptureFiles": [
+    "front_idle.png",
+    "back_idle.png",
+    "side_idle.png",
+    "raised_front.png",
+    "raised_side.png",
+    "walk_front.png",
+    "walk_side.png",
+    "sit_front.png",
+    "sit_side.png",
+    "sit_back.png",
+    "hand_material.png",
+    "feet_material.png"
+  ],
+  "agentReviewedFinalSitAndDetails": [
+    "sit_front.png",
+    "sit_side.png",
+    "sit_back.png",
+    "hand_material.png",
+    "feet_material.png"
+  ],
+  "knownIssues": [
+    "Dark speckles and thin light lines remain at some linen overlaps; no geometry, offset, normals or material edits were made to hide them.",
+    "The selected native chair front shows a conspicuous dark opening/overlap at the upper front waist. This is not a cloth-clearance PASS.",
+    "The vanilla green head/hair is a placeholder and visibly mismatches the lilac neck/body; final head work remains deferred.",
+    "Classic native NIF basecolor only; Cycles roughness, subsurface and microheight are not equivalent native material features.",
+    "The Mac runtime resized the 1254x1254 linen bitmap to1024x1024 and emitted one GLD_TEXTURE_INDEX_2D sampler warning; visible body and linen nevertheless loaded."
+  ],
+  "limits": [
+    "Chair proof uses existing owned requiemchair45up45 at normalized point0.5, without a furniture prop. The support correction belongs to the existing KF, not a body or cloth modification; no furniture approach/contact/grounding certification.",
+    "Front/back/profile idle and two raised Self-cast views are selected held frames. Walk ran for2 seconds then froze/recentered; not continuous all-animation inspection.",
+    "Foot detail shows nail patches on upper toes; hand detail is a lateral idle view. Full palm/sole UV appearance is not certified.",
+    "The native fixture has shadows disabled as before. No ordinary gameplay, save/load, equipment matrix, all heads/races or final anatomy acceptance.",
+    "Only copies in the private fixture were changed; no active profile, third-party code, external source assets or standard skeleton was edited by review."
+  ],
+  "runtimeWarnings": [
+    "[18:34:41.570 W] Scaling image 'textures/requiem/bodies/female_fit_linen.png' from (1254,1254) to (1024,1024)",
+    "UNSUPPORTED (log once): POSSIBLE ISSUE: unit 1 GLD_TEXTURE_INDEX_2D is unloadable and bound to sampler type (Float) - using zero texture because texture unloadable",
+    "[18:42:44.358 W] Scaling image 'textures/requiem/bodies/female_fit_linen.png' from (1254,1254) to (1024,1024)"
+  ],
+  "diagnosticNotFinalProof": [
+    "trial/sit_side_probe.png"
+  ],
+  "logs": [
+    {
+      "file": "engine_poses.log",
+      "sha256": "b465f1a84b36519139fbd16e4153543ec8c51683a48212c906eb38d32fa31565"
+    },
+    {
+      "file": "engine.log",
+      "sha256": "061117bed802a8851a0b9f886b38c51ac6cd0399871d90fdca4b9d564d31358e"
+    }
+  ],
+  "harnessEventsSha256": "5a0e814d3c2bceaf6867bbd6308b72a863bf4c9d2070a2ff0bb02b146c5fb275",
+  "chairSource": {
+    "file": "Animations/xbase_anim/requiem_chair.kf",
+    "sha256": "762275779f527001a0091d6c79e3065f0c4aab151bb5fec48c701784756d825a",
+    "privateCopyOnly": true
+  },
+  "reviewerTool": {
+    "file": "tools/review_requiem_body.py",
+    "sha256": "c0e294acf57d6ed6e44ec586d188ec6542c7bc29716f170c4fd908c74fb62e79"
+  },
+  "sourceModified": false,
+  "activeProfileModifiedByReview": false,
+  "externalDependenciesModified": false,
+  "finalUserArtAcceptance": "UNTESTED",
+  "completeNativeAnimationAndEquipment": "UNTESTED"
+}

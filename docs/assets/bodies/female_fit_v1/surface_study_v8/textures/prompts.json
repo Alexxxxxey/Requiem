@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-18",
+  "tool": "built-in image_gen",
+  "use": "Own bitmap material inputs for actual3D Body3 skin and linen. No third-party texture copied.",
+  "textures": [
+    {
+      "id": "linen",
+      "file": "linen_albedo_tile.png",
+      "source": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-07da84f3-7049-49f4-8e48-6d561eea5caf.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: original game-material BASE COLOR / ALBEDO texture tile for simple fantasy linen wrapping garments. Generate one square high-resolution seamless tile of natural undyed ecru/ivory plain-woven LINEN, filling the whole image edge to edge. Credible fine perpendicular warp and weft, slightly irregular flax threads with small natural slubs, clean well-kept practical linen. Average sRGB approximately #c9bca4; subtle ivory and flax-beige threads, restrained low contrast so the cloth remains soft and light. Flat orthographic fabric material scan under perfectly even diffuse illumination. NO folds or wrinkles (they are in the 3D garment), NO baked directional lighting, gloss, shadows, vignettes, gradients, framing or depth of field. NO garment silhouette, seams, decorative patterns, embroidery, stitching strips, lace, leather, objects, text, labels or watermark. No transparency. The same fine weave density throughout, seamless opposite edges. Real material, not a checkerboard and not burlap; no huge holes. 2048x2048 square texture."
+    },
+    {
+      "id": "skin",
+      "file": "skin_albedo_tile.png",
+      "source": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-e2abc0a2-f75d-4eb5-b37c-806062810567.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: original game-material BASE COLOR / ALBEDO texture tile for a fantasy dark-elf body, not a character picture. Generate one square high-resolution seamless tile of healthy adult skin microtexture, evenly filling the entire image edge to edge. Palette: soft desaturated grey-lilac skin, average sRGB approximately #9e919e, subtle warm mauve and cool grey variation, consistent with a realistic grey-lilac dark elf. Fine natural pores, barely visible tiny freckles and restrained mottling; neither marble nor stone. Skin should feel organic, supple and matte, softly painted realism suitable for an improved Morrowind body. Orthographic flat material scan, uniform diffuse illumination, no baked highlights, shadows, vignette, gradients or depth of field. A small generic skin surface patch only, NO recognizable body parts, face, eyes, nipples, genitals, scars, tattoos, hair, veins, symbols, text, frame, labels or watermark. No transparency. No large spots or distracting directional streaks. Seamless opposite edges and consistent average color, suitable for repeated sampling and baking onto an existing body UV atlas. Crisp fine grain, not shiny plastic. 2048x2048 square texture."
+    }
+  ]
+}

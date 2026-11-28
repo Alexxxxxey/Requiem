@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-20",
+  "status": "PARTIAL TESTED / actual ordinary female PLAYER front/back/profile in isolated OpenMW",
+  "approvedBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "modelSha256": "2f2579755ce3f1280529bf6775e5d90d06ea17f415a1e07dadba303e42f14dca",
+  "productionAddonSha256": "9b4611c7684082956280f636daa07735b4bb40f4c0c2ccf8bbd73bc3dd8f7733",
+  "actualPlayerRace": "dark elf",
+  "actualPlayerSex": "female",
+  "ordinaryBodyOverridesUsed": true,
+  "temporaryQaPlayerOnly": true,
+  "testRaceRequired": false,
+  "privateFixture": "/private/tmp/requiem-visuals-body-review-20261120",
+  "captures": [
+    {
+      "file": "player_front.png",
+      "sha256": "1d655e5cdf5d825273350061d7ed0c97a9a0212a76a64ac77b65b49601b40ecf",
+      "nativeF12Source": "/private/tmp/requiem-visuals-body-review-20261120/user/screenshots/screenshot000.png"
+    },
+    {
+      "file": "player_back.png",
+      "sha256": "6a688fe8b075b0c18e81472c75e577f0f2bd192a0c65ddaeb3030cc297a1b9ce",
+      "nativeF12Source": "/private/tmp/requiem-visuals-body-review-20261120/user/screenshots/screenshot001.png"
+    },
+    {
+      "file": "player_side.png",
+      "sha256": "4bed3a20ba8d7b01c174f52cc86dc8af8965c00a46c7f8ebaac6b2d9231388f6",
+      "nativeF12Source": "/private/tmp/requiem-visuals-body-review-20261120/user/screenshots/screenshot002.png"
+    }
+  ],
+  "captureMethod": "Untouched native F12 PNGs; keys sent through CUA to own review app",
+  "nativeModelsParsed": 16,
+  "resourceSuitesPassed": 6,
+  "sourceDependenciesModified": false,
+  "limits": [
+    "Only front/back/profile standing player views were inspected, not all races or animation states",
+    "QA player record override exists only in private fixture, not shipped addon",
+    "Armor/clothing keep their own original shapes; no refit",
+    "Male and beast bodies, heads/hair and game balance unchanged",
+    "Body self-shadow/game lighting and final user appearance acceptance not fully tested"
+  ]
+}

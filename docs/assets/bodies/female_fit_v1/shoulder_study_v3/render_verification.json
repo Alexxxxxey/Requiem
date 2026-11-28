@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-18",
+  "scope": "Bounded direct-mesh Blender geometry/weight readback, actual authoring poses and stored render evidence, not native/anatomical certification",
+  "status": "PASS / bounded render checks",
+  "canonicalBodyJsonSha256": "44094c993f76076033080df5a9176339c0551261543c853776e59379b9a05aba",
+  "shoulderViews": 8,
+  "fullBodyViews": 8,
+  "closureMaterialProbeViews": 8,
+  "sourceClosureFacesRetained": 62,
+  "distinctExposedCapLabelPixels": 0,
+  "maximumSuppliedWeightReadbackError": 2.979043389750302e-08,
+  "maximumDirectPositionReadbackErrorNativeUnits": 4.767343696698845e-06,
+  "directNormalReadbackExceptions": [
+    {
+      "mesh": "Tri Groin 0",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    }
+  ],
+  "restCoordinateErrorAfterShoulderPosesNativeUnits": 0.0,
+  "fullBodyRestorationErrorNativeUnits": 0.0,
+  "viewerSha256": "f3c96d0f73041ae5cc2a4ed28c5dcc83f181305f102bc6988c6967b9add28948",
+  "visualReview": "Inspected T-front root ring, A-front/back and raised front/back, whole-body front/back and matching-scale sheets. Broad inner-arm panel from rejected unpinned weight prototype is absent; small armpit crease/coarse source contours remain.",
+  "nativeWeightExport": "UNIMPLEMENTED; current native-copy owner refuses changed skin weights",
+  "nativeAnimationAndUserAcceptance": "UNTESTED",
+  "inputBodyJsonModifiedByRenderer": false,
+  "earlierStudy2Modified": false,
+  "userPreferencesChanged": false
+}

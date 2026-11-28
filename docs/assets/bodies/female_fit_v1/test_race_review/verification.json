@@ -1,0 +1,31 @@
+{
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "fitSha256": "be0f01380216c610e8a70ef51a854a6d3579158183edb7f31f0fe124ff4b175d",
+  "master": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm",
+  "npcTemplate": "farusea salas",
+  "privateRaces": 1,
+  "bodyPartsPerRace": 11,
+  "sourceModified": false,
+  "profileModified": false,
+  "nativeTestStatus": "PARTIAL TESTED",
+  "engine": "/private/tmp/requiem-body-race-review-20261117/Requiem Body Study.app/Contents/MacOS/requiem-body-study",
+  "deliveredTestRace": "req_visual_fit",
+  "deliveredAddon": "/Users/aleksey/Code/Requiem/Requiem/optional/requiem_visuals/Requiem_Visuals_Test_RU.omwaddon",
+  "status": "PARTIAL TESTED",
+  "checks": [
+    "delivered test-race BODY registration on female NPC",
+    "native RaceDialog list, female head/hair selection and confirmation",
+    "bare PlaceAtPC command accepted"
+  ],
+  "consoleCommand": "PlaceAtPC \"req_visual_fit_npc\" 1 120 0",
+  "notTested": [
+    "complete Requiem chargen quest flow",
+    "full clothing/armor and first-person animation matrix",
+    "all head/hair combinations"
+  ],
+  "addonSha256": "cf3a8aeffe36d2b20a86670134999a45aa16f9df75c9047c32bbb7fd74858e37",
+  "evidence": {
+    "race_menu_female.png": "3a69a9be45d24bbc0f0b77b83c9a7c822182cc282036fa9e5c7324847cc6f4ea",
+    "test_npc.png": "3647c296a133d6ea3be1c035c030bf02ca518c7270ae4bffca7fdd62f49b7b32"
+  }
+}

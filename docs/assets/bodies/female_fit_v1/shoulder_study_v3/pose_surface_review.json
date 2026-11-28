@@ -1,0 +1,82 @@
+{
+  "scope": "Measure strict non-coplanar intersections in the owned shoulder study.\n\nThis bounded diagnostic excludes identified internal Chest caps and triangles\nsharing a welded vertex. It is not a full manifold/contact/native-motion test.",
+  "before": {
+    "bodyJsonSha256": "716a505d3df1ede9310d8a2d649b690eee7844f24c960829c21b75323d97b50c",
+    "poses": {
+      "0": {
+        "strictIntersectionPairs": 0,
+        "examples": []
+      },
+      "45": {
+        "strictIntersectionPairs": 0,
+        "examples": []
+      },
+      "75": {
+        "strictIntersectionPairs": 154,
+        "examples": [
+          [
+            4,
+            452
+          ],
+          [
+            4,
+            522
+          ],
+          [
+            5,
+            436
+          ],
+          [
+            5,
+            437
+          ],
+          [
+            5,
+            452
+          ],
+          [
+            5,
+            522
+          ],
+          [
+            352,
+            794
+          ],
+          [
+            352,
+            821
+          ]
+        ]
+      },
+      "-45": {
+        "strictIntersectionPairs": 0,
+        "examples": []
+      }
+    },
+    "internalCapFacesExcludedFromReviewOnly": 62,
+    "outerTrianglesChecked": 5294
+  },
+  "after": {
+    "bodyJsonSha256": "44094c993f76076033080df5a9176339c0551261543c853776e59379b9a05aba",
+    "poses": {
+      "0": {
+        "strictIntersectionPairs": 0,
+        "examples": []
+      },
+      "45": {
+        "strictIntersectionPairs": 0,
+        "examples": []
+      },
+      "75": {
+        "strictIntersectionPairs": 0,
+        "examples": []
+      },
+      "-45": {
+        "strictIntersectionPairs": 0,
+        "examples": []
+      }
+    },
+    "internalCapFacesExcludedFromReviewOnly": 62,
+    "outerTrianglesChecked": 5294
+  }
+}

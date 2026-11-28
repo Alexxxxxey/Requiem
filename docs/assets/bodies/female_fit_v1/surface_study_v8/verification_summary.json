@@ -1,0 +1,661 @@
+{
+  "status": "PASS / current authoring data, packed material wiring and sampled pose readback only",
+  "reviewDate": "2026-11-18",
+  "bodyJsonSha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7",
+  "garmentsSha256": "91844103ba2bf8617d1129b8d41f04e2647f37a3b9baf2b2394a060cd000190d",
+  "materialProfileSha256": "84203760a926ca5b4d40e72ff0275cfcbfe1440adf24f9cf23fab4bb5d80fc37",
+  "inputs": [
+    {
+      "file": "docs/assets/bodies/female_fit_v1/form_study_v7/body.json",
+      "sha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7",
+      "bytes": 3909429
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/garments.json",
+      "sha256": "91844103ba2bf8617d1129b8d41f04e2647f37a3b9baf2b2394a060cd000190d",
+      "bytes": 19936685
+    },
+    {
+      "file": "tools/body_assets/body3_surface_v1.json",
+      "sha256": "84203760a926ca5b4d40e72ff0275cfcbfe1440adf24f9cf23fab4bb5d80fc37",
+      "bytes": 2855
+    },
+    {
+      "file": "tools/body_assets/body3_linen_wraps_v1.json",
+      "sha256": "e0a7295feec3612c4eb83462a0642497f7305e8d364d29acc6ab808bbf8afcfe",
+      "bytes": 7237
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/linen_albedo_tile.png",
+      "sha256": "d0ae8fcdf393939332a6d5a0ccd2a3fdd52cff80340e84e208be2e4a120b019f",
+      "bytes": 3732393
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_basecolor.png",
+      "sha256": "e2c619a2bab0c67172f536d3ed3ad756da78e5625aae93005b4ff529f9084bbd",
+      "bytes": 12353051
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_roughness.png",
+      "sha256": "02ea6ae5cf555c0cc3526c422185a68b07956ac1abbf2fc50d6802c631aa49f9",
+      "bytes": 269639
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_microheight.png",
+      "sha256": "8e17e66f75825018fc5cbb2dc68688f40526889221b458baba1c4b0e5d1421d2",
+      "bytes": 4665605
+    },
+    {
+      "file": "tools/blender_dark_seducer_blockout.py",
+      "sha256": "dd3ddaa8edfef2ce717abd57aed68f5822c76ae4c16d2d1ceb56b37c5825c156",
+      "bytes": 94133
+    },
+    {
+      "file": "tools/body_review_sheets.py",
+      "sha256": "e0624008ba985f2dd51dcc443cb060362f1ecd080e0aa21ffc50ac15e8d882ef",
+      "bytes": 22910
+    },
+    {
+      "file": "tools/verify_requiem_body_scene.py",
+      "sha256": "cd2a332f1110ebeab53ce742158f13c937665ca4fa661c3b0442e689d16472bb",
+      "bytes": 28636
+    },
+    {
+      "file": "tools/body_study_wraps.py",
+      "sha256": "d1ad078e40da1bf1e8d3d776397e8bc9db53c7e1ba55997febe32a707b256888",
+      "bytes": 36362
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_albedo_tile.png",
+      "sha256": "e220d8b203d1f5ab6e80b04b7ee915499664ac3ae03a57c7e8a70452b346b054",
+      "bytes": 2478693
+    }
+  ],
+  "outputs": [
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_a_chest_front.png",
+      "sha256": "d67930e9ee93569ac603ad5660f327c66a979f4e10816d00d53e9dd643da17bf",
+      "bytes": 1536535
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_a_chest_oblique.png",
+      "sha256": "5e0df60badf1fc47b8d5b434b092aaa1bec60be5c0a1cfc9fa188c0a3d494f59",
+      "bytes": 1501941
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_calves_back.png",
+      "sha256": "832ccbafc26e5dcbfaf3a5187b24174a0fdd7f4b3067e0efed20c9fe1a7138da",
+      "bytes": 1367540
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_chest_back.png",
+      "sha256": "bdb868d0cb46be0789dfb8df207ae4fd4e49f0c800e319b44d5ba62f76ba37c9",
+      "bytes": 1494152
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_chest_front.png",
+      "sha256": "6ce67e9d1d1fb6b2013a66165f046742dd57637eae7ac4d5eb7b035676366d88",
+      "bytes": 1523690
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_chest_oblique.png",
+      "sha256": "8355b973a8af8db0c3fd48b677a9c7e208bd849c1667eda40e2d59875578c731",
+      "bytes": 1499805
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_chest_profile.png",
+      "sha256": "ac495436fc813d9eb0cd82f9d6541c0116a37c795925451a7b7cd696d7e6a73a",
+      "bytes": 1458817
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_cloth_knot.png",
+      "sha256": "0ae62a9d598d2fbac63add526ff6b460d1044c7f465895313f8e0dedfab279b3",
+      "bytes": 1868199
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_hip_cloth_back.png",
+      "sha256": "15ea6bc9fb1536c274d6e0227542814d4cc478ca0fabc8bff0cf7922381a1cd2",
+      "bytes": 1545399
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_hip_cloth_front.png",
+      "sha256": "f781b6597213a2614eb4696f8caff30f289e3c119287ffa0c60da3ef7d083cab",
+      "bytes": 1565931
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_knees_back.png",
+      "sha256": "4c95d0fa7847db2199089647acef75774fb27a6cbeeb3edf0f5137bdf876c003",
+      "bytes": 1382863
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_knees_front.png",
+      "sha256": "7a17cef46076f57c8b7bcff443962b7ac302cd4d4d32f4fa37c88bff8f3f2d7b",
+      "bytes": 1375836
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_knees_oblique.png",
+      "sha256": "0b76dfc380167061343f29ed335c243b7f1c4f3dfcf0a823041afce2d176cd6d",
+      "bytes": 1381404
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_knees_profile.png",
+      "sha256": "70bf2bbf93bb4550ecfa8c04dfb54b13057d566d8b2fa3dd9ce45f9288343aea",
+      "bytes": 1359157
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_linen_weave.png",
+      "sha256": "8b0b4fcdd20ce4f3878d61bc7c26c9bf46b162488aad5a858f02c31ec8366433",
+      "bytes": 2242682
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_low_front.png",
+      "sha256": "84ed948dfa18719eef3a43b6f4018b52f674a638b640d65edf6e9423b4d165f0",
+      "bytes": 1439897
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_pelvis_oblique.png",
+      "sha256": "c72c1486b35a271b8148a990ef20e553c262050be8a14b70f93d7d1959076a2b",
+      "bytes": 1509078
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_pelvis_profile.png",
+      "sha256": "25215e6e815fdd08b2e9c82502a1de765dce4889badd72726e4c67c2533d102f",
+      "bytes": 1450902
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_raised_chest_back.png",
+      "sha256": "4ef47268bc6e2e4a5db6ceb5e82f36641964168aeecc5f181099fb206a07d4e4",
+      "bytes": 1497083
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_raised_chest_oblique.png",
+      "sha256": "6dfc65375d8ae3b5fa6b7780dbbf29560cd1703e781e96b3cb141cd136ba2b9e",
+      "bytes": 1502000
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_shoulders_back.png",
+      "sha256": "37a79fbf328772e92269666fd2f47f68d5b4e7d1b356b312d4fcc0750f351002",
+      "bytes": 1439773
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_shoulders_front.png",
+      "sha256": "dc2d31817aec5e4d76e9be695b019f38d677371dfd76419501d31f022a007b42",
+      "bytes": 1456650
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_sit_cloth_above.png",
+      "sha256": "560a875ff073802fbaafdabd7c53a421d61d2fb5b6c0d9e2ffae9c45f49ce887",
+      "bytes": 1365481
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_sit_cloth_front_high.png",
+      "sha256": "335bfe6f387abb58199f6894ad7053c5bd18ceb827695b195f39981b3e65c066",
+      "bytes": 1364051
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_sit_cloth_oblique_high.png",
+      "sha256": "d266e9b67666d58d4d8097cc9f00d7bf0cca413575836305b49a17a01d28e842",
+      "bytes": 1357108
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_sit_elbow_back.png",
+      "sha256": "362e8132b9bb584aff0959ba23bc96c43e9ab15ac11b9d776df6b8b793102485",
+      "bytes": 1514478
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_sit_elbow_front.png",
+      "sha256": "ad73cf83484c63848b6186ae9a69040bf29b54926c371556a58d3c069089e9c3",
+      "bytes": 1543742
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_sit_elbow_oblique.png",
+      "sha256": "94ec92781c845eba73cb94201ca914dec1d5581aa198c9b7917912ef03a7f2ec",
+      "bytes": 1522277
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_sit_knees_front.png",
+      "sha256": "8daeecea3a94d62dadf1fb87efeba7d32c9ef38fa0f4b9a7619394464c65a522",
+      "bytes": 1492520
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_sit_knees_oblique.png",
+      "sha256": "69e51146c7793e406ac5f9a0ae0d236112d1dbcd9cfd4c11eef3763fae12c951",
+      "bytes": 1411312
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_sit_knees_profile.png",
+      "sha256": "d15d13843d3823ba839a7b758f6938ee6acc1ec0e3db41fa402bfa916971aded",
+      "bytes": 1379842
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_skin_feet_top.png",
+      "sha256": "c669486749050ad6d916c1b4bc273e4e64ba2fec59ad98641d5676dad3183996",
+      "bytes": 1364165
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_skin_hand_back.png",
+      "sha256": "1c4b759bf881ee10d98121ed918320ff69347bb584bc0fe8f07ca634f616a779",
+      "bytes": 1367698
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_skin_hand_palm.png",
+      "sha256": "bf532466b3f372c7efaefc0ffdb46ca5aadde8a9de7c6cc95de136e209066a48",
+      "bytes": 1404226
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_skin_neck.png",
+      "sha256": "7ff88b6c65e4529da77e7bef7c96b1bcbee662c5e4ccd846a893f972ab3a1f91",
+      "bytes": 1532661
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_squat_knees_front.png",
+      "sha256": "d8930e6357fd01bb54a251524529bff01ca273e6562d32d321fe6cc06529d021",
+      "bytes": 1427738
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_squat_knees_oblique.png",
+      "sha256": "c1b88c8ee661d1cdc62acbdde457a12dbff2863ef8e849efe47b359c6d393118",
+      "bytes": 1410819
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_squat_knees_profile.png",
+      "sha256": "d943457b3a0ad151830816a2619ae144e54779a347b189e455dc3168ffff51b2",
+      "bytes": 1405983
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_stride_knees_front.png",
+      "sha256": "d19d89a10f51c2515d4514ed5cb51cdbf1177eb4e9f7fbafded1a64d823af6f4",
+      "bytes": 1397263
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_stride_knees_oblique.png",
+      "sha256": "275402bffb8570233e3449e7b0256cf820040739baf3ec4b8a934121a0667281",
+      "bytes": 1393710
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_stride_knees_profile.png",
+      "sha256": "f1a393cc95a2f00c8e34b3195355b12a658017180d146a81436448fede1e6204",
+      "bytes": 1403531
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/detail_underbutt.png",
+      "sha256": "0647b35bbf452762e80b3d5af48f5e8489cdce5259e7ab7729acbaf201611ca8",
+      "bytes": 1499655
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_a_back.png",
+      "sha256": "c612666bcbfb9b4ab8ae89c574674331f63b837b3bfed6b0c7a28b4e3b15deb5",
+      "bytes": 2195704
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_a_back_oblique_left.png",
+      "sha256": "4bac1f72688bf2642fad8ac7fc66b0c8c275dffa4cae0b6f303a480565a3eb12",
+      "bytes": 2197194
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_a_back_oblique_right.png",
+      "sha256": "46363931160bae5b72f86b67402faab90edd14785438b18f278063c59e504c73",
+      "bytes": 2183216
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_a_front.png",
+      "sha256": "f156a7cdde64a1773358b95695d3998a2022b69c41d4557bff7019af8168448f",
+      "bytes": 2190455
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_a_oblique_left.png",
+      "sha256": "52173f90a345ad3b7f1c25b09ba8e67dfd7e72f06ae88dfdda1def8fa2e7e809",
+      "bytes": 2191561
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_a_oblique_right.png",
+      "sha256": "82bf5d0ea965f271ec7ba681816f9af2e6205784adf115a952643b690b001f22",
+      "bytes": 2183677
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_a_pose.blend",
+      "sha256": "0d90e77341c5f80171f95e6ac600727f2334f3072323fbb15a4c2eaa9e4c4dc0",
+      "bytes": 30774212
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_a_profile_left.png",
+      "sha256": "acdfa6cbac8b396e27d70962c31865c532bbe68718dd61f402f643c2a36b83ef",
+      "bytes": 2164543
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_a_profile_right.png",
+      "sha256": "e51518eed6f6f12b8b3f92c421fab9110f325f33c07f59f1f1332ec80f2e2a59",
+      "bytes": 2146295
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_closefeet_pose.blend",
+      "sha256": "2c95cb4a0e61d8a1a2f343d7d505eabe1dba89c69861dc072e9e41c23522e7fb",
+      "bytes": 30774411
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_down_pose.blend",
+      "sha256": "01d48575dd353c39d1139b5730cb7d08b7b466123a5447b92a45a81a0dea7a8a",
+      "bytes": 30774215
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_closefeet_back.png",
+      "sha256": "07b47ca252cd8c0c3f0025e074d948c9951ef17f591b32eac76581b869807715",
+      "bytes": 2194306
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_closefeet_front.png",
+      "sha256": "7123f0dedf4b04dbc58fc59fb795d34943da97e84809d8454d798cb72bee1449",
+      "bytes": 2187981
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_closefeet_oblique_right.png",
+      "sha256": "2b315e36019c4e8eb7bbd99b345d86fcc5b1b61a3a39aefca4df340709356aa9",
+      "bytes": 2175922
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_closefeet_profile_right.png",
+      "sha256": "17828ef68df68d18c81b8791e70860281df603cfdba0bbf824d17721a454a3d8",
+      "bytes": 2145950
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_down_back.png",
+      "sha256": "8c3b8e16d7983531d5e9742dc39d1f61a1e06ac1cbfb0dd6dc58cb616d84d9d0",
+      "bytes": 2173305
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_down_front.png",
+      "sha256": "7d9769845b50a8b6cb795654c823e0ae1b2b4f01e2bc4ce9373d83bc0bdf26a4",
+      "bytes": 2171818
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_down_oblique_right.png",
+      "sha256": "dcc6980becd44bfabba2d13f2ed045db0da3d2b5431886fcf019dbe5824e9e26",
+      "bytes": 2165289
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_down_profile_right.png",
+      "sha256": "12b6954ed1be2ee0249f3544244ba3b876ac49531531b7f1b14783b6a29302d5",
+      "bytes": 2142531
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_raised_back.png",
+      "sha256": "0d462444b009fff55595117863e239caab48f402c6215d2063722fef8ff9d630",
+      "bytes": 2205045
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_raised_front.png",
+      "sha256": "84aa49fe82bb4b1f6e6f3dd38139bc6b58612e2e6e827d4907bc2220a4bc09b9",
+      "bytes": 2200281
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_raised_oblique_right.png",
+      "sha256": "c8e863373cc192ec1533312c0c173d60cc3cc84bc050ca1e5cfb4d119fef51ea",
+      "bytes": 2198669
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_raised_profile_right.png",
+      "sha256": "2beebcf7340b0d247e943e13b0ade70c60e0dbde551fdae9c03473cae86a0ab2",
+      "bytes": 2154041
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_sit_back.png",
+      "sha256": "566f69cbe7d12b92722dbe7f860c05dffee166e2160905a5eb21c69fda3e2033",
+      "bytes": 2178308
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_sit_front.png",
+      "sha256": "8b1310654b19bda52863b3f5094f7d6673b9893a919cda0d1b46fbffefe9ee5c",
+      "bytes": 2176071
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_sit_oblique_right.png",
+      "sha256": "b61e207bb76edcc7fb1315d6680d6cc771d3bc7be5db5fabbb772d674808bc1a",
+      "bytes": 2176394
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_sit_profile_right.png",
+      "sha256": "27c688a79243b6d0bdb67de42beeef505aef816d1088e740603b83685d67f923",
+      "bytes": 2159233
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_squat_back.png",
+      "sha256": "74ed3026fc5362d142c60f1d2ea9f5e1a5dbce0ca2e71a7e45edb766e3a49b07",
+      "bytes": 2203535
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_squat_front.png",
+      "sha256": "1ab485f89614c01b6b32f4bb12aa85c3bd642111468e9f5bdcd6f9d331f64ea7",
+      "bytes": 2205511
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_squat_oblique_right.png",
+      "sha256": "e93f892d0049e202ce9adfa1a707baa51e793d41d5558854ac2be2ec30415718",
+      "bytes": 2223400
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_squat_profile_right.png",
+      "sha256": "c0a3c7b00879a1b0900eeff7c45b480c4ae1731fe1d6222ca48f0fc418c08460",
+      "bytes": 2160504
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_stride_back.png",
+      "sha256": "fe493ab271fb6af6898b5df50b4ec8f7d8ed0420d687cb985d8c14379943d58f",
+      "bytes": 2197836
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_stride_front.png",
+      "sha256": "23d2cbbe95fce6b943ffda191e678854cf89633a378f0181311747af92d2bf52",
+      "bytes": 2191425
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_stride_oblique_right.png",
+      "sha256": "4f9a8edd62467a3037181bcd3cc463673f3c7b5276a2b99a9bd1ab5c626ec7de",
+      "bytes": 2196606
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_pose_stride_profile_right.png",
+      "sha256": "e5786b2592f3c00025da2f10bab29a746bab29a822ba1d4c58da39554d2137f9",
+      "bytes": 2190598
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_raised_pose.blend",
+      "sha256": "d0a9b30f45cf73740bb98f44bdc2edd419316665804e412c8ec6fb802510f6a2",
+      "bytes": 30774218
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_sit_pose.blend",
+      "sha256": "abe15f1019c6ae67829a521fb651f1415541a25cd4abb9f7e3c961807187a372",
+      "bytes": 30774920
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_squat_pose.blend",
+      "sha256": "25f5362c00ddb93eb2e0d88d547a8fb3729fb51e5675308dc6f3a346ffc39fa7",
+      "bytes": 30774890
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_stride_pose.blend",
+      "sha256": "82b43df7d91e7461a2db5498e9002eec71c7400de015bc80987e9399113b7397",
+      "bytes": 30774604
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_study_report.json",
+      "sha256": "44f9843844b8dfbc0d1ef1a874882cfe36cadf42f4ad844487f4c4fd0a48b074",
+      "bytes": 112434
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_t_back.png",
+      "sha256": "f2c7163856a62e3b85258cdf0bb0b2810884d05659d14a260038fa0b5bff3cca",
+      "bytes": 2185396
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_t_back_oblique_left.png",
+      "sha256": "e24280370d2d94072756adc1e1e7769a5bfd8160a74680e17ee0608156e24294",
+      "bytes": 2191148
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_t_back_oblique_right.png",
+      "sha256": "c80a0e0555ce9437d8732a78c3c34ba876f09234ec189008e0db35723ac21b4e",
+      "bytes": 2179997
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_t_front.png",
+      "sha256": "0c4e49c6ecc5a5784faed37bf92b2662b502cfa9457c4813fbdc14b0a4339c15",
+      "bytes": 2181426
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_t_oblique_left.png",
+      "sha256": "0b9b57266cbedf0e03e2d09e6b693655d083e05515981574a23953ed1c01e556",
+      "bytes": 2185010
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_t_oblique_right.png",
+      "sha256": "2ed351bfb2cee038e0f5287b6f5fb1d1ab867b3f36209563991c29f666a150f9",
+      "bytes": 2178811
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_t_pose.blend",
+      "sha256": "a00040257ac7b7c689cec1bede5566d671fd5d7bbf31e21375f4013f405b3152",
+      "bytes": 30774211
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_t_profile_left.png",
+      "sha256": "a0fd45ae437f407144ddc4db318568c77d89ac26c091601edf328a71d983e396",
+      "bytes": 2168154
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_t_profile_right.png",
+      "sha256": "f858b6e04941f7e2ce18feccbcb101ee1cedc1df8036c08727d050dc78b2c641",
+      "bytes": 2146905
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/scene_verification.json",
+      "sha256": "c725cc0d12191b7f177aeb4b516b58eafe98f837c984e0600416c2117264b630",
+      "bytes": 90562
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/surface_comparison_recipe.json",
+      "sha256": "db47d07575a6eb5d63cafdf634368b9dbac719749865edf41403563826b0d0dc",
+      "bytes": 8500
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/surface_detail_gallery.png",
+      "sha256": "f9bf900831dcea1423b35a3dffc251cb7397bc5a43ddec6463ee352f7e285763",
+      "bytes": 1090507
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/surface_full_body_view.blend",
+      "sha256": "3ad58b26a698af1c8e17eeb1aef9d8068327e1253a2f855fb7504980a426307e",
+      "bytes": 30745656
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/surface_pose_gallery.png",
+      "sha256": "72922910e50b28ebf35fc83a471e4abccef189549ea5651471cec38b0b88e29a",
+      "bytes": 501088
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/surface_turnaround.png",
+      "sha256": "d7d6538361db1d9ec068d87e08dad16958d8ad8b9389607154eaad009ecbebb5",
+      "bytes": 677596
+    },
+    {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/viewer_receipt.json",
+      "sha256": "2bb020af0228e9fc5148812cd86fa5bfbd0ad826de4fba4ce25df5e4d62c0c5d",
+      "bytes": 2602
+    }
+  ],
+  "receipts": {
+    "render": {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/review/surface_study_report.json",
+      "sha256": "44f9843844b8dfbc0d1ef1a874882cfe36cadf42f4ad844487f4c4fd0a48b074",
+      "bytes": 112434
+    },
+    "savedSceneMaterialAndPoseReadback": {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/scene_verification.json",
+      "sha256": "c725cc0d12191b7f177aeb4b516b58eafe98f837c984e0600416c2117264b630",
+      "bytes": 90562
+    },
+    "viewer": {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/viewer_receipt.json",
+      "sha256": "2bb020af0228e9fc5148812cd86fa5bfbd0ad826de4fba4ce25df5e4d62c0c5d",
+      "bytes": 2602
+    },
+    "sheets": {
+      "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/surface_comparison_recipe.json",
+      "sha256": "db47d07575a6eb5d63cafdf634368b9dbac719749865edf41403563826b0d0dc",
+      "bytes": 8500
+    },
+    "boundedIndependentEvidence": [
+      {
+        "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/garment_geometry_review.json",
+        "sha256": "1fe14f3e32dffe5b668053f94977bade6720439055d184bd4943523385ff5fe3",
+        "bytes": 5254,
+        "status": "MEASURED / bounded receipt, inspect its scope",
+        "claimedStatus": "PASS bounded geometry, UV, closed-thickness and source-transfer checks",
+        "currentBodyAndGarmentClaimsMatch": true,
+        "scope": "Own emitted garment geometry only; no assertion of pose clearance, native animation/contact or final visual acceptance"
+      },
+      {
+        "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/garment_motion_review.json",
+        "sha256": "d51d31e3297f167342af42b4f915dfa97d823a6a70d5d213ce21a29b69ca4939",
+        "bytes": 35807,
+        "status": "MEASURED / bounded receipt, inspect its scope",
+        "claimedStatus": "PASS finite nondegenerate authored pose geometry; body-interior probes MEASURED only",
+        "currentBodyAndGarmentClaimsMatch": true,
+        "scope": "Eight authored poses. Actual saved Blender deltas for T/A/Sit/Squat; calibrated existing-renderer recipes for the other four. Open source body crossings, cloth self-overlap and short-hem viewpoints prevent inside counts from certifying visible intersections. Native animation/contact and whole-triangle clearance are not certified."
+      },
+      {
+        "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/liner_coverage_review.json",
+        "sha256": "a4c455fa86f0ce8937d3b17925020c877f21bdd45be1442a55703bbadf76f464",
+        "bytes": 9968,
+        "status": "MEASURED / bounded receipt, inspect its scope",
+        "claimedStatus": "PASS bounded forward-ray liner coverage",
+        "currentBodyAndGarmentClaimsMatch": true,
+        "scope": "Seven forward-ray samples per selected actual visible-front pubic triangle, with bounds in the central art profile. An outward-facing liner hit must lie in front after each authored pose. Does not certify every camera/animation or whole-garment clearance."
+      },
+      {
+        "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_uv_mapping_receipt.json",
+        "sha256": "1b22bb457110da2404619bf5d9892d4311e9cf1038bf2d9aefb47f28324ed204",
+        "bytes": 343608,
+        "status": "MEASURED / bounded receipt, inspect its scope",
+        "claimedStatus": "IMPLEMENTED / bounded UV raster audit; native lighting and final art acceptance UNTESTED",
+        "currentBodyAndGarmentClaimsMatch": true,
+        "scope": null
+      },
+      {
+        "file": "docs/assets/bodies/female_fit_v1/surface_study_v8/visual_review.json",
+        "sha256": "a85d8a205cb24b5b064038e486967b0bfe258c0bcd20631fbe7e84af2101cffa",
+        "bytes": 15586,
+        "status": "MEASURED / bounded receipt, inspect its scope",
+        "claimedStatus": "TESTED / bounded authoring visual review with documented art limits; native and user acceptance UNTESTED",
+        "currentBodyAndGarmentClaimsMatch": true,
+        "scope": "Whole-figure contact sheets cover four angles in eight weighted poses; all A angles and selected full-size cloth/material details reviewed. Not a full-resolution examination of all 82 PNGs or a production animation/contact guarantee."
+      }
+    ]
+  },
+  "checks": {
+    "currentInputAndReceiptHashes": "PASS",
+    "sourceBodyGeometryUVWeightsAndRigUnchanged": "PASS / saved-file readback against frozen body7",
+    "actualSkinAndLinenShaderImageWiring": "PASS / visible skin and cloth BaseColor, scalar maps and packed PNGs read back",
+    "wholeFigureViewer": "PASS / editable A pose, MATERIAL preview, hidden helper overlays",
+    "authoredPoseData": "PASS / 8 poses and 9 saved scenes; real bone matrices, no direct vertex warps",
+    "renderEvidence": "MEASURED / 82 actual camera renders, including higher seated-cloth views and A/raised chest details; 3 contact sheets use crop, uniform resize and labels only",
+    "clothClearance": "MEASURED / separate bounded fit and visual receipts; no all-pose or whole-triangle guarantee",
+    "nativeAnimationEquipmentAndGameLighting": "UNTESTED",
+    "nativeSkinAndGarmentDelivery": "UNIMPLEMENTED / authoring assets only",
+    "finalUserArtAcceptance": "UNTESTED"
+  },
+  "normalReadbackExceptions": [
+    {
+      "mesh": "Tri Groin 0",
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015,
+      "zeroLengthReadbackNormals": 0,
+      "scope": "Explicit readback exception; not a normal PASS"
+    }
+  ],
+  "limits": [
+    "The inherited Groin0 supplied corner-normal readback exception remains explicit and is not a normal PASS.",
+    "The neutral head proxy is unchanged; final head and face are not modeled.",
+    "Sampled authoring poses do not certify native KF playback, ground contact or every possible animation.",
+    "Hashes cover current selected inputs and delivered review outputs; rejected fit trials and this self-referential summary are excluded."
+  ]
+}

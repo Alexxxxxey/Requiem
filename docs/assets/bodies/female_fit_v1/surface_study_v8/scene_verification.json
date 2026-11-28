@@ -1,0 +1,2781 @@
+{
+  "status": "PASS / geometry, weights, UV, reference bone heads and editable pose readback",
+  "bodyJsonSha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7",
+  "maximumStoredPositionErrorNative": 4.767343696698845e-06,
+  "maximumWeightError": 2.9797704415024384e-08,
+  "maximumUVError": 0.0,
+  "maximumReferenceBoneHeadErrorNative": 4.539080109111637e-06,
+  "normalReadbackExceptions": [
+    {
+      "mesh": "Tri Groin 0",
+      "maximumSuppliedNormalAngleDegrees": 89.92746792886015,
+      "zeroLengthReadbackNormals": 0,
+      "scope": "Explicit readback exception; not a normal PASS"
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "review/surface_a_pose.blend",
+      "sha256": "0d90e77341c5f80171f95e6ac600727f2334f3072323fbb15a4c2eaa9e4c4dc0",
+      "pose": "a",
+      "maximumEvaluatedMovementNative": 44.67764854431152,
+      "handDropNative": [
+        39.19142816159818,
+        39.19142135509381
+      ]
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "sha256": "2c95cb4a0e61d8a1a2f343d7d505eabe1dba89c69861dc072e9e41c23522e7fb",
+      "pose": "closefeet",
+      "maximumEvaluatedMovementNative": 44.67764854431152,
+      "handDropNative": [
+        39.19142816159818,
+        39.19142135509381
+      ]
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "sha256": "01d48575dd353c39d1139b5730cb7d08b7b466123a5447b92a45a81a0dea7a8a",
+      "pose": "down",
+      "maximumEvaluatedMovementNative": 51.75605297088623,
+      "handDropNative": [
+        39.98504734612085,
+        39.98503675928583
+      ]
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "sha256": "d0a9b30f45cf73740bb98f44bdc2edd419316665804e412c8ec6fb802510f6a2",
+      "pose": "raised",
+      "maximumEvaluatedMovementNative": 35.2426815032959,
+      "handDropNative": [
+        -30.804779694245028,
+        -30.804763436914072
+      ]
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "sha256": "abe15f1019c6ae67829a521fb651f1415541a25cd4abb9f7e3c961807187a372",
+      "pose": "sit",
+      "maximumEvaluatedMovementNative": 43.09774875640869,
+      "handDropNative": [
+        23.90037956657831,
+        23.90042533148994
+      ]
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "sha256": "25f5362c00ddb93eb2e0d88d547a8fb3729fb51e5675308dc6f3a346ffc39fa7",
+      "pose": "squat",
+      "maximumEvaluatedMovementNative": 30.570392608642578,
+      "handDropNative": [
+        26.84946495968778,
+        26.84943598669929
+      ]
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "sha256": "82b43df7d91e7461a2db5498e9002eec71c7400de015bc80987e9399113b7397",
+      "pose": "stride",
+      "maximumEvaluatedMovementNative": 45.785261392593384,
+      "handDropNative": [
+        39.77863958051374,
+        39.778644983713576
+      ]
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "sha256": "a00040257ac7b7c689cec1bede5566d671fd5d7bbf31e21375f4013f405b3152",
+      "pose": "t",
+      "maximumEvaluatedMovementNative": 1.9073486328125e-05,
+      "handDropNative": [
+        -1.1388723308414228e-05,
+        7.255180065612876e-07
+      ]
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "sha256": "3ad58b26a698af1c8e17eeb1aef9d8068327e1253a2f855fb7504980a426307e",
+      "pose": "a",
+      "maximumEvaluatedMovementNative": 44.67764854431152,
+      "handDropNative": [
+        39.19142816159818,
+        39.19142135509381
+      ]
+    }
+  ],
+  "surfaceMaterialAndImageWiring": [
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Skin reference",
+      "role": "skin",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": true,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    },
+    {
+      "material": "Owned linen wraps",
+      "role": "linen",
+      "baseColorBitmapActuallyLinked": true,
+      "roughnessBitmapActuallyLinked": false,
+      "bumpHeightBitmapActuallyLinked": true,
+      "packedImageHashesMatch": true,
+      "UVMappingUnchanged": true
+    }
+  ],
+  "garmentReadback": [
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Chest linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.768568992614746
+    },
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Chest linen lower overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.7781257629394531
+    },
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Chest linen upper overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.611832618713379
+    },
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Hips linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Hips linen diagonal overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Hips linen knot fold 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Hips linen knot fold 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Hips linen tie end 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Hips linen tie end 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_a_pose.blend",
+      "mesh": "Hips linen inner loin panel",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Chest linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.768568992614746
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Chest linen lower overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.7781257629394531
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Chest linen upper overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.611832618713379
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Hips linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.175839900970459
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Hips linen diagonal overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 0.8797061443328857
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Hips linen knot fold 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 0.22057533264160156
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Hips linen knot fold 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 0.25089263916015625
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Hips linen tie end 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 0.3954029083251953
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Hips linen tie end 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 0.36384105682373047
+    },
+    {
+      "scene": "review/surface_closefeet_pose.blend",
+      "mesh": "Hips linen inner loin panel",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 0.17948627471923828
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Chest linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.979459762573242
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Chest linen lower overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.9640636444091797
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Chest linen upper overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.801738977432251
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Hips linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Hips linen diagonal overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Hips linen knot fold 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Hips linen knot fold 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Hips linen tie end 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Hips linen tie end 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_down_pose.blend",
+      "mesh": "Hips linen inner loin panel",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Chest linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.6405892372131348
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Chest linen lower overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.3075292110443115
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Chest linen upper overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.5722405910491943
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Hips linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Hips linen diagonal overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Hips linen knot fold 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Hips linen knot fold 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Hips linen tie end 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Hips linen tie end 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_raised_pose.blend",
+      "mesh": "Hips linen inner loin panel",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Chest linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.768568992614746
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Chest linen lower overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.7781257629394531
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Chest linen upper overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.611832618713379
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Hips linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 20.052294731140137
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Hips linen diagonal overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 15.995302200317383
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Hips linen knot fold 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.9072085618972778
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Hips linen knot fold 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.908043622970581
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Hips linen tie end 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.8047387897968292
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Hips linen tie end 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 3.395047187805176
+    },
+    {
+      "scene": "review/surface_sit_pose.blend",
+      "mesh": "Hips linen inner loin panel",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.347825050354004
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Chest linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 6.8736642599105835
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Chest linen lower overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 5.651043057441711
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Chest linen upper overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 6.457801461219788
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Hips linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 12.069134712219238
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Hips linen diagonal overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 10.085420608520508
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Hips linen knot fold 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.7961207032203674
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Hips linen knot fold 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.861482858657837
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Hips linen tie end 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.9098973274230957
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Hips linen tie end 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.6958227157592773
+    },
+    {
+      "scene": "review/surface_squat_pose.blend",
+      "mesh": "Hips linen inner loin panel",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 3.062319755554199
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Chest linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.8570854663848877
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Chest linen lower overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.8152189254760742
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Chest linen upper overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.6925837993621826
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Hips linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 5.685445070266724
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Hips linen diagonal overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.047074317932129
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Hips linen knot fold 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 0.5365833640098572
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Hips linen knot fold 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 0.5333992838859558
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Hips linen tie end 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 0.5731439590454102
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Hips linen tie end 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.3802576065063477
+    },
+    {
+      "scene": "review/surface_stride_pose.blend",
+      "mesh": "Hips linen inner loin panel",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.3836145401000977
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Chest linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Chest linen lower overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Chest linen upper overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Hips linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Hips linen diagonal overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Hips linen knot fold 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Hips linen knot fold 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Hips linen tie end 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Hips linen tie end 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "review/surface_t_pose.blend",
+      "mesh": "Hips linen inner loin panel",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Chest linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.768568992614746
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Chest linen lower overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 1.7781257629394531
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Chest linen upper overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 2.611832618713379
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Hips linen continuous wrap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Hips linen diagonal overlap",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Hips linen knot fold 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Hips linen knot fold 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Hips linen tie end 1",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Hips linen tie end 2",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 4.76837158203125e-06
+    },
+    {
+      "scene": "surface_full_body_view.blend",
+      "mesh": "Hips linen inner loin panel",
+      "storedCoordinatesUVWeightsAndFacesMatch": true,
+      "actualClothShadowsEnabled": true,
+      "actualWeightedMovementNative": 9.5367431640625e-06
+    }
+  ],
+  "sourceFilesModified": false,
+  "nativeAnimationAndEquipment": "UNTESTED",
+  "finalAnatomyAndUserAcceptance": "UNTESTED",
+  "surfaceInputs": {
+    "materialProfileSha256": "84203760a926ca5b4d40e72ff0275cfcbfe1440adf24f9cf23fab4bb5d80fc37",
+    "garmentsSha256": "91844103ba2bf8617d1129b8d41f04e2647f37a3b9baf2b2394a060cd000190d",
+    "texturesSha256": {
+      "linenBaseColor": "d0ae8fcdf393939332a6d5a0ccd2a3fdd52cff80340e84e208be2e4a120b019f",
+      "skinBaseColor": "e2c619a2bab0c67172f536d3ed3ad756da78e5625aae93005b4ff529f9084bbd",
+      "skinRoughness": "02ea6ae5cf555c0cc3526c422185a68b07956ac1abbf2fc50d6802c631aa49f9",
+      "skinMicroHeight": "8e17e66f75825018fc5cbb2dc68688f40526889221b458baba1c4b0e5d1421d2"
+    }
+  },
+  "verifierSha256": "cd2a332f1110ebeab53ce742158f13c937665ca4fa661c3b0442e689d16472bb"
+}
