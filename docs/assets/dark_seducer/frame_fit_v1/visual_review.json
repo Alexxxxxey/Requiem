@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-18",
+  "status": "PARTIAL TESTED / first fitting, unfinished art and binding",
+  "bodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "armorProfileSha256": "5818bc77f4340696955b707bdcc359be0f4e24cb5f26c94e79963649d930a563",
+  "actualImages": [
+    {
+      "file": "armor_a_front.png",
+      "sha256": "8edb586395c989eb89551d29908f75d24a4d797d7b00102aa8213fca913606be"
+    },
+    {
+      "file": "armor_a_profile_right.png",
+      "sha256": "74d2bcc2386aef76beb96e547a106f3a7312defb74df2eade7b7ed43b185ca42"
+    },
+    {
+      "file": "armor_a_back.png",
+      "sha256": "0a24af8447b618f20934d9b95236b31ebade9cdd84a37362d4b9a7bf44267d60"
+    },
+    {
+      "file": "armor_a_oblique_right.png",
+      "sha256": "1afa4c25e0221c36d48bed0139e5a255221e3ab46709669e65e2b3009c93328b"
+    },
+    {
+      "file": "detail_armor_chest.png",
+      "sha256": "4c4bd913d79dde2a87eeb350ba10cf750402fc233fe3a6cac2e30df75a6c8b4b"
+    },
+    {
+      "file": "detail_armor_open_back.png",
+      "sha256": "531e61c5605b4170733a576f8274ff846818009fb2ce4b259e1c8759f0c08640"
+    },
+    {
+      "file": "detail_armor_shoulder.png",
+      "sha256": "d4c160d2e0c91a094a8bfca13f6845564f16eb8e6e62228255b530ffb34976a6"
+    },
+    {
+      "file": "detail_armor_glove.png",
+      "sha256": "7449ebf47474a52b417428e4b936726ad682ceec9a965027c5c1e8e1f0eefbb4"
+    },
+    {
+      "file": "detail_armor_waist.png",
+      "sha256": "4df177411e13dedb1e23b9d315348feb45f00564601152d68fe1d8d730f9c4c8"
+    },
+    {
+      "file": "detail_armor_boot.png",
+      "sha256": "0bcde29a797d32343398786cef0aca9e1353b9f155397f8fa7d3afb199f4d608"
+    },
+    {
+      "file": "armor_pose_cast_front.png",
+      "sha256": "3895da305ade5f24835101e6ebed8a82354b482a6fe9b1de1c897036dc3b0219"
+    },
+    {
+      "file": "armor_pose_stride_front.png",
+      "sha256": "0edb6ae9fae973c1097d666973bcdac29d75219cc573c47e3308b859ebcc0b3b"
+    },
+    {
+      "file": "armor_pose_sit_oblique_right.png",
+      "sha256": "0138fdeadf742b179f214c24f139d409531138c4d2502e25f8f8a8a71058163a"
+    }
+  ],
+  "reviewedSheets": [
+    {
+      "file": "armor_turnaround.png",
+      "sha256": "4efd3524af71d07ce4c7b3a7451b77881e505d9e1ebb850f9132e111e2767320"
+    },
+    {
+      "file": "armor_details.png",
+      "sha256": "4678bbf271063e8d6b235c897d8fac08fd6559aa64e463e4b12228134875af9a"
+    },
+    {
+      "file": "armor_poses.png",
+      "sha256": "74eb2069992120aacd751ab23a350e2faabbaa2e35f530352f434beec8dc32f6"
+    }
+  ],
+  "rootReviewedFinalFullSize": [
+    "detail_armor_boot.png",
+    "detail_armor_glove.png"
+  ],
+  "rootReviewedEarlierSameGeometryFullSize": [
+    "armor_a_front.png",
+    "armor_a_back.png",
+    "armor_pose_cast_front.png",
+    "armor_pose_sit_oblique_right.png",
+    "detail_armor_shoulder.png"
+  ],
+  "independentReviewer": "Renderer agent inspected all six final detail regions plus front/back/seated views; no image redraw/retouching",
+  "observations": [
+    "Primary B4 coverage and grey/green palette are readable",
+    "Frozen body geometry/UV/weights/bones are preserved; armor fitting is separate",
+    "All six closeups contain the intended region; nearer boot toe/sole is complete, neighboring boot edge is cropped",
+    "Shoulder plates still read too rounded; cuirass/yoke/bracers/greaves need an artistic contour pass",
+    "Boot lasts remain coarse convex shapes despite smooth face shading",
+    "Small triangular glove-shell tips visible near the wrists",
+    "Low seated camera sees the raised short hem and inner cloth; final cloth/tasset behavior is not accepted",
+    "Head/nose and swept hair remain explicit placeholders; not a finished Dark Seducer face"
+  ],
+  "limits": [
+    "Diagnostic authoring bone poses; no native KF, gameplay, furniture/ground contact or full animation matrix",
+    "Bounded T coverage and endpoints do not certify all inter-part contact",
+    "Body self-shadows disabled for inherited segmented caps; armor shadows remain",
+    "No final texture/UV/topology/face/hair or user art acceptance",
+    "Drawn 2D concept is separate and must not stand in for evidence of this mesh"
+  ],
+  "sourceDependenciesModified": false,
+  "installedGameModified": false,
+  "nextStep": "Review the first-fit silhouette; refine B4 plate/boot/glove construction, head/hair and production binding before native delivery"
+}

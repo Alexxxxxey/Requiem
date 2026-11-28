@@ -1,0 +1,56 @@
+{
+  "status": "INSPECTED plate-only combined authoring preview; final combined V10/native/motion acceptance separate",
+  "scope": "Actual front/profile/attachment plate geometry rendered; clothing remained parent work-in-progress, no final QA claim",
+  "plateConfigSha256": "27975d5da096b13417c00381eb71fed07c7358fe8bd1eae5769ecd5b88245f88",
+  "images": {
+    "detail_armor_skirt_profile.png": "d84252763e53e4daf58ead9cb6a12a6b5ceccc7300249c421beb8f8153ec23eb",
+    "detail_armor_skirt_attachment.png": "fe43c0a9b86502a18ad254a3e6bb91fc6fce389aeaa6977fe6211e33d91c539a"
+  },
+  "observations": [
+    "Smooth polynomial support removes local source BODY ripples from metal.",
+    "Rounded upper head, longer lower outward tip, actual convex domes and thin inward shells are visible.",
+    "Physical layer spacing leaves both lower plates convex; no artificial nearest-edge nesting dent remains.",
+    "Thin rolled edge and flowing branch engraving replace thick wire/isolated circles."
+  ],
+  "support": {
+    "-1/0": {
+      "method": "Polynomial formed support over actual source radii, raised to contain every sampled support",
+      "degree": 3,
+      "sharedAcrossTiers": true,
+      "outwardSupportLiftNative": 0.5677660436443918,
+      "minimumSupportOverSourceNative": 0.03500000000000014,
+      "sourceFitRmsNative": 0.5858330210791393
+    },
+    "-1/1": {
+      "method": "Polynomial formed support over actual source radii, raised to contain every sampled support",
+      "degree": 3,
+      "sharedAcrossTiers": true,
+      "outwardSupportLiftNative": 0.5677660436443918,
+      "minimumSupportOverSourceNative": 0.03500000000000014,
+      "sourceFitRmsNative": 0.5858330210791393,
+      "maximumNestingInsetNative": 0.0
+    },
+    "1/0": {
+      "method": "Polynomial formed support over actual source radii, raised to contain every sampled support",
+      "degree": 3,
+      "sharedAcrossTiers": true,
+      "outwardSupportLiftNative": 0.5677660101512857,
+      "minimumSupportOverSourceNative": 0.03500000000000014,
+      "sourceFitRmsNative": 0.5858329856366857
+    },
+    "1/1": {
+      "method": "Polynomial formed support over actual source radii, raised to contain every sampled support",
+      "degree": 3,
+      "sharedAcrossTiers": true,
+      "outwardSupportLiftNative": 0.5677660101512857,
+      "minimumSupportOverSourceNative": 0.03500000000000014,
+      "sourceFitRmsNative": 0.5858329856366857,
+      "maximumNestingInsetNative": 0.0
+    }
+  },
+  "limits": [
+    "Rest A-pose views only for this plate-only test; final parent profile/cloth/rigidity/contact checks remain separate.",
+    "No installed/native model or texture export performed."
+  ],
+  "rendererSourceSha256FromStudy": "d4d4e78f0de269fd521ea750846e58e010f02a17bc4ffd9d4c29182abcc482f7"
+}

@@ -1,0 +1,397 @@
+{
+  "status": "PASS full source cloth weights and actual negative controls",
+  "checkerSha256": "f94350be3f0d6a11e6441cee1c44ad8b33bc5b961ac244775d3263db73b44643",
+  "fitCheckerSha256": "9c06a23c93494b7a8a234826aca0f81cac7ad44dee623b649e8d557d407995db",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10_fit_trial/armor_t_pose.blend": "1b8fb45099cd54a804d3a71e93c02e4445d50538b4a05fefab51bba757670a92",
+    "/private/tmp/requiem_v10_fit_trial_qa_profile.json": "ac457d4410b60a8bb31144462e67bc4c19179a6910f6f236770b75b546755d27"
+  },
+  "positiveBodyReference": {
+    "status": "PASS",
+    "reference": "BODY",
+    "checkedVertices": 7104,
+    "activeSourceBones": [
+      "Bip01 L Thigh",
+      "Bip01 Pelvis",
+      "Bip01 R Thigh",
+      "Bip01 Spine1",
+      "Bip01 Spine2"
+    ],
+    "maximumFullWeightError": 2.9798331691033297e-08,
+    "allowedFullWeightError": 1e-05,
+    "failingVertices": 0,
+    "examples": [],
+    "scope": "Actual complete stored weights versus independently queried nearest rest triangle and original full barycentric weights; outer layers query the actual stored lining, main/belt query pinned BODY. No source weights or bones modified."
+  },
+  "positiveLiningReference": {
+    "status": "PASS",
+    "reference": "Skirt / continuous opaque cloth",
+    "checkedVertices": 2808,
+    "activeSourceBones": [
+      "Bip01 L Thigh",
+      "Bip01 Pelvis",
+      "Bip01 R Thigh",
+      "Bip01 Spine1",
+      "Bip01 Spine2"
+    ],
+    "maximumFullWeightError": 2.9800606871077662e-08,
+    "allowedFullWeightError": 1e-05,
+    "failingVertices": 0,
+    "examples": [],
+    "scope": "Actual complete stored weights versus independently queried nearest rest triangle and original full barycentric weights; outer layers query the actual stored lining, main/belt query pinned BODY. No source weights or bones modified."
+  },
+  "negativeNormalizedWrongWeights": {
+    "status": "PASS rejected normalized wrong weights",
+    "mutatedVertex": 0,
+    "review": {
+      "status": "FAIL",
+      "reference": "BODY",
+      "checkedVertices": 7104,
+      "activeSourceBones": [
+        "Bip01 L Thigh",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 Spine1",
+        "Bip01 Spine2"
+      ],
+      "maximumFullWeightError": 0.9532584362342511,
+      "allowedFullWeightError": 1e-05,
+      "failingVertices": 1,
+      "examples": [
+        {
+          "vertex": 0,
+          "maximumFullWeightError": 0.9532584362342511,
+          "actual": {
+            "Bip01 Pelvis": 1.0
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.04674156376574886,
+            "Bip01 L Thigh": 0.008440845398114318,
+            "Bip01 R Thigh": 0.9448175908361369
+          }
+        }
+      ],
+      "scope": "Actual complete stored weights versus independently queried nearest rest triangle and original full barycentric weights; outer layers query the actual stored lining, main/belt query pinned BODY. No source weights or bones modified."
+    }
+  },
+  "negativeWrongLayerReference": {
+    "status": "PASS rejected wrong source surface",
+    "review": {
+      "status": "FAIL",
+      "reference": "BODY",
+      "checkedVertices": 2808,
+      "activeSourceBones": [
+        "Bip01 L Thigh",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 Spine1",
+        "Bip01 Spine2"
+      ],
+      "maximumFullWeightError": 0.6371288107881745,
+      "allowedFullWeightError": 1e-05,
+      "failingVertices": 2800,
+      "examples": [
+        {
+          "vertex": 0,
+          "maximumFullWeightError": 0.0030661684344250872,
+          "actual": {
+            "Bip01 Pelvis": 0.04866611957550049,
+            "Bip01 L Thigh": 0.9427788853645325,
+            "Bip01 R Thigh": 0.008554968982934952
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.04580823424966559,
+            "Bip01 L Thigh": 0.9458450537989576,
+            "Bip01 R Thigh": 0.008346711951376831
+          }
+        },
+        {
+          "vertex": 1,
+          "maximumFullWeightError": 0.09655192243964927,
+          "actual": {
+            "Bip01 Pelvis": 0.050629984587430954,
+            "Bip01 L Thigh": 0.8455930352210999,
+            "Bip01 R Thigh": 0.10377700626850128
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.049169337338632296,
+            "Bip01 L Thigh": 0.9421449576607491,
+            "Bip01 R Thigh": 0.008685705000618639
+          }
+        },
+        {
+          "vertex": 2,
+          "maximumFullWeightError": 0.4070186672411965,
+          "actual": {
+            "Bip01 Pelvis": 0.049605660140514374,
+            "Bip01 L Thigh": 0.41505834460258484,
+            "Bip01 R Thigh": 0.5353360176086426
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.048978825154124155,
+            "Bip01 L Thigh": 0.008666489996036702,
+            "Bip01 R Thigh": 0.9423546848498391
+          }
+        },
+        {
+          "vertex": 3,
+          "maximumFullWeightError": 0.0030778508291708917,
+          "actual": {
+            "Bip01 Pelvis": 0.04828359931707382,
+            "Bip01 L Thigh": 0.008516272529959679,
+            "Bip01 R Thigh": 0.9432001113891602
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.045414988005451754,
+            "Bip01 L Thigh": 0.008307049776217162,
+            "Bip01 R Thigh": 0.946277962218331
+          }
+        },
+        {
+          "vertex": 4,
+          "maximumFullWeightError": 0.003559034530401517,
+          "actual": {
+            "Bip01 Pelvis": 0.045709382742643356,
+            "Bip01 L Thigh": 0.00827306229621172,
+            "Bip01 R Thigh": 0.9460175633430481
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.04241856464642565,
+            "Bip01 L Thigh": 0.00800483748012475,
+            "Bip01 R Thigh": 0.9495765978734496
+          }
+        },
+        {
+          "vertex": 5,
+          "maximumFullWeightError": 0.003606342727569656,
+          "actual": {
+            "Bip01 Pelvis": 0.042794376611709595,
+            "Bip01 L Thigh": 0.007978224195539951,
+            "Bip01 R Thigh": 0.9492273926734924
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.03945983722341662,
+            "Bip01 L Thigh": 0.007706427375521294,
+            "Bip01 R Thigh": 0.9528337354010621
+          }
+        },
+        {
+          "vertex": 6,
+          "maximumFullWeightError": 0.0029080592506498526,
+          "actual": {
+            "Bip01 Pelvis": 0.039619918912649155,
+            "Bip01 L Thigh": 0.007691686041653156,
+            "Bip01 R Thigh": 0.9526883959770203
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.03695023129594492,
+            "Bip01 L Thigh": 0.007453313476384882,
+            "Bip01 R Thigh": 0.9555964552276701
+          }
+        },
+        {
+          "vertex": 7,
+          "maximumFullWeightError": 0.0029527929941589592,
+          "actual": {
+            "Bip01 Pelvis": 0.037249960005283356,
+            "Bip01 L Thigh": 0.007452440448105335,
+            "Bip01 R Thigh": 0.955297589302063
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.034539449219379674,
+            "Bip01 L Thigh": 0.007210168484398361,
+            "Bip01 R Thigh": 0.958250382296222
+          }
+        },
+        {
+          "vertex": 8,
+          "maximumFullWeightError": 0.003031626413350308,
+          "actual": {
+            "Bip01 Pelvis": 0.035124074667692184,
+            "Bip01 L Thigh": 0.007235606200993061,
+            "Bip01 R Thigh": 0.9576403498649597
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.032339715302114685,
+            "Bip01 L Thigh": 0.006988308419575305,
+            "Bip01 R Thigh": 0.96067197627831
+          }
+        },
+        {
+          "vertex": 9,
+          "maximumFullWeightError": 0.0030800370587173997,
+          "actual": {
+            "Bip01 Pelvis": 0.033087871968746185,
+            "Bip01 L Thigh": 0.007030182052403688,
+            "Bip01 R Thigh": 0.9598819613456726
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.03025949896333156,
+            "Bip01 L Thigh": 0.0067785026322784,
+            "Bip01 R Thigh": 0.96296199840439
+          }
+        },
+        {
+          "vertex": 10,
+          "maximumFullWeightError": 0.00289317257078614,
+          "actual": {
+            "Bip01 Pelvis": 0.0308566614985466,
+            "Bip01 L Thigh": 0.00681208586320281,
+            "Bip01 R Thigh": 0.962331235408783
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.02820436538636357,
+            "Bip01 L Thigh": 0.006571226634067413,
+            "Bip01 R Thigh": 0.9652244079795691
+          }
+        },
+        {
+          "vertex": 11,
+          "maximumFullWeightError": 0.003876976521752895,
+          "actual": {
+            "Bip01 Pelvis": 0.027735717594623566,
+            "Bip01 L Thigh": 0.006551039405167103,
+            "Bip01 R Thigh": 0.9657132625579834
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.0240979461331835,
+            "Bip01 L Thigh": 0.006311814787080161,
+            "Bip01 R Thigh": 0.9695902390797363
+          }
+        },
+        {
+          "vertex": 12,
+          "maximumFullWeightError": 0.0003093590081992212,
+          "actual": {
+            "Bip01 Pelvis": 0.02466956526041031,
+            "Bip01 L Thigh": 0.006298648659139872,
+            "Bip01 R Thigh": 0.969031810760498
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.024360206252211088,
+            "Bip01 L Thigh": 0.006397453501442666,
+            "Bip01 R Thigh": 0.9692423402463464
+          }
+        },
+        {
+          "vertex": 13,
+          "maximumFullWeightError": 0.00029823314795275613,
+          "actual": {
+            "Bip01 Pelvis": 0.02495010755956173,
+            "Bip01 L Thigh": 0.006392381619662046,
+            "Bip01 R Thigh": 0.9686574935913086
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.024651874411608973,
+            "Bip01 L Thigh": 0.006492695150397631,
+            "Bip01 R Thigh": 0.9688554304379934
+          }
+        },
+        {
+          "vertex": 14,
+          "maximumFullWeightError": 0.0002937877974439722,
+          "actual": {
+            "Bip01 Pelvis": 0.02524353377521038,
+            "Bip01 L Thigh": 0.0064853485673666,
+            "Bip01 R Thigh": 0.9682711362838745
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.02494974597776641,
+            "Bip01 L Thigh": 0.006589958323184696,
+            "Bip01 R Thigh": 0.9684602956990488
+          }
+        },
+        {
+          "vertex": 15,
+          "maximumFullWeightError": 0.0003249252347417679,
+          "actual": {
+            "Bip01 Pelvis": 0.02563774399459362,
+            "Bip01 L Thigh": 0.006619534455239773,
+            "Bip01 R Thigh": 0.9677427411079407
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.025312818759851852,
+            "Bip01 L Thigh": 0.006708520661567816,
+            "Bip01 R Thigh": 0.9679786605785804
+          }
+        },
+        {
+          "vertex": 16,
+          "maximumFullWeightError": 0.0003292766824160992,
+          "actual": {
+            "Bip01 Pelvis": 0.026005571708083153,
+            "Bip01 L Thigh": 0.006737485993653536,
+            "Bip01 R Thigh": 0.9672569632530212
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.025676295025667054,
+            "Bip01 L Thigh": 0.006827207429882359,
+            "Bip01 R Thigh": 0.9674964975444507
+          }
+        },
+        {
+          "vertex": 17,
+          "maximumFullWeightError": 0.0003271395869629476,
+          "actual": {
+            "Bip01 Pelvis": 0.026446811854839325,
+            "Bip01 L Thigh": 0.006891840603202581,
+            "Bip01 R Thigh": 0.9666613340377808
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.026119672267876377,
+            "Bip01 L Thigh": 0.0069719893241014215,
+            "Bip01 R Thigh": 0.9669083384080221
+          }
+        },
+        {
+          "vertex": 18,
+          "maximumFullWeightError": 0.00042806442293588307,
+          "actual": {
+            "Bip01 Pelvis": 0.027002232149243355,
+            "Bip01 L Thigh": 0.007052126340568066,
+            "Bip01 R Thigh": 0.9659456610679626
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.02657416772630747,
+            "Bip01 L Thigh": 0.00712040297234481,
+            "Bip01 R Thigh": 0.9663054293013478
+          }
+        },
+        {
+          "vertex": 19,
+          "maximumFullWeightError": 0.00034600958003971546,
+          "actual": {
+            "Bip01 Pelvis": 0.02743436209857464,
+            "Bip01 L Thigh": 0.0071754492819309235,
+            "Bip01 R Thigh": 0.9653902053833008
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.027088352518534923,
+            "Bip01 L Thigh": 0.0072883054529597835,
+            "Bip01 R Thigh": 0.9656233420285053
+          }
+        }
+      ],
+      "scope": "Actual complete stored weights versus independently queried nearest rest triangle and original full barycentric weights; outer layers query the actual stored lining, main/belt query pinned BODY. No source weights or bones modified."
+    }
+  },
+  "restoredOriginalWeights": {
+    "status": "PASS",
+    "reference": "BODY",
+    "checkedVertices": 7104,
+    "activeSourceBones": [
+      "Bip01 L Thigh",
+      "Bip01 Pelvis",
+      "Bip01 R Thigh",
+      "Bip01 Spine1",
+      "Bip01 Spine2"
+    ],
+    "maximumFullWeightError": 2.9798331691033297e-08,
+    "allowedFullWeightError": 1e-05,
+    "failingVertices": 0,
+    "examples": [],
+    "scope": "Actual complete stored weights versus independently queried nearest rest triangle and original full barycentric weights; outer layers query the actual stored lining, main/belt query pinned BODY. No source weights or bones modified."
+  },
+  "inputFilesUnchanged": true,
+  "scope": "Mutations only in loaded memory; the saved BLEND/profile are never changed. Full-field accuracy is independent of normalization and source-surface choice."
+}

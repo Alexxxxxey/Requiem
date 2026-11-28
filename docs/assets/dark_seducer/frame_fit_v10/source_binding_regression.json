@@ -1,0 +1,222 @@
+{
+  "status": "PASS full source cloth weights and actual negative controls",
+  "checkerSha256": "66493897b3a7fdc16d418d886b09a6b4c3c61782cc65c160f9ef5c86fb89c61d",
+  "fitCheckerSha256": "13a2bcf5393888f05cd05f5b88c5296b74cff1ec5a37ca630329ee89e2977095",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10/armor_t_pose.blend": "c5b3d8a3ab54a8498a8c92fb14fe778886e3712060751f74e58bb7456b77a43c",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v10.json": "3566777bf3862d2ef746d2d8208a4abf0171e1d05860ab0e836858e55fb435b7"
+  },
+  "positiveBodyReference": {
+    "status": "PASS",
+    "reference": "BODY",
+    "checkedVertices": 37152,
+    "activeSourceBones": [
+      "Bip01 L Thigh",
+      "Bip01 Pelvis",
+      "Bip01 R Thigh",
+      "Bip01 Spine1",
+      "Bip01 Spine2"
+    ],
+    "maximumFullWeightError": 1.0,
+    "allowedFullWeightError": 1e-05,
+    "failingVertices": 0,
+    "examples": [],
+    "sourceSmoothingNative": 1.4,
+    "declaredDrapeRegularization": {
+      "midlineHalfWidthNative": 3.0,
+      "fadeZ": [
+        73.0,
+        79.0
+      ],
+      "minimumFrontThighWeight": 0.9,
+      "frontCosRange": [
+        0.65,
+        0.95
+      ],
+      "maximumFrontThighWeight": 1.0,
+      "waistReferenceZ": 83.5
+    },
+    "actualLiningVertexMap": null,
+    "scope": "Actual complete stored weights versus independently assembled pinned BODY triangle field with declared spatial smoothing/drape regularization, or actual stored lining vertices/triangles according to the declared correspondence. No source weights or bones modified; garment-specific regularization is explicit."
+  },
+  "positiveLiningReference": {
+    "status": "PASS",
+    "reference": "Skirt / continuous opaque cloth",
+    "checkedVertices": 3132,
+    "activeSourceBones": [
+      "Bip01 L Thigh",
+      "Bip01 Pelvis",
+      "Bip01 R Thigh",
+      "Bip01 Spine1",
+      "Bip01 Spine2"
+    ],
+    "maximumFullWeightError": 0.0,
+    "allowedFullWeightError": 1e-05,
+    "failingVertices": 0,
+    "examples": [],
+    "sourceSmoothingNative": 0.0,
+    "declaredDrapeRegularization": null,
+    "actualLiningVertexMap": {
+      "status": "PASS exact actual lining facets and vertex map",
+      "source": "Skirt / continuous opaque cloth",
+      "mappedVertices": 3132,
+      "actualPanelTriangles": 5980,
+      "explicitTrianglePolygons": true,
+      "unmatchedOrReversedSourceTriangles": 0,
+      "sourceExplicitTrianglePolygons": true,
+      "actualEvaluatedOuterTriangles": 5980,
+      "actualEvaluatedUnmatchedSourceTriangles": 0,
+      "sourceEvaluatedFacetDiagonalChanges": 0,
+      "duplicateMappedTriangles": 0,
+      "examples": [],
+      "scope": "Stored and evaluated outer panel facets match the same oriented actual lining triangles, including fixed diagonals. All mapped full weights are read from actual lining vertices. No nearest-point approximation."
+    },
+    "scope": "Actual complete stored weights versus independently assembled pinned BODY triangle field with declared spatial smoothing/drape regularization, or actual stored lining vertices/triangles according to the declared correspondence. No source weights or bones modified; garment-specific regularization is explicit."
+  },
+  "negativeNormalizedWrongWeights": {
+    "status": "PASS rejected normalized wrong weights",
+    "mutatedVertex": 0,
+    "review": {
+      "status": "FAIL",
+      "reference": "BODY",
+      "checkedVertices": 37152,
+      "activeSourceBones": [
+        "Bip01 L Thigh",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 Spine1",
+        "Bip01 Spine2"
+      ],
+      "maximumFullWeightError": 1.0,
+      "allowedFullWeightError": 1e-05,
+      "failingVertices": 1,
+      "examples": [
+        {
+          "vertex": 0,
+          "maximumFullWeightError": 0.944288639622189,
+          "actual": {
+            "Bip01 Pelvis": 1.0
+          },
+          "expected": {
+            "Bip01 Pelvis": 0.05571136037781094,
+            "Bip01 L Thigh": 0.421209730958202,
+            "Bip01 R Thigh": 0.5230789086639871
+          }
+        }
+      ],
+      "sourceSmoothingNative": 1.4,
+      "declaredDrapeRegularization": {
+        "midlineHalfWidthNative": 3.0,
+        "fadeZ": [
+          73.0,
+          79.0
+        ],
+        "minimumFrontThighWeight": 0.9,
+        "frontCosRange": [
+          0.65,
+          0.95
+        ],
+        "maximumFrontThighWeight": 1.0,
+        "waistReferenceZ": 83.5
+      },
+      "actualLiningVertexMap": null,
+      "scope": "Actual complete stored weights versus independently assembled pinned BODY triangle field with declared spatial smoothing/drape regularization, or actual stored lining vertices/triangles according to the declared correspondence. No source weights or bones modified; garment-specific regularization is explicit."
+    }
+  },
+  "negativeWrongLayerReference": {
+    "status": "PASS rejected wrong source surface",
+    "review": {
+      "status": "FAIL invalid source-surface contract rejected",
+      "reason": "('Skirt / overlapping outer panel 0', 'BODY')"
+    }
+  },
+  "negativeActualOtherDiagonal": {
+    "status": "PASS rejected actual alternate panel diagonal while preserving complete weights",
+    "review": {
+      "status": "FAIL",
+      "reference": "Skirt / continuous opaque cloth",
+      "checkedVertices": 3132,
+      "activeSourceBones": [
+        "Bip01 L Thigh",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 Spine1",
+        "Bip01 Spine2"
+      ],
+      "maximumFullWeightError": 0.0,
+      "allowedFullWeightError": 1e-05,
+      "failingVertices": 0,
+      "examples": [],
+      "sourceSmoothingNative": 0.0,
+      "declaredDrapeRegularization": null,
+      "actualLiningVertexMap": {
+        "status": "FAIL lining topology correspondence",
+        "source": "Skirt / continuous opaque cloth",
+        "mappedVertices": 3132,
+        "actualPanelTriangles": 5980,
+        "explicitTrianglePolygons": true,
+        "unmatchedOrReversedSourceTriangles": 2,
+        "sourceExplicitTrianglePolygons": true,
+        "actualEvaluatedOuterTriangles": 5980,
+        "actualEvaluatedUnmatchedSourceTriangles": 2,
+        "sourceEvaluatedFacetDiagonalChanges": 0,
+        "duplicateMappedTriangles": 0,
+        "examples": [
+          {
+            "panelTriangle": 8,
+            "mappedSourceVertices": [
+              4,
+              292,
+              581
+            ]
+          },
+          {
+            "panelTriangle": 5979,
+            "mappedSourceVertices": [
+              4,
+              581,
+              293
+            ]
+          }
+        ],
+        "scope": "Stored and evaluated outer panel facets match the same oriented actual lining triangles, including fixed diagonals. All mapped full weights are read from actual lining vertices. No nearest-point approximation."
+      },
+      "scope": "Actual complete stored weights versus independently assembled pinned BODY triangle field with declared spatial smoothing/drape regularization, or actual stored lining vertices/triangles according to the declared correspondence. No source weights or bones modified; garment-specific regularization is explicit."
+    }
+  },
+  "restoredOriginalWeights": {
+    "status": "PASS",
+    "reference": "BODY",
+    "checkedVertices": 37152,
+    "activeSourceBones": [
+      "Bip01 L Thigh",
+      "Bip01 Pelvis",
+      "Bip01 R Thigh",
+      "Bip01 Spine1",
+      "Bip01 Spine2"
+    ],
+    "maximumFullWeightError": 1.0,
+    "allowedFullWeightError": 1e-05,
+    "failingVertices": 0,
+    "examples": [],
+    "sourceSmoothingNative": 1.4,
+    "declaredDrapeRegularization": {
+      "midlineHalfWidthNative": 3.0,
+      "fadeZ": [
+        73.0,
+        79.0
+      ],
+      "minimumFrontThighWeight": 0.9,
+      "frontCosRange": [
+        0.65,
+        0.95
+      ],
+      "maximumFrontThighWeight": 1.0,
+      "waistReferenceZ": 83.5
+    },
+    "actualLiningVertexMap": null,
+    "scope": "Actual complete stored weights versus independently assembled pinned BODY triangle field with declared spatial smoothing/drape regularization, or actual stored lining vertices/triangles according to the declared correspondence. No source weights or bones modified; garment-specific regularization is explicit."
+  },
+  "inputFilesUnchanged": true,
+  "scope": "Mutations only in loaded memory; the saved BLEND/profile are never changed. Full-field accuracy is independent of normalization and source-surface choice."
+}

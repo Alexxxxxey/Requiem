@@ -1,0 +1,26 @@
+{
+  "status": "INSPECTED / bounded material-only actual render review; final V10 geometry and native materials separate",
+  "images": {
+    "v9_skirt_front.png": "9df47e941a7a35befadc7c96eec0549ea104b4f2ac352b5c94d90f32a7d5e93c",
+    "v9_skirt_back.png": "95326809d98b59e0f779ffaea66e1e00e37bce8f3e3342acef51ce4a961ea1c5",
+    "v9_textile_close.png": "b11dd8b43135e645ee34eeb19ce83969962054119a2c709a31e6e09a56b59ed8",
+    "v9_figure_front.png": "3fcc34e262397e524e70ff08da604d4d09793ca662e9adcfea27a2cb7f60577e",
+    "v10_skirt_front.png": "a8792e5aa24b6fd1aec02668eda2eb7379a074c07d80f1562ce98add7b06099d",
+    "v10_skirt_back.png": "fa9229e1aabc220189e1c2df323280f00ca223ae3b21e34c429d17ffea278166",
+    "v10_textile_close.png": "15be1c2695f05aadc4007d081696a2f4730fd0c982e91187e3df6226c65d091f",
+    "v10_figure_front.png": "0dd0041dc6f68161ba9d6f42ff096cebf4028752f4df730c9f40d7059bee2493"
+  },
+  "settingsSha256": "64ed60b17b8fb944d349186e2710a037b79615affe62b071478cd6e3bc9a500e",
+  "candidateSceneSha256": "c8ce765ae653f444828fdaf6489ebc709deb2311fb39e57b0712d449d7f2e84b",
+  "observations": [
+    "Dark-green pigment retained after reducing the first trial's overly pale fibre sheen.",
+    "Warp/weft interlacing and fine irregular yarn relief read as woven textile at the close camera rather than a uniform plastic grid.",
+    "Matte roughness plus restrained soft grazing response are visible on the whole skirt; metal/leather/skin response is unchanged.",
+    "This material-only comparison intentionally retains V9's geometric stiffness; root V10 geometry work is independent."
+  ],
+  "limits": [
+    "Procedural Blender material only; no baked OpenMW textures/native rendering proof.",
+    "The authoring rest-space Garment weave UV chart must be present and retained through final geometry.",
+    "Final V10 combined appearance still requires actual final views; this control does not accept fit or motion."
+  ]
+}

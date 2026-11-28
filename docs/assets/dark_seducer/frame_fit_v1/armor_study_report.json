@@ -1,0 +1,4099 @@
+{
+  "status": "3D BLOCKOUT; NOT GAME READY",
+  "nativeAnimation": "UNTESTED",
+  "armorPalette": {
+    "id": "requiem_dark_seducer_frame_fit_v1",
+    "materials": {
+      "Metal": {
+        "color": [
+          0.045,
+          0.047,
+          0.05
+        ],
+        "metallic": 0.65,
+        "roughness": 0.46
+      },
+      "Edge": {
+        "color": [
+          0.28,
+          0.29,
+          0.3
+        ],
+        "metallic": 0.75,
+        "roughness": 0.38
+      },
+      "Leather": {
+        "color": [
+          0.009,
+          0.01,
+          0.015
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85
+      },
+      "Skirt cloth": {
+        "color": [
+          0.008,
+          0.028,
+          0.017
+        ],
+        "metallic": 0.0,
+        "roughness": 0.88
+      },
+      "Skin reference": {
+        "color": [
+          0.25,
+          0.21,
+          0.27
+        ],
+        "metallic": 0,
+        "roughness": 0.7
+      },
+      "Glove skin": {
+        "color": [
+          0.009,
+          0.01,
+          0.015
+        ],
+        "metallic": 0,
+        "roughness": 0.85
+      }
+    }
+  },
+  "studyDirectMeshChecks": [
+    {
+      "mesh": "Tri Chest 1",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.02612819849494643,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Groin 1",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.028931871268384576,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Left hand",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.037089107263888525,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Left Wrist",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.03219986978785737,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Left Forearm",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.03408422266519518,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Left Upper Arm",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.03398580000931945,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Right Hand",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.03599466060426018,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Right Wrist",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.03599306001721643,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Right Forearm",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.03250221681856647,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Right Upper Arm",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.034720072486352345,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Neck",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.048085112584589876,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Chest 0",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.048085112584589876,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Groin 0",
+      "maximumPositionErrorNative": 3.814697265625e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.0299717963767591,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Right Upper Leg",
+      "maximumPositionErrorNative": 1.9073486328125e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.0356296829113814,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Right Knee",
+      "maximumPositionErrorNative": 1.9073486328125e-06,
+      "maximumSuppliedNormalAngleDegrees": 0.03137738768746154,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Right Ankle",
+      "maximumPositionErrorNative": 9.5367431640625e-07,
+      "maximumSuppliedNormalAngleDegrees": 0.01397051411533361,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    },
+    {
+      "mesh": "Tri Right Foot",
+      "maximumPositionErrorNative": 4.76837158203125e-07,
+      "maximumSuppliedNormalAngleDegrees": 0.0138495323092178,
+      "zeroLengthReadbackNormals": 0,
+      "maximumSuppliedWeightError": 0.0,
+      "shapeKeys": false,
+      "deformationModifiers": 0
+    }
+  ],
+  "studyNormalReadbackExceptions": [],
+  "referenceGeometry": "Supplied candidate vertices and vertex normals directly; no source Basis/target shape keys or armature deformation",
+  "head": "Neutral authored proxy; final face not modeled",
+  "bodyAsset": {
+    "id": "requiem_robert_frame_study_v1",
+    "selectedBuild": "Raw Robert baseline with a small frame-width trial",
+    "derivativeOf": "Robert's Bodies 0.3 female / Moranar adaptation",
+    "profileSha256": "8243977f84bccec1fc1158ceff5c4ff7d268ffd048066400862fba925194781f",
+    "unchanged": [
+      "topology",
+      "UV",
+      "skin weights",
+      "bone hierarchy",
+      "bind transforms",
+      "Y/Z coordinates",
+      "source normals where X is unchanged",
+      "source underwear cut"
+    ],
+    "movedVerticesByPart": {
+      "Tri Chest 1": 290,
+      "Tri Groin 1": 166,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 159,
+      "Tri Left Upper Arm": 550,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 159,
+      "Tri Right Upper Arm": 550,
+      "Tri Neck": 0,
+      "Tri Chest 0": 770,
+      "Tri Groin 0": 316,
+      "Tri Right Upper Leg": 398,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "maxDisplacementNativeUnits": 0.8450808906555167,
+    "minimumFieldJacobianDeterminant": 0.8956522095330968,
+    "surfaceNormals": {
+      "status": "BYPASSED frame-only trial; inverse-Jacobian normals only"
+    },
+    "gameplayStatus": "UNTESTED",
+    "nativeScale": "unchanged",
+    "preview": {
+      "clothClearance": 0.45,
+      "legAdductionDegrees": 6.0,
+      "skinRGBA": [
+        160,
+        150,
+        160,
+        255
+      ],
+      "clothRGBA": [
+        50,
+        50,
+        55,
+        255
+      ]
+    },
+    "frameOnly": true,
+    "comparison": {
+      "skinBaseColorLinear": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "underwearBaseColorLinear": [
+        0.055,
+        0.055,
+        0.055
+      ],
+      "poseCameras": {
+        "t": {
+          "targetNative": [
+            0,
+            1,
+            70
+          ],
+          "orthographicScaleNative": 160
+        },
+        "a": {
+          "targetNative": [
+            0,
+            1,
+            70
+          ],
+          "orthographicScaleNative": 160
+        },
+        "raised": {
+          "targetNative": [
+            0,
+            1,
+            70
+          ],
+          "orthographicScaleNative": 200
+        },
+        "stride": {
+          "targetNative": [
+            0,
+            1,
+            70
+          ],
+          "orthographicScaleNative": 160
+        },
+        "sit": {
+          "targetNative": [
+            0,
+            1,
+            70
+          ],
+          "orthographicScaleNative": 160
+        }
+      }
+    }
+  },
+  "armor": "Authored separate-part source-fitted rough geometry; placeholder materials, no final textures",
+  "lockedFeatures": [
+    "\u04114 leather hands",
+    "Open back",
+    "Closed chest/open abdomen",
+    "Skirt/no trousers",
+    "Bare knees",
+    "Leather feet; shin-only metal"
+  ],
+  "geometryChecks": {
+    "skirtSourceVerticesChecked": 1397,
+    "maxSourceSkirtEllipseRadius": 0.9588469484291119,
+    "shinMetalNativeZ": [
+      12.100000381469727,
+      37.82165288925171
+    ],
+    "forearmMetalMaxNativeAbsX": 45.999999046325684,
+    "scope": "Rest geometry only; no motion or full-surface collision certification"
+  },
+  "armorStudy": {
+    "status": "AUTHORING FIRST FIT / native and production clearance UNTESTED",
+    "bodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "profile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v1.json",
+    "profileSha256": "5818bc77f4340696955b707bdcc359be0f4e24cb5f26c94e79963649d930a563",
+    "hiddenBodyParts": [
+      "Tri Chest 1",
+      "Tri Left hand",
+      "Tri Left Wrist",
+      "Tri Right Hand",
+      "Tri Right Wrist",
+      "Tri Right Foot"
+    ],
+    "wearables": [
+      {
+        "name": "Cuirass / continuous closed front",
+        "type": "MESH",
+        "role": "cuirass",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Spine2"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Cuirass / lower rim",
+        "type": "CURVE",
+        "role": "cuirass",
+        "binding": "bone_parent",
+        "bone": "Bip01 Spine2",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Cuirass / upper rim",
+        "type": "CURVE",
+        "role": "cuirass",
+        "binding": "bone_parent",
+        "bone": "Bip01 Spine2",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Cuirass / side rim L",
+        "type": "CURVE",
+        "role": "cuirass",
+        "binding": "bone_parent",
+        "bone": "Bip01 Spine2",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Cuirass / side rim R",
+        "type": "CURVE",
+        "role": "cuirass",
+        "binding": "bone_parent",
+        "bone": "Bip01 Spine2",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Cuirass / front yoke -1",
+        "type": "MESH",
+        "role": "cuirass",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Spine2"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Cuirass / yoke rim -1",
+        "type": "CURVE",
+        "role": "cuirass",
+        "binding": "bone_parent",
+        "bone": "Bip01 Spine2",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Cuirass / front yoke 1",
+        "type": "MESH",
+        "role": "cuirass",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Spine2"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Cuirass / yoke rim 1",
+        "type": "CURVE",
+        "role": "cuirass",
+        "binding": "bone_parent",
+        "bone": "Bip01 Spine2",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Cuirass / collar",
+        "type": "MESH",
+        "role": "cuirass",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Neck"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Cuirass / narrow rear underbust strap",
+        "type": "MESH",
+        "role": "cuirass",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Spine2"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Cuirass / lateral strap -1",
+        "type": "MESH",
+        "role": "cuirass",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Spine2"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Cuirass / lateral strap 1",
+        "type": "MESH",
+        "role": "cuirass",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Spine2"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Cuirass / crescent marker",
+        "type": "CURVE",
+        "role": "cuirass",
+        "binding": "bone_parent",
+        "bone": "Bip01 Spine2",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Pauldron -1 / shell 0",
+        "type": "MESH",
+        "role": "pauldron",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Clavicle"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Pauldron -1 / rim 0",
+        "type": "CURVE",
+        "role": "pauldron",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Clavicle",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Pauldron -1 / shell 1",
+        "type": "MESH",
+        "role": "pauldron",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Clavicle"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Pauldron -1 / rim 1",
+        "type": "CURVE",
+        "role": "pauldron",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Clavicle",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Pauldron / shoulder tab -1",
+        "type": "MESH",
+        "role": "pauldron",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Clavicle"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Pauldron 1 / shell 0",
+        "type": "MESH",
+        "role": "pauldron",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Clavicle"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Pauldron 1 / rim 0",
+        "type": "CURVE",
+        "role": "pauldron",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Clavicle",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Pauldron 1 / shell 1",
+        "type": "MESH",
+        "role": "pauldron",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Clavicle"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Pauldron 1 / rim 1",
+        "type": "CURVE",
+        "role": "pauldron",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Clavicle",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Pauldron / shoulder tab 1",
+        "type": "MESH",
+        "role": "pauldron",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Clavicle"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Skirt / continuous opaque cloth",
+        "type": "MESH",
+        "role": "cloth",
+        "binding": "analytic_cloth",
+        "bone": [
+          "Bip01 Pelvis",
+          "Bip01 L Thigh",
+          "Bip01 R Thigh"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Skirt cloth"
+        ]
+      },
+      {
+        "name": "Belt / leather",
+        "type": "MESH",
+        "role": "belt",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Pelvis"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Belt / ring buckle",
+        "type": "CURVE",
+        "role": "belt",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Skirt / apron 0",
+        "type": "MESH",
+        "role": "cloth",
+        "binding": "analytic_cloth",
+        "bone": [
+          "Bip01 Pelvis",
+          "Bip01 L Thigh",
+          "Bip01 R Thigh"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Skirt cloth"
+        ]
+      },
+      {
+        "name": "Skirt / apron 3.141592653589793",
+        "type": "MESH",
+        "role": "cloth",
+        "binding": "analytic_cloth",
+        "bone": [
+          "Bip01 Pelvis",
+          "Bip01 L Thigh",
+          "Bip01 R Thigh"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Skirt cloth"
+        ]
+      },
+      {
+        "name": "Hip -1 / tasset 0",
+        "type": "MESH",
+        "role": "tasset",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Pelvis"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 0 / lower rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 0 / upper rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 0 / side rim L",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 0 / side rim R",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / tasset 1",
+        "type": "MESH",
+        "role": "tasset",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Pelvis"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 1 / lower rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 1 / upper rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 1 / side rim L",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 1 / side rim R",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / tasset 2",
+        "type": "MESH",
+        "role": "tasset",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Pelvis"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 2 / lower rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 2 / upper rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 2 / side rim L",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip -1 / edge 2 / side rim R",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / tasset 0",
+        "type": "MESH",
+        "role": "tasset",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Pelvis"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 0 / lower rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 0 / upper rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 0 / side rim L",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 0 / side rim R",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / tasset 1",
+        "type": "MESH",
+        "role": "tasset",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Pelvis"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 1 / lower rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 1 / upper rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 1 / side rim L",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 1 / side rim R",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / tasset 2",
+        "type": "MESH",
+        "role": "tasset",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Pelvis"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 2 / lower rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 2 / upper rim",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 2 / side rim L",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Hip 1 / edge 2 / side rim R",
+        "type": "CURVE",
+        "role": "tasset",
+        "binding": "bone_parent",
+        "bone": "Bip01 Pelvis",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Glove / forearm cuff -1",
+        "type": "MESH",
+        "role": "glove",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Forearm"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Forearm -1 / plate 0",
+        "type": "MESH",
+        "role": "forearmMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Forearm"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 0 / lower rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 0 / upper rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 0 / side rim L",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 0 / side rim R",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / plate 1",
+        "type": "MESH",
+        "role": "forearmMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Forearm"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 1 / lower rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 1 / upper rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 1 / side rim L",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 1 / side rim R",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / plate 2",
+        "type": "MESH",
+        "role": "forearmMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Forearm"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 2 / lower rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 2 / upper rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 2 / side rim L",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm -1 / rim 2 / side rim R",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Glove / forearm cuff 1",
+        "type": "MESH",
+        "role": "glove",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Forearm"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Forearm 1 / plate 0",
+        "type": "MESH",
+        "role": "forearmMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Forearm"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 0 / lower rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 0 / upper rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 0 / side rim L",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 0 / side rim R",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / plate 1",
+        "type": "MESH",
+        "role": "forearmMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Forearm"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 1 / lower rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 1 / upper rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 1 / side rim L",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 1 / side rim R",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / plate 2",
+        "type": "MESH",
+        "role": "forearmMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Forearm"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 2 / lower rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 2 / upper rim",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 2 / side rim L",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Forearm 1 / rim 2 / side rim R",
+        "type": "CURVE",
+        "role": "forearmMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Forearm",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Glove / fitted Tri Left hand",
+        "type": "MESH",
+        "role": "glove",
+        "binding": "source_skin_weights",
+        "bone": [
+          "Bip01 L Forearm",
+          "Bip01 L Hand",
+          "Bip01 L Finger0",
+          "Bip01 L Finger2",
+          "Bip01 L Finger01",
+          "Bip01 L Finger1",
+          "Bip01 L Finger11",
+          "Bip01 L Finger21"
+        ],
+        "sourceBodyPart": "Tri Left hand",
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Glove / fitted Tri Left Wrist",
+        "type": "MESH",
+        "role": "glove",
+        "binding": "source_skin_weights",
+        "bone": [
+          "Bip01 L UpperArm",
+          "Bip01 L Forearm",
+          "Bip01 L Hand"
+        ],
+        "sourceBodyPart": "Tri Left Wrist",
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Glove / fitted Tri Right Hand",
+        "type": "MESH",
+        "role": "glove",
+        "binding": "source_skin_weights",
+        "bone": [
+          "Bip01 R Forearm",
+          "Bip01 R Hand",
+          "Bip01 R Finger01",
+          "Bip01 R Finger1",
+          "Bip01 R Finger0",
+          "Bip01 R Finger2",
+          "Bip01 R Finger21",
+          "Bip01 R Finger11"
+        ],
+        "sourceBodyPart": "Tri Right Hand",
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Glove / fitted Tri Right Wrist",
+        "type": "MESH",
+        "role": "glove",
+        "binding": "source_skin_weights",
+        "bone": [
+          "Bip01 R UpperArm",
+          "Bip01 R Forearm",
+          "Bip01 R Hand"
+        ],
+        "sourceBodyPart": "Tri Right Wrist",
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Boot / leather shaft -1",
+        "type": "MESH",
+        "role": "boot",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Boot / plain leather foot -1",
+        "type": "MESH",
+        "role": "boot",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Foot"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Shin -1 / plate 0",
+        "type": "MESH",
+        "role": "shinMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 0 / lower rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 0 / upper rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 0 / side rim L",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 0 / side rim R",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / plate 1",
+        "type": "MESH",
+        "role": "shinMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 1 / lower rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 1 / upper rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 1 / side rim L",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 1 / side rim R",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / plate 2",
+        "type": "MESH",
+        "role": "shinMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 2 / lower rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 2 / upper rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 2 / side rim L",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin -1 / rim 2 / side rim R",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 L Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Boot -1 / strap 19",
+        "type": "MESH",
+        "role": "boot",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Boot -1 / strap 34",
+        "type": "MESH",
+        "role": "boot",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 L Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Boot / leather shaft 1",
+        "type": "MESH",
+        "role": "boot",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Boot / plain leather foot 1",
+        "type": "MESH",
+        "role": "boot",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Foot"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Shin 1 / plate 0",
+        "type": "MESH",
+        "role": "shinMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 0 / lower rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 0 / upper rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 0 / side rim L",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 0 / side rim R",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / plate 1",
+        "type": "MESH",
+        "role": "shinMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 1 / lower rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 1 / upper rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 1 / side rim L",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 1 / side rim R",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / plate 2",
+        "type": "MESH",
+        "role": "shinMetal",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 2 / lower rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 2 / upper rim",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 2 / side rim L",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Shin 1 / rim 2 / side rim R",
+        "type": "CURVE",
+        "role": "shinMetal",
+        "binding": "bone_parent",
+        "bone": "Bip01 R Calf",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Boot 1 / strap 19",
+        "type": "MESH",
+        "role": "boot",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Boot 1 / strap 34",
+        "type": "MESH",
+        "role": "boot",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 R Calf"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      },
+      {
+        "name": "Helmet / open-faced crown",
+        "type": "MESH",
+        "role": "helmet",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Head"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Helmet / cheek guard -1",
+        "type": "MESH",
+        "role": "helmet",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Head"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Helmet / cheek rim -1",
+        "type": "CURVE",
+        "role": "helmet",
+        "binding": "bone_parent",
+        "bone": "Bip01 Head",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Helmet / original slim horn -1",
+        "type": "MESH",
+        "role": "helmet",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Head"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Helmet / cheek guard 1",
+        "type": "MESH",
+        "role": "helmet",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Head"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Helmet / cheek rim 1",
+        "type": "CURVE",
+        "role": "helmet",
+        "binding": "bone_parent",
+        "bone": "Bip01 Head",
+        "sourceBodyPart": null,
+        "materials": [
+          "Edge"
+        ]
+      },
+      {
+        "name": "Helmet / original slim horn 1",
+        "type": "MESH",
+        "role": "helmet",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Head"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Helmet / central crest",
+        "type": "MESH",
+        "role": "helmet",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Head"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Hair / temporary swept volume",
+        "type": "MESH",
+        "role": "hair",
+        "binding": "rigid_reference_bone",
+        "bone": [
+          "Bip01 Head"
+        ],
+        "sourceBodyPart": null,
+        "materials": [
+          "Leather"
+        ]
+      }
+    ],
+    "geometryParameters": {
+      "general": {
+        "plateThickness": 0.35,
+        "plateBevel": 0.08,
+        "plateBevelSegments": 2,
+        "rimRadius": 0.1,
+        "edgeRadius": 0.1,
+        "boxBevel": 0.1
+      },
+      "cuirass": {
+        "sectorDegrees": 108,
+        "columns": 37,
+        "rows": 15,
+        "lowerBase": 98.7,
+        "lowerWave": 0.65,
+        "upperBase": 110.5,
+        "upperFrontRise": 3.6,
+        "clearance": 0.8,
+        "fairingPasses": 4,
+        "frontShift": 0.32,
+        "yokePoints": [
+          [
+            0,
+            5.6,
+            116.5
+          ],
+          [
+            5,
+            4,
+            116
+          ],
+          [
+            10.1,
+            3.9,
+            112
+          ],
+          [
+            9,
+            6.5,
+            110
+          ],
+          [
+            4.8,
+            10,
+            112
+          ],
+          [
+            0,
+            8.8,
+            114
+          ]
+        ],
+        "yokeThickness": 0.3,
+        "collarZ": [
+          114.5,
+          121
+        ],
+        "collarRows": 7,
+        "collarColumns": 48,
+        "collarCenterY": 1.2,
+        "collarClearance": 0.55,
+        "backStrapZ": [
+          100.2,
+          101.1
+        ],
+        "backArcDegrees": [
+          105,
+          255
+        ],
+        "backColumns": 44,
+        "backClearance": 0.5,
+        "sideArcDegrees": [
+          100,
+          107
+        ],
+        "sideZ": [
+          100.5,
+          112
+        ],
+        "sideRows": 16,
+        "sideClearance": 0.6,
+        "crescentZ": 110,
+        "crescentClearance": 1.2,
+        "crescentRadius": 1,
+        "crescentAnglesDegrees": [
+          200,
+          520
+        ],
+        "crescentSamples": 34,
+        "crescentCordRadius": 0.13,
+        "minimumAfterFairing": 0.65
+      },
+      "shoulders": {
+        "center": [
+          14.3,
+          3.8,
+          110.8
+        ],
+        "radii": [
+          5.5,
+          4.6,
+          4.1
+        ],
+        "tiers": [
+          [
+            0.08,
+            1.25,
+            0
+          ],
+          [
+            0.95,
+            1.6,
+            -0.65
+          ]
+        ],
+        "rows": 9,
+        "columns": 44,
+        "rearRadiusFactor": 0.68,
+        "leafAngleDegrees": 45,
+        "leafExtension": 0.65,
+        "leafDrop": 1.5,
+        "crownRidge": 0.35,
+        "rimRadius": 0.12,
+        "tabCenter": [
+          10.5,
+          3,
+          112
+        ],
+        "tabSize": [
+          2,
+          3,
+          0.7
+        ]
+      },
+      "skirt": {
+        "z": [
+          63,
+          87
+        ],
+        "rows": 12,
+        "columns": 96,
+        "depthSpan": 24,
+        "baseRadii": [
+          9.8,
+          7
+        ],
+        "radiusGrowth": [
+          5.8,
+          3.9
+        ],
+        "depthBulge": 1.8,
+        "taperRate": 8,
+        "centerY": 3,
+        "clothClearance": 0.45,
+        "rippleAmplitude": 0.18,
+        "rippleFrequency": 12,
+        "beltZ": [
+          85.1,
+          87.2
+        ],
+        "beltExtra": 0.3,
+        "buckleZ": 86,
+        "buckleExtra": 0.7,
+        "buckleRadii": [
+          1.2,
+          1.1
+        ],
+        "buckleSamples": 36,
+        "buckleCordRadius": 0.19,
+        "apronArcHalfWidth": 0.24,
+        "apronColumns": 9,
+        "apronZ": [
+          62,
+          67,
+          75,
+          85
+        ],
+        "apronExtra": 0.22,
+        "apronPointLift": 1.4,
+        "tassetTiers": 3,
+        "tassetSideSweep": 0.12,
+        "tassetArcHalfWidth": 0.65,
+        "tassetColumns": 18,
+        "tassetRows": 8,
+        "tassetTop": 84,
+        "tassetBottom": 79.5,
+        "tassetTierStep": 5.6,
+        "tassetLobeDrop": 4,
+        "tassetExtra": 1.2,
+        "tassetExtraStep": 0.3,
+        "restEnvelopeMaxRatio": 0.99,
+        "clothBinding": {
+          "waistAnchorZ": 84,
+          "hemZ": 63,
+          "frontFactor": 1,
+          "backFactor": 0.55,
+          "frontYSpan": [
+            -2,
+            5
+          ],
+          "centerBlendWidth": 4
+        }
+      },
+      "forearms": {
+        "axisX": [
+          29.65,
+          46.553
+        ],
+        "axisY": [
+          0.155,
+          0.724
+        ],
+        "axisZ": [
+          111.169,
+          110.28
+        ],
+        "cuffX": [
+          31,
+          46
+        ],
+        "cuffRows": 14,
+        "cuffColumns": 44,
+        "cuffClearance": 0.2,
+        "plateTiers": 3,
+        "plateRows": 7,
+        "plateColumns": 20,
+        "plateArcDegrees": [
+          -100,
+          100
+        ],
+        "plateStartX": 30.2,
+        "plateTierStep": 5.2,
+        "plateVDepth": 0.95,
+        "plateLength": 6.4,
+        "plateEndX": 46,
+        "plateClearance": 0.7,
+        "plateClearanceStep": 0.08,
+        "maximumMetalAbsX": 46.1,
+        "gloveShellClearance": 0.15
+      },
+      "boots": {
+        "axisZ": [
+          6.486,
+          43.509
+        ],
+        "axisAbsX": [
+          10.978,
+          8.661
+        ],
+        "axisY": [
+          0.404,
+          2.175
+        ],
+        "shaftZ": [
+          9,
+          39
+        ],
+        "shaftRows": 16,
+        "shaftColumns": 56,
+        "shaftClearance": 0.3,
+        "footExpand": [
+          1.07,
+          1.045,
+          1.04
+        ],
+        "footFloorZ": -0.45,
+        "plateTiers": 3,
+        "plateRows": 8,
+        "plateColumns": 23,
+        "plateArcDegrees": [
+          -82,
+          82
+        ],
+        "plateStartZ": 12.1,
+        "plateTierStep": 8,
+        "plateLength": 10,
+        "plateTopZ": 39,
+        "plateVDepth": 2,
+        "plateClearance": 0.75,
+        "plateClearanceStep": 0.08,
+        "strapZ": [
+          19,
+          34
+        ],
+        "strapHalfWidth": 0.45,
+        "strapColumns": 48,
+        "strapClearance": 0.5,
+        "metalZLimits": [
+          11.02,
+          43.5
+        ]
+      },
+      "helmet": {
+        "phi": [
+          0.05,
+          1.7
+        ],
+        "rows": 16,
+        "columns": 64,
+        "frontLimit": 0.91,
+        "sideLimit": 1.7,
+        "frontThreshold": 0.3,
+        "radii": [
+          6,
+          6,
+          9
+        ],
+        "center": [
+          0,
+          1.1,
+          132
+        ],
+        "cheekPoints": [
+          [
+            4.7,
+            4.7,
+            136.5
+          ],
+          [
+            5.8,
+            3.8,
+            134
+          ],
+          [
+            5.7,
+            3.6,
+            125.2
+          ],
+          [
+            4.8,
+            5.3,
+            128.4
+          ]
+        ],
+        "cheekThickness": 0.3,
+        "hornPath": [
+          [
+            5,
+            0,
+            139.5
+          ],
+          [
+            7.8,
+            -0.8,
+            144
+          ],
+          [
+            8.2,
+            -1.9,
+            148.4
+          ],
+          [
+            6.4,
+            -2.7,
+            151
+          ]
+        ],
+        "hornRadii": [
+          1.6,
+          1.1,
+          0.65,
+          0.03
+        ],
+        "hornDepthFactor": 0.55,
+        "hornColumns": 16,
+        "crest": [
+          [
+            -1,
+            6.1,
+            137.8
+          ],
+          [
+            1,
+            6.1,
+            137.8
+          ],
+          [
+            0,
+            5.5,
+            147
+          ],
+          [
+            0,
+            3.7,
+            143
+          ]
+        ],
+        "hairSections": [
+          [
+            0,
+            -4.2,
+            138,
+            4.7
+          ],
+          [
+            -1,
+            -4.7,
+            130,
+            4.7
+          ],
+          [
+            -3.8,
+            -4.2,
+            122,
+            3.2
+          ],
+          [
+            -6.8,
+            -2.6,
+            115,
+            2.5
+          ],
+          [
+            -9.2,
+            -0.7,
+            109,
+            0.6
+          ]
+        ],
+        "hairDepth": 0.75,
+        "hairColumns": 28
+      }
+    },
+    "lockedFeatures": [
+      "High collar and closed chest",
+      "Open abdomen",
+      "Open central back with narrow straps only",
+      "Two compact forward-facing leaf pauldrons",
+      "Full-finger black leather gloves; metal ends before hands",
+      "Dark green skirt; no trousers",
+      "Bare knees; metal only on shins; leather feet",
+      "Original provisional helmet and swept black hair; proxy face explicitly unfinished"
+    ],
+    "bodyGeometryUVNormalsWeightsAndRigModified": false,
+    "referenceHead": "Unfinished neutral head proxy and temporary swept black hair; not final character face",
+    "bodySelfShadows": "Disabled only for inherited segmented-cap diagnostic; armor shadows retained",
+    "clothBinding": "Bounded analytic Pelvis/Thigh field on owned skirt/aprons only; tassets/plates retain rigid reference bone binding",
+    "nativeDelivery": "UNIMPLEMENTED / no game or optional-resource changes"
+  },
+  "armPoseDegreesFromSourceT": 75,
+  "reviewPose": "Source T-pose; arms clear of the ribcage study",
+  "sourceBody": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/de_f.nif",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "sourceMeshes": 17,
+  "sourceVertices": 10730,
+  "sourceBones": 39,
+  "sceneScaleMetersPerGameUnit": 0.0125,
+  "installedGameModified": false,
+  "externalFilesModified": false,
+  "studyOnly": true,
+  "productionOutputsWritten": false,
+  "studyInputJson": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+  "studyInputJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "studyRendererSha256": "0ee143e4937be1f92722a95cdc93114b8c2e22b7924ed667b8c586a17f3abec9",
+  "formStudy": {
+    "scope": "Actual target rest mesh and supplied-weight LBS poses; head proxy shape unchanged",
+    "method": "Only real pose bone matrices, no direct coordinate warp, IK or authored KF",
+    "legPoseScope": "Diagnostic flexion/adduction, not production sit/stride/squat animation or ground contact",
+    "proxyPoseScope": "Unchanged neutral head/nose geometry follows actual Head bone delta only",
+    "restCoordinateErrorAfterPoseRemovalNative": 0.0,
+    "restBoneMatricesUnchanged": true,
+    "culling": "Original native-sided materials and closure faces retained; diagnostic self-shadow setting unchanged",
+    "garmentScope": "Upper source Chest1 hidden for continuous matte inspection; lower source garment retained",
+    "sourceFrameOnly": false,
+    "viewerDefaultPose": "a",
+    "armorConsumer": true,
+    "armorPoseScope": "UNTESTED / cloth uses bounded analytic Pelvis/Thigh field; plates and tassets retain rigid reference boning; no production fitting claim",
+    "pairedComparisonCameraScope": "Existing form study framing",
+    "poses": [
+      {
+        "pose": "t",
+        "recipe": {
+          "armsDegreesFromT": 0,
+          "boneRotations": []
+        },
+        "maximumPerMeshChangeNative": {
+          "Requiem Fit / Tri Chest 1": 9.5367431640625e-06,
+          "Requiem Fit / Tri Groin 1": 9.5367431640625e-06,
+          "Requiem Fit / Tri Left hand": 1.9073486328125e-05,
+          "Requiem Fit / Tri Left Wrist": 9.5367431640625e-06,
+          "Requiem Fit / Tri Left Forearm": 4.76837158203125e-06,
+          "Requiem Fit / Tri Left Upper Arm": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Hand": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Wrist": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Forearm": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Upper Arm": 9.5367431640625e-06,
+          "Requiem Fit / Tri Neck": 9.5367431640625e-06,
+          "Requiem Fit / Tri Chest 0": 9.5367431640625e-06,
+          "Requiem Fit / Tri Groin 0": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Upper Leg": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Knee": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Ankle": 4.76837158203125e-06,
+          "Requiem Fit / Tri Right Foot": 4.76837158203125e-06,
+          "Cuirass / continuous closed front": 0.0,
+          "Cuirass / lower rim": 0.0,
+          "Cuirass / upper rim": 0.0,
+          "Cuirass / side rim L": 0.0,
+          "Cuirass / side rim R": 0.0,
+          "Cuirass / front yoke -1": 0.0,
+          "Cuirass / yoke rim -1": 0.0,
+          "Cuirass / front yoke 1": 0.0,
+          "Cuirass / yoke rim 1": 0.0,
+          "Cuirass / collar": 0.0,
+          "Cuirass / narrow rear underbust strap": 0.0,
+          "Cuirass / lateral strap -1": 0.0,
+          "Cuirass / lateral strap 1": 0.0,
+          "Cuirass / crescent marker": 0.0,
+          "Pauldron -1 / shell 0": 0.0,
+          "Pauldron -1 / rim 0": 0.0,
+          "Pauldron -1 / shell 1": 0.0,
+          "Pauldron -1 / rim 1": 0.0,
+          "Pauldron / shoulder tab -1": 0.0,
+          "Pauldron 1 / shell 0": 0.0,
+          "Pauldron 1 / rim 0": 0.0,
+          "Pauldron 1 / shell 1": 0.0,
+          "Pauldron 1 / rim 1": 0.0,
+          "Pauldron / shoulder tab 1": 0.0,
+          "Skirt / continuous opaque cloth": 0.0,
+          "Belt / leather": 0.0,
+          "Belt / ring buckle": 0.0,
+          "Skirt / apron 0": 0.0,
+          "Skirt / apron 3.141592653589793": 0.0,
+          "Hip -1 / tasset 0": 0.0,
+          "Hip -1 / edge 0 / lower rim": 0.0,
+          "Hip -1 / edge 0 / upper rim": 0.0,
+          "Hip -1 / edge 0 / side rim L": 0.0,
+          "Hip -1 / edge 0 / side rim R": 0.0,
+          "Hip -1 / tasset 1": 0.0,
+          "Hip -1 / edge 1 / lower rim": 0.0,
+          "Hip -1 / edge 1 / upper rim": 0.0,
+          "Hip -1 / edge 1 / side rim L": 0.0,
+          "Hip -1 / edge 1 / side rim R": 0.0,
+          "Hip -1 / tasset 2": 0.0,
+          "Hip -1 / edge 2 / lower rim": 0.0,
+          "Hip -1 / edge 2 / upper rim": 0.0,
+          "Hip -1 / edge 2 / side rim L": 0.0,
+          "Hip -1 / edge 2 / side rim R": 0.0,
+          "Hip 1 / tasset 0": 0.0,
+          "Hip 1 / edge 0 / lower rim": 0.0,
+          "Hip 1 / edge 0 / upper rim": 0.0,
+          "Hip 1 / edge 0 / side rim L": 0.0,
+          "Hip 1 / edge 0 / side rim R": 0.0,
+          "Hip 1 / tasset 1": 0.0,
+          "Hip 1 / edge 1 / lower rim": 0.0,
+          "Hip 1 / edge 1 / upper rim": 0.0,
+          "Hip 1 / edge 1 / side rim L": 0.0,
+          "Hip 1 / edge 1 / side rim R": 0.0,
+          "Hip 1 / tasset 2": 0.0,
+          "Hip 1 / edge 2 / lower rim": 0.0,
+          "Hip 1 / edge 2 / upper rim": 0.0,
+          "Hip 1 / edge 2 / side rim L": 0.0,
+          "Hip 1 / edge 2 / side rim R": 0.0,
+          "Glove / forearm cuff -1": 9.5367431640625e-06,
+          "Forearm -1 / plate 0": 3.814697265625e-05,
+          "Forearm -1 / rim 0 / lower rim": 1.9073486328125e-05,
+          "Forearm -1 / rim 0 / upper rim": 1.9073486328125e-05,
+          "Forearm -1 / rim 0 / side rim L": 9.5367431640625e-06,
+          "Forearm -1 / rim 0 / side rim R": 9.5367431640625e-06,
+          "Forearm -1 / plate 1": 3.814697265625e-05,
+          "Forearm -1 / rim 1 / lower rim": 1.9073486328125e-05,
+          "Forearm -1 / rim 1 / upper rim": 9.5367431640625e-06,
+          "Forearm -1 / rim 1 / side rim L": 9.5367431640625e-06,
+          "Forearm -1 / rim 1 / side rim R": 9.5367431640625e-06,
+          "Forearm -1 / plate 2": 3.814697265625e-05,
+          "Forearm -1 / rim 2 / lower rim": 9.5367431640625e-06,
+          "Forearm -1 / rim 2 / upper rim": 9.5367431640625e-06,
+          "Forearm -1 / rim 2 / side rim L": 9.5367431640625e-06,
+          "Forearm -1 / rim 2 / side rim R": 9.5367431640625e-06,
+          "Glove / forearm cuff 1": 5.960464477539062e-07,
+          "Forearm 1 / plate 0": 4.76837158203125e-06,
+          "Forearm 1 / rim 0 / lower rim": 1.1920928955078125e-06,
+          "Forearm 1 / rim 0 / upper rim": 2.384185791015625e-06,
+          "Forearm 1 / rim 0 / side rim L": 7.450580596923828e-07,
+          "Forearm 1 / rim 0 / side rim R": 2.384185791015625e-06,
+          "Forearm 1 / plate 1": 1.9073486328125e-05,
+          "Forearm 1 / rim 1 / lower rim": 2.384185791015625e-06,
+          "Forearm 1 / rim 1 / upper rim": 1.1920928955078125e-06,
+          "Forearm 1 / rim 1 / side rim L": 5.960464477539062e-07,
+          "Forearm 1 / rim 1 / side rim R": 2.384185791015625e-06,
+          "Forearm 1 / plate 2": 2.86102294921875e-05,
+          "Forearm 1 / rim 2 / lower rim": 1.1920928955078125e-06,
+          "Forearm 1 / rim 2 / upper rim": 1.1920928955078125e-06,
+          "Forearm 1 / rim 2 / side rim L": 7.450580596923828e-07,
+          "Forearm 1 / rim 2 / side rim R": 1.1920928955078125e-06,
+          "Glove / fitted Tri Left hand": 9.5367431640625e-06,
+          "Glove / fitted Tri Left Wrist": 9.5367431640625e-06,
+          "Glove / fitted Tri Right Hand": 2.384185791015625e-06,
+          "Glove / fitted Tri Right Wrist": 5.960464477539062e-07,
+          "Boot / leather shaft -1": 0.0,
+          "Boot / plain leather foot -1": 0.0,
+          "Shin -1 / plate 0": 0.0,
+          "Shin -1 / rim 0 / lower rim": 0.0,
+          "Shin -1 / rim 0 / upper rim": 0.0,
+          "Shin -1 / rim 0 / side rim L": 0.0,
+          "Shin -1 / rim 0 / side rim R": 0.0,
+          "Shin -1 / plate 1": 0.0,
+          "Shin -1 / rim 1 / lower rim": 0.0,
+          "Shin -1 / rim 1 / upper rim": 0.0,
+          "Shin -1 / rim 1 / side rim L": 0.0,
+          "Shin -1 / rim 1 / side rim R": 0.0,
+          "Shin -1 / plate 2": 0.0,
+          "Shin -1 / rim 2 / lower rim": 0.0,
+          "Shin -1 / rim 2 / upper rim": 0.0,
+          "Shin -1 / rim 2 / side rim L": 0.0,
+          "Shin -1 / rim 2 / side rim R": 0.0,
+          "Boot -1 / strap 19": 0.0,
+          "Boot -1 / strap 34": 0.0,
+          "Boot / leather shaft 1": 0.0,
+          "Boot / plain leather foot 1": 0.0,
+          "Shin 1 / plate 0": 0.0,
+          "Shin 1 / rim 0 / lower rim": 0.0,
+          "Shin 1 / rim 0 / upper rim": 0.0,
+          "Shin 1 / rim 0 / side rim L": 0.0,
+          "Shin 1 / rim 0 / side rim R": 0.0,
+          "Shin 1 / plate 1": 0.0,
+          "Shin 1 / rim 1 / lower rim": 0.0,
+          "Shin 1 / rim 1 / upper rim": 0.0,
+          "Shin 1 / rim 1 / side rim L": 0.0,
+          "Shin 1 / rim 1 / side rim R": 0.0,
+          "Shin 1 / plate 2": 0.0,
+          "Shin 1 / rim 2 / lower rim": 0.0,
+          "Shin 1 / rim 2 / upper rim": 0.0,
+          "Shin 1 / rim 2 / side rim L": 0.0,
+          "Shin 1 / rim 2 / side rim R": 0.0,
+          "Boot 1 / strap 19": 0.0,
+          "Boot 1 / strap 34": 0.0,
+          "Helmet / open-faced crown": 0.0,
+          "Helmet / cheek guard -1": 0.0,
+          "Helmet / cheek rim -1": 0.0,
+          "Helmet / original slim horn -1": 0.0,
+          "Helmet / cheek guard 1": 0.0,
+          "Helmet / cheek rim 1": 0.0,
+          "Helmet / original slim horn 1": 0.0,
+          "Helmet / central crest": 0.0,
+          "Hair / temporary swept volume": 0.0
+        },
+        "handDropNative": {
+          "Requiem Fit / Tri Left hand": -1.1388723308414228e-05,
+          "Requiem Fit / Tri Right Hand": 7.255180065612876e-07,
+          "Glove / fitted Tri Left hand": -9.5367431640625e-06,
+          "Glove / fitted Tri Right Hand": 0.0
+        },
+        "footCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.886669039726257,
+            10.72025359630771,
+            2.243757214318961
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886667243003846,
+            10.72025456367992,
+            2.2437567760944366
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.74924690414358,
+            8.156521205048731,
+            2.413164146904213
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.749245121523186,
+            8.156522059364727,
+            2.4131635386880523
+          ]
+        },
+        "restFootCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.886669088363648,
+            10.720254487084224,
+            2.2437566912267357
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886668508529663,
+            10.720254485212266,
+            2.2437567961253224
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.74924690414358,
+            8.156521205048731,
+            2.413164146904213
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.749245121523186,
+            8.156522059364727,
+            2.4131635386880523
+          ]
+        },
+        "boundNative": [
+          [
+            -60.37118911743164,
+            -13.531346321105957,
+            -0.27450595051050186
+          ],
+          [
+            60.37118434906006,
+            16.801446676254272,
+            151.00000381469727
+          ]
+        ]
+      },
+      {
+        "pose": "a",
+        "recipe": {
+          "armsDegreesFromT": 75,
+          "boneRotations": []
+        },
+        "maximumPerMeshChangeNative": {
+          "Requiem Fit / Tri Chest 1": 1.1156845092773438,
+          "Requiem Fit / Tri Groin 1": 9.5367431640625e-06,
+          "Requiem Fit / Tri Left hand": 44.67764854431152,
+          "Requiem Fit / Tri Left Wrist": 33.59617233276367,
+          "Requiem Fit / Tri Left Forearm": 24.43413734436035,
+          "Requiem Fit / Tri Left Upper Arm": 18.607654571533203,
+          "Requiem Fit / Tri Right Hand": 44.677629470825195,
+          "Requiem Fit / Tri Right Wrist": 33.59616279602051,
+          "Requiem Fit / Tri Right Forearm": 24.434127807617188,
+          "Requiem Fit / Tri Right Upper Arm": 18.60764503479004,
+          "Requiem Fit / Tri Neck": 0.14004260301589966,
+          "Requiem Fit / Tri Chest 0": 2.6661300659179688,
+          "Requiem Fit / Tri Groin 0": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Upper Leg": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Knee": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Ankle": 4.76837158203125e-06,
+          "Requiem Fit / Tri Right Foot": 4.76837158203125e-06,
+          "Cuirass / continuous closed front": 0.0,
+          "Cuirass / lower rim": 0.0,
+          "Cuirass / upper rim": 0.0,
+          "Cuirass / side rim L": 0.0,
+          "Cuirass / side rim R": 0.0,
+          "Cuirass / front yoke -1": 0.0,
+          "Cuirass / yoke rim -1": 0.0,
+          "Cuirass / front yoke 1": 0.0,
+          "Cuirass / yoke rim 1": 0.0,
+          "Cuirass / collar": 0.0,
+          "Cuirass / narrow rear underbust strap": 0.0,
+          "Cuirass / lateral strap -1": 0.0,
+          "Cuirass / lateral strap 1": 0.0,
+          "Cuirass / crescent marker": 0.0,
+          "Pauldron -1 / shell 0": 0.0,
+          "Pauldron -1 / rim 0": 0.0,
+          "Pauldron -1 / shell 1": 0.0,
+          "Pauldron -1 / rim 1": 0.0,
+          "Pauldron / shoulder tab -1": 0.0,
+          "Pauldron 1 / shell 0": 0.0,
+          "Pauldron 1 / rim 0": 0.0,
+          "Pauldron 1 / shell 1": 0.0,
+          "Pauldron 1 / rim 1": 0.0,
+          "Pauldron / shoulder tab 1": 0.0,
+          "Skirt / continuous opaque cloth": 0.0,
+          "Belt / leather": 0.0,
+          "Belt / ring buckle": 0.0,
+          "Skirt / apron 0": 0.0,
+          "Skirt / apron 3.141592653589793": 0.0,
+          "Hip -1 / tasset 0": 0.0,
+          "Hip -1 / edge 0 / lower rim": 0.0,
+          "Hip -1 / edge 0 / upper rim": 0.0,
+          "Hip -1 / edge 0 / side rim L": 0.0,
+          "Hip -1 / edge 0 / side rim R": 0.0,
+          "Hip -1 / tasset 1": 0.0,
+          "Hip -1 / edge 1 / lower rim": 0.0,
+          "Hip -1 / edge 1 / upper rim": 0.0,
+          "Hip -1 / edge 1 / side rim L": 0.0,
+          "Hip -1 / edge 1 / side rim R": 0.0,
+          "Hip -1 / tasset 2": 0.0,
+          "Hip -1 / edge 2 / lower rim": 0.0,
+          "Hip -1 / edge 2 / upper rim": 0.0,
+          "Hip -1 / edge 2 / side rim L": 0.0,
+          "Hip -1 / edge 2 / side rim R": 0.0,
+          "Hip 1 / tasset 0": 0.0,
+          "Hip 1 / edge 0 / lower rim": 0.0,
+          "Hip 1 / edge 0 / upper rim": 0.0,
+          "Hip 1 / edge 0 / side rim L": 0.0,
+          "Hip 1 / edge 0 / side rim R": 0.0,
+          "Hip 1 / tasset 1": 0.0,
+          "Hip 1 / edge 1 / lower rim": 0.0,
+          "Hip 1 / edge 1 / upper rim": 0.0,
+          "Hip 1 / edge 1 / side rim L": 0.0,
+          "Hip 1 / edge 1 / side rim R": 0.0,
+          "Hip 1 / tasset 2": 0.0,
+          "Hip 1 / edge 2 / lower rim": 0.0,
+          "Hip 1 / edge 2 / upper rim": 0.0,
+          "Hip 1 / edge 2 / side rim L": 0.0,
+          "Hip 1 / edge 2 / side rim R": 0.0,
+          "Glove / forearm cuff -1": 33.03009510040283,
+          "Forearm -1 / plate 0": 24.13715362548828,
+          "Forearm -1 / rim 0 / lower rim": 18.003978729248047,
+          "Forearm -1 / rim 0 / upper rim": 24.16473388671875,
+          "Forearm -1 / rim 0 / side rim L": 22.913646697998047,
+          "Forearm -1 / rim 0 / side rim R": 22.932310104370117,
+          "Forearm -1 / plate 1": 28.93840789794922,
+          "Forearm -1 / rim 1 / lower rim": 23.106374740600586,
+          "Forearm -1 / rim 1 / upper rim": 28.95111083984375,
+          "Forearm -1 / rim 1 / side rim L": 27.740726470947266,
+          "Forearm -1 / rim 1 / side rim R": 27.810287475585938,
+          "Forearm -1 / plate 2": 33.602423667907715,
+          "Forearm -1 / rim 2 / lower rim": 27.92677879333496,
+          "Forearm -1 / rim 2 / upper rim": 33.619608879089355,
+          "Forearm -1 / rim 2 / side rim L": 31.497111320495605,
+          "Forearm -1 / rim 2 / side rim R": 31.57884120941162,
+          "Glove / forearm cuff 1": 33.030080795288086,
+          "Forearm 1 / plate 0": 24.13715362548828,
+          "Forearm 1 / rim 0 / lower rim": 18.003950119018555,
+          "Forearm 1 / rim 0 / upper rim": 24.164705276489258,
+          "Forearm 1 / rim 0 / side rim L": 22.913618087768555,
+          "Forearm 1 / rim 0 / side rim R": 22.93227195739746,
+          "Forearm 1 / plate 1": 28.938417434692383,
+          "Forearm 1 / rim 1 / lower rim": 23.10633659362793,
+          "Forearm 1 / rim 1 / upper rim": 28.951072692871094,
+          "Forearm 1 / rim 1 / side rim L": 27.74068832397461,
+          "Forearm 1 / rim 1 / side rim R": 27.81024932861328,
+          "Forearm 1 / plate 2": 33.60241413116455,
+          "Forearm 1 / rim 2 / lower rim": 27.926740646362305,
+          "Forearm 1 / rim 2 / upper rim": 33.61956596374512,
+          "Forearm 1 / rim 2 / side rim L": 31.49707317352295,
+          "Forearm 1 / rim 2 / side rim R": 31.578798294067383,
+          "Glove / fitted Tri Left hand": 44.84230995178223,
+          "Glove / fitted Tri Left Wrist": 33.720083236694336,
+          "Glove / fitted Tri Right Hand": 44.84230041503906,
+          "Glove / fitted Tri Right Wrist": 33.72001647949219,
+          "Boot / leather shaft -1": 0.0,
+          "Boot / plain leather foot -1": 0.0,
+          "Shin -1 / plate 0": 0.0,
+          "Shin -1 / rim 0 / lower rim": 0.0,
+          "Shin -1 / rim 0 / upper rim": 0.0,
+          "Shin -1 / rim 0 / side rim L": 0.0,
+          "Shin -1 / rim 0 / side rim R": 0.0,
+          "Shin -1 / plate 1": 0.0,
+          "Shin -1 / rim 1 / lower rim": 0.0,
+          "Shin -1 / rim 1 / upper rim": 0.0,
+          "Shin -1 / rim 1 / side rim L": 0.0,
+          "Shin -1 / rim 1 / side rim R": 0.0,
+          "Shin -1 / plate 2": 0.0,
+          "Shin -1 / rim 2 / lower rim": 0.0,
+          "Shin -1 / rim 2 / upper rim": 0.0,
+          "Shin -1 / rim 2 / side rim L": 0.0,
+          "Shin -1 / rim 2 / side rim R": 0.0,
+          "Boot -1 / strap 19": 0.0,
+          "Boot -1 / strap 34": 0.0,
+          "Boot / leather shaft 1": 0.0,
+          "Boot / plain leather foot 1": 0.0,
+          "Shin 1 / plate 0": 0.0,
+          "Shin 1 / rim 0 / lower rim": 0.0,
+          "Shin 1 / rim 0 / upper rim": 0.0,
+          "Shin 1 / rim 0 / side rim L": 0.0,
+          "Shin 1 / rim 0 / side rim R": 0.0,
+          "Shin 1 / plate 1": 0.0,
+          "Shin 1 / rim 1 / lower rim": 0.0,
+          "Shin 1 / rim 1 / upper rim": 0.0,
+          "Shin 1 / rim 1 / side rim L": 0.0,
+          "Shin 1 / rim 1 / side rim R": 0.0,
+          "Shin 1 / plate 2": 0.0,
+          "Shin 1 / rim 2 / lower rim": 0.0,
+          "Shin 1 / rim 2 / upper rim": 0.0,
+          "Shin 1 / rim 2 / side rim L": 0.0,
+          "Shin 1 / rim 2 / side rim R": 0.0,
+          "Boot 1 / strap 19": 0.0,
+          "Boot 1 / strap 34": 0.0,
+          "Helmet / open-faced crown": 0.0,
+          "Helmet / cheek guard -1": 0.0,
+          "Helmet / cheek rim -1": 0.0,
+          "Helmet / original slim horn -1": 0.0,
+          "Helmet / cheek guard 1": 0.0,
+          "Helmet / cheek rim 1": 0.0,
+          "Helmet / original slim horn 1": 0.0,
+          "Helmet / central crest": 0.0,
+          "Hair / temporary swept volume": 0.0
+        },
+        "handDropNative": {
+          "Requiem Fit / Tri Left hand": 39.19142816159818,
+          "Requiem Fit / Tri Right Hand": 39.19142135509381,
+          "Glove / fitted Tri Left hand": 39.21674814787474,
+          "Glove / fitted Tri Right Hand": 39.21674065403752
+        },
+        "footCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.886669039726257,
+            10.72025359630771,
+            2.243757214318961
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886667243003846,
+            10.72025456367992,
+            2.2437567760944366
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.74924690414358,
+            8.156521205048731,
+            2.413164146904213
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.749245121523186,
+            8.156522059364727,
+            2.4131635386880523
+          ]
+        },
+        "restFootCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.886669088363648,
+            10.720254487084224,
+            2.2437566912267357
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886668508529663,
+            10.720254485212266,
+            2.2437567961253224
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.74924690414358,
+            8.156521205048731,
+            2.413164146904213
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.749245121523186,
+            8.156522059364727,
+            2.4131635386880523
+          ]
+        },
+        "boundNative": [
+          [
+            -22.11923122406006,
+            -13.531346321105957,
+            -0.27450595051050186
+          ],
+          [
+            22.119240760803223,
+            16.801446676254272,
+            151.00000381469727
+          ]
+        ]
+      },
+      {
+        "pose": "cast",
+        "recipe": {
+          "armsDegreesFromT": 60,
+          "boneRotations": [
+            {
+              "bone": "Bip01 L Forearm",
+              "axisMode": "NATIVE_ELBOW",
+              "resolvedWorldAxis": [
+                0.8910725116729736,
+                -0.00022466486552730203,
+                -0.4538607895374298
+              ],
+              "degrees": 65
+            },
+            {
+              "bone": "Bip01 R Forearm",
+              "axisMode": "NATIVE_ELBOW",
+              "resolvedWorldAxis": [
+                0.891072690486908,
+                0.00022491304844152182,
+                0.4538606107234955
+              ],
+              "degrees": 65
+            }
+          ]
+        },
+        "maximumPerMeshChangeNative": {
+          "Requiem Fit / Tri Chest 1": 0.8690261840820312,
+          "Requiem Fit / Tri Groin 1": 9.5367431640625e-06,
+          "Requiem Fit / Tri Left hand": 35.902347564697266,
+          "Requiem Fit / Tri Left Wrist": 24.58970069885254,
+          "Requiem Fit / Tri Left Forearm": 19.290990829467773,
+          "Requiem Fit / Tri Left Upper Arm": 16.54205322265625,
+          "Requiem Fit / Tri Right Hand": 35.90228080749512,
+          "Requiem Fit / Tri Right Wrist": 24.589664936065674,
+          "Requiem Fit / Tri Right Forearm": 19.291057586669922,
+          "Requiem Fit / Tri Right Upper Arm": 16.542062759399414,
+          "Requiem Fit / Tri Neck": 0.10596126317977905,
+          "Requiem Fit / Tri Chest 0": 1.9662284851074219,
+          "Requiem Fit / Tri Groin 0": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Upper Leg": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Knee": 9.5367431640625e-06,
+          "Requiem Fit / Tri Right Ankle": 4.76837158203125e-06,
+          "Requiem Fit / Tri Right Foot": 4.76837158203125e-06,
+          "Cuirass / continuous closed front": 0.0,
+          "Cuirass / lower rim": 0.0,
+          "Cuirass / upper rim": 0.0,
+          "Cuirass / side rim L": 0.0,
+          "Cuirass / side rim R": 0.0,
+          "Cuirass / front yoke -1": 0.0,
+          "Cuirass / yoke rim -1": 0.0,
+          "Cuirass / front yoke 1": 0.0,
+          "Cuirass / yoke rim 1": 0.0,
+          "Cuirass / collar": 0.0,
+          "Cuirass / narrow rear underbust strap": 0.0,
+          "Cuirass / lateral strap -1": 0.0,
+          "Cuirass / lateral strap 1": 0.0,
+          "Cuirass / crescent marker": 0.0,
+          "Pauldron -1 / shell 0": 0.0,
+          "Pauldron -1 / rim 0": 0.0,
+          "Pauldron -1 / shell 1": 0.0,
+          "Pauldron -1 / rim 1": 0.0,
+          "Pauldron / shoulder tab -1": 0.0,
+          "Pauldron 1 / shell 0": 0.0,
+          "Pauldron 1 / rim 0": 0.0,
+          "Pauldron 1 / shell 1": 0.0,
+          "Pauldron 1 / rim 1": 0.0,
+          "Pauldron / shoulder tab 1": 0.0,
+          "Skirt / continuous opaque cloth": 0.0,
+          "Belt / leather": 0.0,
+          "Belt / ring buckle": 0.0,
+          "Skirt / apron 0": 0.0,
+          "Skirt / apron 3.141592653589793": 0.0,
+          "Hip -1 / tasset 0": 0.0,
+          "Hip -1 / edge 0 / lower rim": 0.0,
+          "Hip -1 / edge 0 / upper rim": 0.0,
+          "Hip -1 / edge 0 / side rim L": 0.0,
+          "Hip -1 / edge 0 / side rim R": 0.0,
+          "Hip -1 / tasset 1": 0.0,
+          "Hip -1 / edge 1 / lower rim": 0.0,
+          "Hip -1 / edge 1 / upper rim": 0.0,
+          "Hip -1 / edge 1 / side rim L": 0.0,
+          "Hip -1 / edge 1 / side rim R": 0.0,
+          "Hip -1 / tasset 2": 0.0,
+          "Hip -1 / edge 2 / lower rim": 0.0,
+          "Hip -1 / edge 2 / upper rim": 0.0,
+          "Hip -1 / edge 2 / side rim L": 0.0,
+          "Hip -1 / edge 2 / side rim R": 0.0,
+          "Hip 1 / tasset 0": 0.0,
+          "Hip 1 / edge 0 / lower rim": 0.0,
+          "Hip 1 / edge 0 / upper rim": 0.0,
+          "Hip 1 / edge 0 / side rim L": 0.0,
+          "Hip 1 / edge 0 / side rim R": 0.0,
+          "Hip 1 / tasset 1": 0.0,
+          "Hip 1 / edge 1 / lower rim": 0.0,
+          "Hip 1 / edge 1 / upper rim": 0.0,
+          "Hip 1 / edge 1 / side rim L": 0.0,
+          "Hip 1 / edge 1 / side rim R": 0.0,
+          "Hip 1 / tasset 2": 0.0,
+          "Hip 1 / edge 2 / lower rim": 0.0,
+          "Hip 1 / edge 2 / upper rim": 0.0,
+          "Hip 1 / edge 2 / side rim L": 0.0,
+          "Hip 1 / edge 2 / side rim R": 0.0,
+          "Glove / forearm cuff -1": 24.59817886352539,
+          "Forearm -1 / plate 0": 19.863080978393555,
+          "Forearm -1 / rim 0 / lower rim": 17.26405143737793,
+          "Forearm -1 / rim 0 / upper rim": 19.845924377441406,
+          "Forearm -1 / rim 0 / side rim L": 19.44525718688965,
+          "Forearm -1 / rim 0 / side rim R": 17.350186109542847,
+          "Forearm -1 / plate 1": 21.50075912475586,
+          "Forearm -1 / rim 1 / lower rim": 19.294795989990234,
+          "Forearm -1 / rim 1 / upper rim": 21.44150733947754,
+          "Forearm -1 / rim 1 / side rim L": 20.94691276550293,
+          "Forearm -1 / rim 1 / side rim R": 21.373250484466553,
+          "Forearm -1 / plate 2": 24.50812578201294,
+          "Forearm -1 / rim 2 / lower rim": 21.226511001586914,
+          "Forearm -1 / rim 2 / upper rim": 24.586193561553955,
+          "Forearm -1 / rim 2 / side rim L": 22.57634162902832,
+          "Forearm -1 / rim 2 / side rim R": 24.568004608154297,
+          "Glove / forearm cuff 1": 24.5981502532959,
+          "Forearm 1 / plate 0": 19.86313819885254,
+          "Forearm 1 / rim 0 / lower rim": 17.26409912109375,
+          "Forearm 1 / rim 0 / upper rim": 19.845972061157227,
+          "Forearm 1 / rim 0 / side rim L": 19.445314407348633,
+          "Forearm 1 / rim 0 / side rim R": 17.350152730941772,
+          "Forearm 1 / plate 1": 21.500816345214844,
+          "Forearm 1 / rim 1 / lower rim": 19.294843673706055,
+          "Forearm 1 / rim 1 / upper rim": 21.44155502319336,
+          "Forearm 1 / rim 1 / side rim L": 20.94696044921875,
+          "Forearm 1 / rim 1 / side rim R": 21.37321710586548,
+          "Forearm 1 / plate 2": 24.508605003356934,
+          "Forearm 1 / rim 2 / lower rim": 21.226558685302734,
+          "Forearm 1 / rim 2 / upper rim": 24.58616018295288,
+          "Forearm 1 / rim 2 / side rim L": 22.576313018798828,
+          "Forearm 1 / rim 2 / side rim R": 24.56796884536743,
+          "Glove / fitted Tri Left hand": 36.08304023742676,
+          "Glove / fitted Tri Left Wrist": 24.719038009643555,
+          "Glove / fitted Tri Right Hand": 36.08298301696777,
+          "Glove / fitted Tri Right Wrist": 24.718947410583496,
+          "Boot / leather shaft -1": 0.0,
+          "Boot / plain leather foot -1": 0.0,
+          "Shin -1 / plate 0": 0.0,
+          "Shin -1 / rim 0 / lower rim": 0.0,
+          "Shin -1 / rim 0 / upper rim": 0.0,
+          "Shin -1 / rim 0 / side rim L": 0.0,
+          "Shin -1 / rim 0 / side rim R": 0.0,
+          "Shin -1 / plate 1": 0.0,
+          "Shin -1 / rim 1 / lower rim": 0.0,
+          "Shin -1 / rim 1 / upper rim": 0.0,
+          "Shin -1 / rim 1 / side rim L": 0.0,
+          "Shin -1 / rim 1 / side rim R": 0.0,
+          "Shin -1 / plate 2": 0.0,
+          "Shin -1 / rim 2 / lower rim": 0.0,
+          "Shin -1 / rim 2 / upper rim": 0.0,
+          "Shin -1 / rim 2 / side rim L": 0.0,
+          "Shin -1 / rim 2 / side rim R": 0.0,
+          "Boot -1 / strap 19": 0.0,
+          "Boot -1 / strap 34": 0.0,
+          "Boot / leather shaft 1": 0.0,
+          "Boot / plain leather foot 1": 0.0,
+          "Shin 1 / plate 0": 0.0,
+          "Shin 1 / rim 0 / lower rim": 0.0,
+          "Shin 1 / rim 0 / upper rim": 0.0,
+          "Shin 1 / rim 0 / side rim L": 0.0,
+          "Shin 1 / rim 0 / side rim R": 0.0,
+          "Shin 1 / plate 1": 0.0,
+          "Shin 1 / rim 1 / lower rim": 0.0,
+          "Shin 1 / rim 1 / upper rim": 0.0,
+          "Shin 1 / rim 1 / side rim L": 0.0,
+          "Shin 1 / rim 1 / side rim R": 0.0,
+          "Shin 1 / plate 2": 0.0,
+          "Shin 1 / rim 2 / lower rim": 0.0,
+          "Shin 1 / rim 2 / upper rim": 0.0,
+          "Shin 1 / rim 2 / side rim L": 0.0,
+          "Shin 1 / rim 2 / side rim R": 0.0,
+          "Boot 1 / strap 19": 0.0,
+          "Boot 1 / strap 34": 0.0,
+          "Helmet / open-faced crown": 0.0,
+          "Helmet / cheek guard -1": 0.0,
+          "Helmet / cheek rim -1": 0.0,
+          "Helmet / original slim horn -1": 0.0,
+          "Helmet / cheek guard 1": 0.0,
+          "Helmet / cheek rim 1": 0.0,
+          "Helmet / original slim horn 1": 0.0,
+          "Helmet / central crest": 0.0,
+          "Hair / temporary swept volume": 0.0
+        },
+        "handDropNative": {
+          "Requiem Fit / Tri Left hand": 21.62633833823142,
+          "Requiem Fit / Tri Right Hand": 21.62641006905038,
+          "Glove / fitted Tri Left hand": 21.634593091092185,
+          "Glove / fitted Tri Right Hand": 21.63466355225465
+        },
+        "footCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.886669039726257,
+            10.72025359630771,
+            2.243757214318961
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886667243003846,
+            10.72025456367992,
+            2.2437567760944366
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.74924690414358,
+            8.156521205048731,
+            2.413164146904213
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.749245121523186,
+            8.156522059364727,
+            2.4131635386880523
+          ]
+        },
+        "restFootCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.886669088363648,
+            10.720254487084224,
+            2.2437566912267357
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886668508529663,
+            10.720254485212266,
+            2.2437567961253224
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.74924690414358,
+            8.156521205048731,
+            2.413164146904213
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.749245121523186,
+            8.156522059364727,
+            2.4131635386880523
+          ]
+        },
+        "boundNative": [
+          [
+            -26.170949935913086,
+            -13.531346321105957,
+            -0.27450595051050186
+          ],
+          [
+            26.170978546142578,
+            28.898427486419678,
+            151.00000381469727
+          ]
+        ]
+      },
+      {
+        "pose": "stride",
+        "recipe": {
+          "armsDegreesFromT": 80,
+          "boneRotations": [
+            {
+              "bone": "Bip01 L Thigh",
+              "axisMode": "X",
+              "resolvedWorldAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "degrees": 25
+            },
+            {
+              "bone": "Bip01 R Thigh",
+              "axisMode": "X",
+              "resolvedWorldAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "degrees": -20
+            },
+            {
+              "bone": "Bip01 L Calf",
+              "axisMode": "X",
+              "resolvedWorldAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "degrees": -10
+            },
+            {
+              "bone": "Bip01 R Calf",
+              "axisMode": "X",
+              "resolvedWorldAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "degrees": -25
+            }
+          ]
+        },
+        "maximumPerMeshChangeNative": {
+          "Requiem Fit / Tri Chest 1": 1.1938858032226562,
+          "Requiem Fit / Tri Groin 1": 0.7271194458007812,
+          "Requiem Fit / Tri Left hand": 45.34174919128418,
+          "Requiem Fit / Tri Left Wrist": 34.22474384307861,
+          "Requiem Fit / Tri Left Forearm": 24.942712783813477,
+          "Requiem Fit / Tri Left Upper Arm": 19.44687843322754,
+          "Requiem Fit / Tri Right Hand": 45.3417444229126,
+          "Requiem Fit / Tri Right Wrist": 34.22474384307861,
+          "Requiem Fit / Tri Right Forearm": 24.942703247070312,
+          "Requiem Fit / Tri Right Upper Arm": 19.446887969970703,
+          "Requiem Fit / Tri Neck": 0.15119969844818115,
+          "Requiem Fit / Tri Chest 0": 2.9004669189453125,
+          "Requiem Fit / Tri Groin 0": 1.3756513595581055,
+          "Requiem Fit / Tri Right Upper Leg": 11.192416064441204,
+          "Requiem Fit / Tri Right Knee": 22.987208366394043,
+          "Requiem Fit / Tri Right Ankle": 38.02356839179993,
+          "Requiem Fit / Tri Right Foot": 45.785261392593384,
+          "Cuirass / continuous closed front": 0.0,
+          "Cuirass / lower rim": 0.0,
+          "Cuirass / upper rim": 0.0,
+          "Cuirass / side rim L": 0.0,
+          "Cuirass / side rim R": 0.0,
+          "Cuirass / front yoke -1": 0.0,
+          "Cuirass / yoke rim -1": 0.0,
+          "Cuirass / front yoke 1": 0.0,
+          "Cuirass / yoke rim 1": 0.0,
+          "Cuirass / collar": 0.0,
+          "Cuirass / narrow rear underbust strap": 0.0,
+          "Cuirass / lateral strap -1": 0.0,
+          "Cuirass / lateral strap 1": 0.0,
+          "Cuirass / crescent marker": 0.0,
+          "Pauldron -1 / shell 0": 0.0,
+          "Pauldron -1 / rim 0": 0.0,
+          "Pauldron -1 / shell 1": 0.0,
+          "Pauldron -1 / rim 1": 0.0,
+          "Pauldron / shoulder tab -1": 0.0,
+          "Pauldron 1 / shell 0": 0.0,
+          "Pauldron 1 / rim 0": 0.0,
+          "Pauldron 1 / shell 1": 0.0,
+          "Pauldron 1 / rim 1": 0.0,
+          "Pauldron / shoulder tab 1": 0.0,
+          "Skirt / continuous opaque cloth": 6.014614105224609,
+          "Belt / leather": 0.0,
+          "Belt / ring buckle": 0.0,
+          "Skirt / apron 0": 6.127233505249023,
+          "Skirt / apron 3.141592653589793": 3.6595582962036133,
+          "Hip -1 / tasset 0": 0.0,
+          "Hip -1 / edge 0 / lower rim": 0.0,
+          "Hip -1 / edge 0 / upper rim": 0.0,
+          "Hip -1 / edge 0 / side rim L": 0.0,
+          "Hip -1 / edge 0 / side rim R": 0.0,
+          "Hip -1 / tasset 1": 0.0,
+          "Hip -1 / edge 1 / lower rim": 0.0,
+          "Hip -1 / edge 1 / upper rim": 0.0,
+          "Hip -1 / edge 1 / side rim L": 0.0,
+          "Hip -1 / edge 1 / side rim R": 0.0,
+          "Hip -1 / tasset 2": 0.0,
+          "Hip -1 / edge 2 / lower rim": 0.0,
+          "Hip -1 / edge 2 / upper rim": 0.0,
+          "Hip -1 / edge 2 / side rim L": 0.0,
+          "Hip -1 / edge 2 / side rim R": 0.0,
+          "Hip 1 / tasset 0": 0.0,
+          "Hip 1 / edge 0 / lower rim": 0.0,
+          "Hip 1 / edge 0 / upper rim": 0.0,
+          "Hip 1 / edge 0 / side rim L": 0.0,
+          "Hip 1 / edge 0 / side rim R": 0.0,
+          "Hip 1 / tasset 1": 0.0,
+          "Hip 1 / edge 1 / lower rim": 0.0,
+          "Hip 1 / edge 1 / upper rim": 0.0,
+          "Hip 1 / edge 1 / side rim L": 0.0,
+          "Hip 1 / edge 1 / side rim R": 0.0,
+          "Hip 1 / tasset 2": 0.0,
+          "Hip 1 / edge 2 / lower rim": 0.0,
+          "Hip 1 / edge 2 / upper rim": 0.0,
+          "Hip 1 / edge 2 / side rim L": 0.0,
+          "Hip 1 / edge 2 / side rim R": 0.0,
+          "Glove / forearm cuff -1": 33.66499423980713,
+          "Forearm -1 / plate 0": 24.70231056213379,
+          "Forearm -1 / rim 0 / lower rim": 18.437986373901367,
+          "Forearm -1 / rim 0 / upper rim": 24.72330093383789,
+          "Forearm -1 / rim 0 / side rim L": 23.236255645751953,
+          "Forearm -1 / rim 0 / side rim R": 23.257217407226562,
+          "Forearm -1 / plate 1": 29.572372436523438,
+          "Forearm -1 / rim 1 / lower rim": 23.659696578979492,
+          "Forearm -1 / rim 1 / upper rim": 29.577951431274414,
+          "Forearm -1 / rim 1 / side rim L": 28.13918113708496,
+          "Forearm -1 / rim 1 / side rim R": 28.216819763183594,
+          "Forearm -1 / plate 2": 34.30408954620361,
+          "Forearm -1 / rim 2 / lower rim": 28.542461395263672,
+          "Forearm -1 / rim 2 / upper rim": 34.315733909606934,
+          "Forearm -1 / rim 2 / side rim L": 31.955528259277344,
+          "Forearm -1 / rim 2 / side rim R": 32.046566009521484,
+          "Glove / forearm cuff 1": 33.66499423980713,
+          "Forearm 1 / plate 0": 24.702320098876953,
+          "Forearm 1 / rim 0 / lower rim": 18.437976837158203,
+          "Forearm 1 / rim 0 / upper rim": 24.723281860351562,
+          "Forearm 1 / rim 0 / side rim L": 23.236236572265625,
+          "Forearm 1 / rim 0 / side rim R": 23.2572078704834,
+          "Forearm 1 / plate 1": 29.572372436523438,
+          "Forearm 1 / rim 1 / lower rim": 23.659677505493164,
+          "Forearm 1 / rim 1 / upper rim": 29.57794189453125,
+          "Forearm 1 / rim 1 / side rim L": 28.139162063598633,
+          "Forearm 1 / rim 1 / side rim R": 28.216819763183594,
+          "Forearm 1 / plate 2": 34.304094314575195,
+          "Forearm 1 / rim 2 / lower rim": 28.542442321777344,
+          "Forearm 1 / rim 2 / upper rim": 34.31571960449219,
+          "Forearm 1 / rim 2 / side rim L": 31.955513954162598,
+          "Forearm 1 / rim 2 / side rim R": 32.046546936035156,
+          "Glove / fitted Tri Left hand": 45.51077365875244,
+          "Glove / fitted Tri Left Wrist": 34.361629486083984,
+          "Glove / fitted Tri Right Hand": 45.510783195495605,
+          "Glove / fitted Tri Right Wrist": 34.36156749725342,
+          "Boot / leather shaft -1": 22.69009280949831,
+          "Boot / plain leather foot -1": 24.957905039191246,
+          "Shin -1 / plate 0": 21.834350675344467,
+          "Shin -1 / rim 0 / lower rim": 21.86129279434681,
+          "Shin -1 / rim 0 / upper rim": 19.62175190448761,
+          "Shin -1 / rim 0 / side rim L": 21.837127059698105,
+          "Shin -1 / rim 0 / side rim R": 21.835492104291916,
+          "Shin -1 / plate 1": 19.74613681435585,
+          "Shin -1 / rim 1 / lower rim": 19.772809594869614,
+          "Shin -1 / rim 1 / upper rim": 17.528481483459473,
+          "Shin -1 / rim 1 / side rim L": 19.748761355876923,
+          "Shin -1 / rim 1 / side rim R": 19.746680557727814,
+          "Shin -1 / plate 2": 17.656084150075912,
+          "Shin -1 / rim 2 / lower rim": 17.68368422985077,
+          "Shin -1 / rim 2 / upper rim": 15.440605878829956,
+          "Shin -1 / rim 2 / side rim L": 17.659384459257126,
+          "Shin -1 / rim 2 / side rim R": 17.657140344381332,
+          "Boot -1 / strap 19": 20.2370947599411,
+          "Boot -1 / strap 34": 16.412037014961243,
+          "Boot / leather shaft 1": 36.56518340110779,
+          "Boot / plain leather foot 1": 45.90964436531067,
+          "Shin 1 / plate 0": 34.462788701057434,
+          "Shin 1 / rim 0 / lower rim": 34.50296342372894,
+          "Shin 1 / rim 0 / upper rim": 28.9415180683136,
+          "Shin 1 / rim 0 / side rim L": 33.10150437057018,
+          "Shin 1 / rim 0 / side rim R": 33.06723929941654,
+          "Shin 1 / plate 1": 28.926181197166443,
+          "Shin 1 / rim 1 / lower rim": 28.959259390830994,
+          "Shin 1 / rim 1 / upper rim": 23.491926789283752,
+          "Shin 1 / rim 1 / side rim L": 27.60085627436638,
+          "Shin 1 / rim 1 / side rim R": 27.56482407450676,
+          "Shin 1 / plate 2": 23.481608629226685,
+          "Shin 1 / rim 2 / lower rim": 23.510117530822754,
+          "Shin 1 / rim 2 / upper rim": 18.028284907341003,
+          "Shin 1 / rim 2 / side rim L": 22.103139013051987,
+          "Shin 1 / rim 2 / side rim R": 22.06690177321434,
+          "Boot 1 / strap 19": 29.834401607513428,
+          "Boot 1 / strap 34": 19.584293365478516,
+          "Helmet / open-faced crown": 0.0,
+          "Helmet / cheek guard -1": 0.0,
+          "Helmet / cheek rim -1": 0.0,
+          "Helmet / original slim horn -1": 0.0,
+          "Helmet / cheek guard 1": 0.0,
+          "Helmet / cheek rim 1": 0.0,
+          "Helmet / original slim horn 1": 0.0,
+          "Helmet / central crest": 0.0,
+          "Hair / temporary swept volume": 0.0
+        },
+        "handDropNative": {
+          "Requiem Fit / Tri Left hand": 39.77863958051374,
+          "Requiem Fit / Tri Right Hand": 39.778644983713576,
+          "Glove / fitted Tri Left hand": 39.805002350945614,
+          "Glove / fitted Tri Right Hand": 39.80500721000695
+        },
+        "footCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.88660060787201,
+            34.773482723236086,
+            9.326674431324005
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886774050712585,
+            -32.15360502624512,
+            9.914243119239806
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.749178916215897,
+            32.25326160589854,
+            8.826767035104611
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.74935132265091,
+            -33.84665016774778,
+            11.84686322455053
+          ]
+        },
+        "restFootCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.886669088363648,
+            10.720254487084224,
+            2.2437566912267357
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886668508529663,
+            10.720254485212266,
+            2.2437567961253224
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.74924690414358,
+            8.156521205048731,
+            2.413164146904213
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.749245121523186,
+            8.156522059364727,
+            2.4131635386880523
+          ]
+        },
+        "boundNative": [
+          [
+            -20.174062252044678,
+            -41.71163082122803,
+            4.497460126876831
+          ],
+          [
+            20.174062252044678,
+            40.9832239151001,
+            151.00000381469727
+          ]
+        ]
+      },
+      {
+        "pose": "sit",
+        "recipe": {
+          "armsDegreesFromT": 75,
+          "boneRotations": [
+            {
+              "bone": "Bip01 L Thigh",
+              "axisMode": "X",
+              "resolvedWorldAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "degrees": 80
+            },
+            {
+              "bone": "Bip01 R Thigh",
+              "axisMode": "X",
+              "resolvedWorldAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "degrees": 80
+            },
+            {
+              "bone": "Bip01 L Calf",
+              "axisMode": "X",
+              "resolvedWorldAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "degrees": -85
+            },
+            {
+              "bone": "Bip01 R Calf",
+              "axisMode": "X",
+              "resolvedWorldAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "degrees": -85
+            },
+            {
+              "bone": "Bip01 L Forearm",
+              "axisMode": "NATIVE_ELBOW",
+              "resolvedWorldAxis": [
+                0.9781777262687683,
+                -0.00022471336706075817,
+                -0.207769513130188
+              ],
+              "degrees": 65
+            },
+            {
+              "bone": "Bip01 R Forearm",
+              "axisMode": "NATIVE_ELBOW",
+              "resolvedWorldAxis": [
+                0.9781778454780579,
+                0.00022493542928714305,
+                0.20776920020580292
+              ],
+              "degrees": 65
+            }
+          ]
+        },
+        "maximumPerMeshChangeNative": {
+          "Requiem Fit / Tri Chest 1": 1.1156845092773438,
+          "Requiem Fit / Tri Groin 1": 2.921128273010254,
+          "Requiem Fit / Tri Left hand": 43.09774875640869,
+          "Requiem Fit / Tri Left Wrist": 30.725502967834473,
+          "Requiem Fit / Tri Left Forearm": 22.985832691192627,
+          "Requiem Fit / Tri Left Upper Arm": 18.495121002197266,
+          "Requiem Fit / Tri Right Hand": 43.09770584106445,
+          "Requiem Fit / Tri Right Wrist": 30.72547435760498,
+          "Requiem Fit / Tri Right Forearm": 22.985823154449463,
+          "Requiem Fit / Tri Right Upper Arm": 18.495140075683594,
+          "Requiem Fit / Tri Neck": 0.14004260301589966,
+          "Requiem Fit / Tri Chest 0": 2.6661300659179688,
+          "Requiem Fit / Tri Groin 0": 4.716800153255463,
+          "Requiem Fit / Tri Right Upper Leg": 27.40194797515869,
+          "Requiem Fit / Tri Right Knee": 32.178581692278385,
+          "Requiem Fit / Tri Right Ankle": 30.375015288591385,
+          "Requiem Fit / Tri Right Foot": 28.409034609794617,
+          "Cuirass / continuous closed front": 0.0,
+          "Cuirass / lower rim": 0.0,
+          "Cuirass / upper rim": 0.0,
+          "Cuirass / side rim L": 0.0,
+          "Cuirass / side rim R": 0.0,
+          "Cuirass / front yoke -1": 0.0,
+          "Cuirass / yoke rim -1": 0.0,
+          "Cuirass / front yoke 1": 0.0,
+          "Cuirass / yoke rim 1": 0.0,
+          "Cuirass / collar": 0.0,
+          "Cuirass / narrow rear underbust strap": 0.0,
+          "Cuirass / lateral strap -1": 0.0,
+          "Cuirass / lateral strap 1": 0.0,
+          "Cuirass / crescent marker": 0.0,
+          "Pauldron -1 / shell 0": 0.0,
+          "Pauldron -1 / rim 0": 0.0,
+          "Pauldron -1 / shell 1": 0.0,
+          "Pauldron -1 / rim 1": 0.0,
+          "Pauldron / shoulder tab -1": 0.0,
+          "Pauldron 1 / shell 0": 0.0,
+          "Pauldron 1 / rim 0": 0.0,
+          "Pauldron 1 / shell 1": 0.0,
+          "Pauldron 1 / rim 1": 0.0,
+          "Pauldron / shoulder tab 1": 0.0,
+          "Skirt / continuous opaque cloth": 22.74547576904297,
+          "Belt / leather": 0.0,
+          "Belt / ring buckle": 0.0,
+          "Skirt / apron 0": 23.771133422851562,
+          "Skirt / apron 3.141592653589793": 14.306552410125732,
+          "Hip -1 / tasset 0": 0.0,
+          "Hip -1 / edge 0 / lower rim": 0.0,
+          "Hip -1 / edge 0 / upper rim": 0.0,
+          "Hip -1 / edge 0 / side rim L": 0.0,
+          "Hip -1 / edge 0 / side rim R": 0.0,
+          "Hip -1 / tasset 1": 0.0,
+          "Hip -1 / edge 1 / lower rim": 0.0,
+          "Hip -1 / edge 1 / upper rim": 0.0,
+          "Hip -1 / edge 1 / side rim L": 0.0,
+          "Hip -1 / edge 1 / side rim R": 0.0,
+          "Hip -1 / tasset 2": 0.0,
+          "Hip -1 / edge 2 / lower rim": 0.0,
+          "Hip -1 / edge 2 / upper rim": 0.0,
+          "Hip -1 / edge 2 / side rim L": 0.0,
+          "Hip -1 / edge 2 / side rim R": 0.0,
+          "Hip 1 / tasset 0": 0.0,
+          "Hip 1 / edge 0 / lower rim": 0.0,
+          "Hip 1 / edge 0 / upper rim": 0.0,
+          "Hip 1 / edge 0 / side rim L": 0.0,
+          "Hip 1 / edge 0 / side rim R": 0.0,
+          "Hip 1 / tasset 1": 0.0,
+          "Hip 1 / edge 1 / lower rim": 0.0,
+          "Hip 1 / edge 1 / upper rim": 0.0,
+          "Hip 1 / edge 1 / side rim L": 0.0,
+          "Hip 1 / edge 1 / side rim R": 0.0,
+          "Hip 1 / tasset 2": 0.0,
+          "Hip 1 / edge 2 / lower rim": 0.0,
+          "Hip 1 / edge 2 / upper rim": 0.0,
+          "Hip 1 / edge 2 / side rim L": 0.0,
+          "Hip 1 / edge 2 / side rim R": 0.0,
+          "Glove / forearm cuff -1": 30.643234252929688,
+          "Forearm -1 / plate 0": 22.1427059173584,
+          "Forearm -1 / rim 0 / lower rim": 19.222135543823242,
+          "Forearm -1 / rim 0 / upper rim": 22.124958038330078,
+          "Forearm -1 / rim 0 / side rim L": 21.382417678833008,
+          "Forearm -1 / rim 0 / side rim R": 21.871336698532104,
+          "Forearm -1 / plate 1": 26.3875412940979,
+          "Forearm -1 / rim 1 / lower rim": 21.57639503479004,
+          "Forearm -1 / rim 1 / upper rim": 26.46470069885254,
+          "Forearm -1 / rim 1 / side rim L": 25.56285262107849,
+          "Forearm -1 / rim 1 / side rim R": 26.48736834526062,
+          "Forearm -1 / plate 2": 30.02509832382202,
+          "Forearm -1 / rim 2 / lower rim": 25.441884994506836,
+          "Forearm -1 / rim 2 / upper rim": 30.131912231445312,
+          "Forearm -1 / rim 2 / side rim L": 29.271488189697266,
+          "Forearm -1 / rim 2 / side rim R": 30.119688510894775,
+          "Glove / forearm cuff 1": 30.643234252929688,
+          "Forearm 1 / plate 0": 22.142744064331055,
+          "Forearm 1 / rim 0 / lower rim": 19.2221736907959,
+          "Forearm 1 / rim 0 / upper rim": 22.124996185302734,
+          "Forearm 1 / rim 0 / side rim L": 21.382455825805664,
+          "Forearm 1 / rim 0 / side rim R": 21.87131404876709,
+          "Forearm 1 / plate 1": 26.38753652572632,
+          "Forearm 1 / rim 1 / lower rim": 21.576433181762695,
+          "Forearm 1 / rim 1 / upper rim": 26.46468758583069,
+          "Forearm 1 / rim 1 / side rim L": 25.562833547592163,
+          "Forearm 1 / rim 1 / side rim R": 26.487356424331665,
+          "Forearm 1 / plate 2": 30.025336742401123,
+          "Forearm 1 / rim 2 / lower rim": 25.441871881484985,
+          "Forearm 1 / rim 2 / upper rim": 30.131899118423462,
+          "Forearm 1 / rim 2 / side rim L": 29.271469116210938,
+          "Forearm 1 / rim 2 / side rim R": 30.11967658996582,
+          "Glove / fitted Tri Left hand": 43.28114986419678,
+          "Glove / fitted Tri Left Wrist": 30.858604907989502,
+          "Glove / fitted Tri Right Hand": 43.28111171722412,
+          "Glove / fitted Tri Right Wrist": 30.858581066131592,
+          "Boot / leather shaft -1": 30.866421163082123,
+          "Boot / plain leather foot -1": 28.440861701965332,
+          "Shin -1 / plate 0": 29.35349553823471,
+          "Shin -1 / rim 0 / lower rim": 28.51936049759388,
+          "Shin -1 / rim 0 / upper rim": 29.362871646881104,
+          "Shin -1 / rim 0 / side rim L": 29.356402903795242,
+          "Shin -1 / rim 0 / side rim R": 29.35645818710327,
+          "Shin -1 / plate 1": 30.048671811819077,
+          "Shin -1 / rim 1 / lower rim": 29.21460509300232,
+          "Shin -1 / rim 1 / upper rim": 30.058496445417404,
+          "Shin -1 / rim 1 / side rim L": 30.05151391029358,
+          "Shin -1 / rim 1 / side rim R": 30.051354318857193,
+          "Shin -1 / plate 2": 30.74495792388916,
+          "Shin -1 / rim 2 / lower rim": 29.90977719426155,
+          "Shin -1 / rim 2 / upper rim": 30.75431153178215,
+          "Shin -1 / rim 2 / side rim L": 30.747913122177124,
+          "Shin -1 / rim 2 / side rim R": 30.746827721595764,
+          "Boot -1 / strap 19": 29.159396961331367,
+          "Boot -1 / strap 34": 30.473060607910156,
+          "Boot / leather shaft 1": 30.86652785539627,
+          "Boot / plain leather foot 1": 28.440961241722107,
+          "Shin 1 / plate 0": 29.353593289852142,
+          "Shin 1 / rim 0 / lower rim": 28.5194643586874,
+          "Shin 1 / rim 0 / upper rim": 29.362933039665222,
+          "Shin 1 / rim 0 / side rim L": 29.35656040906906,
+          "Shin 1 / rim 0 / side rim R": 29.356505274772644,
+          "Shin 1 / plate 1": 30.048774480819702,
+          "Shin 1 / rim 1 / lower rim": 29.214707165956497,
+          "Shin 1 / rim 1 / upper rim": 30.05859062075615,
+          "Shin 1 / rim 1 / side rim L": 30.051459670066833,
+          "Shin 1 / rim 1 / side rim R": 30.05161941051483,
+          "Shin 1 / plate 2": 30.74506253004074,
+          "Shin 1 / rim 2 / lower rim": 29.90988239645958,
+          "Shin 1 / rim 2 / upper rim": 30.754404067993164,
+          "Shin 1 / rim 2 / side rim L": 30.746931433677673,
+          "Shin 1 / rim 2 / side rim R": 30.74801653623581,
+          "Boot 1 / strap 19": 29.15949910879135,
+          "Boot 1 / strap 34": 30.473165214061737,
+          "Helmet / open-faced crown": 0.0,
+          "Helmet / cheek guard -1": 0.0,
+          "Helmet / cheek rim -1": 0.0,
+          "Helmet / original slim horn -1": 0.0,
+          "Helmet / cheek guard 1": 0.0,
+          "Helmet / cheek rim 1": 0.0,
+          "Helmet / original slim horn 1": 0.0,
+          "Helmet / central crest": 0.0,
+          "Hair / temporary swept volume": 0.0
+        },
+        "handDropNative": {
+          "Requiem Fit / Tri Left hand": 23.90037956657831,
+          "Requiem Fit / Tri Right Hand": 23.90042533148994,
+          "Glove / fitted Tri Left hand": 23.91124017961748,
+          "Glove / fitted Tri Right Hand": 23.911284522132007
+        },
+        "footCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.88632456111908,
+            38.33466956710816,
+            29.52184698486328
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886332107543945,
+            38.334769569396975,
+            29.52177713775635
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.74891307398125,
+            35.79545705406754,
+            29.914053148693508
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.748921037824065,
+            35.795556284763194,
+            29.91398341125912
+          ]
+        },
+        "restFootCentersNative": {
+          "Requiem Fit / Tri Right Foot / negative-X foot": [
+            -11.886669088363648,
+            10.720254487084224,
+            2.2437566912267357
+          ],
+          "Requiem Fit / Tri Right Foot / positive-X foot": [
+            11.886668508529663,
+            10.720254485212266,
+            2.2437567961253224
+          ],
+          "Boot / plain leather foot -1 / negative-X foot": [
+            -11.74924690414358,
+            8.156521205048731,
+            2.413164146904213
+          ],
+          "Boot / plain leather foot 1 / positive-X foot": [
+            11.749245121523186,
+            8.156522059364727,
+            2.4131635386880523
+          ]
+        },
+        "boundNative": [
+          [
+            -20.174062252044678,
+            -9.723011255264282,
+            26.770639419555664
+          ],
+          [
+            20.174062252044678,
+            44.279747009277344,
+            151.00000381469727
+          ]
+        ]
+      }
+    ],
+    "views": [
+      {
+        "file": "armor_a_front.png",
+        "name": "armor_a_front",
+        "eyeNative": [
+          0,
+          360,
+          70
+        ],
+        "targetNative": [
+          0,
+          1,
+          75
+        ],
+        "orthographicScaleNative": 180,
+        "canvasPixels": [
+          1500,
+          1400
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "armor_a_profile_right.png",
+        "name": "armor_a_profile_right",
+        "eyeNative": [
+          360,
+          0,
+          70
+        ],
+        "targetNative": [
+          0,
+          1,
+          75
+        ],
+        "orthographicScaleNative": 180,
+        "canvasPixels": [
+          1500,
+          1400
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "armor_a_back.png",
+        "name": "armor_a_back",
+        "eyeNative": [
+          0,
+          -360,
+          70
+        ],
+        "targetNative": [
+          0,
+          1,
+          75
+        ],
+        "orthographicScaleNative": 180,
+        "canvasPixels": [
+          1500,
+          1400
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "armor_a_oblique_right.png",
+        "name": "armor_a_oblique_right",
+        "eyeNative": [
+          255,
+          330,
+          70
+        ],
+        "targetNative": [
+          0,
+          1,
+          75
+        ],
+        "orthographicScaleNative": 180,
+        "canvasPixels": [
+          1500,
+          1400
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "detail_armor_chest.png",
+        "name": "detail_armor_chest",
+        "eyeNative": [
+          0,
+          220,
+          111
+        ],
+        "targetNative": [
+          0,
+          1,
+          109
+        ],
+        "orthographicScaleNative": 48,
+        "canvasPixels": [
+          1200,
+          1100
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "detail_armor_open_back.png",
+        "name": "detail_armor_open_back",
+        "eyeNative": [
+          0,
+          -220,
+          109
+        ],
+        "targetNative": [
+          0,
+          0,
+          108
+        ],
+        "orthographicScaleNative": 48,
+        "canvasPixels": [
+          1200,
+          1100
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "detail_armor_shoulder.png",
+        "name": "detail_armor_shoulder",
+        "eyeNative": [
+          165,
+          210,
+          115
+        ],
+        "targetNative": [
+          12,
+          2,
+          112
+        ],
+        "orthographicScaleNative": 32,
+        "canvasPixels": [
+          1200,
+          1100
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "detail_armor_glove.png",
+        "name": "detail_armor_glove",
+        "eyeNative": [
+          120.94168853759766,
+          150.72373962402344,
+          102.96125030517578
+        ],
+        "targetNative": [
+          20.941688537597656,
+          0.7237445116043091,
+          72.96125030517578
+        ],
+        "orthographicScaleNative": 32,
+        "canvasPixels": [
+          1200,
+          1100
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "detail_armor_waist.png",
+        "name": "detail_armor_waist",
+        "eyeNative": [
+          150,
+          210,
+          80
+        ],
+        "targetNative": [
+          0,
+          0,
+          79
+        ],
+        "orthographicScaleNative": 58,
+        "canvasPixels": [
+          1200,
+          1100
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "detail_armor_boot.png",
+        "name": "detail_armor_boot",
+        "eyeNative": [
+          135,
+          200,
+          23
+        ],
+        "targetNative": [
+          10,
+          2,
+          20
+        ],
+        "orthographicScaleNative": 54,
+        "canvasPixels": [
+          1200,
+          1100
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "armor_pose_cast_front.png",
+        "name": "armor_pose_cast_front",
+        "eyeNative": [
+          0,
+          360,
+          70
+        ],
+        "targetNative": [
+          0,
+          1,
+          80
+        ],
+        "orthographicScaleNative": 190,
+        "canvasPixels": [
+          1500,
+          1400
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "armor_pose_stride_front.png",
+        "name": "armor_pose_stride_front",
+        "eyeNative": [
+          0,
+          360,
+          70
+        ],
+        "targetNative": [
+          0,
+          8,
+          75
+        ],
+        "orthographicScaleNative": 180,
+        "canvasPixels": [
+          1500,
+          1400
+        ],
+        "hiddenArmSide": 0
+      },
+      {
+        "file": "armor_pose_sit_oblique_right.png",
+        "name": "armor_pose_sit_oblique_right",
+        "eyeNative": [
+          255,
+          330,
+          70
+        ],
+        "targetNative": [
+          0,
+          16,
+          85
+        ],
+        "orthographicScaleNative": 180,
+        "canvasPixels": [
+          1500,
+          1400
+        ],
+        "hiddenArmSide": 0
+      }
+    ],
+    "viewFilter": [
+      "armor_a_front",
+      "armor_a_back",
+      "armor_a_profile_right",
+      "armor_a_oblique_right",
+      "armor_pose_cast_front",
+      "armor_pose_stride_front",
+      "armor_pose_sit_oblique_right",
+      "detail_armor_chest",
+      "detail_armor_open_back",
+      "detail_armor_shoulder",
+      "detail_armor_glove",
+      "detail_armor_waist",
+      "detail_armor_boot"
+    ],
+    "savedScenes": [
+      "armor_t_pose.blend",
+      "armor_a_pose.blend",
+      "armor_cast_pose.blend",
+      "armor_stride_pose.blend",
+      "armor_sit_pose.blend",
+      "armor_full_body_view.blend"
+    ],
+    "nativeKF": "UNTESTED",
+    "nativeSkinExport": "UNIMPLEMENTED",
+    "collisionOrEquipmentFit": "UNTESTED",
+    "userShapeAcceptance": "UNTESTED"
+  }
+}

@@ -1,0 +1,796 @@
+{
+  "status": "PASS bounded T-pose probes",
+  "scope": "Read-only evaluated geometry only; UV, skin weights, shaders and frozen-body equality are independently reviewed elsewhere.",
+  "scene": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v1/armor_t_pose.blend",
+  "profile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v1.json",
+  "body": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+  "inputSha256": {
+    "scene": "c974380f1cf4910345c50a412b5bf928d8fa288a6bf862623ea7694c8d14fa4b",
+    "profile": "5818bc77f4340696955b707bdcc359be0f4e24cb5f26c94e79963649d930a563",
+    "body": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811"
+  },
+  "checkerSha256": "05a56b21a907a1f4593c355bb2d6ebd0742293f4166d3c649a0dabf0a3d43e1d",
+  "sceneScaleMetersPerNativeUnit": 0.0125,
+  "pose": {
+    "maximumRestMatrixError": 1.7881393432617188e-07
+  },
+  "sampleGrid": {
+    "denominator": 6,
+    "interiorSamplesPerTriangle": 10
+  },
+  "evaluatedObjects": {
+    "body": 17,
+    "armor": 142
+  },
+  "checks": {
+    "chestCoverage": {
+      "status": "PASS",
+      "roi": {
+        "z": [
+          99.5,
+          112
+        ],
+        "minY": 2,
+        "maxAbsX": 8.5
+      },
+      "expectation": "armor in front of visible skin",
+      "direction": "front +Y",
+      "counts": {
+        "selectedNodes": 273,
+        "selectedTriangleInteriors": 5456,
+        "visibleNodes": 273,
+        "visibleTriangleInteriors": 5456,
+        "hiddenOrInteriorSamples": 0,
+        "failures": 0
+      },
+      "minimumArmorAheadOfSkinNative": 0.4410419464111328,
+      "maximumArmorAheadOfSkinNative": 4.372536659240723,
+      "firstHitObjects": {
+        "Cuirass / continuous closed front": 5448,
+        "Cuirass / crescent marker": 13,
+        "Cuirass / front yoke 1": 105,
+        "Cuirass / yoke rim 1": 28,
+        "Cuirass / front yoke -1": 107,
+        "Cuirass / yoke rim -1": 28
+      },
+      "examples": [],
+      "scope": "Orthographic directional rays at actual nodes and triangle interiors; source caps hidden by the visible skin union are excluded"
+    },
+    "openBack": {
+      "status": "PASS",
+      "roi": {
+        "z": [
+          102,
+          112
+        ],
+        "maxY": 0,
+        "maxAbsX": 4
+      },
+      "expectation": "visible skin opening",
+      "direction": "back -Y",
+      "counts": {
+        "selectedNodes": 66,
+        "selectedTriangleInteriors": 1020,
+        "visibleNodes": 66,
+        "visibleTriangleInteriors": 1020,
+        "hiddenOrInteriorSamples": 0,
+        "failures": 0
+      },
+      "minimumArmorAheadOfSkinNative": -18.018917083740234,
+      "maximumArmorAheadOfSkinNative": -11.151834487915039,
+      "firstHitObjects": {
+        "Cuirass / continuous closed front": 1074,
+        "Cuirass / crescent marker": 12
+      },
+      "examples": [],
+      "scope": "Orthographic directional rays at actual nodes and triangle interiors; source caps hidden by the visible skin union are excluded"
+    },
+    "openAbdomen": {
+      "status": "PASS",
+      "roi": {
+        "z": [
+          88,
+          97.5
+        ],
+        "minY": 0,
+        "maxAbsX": 4
+      },
+      "expectation": "visible skin opening",
+      "direction": "front +Y",
+      "counts": {
+        "selectedNodes": 55,
+        "selectedTriangleInteriors": 1206,
+        "visibleNodes": 55,
+        "visibleTriangleInteriors": 1206,
+        "hiddenOrInteriorSamples": 0,
+        "failures": 0
+      },
+      "minimumArmorAheadOfSkinNative": null,
+      "maximumArmorAheadOfSkinNative": null,
+      "firstHitObjects": {},
+      "examples": [],
+      "scope": "Orthographic directional rays at actual nodes and triangle interiors; source caps hidden by the visible skin union are excluded"
+    },
+    "skirtDirectionalClearance": {
+      "status": "PASS",
+      "zNative": [
+        63,
+        87
+      ],
+      "warningClearanceNative": 0.2,
+      "samples": {
+        "node": {
+          "counts": {
+            "selected": 1397,
+            "visible": 1123,
+            "hiddenOrInterior": 274,
+            "missingClothHits": 0,
+            "outsideCloth": 0,
+            "belowWarningClearance": 0
+          },
+          "minimumClothAheadNative": 0.47045135498046875,
+          "maximumClothAheadNative": 9.782712936401367,
+          "examples": [],
+          "status": "PASS"
+        },
+        "triangleInterior": {
+          "counts": {
+            "selected": 22502,
+            "visible": 18220,
+            "hiddenOrInterior": 4282,
+            "missingClothHits": 0,
+            "outsideCloth": 0,
+            "belowWarningClearance": 0
+          },
+          "minimumClothAheadNative": 0.4943561553955078,
+          "maximumClothAheadNative": 11.501948356628418,
+          "examples": [],
+          "status": "PASS"
+        }
+      },
+      "scope": "Horizontal radial first hits on evaluated continuous cloth only; nodes and true interior samples on visible source-skin/retained-underwear union, excluding end hems; no signed body winding"
+    },
+    "evaluatedMetalBounds": {
+      "status": "PASS",
+      "forearmMetal": {
+        "status": "PASS",
+        "maximumAbsXNative": 46.10000133514404,
+        "maximumAllowedAbsXNative": 46.1,
+        "objects": [
+          {
+            "object": "Forearm -1 / plate 0",
+            "evaluatedMetalVertices": 512,
+            "evaluatedMetalTriangles": 1020,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm -1 / rim 0 / lower rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / rim 0 / upper rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / rim 0 / side rim L",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / rim 0 / side rim R",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / plate 1",
+            "evaluatedMetalVertices": 512,
+            "evaluatedMetalTriangles": 1020,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm -1 / rim 1 / lower rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / rim 1 / upper rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / rim 1 / side rim L",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / rim 1 / side rim R",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / plate 2",
+            "evaluatedMetalVertices": 512,
+            "evaluatedMetalTriangles": 1020,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm -1 / rim 2 / lower rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / rim 2 / upper rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / rim 2 / side rim L",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / rim 2 / side rim R",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / plate 0",
+            "evaluatedMetalVertices": 512,
+            "evaluatedMetalTriangles": 1020,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm 1 / rim 0 / lower rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / rim 0 / upper rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / rim 0 / side rim L",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / rim 0 / side rim R",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / plate 1",
+            "evaluatedMetalVertices": 512,
+            "evaluatedMetalTriangles": 1020,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm 1 / rim 1 / lower rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / rim 1 / upper rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / rim 1 / side rim L",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / rim 1 / side rim R",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / plate 2",
+            "evaluatedMetalVertices": 512,
+            "evaluatedMetalTriangles": 1020,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm 1 / rim 2 / lower rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / rim 2 / upper rim",
+            "evaluatedMetalVertices": 160,
+            "evaluatedMetalTriangles": 304,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / rim 2 / side rim L",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / rim 2 / side rim R",
+            "evaluatedMetalVertices": 56,
+            "evaluatedMetalTriangles": 96,
+            "modifiers": []
+          }
+        ]
+      },
+      "shinMetal": {
+        "status": "PASS",
+        "actualZNative": [
+          11.999973058700562,
+          37.9143762588501
+        ],
+        "allowedZNative": [
+          11.02,
+          43.5
+        ],
+        "objects": [
+          {
+            "object": "Shin -1 / plate 0",
+            "evaluatedMetalVertices": 682,
+            "evaluatedMetalTriangles": 1360,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin -1 / rim 0 / lower rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / rim 0 / upper rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / rim 0 / side rim L",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / rim 0 / side rim R",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / plate 1",
+            "evaluatedMetalVertices": 666,
+            "evaluatedMetalTriangles": 1328,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin -1 / rim 1 / lower rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / rim 1 / upper rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / rim 1 / side rim L",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / rim 1 / side rim R",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / plate 2",
+            "evaluatedMetalVertices": 666,
+            "evaluatedMetalTriangles": 1328,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin -1 / rim 2 / lower rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / rim 2 / upper rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / rim 2 / side rim L",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / rim 2 / side rim R",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / plate 0",
+            "evaluatedMetalVertices": 682,
+            "evaluatedMetalTriangles": 1360,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin 1 / rim 0 / lower rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / rim 0 / upper rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / rim 0 / side rim L",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / rim 0 / side rim R",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / plate 1",
+            "evaluatedMetalVertices": 666,
+            "evaluatedMetalTriangles": 1328,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin 1 / rim 1 / lower rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / rim 1 / upper rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / rim 1 / side rim L",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / rim 1 / side rim R",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / plate 2",
+            "evaluatedMetalVertices": 666,
+            "evaluatedMetalTriangles": 1328,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin 1 / rim 2 / lower rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / rim 2 / upper rim",
+            "evaluatedMetalVertices": 184,
+            "evaluatedMetalTriangles": 352,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / rim 2 / side rim L",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / rim 2 / side rim R",
+            "evaluatedMetalVertices": 64,
+            "evaluatedMetalTriangles": 112,
+            "modifiers": []
+          }
+        ]
+      },
+      "nativeLandmarkContext": {
+        "Bip01 R Forearm": [
+          29.64973831477972,
+          0.15466919787252453,
+          111.16868047260898
+        ],
+        "Bip01 R Hand": [
+          46.55265130544551,
+          0.7237405275849917,
+          110.28023802251715
+        ],
+        "Bip01 R Calf": [
+          8.661120115631299,
+          2.174647872414705,
+          43.50882321273577
+        ],
+        "Bip01 R Foot": [
+          10.977967048032912,
+          0.4038648030492342,
+          6.486404199125914
+        ]
+      },
+      "sourceFootPartMaximumZNative": 11.018792152404785,
+      "scope": "Metal/Edge evaluated vertices including SOLIDIFY, BEVEL and curve rims; Foot part extends above its anatomical ankle and its bbox alone is not a footplate test"
+    }
+  },
+  "knownIssues": [
+    "Only the saved T-pose is measured; native/KF/animation and production collision acceptance remain UNTESTED.",
+    "Finite directional node/interior grids cannot establish whole-surface or all-direction contact clearance.",
+    "Source segmented-body caps and overlapping/internal samples are excluded by first-visible surface rays; no watertight-body assumption.",
+    "Head/hair remain provisional. Ornament joins, all plate-layer contacts and cloth dynamics require visual/pose review."
+  ],
+  "inputFilesUnchanged": true
+}

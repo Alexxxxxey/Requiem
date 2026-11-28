@@ -1,0 +1,212 @@
+{
+  "status": "PASS material-only frozen geometry and protected graph checks; visual inspection separate",
+  "inputSha256": {
+    "docs/assets/dark_seducer/frame_fit_v9/armor_a_pose.blend": "1306e129d7b91665b850ae7c1fefc5cdddc0c7ad5c5da524661a7d9ab51fe595",
+    "tools/body_assets/dark_seducer_frame_fit_v9.json": "c6c626b5ace7c794927cec97c09a87ba54fa1da8da9bf8968058c6cdc9d261aa",
+    "docs/assets/dark_seducer/frame_fit_v10_material_trial/textile_sections.json": "64ed60b17b8fb944d349186e2710a037b79615affe62b071478cd6e3bc9a500e"
+  },
+  "geometryPositionsFacesFullWeightsAndObjectMatricesEqual": true,
+  "protectedMaterialGraphEquality": {
+    "Dark engraving": true,
+    "Edge": true,
+    "Face eye white": true,
+    "Face iris": true,
+    "Face iris rim": true,
+    "Face pupil": true,
+    "Floor": true,
+    "Glove skin": true,
+    "Hair charcoal": true,
+    "Hair cool black": true,
+    "Hair soft black": true,
+    "Leather": true,
+    "Leather seam": true,
+    "Material": true,
+    "Metal": true,
+    "Own face color study / CC0 topology": true,
+    "Skin reference": true,
+    "Underwear reference": true
+  },
+  "uvOnlyChange": "Added Garment weave rest-space chart on Skirt meshes; no geometry/UV change outside cloth",
+  "images": [
+    {
+      "file": "v9_skirt_front.png",
+      "sha256": "9df47e941a7a35befadc7c96eec0549ea104b4f2ac352b5c94d90f32a7d5e93c",
+      "materialVersion": "v9",
+      "camera": {
+        "eyeNative": [
+          0,
+          220,
+          79
+        ],
+        "targetNative": [
+          0,
+          0,
+          76
+        ],
+        "orthographicScaleNative": 43,
+        "canvasPixels": [
+          1200,
+          1100
+        ]
+      }
+    },
+    {
+      "file": "v9_skirt_back.png",
+      "sha256": "95326809d98b59e0f779ffaea66e1e00e37bce8f3e3342acef51ce4a961ea1c5",
+      "materialVersion": "v9",
+      "camera": {
+        "eyeNative": [
+          0,
+          -220,
+          79
+        ],
+        "targetNative": [
+          0,
+          0,
+          76
+        ],
+        "orthographicScaleNative": 43,
+        "canvasPixels": [
+          1200,
+          1100
+        ]
+      }
+    },
+    {
+      "file": "v9_textile_close.png",
+      "sha256": "b11dd8b43135e645ee34eeb19ce83969962054119a2c709a31e6e09a56b59ed8",
+      "materialVersion": "v9",
+      "camera": {
+        "eyeNative": [
+          0,
+          210,
+          81
+        ],
+        "targetNative": [
+          0,
+          12,
+          75
+        ],
+        "orthographicScaleNative": 11,
+        "canvasPixels": [
+          1200,
+          1100
+        ]
+      }
+    },
+    {
+      "file": "v9_figure_front.png",
+      "sha256": "3fcc34e262397e524e70ff08da604d4d09793ca662e9adcfea27a2cb7f60577e",
+      "materialVersion": "v9",
+      "camera": {
+        "eyeNative": [
+          0,
+          360,
+          70
+        ],
+        "targetNative": [
+          0,
+          1,
+          70
+        ],
+        "orthographicScaleNative": 160,
+        "canvasPixels": [
+          1500,
+          1400
+        ]
+      }
+    },
+    {
+      "file": "v10_skirt_front.png",
+      "sha256": "a8792e5aa24b6fd1aec02668eda2eb7379a074c07d80f1562ce98add7b06099d",
+      "materialVersion": "v10",
+      "camera": {
+        "eyeNative": [
+          0,
+          220,
+          79
+        ],
+        "targetNative": [
+          0,
+          0,
+          76
+        ],
+        "orthographicScaleNative": 43,
+        "canvasPixels": [
+          1200,
+          1100
+        ]
+      }
+    },
+    {
+      "file": "v10_skirt_back.png",
+      "sha256": "fa9229e1aabc220189e1c2df323280f00ca223ae3b21e34c429d17ffea278166",
+      "materialVersion": "v10",
+      "camera": {
+        "eyeNative": [
+          0,
+          -220,
+          79
+        ],
+        "targetNative": [
+          0,
+          0,
+          76
+        ],
+        "orthographicScaleNative": 43,
+        "canvasPixels": [
+          1200,
+          1100
+        ]
+      }
+    },
+    {
+      "file": "v10_textile_close.png",
+      "sha256": "15be1c2695f05aadc4007d081696a2f4730fd0c982e91187e3df6226c65d091f",
+      "materialVersion": "v10",
+      "camera": {
+        "eyeNative": [
+          0,
+          210,
+          81
+        ],
+        "targetNative": [
+          0,
+          12,
+          75
+        ],
+        "orthographicScaleNative": 11,
+        "canvasPixels": [
+          1200,
+          1100
+        ]
+      }
+    },
+    {
+      "file": "v10_figure_front.png",
+      "sha256": "0dd0041dc6f68161ba9d6f42ff096cebf4028752f4df730c9f40d7059bee2493",
+      "materialVersion": "v10",
+      "camera": {
+        "eyeNative": [
+          0,
+          360,
+          70
+        ],
+        "targetNative": [
+          0,
+          1,
+          70
+        ],
+        "orthographicScaleNative": 160,
+        "canvasPixels": [
+          1500,
+          1400
+        ]
+      }
+    }
+  ],
+  "scope": "Actual V9 saved geometry rendered with both shaders and identical cameras/light; not native material export or V10 final geometry acceptance",
+  "sourceSceneUnchanged": true,
+  "candidateSceneSha256": "c8ce765ae653f444828fdaf6489ebc709deb2311fb39e57b0712d449d7f2e84b",
+  "materialNames": "Canonical current names; unused legacy cloth graphs renamed for reference only, no render/geometry edit"
+}

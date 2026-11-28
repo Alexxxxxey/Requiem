@@ -1,0 +1,55 @@
+{
+  "status": "3D BLOCKOUT; NOT GAME READY",
+  "nativeAnimation": "UNTESTED",
+  "head": "Neutral authored proxy; final face not modeled",
+  "armor": "Authored separate-part source-fitted rough geometry; placeholder materials, no final textures",
+  "lockedFeatures": [
+    "Б4 leather hands",
+    "Open back",
+    "Closed chest/open abdomen",
+    "Skirt/no trousers",
+    "Bare knees",
+    "Leather feet; shin-only metal"
+  ],
+  "geometryChecks": {
+    "skirtSourceVerticesChecked": 1074,
+    "maxSourceSkirtEllipseRadius": 0.9613180704237819,
+    "shinMetalNativeZ": [
+      12.100000381469727,
+      37.960827350616455
+    ],
+    "forearmMetalMaxNativeAbsX": 45.999999046325684,
+    "scope": "Rest geometry only; no motion or full-surface collision certification"
+  },
+  "armPoseDegreesFromSourceT": 75,
+  "sourceBody": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/de_f.nif",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "sourceMeshes": 17,
+  "sourceVertices": 10730,
+  "sourceBones": 39,
+  "sceneScaleMetersPerGameUnit": 0.0125,
+  "referenceGeometry": "Actual Robert bind mesh/weights; posed in authoring rig",
+  "installedGameModified": false,
+  "externalFilesModified": false,
+  "evaluatedStaticReview": {
+    "objects": 155,
+    "vertices": 47143,
+    "triangles": 88876,
+    "zeroAreaTriangles": 0
+  },
+  "glb": "Static evaluated A-pose; no game rig/animation compatibility is implied",
+  "limitations": [
+    "Rough geometry and placeholder materials; no final UV/textures/ornament pass",
+    "Neutral proxy head and swept hair volume; face and finished hair not modeled",
+    "Rigid reference bone groups on armor; skirt/shoulder articulation not production skinned",
+    "Body segment seams and unresolved armor layering require retopology before game use",
+    "No native NIF export, OpenMW deformation test or installed replacement"
+  ],
+  "renders": [
+    "front.png",
+    "side.png",
+    "back.png",
+    "threequarter.png"
+  ],
+  "renderNote": "Actual final-geometry Cycles renders; only initial saved camera/viewport framing changed afterward"
+}

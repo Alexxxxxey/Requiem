@@ -1,0 +1,56 @@
+{
+  "status": "REVIEWED actual final static renders; native motion NOT ACCEPTED",
+  "profileSha256": "3566777bf3862d2ef746d2d8208a4abf0171e1d05860ab0e836858e55fb435b7",
+  "sceneSha256": "69f20e62d66d6150de8c0963b528cc74de88309b120198d101f8166002968f57",
+  "method": "Actual sealed Blender-rendered PNGs opened and visually inspected. Compared with original C1 construction concept and the serialized V9 front closeup; separate same-geometry material control preserves causal evidence for the woven shader.",
+  "imagesInspected": {
+    "detail_armor_skirt_front.png": "1078f1e6654bddff4576003ec36a6a293b3c0bb1e9ab1589c8dd51ba35712d13",
+    "detail_armor_skirt_back.png": "9588e0e5cc95aeb9b00e595da1d6cce6e16a92a8ee3d1901671d822d844d58a9",
+    "detail_armor_skirt_profile.png": "a6964299591dfd387811fc808c47ef5654e79b582e787789a04b930882d9576e",
+    "detail_armor_skirt_waist_fit.png": "f579605eec58008315f6ff70e016bc78c3bd6b206767b8a947c34443dfc81c9b",
+    "detail_armor_skirt_hem.png": "c972389b9dd81f7a31fd009ba175fe8880e908c464a2fdcdc92dccc3589714f7",
+    "detail_armor_skirt_attachment.png": "885adbe5e29de7d46151181ee3ff8cc25eb14fb02c10a13b118a191f6a83db7d",
+    "detail_armor_waist.png": "27a75afbf12cb0f67d0dc5149e7826a6c78b8a8afb45145515980936f7adf797",
+    "armor_pose_stride_oblique_right.png": "403e09925b0fd86c0256436d3286157040190e48707e728acfe110731ca6a47a",
+    "armor_pose_sit_oblique_right.png": "b0a0aac8ef4b7d884e71bc15afb65a1ef51d2e434ec855ad722db7666b5a57c5"
+  },
+  "references": {
+    "C1": {
+      "path": "docs/assets/dark_seducer/b4_construction_c1.png",
+      "sha256": "be42efd819814aca333cf4c015137a4f2d9ce157267fa2585993b194b240dbb1"
+    },
+    "V9Front": {
+      "path": "docs/assets/dark_seducer/frame_fit_v9/detail_armor_skirt_front.png",
+      "sha256": "3c9d263c85fb75a7ebb2c590479ad3343cee56568b6f77c391a3cd535808adbe"
+    },
+    "controlledMaterialComparison": "docs/assets/dark_seducer/frame_fit_v10_material_trial/material_visual_review.json"
+  },
+  "requestedArtGoals": {
+    "waistAndBelt": {
+      "result": "VISIBLY IMPLEMENTED in static views",
+      "observation": "The waistband follows the hip/waist contour instead of bridging across it. Center buckle, loops, rivets, folded leather attachment straps and the tucked cloth roots are readable. The former green roots crossing the front/rear belt face are no longer visible in the final front/back/attachment views."
+    },
+    "fabricFoldsAndHem": {
+      "result": "VISIBLY IMPLEMENTED in static views",
+      "observation": "Dark forest-green matte cloth has fine woven texture rather than the V9 smooth coated surface. Long intentional crease volumes and small gathers begin beneath the belt, with layered panels and a subtle differentiated facing at the shaped hem. The texture remains subordinate to the larger folds at full figure distance."
+    },
+    "plateFormAndThickness": {
+      "result": "VISIBLY IMPLEMENTED in static views",
+      "observation": "Overlapping leaf plates now have a rounded wrap around the hips, turned tips and thin readable rims. Side and attachment views show distinct layers and thickness rather than flat cutouts. The muted original palette remains separate from the C1 concept colour."
+    }
+  },
+  "remainingArtObservations": [
+    "The transverse shoulder between the upper gathered front and the hanging lower cloth is still somewhat regular in the close front view. This is a stylization/shape observation, not evidence of hidden penetration.",
+    "The selected dark-grey metal/dark-green cloth palette is intentional; this is a structural C1 interpretation, not an exact colour or pixel-contour match."
+  ],
+  "motionReview": {
+    "stride": "The skirt follows the lifted thigh without an obvious front hole in this inspected oblique frame. A single posed render does not establish native-animation acceptance.",
+    "sit": "Cloth visibly bunches and rolls beneath the buttocks and rises around the thighs. The sitting result must not be described as finalized natural drape or native-motion acceptance.",
+    "native": "UNTESTED; no NIF/game material or continuous native animation validation is provided by these Blender images."
+  },
+  "scope": "Visual art assessment only. Geometry contact, source/weights freeze, pose sampling and metadata assertions are tested by the separate final QA reports. No scene, generator or profile was mutated for this review.",
+  "finalRefresh": {
+    "reason": "Plate core bevel disabled to remove microscopic collapsed facets; front form, authored thin wall and rolled rim retained.",
+    "review": "All nine regenerated views reopened and inspected. Static fit, fabric, folds, plate shape and the stated motion limits remain visually unchanged."
+  }
+}

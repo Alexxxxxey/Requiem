@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-21",
+  "status": "IMPLEMENTED 2D proposals; user selection pending; 3D fit UNTESTED",
+  "tool": "built-in image_gen",
+  "sourceReferences": [
+    {
+      "file": "docs/assets/dark_seducer/b4_construction_c1.png",
+      "sha256": "be42efd819814aca333cf4c015137a4f2d9ce157267fa2585993b194b240dbb1",
+      "role": "Original saved design reference, unchanged"
+    },
+    {
+      "file": "docs/assets/character_visuals/body3_b4_reference_v1/color/armor_details.png",
+      "sha256": "9d852a87f5ae1d0dfd6ad2f2a9367eed3a1e8749e39174295f5b539009d2db07",
+      "role": "Original saved design reference, unchanged"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "leather_foundation.png",
+      "sourceGeneratedImage": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-695fcb86-f183-4ef4-a19f-503de9d75d49.png",
+      "sha256": "b78b30e5d7e375bd94557b61d5320786d8642c159e270a237023b8dd4c658635",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "views": 6,
+      "closeups": 3,
+      "isModelRender": false,
+      "status": "SUPERSEDED lower coverage by leather_foundation_v2.png"
+    },
+    {
+      "file": "metal_cuirass.png",
+      "sourceGeneratedImage": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-5a9db791-8333-46cb-8bb6-a7337fb37353.png",
+      "sha256": "02954b5f6772cc6cbaac1e23dea8352af690bf1261ac853e7412d549f0957540",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "views": 6,
+      "closeups": 3,
+      "isModelRender": false
+    },
+    {
+      "file": "leather_foundation_v2.png",
+      "sourceGeneratedImage": "/Users/aleksey/.codex/generated_images/01a1e8ee-f84d-7f32-ba59-8aee7f54017d/exec-92db5926-e742-430e-b426-845291acec8f.png",
+      "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "views": 6,
+      "closeups": 3,
+      "isModelRender": false,
+      "status": "CURRENT leather proposal; lower coverage corrected against metal sheet"
+    }
+  ],
+  "visualReview": {
+    "status": "TESTED visual inspection of both2D sheets only",
+    "reviewer": "root",
+    "observations": [
+      "Each sheet contains six torso views and three construction close-ups.",
+      "Both omit shoulder armor; chest coverage and open-back/abdomen are retained.",
+      "Leather reads as an integrated garment; metal sheet shows a narrow leather reveal.",
+      "Independent reviewer inspected all18 initial panels; identified short leather coverage. Root inspected corrected leatherV2 with the extended front/side hem, now underpinning the metal outline."
+    ],
+    "limits": [
+      "Drawn views are not calibrated orthographic projections.",
+      "Fine seam/fastening positions require a single consistent3D construction.",
+      "User acceptance and3D fitting remain UNTESTED.",
+      "Small seam/buckle positions remain illustrative and need one consistent3D layout."
+    ]
+  },
+  "updatedOn": "2026-11-22",
+  "currentSheets": [
+    "leather_foundation_v2.png",
+    "metal_cuirass.png"
+  ]
+}

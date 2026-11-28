@@ -1,0 +1,152 @@
+{
+  "status": "3D BLOCKOUT; NOT GAME READY",
+  "nativeAnimation": "UNTESTED",
+  "armorPalette": {
+    "id": "dark_seducer_b4_gray_green",
+    "decidedOn": "2026-11-17",
+    "source": "Explicit user instruction: dark grey metal and dark green skirt; supersedes violet in the original \u04114 picture",
+    "status": "DECIDED palette / placeholder 3D shader values, not final textures",
+    "materials": {
+      "Metal": {
+        "color": [
+          0.045,
+          0.047,
+          0.05
+        ],
+        "metallic": 0.65,
+        "roughness": 0.46
+      },
+      "Edge": {
+        "color": [
+          0.28,
+          0.29,
+          0.3
+        ],
+        "metallic": 0.75,
+        "roughness": 0.38
+      },
+      "Leather": {
+        "color": [
+          0.009,
+          0.01,
+          0.015
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85
+      },
+      "Skirt cloth": {
+        "color": [
+          0.008,
+          0.028,
+          0.017
+        ],
+        "metallic": 0.0,
+        "roughness": 0.88
+      }
+    }
+  },
+  "head": "Neutral authored proxy; final face not modeled",
+  "bodyAsset": {
+    "id": "requiem_female_fit_v1",
+    "selectedBuild": 3,
+    "derivativeOf": "Robert's Bodies 0.3 female / Moranar adaptation",
+    "profileSha256": "13725f9597dda650979f58c7771db55ea0fa0b27fa330aa5033e637d4af136e9",
+    "unchanged": [
+      "topology",
+      "UV",
+      "skin weights",
+      "bone hierarchy",
+      "bind transforms"
+    ],
+    "movedVerticesByPart": {
+      "Tri Chest 1": 407,
+      "Tri Groin 1": 303,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 188,
+      "Tri Left Forearm": 375,
+      "Tri Left Upper Arm": 591,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 188,
+      "Tri Right Forearm": 375,
+      "Tri Right Upper Arm": 591,
+      "Tri Neck": 0,
+      "Tri Chest 0": 1306,
+      "Tri Groin 0": 505,
+      "Tri Right Upper Leg": 622,
+      "Tri Right Knee": 576,
+      "Tri Right Ankle": 202,
+      "Tri Right Foot": 0
+    },
+    "maxDisplacementNativeUnits": 1.0127695914111354,
+    "minimumFieldJacobianDeterminant": 0.8573886145991132,
+    "gameplayStatus": "UNTESTED",
+    "nativeScale": "unchanged",
+    "preview": {
+      "clothClearance": 0.45,
+      "legAdductionDegrees": 6.0,
+      "skinRGBA": [
+        113,
+        103,
+        120,
+        255
+      ],
+      "clothRGBA": [
+        29,
+        30,
+        35,
+        255
+      ]
+    }
+  },
+  "referenceGeometry": "Robert-derived shape; original coordinates retained in Basis shape keys",
+  "armor": "Authored separate-part source-fitted rough geometry; placeholder materials, no final textures",
+  "lockedFeatures": [
+    "\u04114 leather hands",
+    "Open back",
+    "Closed chest/open abdomen",
+    "Skirt/no trousers",
+    "Bare knees",
+    "Leather feet; shin-only metal"
+  ],
+  "geometryChecks": {
+    "skirtSourceVerticesChecked": 1074,
+    "maxSourceSkirtEllipseRadius": 0.9859786703025664,
+    "shinMetalNativeZ": [
+      12.100000381469727,
+      37.960827350616455
+    ],
+    "forearmMetalMaxNativeAbsX": 45.999999046325684,
+    "scope": "Rest geometry only; no motion or full-surface collision certification"
+  },
+  "armPoseDegreesFromSourceT": 75,
+  "reviewPose": "a; authoring pose, not native animation",
+  "sourceBody": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/de_f.nif",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "sourceMeshes": 17,
+  "sourceVertices": 10730,
+  "sourceBones": 39,
+  "sceneScaleMetersPerGameUnit": 0.0125,
+  "installedGameModified": false,
+  "externalFilesModified": false,
+  "evaluatedStaticReview": {
+    "objects": 155,
+    "vertices": 47167,
+    "triangles": 88924,
+    "zeroAreaTriangles": 0
+  },
+  "glb": "Static evaluated review pose; no game rig/animation compatibility is implied",
+  "limitations": [
+    "Rough geometry and placeholder materials; no final UV/textures/ornament pass",
+    "Neutral proxy head and swept hair volume; face and finished hair not modeled",
+    "Rigid reference bone groups on armor; skirt/shoulder articulation not production skinned",
+    "Body segment seams and unresolved armor layering require retopology before game use",
+    "Native body preview NIF exists separately; no OpenMW deformation test or installed replacement",
+    "Shared body retains source part overlaps/seams; standalone presentation clothing is a temporary material mask"
+  ],
+  "renders": [
+    "front.png",
+    "side.png",
+    "back.png",
+    "threequarter.png"
+  ]
+}

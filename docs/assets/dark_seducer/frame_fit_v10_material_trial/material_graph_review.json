@@ -1,0 +1,96 @@
+{
+  "status": "PASS material graph regression and negative controls",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v9/armor_a_pose.blend": "1306e129d7b91665b850ae7c1fefc5cdddc0c7ad5c5da524661a7d9ab51fe595",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v9.json": "c6c626b5ace7c794927cec97c09a87ba54fa1da8da9bf8968058c6cdc9d261aa",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10_material_trial/material_trial.blend": "c8ce765ae653f444828fdaf6489ebc709deb2311fb39e57b0712d449d7f2e84b",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v10_material_trial/material_profile.json": "11cacff1a9c5ec97dd53e31eddf13b33e5f0d9943173951122e56a396e959afd"
+  },
+  "checkerSha256": "53c36895e41cfc9c0c80a138a6b6956a4c4a82aac250aae42e2c87f1cb72addc",
+  "legacyGraphEquality": {
+    "Metal": true,
+    "Edge": true,
+    "Leather": true,
+    "Skirt cloth": true,
+    "Cloth facing": true,
+    "Cloth seam": true
+  },
+  "activeModels": {
+    "Metal": "brushed_metal_v1",
+    "Edge": "brushed_metal_v1",
+    "Leather": "pebbled_leather_v1",
+    "Skirt cloth": "woven_textile_v1",
+    "Cloth facing": "woven_textile_v1",
+    "Cloth seam": "woven_textile_v1"
+  },
+  "negativeControls": [
+    {
+      "case": "disconnected base pigment",
+      "material": "Leather",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Leather.001', 'Base Color', 'Missing active shader link')"
+    },
+    {
+      "case": "wrong pigment anchor",
+      "material": "Leather",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "disconnected roughness",
+      "material": "Metal",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Metal.001', 'Roughness', 'Missing active shader link')"
+    },
+    {
+      "case": "wrong brushing stretch",
+      "material": "Metal",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "oversized normal relief",
+      "material": "Metal",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "wrong pore model",
+      "material": "Leather",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "disconnected textile chart",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Skirt cloth.001', 'Vector', 'Missing active shader link')"
+    },
+    {
+      "case": "wrong textile chart",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "wrong physical yarn pitch",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "wrong fibre sheen",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "disconnected interlaced yarn relief",
+      "material": "Skirt cloth",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Skirt cloth.001', 'Value', 'Missing active shader link')"
+    }
+  ],
+  "inputFilesUnchanged": true,
+  "scope": "Actual serialized source shader graph versus fresh legacy factory, active candidate link/value checks and six rejected graph mutations. Visual contrast is separately inspected in paired real renders; native materials remain UNTESTED."
+}

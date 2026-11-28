@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-17",
+  "status": "IMPLEMENTED / offline rough blockout; native model UNTESTED",
+  "approvedDesign": "../concept_b4_front_back.png",
+  "bodySource": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/de_f.nif",
+  "bodySourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "bodyProportionsModified": false,
+  "externalDependencyFilesModified": false,
+  "installedGameModified": false,
+  "credits": [
+    "Robert",
+    "Razorpony",
+    "Bahamut",
+    "Moranar"
+  ],
+  "permissionEvidence": "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/ReadMeEng.txt",
+  "bodyBaseComparison": {
+    "scope": "Raw female mesh geometry only; no native race scaling or textured game comparison",
+    "reference": "de_f.nif",
+    "identicalComparedMeshes": [
+      "br_f.nif",
+      "he_f.nif",
+      "im_f.nif",
+      "no_f.nif",
+      "or_f.nif",
+      "rg_f.nif",
+      "we_f.nif"
+    ],
+    "maxRawVertexDifference": 0.0
+  },
+  "builders": {
+    "tools/build_dark_seducer_blockout.py": "826470eea5f3eeed1784d4888e2bfb07176417bd6c330d4dec0cacaa06f67e48",
+    "tools/blender_dark_seducer_blockout.py": "61699930d4e26842466803867227f2719c15cfa3a4b48bbceb2ee859e22915f6"
+  },
+  "artifacts": {
+    "dark_seducer_b4.blend": {
+      "sha256": "c7d62fd580082a649f77e0b02007095f6226d984939b758045e5ed0c42f67ebd",
+      "bytes": 4978044
+    },
+    "dark_seducer_b4_review.glb": {
+      "sha256": "1587c57d4818e1076a06b39d0ed82d46973dc5fc2a3f6c3eac17f1a8debc0bf6",
+      "bytes": 1797176
+    },
+    "front.png": {
+      "sha256": "7a8ee3f05f1de344434b3c0fb0dff14a1b39b6d7e7f740354d3f8df0f11bf843",
+      "bytes": 1062219
+    },
+    "side.png": {
+      "sha256": "fc91f4fcbe6bfb6423f658eb74d7dbcc155d4ff16fe5187d02f1f2299ab7dd62",
+      "bytes": 1047099
+    },
+    "back.png": {
+      "sha256": "4d3a7ea9baa0e4697e717ed1df4e866a46f5d809d6ab60a47a9492984fe542a8",
+      "bytes": 1066375
+    },
+    "threequarter.png": {
+      "sha256": "6578f2440bd4ac794fd1ac3f989dacc87472abed99c90ec9d96c21df23907335",
+      "bytes": 1038844
+    },
+    "scene_report.json": {
+      "sha256": "b2bb145493862487aed8d00feb6eddfca7596f7f5be5783ab864b68a865ccb2e",
+      "bytes": 2133
+    },
+    "verification.json": {
+      "sha256": "a37b821996c00ddf3493aff78e699945986ac0f812961ff456ec6215b867e7b6",
+      "bytes": 634
+    },
+    "README.md": {
+      "sha256": "a87a5093526279780cd15830b211b10799d691cfbec484cd4b797c45c9252584",
+      "bytes": 3230
+    }
+  },
+  "next": "Review volumes/Б4 fidelity before final contour, attachment, skinning and texture work; no body morphology approval inferred"
+}

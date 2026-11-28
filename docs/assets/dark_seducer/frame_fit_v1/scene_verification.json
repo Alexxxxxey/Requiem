@@ -1,0 +1,889 @@
+{
+  "status": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+  "bodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "armorProfileSha256": "5818bc77f4340696955b707bdcc359be0f4e24cb5f26c94e79963649d930a563",
+  "verifierSha256": "43cc175199a6a5dea83506f59d1b27dbe82c69ea902d47967bf606e7809036a1",
+  "maximumStoredBodyPositionErrorNative": 3.814697265625e-06,
+  "maximumFullWeightError": 0.0,
+  "maximumSourceUVError": 0.0,
+  "maximumReferenceBoneHeadErrorNative": 4.539080109111637e-06,
+  "sourceBodyAndFrozenInputsModified": false,
+  "scenes": [
+    {
+      "scene": "armor_t_pose.blend",
+      "sha256": "c974380f1cf4910345c50a412b5bf928d8fa288a6bf862623ea7694c8d14fa4b",
+      "pose": "t",
+      "wearableObjects": 142,
+      "roles": {
+        "cuirass": 14,
+        "pauldron": 10,
+        "cloth": 3,
+        "belt": 2,
+        "tasset": 30,
+        "glove": 6,
+        "forearmMetal": 30,
+        "boot": 8,
+        "shinMetal": 30,
+        "helmet": 8,
+        "hair": 1
+      },
+      "bindings": {
+        "rigid_reference_bone": 49,
+        "bone_parent": 86,
+        "analytic_cloth": 3,
+        "source_skin_weights": 4
+      },
+      "actualPoseBoneMatrixSha256": "651e65eec609df5794f334123a515cebaf60f5e237419c499706b3b85955dba9",
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_a_pose.blend",
+      "sha256": "b4d0aa4f619795eb4f76a02d891099a391b0c28e5c732fcf62be0615905a13d8",
+      "pose": "a",
+      "wearableObjects": 142,
+      "roles": {
+        "cuirass": 14,
+        "pauldron": 10,
+        "cloth": 3,
+        "belt": 2,
+        "tasset": 30,
+        "glove": 6,
+        "forearmMetal": 30,
+        "boot": 8,
+        "shinMetal": 30,
+        "helmet": 8,
+        "hair": 1
+      },
+      "bindings": {
+        "rigid_reference_bone": 49,
+        "bone_parent": 86,
+        "analytic_cloth": 3,
+        "source_skin_weights": 4
+      },
+      "actualPoseBoneMatrixSha256": "576f73dd6b813e0afd69cce21d07ded8f6827d34076539d3aa3571be56a33bf3",
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_cast_pose.blend",
+      "sha256": "319d7df5493af7f118a5e8155440d6ae6aa02a4444c0867b691c3755c85c25a5",
+      "pose": "cast",
+      "wearableObjects": 142,
+      "roles": {
+        "cuirass": 14,
+        "pauldron": 10,
+        "cloth": 3,
+        "belt": 2,
+        "tasset": 30,
+        "glove": 6,
+        "forearmMetal": 30,
+        "boot": 8,
+        "shinMetal": 30,
+        "helmet": 8,
+        "hair": 1
+      },
+      "bindings": {
+        "rigid_reference_bone": 49,
+        "bone_parent": 86,
+        "analytic_cloth": 3,
+        "source_skin_weights": 4
+      },
+      "actualPoseBoneMatrixSha256": "4709cb8f998682d55a5dd3706bf91a59bfc6cd00a07e282f21f1f8bc9ceb1489",
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_stride_pose.blend",
+      "sha256": "70a506a1c14fbd72b0b99ac8ca4f9d77402ed98597b7d06a0e04cd75e91a8420",
+      "pose": "stride",
+      "wearableObjects": 142,
+      "roles": {
+        "cuirass": 14,
+        "pauldron": 10,
+        "cloth": 3,
+        "belt": 2,
+        "tasset": 30,
+        "glove": 6,
+        "forearmMetal": 30,
+        "boot": 8,
+        "shinMetal": 30,
+        "helmet": 8,
+        "hair": 1
+      },
+      "bindings": {
+        "rigid_reference_bone": 49,
+        "bone_parent": 86,
+        "analytic_cloth": 3,
+        "source_skin_weights": 4
+      },
+      "actualPoseBoneMatrixSha256": "5cb4017f02442a0c62aa9b6f7a52d8bed6033847ac32b49c53e73d5137b0b7ca",
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_sit_pose.blend",
+      "sha256": "a371fb674f5daee53036afbd9598f428c87999d3e5438b66eaeb703b33146a48",
+      "pose": "sit",
+      "wearableObjects": 142,
+      "roles": {
+        "cuirass": 14,
+        "pauldron": 10,
+        "cloth": 3,
+        "belt": 2,
+        "tasset": 30,
+        "glove": 6,
+        "forearmMetal": 30,
+        "boot": 8,
+        "shinMetal": 30,
+        "helmet": 8,
+        "hair": 1
+      },
+      "bindings": {
+        "rigid_reference_bone": 49,
+        "bone_parent": 86,
+        "analytic_cloth": 3,
+        "source_skin_weights": 4
+      },
+      "actualPoseBoneMatrixSha256": "727078f4f29ba86db25729c2b75533c76b131dc103d5416da7fa055e7c412bac",
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    },
+    {
+      "scene": "armor_full_body_view.blend",
+      "sha256": "b2ede06b1fd1712da729347b83a93794d2cd6e67444a7b87801232e53f660e9b",
+      "pose": "a",
+      "wearableObjects": 142,
+      "roles": {
+        "cuirass": 14,
+        "pauldron": 10,
+        "cloth": 3,
+        "belt": 2,
+        "tasset": 30,
+        "glove": 6,
+        "forearmMetal": 30,
+        "boot": 8,
+        "shinMetal": 30,
+        "helmet": 8,
+        "hair": 1
+      },
+      "bindings": {
+        "rigid_reference_bone": 49,
+        "bone_parent": 86,
+        "analytic_cloth": 3,
+        "source_skin_weights": 4
+      },
+      "actualPoseBoneMatrixSha256": "576f73dd6b813e0afd69cce21d07ded8f6827d34076539d3aa3571be56a33bf3",
+      "bodyAndGloveStoredDataReadBack": true,
+      "finiteNondegenerateEvaluatedArmor": true,
+      "actualArmorShadowsEnabled": true
+    }
+  ],
+  "normalReadbackExceptions": [],
+  "boundedRestCoverage": {
+    "regions": [
+      {
+        "region": "closed_front_chest",
+        "probes": [
+          {
+            "x": -4.0,
+            "z": 100.0,
+            "bodyDistance": 89.68669128417969,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2740554809570312
+          },
+          {
+            "x": -4.0,
+            "z": 102.0,
+            "bodyDistance": 87.98074340820312,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.7367401123046875
+          },
+          {
+            "x": -4.0,
+            "z": 104.0,
+            "bodyDistance": 87.7205581665039,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.7361831665039062
+          },
+          {
+            "x": -4.0,
+            "z": 106.0,
+            "bodyDistance": 88.67243194580078,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.9022903442382812
+          },
+          {
+            "x": -4.0,
+            "z": 108.0,
+            "bodyDistance": 90.46504211425781,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2049636840820312
+          },
+          {
+            "x": -4.0,
+            "z": 110.0,
+            "bodyDistance": 92.2400894165039,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.3213043212890625
+          },
+          {
+            "x": -4.0,
+            "z": 112.0,
+            "bodyDistance": 93.5648422241211,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.0680618286132812
+          },
+          {
+            "x": -2.0,
+            "z": 100.0,
+            "bodyDistance": 89.94288635253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.3866500854492188
+          },
+          {
+            "x": -2.0,
+            "z": 102.0,
+            "bodyDistance": 89.17726135253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2138519287109375
+          },
+          {
+            "x": -2.0,
+            "z": 104.0,
+            "bodyDistance": 88.69973754882812,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.8809890747070312
+          },
+          {
+            "x": -2.0,
+            "z": 106.0,
+            "bodyDistance": 89.55957794189453,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.1194686889648438
+          },
+          {
+            "x": -2.0,
+            "z": 108.0,
+            "bodyDistance": 90.82372283935547,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2311782836914062
+          },
+          {
+            "x": -2.0,
+            "z": 110.0,
+            "bodyDistance": 92.18547058105469,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2721786499023438
+          },
+          {
+            "x": -2.0,
+            "z": 112.0,
+            "bodyDistance": 93.6172866821289,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2341384887695312
+          },
+          {
+            "x": 0.0,
+            "z": 100.0,
+            "bodyDistance": 90.0299072265625,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2680892944335938
+          },
+          {
+            "x": 0.0,
+            "z": 102.0,
+            "bodyDistance": 89.98457336425781,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.45062255859375
+          },
+          {
+            "x": 0.0,
+            "z": 104.0,
+            "bodyDistance": 90.05078125,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.4939804077148438
+          },
+          {
+            "x": 0.0,
+            "z": 106.0,
+            "bodyDistance": 90.65182495117188,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.5567092895507812
+          },
+          {
+            "x": 0.0,
+            "z": 108.0,
+            "bodyDistance": 91.31843566894531,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.3768386840820312
+          },
+          {
+            "x": 0.0,
+            "z": 110.0,
+            "bodyDistance": 92.16942596435547,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.187347412109375
+          },
+          {
+            "x": 0.0,
+            "z": 112.0,
+            "bodyDistance": 93.76412963867188,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.3247451782226562
+          },
+          {
+            "x": 2.0,
+            "z": 100.0,
+            "bodyDistance": 89.94288635253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.3915481567382812
+          },
+          {
+            "x": 2.0,
+            "z": 102.0,
+            "bodyDistance": 89.17726135253906,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2347640991210938
+          },
+          {
+            "x": 2.0,
+            "z": 104.0,
+            "bodyDistance": 88.69974517822266,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.8823394775390625
+          },
+          {
+            "x": 2.0,
+            "z": 106.0,
+            "bodyDistance": 89.5595703125,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.102264404296875
+          },
+          {
+            "x": 2.0,
+            "z": 108.0,
+            "bodyDistance": 90.82372283935547,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2216949462890625
+          },
+          {
+            "x": 2.0,
+            "z": 110.0,
+            "bodyDistance": 92.1854476928711,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2647552490234375
+          },
+          {
+            "x": 2.0,
+            "z": 112.0,
+            "bodyDistance": 93.6172866821289,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.2359542846679688
+          },
+          {
+            "x": 4.0,
+            "z": 100.0,
+            "bodyDistance": 89.68670654296875,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.3010940551757812
+          },
+          {
+            "x": 4.0,
+            "z": 102.0,
+            "bodyDistance": 87.9807357788086,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.7340087890625
+          },
+          {
+            "x": 4.0,
+            "z": 104.0,
+            "bodyDistance": 87.72056579589844,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.7370834350585938
+          },
+          {
+            "x": 4.0,
+            "z": 106.0,
+            "bodyDistance": 88.67242431640625,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 0.8928985595703125
+          },
+          {
+            "x": 4.0,
+            "z": 108.0,
+            "bodyDistance": 90.46504974365234,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.1935653686523438
+          },
+          {
+            "x": 4.0,
+            "z": 110.0,
+            "bodyDistance": 92.2400894165039,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.3212661743164062
+          },
+          {
+            "x": 4.0,
+            "z": 112.0,
+            "bodyDistance": 93.56483459472656,
+            "armorAheadOfBody": true,
+            "armorBodyRayGapNative": 1.087677001953125
+          }
+        ],
+        "expectedCovered": true
+      },
+      {
+        "region": "open_central_back",
+        "probes": [
+          {
+            "x": -4.0,
+            "z": 102.0,
+            "bodyDistance": 94.98412322998047,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.381996154785156
+          },
+          {
+            "x": -4.0,
+            "z": 104.0,
+            "bodyDistance": 94.62660217285156,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -18.032455444335938
+          },
+          {
+            "x": -4.0,
+            "z": 106.0,
+            "bodyDistance": 94.50585174560547,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.303497314453125
+          },
+          {
+            "x": -4.0,
+            "z": 108.0,
+            "bodyDistance": 94.53256225585938,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.748809814453125
+          },
+          {
+            "x": -4.0,
+            "z": 110.0,
+            "bodyDistance": 95.02265167236328,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.615409851074219
+          },
+          {
+            "x": -4.0,
+            "z": 112.0,
+            "bodyDistance": 95.85830688476562,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.191146850585938
+          },
+          {
+            "x": -2.0,
+            "z": 102.0,
+            "bodyDistance": 95.01335906982422,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.628273010253906
+          },
+          {
+            "x": -2.0,
+            "z": 104.0,
+            "bodyDistance": 94.79814910888672,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.987716674804688
+          },
+          {
+            "x": -2.0,
+            "z": 106.0,
+            "bodyDistance": 94.66380310058594,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.478179931640625
+          },
+          {
+            "x": -2.0,
+            "z": 108.0,
+            "bodyDistance": 94.80036926269531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.185516357421875
+          },
+          {
+            "x": -2.0,
+            "z": 110.0,
+            "bodyDistance": 95.24262237548828,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.420928955078125
+          },
+          {
+            "x": -2.0,
+            "z": 112.0,
+            "bodyDistance": 95.99732971191406,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.164299011230469
+          },
+          {
+            "x": 0.0,
+            "z": 102.0,
+            "bodyDistance": 95.6420669555664,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.46685791015625
+          },
+          {
+            "x": 0.0,
+            "z": 104.0,
+            "bodyDistance": 95.35952758789062,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.723228454589844
+          },
+          {
+            "x": 0.0,
+            "z": 106.0,
+            "bodyDistance": 95.08475494384766,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.439544677734375
+          },
+          {
+            "x": 0.0,
+            "z": 108.0,
+            "bodyDistance": 94.944091796875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -14.726974487304688
+          },
+          {
+            "x": 0.0,
+            "z": 110.0,
+            "bodyDistance": 95.15279388427734,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.44708251953125
+          },
+          {
+            "x": 0.0,
+            "z": 112.0,
+            "bodyDistance": 95.99129486083984,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.096366882324219
+          },
+          {
+            "x": 2.0,
+            "z": 102.0,
+            "bodyDistance": 95.01335144042969,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.659591674804688
+          },
+          {
+            "x": 2.0,
+            "z": 104.0,
+            "bodyDistance": 94.79814910888672,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.989112854003906
+          },
+          {
+            "x": 2.0,
+            "z": 106.0,
+            "bodyDistance": 94.66380310058594,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -16.452194213867188
+          },
+          {
+            "x": 2.0,
+            "z": 108.0,
+            "bodyDistance": 94.80036926269531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.179878234863281
+          },
+          {
+            "x": 2.0,
+            "z": 110.0,
+            "bodyDistance": 95.24261474609375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.406692504882812
+          },
+          {
+            "x": 2.0,
+            "z": 112.0,
+            "bodyDistance": 95.99732208251953,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.163970947265625
+          },
+          {
+            "x": 4.0,
+            "z": 102.0,
+            "bodyDistance": 94.984130859375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.378334045410156
+          },
+          {
+            "x": 4.0,
+            "z": 104.0,
+            "bodyDistance": 94.62659454345703,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -18.032745361328125
+          },
+          {
+            "x": 4.0,
+            "z": 106.0,
+            "bodyDistance": 94.50585174560547,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -17.29638671875
+          },
+          {
+            "x": 4.0,
+            "z": 108.0,
+            "bodyDistance": 94.53255462646484,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -15.742019653320312
+          },
+          {
+            "x": 4.0,
+            "z": 110.0,
+            "bodyDistance": 95.02264404296875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -13.615303039550781
+          },
+          {
+            "x": 4.0,
+            "z": 112.0,
+            "bodyDistance": 95.8582992553711,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": -11.208969116210938
+          }
+        ],
+        "expectedCovered": false
+      },
+      {
+        "region": "open_abdomen",
+        "probes": [
+          {
+            "x": -4.0,
+            "z": 88.0,
+            "bodyDistance": 91.95670318603516,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 90.0,
+            "bodyDistance": 92.08356475830078,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 92.0,
+            "bodyDistance": 91.92073822021484,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 94.0,
+            "bodyDistance": 91.5223388671875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 96.0,
+            "bodyDistance": 90.92501068115234,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -4.0,
+            "z": 97.5,
+            "bodyDistance": 90.80677032470703,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 88.0,
+            "bodyDistance": 90.84808349609375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 90.0,
+            "bodyDistance": 90.78070068359375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 92.0,
+            "bodyDistance": 90.6455078125,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 94.0,
+            "bodyDistance": 90.60211181640625,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 96.0,
+            "bodyDistance": 90.59230041503906,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": -2.0,
+            "z": 97.5,
+            "bodyDistance": 90.28070068359375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 88.0,
+            "bodyDistance": 90.78890991210938,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 90.0,
+            "bodyDistance": 90.63679504394531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 92.0,
+            "bodyDistance": 90.48615264892578,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 94.0,
+            "bodyDistance": 90.4422836303711,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 96.0,
+            "bodyDistance": 90.47769927978516,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 0.0,
+            "z": 97.5,
+            "bodyDistance": 90.46607971191406,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 88.0,
+            "bodyDistance": 90.84807586669922,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 90.0,
+            "bodyDistance": 90.78070068359375,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 92.0,
+            "bodyDistance": 90.6455078125,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 94.0,
+            "bodyDistance": 90.60212707519531,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 96.0,
+            "bodyDistance": 90.5923080444336,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 2.0,
+            "z": 97.5,
+            "bodyDistance": 90.28070831298828,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 88.0,
+            "bodyDistance": 91.95670318603516,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 90.0,
+            "bodyDistance": 92.08356475830078,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 92.0,
+            "bodyDistance": 91.92073822021484,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 94.0,
+            "bodyDistance": 91.5223388671875,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 96.0,
+            "bodyDistance": 90.92501068115234,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          },
+          {
+            "x": 4.0,
+            "z": 97.5,
+            "bodyDistance": 90.80677032470703,
+            "armorAheadOfBody": false,
+            "armorBodyRayGapNative": null
+          }
+        ],
+        "expectedCovered": false
+      }
+    ],
+    "forearmMetalMaximumAbsXNative": 46.09999084472656,
+    "nativeWristMinimumAbsX": 46.55265130544551,
+    "shinMetalZNative": [
+      11.99997329711914,
+      37.91437530517578
+    ],
+    "scope": "Small rest-T central coverage regions and evaluated metal endpoints, excluding deferred hair; not complete surface clearance"
+  },
+  "limits": [
+    "The small central rest coverage grid does not certify complete surface or every posed triangle clearance.",
+    "Plates, tassets and curves retain rigid reference-bone construction; skirt has a bounded analytic field.",
+    "The source body and glove/boot construction remain Robert/Moranar-derived; source closures are retained.",
+    "Head, hair and materials are provisional; this is not final Б4 shape or user art acceptance.",
+    "Native NIF armor export, game animations/equipment/lighting and installed replacement remain UNIMPLEMENTED/UNTESTED."
+  ]
+}
