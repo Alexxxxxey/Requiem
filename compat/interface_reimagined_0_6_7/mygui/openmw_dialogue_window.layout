@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Optional Requiem dialogue compatibility for Interface Reimagined 0.6.7.
+     Load this data root after both mods; Interface Reimagined skins are required. -->
+<MyGUI type="Layout">
+    <Widget type="Window" skin="MW_Window_Transparent_Lower_Caption" layer="Windows" position="0 0 595 533" name="_Main">
+        <Property key="MinSize" value="380 330"/>
+
+        <Widget type="Widget" skin="MW_Box_Fade" position="365 0 214 528" align="Right VStretch">
+
+			<!-- Requiem v0.96z81ce / Interface Reimagined 0.6.7 compatibility:
+			     Keep the native Disposition widgets alive for OpenMW's C++ lookup,
+			     but make them impossible to render even if OpenMW toggles Visible=true. -->
+			<Widget type="ProgressBar" skin="MW_Progress_Blue" position="-1000 -1000 1 1"
+				align="Left Top" name="Disposition">
+				<Property key="Visible" value="false"/>
+				<Property key="Alpha" value="0"/>
+				<Widget type="TextBox" skin="ProgressText" position="0 0 1 1" name="DispositionText" align="Left Top">
+					<Property key="NeedMouse" value="false"/>
+					<Property key="Visible" value="false"/>
+					<Property key="Alpha" value="0"/>
+				 </Widget>
+			</Widget>
+			<!-- Requiem v0.96z81cg: OpenMW 0.51 hardcodes Persuasion as the first row.
+			     Keep sPersuasion untouched and clip only that first engine-owned row. -->
+			<Widget type="Widget" position="15 8 176 371" align="Right VStretch">
+				<Widget type="MWList" skin="MW_SimpleList" position="0 -24 176 395" name="TopicsList" align="Left Top HStretch">
+				</Widget>
+				<!-- Native NPC admission shifts the clipped list down. Catch the remaining
+				     part of its first button at the same font height, above every real service. -->
+				<Widget type="AutoSizedEditBox" skin="SandText" position="0 -14 176 1"
+				        align="Left Top" name="RequiemPersuasionHitMask">
+					<Property key="Caption" value="#{sPersuasion}"/>
+					<Property key="Alpha" value="0"/>
+					<Property key="NeedKey" value="false"/>
+					<Property key="NeedMouse" value="true"/>
+				</Widget>
+			</Widget>
+
+			<!-- The Goodbye button -->
+			<Widget type="Button" skin="MW_Button" position="15 390 176 26" name="ByeButton" align="Right Bottom">
+				<Property key="Caption" value="#{sGoodbye}"/>
+			</Widget>
+
+		</Widget>
+
+        <Widget type="Widget" skin="MW_Box_Fade" position="8 198 351 381" align="Bottom Stretch">
+
+			<Widget type="ScrollBar" skin="MW_VScroll_Thin" position="0 10 12 285" align="Left VStretch" name="VScroll">
+				<Property key="Visible" value="false"/>
+			</Widget>
+
+			<Widget type="Widget" position="10 30 280 250" align="Left Top Stretch">
+				<Widget type="BookPage" skin="MW_BookPage" position="0 0 280 245" name="History" align="Left Top Stretch">
+				 <Property key="FontName" value="Default"/>
+				<Property key="TextAlign" value="Right VCenter"/>
+				</Widget>
+			</Widget>
+
+
+		</Widget>
+
+
+    </Widget>
+</MyGUI>

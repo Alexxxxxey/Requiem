@@ -13,6 +13,7 @@ requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 local core = require('openmw.core')
 local I = require('openmw.interfaces')
 local types = require('openmw.types')
+local vfs = require('openmw.vfs')
 local world = require('openmw.world')
 local balance = require('scripts.Requiem.balance_config')
 local rules = require('scripts.Requiem.security_rules')
@@ -39,9 +40,26 @@ local activationInstalled = false
 -- z71 visual records are generated lazily after the game is fully initialized.
 -- This lets Requiem ship its own clean COLLADA lock geometry without requiring
 -- an ESP/OMWADDON record for each purely visual scene object. z71h deliberately uses Activator records, matching Skyrim-Inspired Lockpicking; unlike Static records these do not become static navmesh obstacles in exterior cells.
-local visualRecords = { plate = nil, cylinder = nil, wrench = nil, wrenchType = nil, attempted = false }
+local visualRecords = { pairs = {}, attempted = false }
 local valid
 local pendingSceneRemoval = {}
+
+-- Public item use (native inventory/quick keys included) selects an independent
+-- tool slot. Actual minigame hand presentation uses its existing direct equip
+-- transaction, so this does not interfere with accepted lock sessions or NPCs.
+if I.ItemUsage and type(I.ItemUsage.addHandlerForType) == 'function' then
+    for _, T in ipairs({Lockpick, Probe}) do
+        I.ItemUsage.addHandlerForType(T, function(item, actor)
+            if actor and Player.objectIsInstance(actor) and item and item:isValid()
+                and item.parentContainer == actor and item.count > 0 then
+                -- Spent tools are rejected by the slot owner as well; never
+                -- let native UseItem put a depleted probe/pick into the hand.
+                actor:sendEvent('RequiemSecurityToolSelect', {item=item})
+                return false
+            end
+        end)
+    end
+end
 
 local function tryRemove(object, count)
     if count ~= nil then
@@ -141,8 +159,11 @@ local function getCondition(pick, record)
     return math.max(0.0, condition), maxCondition
 end
 
-local function discardBrokenPick(session, reason)
-    if not session then return end
+local function removeSpentPick(pick)
+    if valid(pick) and pick.count > 0 then pick:remove(1) end
+end
+
+local function discardBrokenPickVisual(session, reason)
     local broken = session.brokenPick
     if valid(broken) then
         -- Hide first so even a deferred engine removal can never leave the broken
@@ -162,6 +183,12 @@ local function discardBrokenPick(session, reason)
     session.brokenPick = nil
     session.brokenPickRecordId = nil
     session.brokenPickInWorld = false
+end
+
+local function discardBrokenPick(session, reason)
+    removeSpentPick(session.spentPick)
+    session.spentPick = nil
+    discardBrokenPickVisual(session, reason)
 end
 
 local function returnPickToInventory(session, allowReEquip)
@@ -347,7 +374,7 @@ end
 local function findInventoryPick(player, recordId, preferEquipped)
     if preferEquipped == true then
         local equipped, equippedRecord = equippedInventoryPick(player, recordId)
-        if equipped and equippedRecord then
+        if equipped and equippedRecord and equipped.count > 0 then
             if cfg.debugLogging ~= false then
                 if requiemDebugEnabled() then print(string.format('%sTOOL LOOKUP | wanted=%s | source=equipped | found=%s',
                     TAG, tostring(recordId), tostring(equippedRecord.id or 'none'))) end
@@ -383,15 +410,6 @@ local function findInventoryPick(player, recordId, preferEquipped)
     return best, bestRecord
 end
 
-local function splitOneIfNeeded(pick)
-    if not valid(pick) then return nil end
-    local count = tonumber(pick.count) or 1
-    if count <= 1 then return pick end
-    local ok, one = pcall(pick.split, pick, 1)
-    if ok and one then return one end
-    return pick
-end
-
 local function consumeOrDestroy(pick, amount)
     if not valid(pick) then return nil, nil, false end
     local okRecord, record = pcall(Lockpick.record, pick)
@@ -402,16 +420,7 @@ local function consumeOrDestroy(pick, amount)
     local okData, data = pcall(Item.itemData, pick)
     if not okData or not data then return before, before, false end
 
-    if after <= 0.0001 then
-        -- OpenMW can convert a true zero-condition world Lockpick into a zero-count
-        -- ghost. Such an object may remain rendered but reject remove(1) with
-        -- "Can't remove 0 of 0 items". Keep the presentation object barely alive
-        -- until the drop completes, then explicitly remove the one-item object.
-        local visualCondition = math.max(0.0001, number(mini.brokenVisualCondition, 0.01))
-        local okWrite = pcall(function() data.condition = visualCondition end)
-        return before, 0.0, okWrite
-    end
-
+    if after <= 0.0001 then after = 0 end
     local okWrite = pcall(function() data.condition = after end)
     if not okWrite then return before, before, false end
 
@@ -428,11 +437,11 @@ local function replacementPick(player, requiredTier, normalAllowed, autoMode)
     -- remains authoritative. Otherwise follow the same auto-selection policy as
     -- the session start, including damaged-first tie breaking.
     local equipped, equippedRecord = equippedInventoryPick(player, nil)
-    if equipped and equippedRecord then
+    if equipped and equippedRecord and equipped.count > 0 then
         local isSkeleton = rules.isSkeletonKey(equippedRecord.id or equipped.recordId)
         local tier = rules.toolTier('lockpick', equippedRecord.quality)
         if isSkeleton or (normalAllowed == true and tier >= requiredTier) then
-            return splitOneIfNeeded(equipped), equippedRecord, 'equipped'
+            return equipped, equippedRecord, 'equipped'
         end
     end
 
@@ -446,7 +455,7 @@ local function replacementPick(player, requiredTier, normalAllowed, autoMode)
     local best, bestRecord, bestTier, bestQuality, bestCondition = nil, nil, -math.huge, -math.huge, math.huge
 
     for _, pick in pairs(all) do
-        if valid(pick) then
+        if valid(pick) and pick.count > 0 then
             local okRecord, record = pcall(Lockpick.record, pick)
             if okRecord and record then
                 local condition = getCondition(pick, record)
@@ -480,14 +489,14 @@ local function replacementPick(player, requiredTier, normalAllowed, autoMode)
     autoMode = tostring(autoMode or '')
     if autoMode == 'SettingsLockpickAutoManual' then return nil, nil, nil end
     if autoMode == 'SettingsLockpickAutoWeakest' then
-        if weakest and weakestRecord then return splitOneIfNeeded(weakest), weakestRecord, 'auto-weakest' end
-        if skeleton and skeletonRecord then return splitOneIfNeeded(skeleton), skeletonRecord, 'auto-weakest-skeleton-fallback' end
+        if weakest and weakestRecord then return weakest, weakestRecord, 'auto-weakest' end
+        if skeleton and skeletonRecord then return skeleton, skeletonRecord, 'auto-weakest-skeleton-fallback' end
         return nil, nil, nil
     end
 
     -- Default / best available: Skeleton Key is the strongest automatic choice.
-    if skeleton and skeletonRecord then return splitOneIfNeeded(skeleton), skeletonRecord, 'auto-best-skeleton' end
-    if best and bestRecord then return splitOneIfNeeded(best), bestRecord, 'auto-best' end
+    if skeleton and skeletonRecord then return skeleton, skeletonRecord, 'auto-best-skeleton' end
+    if best and bestRecord then return best, bestRecord, 'auto-best' end
     return nil, nil, nil
 end
 
@@ -509,7 +518,11 @@ end
 
 local function applyStrain(session, duration)
     duration = math.max(0.0, math.min(number(duration, 0.0), number(mini.maximumStrainPacketSeconds, 0.50)))
-    if duration <= 0.0 or not session or not valid(session.pick) then return true end
+    if duration <= 0.0 or not session or session.spentPick then return true end
+    if not valid(session.pick) or session.pick.parentContainer ~= session.player or session.pick.count ~= 1 then
+        reply(session.player, 'RequiemSecurityMinigameResult', {token = session.token, result = 'changed'})
+        return false, 'tool-changed'
+    end
 
     local amount = strainDamageRate(session) * duration
     if amount <= 0.0 then return true end
@@ -538,15 +551,15 @@ local function applyStrain(session, duration)
     -- because that artifact may have been the thing bypassing perk/tool/special gates.
     local brokenPick = session.pick
     local brokenRecord = session.record
-    -- The visual clone performs the fall; the real broken pick is removed from
-    -- inventory immediately so it cannot be selected again as a replacement.
+    -- Zero condition excludes the spent pick from selection. Keep it in the
+    -- hand until PLAYER equips the spare, so OpenMW never draws empty fists
+    -- between two picks. Replacement or exit consumes it once.
+    session.spentPick = brokenPick
     session.brokenPick = session.scenePick
     session.scenePick = nil
     session.brokenPickRecordId = tostring(brokenRecord and brokenRecord.id or brokenPick.recordId or '')
     session.brokenPickInWorld = session.pickInWorld == true
     session.pickInWorld = false
-    pcall(brokenPick.remove, brokenPick, 1)
-
     local nextPick, nextRecord, replacementSource = replacementPick(
         session.player,
         math.max(1, number(session.tier, 1)),
@@ -564,7 +577,7 @@ local function applyStrain(session, duration)
         session.pendingPickPos = nil
         session.pendingPickRot = nil
         session.nextPickTeleportAt = 0.0
-        session.replacementVisualLocked = valid(session.brokenPick)
+        session.replacementVisualLocked = true
         local condition, maxCondition = getCondition(nextPick, nextRecord)
         reply(session.player, 'RequiemSecurityMinigameToolReplaced', {
             token = session.token,
@@ -689,12 +702,13 @@ local function beginSession(data)
         tierRow = rules.lockTier(lockLevel, object.recordId, keyRecordId)
     end
 
+    -- Equipping a native lockpick unstacks one in place. Pass its inventory
+    -- reference to PLAYER. GameObject:split returns a disabled world object.
     local pick, record = findInventoryPick(player, data.recordId, data.preferEquipped == true)
     if not pick or not record then
         reply(player, 'RequiemSecurityMinigameResult', { result = 'tool-missing' })
         return
     end
-    pick = splitOneIfNeeded(pick)
     local condition, maxCondition = getCondition(pick, record)
     local skeletonKey = rules.isSkeletonKey(record.id or pick.recordId)
 
@@ -844,13 +858,41 @@ local function miscModelByRecordId(recordId)
     return model, nil
 end
 
-local function ensureVisualRecords()
+local function lockVisualPair(style)
+    local cached = visualRecords.pairs[style]
+    if cached then return cached end
+    local visual = mini.visuals
+    local assets = style == 'ordinary' and visual or visual.styles[style]
+    local plate, cylinder
+    if vfs.fileExists(assets.plateModel) and vfs.fileExists(assets.cylinderModel) then
+        plate = createVisualActivator(assets.plateModel)
+        cylinder = createVisualActivator(assets.cylinderModel)
+    end
+    local pair = { plate = plate, cylinder = cylinder, style = style }
+    if not (plate and cylinder) then
+        print(TAG .. 'Incomplete lock visual pair: ' .. style)
+        if style ~= 'ordinary' then pair = lockVisualPair('ordinary') end
+    end
+    visualRecords.pairs[style] = pair
+    return pair
+end
+
+local function targetVisualStyle(object)
+    local model = lower(object.type.record(object).model):gsub('\\', '/'):gsub('^meshes/', '')
+    for style, assets in pairs(mini.visuals.styles) do
+        for _, path in ipairs(assets.targetModels) do
+            if model == path then return style end
+        end
+    end
+    return 'ordinary'
+end
+
+local function ensureWrenchRecord()
     if visualRecords.attempted then return end
     visualRecords.attempted = true
 
+    -- Baked OSG assets avoid the COLLADA stream-loader failure; DAE sources remain editable.
     local visual = mini.visuals or {}
-    local platePath = tostring(visual.plateModel or 'meshes/Requiem/security/lock_plate.dae')
-    local cylinderPath = tostring(visual.cylinderModel or 'meshes/Requiem/security/lock_rotor.dae')
     local wrenchPath = nil
     local wrenchSource = 'disabled'
     local wrenchResolveErr = nil
@@ -873,8 +915,6 @@ local function ensureVisualRecords()
         wrenchSource = 'fallback-dae'
     end
 
-    local plateId, plateErr = createVisualActivator(platePath)
-    local cylinderId, cylinderErr = createVisualActivator(cylinderPath)
     local wrenchId, wrenchErr = nil, 'disabled'
     local wrenchType = 'none'
     if wrenchPath then
@@ -892,16 +932,14 @@ local function ensureVisualRecords()
             wrenchType = wrenchId and 'ActivatorSafeDAE' or 'none'
         end
     end
-    visualRecords.plate = plateId
-    visualRecords.cylinder = cylinderId
     visualRecords.wrench = wrenchId
     visualRecords.wrenchType = wrenchType
 
     if cfg.debugLogging ~= false then
-        if requiemDebugEnabled() then print(string.format('%sVISUAL RECORDS | plate=%s cylinder=%s wrench=%s | wrenchType=%s wrenchSource=%s model=%s resolve=%s | errors=%s/%s/%s',
-            TAG, tostring(plateId), tostring(cylinderId), tostring(wrenchId), tostring(wrenchType),
+        if requiemDebugEnabled() then print(string.format('%sWRENCH RECORD | wrench=%s | wrenchType=%s wrenchSource=%s model=%s resolve=%s | error=%s',
+            TAG, tostring(wrenchId), tostring(wrenchType),
             tostring(wrenchSource), tostring(wrenchPath or 'none'), tostring(wrenchResolveErr or 'none'),
-            tostring(plateErr or 'none'), tostring(cylinderErr or 'none'), tostring(wrenchErr or 'none'))) end
+            tostring(wrenchErr or 'none'))) end
     end
 end
 
@@ -912,26 +950,28 @@ local function scenePose(data)
     if not session or tonumber(data.token) ~= tonumber(session.token) then return end
     if not valid(player) or not player.cell then return end
 
-    if not valid(session.sceneCase) then
-        ensureVisualRecords()
+    if session.sceneScale == nil then
+        if not valid(session.object) then return end
+        local pair = lockVisualPair(targetVisualStyle(session.object))
+        ensureWrenchRecord()
         -- Deliberately no vanilla fallback here. A missing custom visual must
         -- never turn into unrelated Dwemer gears again.
         local sceneScale = math.max(0.1, number(data.sceneScale, 1.0))
         session.sceneScale = sceneScale
-        if visualRecords.plate then
-            session.sceneCase = createSceneObject(visualRecords.plate, number(mini.sceneCaseScale, 1.0) * sceneScale)
+        if pair.plate then
+            session.sceneCase = createSceneObject(pair.plate, number(mini.sceneCaseScale, 1.0) * sceneScale)
         end
-        if visualRecords.cylinder then
-            session.sceneCylinder = createSceneObject(visualRecords.cylinder, number(mini.sceneCylinderScale, 1.0) * sceneScale)
+        if pair.cylinder then
+            session.sceneCylinder = createSceneObject(pair.cylinder, number(mini.sceneCylinderScale, 1.0) * sceneScale)
         end
         if visualRecords.wrench then
             session.sceneWrench = createSceneObject(visualRecords.wrench, number(mini.sceneWrenchScale, 1.0) * sceneScale)
         end
         if cfg.debugLogging ~= false then
-            if requiemDebugEnabled() then print(string.format('%sSCENE SPAWN | token=%d | plate=%s cylinder=%s wrench=%s wrenchType=%s | sceneScale=%.2f | custom=%s | inventoryPick=%s record=%s',
+            if requiemDebugEnabled() then print(string.format('%sSCENE SPAWN | token=%d | plate=%s cylinder=%s wrench=%s wrenchType=%s | sceneScale=%.2f | style=%s | inventoryPick=%s record=%s',
                 TAG, session.token, tostring(session.sceneCase ~= nil), tostring(session.sceneCylinder ~= nil),
                 tostring(session.sceneWrench ~= nil), tostring(visualRecords.wrenchType or '?'), sceneScale,
-                tostring(visualRecords.plate ~= nil and visualRecords.cylinder ~= nil),
+                pair.style,
                 tostring(valid(session.pick)), tostring(session.record and session.record.id or '?'))) end
         end
     end
@@ -949,7 +989,9 @@ local function scenePose(data)
     -- A zero-condition pick that just broke remains a real Lockpick object for a
     -- short presentation beat. The player script supplies its falling pose; it is
     -- removed only after the fall completes.
-    if valid(session.brokenPick) and data.brokenPickPos and data.brokenPickRot then
+    if data.brokenPickLanded then
+        discardBrokenPickVisual(session, 'drop-complete')
+    elseif valid(session.brokenPick) and data.brokenPickPos and data.brokenPickRot then
         pcall(session.brokenPick.teleport, session.brokenPick, player.cell, data.brokenPickPos, data.brokenPickRot)
         session.brokenPickInWorld = true
     end
@@ -1035,7 +1077,6 @@ local function selectToolSession(data)
 
     removeActivePickVisual(session, 'selector-switch')
 
-    pick = splitOneIfNeeded(pick)
     session.pick = pick
     session.record = record
     session.skeletonKey = skeleton
@@ -1289,8 +1330,32 @@ local function onInit()
     if cfg.debugLogging ~= false then if requiemDebugEnabled() then print(TAG .. 'READY | v0.96z80zh | NATIVE ITEM PICK + SAFE DAE LOCK | fixed-zero keyway | vanilla Wooden Knife via generated Probe visual (actor-safe) | third-person scaled scene anchor | CLASSIC CIRCULAR KEYHOLE ACTIVE | TRUE KEYHOLE APERTURE | visibility-tuned SecretMaster/Skeleton pass | stable lower-slot wrench | centred circular chamber | non-inverted controls | dual-tool blocked shake | broken-pick zero-count ghost fix | audio-ready | pick insert/drop animation | real Lockpick items | deferred lock cleanup | pressure damage | success wear=OFF | numeric RNG=OFF') end end
 end
 
-local function onLoad()
+-- The interaction ends on load. Native world objects survive a save, so keep
+-- their exact disposal receipts, including a broken visual still in flight.
+local function onSave()
+    local visuals = {}
+    local spentPicks = {}
+    for _, row in ipairs(pendingSceneRemoval) do
+        visuals[#visuals + 1] = row.object
+    end
+    for _, session in pairs(sessions) do
+        if session.spentPick then spentPicks[#spentPicks + 1] = session.spentPick end
+        for _, key in ipairs({'sceneCase', 'sceneCylinder', 'sceneWrench', 'scenePick', 'brokenPick'}) do
+            if valid(session[key]) then visuals[#visuals + 1] = session[key] end
+        end
+    end
+    return {visuals = visuals, spentPicks = spentPicks, nextToken = nextToken}
+end
+
+local function onLoad(data)
     cleanupAll('load')
+    if data then
+        nextToken = data.nextToken
+        for _, pick in ipairs(data.spentPicks or {}) do removeSpentPick(pick) end
+        for _, object in ipairs(data.visuals) do
+            queueSceneRemoval(object, 'saved-scene')
+        end
+    end
     installActivationHooks()
 end
 
@@ -1298,6 +1363,7 @@ return {
     engineHandlers = {
         onInit = onInit,
         onLoad = onLoad,
+        onSave = onSave,
         onUpdate = processGlobalUpdate,
     },
     eventHandlers = {

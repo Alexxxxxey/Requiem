@@ -1,0 +1,167 @@
+{
+  "date": "2026-10-28",
+  "baseline_commit": "3c597cd",
+  "commit_created": false,
+  "status": {
+    "design": "DECIDED",
+    "implementation": "IMPLEMENTED",
+    "numeric_tuning": "TEST / NOT FINAL",
+    "focused_mocked_api_models": "TESTED / PASS",
+    "native_gameplay_after_change": "UNTESTED"
+  },
+  "scope": [
+    "cliff racer",
+    "cliff racer_diseased",
+    "cliff racer_blighted"
+  ],
+  "approved_behavior": "Catch, attack, briefly clear the body, approach again; no mandatory overtaking or large combat circles. Existing pre-combat watch remains.",
+  "implementation": {
+    "combat_phases": [
+      "approach",
+      "attack",
+      "clearance",
+      "reacquire",
+      "blocked",
+      "recover",
+      "evade"
+    ],
+    "ownership": "Existing animal response, flight runner and predator attack/victim pipeline. Admitted finite combat episode is separate from fresh sight. Loss removes native Combat and pending attacks; copied approach leg <=160/.25s then frozen-point turn; already committed clearance remains frozen <=.45s.",
+    "damage": "One actual animation Hit with exact victim first physical ray, reach120; damage40/58 unchanged.",
+    "acquisition_probe": "Read-only same ray; only slow targets outside nominal135 and within256, facing/timer satisfied. No receipt/serial/payment/success log.",
+    "animation": "Whole attack2 from start to stop, All mask, no startPoint. Stationary playback2.2 (~.364s installed windup); moving windup target.20s gives playback~4.0. Applied per-attack speed is stored without mutating base profile.",
+    "saves": "Current version preserves serial/evasion cooldown and aborts transient attack/navigation; fresh perception required. No old-save migration.",
+    "external_dependencies": "No third-party code/data/assets edited; no new registration or native-addon rebuild in this task."
+  },
+  "selected_balance_snapshot_not_owner": {
+    "physical_reach": 120,
+    "planning_start_distance": 135,
+    "stationary_probe_max_distance": 256,
+    "moving_windup_seconds": 0.2,
+    "stationary_attack_playback": 2.2,
+    "clearance_outward": 30,
+    "clearance_side": 100,
+    "clearance_seconds": 0.45,
+    "clearance_turn_degrees_per_second": 360,
+    "clearance_speed": 0.9,
+    "clearance_arrival_distance": 40,
+    "close_arc_radius": 120,
+    "close_arc_max_seconds": 2.5,
+    "close_arc_min_forward_navigation": 250,
+    "flight_multiplier_unchanged": 1.5
+  },
+  "validation": {
+    "syntax_files": [
+      "scripts/Requiem/cliff_racer_tactics.lua",
+      "scripts/Requiem/predator_attacks.lua",
+      "scripts/Requiem/small_animal_behavior.lua",
+      "scripts/Requiem/balance_config.lua",
+      "tools/test_cliff_racer_combat_loop.lua",
+      "tools/test_cliff_racer_pursuit.lua",
+      "tools/test_cliff_racer_tactics.lua",
+      "tools/test_cliff_racer_attacks.lua",
+      "tools/test_cliff_racer_observer.lua"
+    ],
+    "model_files": [
+      "tools/test_cliff_racer_combat_loop.lua",
+      "tools/test_cliff_racer_pursuit.lua",
+      "tools/test_cliff_racer_tactics.lua",
+      "tools/test_cliff_racer_attacks.lua",
+      "tools/test_cliff_racer_observer.lua",
+      "tools/test_cliff_racer_evasion.lua",
+      "tools/test_property_watch_flight.lua",
+      "tools/test_small_animal_behavior.lua",
+      "tools/test_small_animal_observer.lua",
+      "tools/test_predator_attacks.lua",
+      "tools/test_predator_tactics.lua",
+      "tools/test_predator_evasion.lua",
+      "tools/test_creature_attack_contact.lua",
+      "tools/test_small_animal_attacks.lua",
+      "tools/test_property_watch_partial_run.lua"
+    ],
+    "syntax_count": 9,
+    "model_count": 15,
+    "registered_paths_present_at_check": 204,
+    "result": "PASS",
+    "full_observer_model_metrics": [
+      {
+        "scenario": "stationary bodies70+20",
+        "seconds": 12,
+        "contacts": 8,
+        "first_contact_seconds": 2.16,
+        "max_contact_gap_seconds": 1.4,
+        "animation_plays": 8,
+        "pinned_frames": 160
+      },
+      {
+        "scenario": "stationary bodies90+35",
+        "seconds": 12,
+        "contacts": 8,
+        "first_contact_seconds": 2.1,
+        "max_contact_gap_seconds": 1.48,
+        "animation_plays": 8,
+        "pinned_frames": 160
+      },
+      {
+        "scenario": "retreat300 bodies70+20",
+        "seconds": 12,
+        "contacts": 2,
+        "first_contact_seconds": 5.36,
+        "max_contact_gap_seconds": 5.74,
+        "animation_plays": 2,
+        "pinned_frames": 24
+      }
+    ],
+    "real_clearance_metrics": [
+      {
+        "scenario": "stationary bodies70+20",
+        "completed": 7,
+        "minimum_displacement": 38.95,
+        "maximum_displacement": 44.66
+      },
+      {
+        "scenario": "stationary bodies90+35",
+        "completed": 7,
+        "minimum_displacement": 38.95,
+        "maximum_displacement": 44.74
+      },
+      {
+        "scenario": "retreat300 bodies70+20",
+        "completed": 2,
+        "minimum_displacement": 45.79,
+        "maximum_displacement": 48.6
+      }
+    ],
+    "model_boundaries": "Actual observer240deg FOV, copied sight samples, real helper/tactic/runner/executor, independent physics spheres, native absolute keys and fully pinned translation. Physics shapes are stress assumptions, not measured native colliders. Stationary actor/victim70+20 and90+35; moving70+20, actor360 versus target300.",
+    "additional_assertions": [
+      "All/start/stop and applied2.2 versus key-derived moving speed, no pose seek",
+      "Strict physical ray120, once-only serial, actual late dodge and walls",
+      "Frozen clearance goal with actual displacement and progress toward goal >5, duration <=.45 + one .02 timestep tolerance",
+      "Rear-FOV loss/reacquisition, hidden/stale/jumping sight, foreign/control/death/space/lifecycle",
+      "Current save/load cancels transient clip and old Hit; resumes on fresh sight",
+      "Ground animal/hound/shared runner/contact consumers"
+    ],
+    "negative_regression_probe": {
+      "method": "Isolated in-memory dofile replacement only; production files unchanged. Restore old flight.update combat argument sight and ownedCombat instead of mode==combat.",
+      "result": "Expected failure at test_cliff_racer_observer.lua: lost sight must retain finite admitted attention without watch circles or new hidden attacks."
+    },
+    "clearance_test_correction": "Original .45s clearance with turn180 could only turn in place; previous moving gap4.98s was a false positive for real retreat. Real tangential clearance/turn360 gives gap5.74s; regression bound6s retains >=2 physical hits/12s and first<=6s. This is not a guaranteed gameplay attack interval."
+  },
+  "known_limits": [
+    "Native animation smoothness, slopes/walls/packs, real moving collider shapes and current saves remain UNTESTED.",
+    "Conservative centered moving spheres70+35 at flyer360/retreat300 can still fail to admit a strike. Passing moving70+20 and larger stationary90+35 do not establish every shape. Inspect native physical evidence before tuning to unmeasured dimensions.",
+    "Finite territorial leash/lost-evidence releases remain legitimate; there is no hidden-target homing."
+  ],
+  "source_sha256": {
+    "scripts/Requiem/cliff_racer_tactics.lua": "fcf63ab582facb16075f98c9ac18ce27cda57b132279508b72aed22b31bc64ce",
+    "scripts/Requiem/predator_attacks.lua": "3334f06c3d14a951ad63a149cd66a693fa7c0a47ad82531de4ba6afe11c1483d",
+    "scripts/Requiem/small_animal_behavior.lua": "a0a51733fcf7ca49f9708fd087d0b3f2896581624d36cfd2a9244cff247263f5",
+    "scripts/Requiem/balance_config.lua": "e79f8c8761ce0315aacf51c0408fa77b7658e728a6be984b13b94636551c00f6",
+    "tools/test_cliff_racer_combat_loop.lua": "71969764aa9f025fbbb3c85208e6d3f91114ca6f1c382a9aef683976c0b7219a",
+    "tools/test_cliff_racer_pursuit.lua": "92d5014c5d43b65e26d566255fe9351c71936580c169f685e45183ee606129f6",
+    "tools/test_cliff_racer_tactics.lua": "f3e780ba532447e0ff6dde7ee07131b690690ba74b08235bf4a90595faa74629",
+    "tools/test_cliff_racer_attacks.lua": "7a4ac2afd41e8acab108ea803a1e04d2ef774bbde3cb089b2617aedec46310ac",
+    "tools/test_cliff_racer_observer.lua": "bc6c7a2a1c030b759deb953ddfb3b933c9f6527221b124dc3f4e2740fb1d849d"
+  },
+  "cliff_racers_balance_scope_sha256": "98ff0ad4adcc33f7c778c4ffc24a17f1fc884dd46444018fa5db24dcd75baaa2",
+  "previous_native_evidence": "docs/data/animal_balance/20261028_cliff_racer_pursuit.json (predates this simplified loop)"
+}

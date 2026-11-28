@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-27",
+  "source": "User screenshot071 and installed OpenMW0.51 log at23:48:10",
+  "status": "IMPLEMENTED; native pre-fix hearing observations TESTED; focused turn/perception/control models TESTED; native turn after fix UNTESTED",
+  "screenshot": {
+    "name": "screenshot071.png",
+    "savedAt": "23:48:10.541",
+    "observation": "Two Foragers in front of the player face away; screenshot alone does not establish their internal detection state."
+  },
+  "receipts": [
+    "[23:48:10.180 I] L@0x5b2[scripts/requiem/stealth_observer.lua]:\t[Requiem:ThreatObserver] Фуражир квама [kwama forager] -> WARNING | score=42.4 dist=231 LoS=true front=false visualContact=false invis=false(0.0/none safe=false) hearingCombat=false fov=0.00 vis=1.00 move=0.75 speed=246 noiseMode=run x1.00 spell=0.00(/) weapon=0.00(/) occ=1.00 armor=0.0 x1.00 muffle=1.00 sneak=false skill=100 eff=100 detectx=1.00 visual=0.0/s prox=0.0/s noise=20.9/s mem=inf/0.0s floor=0.0 Fight=0.0 origFight=0.0 response=territorial warn=0.0/6.0s search=none 0.0s lkp=none:inf engineCombat=false debugHostile=false blind=0.0 visualRangex=1.00",
+    "[23:48:10.180 I] L@0x5b3[scripts/requiem/stealth_observer.lua]:\t[Requiem:ThreatObserver] Фуражир квама [kwama forager blighted] -> WARNING | score=36.3 dist=364 LoS=true front=false visualContact=false invis=false(0.0/none safe=false) hearingCombat=false fov=0.00 vis=1.00 move=0.75 speed=246 noiseMode=run x1.00 spell=0.00(/) weapon=0.00(/) occ=1.00 armor=0.0 x1.00 muffle=1.00 sneak=false skill=100 eff=100 detectx=1.00 visual=0.0/s prox=0.0/s noise=19.1/s mem=inf/0.0s floor=0.0 Fight=0.0 origFight=0.0 response=territorial warn=0.0/6.0s search=none 0.0s lkp=none:inf engineCombat=false debugHostile=false blind=0.0 visualRangex=1.00",
+    "[23:48:10.541 I] /Users/aleksey/Library/Application Support/openmw/screenshots/screenshot071.png has been saved",
+    "[23:48:16.989 I] L@0x5b3[scripts/requiem/stealth_observer.lua]:\t[Requiem:ThreatObserver] Фуражир квама [kwama forager blighted] -> COMBAT | score=99.6 dist=308 LoS=true front=true visualContact=true invis=false(0.0/none safe=false) hearingCombat=false fov=0.61 vis=1.00 move=0.75 speed=246 noiseMode=run x1.00 spell=0.00(/) weapon=0.00(/) occ=1.00 armor=0.0 x1.00 muffle=1.00 sneak=false skill=100 eff=100 detectx=1.00 visual=21.6/s prox=0.0/s noise=19.9/s mem=inf/0.0s floor=0.0 Fight=0.0 origFight=0.0 response=territorial warn=0.0/6.0s search=none 0.0s lkp=none:inf engineCombat=false debugHostile=false blind=0.0 visualRangex=1.00",
+    "[23:48:16.989 I] L@0x5b3[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager blighted [@0x5b3] DECISION | combat-requested | mode=combat | target=@0x1"
+  ],
+  "findings": [
+    "At23:48:10.180 ordinary Forager distance231 and blighted distance364; front=false, visualContact=false, Sneak=false; real common movement noise20.9/s and19.1/s, score42.4/36.3, WARNING, no native Combat.",
+    "Both receive qualified heard evidence, but small_animal_behavior.update formerly returned immediately in aware mode, leaving native Wander without a turn.",
+    "Blighted Forager starts native Combat only after front=true/visualContact=true at23:48:16.989. This corroborates missing audible attention, not missing hearing calculations."
+  ],
+  "change": "Use existing stationary navmesh-runner hold in aware mode to face the copied perceived point. No new detector, live hidden coordinates, native Combat from sound alone, route or tuning.",
+  "checks": {
+    "luaSyntax": 3,
+    "luaModels": 5,
+    "registeredPaths": 202,
+    "result": "PASS",
+    "coverage": [
+      "Actual helper across all four attacking profiles; frozen qualified rear cues, yaw cap, stationary NoAttack, expiry, close visual Combat handoff, control/foreign-package/load guards",
+      "Actual observer and real noise formula at screenshot distances231/364 for ordinary/blighted Foragers; no motion/Combat from sound alone, copied sound retained under quiet hidden movement, visual release-to-native-Combat",
+      "Shared visual/hearing/Muffle/quiet/range/current-profile relay",
+      "Actual Calm and ranged Fear defenses/control/lifecycle"
+    ]
+  },
+  "nativeTurnAfterFix": "UNTESTED; user game left untouched",
+  "remainingChecks": [
+    "Repeat rear unsneaking approach after full restart",
+    "Quiet/Sneak/Muffle and hidden sound expiry in actual game",
+    "Foreign commands, Calm and current save/load during audible attention"
+  ]
+}

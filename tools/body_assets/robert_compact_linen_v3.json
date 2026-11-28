@@ -1,0 +1,315 @@
+{
+  "id": "requiem_robert_compact_linen_v3",
+  "status": "Closer garment fit and level rear band / native art acceptance pending",
+  "sourceBodySha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "reference": "docs/assets/character_visuals/body3_underwear_wraps_v1/simple_wraps_a.png",
+  "skinParts": [
+    "Tri Chest 0",
+    "Tri Groin 0",
+    "Tri Right Upper Leg"
+  ],
+  "sectionAxisY": 0.75,
+  "sectionStep": 0.2,
+  "normalEpsilon": 1e-12,
+  "transferCandidateCount": 32,
+  "chest": {
+    "thetaSegments": 128,
+    "verticalSegments": 56,
+    "bottomZ": 99.8,
+    "frontBottomDrop": 0.2,
+    "topZ": 104.8,
+    "frontTopRise": 2.1,
+    "clearance": 0.18,
+    "thickness": 0.04,
+    "hemLift": 0.035,
+    "hemWidth": 0.028,
+    "wrinkleAmplitude": 0.035,
+    "wrinkleTurns": 2.0,
+    "wrinkleRows": 3.2,
+    "foldAmplitude": 0.07,
+    "foldWidth": 0.032,
+    "foldCenter": 0.48,
+    "foldSlant": 0.18,
+    "overlaps": [
+      {
+        "name": "Chest linen lower overlap",
+        "thetaStart": -3.141592653589793,
+        "thetaEnd": 3.141592653589793,
+        "center": 0.36,
+        "slant": 0.25,
+        "width": 0.22,
+        "clearance": 0.02,
+        "thickness": 0.025,
+        "verticalSegments": 9,
+        "backSlant": -0.075
+      },
+      {
+        "name": "Chest linen upper overlap",
+        "thetaStart": -3.141592653589793,
+        "thetaEnd": 3.141592653589793,
+        "center": 0.66,
+        "slant": -0.24,
+        "width": 0.2,
+        "clearance": 0.04,
+        "thickness": 0.025,
+        "verticalSegments": 9,
+        "backSlant": 0.085
+      }
+    ],
+    "sideTopDrop": 0.0,
+    "sideTopPower": 4,
+    "tensionFolds": [
+      {
+        "center": 0.19,
+        "slant": 0.15,
+        "phase": 0.0,
+        "amplitude": 0.08,
+        "width": 0.038
+      },
+      {
+        "center": 0.48,
+        "slant": -0.21,
+        "phase": 0.0,
+        "amplitude": 0.09,
+        "width": 0.036
+      },
+      {
+        "center": 0.79,
+        "slant": 0.13,
+        "phase": 0.0,
+        "amplitude": 0.07,
+        "width": 0.035
+      }
+    ],
+    "edgeTurn": {
+      "amplitude": 0.07,
+      "width": 0.018,
+      "centers": [
+        0.025,
+        0.975
+      ]
+    },
+    "neutralTopFit": {
+      "pose": "a",
+      "frontCosineFade": [
+        0.0,
+        0.5
+      ],
+      "maximumDropNative": 2.4,
+      "iterations": 16,
+      "toleranceNative": 0.002
+    }
+  },
+  "hips": {
+    "thetaSegments": 128,
+    "verticalSegments": 36,
+    "bottomZ": 66.5,
+    "frontBottomDrop": 0.0,
+    "topZ": 83.0,
+    "frontTopRise": -0.7,
+    "clearance": 0.14,
+    "thickness": 0.045,
+    "hemLift": 0.035,
+    "hemWidth": 0.022,
+    "wrinkleAmplitude": 0.04,
+    "wrinkleTurns": 2.0,
+    "wrinkleRows": 3.0,
+    "foldAmplitude": 0.04,
+    "foldWidth": 0.04,
+    "foldCenter": 0.5,
+    "foldSlant": 0.21,
+    "overlaps": [
+      {
+        "name": "Hips linen diagonal overlap",
+        "thetaStart": -1.3,
+        "thetaEnd": 4.983185307179586,
+        "center": 0.57,
+        "slant": 0.24,
+        "width": 0.52,
+        "clearance": 0.025,
+        "thickness": 0.025,
+        "verticalSegments": 16,
+        "phase": 2.8707963267948964,
+        "gatherAtAnchor": {
+          "theta": -1.3,
+          "nearCenter": 0.87,
+          "farCenter": 0.45,
+          "nearWidth": 0.2,
+          "farWidth": 0.58
+        }
+      }
+    ],
+    "tensionFolds": [],
+    "drapeEase": {
+      "amount": 0.35,
+      "centerZ": 75.0,
+      "radiusZ": 4.2,
+      "frontCosineGate": [
+        0.2,
+        0.9
+      ]
+    },
+    "motionHemEase": {
+      "amount": 0.7,
+      "fractionFade": [
+        0.35,
+        0.75
+      ],
+      "frontCosineGate": [
+        0.2,
+        0.8
+      ]
+    },
+    "gatheredFolds": {
+      "anchorTheta": -1.3,
+      "nearFractions": [
+        0.92,
+        0.945,
+        0.965,
+        0.985
+      ],
+      "farFractions": [
+        0.13,
+        0.32,
+        0.52,
+        0.72
+      ],
+      "widths": [
+        0.033,
+        0.038,
+        0.042,
+        0.048
+      ],
+      "amplitudes": [
+        0.2,
+        0.27,
+        0.24,
+        0.18
+      ],
+      "gatherAmplitude": 0.09,
+      "gatherAngularWidth": 0.4,
+      "gatherTurns": 8.0
+    },
+    "edgeTurn": {
+      "amplitude": 0.065,
+      "width": 0.016,
+      "centers": [
+        0.018,
+        0.982
+      ]
+    },
+    "lowerClearance": {
+      "amount": 0.34,
+      "fadeFractions": [
+        0.25,
+        0.65
+      ]
+    }
+  },
+  "knot": {
+    "theta": -1.3,
+    "z": 82.35,
+    "radialLift": 0.34,
+    "loopLength": 0.88,
+    "loopWidth": 0.54,
+    "loopDepth": 0.22,
+    "loopSegments": 32,
+    "crossSegments": 10,
+    "secondLoopAngle": 1.0,
+    "tailWidth": 1.05,
+    "tailLengths": [
+      3.4,
+      4.1
+    ],
+    "tailLean": [
+      -0.3,
+      0.35
+    ],
+    "tailRadialDrop": 0.2,
+    "tailTwist": 0.35,
+    "tailThickness": 0.055,
+    "tailSegments": 20,
+    "tailWidthSegments": 4,
+    "secondLoopRadialOffset": 0.12,
+    "tailRootSeparation": 0.4,
+    "tailTipTaper": 0.18,
+    "tailSurfaceClearance": 0.12
+  },
+  "tileExtentNative": 14.0,
+  "chestBinding": {
+    "redirectRoots": [
+      "Bip01 L Clavicle",
+      "Bip01 R Clavicle"
+    ],
+    "targetBone": "Bip01 Spine2",
+    "reason": "Retain local source arm and Clavicle binding at the side of a strapless wrap, fading smoothly into thorax anchoring toward front/back centers.",
+    "sharedOverlayBinding": {
+      "sourceMesh": "Chest linen continuous wrap",
+      "method": "Shared piecewise-linear full bone field on the chest core material coordinates; no independent overlap binding."
+    },
+    "sideArmRetentionSine": [
+      0.55,
+      0.9
+    ]
+  },
+  "hipBinding": {
+    "frontGateCosine": [
+      -0.15,
+      0.7
+    ],
+    "frontThighFadeZ": [
+      68.0,
+      75.5
+    ],
+    "bilateralBlendX": [
+      -6,
+      6
+    ],
+    "leftThighBone": "Bip01 L Thigh",
+    "rightThighBone": "Bip01 R Thigh",
+    "reason": "Continuous anterior cloth uses an analytic smooth height transition from thigh-following hem to the pelvis-held waist; source posterior binding and non-thigh ratios stay intact. No per-vertex body projection or maximum with raw thigh weights.",
+    "lateralHeightLift": {
+      "rangeX": [
+        1.0,
+        10.0
+      ],
+      "amount": 3.0
+    },
+    "sharedOverlayBinding": {
+      "sourceMesh": "Hips linen continuous wrap",
+      "method": "Shared piecewise-linear full bone-weight field on the core cloth material coordinates (theta, vertical fraction); no independent overlay pose solve."
+    },
+    "method": "Smooth analytic thigh fraction and bilateral front drape; full shared core field on the overlay."
+  },
+  "innerLiner": {
+    "enabled": true,
+    "frontTopZ": 77.8,
+    "backTopZ": 78.2,
+    "bottomZ": 68.5,
+    "frontY": 6.4,
+    "backY": -5.6,
+    "frontWidth": 8.0,
+    "backWidth": 8.6,
+    "crotchWidth": 6.2,
+    "clearance": 0.1,
+    "thickness": 0.04,
+    "lengthSegments": 28,
+    "widthSegments": 14,
+    "skinParts": [
+      "Tri Groin 0"
+    ],
+    "reason": "A plain hidden linen loin strip keeps pelvic coverage beneath the open short wrap during seated/deep poses. It has no sewn trouser legs and does not alter the standing outer silhouette.",
+    "anchorBone": "Bip01 Pelvis"
+  },
+  "compactFit": {
+    "bodyJson": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+    "bodyFrozen": true,
+    "garmentsJson": "docs/assets/bodies/female_fit_v1/robert_compact_linen_v3/garments.json",
+    "linenSource": "docs/assets/bodies/female_fit_v1/robert_compact_linen_v2/textures/linen_albedo_tile.png",
+    "linenSourceSha256": "44026e197498b7de02f5f39cca13b4652ede1533cde44bacbeccc98e04783847",
+    "nativeTexture": "textures/Requiem/bodies/robert_frame/linen_wraps.dds",
+    "nativeTextureResolution": 2048,
+    "scope": "Garment-only closer fit and level posterior chest band; frozen Robert6158 skin/UV/rig, same V2 linen tile.",
+    "poseRecipes": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/candidate/form_study_report.json"
+  }
+}

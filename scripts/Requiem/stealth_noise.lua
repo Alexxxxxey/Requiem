@@ -123,4 +123,8 @@ function M.baseNoiseProfile(actor, cfg, stealthProfile)
     }
 end
 
+function M.movementRate(hearing,proximity,mode,emission,occlusion)
+    return hearing*proximity*mode*emission*occlusion
+end
+
 return M

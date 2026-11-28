@@ -13,6 +13,27 @@ if not I.Settings then
 end
 
 local l10n = core.l10n(common.l10n)
+local compactBindings = require('scripts.Requiem.settings_binding')
+local bindingHandlers = compactBindings.register(I.Settings)
+
+input.registerAction {
+    key = common.markFavoriteActionKey,
+    type = input.ACTION_TYPE.Boolean,
+    l10n = common.l10n,
+    name = 'SettingsMarkFavoriteName',
+    description = 'SettingsMarkFavoriteDescription',
+    defaultValue = false,
+}
+
+-- The compact binding renderer edits the same physical assignment in
+-- this section. Seed only our own key. Escape clears it with a device-less
+-- record, which must stay cleared after a restart.
+local bindings = require('openmw.storage').playerSection('OMWInputBindings')
+if bindings:get(common.markFavoriteBindingSettingKey) == nil then
+    bindings:set(common.markFavoriteBindingSettingKey, {
+        type='action', key=common.markFavoriteActionKey, device='keyboard', button=input.KEY.F,
+    })
+end
 
 input.registerAction {
     key = common.perkMenuActionKey,
@@ -95,6 +116,33 @@ input.registerAction {
     defaultValue = false,
 }
 
+input.registerAction {
+    key = common.staffCastActionKey,
+    type = input.ACTION_TYPE.Boolean,
+    l10n = common.l10n,
+    name = l10n('SettingsStaffCastName'),
+    description = l10n('SettingsStaffCastDescription'),
+    defaultValue = false,
+}
+
+input.registerAction {
+    key = common.offhandThrowActionKey,
+    type = input.ACTION_TYPE.Boolean,
+    l10n = common.l10n,
+    name = l10n('SettingsOffhandThrowTestName'),
+    description = l10n('SettingsOffhandThrowTestDescription'),
+    defaultValue = false,
+}
+
+input.registerAction {
+    key = common.meleeContactMarkActionKey,
+    type = input.ACTION_TYPE.Boolean,
+    l10n = common.l10n,
+    name = l10n('SettingsMeleeContactMarkName'),
+    description = l10n('SettingsMeleeContactMarkDescription'),
+    defaultValue = false,
+}
+
 I.Settings.registerPage({
     key = common.settingsPageKey,
     l10n = common.l10n,
@@ -127,8 +175,16 @@ I.Settings.registerGroup({
             },
         },
         {
+            key = common.markFavoriteBindingSettingKey,
+            renderer = compactBindings.rendererKey,
+            name = l10n('SettingsMarkFavoriteName'),
+            description = l10n('SettingsMarkFavoriteDescription'),
+            default = common.markFavoriteBindingSettingKey,
+            argument = {type='action', key=common.markFavoriteActionKey},
+        },
+        {
             key = common.perkMenuBindingSettingKey,
-            renderer = 'inputBinding',
+            renderer = compactBindings.rendererKey,
             name = l10n('SettingsPerkMenuKeyName'),
             description = l10n('SettingsPerkMenuKeyDescription'),
             default = common.perkMenuBindingSettingKey,
@@ -151,7 +207,7 @@ I.Settings.registerGroup({
     settings = {
         {
             key = common.guardBindingSettingKey,
-            renderer = 'inputBinding',
+            renderer = compactBindings.rendererKey,
             name = l10n('SettingsGuardKeyName'),
             description = l10n('SettingsGuardKeyDescription'),
             default = common.guardBindingSettingKey,
@@ -173,7 +229,7 @@ I.Settings.registerGroup({
     settings = {
         {
             key = common.sprintBindingSettingKey,
-            renderer = 'inputBinding',
+            renderer = compactBindings.rendererKey,
             name = l10n('SettingsSprintKeyName'),
             description = l10n('SettingsSprintKeyDescription'),
             -- OpenMW inputBinding has no physical default binding for mod actions.
@@ -194,7 +250,7 @@ I.Settings.registerGroup({
         },
         {
             key = common.dodgeBindingSettingKey,
-            renderer = 'inputBinding',
+            renderer = compactBindings.rendererKey,
             name = l10n('SettingsDodgeKeyName'),
             description = l10n('SettingsDodgeKeyDescription'),
             default = common.dodgeBindingSettingKey,
@@ -225,7 +281,7 @@ I.Settings.registerGroup({
     settings = {
         {
             key = common.abilityBindingSettingKey,
-            renderer = 'inputBinding',
+            renderer = compactBindings.rendererKey,
             name = l10n('SettingsAbilityKeyName'),
             description = l10n('SettingsAbilityKeyDescription'),
             default = common.abilityBindingSettingKey,
@@ -248,8 +304,24 @@ I.Settings.registerGroup({
     permanentStorage = true,
     settings = {
         {
+            key = common.offhandThrowBindingSettingKey,
+            renderer = compactBindings.rendererKey,
+            name = l10n('SettingsOffhandThrowTestName'),
+            description = l10n('SettingsOffhandThrowTestDescription'),
+            default = common.offhandThrowBindingSettingKey,
+            argument = { type = 'action', key = common.offhandThrowActionKey },
+        },
+        {
+            key = common.staffCastBindingSettingKey,
+            renderer = compactBindings.rendererKey,
+            name = l10n('SettingsStaffCastName'),
+            description = l10n('SettingsStaffCastDescription'),
+            default = common.staffCastBindingSettingKey,
+            argument = { type = 'action', key = common.staffCastActionKey },
+        },
+        {
             key = common.quickCastBindingSettingKey,
-            renderer = 'inputBinding',
+            renderer = compactBindings.rendererKey,
             name = l10n('SettingsQuickCastKeyName'),
             description = l10n('SettingsQuickCastKeyDescription'),
             default = common.quickCastBindingSettingKey,
@@ -279,7 +351,7 @@ I.Settings.registerGroup({
         },
         {
             key = common.smithingBindingSettingKey,
-            renderer = 'inputBinding',
+            renderer = compactBindings.rendererKey,
             name = l10n('SettingsSmithingKeyName'),
             description = l10n('SettingsSmithingKeyDescription'),
             default = common.smithingBindingSettingKey,
@@ -302,7 +374,7 @@ I.Settings.registerGroup({
     settings = {
         {
             key = common.enchantingBindingSettingKey,
-            renderer = 'inputBinding',
+            renderer = compactBindings.rendererKey,
             name = l10n('SettingsEnchantingKeyName'),
             description = l10n('SettingsEnchantingKeyDescription'),
             default = common.enchantingBindingSettingKey,
@@ -325,7 +397,7 @@ I.Settings.registerGroup({
     settings = {
         {
             key = common.cookingBindingSettingKey,
-            renderer = 'inputBinding',
+            renderer = compactBindings.rendererKey,
             name = l10n('SettingsCookingKeyName'),
             description = l10n('SettingsCookingKeyDescription'),
             default = common.cookingBindingSettingKey,
@@ -419,6 +491,18 @@ I.Settings.registerGroup({
             description = l10n('SettingsDebugLoggingDescription'),
             default = false,
         },
+        {
+            key = common.meleeContactMarkBindingSettingKey,
+            renderer = compactBindings.rendererKey,
+            name = l10n('SettingsMeleeContactMarkName'),
+            description = l10n('SettingsMeleeContactMarkDescription'),
+            default = common.meleeContactMarkBindingSettingKey,
+            argument = {
+                type = 'action',
+                key = common.meleeContactMarkActionKey,
+            },
+        },
     },
 })
 
+return {engineHandlers=bindingHandlers}

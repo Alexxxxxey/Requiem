@@ -51,7 +51,12 @@ local function finalDirectCost(spellOrId, externalMultiplier)
     if spell == nil then return nil, nil, 'no-spell' end
 
     local b = rules.getCostBreakdown(spell)
-    if not b then return nil, nil, 'non-curated' end
+    if not b then
+        local record = type(spell)=='string' and core.magic.spells.records[spell] or spell
+        local profile = record and require('scripts.Requiem.spell_cast_profiles').get(record.id)
+        if not profile or profile.directBaseCost ~= true then return nil,nil,'non-curated' end
+        b={id=record.id,baseCost=record.cost,finalCost=record.cost}
+    end
 
     local costMultiplier = math.max(0.0, number(externalMultiplier, 1.0))
     local finalCost = math.max(0.0, number(b.finalCost, number(b.baseCost, 0.0)) * costMultiplier)
@@ -361,7 +366,7 @@ local function onInputAction(action)
     if action ~= input.ACTION.Use then return end
     local ok, spell = pcall(Actor.getSelectedSpell, self)
     local profile = ok and spell and castProfiles.get(spell.id) or nil
-    if profile and tostring(profile.type or 'release') == 'release' then
+    if profile and (profile.type == 'channel' or tostring(profile.type or 'release') == 'release') then
         -- Profiled release spells are owned by the casting controller. Direct
         -- executors reserve/pay Magicka when preparation begins; this native
         -- input hook must never create a second cost transaction.

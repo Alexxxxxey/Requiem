@@ -1,0 +1,26 @@
+# Match transfers and offscreen rest exactly. Blend a planted step into sitting.
+blending_rules:
+  - from: "*"
+    to: "requiembed*lowpillow*"
+    easing: linear
+    duration: 0
+  - from: "*"
+    to: "requiemground*lowpillow*"
+    easing: linear
+    duration: 0
+  - from: "*"
+    to: "requiemhighbed*lowpillow*"
+    easing: linear
+    duration: 0
+  - from: "*"
+    to: "requiemclimbbed*lowpillow*"
+    easing: linear
+    duration: 0
+  - from: "requiemstridebed*"
+    to: "requiembednorth*lowpillow*"
+    easing: sineInOut
+    duration: 0.22
+  - from: "requiemstridebed*"
+    to: "requiembedsouth*lowpillow*"
+    easing: sineInOut
+    duration: 0.22

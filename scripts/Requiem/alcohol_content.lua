@@ -13,6 +13,7 @@ requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 local core = require('openmw.core')
 local content = require('openmw.content')
 local balance = require('scripts.Requiem.balance_config')
+local rules = require('scripts.Requiem.alcohol_rules')
 
 local cfg = balance.alcohol or {}
 local pureEffects = ((balance.pureBonuses or {}).effects or {})
@@ -44,21 +45,6 @@ local function number(v, fallback)
     v = tonumber(v)
     if v == nil then return fallback or 0.0 end
     return v
-end
-
-local function timerStepSeconds()
-    return math.max(1, math.floor(number(cfg.activeEffectTimerStepSeconds, 5.0) + 0.5))
-end
-
-local function maxTimerSeconds()
-    local decay = math.max(0.0001, number(cfg.decayPerSecond, 0.10))
-    local maxLevel = math.max(1.0, number(cfg.maxLevel, 100.0))
-    local step = timerStepSeconds()
-    return math.max(step, math.ceil((maxLevel / decay) / step) * step)
-end
-
-local function timerSpellId(stage, seconds)
-    return string.format('rq_itx_%s_%04d', tostring(stage), math.max(1, math.floor(number(seconds, 1))))
 end
 
 local function ensureLegacyStageAbility(row)
@@ -114,9 +100,41 @@ local function registerLegacyStageAbilities()
     return count
 end
 
-local function ensureTimerStageEffect(row)
+local function stageDescription(stage)
+    local row = (cfg.stages or {})[stage] or {}
+    local lines = {L('AlcoholActiveDescription')}
+    local function compact(value) return string.format('%g',value) end
+    local function penalty(field, key, percentage)
+        local value = math.max(0, number(row[field], 0))
+        if percentage then value = math.min(100, value) end
+        if value > 0 then lines[#lines+1] = L(key, {value=compact(value)}) end
+    end
+    penalty('spellCostIncreasePercent', 'AlcoholPenaltySpellCost')
+    penalty('attackBlockStaminaCostIncreasePercent', 'AlcoholPenaltyAttackBlock')
+    penalty('noiseIncreasePercent', 'AlcoholPenaltyNoise')
+    penalty('movementPenaltyPercent', 'AlcoholPenaltyMovement', true)
+    penalty('sprintSpeedPenaltyPercent', 'AlcoholPenaltySprint', true)
+    penalty('aimSwayDegrees', 'AlcoholPenaltyAim')
+    if stage == tostring(cfg.fallStageKey or 'severe') then
+        local interval = math.max(0.05, number(cfg.fallCheckIntervalSeconds, 0.25))
+        local fallsEnabled = number(row.fallKnockdownDurationSeconds, 0) > 0
+        if fallsEnabled then
+            lines[#lines+1] = L('AlcoholPenaltyFallTriggers', {interval=compact(interval)})
+            local duration = math.max(0.05, number(row.fallKnockdownDurationSeconds, 1.30))
+            lines[#lines+1] = L('AlcoholPenaltyRecovery', {duration=compact(duration)})
+        end
+    end
+    if #lines == 1 then lines[#lines+1] = L('AlcoholNoPenalties') end
+    return table.concat(lines,'\n')
+end
+
+local function ensureTimerStageEffect(stage, row)
     if not row or not row.effectId then return false end
-    if content.magicEffects.records[row.effectId] then return true end
+    if content.magicEffects.records[row.effectId] then
+        content.magicEffects.records[row.effectId] = {
+            template=content.magicEffects.records[row.effectId],description=stageDescription(stage)}
+        return true
+    end
 
     -- Use the same vanilla Drain Fatigue visual family as the bottle's
     -- "Intoxication +X" display effect. Do not substitute the purple Burden icon.
@@ -128,7 +146,7 @@ local function ensureTimerStageEffect(row)
     content.magicEffects.records[row.effectId] = {
         template = template,
         name = L(row.nameKey),
-        description = L('AlcoholActiveDescription'),
+        description = stageDescription(stage),
         baseCost = 0.0,
         school = 'restoration',
         harmful = true,
@@ -150,15 +168,15 @@ local function ensureTimerStageEffect(row)
 end
 
 local function registerTimerSpells()
-    local step = timerStepSeconds()
-    local maxSeconds = maxTimerSeconds()
+    local step = cfg.activeEffectTimerStepSeconds
+    local maxSeconds = rules.maxTimerSeconds
     local effectCount, spellCount = 0, 0
 
     for stage, row in pairs(TIMER_STAGE_EFFECTS) do
-        if ensureTimerStageEffect(row) then
+        if ensureTimerStageEffect(stage, row) then
             effectCount = effectCount + 1
             for seconds = step, maxSeconds, step do
-                content.spells.records[timerSpellId(stage, seconds)] = {
+                content.spells.records[rules.timerId(stage, seconds)] = {
                     name = L('AlcoholActiveGroupName'),
                     type = content.spells.TYPE.Spell,
                     cost = 0,

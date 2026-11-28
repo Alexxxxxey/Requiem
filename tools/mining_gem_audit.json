@@ -1,0 +1,1410 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-12",
+  "status": "IMPLEMENTED_MODELS_AND_NATIVE_SYNTHETIC_TRANSACTION_TESTED_REAL_SWING_AND_BALANCE_UNTESTED",
+  "distribution": {
+    "status": "IMPLEMENTED_NATIVE_SYNTHETIC_TRANSACTION_TESTED",
+    "rollsPerFullyMinedVein": 6,
+    "baseFindCount": 1,
+    "maxBonusPerVein": "No extra cap: six independent payout rolls before permanent exhaustion.",
+    "excludedMaterials": [
+      "diamond"
+    ],
+    "excludedStoneKeys": [
+      "pearl",
+      "blackpearl",
+      "goldpearl"
+    ],
+    "byMaterial": {
+      "ironOre": {
+        "chance": 0.01,
+        "probabilityAtLeastOnePerFullVein": 0.058519850599,
+        "expectedUncappedStoneCountPerFullVein": 0.06,
+        "averageGemGoldValue": 125.0,
+        "expectedUncappedGemGoldValuePerFullVein": 7.5,
+        "items": [
+          {
+            "key": "garnet",
+            "id": "ab_ingmine_garnet_01",
+            "weight": 50,
+            "count": 1,
+            "type": "INGR",
+            "value": 125,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "blacktourmaline",
+            "id": "ab_ingmine_blacktourmaline_01",
+            "weight": 30,
+            "count": 1,
+            "type": "INGR",
+            "value": 125,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "tourmaline",
+            "id": "ab_ingmine_tourmaline_01",
+            "weight": 20,
+            "count": 1,
+            "type": "INGR",
+            "value": 125,
+            "source": "OAAB Data"
+          }
+        ]
+      },
+      "coal": {
+        "chance": 0.01,
+        "probabilityAtLeastOnePerFullVein": 0.058519850599,
+        "expectedUncappedStoneCountPerFullVein": 0.06,
+        "averageGemGoldValue": 75.0,
+        "expectedUncappedGemGoldValuePerFullVein": 4.5,
+        "items": [
+          {
+            "key": "amber",
+            "id": "ab_ingmine_amber_01",
+            "weight": 100,
+            "count": 1,
+            "type": "INGR",
+            "value": 75,
+            "source": "OAAB Data"
+          }
+        ]
+      },
+      "silverOre": {
+        "chance": 0.02,
+        "probabilityAtLeastOnePerFullVein": 0.11415761913600009,
+        "expectedUncappedStoneCountPerFullVein": 0.12,
+        "averageGemGoldValue": 158.75,
+        "expectedUncappedGemGoldValuePerFullVein": 19.05,
+        "items": [
+          {
+            "key": "amethyst",
+            "id": "ab_ingmine_amethyst_01",
+            "weight": 30,
+            "count": 1,
+            "type": "INGR",
+            "value": 200,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "sapphire",
+            "id": "ab_ingmine_sapphire_01",
+            "weight": 30,
+            "count": 1,
+            "type": "INGR",
+            "value": 150,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "topaz",
+            "id": "ab_ingmine_topaz_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 125,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "emerald",
+            "id": "ingred_emerald_01",
+            "weight": 15,
+            "count": 1,
+            "type": "INGR",
+            "value": 150,
+            "source": "Morrowind"
+          }
+        ]
+      },
+      "orichalcumOre": {
+        "chance": 0.03,
+        "probabilityAtLeastOnePerFullVein": 0.1670279950710002,
+        "expectedUncappedStoneCountPerFullVein": 0.18,
+        "averageGemGoldValue": 142.5,
+        "expectedUncappedGemGoldValuePerFullVein": 25.65,
+        "items": [
+          {
+            "key": "peridot",
+            "id": "ab_ingmine_peridot_01",
+            "weight": 40,
+            "count": 1,
+            "type": "INGR",
+            "value": 150,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "topaz",
+            "id": "ab_ingmine_topaz_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 125,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "tourmaline",
+            "id": "ab_ingmine_tourmaline_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 125,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "ruby",
+            "id": "ingred_ruby_01",
+            "weight": 10,
+            "count": 1,
+            "type": "INGR",
+            "value": 200,
+            "source": "Morrowind"
+          }
+        ]
+      },
+      "rawGlass": {
+        "chance": 0.04,
+        "probabilityAtLeastOnePerFullVein": 0.21724221030400015,
+        "expectedUncappedStoneCountPerFullVein": 0.24,
+        "averageGemGoldValue": 167.5,
+        "expectedUncappedGemGoldValuePerFullVein": 40.2,
+        "items": [
+          {
+            "key": "emerald",
+            "id": "ingred_emerald_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 150,
+            "source": "Morrowind"
+          },
+          {
+            "key": "sapphire",
+            "id": "ab_ingmine_sapphire_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 150,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "firejade",
+            "id": "ab_ingmine_firejade_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 150,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "ruby",
+            "id": "ingred_ruby_01",
+            "weight": 20,
+            "count": 1,
+            "type": "INGR",
+            "value": 200,
+            "source": "Morrowind"
+          },
+          {
+            "key": "bluediamond",
+            "id": "ab_ingmine_bluediamond",
+            "weight": 5,
+            "count": 1,
+            "type": "INGR",
+            "value": 300,
+            "source": "OAAB Data"
+          }
+        ]
+      },
+      "rawEbony": {
+        "chance": 0.05,
+        "probabilityAtLeastOnePerFullVein": 0.2649081093750002,
+        "expectedUncappedStoneCountPerFullVein": 0.30000000000000004,
+        "averageGemGoldValue": 232.5,
+        "expectedUncappedGemGoldValuePerFullVein": 69.75,
+        "items": [
+          {
+            "key": "amethyst",
+            "id": "ab_ingmine_amethyst_01",
+            "weight": 30,
+            "count": 1,
+            "type": "INGR",
+            "value": 200,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "diamond",
+            "id": "ingred_diamond_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 250,
+            "source": "Morrowind"
+          },
+          {
+            "key": "ruby",
+            "id": "ingred_ruby_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 200,
+            "source": "Morrowind"
+          },
+          {
+            "key": "reddiamond",
+            "id": "ab_ingmine_reddiamond",
+            "weight": 10,
+            "count": 1,
+            "type": "INGR",
+            "value": 300,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "bluediamond",
+            "id": "ab_ingmine_bluediamond",
+            "weight": 10,
+            "count": 1,
+            "type": "INGR",
+            "value": 300,
+            "source": "OAAB Data"
+          }
+        ]
+      },
+      "adamantiumOre": {
+        "chance": 0.05,
+        "probabilityAtLeastOnePerFullVein": 0.2649081093750002,
+        "expectedUncappedStoneCountPerFullVein": 0.30000000000000004,
+        "averageGemGoldValue": 260.0,
+        "expectedUncappedGemGoldValuePerFullVein": 78.0,
+        "items": [
+          {
+            "key": "diamond",
+            "id": "ingred_diamond_01",
+            "weight": 35,
+            "count": 1,
+            "type": "INGR",
+            "value": 250,
+            "source": "Morrowind"
+          },
+          {
+            "key": "reddiamond",
+            "id": "ab_ingmine_reddiamond",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 300,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "bluediamond",
+            "id": "ab_ingmine_bluediamond",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 300,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "firejade",
+            "id": "ab_ingmine_firejade_01",
+            "weight": 15,
+            "count": 1,
+            "type": "INGR",
+            "value": 150,
+            "source": "OAAB Data"
+          }
+        ]
+      },
+      "goldOre": {
+        "chance": 0.03,
+        "probabilityAtLeastOnePerFullVein": 0.1670279950710002,
+        "expectedUncappedStoneCountPerFullVein": 0.18,
+        "averageGemGoldValue": 163.75,
+        "expectedUncappedGemGoldValuePerFullVein": 29.474999999999998,
+        "items": [
+          {
+            "key": "emerald",
+            "id": "ingred_emerald_01",
+            "weight": 20,
+            "count": 1,
+            "type": "INGR",
+            "value": 150,
+            "source": "Morrowind"
+          },
+          {
+            "key": "sapphire",
+            "id": "ab_ingmine_sapphire_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 150,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "topaz",
+            "id": "ab_ingmine_topaz_01",
+            "weight": 25,
+            "count": 1,
+            "type": "INGR",
+            "value": 125,
+            "source": "OAAB Data"
+          },
+          {
+            "key": "ruby",
+            "id": "ingred_ruby_01",
+            "weight": 20,
+            "count": 1,
+            "type": "INGR",
+            "value": 200,
+            "source": "Morrowind"
+          },
+          {
+            "key": "diamond",
+            "id": "ingred_diamond_01",
+            "weight": 10,
+            "count": 1,
+            "type": "INGR",
+            "value": 250,
+            "source": "Morrowind"
+          }
+        ]
+      }
+    }
+  },
+  "nativeInputs": {
+    "status": "READ_ONLY_SOURCE_AND_WINNING_RECORDS_VERIFIED",
+    "gemCount": 17,
+    "miningEligibleCount": 14,
+    "sourceHashes": [
+      {
+        "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm",
+        "sha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+        "matchingIds": [
+          "ingred_diamond_01",
+          "ingred_emerald_01",
+          "ingred_pearl_01",
+          "ingred_ruby_01"
+        ]
+      },
+      {
+        "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Bloodmoon.esm",
+        "sha256": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997",
+        "matchingIds": [
+          "ingred_emerald_01"
+        ]
+      },
+      {
+        "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm",
+        "sha256": "b7e87201c2683415cafc3a23462acd32dd6c9b276b91da2813a6f17ef0412e5f",
+        "matchingIds": [
+          "ab_ingmine_amber_01",
+          "ab_ingmine_amethyst_01",
+          "ab_ingmine_blackpearl_01",
+          "ab_ingmine_blacktourmaline_01",
+          "ab_ingmine_bluediamond",
+          "ab_ingmine_firejade_01",
+          "ab_ingmine_garnet_01",
+          "ab_ingmine_goldpearl_01",
+          "ab_ingmine_peridot_01",
+          "ab_ingmine_reddiamond",
+          "ab_ingmine_sapphire_01",
+          "ab_ingmine_topaz_01",
+          "ab_ingmine_tourmaline_01"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "key": "diamond",
+        "inputId": "ingred_diamond_01",
+        "resultId": "requiem_gem_powder_diamond",
+        "source": "Morrowind",
+        "catalogValue": 250,
+        "powderEffects": [
+          {
+            "key": "fortifyMagicka",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "lockpickingPrecision",
+            "slot": 2,
+            "potency": 3
+          },
+          {
+            "key": "resistMagic",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "spellAbsorption",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ingred_diamond_01",
+          "recordType": "INGR",
+          "name": "Бриллиант",
+          "value": 250,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "n\\Ingred_diamond_01.NIF",
+          "plugin": "Morrowind.esm",
+          "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm"
+        },
+        "winningRecord": {
+          "recordId": "ingred_diamond_01",
+          "recordType": "INGR",
+          "name": "Бриллиант",
+          "value": 250,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "n\\Ingred_diamond_01.NIF",
+          "plugin": "Morrowind.esm",
+          "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 62
+      },
+      {
+        "key": "ruby",
+        "inputId": "ingred_ruby_01",
+        "resultId": "requiem_gem_powder_ruby",
+        "source": "Morrowind",
+        "catalogValue": 200,
+        "powderEffects": [
+          {
+            "key": "restoreHealth",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "restoreStamina",
+            "slot": 2,
+            "potency": 3
+          },
+          {
+            "key": "meleeDamage",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "resistFire",
+            "slot": 4,
+            "potency": 2
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ingred_ruby_01",
+          "recordType": "INGR",
+          "name": "Рубин",
+          "value": 200,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "n\\Ingred_ruby_01.NIF",
+          "plugin": "Morrowind.esm",
+          "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm"
+        },
+        "winningRecord": {
+          "recordId": "ingred_ruby_01",
+          "recordType": "INGR",
+          "name": "Рубин",
+          "value": 200,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "n\\Ingred_ruby_01.NIF",
+          "plugin": "Morrowind.esm",
+          "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 50
+      },
+      {
+        "key": "emerald",
+        "inputId": "ingred_emerald_01",
+        "resultId": "requiem_gem_powder_emerald",
+        "source": "Morrowind",
+        "catalogValue": 150,
+        "powderEffects": [
+          {
+            "key": "staminaRegeneration",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "waterBreathing",
+            "slot": 2,
+            "potency": 3
+          },
+          {
+            "key": "restoreStamina",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "resistPoison",
+            "slot": 4,
+            "potency": 2
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ingred_emerald_01",
+          "recordType": "INGR",
+          "name": "Изумруд",
+          "value": 150,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "n\\Ingred_emerald_01.NIF",
+          "plugin": "Morrowind.esm",
+          "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm"
+        },
+        "winningRecord": {
+          "recordId": "ingred_emerald_01",
+          "recordType": "INGR",
+          "name": "Изумруд",
+          "value": 150,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "n\\Ingred_emerald_01.NIF",
+          "plugin": "Bloodmoon.esm",
+          "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Bloodmoon.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 37
+      },
+      {
+        "key": "pearl",
+        "inputId": "ingred_pearl_01",
+        "resultId": "requiem_gem_powder_pearl",
+        "source": "Morrowind",
+        "catalogValue": 100,
+        "powderEffects": [
+          {
+            "key": "waterBreathing",
+            "slot": 1,
+            "potency": 2
+          },
+          {
+            "key": "resistPoison",
+            "slot": 2,
+            "potency": 2
+          },
+          {
+            "key": "restoreHealth",
+            "slot": 3,
+            "potency": 1
+          },
+          {
+            "key": "magickaRegeneration",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ingred_pearl_01",
+          "recordType": "INGR",
+          "name": "Жемчужина",
+          "value": 100,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "n\\Ingred_pearl_01.NIF",
+          "plugin": "Morrowind.esm",
+          "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm"
+        },
+        "winningRecord": {
+          "recordId": "ingred_pearl_01",
+          "recordType": "INGR",
+          "name": "Жемчужина",
+          "value": 100,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "n\\Ingred_pearl_01.NIF",
+          "plugin": "Morrowind.esm",
+          "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm"
+        },
+        "miningEligible": false,
+        "groundPowderValue": 25
+      },
+      {
+        "key": "amber",
+        "inputId": "ab_ingmine_amber_01",
+        "resultId": "requiem_gem_powder_amber",
+        "source": "OAAB Data",
+        "catalogValue": 75,
+        "powderEffects": [
+          {
+            "key": "fortifyHealth",
+            "slot": 1,
+            "potency": 2
+          },
+          {
+            "key": "healthRegeneration",
+            "slot": 2,
+            "potency": 2
+          },
+          {
+            "key": "resistShock",
+            "slot": 3,
+            "potency": 1
+          },
+          {
+            "key": "lingeringDamageHealth",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_amber_01",
+          "recordType": "INGR",
+          "name": "Amber",
+          "value": 75,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_amber_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_amber_01",
+          "recordType": "INGR",
+          "name": "Amber",
+          "value": 75,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_amber_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 18
+      },
+      {
+        "key": "amethyst",
+        "inputId": "ab_ingmine_amethyst_01",
+        "resultId": "requiem_gem_powder_amethyst",
+        "source": "OAAB Data",
+        "catalogValue": 200,
+        "powderEffects": [
+          {
+            "key": "magickaRegeneration",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "spellCostReduction",
+            "slot": 2,
+            "potency": 3
+          },
+          {
+            "key": "resistMagic",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "fortifyMagicka",
+            "slot": 4,
+            "potency": 2
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_amethyst_01",
+          "recordType": "INGR",
+          "name": "Amethyst",
+          "value": 200,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_amethyst_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_amethyst_01",
+          "recordType": "INGR",
+          "name": "Amethyst",
+          "value": 200,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_amethyst_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 50
+      },
+      {
+        "key": "blackpearl",
+        "inputId": "ab_ingmine_blackpearl_01",
+        "resultId": "requiem_gem_powder_blackpearl",
+        "source": "OAAB Data",
+        "catalogValue": 300,
+        "powderEffects": [
+          {
+            "key": "spellAbsorption",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "invisibility",
+            "slot": 2,
+            "potency": 3
+          },
+          {
+            "key": "waterBreathing",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "lingeringDamageHealth",
+            "slot": 4,
+            "potency": 2
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_blackpearl_01",
+          "recordType": "INGR",
+          "name": "Black Pearl",
+          "value": 300,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_blackpearl_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_blackpearl_01",
+          "recordType": "INGR",
+          "name": "Black Pearl",
+          "value": 300,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_blackpearl_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": false,
+        "groundPowderValue": 75
+      },
+      {
+        "key": "blacktourmaline",
+        "inputId": "ab_ingmine_blacktourmaline_01",
+        "resultId": "requiem_gem_powder_blacktourmaline",
+        "source": "OAAB Data",
+        "catalogValue": 125,
+        "powderEffects": [
+          {
+            "key": "resistPoison",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "resistMagic",
+            "slot": 2,
+            "potency": 2
+          },
+          {
+            "key": "impactResistance",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "spellAbsorption",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_blacktourmaline_01",
+          "recordType": "INGR",
+          "name": "Black Tourmaline",
+          "value": 125,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_bltourmaline_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_blacktourmaline_01",
+          "recordType": "INGR",
+          "name": "Black Tourmaline",
+          "value": 125,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_bltourmaline_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 31
+      },
+      {
+        "key": "bluediamond",
+        "inputId": "ab_ingmine_bluediamond",
+        "resultId": "requiem_gem_powder_bluediamond",
+        "source": "OAAB Data",
+        "catalogValue": 300,
+        "powderEffects": [
+          {
+            "key": "restoreMagicka",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "magickaRegeneration",
+            "slot": 2,
+            "potency": 3
+          },
+          {
+            "key": "resistFrost",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "fortifyMagicka",
+            "slot": 4,
+            "potency": 2
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_bluediamond",
+          "recordType": "INGR",
+          "name": "Blue Diamond",
+          "value": 300,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_diamond_blue_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_bluediamond",
+          "recordType": "INGR",
+          "name": "Blue Diamond",
+          "value": 300,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_diamond_blue_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 75
+      },
+      {
+        "key": "firejade",
+        "inputId": "ab_ingmine_firejade_01",
+        "resultId": "requiem_gem_powder_firejade",
+        "source": "OAAB Data",
+        "catalogValue": 150,
+        "powderEffects": [
+          {
+            "key": "resistFire",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "fortifyHealth",
+            "slot": 2,
+            "potency": 2
+          },
+          {
+            "key": "impactResistance",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "restoreHealth",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_firejade_01",
+          "recordType": "INGR",
+          "name": "Firejade",
+          "value": 150,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_firejade_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_firejade_01",
+          "recordType": "INGR",
+          "name": "Firejade",
+          "value": 150,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_firejade_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 37
+      },
+      {
+        "key": "garnet",
+        "inputId": "ab_ingmine_garnet_01",
+        "resultId": "requiem_gem_powder_garnet",
+        "source": "OAAB Data",
+        "catalogValue": 125,
+        "powderEffects": [
+          {
+            "key": "fortifyStamina",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "meleeDamage",
+            "slot": 2,
+            "potency": 2
+          },
+          {
+            "key": "restoreStamina",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "lingeringDamageHealth",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_garnet_01",
+          "recordType": "INGR",
+          "name": "Garnet",
+          "value": 125,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_garnet_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_garnet_01",
+          "recordType": "INGR",
+          "name": "Garnet",
+          "value": 125,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_garnet_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 31
+      },
+      {
+        "key": "goldpearl",
+        "inputId": "ab_ingmine_goldpearl_01",
+        "resultId": "requiem_gem_powder_goldpearl",
+        "source": "OAAB Data",
+        "catalogValue": 200,
+        "powderEffects": [
+          {
+            "key": "healthRegeneration",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "fortifyHealth",
+            "slot": 2,
+            "potency": 3
+          },
+          {
+            "key": "waterBreathing",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "resistMagic",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_goldpearl_01",
+          "recordType": "INGR",
+          "name": "Golden Pearl",
+          "value": 200,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_goldpearl_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_goldpearl_01",
+          "recordType": "INGR",
+          "name": "Golden Pearl",
+          "value": 200,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_goldpearl_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": false,
+        "groundPowderValue": 50
+      },
+      {
+        "key": "peridot",
+        "inputId": "ab_ingmine_peridot_01",
+        "resultId": "requiem_gem_powder_peridot",
+        "source": "OAAB Data",
+        "catalogValue": 150,
+        "powderEffects": [
+          {
+            "key": "marksmanDamage",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "movementSpeed",
+            "slot": 2,
+            "potency": 2
+          },
+          {
+            "key": "restoreStamina",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "resistPoison",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_peridot_01",
+          "recordType": "INGR",
+          "name": "Peridot",
+          "value": 150,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_peridot_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_peridot_01",
+          "recordType": "INGR",
+          "name": "Peridot",
+          "value": 150,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_peridot_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 37
+      },
+      {
+        "key": "reddiamond",
+        "inputId": "ab_ingmine_reddiamond",
+        "resultId": "requiem_gem_powder_reddiamond",
+        "source": "OAAB Data",
+        "catalogValue": 300,
+        "powderEffects": [
+          {
+            "key": "meleeDamage",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "impactResistance",
+            "slot": 2,
+            "potency": 3
+          },
+          {
+            "key": "fortifyHealth",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "fortifyStamina",
+            "slot": 4,
+            "potency": 2
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_reddiamond",
+          "recordType": "INGR",
+          "name": "Red Diamond",
+          "value": 300,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_diamond_red_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_reddiamond",
+          "recordType": "INGR",
+          "name": "Red Diamond",
+          "value": 300,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_diamond_red_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 75
+      },
+      {
+        "key": "sapphire",
+        "inputId": "ab_ingmine_sapphire_01",
+        "resultId": "requiem_gem_powder_sapphire",
+        "source": "OAAB Data",
+        "catalogValue": 150,
+        "powderEffects": [
+          {
+            "key": "resistFrost",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "restoreMagicka",
+            "slot": 2,
+            "potency": 2
+          },
+          {
+            "key": "magickaRegeneration",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "waterBreathing",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_sapphire_01",
+          "recordType": "INGR",
+          "name": "Sapphire",
+          "value": 150,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_sapphire_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_sapphire_01",
+          "recordType": "INGR",
+          "name": "Sapphire",
+          "value": 150,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_sapphire_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 37
+      },
+      {
+        "key": "topaz",
+        "inputId": "ab_ingmine_topaz_01",
+        "resultId": "requiem_gem_powder_topaz",
+        "source": "OAAB Data",
+        "catalogValue": 125,
+        "powderEffects": [
+          {
+            "key": "resistShock",
+            "slot": 1,
+            "potency": 3
+          },
+          {
+            "key": "block",
+            "slot": 2,
+            "potency": 2
+          },
+          {
+            "key": "carryWeight",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "lockpickingPrecision",
+            "slot": 4,
+            "potency": 1
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_topaz_01",
+          "recordType": "INGR",
+          "name": "Topaz",
+          "value": 125,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_topaz_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_topaz_01",
+          "recordType": "INGR",
+          "name": "Topaz",
+          "value": 125,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_topaz_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 31
+      },
+      {
+        "key": "tourmaline",
+        "inputId": "ab_ingmine_tourmaline_01",
+        "resultId": "requiem_gem_powder_tourmaline",
+        "source": "OAAB Data",
+        "catalogValue": 125,
+        "powderEffects": [
+          {
+            "key": "resistPoison",
+            "slot": 1,
+            "potency": 2
+          },
+          {
+            "key": "resistShock",
+            "slot": 2,
+            "potency": 2
+          },
+          {
+            "key": "impactResistance",
+            "slot": 3,
+            "potency": 2
+          },
+          {
+            "key": "staminaRegeneration",
+            "slot": 4,
+            "potency": 2
+          }
+        ],
+        "sourceRecord": {
+          "recordId": "ab_ingmine_tourmaline_01",
+          "recordType": "INGR",
+          "name": "Tourmaline",
+          "value": 125,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_tourmaline_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "winningRecord": {
+          "recordId": "ab_ingmine_tourmaline_01",
+          "recordType": "INGR",
+          "name": "Tourmaline",
+          "value": 125,
+          "weight": 0.20000000298023224,
+          "script": "",
+          "model": "OAAB\\n\\gem_tourmaline_01.nif",
+          "plugin": "OAAB_Data.esm",
+          "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm"
+        },
+        "miningEligible": true,
+        "groundPowderValue": 31
+      }
+    ]
+  },
+  "nativeIntegration": {
+    "status": "NATIVE_SYNTHETIC_GEM_REWARD_SAVE_LOAD_PASS",
+    "engine": "OpenMW 0.51.0 f4bec41444",
+    "missingIngredientRecordLookup": {
+      "returnsNil": true,
+      "throws": false
+    },
+    "configuredGemInputIds": [
+      "ab_ingmine_amber_01",
+      "ab_ingmine_amethyst_01",
+      "ab_ingmine_blacktourmaline_01",
+      "ab_ingmine_bluediamond",
+      "ab_ingmine_firejade_01",
+      "ab_ingmine_garnet_01",
+      "ab_ingmine_peridot_01",
+      "ab_ingmine_reddiamond",
+      "ab_ingmine_sapphire_01",
+      "ab_ingmine_topaz_01",
+      "ab_ingmine_tourmaline_01",
+      "ingred_diamond_01",
+      "ingred_emerald_01",
+      "ingred_ruby_01"
+    ],
+    "configuredGemInputCount": 14,
+    "allConfiguredGemInputsNativeIngredients": true,
+    "allConfiguredGemInputsHaveGrindingRecipe": true,
+    "syntheticHandlerTest": true,
+    "physicalPickaxeAnimationTested": false,
+    "realPickaxeEquipped": true,
+    "weaponStanceSet": true,
+    "actualNativeRaycastContactRequired": true,
+    "forcedTestOnlyConfiguration": {
+      "ironChance": 1,
+      "singleGemInput": "ab_ingmine_garnet_01",
+      "location": "private runtime profile Lua overlay",
+      "productionStagedBalanceUnmodified": true
+    },
+    "rawOreCounts": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "gemCounts": [
+      10,
+      11,
+      11,
+      12
+    ],
+    "unownedRewardOwnershipPreserved": true,
+    "npcOrFactionOwnedRewardPickupTested": false,
+    "nativeReferenceBeforeAndAfterLoad": "0x135caf49",
+    "noRewardReplayOnCurrentSaveLoad": true,
+    "miningProgressSaveLoadContinued": [
+      2,
+      4
+    ],
+    "continuedRawAndGemRewardAfterLoad": true,
+    "completed": true,
+    "errors": [
+      "[09:55:10.787 E] Global[scripts/maxyari/luaphysics/physicsdestructibleglobal.lua] onInit failed: Lua error: This function cannot be used until the game is fully initialized."
+    ],
+    "onlyKnownPreexistingLuaPhysicsError": true,
+    "noNewProductionErrors": true,
+    "stagedLuaSha256": {
+      "balance_config.lua": "f8c6510191526cbf190a0b26403b5806ef847a85492a73c1c8947a365e377851",
+      "mining_global.lua": "3b81900637793c011a95ab411890c3d61e2431b609557bbaa4a44d07ce56815b"
+    },
+    "privateForcedBalanceSha256": "796e9b836cf1ed7f57d94b44194bbf9619ffa9d69fa88c39b8351c651bc4462c",
+    "actualAuthorityMatchesStagedSha256": true,
+    "productionStagedBalanceStillUnchanged": true,
+    "privateSavePaths": [
+      "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/mining_gem_bonuses/runtime/userdata/saves/_____/GEM_SYNTHETIC_TECHNICAL_SAVE_ONLY.omwsave"
+    ],
+    "userMainConfigUnchanged": true,
+    "userSavesOpenedOrModified": false,
+    "nativeAddonsChangedByProbe": false,
+    "finalLogPath": "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/mining_gem_bonuses/runtime/config/openmw.log",
+    "knownBaselineLogPath": "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/ore_placement_implementation/runtime_integration_baseline/config/openmw.log",
+    "probeSetupLimitations": [
+      "Initial fixture setup incorrectly used a newly merged pick reference; corrected to the actual inventory pick.",
+      "Balance module mutations did not reach the separate authority script cache; guarantee moved to the private profile file overlay."
+    ]
+  },
+  "focusedTests": {
+    "LuaSyntaxTargets": 4,
+    "modelTestsPassed": 7
+  },
+  "productionScriptSha256": {
+    "balance_config.lua": "f8c6510191526cbf190a0b26403b5806ef847a85492a73c1c8947a365e377851",
+    "mining_global.lua": "3b81900637793c011a95ab411890c3d61e2431b609557bbaa4a44d07ce56815b"
+  }
+}

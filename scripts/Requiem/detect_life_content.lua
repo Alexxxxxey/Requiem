@@ -68,4 +68,10 @@ if obj.enabled ~= false then
         nameKey='DetectContainerEffectName', descriptionKey='DetectContainerEffectDescription' })
 end
 
+for _,def in pairs(balance.detection.spells) do
+    registerDetector({tag='Detect'..def.key,effectId=def.effectId,channelEffectId=def.channelEffectId,
+        spellId=def.spellId,rangeFeet=def.rangeFeet,magickaPerSecond=def.upkeep,
+        template=content.magicEffects.records.detectanimal or content.magicEffects.records.detectkey,
+        nameKey='Detect'..def.key..'EffectName',descriptionKey='SpellDetect'..def.key..'Description'})
+end
 return {}

@@ -1,6 +1,6 @@
 ---@omw-context player npc creature
 -- Morrowind Requiem v0.96z81gy ACTOR INSPECTOR
--- Collects a developer-facing snapshot of this actor on request.
+-- Collects a developer snapshot or lightweight interaction state on request.
 
 local self = require('openmw.self')
 local core = require('openmw.core')
@@ -10,7 +10,7 @@ local I = require('openmw.interfaces')
 local Actor, NPC, Creature, Player = types.Actor, types.NPC, types.Creature, types.Player
 
 local ATTRIBUTE_IDS = {
-    'strength','intelligence','willpower','agility','speed','endurance','personality','luck',
+    'strength','intelligence','willpower','agility','speed','endurance','personality',
 }
 local SKILL_IDS = {
     'block','armorer','mediumarmor','heavyarmor','bluntweapon','longblade','axe','spear','athletics',
@@ -216,6 +216,22 @@ end
 
 local function inspectRequest(data)
     if type(data)~='table' or data.requester==nil then return end
+    if data.interactionOnly or data.combatTargetOnly then
+        if not Player.objectIsInstance(data.requester) then return end
+        if data.combatTargetOnly then
+            local target=safe(function()return I.AI.getActiveTarget('Combat')end,nil)
+            data.requester:sendEvent('RequiemActorCombatTargetState',{
+                actor=self.object,requestId=data.requestId,attacking=target==data.requester})
+            return
+        end
+        -- Hover interactions also hide while this actor fights someone else.
+        local targets=safe(function()return I.AI.getTargets('Combat')end,nil)
+        data.requester:sendEvent('RequiemActorInteractionState',{
+            actor=self.object,requestId=data.requestId,
+            inCombat=targets and next(targets)~=nil,
+        })
+        return
+    end
     local inv,total,resolved=inventory()
     data.requester:sendEvent('RequiemActorInspectResponse', {
         tagsOnly=data.tagsOnly==true, record=recordInfo(), tags=tags(), perks=perks(), combat=combatState(), resources=resources(),

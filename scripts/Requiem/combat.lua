@@ -40,8 +40,7 @@
 --        Normal Attack = 50% of explicit AP; Power Attack = 100%.
 --
 --   5) Failed melee attacks are logged in debug mode, but v0.6 does NOT convert them
---      to damage. This intentionally avoids duplicating N'Garde's optional Glancing
---      Blows system when both mods are installed.
+--      to damage. Physical contact and accuracy have their existing owners.
 --
 -- v0.5 melee raw-damage normalization is preserved unchanged.
 --
@@ -68,6 +67,7 @@ local armorClass = require('scripts.Requiem.armor_class')
 local equipmentStats = require('scripts.Requiem.equipment_stats')
 local defenseTraining = require('scripts.Requiem.defense_training')
 local impactModel = require('scripts.Requiem.impact_model')
+local nativeKnockout = require('scripts.Requiem.native_knockout').new()
 
 local Actor = types.Actor
 local Armor = types.Armor
@@ -103,17 +103,7 @@ local function getMarksmanActorSnapshot(actor)
 end
 
 -- OpenMW 0.51 armor-rating slot weights.
-local ARMOR_RATING_SLOTS = {
-    { slot = Actor.EQUIPMENT_SLOT.Cuirass,       weight = 0.30 },
-    { slot = Actor.EQUIPMENT_SLOT.CarriedLeft,   weight = 0.10 },
-    { slot = Actor.EQUIPMENT_SLOT.Helmet,        weight = 0.10 },
-    { slot = Actor.EQUIPMENT_SLOT.Greaves,       weight = 0.10 },
-    { slot = Actor.EQUIPMENT_SLOT.Boots,         weight = 0.10 },
-    { slot = Actor.EQUIPMENT_SLOT.LeftPauldron,  weight = 0.10 },
-    { slot = Actor.EQUIPMENT_SLOT.RightPauldron, weight = 0.10 },
-    { slot = Actor.EQUIPMENT_SLOT.LeftGauntlet,  weight = 0.05 },
-    { slot = Actor.EQUIPMENT_SLOT.RightGauntlet, weight = 0.05 },
-}
+local ARMOR_RATING_SLOTS = require('scripts.Requiem.mage_armor_state').slots
 
 -- ===== TUNING =====
 
@@ -146,11 +136,6 @@ local NORMAL_MELEE_AP_MULTIPLIER = math.max(0.0, tonumber(balance.combat.armorPe
 local POWER_MELEE_AP_MULTIPLIER = math.max(0.0, tonumber(balance.combat.armorPenetration.powerMeleeMultiplier) or 1.00)
 
 -- Raw weapon skills are diagnostics/requirements only. No skill-derived AP.
-
--- v0.13 thrown identity:
--- useful against soft targets, intentionally almost useless against armor.
--- Material, Marksman, Agility, and attack charge do not increase this thrown AP.
-local THROWN_PENETRATION = 0.02
 
 -- No-weapon fallbacks.
 local UNARMED_PENETRATION = 0.00
@@ -187,26 +172,24 @@ local CONVERTED_CONTACT_SKILL_EVENT =
 
 -- v0.14 human Hand-to-Hand.
 --
--- Successful unarmed hits keep OpenMW/Morrowind's native fatigue-vs-health
--- behavior. Failed human unarmed rolls get the same 65/35 contact philosophy
--- as weapon attacks, but reconstructed contacts deal FATIGUE ONLY.
+-- Successful human fist hits use the existing physical Health pipeline.
+-- The disabled failed-roll converters below retain their old fatigue-only
+-- formulas; they do not authorize new contacts or change this current route.
 local FAILED_UNARMED_RESCUE_ENABLED = false
 local FAILED_UNARMED_RESCUE_CHANCE = 0.65
 local UNARMED_RESCUED_ATTACK_STRENGTH = 0.50
 local UNARMED_GLANCING_DAMAGE_FACTOR = 0.20
 local UNARMED_GLANCING_ATTACK_STRENGTH = 0.00
 
--- v0.14.1 softer Hand-to-Hand tuning.
---
--- The tested OpenMW/Morrowind full-charge H2H 100 punch produced 125 fatigue,
--- which is much too fast for Requiem's intended control role.
+-- Historical fatigue scale for the disabled failed-roll converters only.
 local UNARMED_FATIGUE_DAMAGE_SCALE = 0.20
-local UNARMED_HEALTH_DAMAGE_SCALE = 0.25
+-- Current successful human fists retain the previous Health magnitude.
+local UNARMED_HEALTH_DAMAGE_SCALE = balance.combat.handToHand.healthDamageScale
 
 -- v0.63e: H2H damage no longer scales from the raw Hand-to-Hand skill value.
--- 100 is retained only as the fixed reference behind the accepted old master
--- damage baseline (full raw 50 -> 10 Fatigue / 12.5 Health before STR/effects).
-local UNARMED_REFERENCE_SKILL_EQUIVALENT = 100.0
+-- The old master reference is fixed in developer balance; real skill remains
+-- diagnostic. Strength and explicit effects still provide their own growth.
+local UNARMED_REFERENCE_SKILL_EQUIVALENT = balance.combat.handToHand.referenceSkillEquivalent
 
 -- v0.15 Unarmored -> Evasion.
 --
@@ -277,8 +260,8 @@ local RANGED_DAMAGE_PROFILES = {
 
     [Weapon.TYPE.MarksmanThrown] = {
         name = 'Thrown',
-        maxBase = 24.0,
-        minRatio = 0.35,
+        maxBase = tonumber(((balance.combat or {}).thrownDamage or {}).maxBase) or 0.0,
+        minRatio = tonumber(((balance.combat or {}).thrownDamage or {}).minRatio) or 0.0,
         thrown = true,
     },
 }
@@ -292,6 +275,14 @@ local ammoBalance = {
     materials = {},
     crossbowPenetration = {},
 }
+
+function ammoBalance.thrownPenetrationOverride(record)
+    if not record or record.type ~= Weapon.TYPE.MarksmanThrown then return nil end
+    local overrides = (balance.combat or {}).thrownArmorPenetrationOverrides or {}
+    local percent = tonumber(overrides[string.lower(tostring(record.id or ''))])
+    if percent == nil then return nil end
+    return math.max(0.0, math.min(100.0, percent)) / 100.0
+end
 
 function ammoBalance.makeStats(materialKey, row)
     row = row or {}
@@ -364,15 +355,15 @@ WEAPON_PROFILES[Weapon.TYPE.Bolt] = {
 -- Keep this mapping local-count neutral: combat.lua is already close to Lua 5.1's
 -- 200-local main-chunk limit, so the runtime type mapping reads config directly.
 local MELEE_DAMAGE_PROFILES = {
-    [Weapon.TYPE.ShortBladeOneHand] = { name = 'ShortBlade1H', maxBase = balance.combat.meleeDamage.profiles.shortBlade1H.maxBase, minRatio = balance.combat.meleeDamage.profiles.shortBlade1H.minRatio },
-    [Weapon.TYPE.LongBladeOneHand]  = { name = 'LongBlade1H',  maxBase = balance.combat.meleeDamage.profiles.longBlade1H.maxBase,  minRatio = balance.combat.meleeDamage.profiles.longBlade1H.minRatio },
-    [Weapon.TYPE.LongBladeTwoHand]  = { name = 'LongBlade2H',  maxBase = balance.combat.meleeDamage.profiles.longBlade2H.maxBase,  minRatio = balance.combat.meleeDamage.profiles.longBlade2H.minRatio },
-    [Weapon.TYPE.AxeOneHand]        = { name = 'Axe1H',        maxBase = balance.combat.meleeDamage.profiles.axe1H.maxBase,        minRatio = balance.combat.meleeDamage.profiles.axe1H.minRatio },
-    [Weapon.TYPE.AxeTwoHand]        = { name = 'Axe2H',        maxBase = balance.combat.meleeDamage.profiles.axe2H.maxBase,        minRatio = balance.combat.meleeDamage.profiles.axe2H.minRatio },
-    [Weapon.TYPE.BluntOneHand]      = { name = 'Blunt1H',      maxBase = balance.combat.meleeDamage.profiles.blunt1H.maxBase,      minRatio = balance.combat.meleeDamage.profiles.blunt1H.minRatio },
-    [Weapon.TYPE.BluntTwoClose]     = { name = 'Blunt2HClose', maxBase = balance.combat.meleeDamage.profiles.warhammer2H.maxBase,  minRatio = balance.combat.meleeDamage.profiles.warhammer2H.minRatio },
-    [Weapon.TYPE.BluntTwoWide]      = { name = 'Blunt2HWide',  maxBase = balance.combat.meleeDamage.profiles.staff2H.maxBase,      minRatio = balance.combat.meleeDamage.profiles.staff2H.minRatio },
-    [Weapon.TYPE.SpearTwoWide]      = { name = 'Spear',         maxBase = balance.combat.meleeDamage.profiles.spear2H.maxBase,      minRatio = balance.combat.meleeDamage.profiles.spear2H.minRatio },
+    [Weapon.TYPE.ShortBladeOneHand] = { key = 'shortBlade1H', name = 'ShortBlade1H', maxBase = balance.combat.meleeDamage.profiles.shortBlade1H.maxBase, minRatio = balance.combat.meleeDamage.profiles.shortBlade1H.minRatio },
+    [Weapon.TYPE.LongBladeOneHand]  = { key = 'longBlade1H', name = 'LongBlade1H',  maxBase = balance.combat.meleeDamage.profiles.longBlade1H.maxBase,  minRatio = balance.combat.meleeDamage.profiles.longBlade1H.minRatio },
+    [Weapon.TYPE.LongBladeTwoHand]  = { key = 'longBlade2H', name = 'LongBlade2H',  maxBase = balance.combat.meleeDamage.profiles.longBlade2H.maxBase,  minRatio = balance.combat.meleeDamage.profiles.longBlade2H.minRatio },
+    [Weapon.TYPE.AxeOneHand]        = { key = 'axe1H', name = 'Axe1H',        maxBase = balance.combat.meleeDamage.profiles.axe1H.maxBase,        minRatio = balance.combat.meleeDamage.profiles.axe1H.minRatio },
+    [Weapon.TYPE.AxeTwoHand]        = { key = 'axe2H', name = 'Axe2H',        maxBase = balance.combat.meleeDamage.profiles.axe2H.maxBase,        minRatio = balance.combat.meleeDamage.profiles.axe2H.minRatio },
+    [Weapon.TYPE.BluntOneHand]      = { key = 'blunt1H', name = 'Blunt1H',      maxBase = balance.combat.meleeDamage.profiles.blunt1H.maxBase,      minRatio = balance.combat.meleeDamage.profiles.blunt1H.minRatio },
+    [Weapon.TYPE.BluntTwoClose]     = { key = 'warhammer2H', name = 'Blunt2HClose', maxBase = balance.combat.meleeDamage.profiles.warhammer2H.maxBase,  minRatio = balance.combat.meleeDamage.profiles.warhammer2H.minRatio },
+    [Weapon.TYPE.BluntTwoWide]      = { key = 'staff2H', name = 'Blunt2HWide',  maxBase = balance.combat.meleeDamage.profiles.staff2H.maxBase,      minRatio = balance.combat.meleeDamage.profiles.staff2H.minRatio },
+    [Weapon.TYPE.SpearTwoWide]      = { key = 'spear2H', name = 'Spear',         maxBase = balance.combat.meleeDamage.profiles.spear2H.maxBase,      minRatio = balance.combat.meleeDamage.profiles.spear2H.minRatio },
 }
 
 -- Weapon material lookup is centralized in equipment_stats.lua (v0.57b).
@@ -440,10 +431,11 @@ local function getPowerAttackStrengthThreshold()
     return clamp(hold / full, 0.05, 0.95)
 end
 
-local function classifyMeleeAttack(rawStrength)
+local function classifyMeleeAttack(rawStrength, attacker)
     rawStrength = clamp(tonumber(rawStrength) or 0.0, 0.0, 1.0)
     local isPower = attackModeCfg.enabled ~= false
         and rawStrength >= getPowerAttackStrengthThreshold()
+        and not (attacker and (attacker.type == types.Player or attacker.type == types.NPC) and Actor.isSwimming(attacker))
     if isPower then
         return 'POWER',
             tonumber(attackModeCfg.powerDamageMultiplier) or 1.50,
@@ -487,10 +479,14 @@ end
 
 local function getMeleeAttributeDamageData(actor, weaponType)
     local bonuses = pure.get(actor)
+    -- Worn all-melee sources add to the same normalized base as family bonuses.
+    -- The existing meleeDamage effect remains Strength-weapon-only.
+    local allMeleeBonus = MELEE_DAMAGE_PROFILES[weaponType]
+        and math.max(0.0, tonumber(pure.effectMagnitude(actor, 'allMeleeDamage')) or 0.0) or 0.0
     if weaponType == Weapon.TYPE.ShortBladeOneHand then
         local agility = getAgility(actor)
         local attributeBonus = derived.agilityShortBladeBonusPercent(agility)
-        local totalBonus = attributeBonus + bonuses.shortBladeDamagePercent
+        local totalBonus = attributeBonus + bonuses.shortBladeDamagePercent + allMeleeBonus
         return 1.0 + totalBonus / 100.0,
             totalBonus,
             'Agility', agility
@@ -498,7 +494,19 @@ local function getMeleeAttributeDamageData(actor, weaponType)
 
     local strength = getStrength(actor)
     local attributeBonus = derived.strengthMeleeBonusPercent(strength)
-    local totalBonus = attributeBonus + bonuses.meleeDamagePercent
+    local familyKey
+    if weaponType == Weapon.TYPE.AxeOneHand or weaponType == Weapon.TYPE.AxeTwoHand then
+        familyKey = 'axeDamage'
+    elseif weaponType == Weapon.TYPE.LongBladeOneHand or weaponType == Weapon.TYPE.LongBladeTwoHand then
+        familyKey = 'longBladeDamage'
+    elseif weaponType == Weapon.TYPE.SpearTwoWide then
+        familyKey = 'spearDamage'
+    elseif weaponType == Weapon.TYPE.BluntOneHand or weaponType == Weapon.TYPE.BluntTwoClose
+        or weaponType == Weapon.TYPE.BluntTwoWide then
+        familyKey = 'bluntDamage'
+    end
+    local familyBonus = familyKey and math.max(0.0, tonumber(pure.effectMagnitude(actor, familyKey)) or 0.0) or 0.0
+    local totalBonus = attributeBonus + bonuses.meleeDamagePercent + familyBonus + allMeleeBonus
     return 1.0 + totalBonus / 100.0,
         totalBonus,
         'Strength', strength
@@ -804,21 +812,24 @@ function mageArmorRuntime.perkMultiplier(actor, anyArmor)
 end
 
 function mageArmorRuntime.getRating(actor, anyArmor)
-    local raw = math.max(
-        pure.effectMagnitude(actor, 'mageArmor1'),
-        pure.effectMagnitude(actor, 'mageArmor2'),
-        pure.effectMagnitude(actor, 'mageArmor3')
-    )
-    if raw <= 0.0 then return 0.0, raw, 1.0, 0.0 end
+    local state = require('scripts.Requiem.mage_armor_state')
+    local raw = state.raw(actor, pure.effectMagnitude)
+    local fixed = state.fixedRaw(actor, pure.effectMagnitude, pure.effectSourceMagnitudes)
+    if raw <= 0.0 then return fixed, fixed, 1.0, 0.0 end
     local multiplier, bonus, skill = mageArmorRuntime.perkMultiplier(actor, anyArmor)
+    if fixed >= raw * multiplier then return fixed, fixed, 1.0, 0.0 end
     return raw * multiplier, raw, multiplier, bonus, skill
 end
 
-local function getArmorRating(actor)
+local function getArmorRating(actor,includeBreakdown)
     actor = actor or self
 
     if Creature.objectIsInstance(actor) then
+        local creatureBalance = require('scripts.Requiem.creature_balance_rules')
+        -- Native creatures count Shield magic, not worn armor. Authored natural
+        -- and actually equipped shield AR join the same ordinary Armor/AP layer.
         return baseCombat.getArmorRating(actor)
+            + creatureBalance.naturalArmor(actor) + creatureBalance.shieldArmor(actor)
     end
 
     if not NPC.objectIsInstance(actor) then
@@ -845,20 +856,39 @@ local function getArmorRating(actor)
 
     local total = magicShield
     local physicalArmor = 0.0
-    local anyArmor = false
+    local anyArmor = require('scripts.Requiem.mage_armor_state').armored(actor, equipment)
+    local perPieceBonuses = {
+        lightarmor = math.max(0.0, tonumber(pure.effectMagnitude(actor, 'lightArmorPerPiece')) or 0.0),
+        mediumarmor = math.max(0.0, tonumber(pure.effectMagnitude(actor, 'mediumArmorPerPiece')) or 0.0),
+        heavyarmor = math.max(0.0, tonumber(pure.effectMagnitude(actor, 'heavyArmorPerPiece')) or 0.0),
+    }
+    local perPieceArmor = 0.0
+    local hasPerPieceBonus = perPieceBonuses.lightarmor > 0.0 or perPieceBonuses.mediumarmor > 0.0
+        or perPieceBonuses.heavyarmor > 0.0
 
     for _, entry in ipairs(ARMOR_RATING_SLOTS) do
         local item = equipment[entry.slot]
         if item then
             local okArmor, isArmor = pcall(Armor.objectIsInstance, item)
             if okArmor and isArmor then
-                anyArmor = true
                 local contribution =
                     I.Combat.getEffectiveArmorRating(item, actor) * entry.weight
                 physicalArmor = physicalArmor + contribution
                 total = total + contribution
+                if hasPerPieceBonus then
+                    -- One flat actor-AR addition per occupied matching slot,
+                    -- independent of its ordinary coverage weight or rating.
+                    local armorSkill = equipmentRuntime.getArmorSkill(item)
+                    perPieceArmor = perPieceArmor + (perPieceBonuses[armorSkill] or 0.0)
+                end
             end
         end
+    end
+    total = total + perPieceArmor
+    local unarmoredArmor=0
+    if not anyArmor then
+        unarmoredArmor=math.max(0.0, tonumber(pure.effectMagnitude(actor, 'unarmoredArmor')) or 0.0)
+        total = total + unarmoredArmor
     end
 
     local mageArmor, mageArmorRaw, mageArmorMult, mageArmorBonus, alterationSkill = mageArmorRuntime.getRating(actor, anyArmor)
@@ -882,16 +912,24 @@ local function getArmorRating(actor)
         )) end
     end
 
+    if includeBreakdown then
+        return total,{physical=physicalArmor,shield=magicShield,perPiece=perPieceArmor,
+            unarmored=unarmoredArmor,mageArmor=mageArmor,mageArmorRaw=mageArmorRaw,
+            mageArmorMultiplier=mageArmorMult,total=total}
+    end
     return total
 end
 
 local function getRequiemDefenseDisplayStats(actor)
     actor = actor or self
-    local armorRating = math.max(0.0, tonumber(getArmorRating(actor)) or 0.0)
+    local rating,contributions=getArmorRating(actor,true)
+    local armorRating = math.max(0.0, tonumber(rating) or 0.0)
     local rawReduction = math.max(0.0, armorRating * DAMAGE_REDUCTION_PER_AR)
     local effectiveReduction = math.min(rawReduction, MAX_DAMAGE_REDUCTION)
     return {
         armorRating = armorRating,
+        armorContributions=contributions,
+        reductionPercentPerArmorRating=DAMAGE_REDUCTION_PER_AR*100,
         rawDamageReductionPercent = rawReduction * 100.0,
         damageReductionPercent = effectiveReduction * 100.0,
         damageReductionCapPercent = MAX_DAMAGE_REDUCTION * 100.0,
@@ -952,12 +990,21 @@ equipmentRuntime.detectAmmoMaterial = function(value)
     if value then
         local ok, rec = pcall(Weapon.record, value)
         if ok then record = rec end
+        if not record then
+            -- WeaponRecord userdata is not a GameObject; resolve its native ID.
+            local okId, id = pcall(function() return value.id end)
+            if okId and id then
+                ok, rec = pcall(Weapon.record, id)
+                if ok then record = rec end
+            end
+        end
     end
     local isBolt = record and record.type == Weapon.TYPE.Bolt
     local maxDamage = isBolt and data.boltMaxDamage or data.arrowMaxDamage
     local reference = isBolt and ammoBalance.referenceMax.bolt or ammoBalance.referenceMax.arrow
     local rawMult = reference > 0 and (maxDamage / reference) or 1.0
-    return data.name, rawMult, data.penetration, materialKey
+    local penetration = ammoBalance.thrownPenetrationOverride(record) or data.penetration
+    return data.name, rawMult, penetration, materialKey
 end
 
 -- Canonical Light/Heavy ranged class. Ordinary supported records carry an
@@ -1024,7 +1071,12 @@ equipmentRuntime.getTargetWeaponMax = function(record, profile, value)
         if candidate then configuredProfile = candidate end
     end
 
-    local _, materialMultiplier = equipmentRuntime.detectWeaponMaterial(value or record)
+    local profileName = configuredProfile == profile and profile.key or explicitProfile
+    local _, materialMultiplier, materialKey = equipmentRuntime.detectWeaponMaterial(value or record)
+    local damageMaterial = tostring(stats and stats.damageMaterial or materialKey)
+    local tiers = (balance.combat.meleeDamage.maxByProfileMaterial or {})[profileName]
+    local exact = tiers and tonumber(tiers[damageMaterial])
+    if exact then return math.max(0.0, exact) end
     return math.max(0.0, tonumber(configuredProfile.maxBase) or 0.0) * materialMultiplier
 end
 
@@ -1246,11 +1298,11 @@ local function normalizeRangedDamage(attack)
         ammoName = weaponRecord.name or weaponRecord.id or 'Thrown weapon'
         ammoId = weaponRecord.id or 'unknown'
         ammoMaterialName, ammoRawMult, ammoPen = equipmentRuntime.detectAmmoMaterial(weaponRecord)
-        ammoPen = THROWN_PENETRATION
 
         -- Thrown raw damage uses the normal weapon-material multiplier already
         -- contained in targetLauncherBase; ammoRawMult is informational only.
-        -- Penetration is fixed and ignores material.
+        -- Material penetration is shared with arrows; physical damage keeps
+        -- the independent thrown profile above.
     else
         ammoRecord = getAmmoRecord(attack)
         if ammoRecord then
@@ -1428,10 +1480,6 @@ end
 
 local function getRangedExpertise(actor, weaponType)
     local marksman = getWeaponSkillValue(actor, 'marksman')
-    if weaponType == Weapon.TYPE.MarksmanThrown then
-        return 1.0, marksman, getAgility(actor), 'Thrown-fixed'
-    end
-
     local status = getMarksmanActorSnapshot(actor)
     if status then
         local mult = math.max(0.0, tonumber(status.ammoArmorPenetrationMultiplier) or 0.0)
@@ -1594,7 +1642,8 @@ local function getRangedTooltipDamageRange(record, ammoRecord, item)
     local launcherMax = equipmentRuntime.getTargetWeaponMax(record, profile, item or record)
 
     if profile.thrown then
-        return launcherMax * profile.minRatio, launcherMax, profile, nil
+        -- G always releases at full strength; held time never changes damage.
+        return launcherMax, launcherMax, profile, nil
     end
 
     -- Bow preserves its charge range. Crossbow target damage is fixed at full
@@ -1794,6 +1843,8 @@ local function getMeleeTooltipAP(record, item)
     if not ARMOR_PENETRATION_ENABLED then return nil end
     local profile = record and WEAPON_PROFILES[record.type]
     if not profile or profile.ranged then return nil end
+    local penetratingAttack = require('scripts.Requiem.weapon_specializations')
+        .penetratingAttack(record, item)
 
     local totalPercent, perkPercent, magicPercent =
         getMeleeExplicitArmorPenetrationPercent(self, profile)
@@ -1814,7 +1865,7 @@ local function getMeleeTooltipAP(record, item)
     )
 
     local function directionRange(direction)
-        if direction ~= profile.penetratingAttack then
+        if direction ~= penetratingAttack then
             return { min = 0.0, max = 0.0 }
         end
         return { min = normalPen, max = powerPen }
@@ -1825,7 +1876,7 @@ local function getMeleeTooltipAP(record, item)
         slash = directionRange('slash'),
         thrust = directionRange('thrust'),
         subtype = profile.subtype,
-        penetratingAttack = profile.penetratingAttack,
+        penetratingAttack = penetratingAttack,
         perkPercent = perkPercent,
         magicPercent = magicPercent,
         disruptionPercent = disruptionPercent,
@@ -1844,7 +1895,7 @@ local function getAmmoTooltipAP(record)
     if record.type == Weapon.TYPE.Arrow then
         local expertise = getRangedExpertise(self, Weapon.TYPE.MarksmanBow)
         local maxPen = clamp(
-            genericPenetration * expertise,
+            genericPenetration * expertise + pure.rangedArmorPenetration(self),
             0.0,
             MAX_ARMOR_PENETRATION
         )
@@ -1862,7 +1913,7 @@ local function getAmmoTooltipAP(record)
             or ammoBalance.crossbowPenetration.Neutral
 
         local fixedPen = clamp(
-            nominal * expertise,
+            nominal * expertise + pure.rangedArmorPenetration(self),
             0.0,
             MAX_ARMOR_PENETRATION
         )
@@ -1882,9 +1933,12 @@ local function getRangedTooltipAP(record, ammoRecord, item)
     end
 
     if record.type == Weapon.TYPE.MarksmanThrown then
+        local _, _, materialPen = equipmentRuntime.detectAmmoMaterial(record)
+        local expertise = getRangedExpertise(self, record.type)
+        local fullPen = clamp(materialPen * expertise + pure.rangedArmorPenetration(self), 0.0, MAX_ARMOR_PENETRATION)
         return {
-            min = THROWN_PENETRATION,
-            max = THROWN_PENETRATION,
+            min = fullPen,
+            max = fullPen,
         }, 'Thrown'
     end
 
@@ -1920,7 +1974,7 @@ local function getRangedTooltipAP(record, ammoRecord, item)
         nominalPenetration
             * launcherFactor
             * expertise
-            + disruptionPercent / 100.0,
+            + disruptionPercent / 100.0 + pure.rangedArmorPenetration(self),
         0.0,
         MAX_ARMOR_PENETRATION
     )
@@ -2430,7 +2484,13 @@ local function normalizeMeleeDamage(attack)
 
     local rawCharge = clamp(attack.strength or 1.0, 0.0, 1.0)
     local attackMode, modeDamageMultiplier, syntheticStrength =
-        classifyMeleeAttack(rawCharge)
+        classifyMeleeAttack(rawCharge, attack.attacker)
+    if attack.requiemOwnedMelee and (attack.requiemMeleeMode=='NORMAL' or attack.requiemMeleeMode=='POWER') then
+        attackMode=attack.requiemMeleeMode
+        local power=attackMode=='POWER'
+        modeDamageMultiplier=power and attackModeCfg.powerDamageMultiplier or attackModeCfg.normalDamageMultiplier
+        syntheticStrength=power and attackModeCfg.powerSyntheticStrength or attackModeCfg.normalSyntheticStrength
+    end
     local vanillaBase = vanillaMin + (vanillaMax - vanillaMin) * rawCharge
 
     if vanillaBase <= 0 then
@@ -2483,6 +2543,7 @@ local function normalizeMeleeDamage(attack)
         weaponId = record.id or 'unknown',
         weaponName = record.name or record.id or 'Unknown weapon',
         weaponClass = profile.name,
+        weaponSubtype = weaponSubtype,
         materialName = materialName,
         materialMultiplier = materialMultiplier,
         attackName = getAttackTypeName(attack.type),
@@ -2518,6 +2579,12 @@ getWeaponConditionMultiplier = function(weapon, record)
     -- retained because many damage/tooltip paths already call it, but its value
     -- now means the per-instance Smithing tempering multiplier.
     if not weapon or not record then return 1.0 end
+    if record.type == Weapon.TYPE.MarksmanThrown
+        or record.type == Weapon.TYPE.Arrow
+        or record.type == Weapon.TYPE.Bolt
+    then
+        return 1.0
+    end
     return getSmithingTemperingMultiplier(weapon)
 end
 
@@ -2640,8 +2707,6 @@ local function buildFailedRangedContactInfo(attack)
     if weaponRecord.type == Weapon.TYPE.MarksmanCrossbow then
         nominalPen = ammoBalance.crossbowPenetration[ammoMaterialName]
             or ammoBalance.crossbowPenetration.Neutral
-    elseif weaponRecord.type == Weapon.TYPE.MarksmanThrown then
-        nominalPen = THROWN_PENETRATION
     end
 
     return {
@@ -3045,8 +3110,31 @@ local function getHandToHandDamageForCharge(attacker, charge)
     charge = clamp(charge or 0.0, 0.0, 1.0)
     local strikeMult = minMult + (maxMult - minMult) * charge
     local effectMult = require('scripts.Requiem.explicit_skill_effects').attackDamageMultiplier(attacker, 'handtohand')
+    local allMeleeMult = 1.0
+        + math.max(0.0, tonumber(pure.effectMagnitude(attacker, 'allMeleeDamage')) or 0.0) / 100.0
 
-    return UNARMED_REFERENCE_SKILL_EQUIVALENT * strikeMult * effectMult, skill, minMult, maxMult
+    return UNARMED_REFERENCE_SKILL_EQUIVALENT * strikeMult * effectMult * allMeleeMult,
+        skill, minMult, maxMult
+end
+
+-- A humanoid Creature keeps its native attack reference, charge and
+-- Health/Fatigue choice. Only explicit item effects augment that existing
+-- positive payload; the NPC/Player fixed-reference normalization stays separate.
+local function applyHumanoidCreatureUnarmedItemBonuses(attack)
+    if not attack or not attack.successful or not attack.attacker
+        or attack.sourceType~=I.Combat.ATTACK_SOURCE_TYPES.Melee
+        or attack.weapon or not attack.damage
+        or not require('scripts.Requiem.ward_actor_rules').isHumanoidCreature(attack.attacker)
+    then return end
+    local percent=math.max(0.0,tonumber(pure.effectMagnitude(attack.attacker,'allMeleeDamage'))or 0.0)
+    local flat=math.max(0.0,tonumber(pure.effectMagnitude(attack.attacker,'handToHandDamage'))or 0.0)
+    if percent==0 and flat==0 then return end
+    for _,resource in ipairs({'health','fatigue'})do
+        local native=attack.damage[resource]
+        if type(native)=='number'and native>0 then
+            attack.damage[resource]=native*(1.0+percent/100.0)+flat
+        end
+    end
 end
 
 local function normalizeHumanUnarmedDamage(attack)
@@ -3060,34 +3148,30 @@ local function normalizeHumanUnarmedDamage(attack)
         return
     end
 
-    local oldFatigue = 0.0
-    local oldHealth = 0.0
+    local oldFatigue = type(attack.damage.fatigue) == 'number' and attack.damage.fatigue > 0
+        and attack.damage.fatigue or 0.0
+    local oldHealth = type(attack.damage.health) == 'number' and attack.damage.health > 0
+        and attack.damage.health or 0.0
+    -- Native block/god-mode/zero damage must not become a new positive hit.
+    if oldFatigue <= 0 and oldHealth <= 0 then return end
 
     local flatBonus, strength = getHandToHandFlatBonus(attack.attacker)
     local rawCharge = clamp(attack.strength or 1.0, 0.0, 1.0)
     local attackMode, modeDamageMultiplier, syntheticStrength =
-        classifyMeleeAttack(rawCharge)
+        classifyMeleeAttack(rawCharge, attack.attacker)
 
     -- v0.63e: replace native skill-derived H2H magnitude with a fixed Requiem
     -- reference, then let explicit Requiem effects and Strength provide growth.
-    local maxMult = tonumber(core.getGMST('fMaxHandToHandMult')) or 0.50
-    local effectMult = require('scripts.Requiem.explicit_skill_effects').attackDamageMultiplier(attack.attacker, 'handtohand')
-    local referenceRawFull = UNARMED_REFERENCE_SKILL_EQUIVALENT * maxMult * effectMult
+    -- Keep Strength and flat H2H bonuses separate: the worn percent changes
+    -- only the fixed reference. Standing and exhausted targets use the same
+    -- Health payload on this one attack; native Fatigue routing is discarded.
+    local referenceRawFull = getHandToHandDamageForCharge(attack.attacker, 1.0)
     local discreteFlatBonus = flatBonus * modeDamageMultiplier
 
-    if type(attack.damage.fatigue) == 'number' and attack.damage.fatigue > 0 then
-        oldFatigue = attack.damage.fatigue
-        attack.damage.fatigue =
-            referenceRawFull * UNARMED_FATIGUE_DAMAGE_SCALE * modeDamageMultiplier
-            + discreteFlatBonus
-    end
-
-    if type(attack.damage.health) == 'number' and attack.damage.health > 0 then
-        oldHealth = attack.damage.health
-        attack.damage.health =
-            referenceRawFull * UNARMED_HEALTH_DAMAGE_SCALE * modeDamageMultiplier
-            + discreteFlatBonus
-    end
+    attack.damage.health =
+        referenceRawFull * UNARMED_HEALTH_DAMAGE_SCALE * modeDamageMultiplier
+        + discreteFlatBonus
+    attack.damage.fatigue = 0.0
 
     attack.strength = syntheticStrength
 
@@ -3529,9 +3613,6 @@ local function getRangedPenetrationData(attack, weaponRecord)
         if weaponRecord.type == Weapon.TYPE.MarksmanCrossbow then
             ammoPen = ammoBalance.crossbowPenetration[ammoMaterialName]
                 or ammoBalance.crossbowPenetration.Neutral
-        elseif weaponRecord.type == Weapon.TYPE.MarksmanThrown then
-            ammoPen = THROWN_PENETRATION
-            launcherFactor = 1.0
         end
     end
 
@@ -3653,6 +3734,7 @@ local function buildPenetrationInfo(attack)
     end
 
     local profile = nil
+    local animalPenetration
 
     local record = nil
     if attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged then
@@ -3684,11 +3766,12 @@ local function buildPenetrationInfo(attack)
                 info.launcherFactor = rangedPen.launcherFactor
             elseif attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Melee then
                 info.weaponSubtype = profile.subtype or 'unknown'
-                info.penetratingAttack = profile.penetratingAttack or 'none'
+                info.penetratingAttack = require('scripts.Requiem.weapon_specializations')
+                    .penetratingAttack(record, attack.weapon) or 'none'
                 local attackKey = require('scripts.Requiem.weapon_specializations')
                     .attackKey(attack.type, I.Combat)
                 info.attackMatchesPenetratingDirection =
-                    attackKey ~= nil and attackKey == profile.penetratingAttack
+                    attackKey ~= nil and attackKey == info.penetratingAttack
 
                 local totalPercent, perkPercent, magicPercent =
                     getMeleeExplicitArmorPenetrationPercent(attack.attacker, profile)
@@ -3724,7 +3807,9 @@ local function buildPenetrationInfo(attack)
         if attack.attacker and Creature.objectIsInstance(attack.attacker) then
             info.weaponName = 'Creature natural attack'
             info.weaponClass = 'CreatureUnarmed'
-            info.nominalPen = CREATURE_UNARMED_PENETRATION
+            animalPenetration = require('scripts.Requiem.animal_combat').penetrationPercent(attack)
+            info.nominalPen = animalPenetration ~= nil and math.max(0,animalPenetration)/100
+                or CREATURE_UNARMED_PENETRATION
         else
             info.weaponName = 'Unarmed'
             info.weaponClass = 'Unarmed'
@@ -3739,6 +3824,9 @@ local function buildPenetrationInfo(attack)
 
     if attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Melee then
         info.attackMode, info.chargeFactor = getMeleeArmorPenetrationMode(attack)
+        -- Explicit natural AP is already a final species percentage. It has
+        -- no weapon expertise/direction or Normal/Power charge discount.
+        if animalPenetration ~= nil then info.chargeFactor=1.0;info.expertise=1.0 end
     else
         info.chargeFactor = getChargeFactor(profile, info.charge)
     end
@@ -3750,6 +3838,10 @@ local function buildPenetrationInfo(attack)
         or 0.0
     info.sneakAttack = sneakInfo
     info.sneakPenetration = sneakPen
+    local rangedMagicPen = attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged
+        and profile and profile.ranged and pure.rangedArmorPenetration(attack.attacker) or 0
+    info.magicPenPercent = info.magicPenPercent + rangedMagicPen * 100
+    info.totalExplicitPenPercent = info.totalExplicitPenPercent + rangedMagicPen * 100
 
     local uncappedPen =
         info.nominalPen
@@ -3757,7 +3849,7 @@ local function buildPenetrationInfo(attack)
         * info.chargeFactor
         * info.expertise
         * info.qualityFactor
-        + sneakPen
+        + sneakPen + rangedMagicPen * info.chargeFactor
     if ARMOR_PENETRATION_ENABLED then
         info.finalPen = clamp(uncappedPen, 0.0, MAX_ARMOR_PENETRATION)
         info.penetrationCapped = uncappedPen > MAX_ARMOR_PENETRATION
@@ -4012,6 +4104,11 @@ local function adjustDamageForArmor(damage, actor)
 end
 
 local function applyArmor(attack)
+    if require('scripts.Requiem.elemental_hit_delivery').isResolvedElemental(attack, I.Combat) then
+        -- Already resolved as magic by Requiem. Preserve the normal onHit tail
+        -- (_onHit, hostility, response, kill credit) without physical armor.
+        return
+    end
     local previousAttack = currentAttack
     currentAttack = attack
 
@@ -4034,9 +4131,10 @@ end
 -- death attribution and hit side effects, while controlling its visible
 -- physical response in two engine-safe layers:
 --   * stock AGI knockdown is disabled by neutral GMST iKnockDownOddsBase=100;
---   * unwanted stock hit-recovery animations are accelerated to near-instant;
+--   * unwanted stock hit-recovery animations are skipped before playback;
 --   * a chosen stagger keeps normal hit-animation speed;
---   * ordinary Impact never rolls knockdown (v0.86+);
+--   * ordinary Impact never causes knockdown; explicit artifact Power sources
+--     share the special-knockdown route below;
 --   * explicit knockdowns temporarily push Fatigue below zero, letting the
 --     stock character controller enter its real knockout/ground state, then
 --     restore exactly the injected Fatigue after a short duration.
@@ -4046,9 +4144,11 @@ end
 local pendingImpactOutcome = nil
 local pendingImpactTtl = 0.0
 local customKnockdownTimer = 0.0
-local injectedKnockdownFatigue = 0.0
 local pendingBullRushImpact = nil
-local ordinaryStaggerLockout = 0.0
+local physicalControl = require('scripts.Requiem.impact_reaction_state').new(impactCfg, function(group)
+    local ok, playing = pcall(require('openmw.animation').isPlaying, self, group)
+    return ok and playing == true
+end)
 -- OpenMW 0.51 has no Lua setter for CreatureStats.knockedDown. Alcohol falls
 -- therefore use the stock humanoid `knockdown` animation as an exclusive
 -- scripted group. v0.96z81by deliberately does NOT write player controls while
@@ -4144,28 +4244,12 @@ local function awardDefensiveTrainingFromHit(attack)
 end
 
 local function startCustomKnockdown(durationOverride)
-    local fatigue = Actor.stats.dynamic.fatigue(self)
-    if not fatigue then
-        return false
-    end
-
-    local current = tonumber(fatigue.current) or 0.0
-    if current < 0.0 then
+    local current = nativeKnockout.virtualCurrent()
+    if current == nil or current < 0.0 then
         -- Already knocked out by genuine Fatigue loss (e.g. Hand-to-Hand).
         return false
     end
-
-    local maximum = getDynamicMaximum(fatigue)
-    local reserve = math.max(
-        tonumber(impactCfg.knockdownFatigueReserveMinimum) or 25.0,
-        maximum * math.max(
-            0.0,
-            tonumber(impactCfg.knockdownFatigueReserveMaxMultiplier) or 1.0
-        )
-    )
-    local floorValue = -math.max(0.001, reserve)
-    injectedKnockdownFatigue = current - floorValue
-    fatigue.current = floorValue
+    if not nativeKnockout.begin('combat:knockdown') then return false end
     customKnockdownTimer = math.max(
         0.05,
         tonumber(durationOverride) or tonumber(impactCfg.knockdownDurationSeconds) or 1.50
@@ -4174,6 +4258,9 @@ local function startCustomKnockdown(durationOverride)
 end
 
 local function queueImpactOutcome(outcome)
+    -- Several contacts can arrive before the first native animation callback.
+    -- A suppressed later contact must not cancel the reaction already admitted.
+    if outcome=='NONE' and pendingImpactOutcome and pendingImpactOutcome~='NONE' then return end
     pendingImpactOutcome = outcome
     pendingImpactTtl = math.max(
         0.05,
@@ -4181,37 +4268,44 @@ local function queueImpactOutcome(outcome)
     )
 end
 
+equipmentRuntime.animalAttacks=require('scripts.Requiem.animal_combat').new(self,function(attacker,rawForce)
+    -- A delayed boar proof may request only control, never another physical
+    -- hit. Recheck the common immunity, exhaustion and target life now.
+    if not physicalControl:canReact() or Actor.isDead(self) or Actor.isDead(attacker)
+        or impactModel.getAttackerExhaustion({attacker=attacker}) then return end
+    local health=Actor.stats.dynamic.health(self)
+    if not health or (tonumber(health.current) or 0)<=0 then return end
+    local result=impactModel.calculateSpecialKnockdown(self,attacker,rawForce)
+    if result.succeeds and startCustomKnockdown() then
+        physicalControl:begin('KNOCKDOWN');queueImpactOutcome('KNOCKDOWN')
+    end
+end)
+
 local function prepareImpactResponse(attack)
-    -- v0.70c Bull Rush enters the normal OpenMW Hit path with Fatigue-only
-    -- damage solely to get the engine-owned hit-recovery/knockout state. Its
-    -- stagger decision was already resolved from the mass ratio by the player
-    -- controller, so do not run Guard/Armor/normal random Impact again.
+    -- Icewind's split contact/damage delivery no longer enters HitRecovery on
+    -- nonlethal segments. Its tagged Magic hits do not enter physical Impact.
+    if require('scripts.Requiem.elemental_hit_delivery').isResolvedElemental(attack, I.Combat) then
+        return
+    end
+
+    -- Charges use this existing native hit path for Fatigue damage and the
+    -- selected reaction. Victim-side resolution already checked shared immunity.
     if pendingBullRushImpact then
-        local outcome = tostring(pendingBullRushImpact.outcome or 'STAGGER')
-        if pendingBullRushImpact.kind == 'ALCOHOL_FALL' then
-            -- A direct Lua write to Fatigue below zero does NOT make OpenMW 0.51
-            -- enter the knockout state by itself. Alcohol therefore uses a harmless
-            -- synthetic Fatigue-only hit. The native hit pipeline sees Fatigue cross
-            -- below zero and starts the real knockout animation/state; the exact
-            -- synthetic Fatigue amount is restored when customKnockdownTimer expires.
-            queueImpactOutcome('KNOCKDOWN')
-        elseif outcome == 'KNOCKDOWN' then
+        local outcome = pendingBullRushImpact.outcome
+        if outcome == 'KNOCKDOWN' then
             if startCustomKnockdown() then
-                queueImpactOutcome('KNOCKDOWN')
+                physicalControl:begin('KNOCKDOWN')
             else
-                queueImpactOutcome('STAGGER')
+                outcome = 'NONE'
             end
-        else
-            queueImpactOutcome('STAGGER')
+        elseif outcome == 'STAGGER' then
+            physicalControl:begin('STAGGER')
         end
-        if DEBUG_LOGGING then
-            if requiemDebugEnabled() then print(string.format(
-                '[Requiem:BullRushVictim] IMPACT RESPONSE | kind=%s | outcome=%s | attackerMass=%.1f targetMass=%.1f | fatigueDamage=%.1f',
-                tostring(pendingBullRushImpact.kind or 'BULL_RUSH'), outcome,
-                tonumber(pendingBullRushImpact.attackerMass) or 0.0,
-                tonumber(pendingBullRushImpact.targetMass) or 0.0,
-                tonumber(pendingBullRushImpact.fatigueDamage) or 0.0
-            )) end
+        queueImpactOutcome(outcome)
+        if DEBUG_LOGGING and requiemDebugEnabled() then
+            print(string.format('[Requiem:BullRushVictim] kind=%s | force=%.3f | outcome=%s | fatigueDamage=%.1f',
+                tostring(pendingBullRushImpact.kind),tonumber(pendingBullRushImpact.force) or 0,
+                tostring(outcome),tonumber(pendingBullRushImpact.fatigueDamage) or 0))
         end
         pendingBullRushImpact = nil
         return
@@ -4253,7 +4347,7 @@ local function prepareImpactResponse(attack)
         return
     end
 
-    -- Lethal blows transition to death; a recoil/knockdown roll is irrelevant.
+    -- Lethal blows transition to death; physical control is irrelevant.
     if finalHealthDamage >= currentHealth then
         queueImpactOutcome('NONE')
         return
@@ -4265,154 +4359,94 @@ local function prepareImpactResponse(attack)
         return
     end
 
-    local staggerData = impactModel.calculateOrdinaryStagger(
-        self, attack, damageInfoByAttack[attack], finalHealthDamage, maxHealth
-    )
-    local staggerChance = staggerData.chance
-
-    -- v0.72 Juggernaut: classic 90% incoming stagger resistance is adapted to
-    -- the custom Requiem Impact system as a multiplier on ordinary stagger
-    -- chance. v0.87 Impact Resistance is already included in staggerData; Juggernaut
-    -- remains a separate capstone multiplier and also helps special knockdown.
-    local victimStaggerMultiplier = 1.0
-    local victimPerks = I.RequiemPerks
-    if victimPerks and type(victimPerks.incomingStaggerChanceMultiplier) == 'function' then
-        local ok, value = pcall(victimPerks.incomingStaggerChanceMultiplier)
-        if ok then victimStaggerMultiplier = math.max(0.0, tonumber(value) or 1.0) end
+    local animalImpact=require('scripts.Requiem.animal_combat').impact(attack)
+    local impactInfo=damageInfoByAttack[attack]
+    local animalRunning=animalImpact and equipmentRuntime.animalAttacks.consume(attack,animalImpact)
+    if animalImpact then
+        -- Preserve all existing weapon/hound normalizers. Only the reviewed
+        -- natural heavy/head groups get explicit Power classification.
+        impactInfo={weaponClass='CreatureUnarmed',attackMode=animalRunning and 'POWER' or animalImpact.mode}
     end
-    staggerChance = staggerChance * victimStaggerMultiplier
-
-    -- v0.96z43 Power Shot: an actor's Marksman 75 control perk contributes a
-    -- strong ranged stagger roll. Keep the generic Impact model as the floor so
-    -- crossbows/heavy impacts still retain their physical identity. The perk roll
-    -- is reduced by the same Impact Resistance / body-size logic, and creatures
-    -- above the configured size threshold receive no Power Shot bonus at all.
+    local staggerData = impactModel.calculateOrdinaryStagger(
+        self, attack, impactInfo, finalHealthDamage, maxHealth
+    )
+    local force = staggerData.force
     local marksmanCfg = ((balance.perks or {}).marksman or {})
     local powerShotCfg = marksmanCfg.powerShot or {}
     local attackerMarksman = getMarksmanActorSnapshot(attack.attacker)
-    local actorPowerShot = attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged
-        and type(attackerMarksman) == 'table'
-        and attackerMarksman.powerShot == true
-    local powerShotChance = 0.0
-    if actorPowerShot then
-        local maximumSize = math.max(0.0, tonumber(powerShotCfg.maximumTargetBodySizeFactor) or 2.0)
-        local sizeFactor = tonumber(staggerData.sizeFactor) or 1.0
-        if sizeFactor <= maximumSize then
-            powerShotChance = math.max(0.0, tonumber(powerShotCfg.staggerChancePercent) or 70.0)
-                * math.min(1.0, math.max(0.0, tonumber(staggerData.sizeMultiplier) or 1.0))
-                * math.max(0.0, tonumber(staggerData.impactResistanceMultiplier) or 1.0)
-                * victimStaggerMultiplier
-            staggerChance = math.max(staggerChance, powerShotChance)
-        end
-    end
+    local ranged = attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged
+    local powerShot = ranged and type(attackerMarksman)=='table' and attackerMarksman.powerShot==true
+        and staggerData.sizeFactor <= math.max(0,tonumber(powerShotCfg.maximumTargetBodySizeFactor) or 2)
+    if powerShot then force=force*math.max(0,tonumber(powerShotCfg.impactForceMultiplier) or 1) end
+    local thrownStaggerMultiplier = ranged and staggerData.weaponKey=='thrown'
+        and type(attackerMarksman)=='table' and attackerMarksman.staggeringThrow==true
+        and math.max(0,tonumber(attackerMarksman.thrownStaggerForceMultiplier) or 1) or 1
+    -- This perk boosts ordinary stagger, never the separate knockdown force or
+    -- permission. The same target resistance and physical-control state apply.
+    local animalStaggerMultiplier=animalImpact and animalImpact.staggerMultiplier or 1
+    local staggerForce = force * thrownStaggerMultiplier * animalStaggerMultiplier
 
-    -- Requiem exhaustion: a physical attacker at critically low Fatigue can
-    -- still deal damage, but no longer has the body control to stagger or
-    -- knock an opponent down. This applies equally to the player and NPCs.
-    local attackerExhausted, attackerFatigueRatio, exhaustionThreshold =
-        impactModel.getAttackerExhaustion(attack)
-    if attackerExhausted then
-        staggerChance = 0.0
-    end
-    if ordinaryStaggerLockout > 0.0 then
-        staggerChance = 0.0
-    end
-
-    -- v0.87 melee capstones are explicit knockdown ATTEMPTS. They resolve only
-    -- after Guard/Armor confirms a surviving health hit; exhaustion suppresses
-    -- them; Impact Resistance/size can resist the fall into guaranteed stagger,
-    -- and targets >2.5x attacker body size can never be knocked down.
-    local forcedKnockdownReason = require('scripts.Requiem.melee_perk_specials')
-        .forcedKnockdownReason(attack, damageInfoByAttack[attack], playerMeleeOffenseSnapshot)
-    if forcedKnockdownReason and not attackerExhausted then
-        local special = impactModel.calculateSpecialKnockdown(self, attack.attacker)
-        local roll = math.random() * 100.0
-        local outcome = 'STAGGER'
-        if special.allowed and roll < (tonumber(special.chance) or 0.0) and startCustomKnockdown() then
-            outcome = 'KNOCKDOWN'
-        end
-        queueImpactOutcome(outcome)
-        if DEBUG_LOGGING then
-            if requiemDebugEnabled() then print(string.format(
-                '[Requiem:MeleePerkImpact] %s | predicted health damage %.2f | attacker Fatigue %.0f%% | ImpactRes %.0f%% | KDRes %.0f%% | bodySize target/attacker %.2f x%.2f (hard max %.2f) | knockdown %.1f%%->%.1f%% Acrobatics x%.2f roll %.1f | %s%s%s',
-                tostring(forcedKnockdownReason), finalHealthDamage, attackerFatigueRatio * 100.0,
-                (tonumber(special.impactResistance) or 0.0) * 100.0,
-                (tonumber(special.effectiveKnockdownResistance) or 0.0) * 100.0,
-                tonumber(special.sizeRatio) or 1.0, tonumber(special.sizeMultiplier) or 0.0,
-                tonumber(special.maximumRatio) or 2.50,
-                tonumber(special.chanceBeforeAcrobatics) or tonumber(special.chance) or 0.0,
-                tonumber(special.chance) or 0.0,
-                tonumber(special.acrobaticsKnockdownMultiplier) or 1.0,
-                roll,
-                outcome,
-                special.allowed and '' or ' [TOO_LARGE=>STAGGER]',
-                special.juggernaut and ' [JUGGERNAUT]' or ''
-            )) end
-        end
-        return
-    end
-
-    local staggerRoll = math.random() * 100.0
+    local exhausted, fatigueRatio = impactModel.getAttackerExhaustion(attack)
+    local canReact = physicalControl:canReact()
     local outcome = 'NONE'
-    local stunningPrecisionTriggered = false
-    if staggerChance > 0.0 and staggerRoll < staggerChance then
-        outcome = 'STAGGER'
-        ordinaryStaggerLockout = math.max(
-            ordinaryStaggerLockout,
-            math.max(0.0, tonumber(impactCfg.ordinaryStaggerLockoutSeconds) or 0.35)
-        )
-
-        local stunningCfg = marksmanCfg.stunningPrecision or {}
-        local actorStunningPrecision = attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged
-            and type(attackerMarksman) == 'table'
-            and attackerMarksman.stunningPrecision == true
-        if actorStunningPrecision then
-            local duration = math.max(0.05, tonumber(stunningCfg.stunDurationSeconds) or 1.0)
-            if startCustomKnockdown(duration) then
-                outcome = 'KNOCKDOWN'
-                stunningPrecisionTriggered = true
-                ordinaryStaggerLockout = math.max(ordinaryStaggerLockout, duration)
+    local knockdownSource, knockdownForce, knockdownAllowed
+    local duration = impactCfg.knockdownDurationSeconds
+    if not exhausted and canReact then
+        local reason = require('scripts.Requiem.melee_perk_specials')
+            .forcedKnockdownReason(attack,damageInfoByAttack[attack],playerMeleeOffenseSnapshot)
+        local special
+        if reason then
+            special = impactModel.calculateSpecialKnockdown(self,attack.attacker,staggerData.rawForce)
+            knockdownSource = reason
+        elseif staggerData.artifactWeaponKey then
+            special = impactModel.calculateArtifactKnockdown(self,attack,damageInfoByAttack[attack],staggerData.rawForce)
+            if special then knockdownSource=staggerData.artifactWeaponKey end
+        elseif animalImpact and (animalImpact.knockdown or animalRunning)
+            and not require('scripts.Requiem.animal_combat').blocked(attack) then
+            special=impactModel.calculateSpecialKnockdown(self,attack.attacker,staggerData.rawForce)
+            knockdownSource='animal:'..animalImpact.kind
+        end
+        if special then
+            knockdownForce=special.force
+            knockdownAllowed=special.allowed
+            if special.succeeds then outcome='KNOCKDOWN' end
+        elseif ranged and type(attackerMarksman)=='table' and attackerMarksman.stunningPrecision==true then
+            knockdownSource='StunningPrecision'
+            knockdownForce=force
+            knockdownAllowed=true
+            if force >= impactCfg.knockdownThreshold then
+                outcome='KNOCKDOWN'
+                duration=(marksmanCfg.stunningPrecision or {}).stunDurationSeconds
             end
         end
+        if outcome=='KNOCKDOWN' then
+            if startCustomKnockdown(duration) then
+                physicalControl:begin('KNOCKDOWN')
+            else
+                outcome='NONE'
+            end
+        elseif staggerForce >= staggerData.threshold then
+            outcome='STAGGER'
+            physicalControl:begin('STAGGER')
+        end
     end
-
+    if animalImpact and animalImpact.kind=='running' and not animalRunning
+        and outcome=='NONE' and canReact and not exhausted
+        and not require('scripts.Requiem.animal_combat').blocked(attack) then
+        local runningImpact=impactModel.calculateOrdinaryStagger(self,attack,
+            {weaponClass='CreatureUnarmed',attackMode='POWER'},finalHealthDamage,maxHealth)
+        equipmentRuntime.animalAttacks.request(attack,runningImpact.rawForce)
+    end
     queueImpactOutcome(outcome)
-
-    if DEBUG_LOGGING and actorPowerShot then
-        if requiemDebugEnabled() then print(string.format(
-            '[Requiem:MarksmanImpact] Power Shot | baseBonus=%.1f%% finalBonus=%.1f%% totalStagger=%.1f%% roll=%.1f | size=%.2f max=%.2f | ImpactRes=%.0f%% | StunningPrecision=%s | outcome=%s',
-            math.max(0.0, tonumber(powerShotCfg.staggerChancePercent) or 70.0),
-            powerShotChance, staggerChance, staggerRoll,
-            tonumber(staggerData.sizeFactor) or 1.0,
-            math.max(0.0, tonumber(powerShotCfg.maximumTargetBodySizeFactor) or 2.0),
-            (tonumber(staggerData.impactResistance) or 0.0) * 100.0,
-            tostring(stunningPrecisionTriggered), outcome
-        )) end
-    end
-
-    if DEBUG_LOGGING then
-        if requiemDebugEnabled() then print(string.format(
-            '[Requiem:Impact] Source %s | damage %.2f / max %.2f = %.1f%% | weapon %s x%.2f | mode %s x%.2f | damageImpact x%.2f | victim Fatigue %.0f%% x%.2f | bodySize %.2f x%.2f | ImpactRes %.0f%% x%.2f [coverage %.0f%% mass %.0f%% training %.0f%% rawWeightedMass %.1f pieces %.0f] | attacker Fatigue %.0f%% (<= %.0f%% exhausted=%s) | Juggernaut stagger x%.2f | lockout %.2fs | stagger %.1f%% roll %.1f | PowerShot=%s bonus=%.1f%% | StunningPrecision=%s | %s | ordinaryKnockdown=OFF',
-            getSourceTypeName(attack.sourceType), finalHealthDamage, maxHealth,
-            tonumber(staggerData.impactPercent) or 0.0,
-            tostring(staggerData.weaponKey or '?'), tonumber(staggerData.weaponRating) or 0.0,
-            tostring(staggerData.mode or '?'), tonumber(staggerData.modeMultiplier) or 0.0,
-            tonumber(staggerData.impactMultiplier) or 0.0,
-            (tonumber(staggerData.fatigueRatio) or 1.0) * 100.0,
-            tonumber(staggerData.fatigueMultiplier) or 1.0,
-            tonumber(staggerData.sizeFactor) or 1.0,
-            tonumber(staggerData.sizeMultiplier) or 1.0,
-            (tonumber(staggerData.impactResistance) or 0.0) * 100.0,
-            tonumber(staggerData.impactResistanceMultiplier) or 1.0,
-            (tonumber((staggerData.impactResistanceData or {}).coverageResistance) or 0.0) * 100.0,
-            (tonumber((staggerData.impactResistanceData or {}).massResistance) or 0.0) * 100.0,
-            (tonumber((staggerData.impactResistanceData or {}).trainingResistance) or 0.0) * 100.0,
-            tonumber((staggerData.impactResistanceData or {}).weightedArmorMass) or 0.0,
-            tonumber((staggerData.impactResistanceData or {}).armoredPieces) or 0.0,
-            attackerFatigueRatio * 100.0, exhaustionThreshold * 100.0,
-            attackerExhausted and 'YES' or 'no', victimStaggerMultiplier,
-            ordinaryStaggerLockout, staggerChance, staggerRoll, tostring(actorPowerShot), powerShotChance, tostring(stunningPrecisionTriggered), outcome
-        )) end
+    if DEBUG_LOGGING and requiemDebugEnabled() then
+        print(string.format('[Requiem:Impact] source=%s | weapon=%s mode=%s | healthDamage=%.2f maxHealth=%.2f impact=x%.3f targetFatigue=%.0f%% size=x%.3f | rawForce=%.3f force=%.3f threshold=%.3f | ImpactRes=%.1f%% | powerShot=%s thrownStagger=x%.3f | KDsource=%s KDforce=%.3f KDthreshold=%.3f KDallowed=%s | attackerFatigue=%.0f%% exhausted=%s | canReact=%s | outcome=%s',
+            getSourceTypeName(attack.sourceType),tostring(staggerData.weaponKey),tostring(staggerData.mode),
+            finalHealthDamage,maxHealth,staggerData.impactMultiplier,staggerData.fatigueRatio*100,staggerData.sizeMultiplier,
+            staggerData.rawForce,staggerForce,staggerData.threshold,
+            (tonumber(staggerData.impactResistance) or 0)*100,tostring(powerShot),
+            thrownStaggerMultiplier,
+            tostring(knockdownSource),tonumber(knockdownForce) or 0,impactCfg.knockdownThreshold,
+            tostring(knockdownAllowed),fatigueRatio*100,tostring(exhausted),tostring(canReact),outcome))
     end
 end
 
@@ -4429,11 +4463,18 @@ local function isNativeKnockoutGroup(groupName)
 end
 
 local function modifyImpactAnimation(groupName, options)
-    if not pendingImpactOutcome or type(options) ~= 'table' then
+    if type(options) ~= 'table' then return end
+    -- Observe knockout/recovery even when a later immune hit queued NONE.
+    if not isNativeHitRecoveryGroup(groupName) and not options.skip then
+        physicalControl:onAnimation(groupName)
+    end
+    if not pendingImpactOutcome then
+        if not options.skip then physicalControl:onAnimation(groupName) end
         return
     end
 
     if pendingImpactOutcome == 'KNOCKDOWN' then
+        if not options.skip then physicalControl:onAnimation(groupName) end
         if isNativeKnockoutGroup(groupName) then
             pendingImpactOutcome = nil
             pendingImpactTtl = 0.0
@@ -4447,26 +4488,28 @@ local function modifyImpactAnimation(groupName, options)
 
     local baseSpeed = tonumber(options.speed) or 1.0
     if pendingImpactOutcome == 'STAGGER' then
+        if not options.skip then physicalControl:onAnimation(groupName) end
         options.speed = baseSpeed * math.max(
             0.05,
             tonumber(impactCfg.customStaggerAnimationSpeed) or 1.0
         )
     else
-        -- The stock engine sets HitRecovery for every damaging hit. At high
-        -- speed the animation/state clears almost immediately, approximating a
-        -- true "no stagger" result without touching character controls.
-        options.speed = baseSpeed * math.max(
-            1.0,
-            tonumber(impactCfg.nativeHitRecoverySuppressionSpeed) or 20.0
-        )
+        -- Fast-forwarding still applies the animation's root displacement:
+        -- vanilla mudcrab hit2 moves sideways, which at x20 looked like a
+        -- teleport even for NONE. The stock AnimationController supports skip;
+        -- without a playing hit group, native refreshHitRecoilAnims clears
+        -- HitRecovery on its following update. Do not touch movement controls
+        -- or skip Actor._onHit's damage/hostility/death handling.
+        options.skip = true
     end
 
     if DEBUG_LOGGING and self.type == Player then
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:ImpactAnim] %s | group %s | speed x%.2f',
+            '[Requiem:ImpactAnim] %s | group %s | skip=%s | speed x%.2f',
             pendingImpactOutcome,
             tostring(groupName),
-            options.speed / math.max(0.0001, baseSpeed)
+            tostring(options.skip == true),
+            (tonumber(options.speed) or baseSpeed) / math.max(0.0001, baseSpeed)
         )) end
     end
 
@@ -4475,7 +4518,14 @@ local function modifyImpactAnimation(groupName, options)
 end
 
 local function updateImpactResponse(dt)
+    if equipmentRuntime.rangedCrime and not equipmentRuntime.rangedCrime.update(dt) then
+        equipmentRuntime.rangedCrime = nil
+    end
+    require('scripts.Requiem.bow_enchantments_actor').update(self,dt)
     dt = math.max(0.0, tonumber(dt) or 0.0)
+    if core.isWorldPaused() then return end
+    equipmentRuntime.animalAttacks.update(dt)
+    if dt > 0.0 then nativeKnockout.update() end
 
     if scriptedAlcoholFallTimer > 0.0 then
         scriptedAlcoholFallTimer = math.max(0.0, scriptedAlcoholFallTimer - dt)
@@ -4510,10 +4560,6 @@ local function updateImpactResponse(dt)
         end
     end
 
-    if ordinaryStaggerLockout > 0.0 then
-        ordinaryStaggerLockout = math.max(0.0, ordinaryStaggerLockout - dt)
-    end
-
     if pendingImpactTtl > 0.0 then
         pendingImpactTtl = math.max(0.0, pendingImpactTtl - dt)
         if pendingImpactTtl <= 0.0 then
@@ -4521,135 +4567,112 @@ local function updateImpactResponse(dt)
         end
     end
 
-    if customKnockdownTimer <= 0.0 then
-        return
-    end
-
-    customKnockdownTimer = math.max(0.0, customKnockdownTimer - dt)
     if customKnockdownTimer > 0.0 then
-        return
+        customKnockdownTimer = math.max(0.0,customKnockdownTimer-dt)
+        if customKnockdownTimer <= 0.0 then nativeKnockout.finish('combat:knockdown') end
     end
+    physicalControl:update(dt,customKnockdownTimer>0)
 
-    if injectedKnockdownFatigue > 0.0 then
-        local fatigue = Actor.stats.dynamic.fatigue(self)
-        if fatigue then
-            local maximum = getDynamicMaximum(fatigue)
-            fatigue.current = math.min(
-                maximum,
-                (tonumber(fatigue.current) or 0.0) + injectedKnockdownFatigue
-            )
-        end
-    end
-    injectedKnockdownFatigue = 0.0
 end
 
 local function onBullRushImpact(data)
-    if type(data) ~= 'table' then return end
-    local outcome = tostring(data.outcome or 'STAGGER')
-    if outcome ~= 'KNOCKDOWN' then outcome = 'STAGGER' end
-
-    local fatigueDamage = math.max(0.0, tonumber(data.fatigueDamage) or 0.0)
-    if outcome == 'STAGGER' then
-        -- A failed mass knockdown should remain a stagger, not accidentally
-        -- become a Fatigue knockout simply because the victim was already low.
-        local fatigue = Actor.stats.dynamic.fatigue(self)
-        if fatigue then
-            fatigueDamage = math.min(
-                fatigueDamage,
-                math.max(0.0, (tonumber(fatigue.current) or 0.0) - 1.0)
-            )
+    if type(data)~='table' or not data.attacker then return end
+    local sourceType=data.sourceType=='shieldCharge' and 'shieldCharge' or 'armorRush'
+    local result=impactModel.calculateChargeKnockdown(self,data.attacker,sourceType)
+    if sourceType=='shieldCharge' and not result.hasShield then return end
+    local canReact=physicalControl:canReact()
+    local outcome=canReact and result.outcome or 'NONE'
+    -- Genuine Fatigue knockout remains natural. Charges cannot use their Fatigue
+    -- damage to bypass a resisted, immune or otherwise unavailable control effect.
+    if outcome=='KNOCKDOWN' then
+        local fatigue=nativeKnockout.virtualCurrent()
+        if fatigue==nil or fatigue<0 then outcome='NONE' end
+    end
+    local fatigueDamage=math.max(0,tonumber(data.fatigueDamage) or 0)
+    if outcome~='KNOCKDOWN' then
+        local fatigue=Actor.stats.dynamic.fatigue(self)
+        if fatigue then fatigueDamage=math.min(fatigueDamage,math.max(0,(tonumber(fatigue.current) or 0)-1)) end
+    end
+    -- Reverse force is a second explicit control source, resolved on the attacker
+    -- by its own Combat owner and the same immunity, never by a second random roll.
+    if sourceType=='armorRush' and result.outcome~='KNOCKDOWN'
+        and result.targetMass>result.attackerMass then
+        local reverse=impactModel.calculateChargeKnockdown(data.attacker,self,'armorRush')
+        if reverse.outcome=='KNOCKDOWN' then
+            data.attacker:sendEvent('RequiemBullRushBackfire',{
+                target=self,attackerMass=result.attackerMass,targetMass=result.targetMass,force=reverse.force})
         end
     end
-
-    pendingBullRushImpact = {
-        outcome = outcome,
-        fatigueDamage = fatigueDamage,
-        attackerMass = tonumber(data.attackerMass) or 0.0,
-        targetMass = tonumber(data.targetMass) or 0.0,
-    }
-
-    local attack = {
-        attacker = data.attacker,
-        sourceType = I.Combat.ATTACK_SOURCE_TYPES.Unspecified,
-        strength = 1.0,
-        damage = { fatigue = fatigueDamage },
-        successful = true,
-    }
-    local ok, err = pcall(I.Combat.onHit, attack)
-    if pendingBullRushImpact then pendingBullRushImpact = nil end
-    if not ok then
-        if requiemDebugEnabled() then print('[Requiem:BullRushVictim] HIT PIPELINE FAILED | ' .. tostring(err)) end
+    pendingBullRushImpact={kind=sourceType,outcome=outcome,force=result.force,fatigueDamage=fatigueDamage}
+    local ok,err=pcall(I.Combat.onHit,{
+        attacker=data.attacker,sourceType=I.Combat.ATTACK_SOURCE_TYPES.Unspecified,
+        strength=1,damage={fatigue=fatigueDamage},successful=true})
+    pendingBullRushImpact=nil
+    if not ok and requiemDebugEnabled() then print('[Requiem:BullRushVictim] HIT PIPELINE FAILED | '..tostring(err)) end
+    if DEBUG_LOGGING and requiemDebugEnabled() then
+        print(string.format('[Requiem:ChargeImpact] %s | canReact=%s | outcome=%s',
+            impactModel.formatChargeBreakdown(result),tostring(canReact),outcome))
     end
 end
 
 local function onShieldChargeImpact(data)
-    if type(data) ~= 'table' or not data.attacker then return end
-    local special = impactModel.calculateSpecialKnockdown(self, data.attacker)
-    local roll = math.random() * 100.0
-    local knockdown = special.allowed == true and roll < math.max(0.0, tonumber(special.chance) or 0.0)
-    local fatigueDamage = math.max(0.0, tonumber(data.fatigueDamage) or 0.0)
-    if not knockdown then
-        local fatigue = Actor.stats.dynamic.fatigue(self)
-        if fatigue then fatigueDamage = math.min(fatigueDamage, math.max(0.0, (tonumber(fatigue.current) or 0.0) - 1.0)) end
-    end
-    pendingBullRushImpact = {
-        kind = 'SHIELD_CHARGE',
-        outcome = knockdown and 'KNOCKDOWN' or 'STAGGER',
-        fatigueDamage = fatigueDamage,
-        attackerMass = tonumber(special.attackerSizeFactor) or 0.0,
-        targetMass = tonumber(special.targetSizeFactor) or 0.0,
-    }
-    local attack={attacker=data.attacker,sourceType=I.Combat.ATTACK_SOURCE_TYPES.Unspecified,strength=1.0,damage={fatigue=fatigueDamage},successful=true}
-    local ok,err=pcall(I.Combat.onHit,attack)
-    if pendingBullRushImpact then pendingBullRushImpact=nil end
-    if DEBUG_LOGGING then
-        if requiemDebugEnabled() then print(string.format('[Requiem:ShieldChargeVictim] IMPACT | allowed=%s chance=%.1f->%.1f Acrobatics x%.2f roll=%.1f resistance=%.1f%% => %s',
-            tostring(special.allowed),
-            tonumber(special.chanceBeforeAcrobatics) or tonumber(special.chance) or 0.0,
-            tonumber(special.chance) or 0.0,
-            tonumber(special.acrobaticsKnockdownMultiplier) or 1.0,
-            roll,(tonumber(special.impactResistance) or 0.0)*100.0,knockdown and 'KNOCKDOWN' or 'STAGGER')) end
-    end
-    if not ok then if requiemDebugEnabled() then print('[Requiem:ShieldChargeVictim] HIT PIPELINE FAILED | '..tostring(err)) end end
+    if type(data)~='table' then return end
+    local contact={attacker=data.attacker,sourceType='shieldCharge',fatigueDamage=data.fatigueDamage}
+    onBullRushImpact(contact)
 end
 
 local function onBullRushBackfire(data)
-    local started = startCustomKnockdown()
-    if DEBUG_LOGGING then
-        if requiemDebugEnabled() then print(string.format(
-            '[Requiem:BullRushVictim] BACKFIRE | target=%s | attackerMass=%.1f targetMass=%.1f | knockdown=%s',
-            tostring(type(data) == 'table' and data.target or '?'),
-            tonumber(type(data) == 'table' and data.attackerMass) or 0.0,
-            tonumber(type(data) == 'table' and data.targetMass) or 0.0,
-            tostring(started)
-        )) end
+    if not physicalControl:canReact() then return end
+    if startCustomKnockdown() then
+        physicalControl:begin('KNOCKDOWN')
+        queueImpactOutcome('KNOCKDOWN')
     end
 end
 
 local function saveImpactResponse()
     return {
         customKnockdownTimer = customKnockdownTimer,
-        injectedKnockdownFatigue = injectedKnockdownFatigue,
+        alcoholFall = scriptedAlcoholFallTimer > 0 and {remaining=scriptedAlcoholFallTimer, group=scriptedAlcoholFallGroup} or nil,
+        physicalControl = physicalControl:onSave(),
+        nativeKnockout = nativeKnockout.onSave(),
+        predatorContacts = require('scripts.Requiem.predator_attack_contact').save(self,core,balance),
+        weaponContacts = require('scripts.Requiem.bow_enchantments_actor').save(),
+        meleeContacts = require('scripts.Requiem.charge_contact_fallback').save(),
+        supernaturalWeaponContacts = require('scripts.Requiem.weapon_supernatural_effects').save(),
+        animalAttackWitness = equipmentRuntime.animalAttacks.save(),
+        rangedCrime = require('scripts.Requiem.ranged_crime_hit').save(),
     }
 end
 
 local function loadImpactResponse(data)
+    local fall = type(data) == 'table' and data.alcoholFall
+    scriptedAlcoholFallTimer = fall and math.max(0, tonumber(fall.remaining) or 0) or 0
+    scriptedAlcoholFallGroup = fall and fall.group or nil
+    local rangedCrime = require('scripts.Requiem.ranged_crime_hit')
+    equipmentRuntime.rangedCrime = rangedCrime.load(type(data) == 'table' and data.rangedCrime or nil)
+        and rangedCrime or nil
+    equipmentRuntime.animalAttacks.load(type(data)=='table' and data.animalAttackWitness or nil)
+    physicalControl:onLoad(type(data)=='table' and data.physicalControl or nil)
+    require('scripts.Requiem.predator_attack_contact').load(self,type(data)=='table' and data.predatorContacts)
+    require('scripts.Requiem.bow_enchantments_actor').load(type(data)=='table' and data.weaponContacts)
+    require('scripts.Requiem.charge_contact_fallback').load(type(data)=='table' and data.meleeContacts)
+    require('scripts.Requiem.weapon_supernatural_effects').load(type(data)=='table' and data.supernaturalWeaponContacts)
     pendingImpactOutcome = nil
     pendingImpactTtl = 0.0
     pendingBullRushImpact = nil
-    ordinaryStaggerLockout = 0.0
+    nativeKnockout.onLoad(type(data) == 'table' and data.nativeKnockout or nil)
     if type(data) == 'table' then
         customKnockdownTimer = math.max(
             0.0,
             tonumber(data.customKnockdownTimer) or 0.0
         )
-        injectedKnockdownFatigue = math.max(
-            0.0,
-            tonumber(data.injectedKnockdownFatigue) or 0.0
-        )
     else
         customKnockdownTimer = 0.0
-        injectedKnockdownFatigue = 0.0
+    end
+    if customKnockdownTimer <= 0.0 then
+        nativeKnockout.finish('combat:knockdown')
+    elseif not nativeKnockout.has('combat:knockdown') then
+        customKnockdownTimer = 0.0
     end
 end
 
@@ -4663,10 +4686,14 @@ end
 -- earlier. Explicit Avoidance therefore runs before damage normalization.
 --
 -- v0.44 Guard ownership:
---   N'Garde gameplay scripts must be disabled. Requiem Guard uses only the
---   external N'Garde animation assets and owns the complete Guard calculation.
+--   Requiem owns the complete Guard calculation and its animation resources.
 -- prepareImpactResponse runs last in this handler set, applies Guard, then
 -- predicts Impact from the surviving RAW before Armor/AP.
+I.Combat.addOnHitHandler(function(attack)
+    if self.type == NPC and attack.successful and attack.damage and (attack.damage.health or 0) > 0 then
+        require('scripts.Requiem.ranged_crime_hit').contact(attack)
+    end
+end)
 -- Registered before prepareImpactResponse so OpenMW's reverse handler order
 -- makes this the final read-only observer after Guard and damage normalization.
 I.Combat.addOnHitHandler(awardDefensiveTrainingFromHit)
@@ -4698,14 +4725,28 @@ I.Combat.addOnHitHandler(function(attack)
     local resolved = require('scripts.Requiem.sneak_attack_combat').apply(self, attack, I, info)
     if info and type(resolved) == 'table' then info.sneakAttack = resolved end
 end)
+I.Combat.addOnHitHandler(applyHumanoidCreatureUnarmedItemBonuses)
 I.Combat.addOnHitHandler(normalizeHumanUnarmedDamage)
+I.Combat.addOnHitHandler(equipmentRuntime.animalAttacks.normalizeNatural)
 I.Combat.addOnHitHandler(normalizeMeleeDamage)
 I.Combat.addOnHitHandler(normalizeRangedDamage)
 -- Registered after normalizers because OpenMW 0.51 executes later registrations
 -- first. Explicit Avoidance therefore cancels the contact before normalization,
 -- Guard, Armor/AP and Impact can act on it.
 I.Combat.addOnHitHandler(function(attack)
-    return require('scripts.Requiem.physical_avoidance').apply(self, attack)
+    if not attack.requiemAvoidanceResolved then
+        require('scripts.Requiem.physical_avoidance').apply(self, attack)
+        attack.requiemAvoidanceResolved=true
+    end
+    if attack.requiemOwnedMelee and attack.successful and not attack.requiemWeaponSkillNotified then
+        attack.requiemWeaponSkillNotified=true
+        local record=Weapon.record(attack.weapon)
+        local profile=record and WEAPON_PROFILES[record.type]
+        if profile then sendConvertedContactSkillUse(attack,profile.skill,1.0,'OWNED_CONTACT') end
+    end
+    if require('scripts.Requiem.bow_enchantments_actor').observeHit(self,attack)==false then return false end
+    local poison = I.RequiemWeaponPoisonHit
+    if poison and type(poison.observeHit) == 'function' then poison.observeHit(attack) end
 end)
 I.Combat.addOnHitHandler(convertFailedMeleeAttack)
 I.Combat.addOnHitHandler(convertFailedRangedContact)
@@ -4716,6 +4757,22 @@ I.Combat.addOnHitHandler(convertFailedUnarmedAttack)
 I.Combat.addOnHitHandler(function(attack)
     require('scripts.Requiem.charge_contact_fallback').notifyNative(self, attack)
 end)
+-- Run before every victim observer. Player-owned weapon contacts are delivered
+-- once by the actual animation Hit receipt, never by the stale native target.
+I.Combat.addOnHitHandler(function(attack)
+    if require('scripts.Requiem.charge_contact_fallback').suppressNative(attack) then return false end
+    if not attack.requiemOwnedCreature and not attack.weapon and not attack.ammo
+        and attack.sourceType==I.Combat.ATTACK_SOURCE_TYPES.Melee
+        and require('scripts.Requiem.creature_attack_profiles').ownsNativeContact(attack.attacker,types) then return false end
+end)
+
+-- Registered last: OpenMW runs later handlers first. A quest-duel veto must
+-- precede contact magic, poison, normalizers, Guard and physical-control owners.
+I.Combat.addOnHitHandler(function(attack)
+    local duel=I.RequiemQuestDuel
+    if duel and duel.beforeHit and duel.beforeHit(attack)==false then return false end
+end)
+
 
 if I.SkillProgression and I.SkillProgression.addSkillUsedHandler then
     I.SkillProgression.addSkillUsedHandler(suppressVanillaUnarmoredProgression)
@@ -4736,6 +4793,9 @@ if requiemDebugEnabled() then print('[Requiem:NativeArmorTooltip] v0.96z81br | C
 
 local interface = auxUtil.shallowCopy(I.Combat)
 
+-- Read-only readiness for the existing creature movement/attack controller.
+interface.isRequiemCreatureAttackReady = equipmentRuntime.animalAttacks.isNativeAttackReady
+
 -- Database class override is authoritative for known armor. Unknown armor is
 -- delegated to the previous Combat implementation/OpenMW.
 interface.getArmorSkill = equipmentRuntime.getArmorSkill
@@ -4744,6 +4804,16 @@ interface.getEffectiveArmorRating = getEffectiveArmorRating
 interface.getArmorRating = getArmorRating
 interface.getRequiemArmorDisplayStats = getRequiemArmorDisplayStats
 interface.getRequiemWeaponDisplayStats = getRequiemWeaponDisplayStats
+-- A magic projectile's physical fragment has no weapon penetration. Reuse the
+-- same effective AR, capped DR and special physical layers as ordinary hits.
+interface.resolvePhysicalSpellComponent = function(actor, rawDamage)
+    local raw=math.max(0,tonumber(rawDamage) or 0)
+    if raw<=0 then return 0 end
+    local ar=math.max(0,tonumber(getArmorRating(actor)) or 0)
+    local armorDR=clamp(ar*DAMAGE_REDUCTION_PER_AR,0,MAX_DAMAGE_REDUCTION)
+    local specialDR=mageArmorRuntime.specialPhysicalReduction(actor)
+    return raw*(1-armorDR)*(1-specialDR)
+end
 
 -- v0.67 Character Sheet: expose explicit Armor Penetration for every Morrowind
 -- weapon family instead of only the currently equipped weapon. Melee values
@@ -4768,9 +4838,10 @@ interface.getRequiemArmorPenetrationSummary = function(actor)
         local _, weaponSkill = getExpertise(actor, skillId)
         local minPen, maxPen = nil, nil
         local genericMagic = getGenericMeleeArmorPenetrationPercent(actor, skillId)
-        for _, profile in pairs(WEAPON_PROFILES) do
+        local profiles={}
+        for weaponType, profile in pairs(WEAPON_PROFILES) do
             if profile and not profile.ranged and profile.skill == skillId then
-                local totalPercent = getMeleeExplicitArmorPenetrationPercent(actor, profile)
+                local totalPercent,perkPercent,magicPercent = getMeleeExplicitArmorPenetrationPercent(actor, profile)
                 local power = clamp(
                     totalPercent / 100.0 * POWER_MELEE_AP_MULTIPLIER,
                     0.0,
@@ -4783,50 +4854,114 @@ interface.getRequiemArmorPenetrationSummary = function(actor)
                 )
                 minPen = minPen and math.min(minPen, normal) or normal
                 maxPen = maxPen and math.max(maxPen, power) or power
+                profiles[#profiles+1]={weaponType=weaponType,subtype=profile.subtype,perkPercent=perkPercent,magicPercent=magicPercent,
+                    totalPercent=totalPercent,normalMultiplier=NORMAL_MELEE_AP_MULTIPLIER,powerMultiplier=POWER_MELEE_AP_MULTIPLIER,
+                    normalPercent=normal*100,powerPercent=power*100}
             end
         end
+        table.sort(profiles,function(a,b)return tostring(a.subtype)<tostring(b.subtype)end)
         result.melee[skillId] = {
             skill = weaponSkill,
             genericMagicPercent = genericMagic,
             min = minPen or 0.0,
             max = maxPen or 0.0,
+            profiles=profiles,
         }
     end
 
     local bowExpertise, marksman = getRangedExpertise(actor, Weapon.TYPE.MarksmanBow)
     local crossbowExpertise = getRangedExpertise(actor, Weapon.TYPE.MarksmanCrossbow)
-    local neutralBowMax = clamp(ammoBalance.default.penetration * bowExpertise, 0.0, MAX_ARMOR_PENETRATION)
-    local neutralCrossbowMax = clamp((ammoBalance.crossbowPenetration.Neutral or ammoBalance.default.boltPenetration) * crossbowExpertise, 0.0, MAX_ARMOR_PENETRATION)
-
+    local thrownExpertise = getRangedExpertise(actor, Weapon.TYPE.MarksmanThrown)
+    local magicPen = pure.rangedArmorPenetration(actor)
+    local function rangedRange(base,expertise,normalMultiplier,reference)
+        local raw=base*expertise+magicPen
+        local maximum=clamp(raw,0,MAX_ARMOR_PENETRATION)
+        return {min=maximum*normalMultiplier,max=maximum,reference=reference,
+            basePercent=base*100,expertiseMultiplier=expertise,magicPercent=magicPen*100,
+            rawMaxPercent=raw*100,normalMultiplier=normalMultiplier,capPercent=MAX_ARMOR_PENETRATION*100}
+    end
     result.ranged.marksmanSkill = marksman
-    result.ranged.bow = { min = neutralBowMax * 0.50, max = neutralBowMax, reference = 'neutral' }
-    result.ranged.crossbow = { min = neutralCrossbowMax, max = neutralCrossbowMax, reference = 'neutral' }
-    result.ranged.thrown = { min = THROWN_PENETRATION, max = THROWN_PENETRATION, reference = 'fixed' }
+    result.ranged.bow = rangedRange(ammoBalance.default.penetration,bowExpertise,.5,'neutral')
+    result.ranged.crossbow = rangedRange(ammoBalance.crossbowPenetration.Neutral or ammoBalance.default.boltPenetration,crossbowExpertise,1,'neutral')
+    result.ranged.thrown = rangedRange(ammoBalance.default.penetration,thrownExpertise,1,'neutral')
+
+    -- The G source is a virtual ammo selection owned by the PLAYER throw owner.
+    -- Read its public getter rather than importing another selection module state.
+    local thrownItem
+    local throwOwner = actor == self and I.RequiemOffhandThrowTest or nil
+    if throwOwner and type(throwOwner.getSelected) == 'function' then
+        local ok, selected = pcall(throwOwner.getSelected)
+        if ok then thrownItem = selected end
+    end
+    if not thrownItem then
+        local ok, equipped = pcall(Actor.getEquipment, actor, Actor.EQUIPMENT_SLOT.CarriedRight)
+        if ok then thrownItem = equipped end
+    end
+    if thrownItem then
+        local ok, thrownRecord = pcall(Weapon.record, thrownItem)
+        if ok and thrownRecord and thrownRecord.type == Weapon.TYPE.MarksmanThrown then
+            local _, _, materialPen = equipmentRuntime.detectAmmoMaterial(thrownRecord)
+            result.ranged.thrown = rangedRange(materialPen,thrownExpertise,1,'equipped')
+        end
+    end
 
     local bowAmmo = getEquippedAmmoRecordForTooltip(Weapon.TYPE.MarksmanBow)
     if bowAmmo then
         local _, _, genericPenetration = equipmentRuntime.detectAmmoMaterial(bowAmmo)
-        local maxPen = clamp(genericPenetration * bowExpertise, 0.0, MAX_ARMOR_PENETRATION)
-        result.ranged.bow = { min = maxPen * 0.50, max = maxPen, reference = 'equipped' }
+        result.ranged.bow = rangedRange(genericPenetration,bowExpertise,.5,'equipped')
     end
 
     local crossbowAmmo = getEquippedAmmoRecordForTooltip(Weapon.TYPE.MarksmanCrossbow)
     if crossbowAmmo then
         local ammoMaterialName = equipmentRuntime.detectAmmoMaterial(crossbowAmmo)
         local nominal = ammoBalance.crossbowPenetration[ammoMaterialName] or ammoBalance.crossbowPenetration.Neutral
-        local maxPen = clamp(nominal * crossbowExpertise, 0.0, MAX_ARMOR_PENETRATION)
-        result.ranged.crossbow = { min = maxPen, max = maxPen, reference = 'equipped' }
+        result.ranged.crossbow = rangedRange(nominal,crossbowExpertise,1,'equipped')
     end
 
     return result
 end
 
 interface.getRequiemDefenseDisplayStats = getRequiemDefenseDisplayStats
+interface.requiemNativeKnockout = nativeKnockout
 interface.getRequiemPhysicalAvoidance = function(actor)
     return require('scripts.Requiem.physical_avoidance').getBreakdown(actor or self, nil)
 end
 interface.adjustDamageForArmor = adjustDamageForArmor
 interface.applyArmor = applyArmor
+interface.adjustDamageForDifficulty = function(attack, defendant)
+    local ownedDelivery=require('scripts.Requiem.elemental_hit_delivery')
+    local owned=ownedDelivery.isResolvedElemental(attack,I.Combat)
+    if not owned then
+        baseCombat.adjustDamageForDifficulty(attack, defendant)
+    end
+    if not defendant or defendant==self or defendant==self.object then
+        local duel=I.RequiemQuestDuel
+        if duel and duel.onResolvedDamage then duel.onResolvedDamage(attack) end
+        local challenge=I.RequiemQuestWeaponChallenge
+        if challenge and challenge.onResolvedDamage then challenge.onResolvedDamage(attack) end
+    end
+    -- The stock successful-hit tail calls this after cancellation and armor.
+    -- Ordinary onHit observers run before those decisions and cannot tell a
+    -- guarded/avoided hit from committed damage. No additional damage is sent.
+    local control=I.RequiemIllusionControl
+    if (not defendant or defendant==self or defendant==self.object) and control and control.onResolvedDamage then
+        control.onResolvedDamage(attack)
+    end
+    if owned and (not defendant or defendant==self or defendant==self.object) then
+        ownedDelivery.markCommitted(attack)
+    end
+    if attack and attack.attacker and not attack.weapon and not attack.ammo
+        and attack.sourceType==I.Combat.ATTACK_SOURCE_TYPES.Melee
+        and (not defendant or defendant==self or defendant==self.object) then
+        require('scripts.Requiem.animal_combat').resolved(self,attack)
+    end
+    if self.type and self.type == NPC and attack and attack.successful
+        and attack.damage and (attack.damage.health or 0) > 0
+        and (not defendant or defendant == self or defendant == self.object) then
+        local rangedCrime = require('scripts.Requiem.ranged_crime_hit')
+        equipmentRuntime.rangedCrime = rangedCrime.observe(attack) and rangedCrime or nil
+    end
+end
 
 
 function interface._onDurabilityReequipBroken(data)
@@ -4866,12 +5001,54 @@ return {
         onUpdate = updateImpactResponse,
         onSave = saveImpactResponse,
         onLoad = loadImpactResponse,
+        onInactive = function()
+            if equipmentRuntime.rangedCrime then
+                equipmentRuntime.rangedCrime.close()
+                equipmentRuntime.rangedCrime = nil
+            end
+            equipmentRuntime.animalAttacks.reset()
+            customKnockdownTimer = 0.0
+            nativeKnockout.finish('combat:knockdown')
+        end,
         onActive = function()
             core.sendGlobalEvent('RequiemPlayerMeleeOffenseRequest', { actor = self })
             core.sendGlobalEvent('RequiemMarksmanActorOffenseRequest', { actor = self })
         end,
     },
     eventHandlers = {
+        RequiemAnimalAttackWitness=equipmentRuntime.animalAttacks.receiveWitness,
+        RequiemAnimalAttackQuery=equipmentRuntime.animalAttacks.query,
+        RequiemAnimalAttackReply=equipmentRuntime.animalAttacks.reply,
+        RequiemOffhandThrownHit = function(data)
+            require('scripts.Requiem.charge_contact_fallback').offhandThrown(self,data,function(record,attacker)
+                return interpolateChopDamage(record,1)*2*getNativeStrengthDamageMultiplier(attacker)
+            end)
+        end,
+        Requiem_PredatorAttackContact = function(data)
+            local resolved=require('scripts.Requiem.predator_attack_contact').receive(self,data,I,types,core,balance)
+            if resolved and requiemDebugEnabled() and balance.creatures.predatorTactics.debugLogging then
+                print('[Requiem:Predator] ATTACK_RESOLVED | victim='..tostring(self.id)
+                    ..' | attacker='..tostring(data.attacker.id)..' | variant='..data.variant
+                    ..' | serial='..tostring(data.serial)
+                    ..' | raw='..tostring(require('scripts.Requiem.creature_attack_profiles')
+                        .resolve(data.attacker.recordId)[data.variant].damage))
+            end
+        end,
+        RequiemBowEnchantPayload=function(data)
+            require('scripts.Requiem.bow_enchantments_actor').payload(self,data)
+        end,
+        RequiemMeleeEnchantPrepared=function(data)
+            require('scripts.Requiem.bow_enchantments_actor').prepared(self,data)
+        end,
+        RequiemMeleeEnchantContact=function(data)
+            require('scripts.Requiem.bow_enchantments_actor').meleeContact(self,data)
+        end,
+        RequiemElementalShieldRetaliation=function(data)
+            require('scripts.Requiem.bow_enchantments_actor').shieldRetaliation(self,data)
+        end,
+        RequiemElementalShieldRetaliationAck=function(data)
+            require('scripts.Requiem.bow_enchantments_actor').shieldRetaliationAck(self,data)
+        end,
         RequiemPlayerMeleeOffenseSnapshot = function(data)
             if type(data) == 'table' and tonumber(data.version) == 1 then
                 playerMeleeOffenseSnapshot = data
@@ -4890,19 +5067,19 @@ return {
             local duration = type(data) == 'table' and tonumber(data.duration) or nil
             duration = math.max(0.05, duration or tonumber(impactCfg.knockdownDurationSeconds) or 1.50)
 
-            -- OpenMW 0.51/API 129 exposes no Actor.setKnockedDown equivalent.
-            -- A synthetic onHit only enters HitRecovery in this version (the
-            -- v0.96z81bw log showed Fatigue unchanged), so do not replay a hit.
-            -- playQueued is the engine-supported way to run an exclusive
-            -- scripted animation; the vanilla knockdown group gives us the
-            -- actual fall-to-the-ground visual without touching Health/Fatigue.
+            -- The existing exclusive fall owner also times the custom kneeling recovery.
             local animation = require('openmw.animation')
+            local alcoholCfg = balance.alcohol or {}
+            local pose = alcoholCfg.animation
             local groupName = 'knockdown'
+            if pose and pose.enabled and animation.hasAnimation(self) and animation.hasGroup(self, pose.fallGroup) then
+                groupName = pose.fallGroup
+            end
             local started = false
             local reason = 'unknown'
             local timingSource = 'fallback'
-            local alcoholCfg = balance.alcohol or {}
-            local nominalDuration = math.max(0.05, tonumber(alcoholCfg.fallAnimationNominalDurationSeconds) or 2.67)
+            local nominalDuration = groupName ~= 'knockdown' and 3.5
+                or math.max(0.05, tonumber(alcoholCfg.fallAnimationNominalDurationSeconds) or 2.67)
             -- Default to a deliberately slower complete knockdown/recovery. If
             -- animation text keys are available below, they replace this nominal
             -- duration so replacers still finish at the configured gameplay time.
@@ -4915,16 +5092,11 @@ return {
                 -- animation another mod may currently own.
                 pcall(animation.cancel, self, groupName)
                 pcall(animation.clearAnimationQueue, self, false)
-                -- Vanilla Knockdown is roughly 2.67 s on the base humanoid
-                -- animation. Scale the complete group to the configured recovery
-                -- duration instead of truncating it mid-queue. This keeps the
-                -- full fall/recovery motion while ensuring locomotion returns at
-                -- the same moment as the gameplay lock.
-                local keyPairs = {
-                    { 'KnockDown: Start', 'KnockDown: Stop' },
-                    { 'Knockdown: Start', 'Knockdown: Stop' },
-                    { 'knockdown: start', 'knockdown: stop' },
-                }
+                local keyPairs = {{groupName..': start', groupName..': stop'}}
+                if groupName == 'knockdown' then
+                    keyPairs[2] = {'KnockDown: Start', 'KnockDown: Stop'}
+                    keyPairs[3] = {'Knockdown: Start', 'Knockdown: Stop'}
+                end
                 for _, keys in ipairs(keyPairs) do
                     local okStartKey, startTime = pcall(animation.getTextKeyTime, self, keys[1])
                     local okStopKey, stopTime = pcall(animation.getTextKeyTime, self, keys[2])
@@ -4966,6 +5138,9 @@ return {
         end,
         RequiemMeleeCleaveSecondary = function(data)
             require('scripts.Requiem.melee_perk_specials').onCleaveSecondary(self, data)
+        end,
+        RequiemMeleeContact = function(data)
+            require('scripts.Requiem.charge_contact_fallback').onFallback(self, data)
         end,
         RequiemChargeContactFallback = function(data)
             require('scripts.Requiem.charge_contact_fallback').onFallback(self, data)

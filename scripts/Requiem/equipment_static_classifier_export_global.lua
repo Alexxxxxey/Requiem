@@ -168,8 +168,7 @@ local function exportOnce()
         TAG, total, enchanted, candidates, ambiguous, noMatch, explicit, artifacts)) end
 end
 
+-- Historical manual weapon-classification audit only; not registered at startup.
 return {
-    engineHandlers = {
-        onPlayerAdded = exportOnce,
-    },
+    eventHandlers = { RequiemStaticWeaponClassificationExport=exportOnce },
 }

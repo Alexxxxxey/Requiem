@@ -1,0 +1,285 @@
+{
+  "id": "body3_linen_wraps_v1",
+  "status": "AUTHORING / bounded checks in receipts; native delivery separate",
+  "sourceBodySha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7",
+  "reference": "docs/assets/character_visuals/body3_underwear_wraps_v1/simple_wraps_a.png",
+  "skinParts": [
+    "Tri Chest 0",
+    "Tri Groin 0",
+    "Tri Right Upper Leg"
+  ],
+  "sectionAxisY": 0.75,
+  "sectionStep": 0.2,
+  "normalEpsilon": 1e-12,
+  "transferCandidateCount": 32,
+  "chest": {
+    "thetaSegments": 128,
+    "verticalSegments": 22,
+    "bottomZ": 99.0,
+    "frontBottomDrop": 0.8,
+    "topZ": 109.3,
+    "frontTopRise": 0.9,
+    "clearance": 0.32,
+    "thickness": 0.11,
+    "hemLift": 0.045,
+    "hemWidth": 0.028,
+    "wrinkleAmplitude": 0.035,
+    "wrinkleTurns": 2.0,
+    "wrinkleRows": 3.2,
+    "foldAmplitude": 0.075,
+    "foldWidth": 0.032,
+    "foldCenter": 0.48,
+    "foldSlant": 0.18,
+    "overlaps": [
+      {
+        "name": "Chest linen lower overlap",
+        "thetaStart": -3.141592653589793,
+        "thetaEnd": 3.141592653589793,
+        "center": 0.34,
+        "slant": 0.18,
+        "width": 0.23,
+        "clearance": 0.055,
+        "thickness": 0.065,
+        "verticalSegments": 5
+      },
+      {
+        "name": "Chest linen upper overlap",
+        "thetaStart": -3.141592653589793,
+        "thetaEnd": 3.141592653589793,
+        "center": 0.67,
+        "slant": -0.16,
+        "width": 0.22,
+        "clearance": 0.145,
+        "thickness": 0.065,
+        "verticalSegments": 5
+      }
+    ],
+    "sideTopDrop": 4.5,
+    "sideTopPower": 4
+  },
+  "hips": {
+    "thetaSegments": 144,
+    "verticalSegments": 28,
+    "bottomZ": 62.8,
+    "frontBottomDrop": 0.0,
+    "topZ": 81.0,
+    "frontTopRise": -0.6,
+    "clearance": 0.53,
+    "thickness": 0.12,
+    "hemLift": 0.055,
+    "hemWidth": 0.023,
+    "wrinkleAmplitude": 0.055,
+    "wrinkleTurns": 2.0,
+    "wrinkleRows": 3.0,
+    "foldAmplitude": 0.1,
+    "foldWidth": 0.04,
+    "foldCenter": 0.5,
+    "foldSlant": 0.21,
+    "overlaps": [
+      {
+        "name": "Hips linen diagonal overlap",
+        "thetaStart": -1.3,
+        "thetaEnd": 4.983185307179586,
+        "center": 0.57,
+        "slant": 0.17,
+        "width": 0.5,
+        "clearance": 0.08,
+        "thickness": 0.075,
+        "verticalSegments": 12,
+        "phase": 2.8707963267948964
+      }
+    ],
+    "tensionFolds": [
+      {
+        "center": 0.68,
+        "slant": 0.21,
+        "phase": 2.8707963267948964,
+        "amplitude": 0.18,
+        "width": 0.03
+      },
+      {
+        "center": 0.43,
+        "slant": 0.38,
+        "phase": 2.8707963267948964,
+        "amplitude": 0.2,
+        "width": 0.025
+      },
+      {
+        "center": 0.35,
+        "slant": 0.49,
+        "phase": 2.8707963267948964,
+        "amplitude": 0.16,
+        "width": 0.023
+      }
+    ],
+    "drapeEase": {
+      "amount": 1.2,
+      "centerZ": 74.0,
+      "radiusZ": 5.0,
+      "frontCosineGate": [
+        0.2,
+        0.9
+      ]
+    }
+  },
+  "knot": {
+    "theta": -1.3,
+    "z": 79.75,
+    "radialLift": 0.72,
+    "loopLength": 1.1,
+    "loopWidth": 0.62,
+    "loopDepth": 0.36,
+    "loopSegments": 40,
+    "crossSegments": 12,
+    "secondLoopAngle": 1.0,
+    "tailWidth": 1.05,
+    "tailLengths": [
+      3.4,
+      4.2
+    ],
+    "tailLean": [
+      -0.3,
+      0.35
+    ],
+    "tailRadialDrop": 0.2,
+    "tailTwist": 0.35,
+    "tailThickness": 0.08,
+    "tailSegments": 20,
+    "tailWidthSegments": 6,
+    "secondLoopRadialOffset": 0.12,
+    "tailRootSeparation": 0.6,
+    "tailTipTaper": 0.18,
+    "tailSurfaceClearance": 0.2
+  },
+  "tileExtentNative": 8.0,
+  "chestBinding": {
+    "redirectRoots": [
+      "Bip01 L Clavicle",
+      "Bip01 R Clavicle"
+    ],
+    "targetBone": "Bip01 Spine2",
+    "reason": "Retain local source arm and Clavicle binding at the side of a strapless wrap, fading smoothly into thorax anchoring toward front/back centers.",
+    "sharedOverlayBinding": {
+      "sourceMesh": "Chest linen continuous wrap",
+      "method": "Shared piecewise-linear full bone field on the chest core material coordinates; no independent overlap binding."
+    },
+    "sideArmRetentionSine": [
+      0.55,
+      0.9
+    ]
+  },
+  "hipBinding": {
+    "frontGateCosine": [
+      -0.15,
+      0.7
+    ],
+    "frontThighFadeZ": [
+      68.0,
+      76.0
+    ],
+    "bilateralBlendX": [
+      -6.0,
+      6.0
+    ],
+    "leftThighBone": "Bip01 L Thigh",
+    "rightThighBone": "Bip01 R Thigh",
+    "reason": "Continuous anterior cloth uses an analytic smooth height transition from thigh-following hem to the pelvis-held waist; source posterior binding and non-thigh ratios stay intact. No per-vertex body projection or maximum with raw thigh weights.",
+    "lateralHeightLift": {
+      "rangeX": [
+        1.0,
+        10.0
+      ],
+      "amount": 3.0
+    },
+    "sharedOverlayBinding": {
+      "sourceMesh": "Hips linen continuous wrap",
+      "method": "Shared piecewise-linear full bone-weight field on the core cloth material coordinates (theta, vertical fraction); no independent overlay pose solve."
+    },
+    "method": "Smooth analytic thigh fraction and bilateral front drape; full shared core field on the overlay."
+  },
+  "innerLiner": {
+    "enabled": true,
+    "frontTopZ": 78.5,
+    "backTopZ": 79.0,
+    "bottomZ": 68.9,
+    "frontY": 9.4,
+    "backY": -6.4,
+    "frontWidth": 10.0,
+    "backWidth": 10.8,
+    "crotchWidth": 6.2,
+    "clearance": 0.22,
+    "thickness": 0.075,
+    "lengthSegments": 40,
+    "widthSegments": 24,
+    "skinParts": [
+      "Tri Groin 0"
+    ],
+    "reason": "A plain hidden linen loin strip keeps pelvic coverage beneath the open short wrap during seated/deep poses. It has no sewn trouser legs and does not alter the standing outer silhouette."
+  },
+  "poseReview": {
+    "matrixSource": "docs/assets/bodies/female_fit_v1/surface_study_v8/fit_pose_matrices.json",
+    "matrixSourceSha256": "246ce8b6ecad25900a3371307db6d712c28eee0ca31b2144faddea7fd2fea399",
+    "bodySkinParts": [
+      "Tri Chest 0",
+      "Tri Groin 0",
+      "Tri Right Upper Leg"
+    ],
+    "domainZ": [
+      68.0,
+      81.5
+    ],
+    "minimumFrontCosine": 0.0,
+    "rayCellSize": 1.5,
+    "rayTolerance": 0.005,
+    "poseRecipeSource": "docs/assets/bodies/female_fit_v1/form_study_v7/form_review/form_study_report.json",
+    "maximumMatrixCalibrationError": 0.001,
+    "linerCoverage": {
+      "bodyPart": "Tri Groin 0",
+      "maximumAbsX": 3.2,
+      "zRange": [
+        69.8,
+        77.5
+      ],
+      "minimumY": 2.0,
+      "minimumForwardDistance": 0.001,
+      "samples": [
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        [
+          0.8,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.8,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.45,
+          0.45,
+          0.1
+        ],
+        [
+          0.45,
+          0.1,
+          0.45
+        ],
+        [
+          0.1,
+          0.45,
+          0.45
+        ]
+      ]
+    },
+    "scope": "Bounded authoring-pose evidence only; layer and open-body interior probes are diagnostic, not visibility/animation certification."
+  }
+}

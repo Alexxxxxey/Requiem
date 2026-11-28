@@ -1,0 +1,166 @@
+{
+  "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+  "bodyReference": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+  "sourceDirectory": "docs/assets/female_locomotion_pack_20261119",
+  "output": "docs/assets/female_locomotion_pack_20261119/female_locomotion.kf",
+  "clipGapSeconds": 0.1,
+  "nativeJumpHoldSeconds": 0.03333333333333333,
+  "clips": [
+    {
+      "source": "idle",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 0,
+        "lastFrame": 248,
+        "animationGroup": "idle",
+        "movementMode": "idle",
+        "footsteps": false,
+        "stationary": true
+      }
+    },
+    {
+      "source": "walking",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 0,
+        "lastFrame": 29,
+        "animationGroup": "walkforward",
+        "movementMode": "walkforward",
+        "footsteps": true,
+        "stationary": false
+      }
+    },
+    {
+      "source": "running",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 0,
+        "lastFrame": 21,
+        "animationGroup": "runforward",
+        "movementMode": "runforward",
+        "footsteps": true,
+        "stationary": false,
+        "legLaneOffsetUnits": 2.0,
+        "kneePoleOutwardUnits": 6.0
+      }
+    },
+    {
+      "source": "left_strafe_walk",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 0,
+        "lastFrame": 28,
+        "animationGroup": "walkleft",
+        "movementMode": "walkleft",
+        "footsteps": true,
+        "stationary": false,
+        "legLaneOffsetUnits": 2.0,
+        "kneePoleOutwardUnits": 6.0
+      }
+    },
+    {
+      "source": "right_strafe_walk",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 0,
+        "lastFrame": 28,
+        "animationGroup": "walkright",
+        "movementMode": "walkright",
+        "footsteps": true,
+        "stationary": false,
+        "legLaneOffsetUnits": 2.0,
+        "kneePoleOutwardUnits": 6.0
+      }
+    },
+    {
+      "source": "left_strafe",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 0,
+        "lastFrame": 20,
+        "animationGroup": "runleft",
+        "movementMode": "runleft",
+        "footsteps": true,
+        "stationary": false,
+        "legLaneOffsetUnits": 2.0,
+        "kneePoleOutwardUnits": 6.0
+      }
+    },
+    {
+      "source": "right_strafe",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 0,
+        "lastFrame": 20,
+        "animationGroup": "runright",
+        "movementMode": "runright",
+        "footsteps": true,
+        "stationary": false,
+        "legLaneOffsetUnits": 2.0,
+        "kneePoleOutwardUnits": 6.0
+      }
+    },
+    {
+      "source": "left_turn_2",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 0,
+        "lastFrame": 34,
+        "animationGroup": "turnleft",
+        "movementMode": "turnleft",
+        "footsteps": true,
+        "stationary": true
+      }
+    },
+    {
+      "source": "right_turn_2",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 0,
+        "lastFrame": 34,
+        "animationGroup": "turnright",
+        "movementMode": "turnright",
+        "footsteps": true,
+        "stationary": true
+      }
+    },
+    {
+      "source": "jump",
+      "profile": {
+        "status": "REVERTED BY USER / OFFLINE ONLY / NOT INSTALLED",
+        "firstFrame": 17,
+        "lastFrame": 46,
+        "animationGroup": "requiemfemalejump",
+        "movementMode": "requiemfemalejump",
+        "motionKind": "jump",
+        "footsteps": false,
+        "stationary": false,
+        "apexFrame": 25,
+        "landingFrame": 33
+      }
+    }
+  ],
+  "defaults": {
+    "poseRefinementsEnabled": false,
+    "timingMode": "source",
+    "sampleFps": 60,
+    "trunkLeanDegrees": 0.0,
+    "neckLeanDegrees": 0.0,
+    "headLeanDegrees": 0.0,
+    "strideScale": 1.0,
+    "footOutwardDegrees": 0.0,
+    "footYawCorrectionStrength": 0.0,
+    "footYawCorrectionMaxDegrees": 0.0,
+    "legReachMargin": 0.02,
+    "swingThighDriveDegrees": 0.0,
+    "swingKneeFoldDegrees": 0.0,
+    "swingThighPeak": 0.65,
+    "swingKneePeak": 0.38,
+    "lateralAnkleMeanOutwardUnits": 0.0,
+    "lateralAnkleExcursionScale": 1.0,
+    "groundPercentile": 15,
+    "motionKind": "locomotion-set"
+  },
+  "nativeJumpContactBlendSeconds": 0.08,
+  "installed": false
+}

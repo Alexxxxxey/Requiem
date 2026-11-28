@@ -9,21 +9,44 @@ local util = require('openmw.util')
 local world = require('openmw.world')
 local types = require('openmw.types')
 local balance = require('scripts.Requiem.balance_config')
+local castProfiles = require('scripts.Requiem.spell_cast_profiles')
 local wardPowerRules = require('scripts.Requiem.ward_power')
+local wardActors = require('scripts.Requiem.ward_actor_rules')
+
+-- One resolver implementation, instantiated for each actual protected actor.
+-- Returned SFP identifiers stay shared so another actor cannot reflect them again.
+local reflectedSfp = {}
+local reflectedSfpOrder = {}
+-- Recent incoming identities outlive idle owners, without retaining an actor
+-- update closure. Retirement must not turn an already blocked hit into PASS.
+local handledOwnedElemental = {}
+local handledOwnedElementalOrder = {}
+local handledSfp = {}
+local handledSfpOrder = {}
+local function rememberReturned(id)
+    if reflectedSfp[id] then return end
+    reflectedSfp[id]=true;reflectedSfpOrder[#reflectedSfpOrder+1]=id
+    local limit=math.max(1,math.floor(tonumber(balance.reflectChannel.reflectedProjectileHistoryLimit) or 1))
+    if #reflectedSfpOrder>limit then reflectedSfp[table.remove(reflectedSfpOrder,1)]=nil end
+end
+local function validWardActor(actor)
+    if not wardActors.isEligible(actor) then return false end
+    local ok,valid=pcall(function()return actor:isValid() and not types.Actor.isDead(actor)end)
+    return ok and valid==true
+end
+local function newOwner(ownerActor)
 
 local Actor = types.Actor
 local cfg = balance.reflectChannel or {}
 local testCfg = cfg.testBootstrap or {}
 local wardCfg = type(cfg.wardPower) == 'table' and cfg.wardPower or {}
 local TAG = '[Requiem:ReflectChannel]'
-local state = { active=false, player=nil, direction=nil, origin=nil, thirdPerson=false, provider='reflect' }
+local state = { active=false, player=ownerActor, direction=nil, origin=nil, thirdPerson=false, provider='reflect' }
 local testCountdown = nil
 local testFiredThisSession = false
-local handledSfp = {}
-local reflectedSfp = {}
 local pendingPlayerProtectionChecks = {}
 local sfpTargetFilterInstalled = false
-local fieldDumped = false
+local sfpTargetFilter
 local testCaster = nil
 local testEmitter = nil
 local pendingDamageChecks = {}
@@ -35,6 +58,7 @@ local testBurstRemaining = 0
 -- Shared WardPower runtime state.  Normal wards will reuse the same rules later.
 local wardPowerCurrent = 0.0
 local wardRechargeDelay = 0.0
+local wardBreakLockout = 0.0
 local wardWasFull = false
 local sfpVetoTokens = 0
 local sfpVetoTokenTtl = 0.0
@@ -42,16 +66,7 @@ local wardHudPublishTimer = 0.0
 local wardHudLastActive = nil
 local wardHudLastCurrent = nil
 local publishWardPowerHud
-
--- OpenMW 0.51 fallback probe.  Native Reflect can bounce engine projectiles,
--- but 0.51 exposes no projectile-hit callback to Lua.  We inspect active
--- actors for newly reflected temporary spells whose caster became the player.
--- This build only LOGS the observed source/power; it does not yet charge the
--- WardPower pool from this inferred path until the metadata is verified.
-local nativeReflectProbeTimer = 0.0
-local nativeReflectedSeen = {}
-local nativeReflectProbePrimed = false
-local nativeActorHealth = {}
+local removeWorldAura
 
 local function number(v, fallback)
     v = tonumber(v)
@@ -59,63 +74,26 @@ local function number(v, fallback)
     return v
 end
 
-local function providerName()
-    return state.provider == 'ward' and 'ward' or 'reflect'
-end
-
-local function providerProfile()
-    if providerName() == 'ward' then
-        return type(cfg.wardSpell) == 'table' and cfg.wardSpell or {}
-    end
-    return cfg
-end
-
-local function providerSelectorSpellId()
-    local p = providerProfile()
-    if providerName() == 'ward' then
-        return tostring(p.selectorSpellId or 'requiem_arcane_ward_1')
-    end
-    return tostring(cfg.selectorSpellId or 'requiem_shalidors_mirror')
-end
-
+local wardProfiles=require('scripts.Requiem.ward_profiles')
+local blockingSources=require('scripts.Requiem.blocking_ward_sources')
+local function providerName()return wardProfiles.provider(state.provider)end
+local function providerProfile()return wardProfiles.definition(providerName())end
+local function providerSelectorSpellId()return providerProfile().selectorSpellId end
 local function providerWardEffectId()
-    local p = providerProfile()
-    if providerName() == 'ward' then
-        return tostring(p.wardEffectId or 'requiem_arcane_ward_power')
-    end
-    return tostring(cfg.reflectEffectId or 'requiem_reflect_ward_power')
+    local p=providerProfile();return p.wardEffectId or p.reflectEffectId
 end
-
 local function wardMaxPower()
-    local p = providerProfile()
-    local fallback
-    if providerName() == 'ward' then
-        fallback = math.max(0.0, number(p.maxPower, 20.0))
-    else
-        fallback = math.max(0.0, number(wardCfg.maxPower, 200.0))
-    end
-    local configuredSpellId = providerSelectorSpellId()
-    local spellId = string.lower(configuredSpellId)
-    local effectId = string.lower(providerWardEffectId())
-    local spell = core.magic.spells.records[spellId] or core.magic.spells.records[configuredSpellId]
-    if spell and spell.effects then
-        for _, effect in pairs(spell.effects) do
-            if string.lower(tostring(effect.id or '')) == effectId then
-                local magnitude = math.max(number(effect.magnitudeMin, 0.0), number(effect.magnitudeMax, 0.0))
-                if magnitude > 0.0 then return magnitude end
-            end
-        end
-    end
-    return fallback
+    return state.snapshot and state.snapshot.maxPower or wardProfiles.snapshot(providerName(),0,false,false).maxPower
 end
 
-local function wardChargePerSecond(maxPower)
-    if providerName() == 'ward' then
-        local p = providerProfile()
-        return math.max(0.0, number(p.chargePerSecond, maxPower))
+local function refreshActorAim()
+    if state.player and not types.Player.objectIsInstance(state.player) then
+        state.direction=state.player.rotation*util.vector3(0,1,0)
+        state.origin=state.player.position+util.vector3(0,0,number(cfg.actorOriginHeight,0))
+        state.thirdPerson=true
     end
-    return math.max(0.0, number(wardCfg.chargePerSecond, maxPower))
 end
+
 
 publishWardPowerHud = function(force)
     if not state.player or type(state.player.sendEvent) ~= 'function' then return end
@@ -144,7 +122,7 @@ end
 
 local function resetWardPower(reason)
     local maxPower = wardMaxPower()
-    wardPowerCurrent = math.max(0.0, math.min(maxPower, number(wardCfg.initialPower, 0.0)))
+    wardPowerCurrent = state.active and math.min(maxPower, math.max(0, number(wardCfg.initialPower, 0))) or 0
     wardRechargeDelay = 0.0
     wardWasFull = wardPowerCurrent >= maxPower - 0.001
     sfpVetoTokens = 0
@@ -158,29 +136,15 @@ end
 
 local function updateWardPower(dt)
     if not state.active then return end
+    dt = math.max(0, number(dt, 0))
+    local delayed = math.min(dt, wardRechargeDelay)
+    wardRechargeDelay = math.max(0, wardRechargeDelay - dt)
+    dt = dt - delayed
     local maxPower = wardMaxPower()
-    if maxPower <= 0 then return end
-    if wardRechargeDelay > 0 then
-        wardRechargeDelay = math.max(0.0, wardRechargeDelay - dt)
-        return
-    end
-    if wardPowerCurrent >= maxPower - 0.001 then
-        wardPowerCurrent = maxPower
-        if not wardWasFull and cfg.debugLogging == true then
-            if requiemDebugEnabled() then print(string.format('%s WARD POWER FULL | current=%.1f | max=%.1f', TAG, wardPowerCurrent, maxPower)) end
-        end
-        wardWasFull = true
-        return
-    end
-    local rate = wardChargePerSecond(maxPower)
+    local rate = math.max(0, number(providerProfile().chargePerSecond, wardCfg.chargePerSecond))
     wardPowerCurrent = math.min(maxPower, wardPowerCurrent + rate * dt)
-    if wardPowerCurrent >= maxPower - 0.001 then
-        wardPowerCurrent = maxPower
-        if cfg.debugLogging == true then
-            if requiemDebugEnabled() then print(string.format('%s WARD POWER FULL | current=%.1f | max=%.1f', TAG, wardPowerCurrent, maxPower)) end
-        end
-        wardWasFull = true
-    end
+    wardWasFull = wardPowerCurrent >= maxPower
+    publishWardPowerHud(false)
 end
 
 local function armSfpVetoToken()
@@ -193,11 +157,15 @@ local function notifyWardBreak(spellId, data, incoming, before)
     -- Stop global protection immediately so no later projectile in the same burst
     -- can be treated as protected before the PLAYER script processes the break.
     state.active = false
+    wardBreakLockout=math.max(number(wardBreakLockout,0),math.max(0,number(wardCfg.breakLockoutSeconds,1.25)))
+    if removeWorldAura then removeWorldAura('ward-break') end
     publishWardPowerHud(true)
     sfpVetoTokens = 0
     sfpVetoTokenTtl = 0.0
     if state.player and type(state.player.sendEvent) == 'function' then
         local ok, err = pcall(state.player.sendEvent, state.player, 'RequiemReflectWardBreak', {
+            provider=providerName(),
+            blockingSource=state.blockingSource,
             spellId = tostring(spellId or ''),
             attacker = type(data) == 'table' and data.attacker or nil,
             incomingPower = number(incoming, 0.0),
@@ -214,23 +182,27 @@ end
 local function consumeWardPowerForSpell(spellId, data)
     local incoming, details = wardPowerRules.sourcePower(spellId, data, wardCfg)
     local before = wardPowerCurrent
-    local enough = incoming <= before + 0.001
+    local enough = incoming <= before
     local parts = (details and type(details.parts) == 'table') and table.concat(details.parts, ',') or ''
     wardWasFull = false
     if enough then
         wardPowerCurrent = math.max(0.0, before - incoming)
-        wardRechargeDelay = math.max(0.0, number(wardCfg.rechargeDelaySeconds, 0.75))
+        local fraction=state.snapshot and state.snapshot.refundFraction or 0
+        if fraction>0 and incoming>0 and state.player then
+            state.player:sendEvent('RequiemWardMagickaRefund', {amount=incoming*fraction})
+        end
+        wardRechargeDelay = math.max(0, number(wardCfg.rechargeDelaySeconds, 0.75))
         if cfg.debugLogging == true then
             if requiemDebugEnabled() then print(string.format('%s WARD POWER HIT | provider=%s | spell=%s | power=%.1f | before=%.1f | after=%.1f | result=%s | effects=%s',
                 TAG, providerName(), tostring(spellId), incoming, before, wardPowerCurrent,
-                providerName() == 'ward' and 'BLOCK' or 'REFLECT', parts)) end
+                require('scripts.Requiem.ward_profiles').reflectsProjectiles(providerName()) and 'REFLECT' or 'BLOCK', parts)) end
         end
         publishWardPowerHud(true)
         return true, incoming, before, wardPowerCurrent
     end
 
     wardPowerCurrent = 0.0
-    wardRechargeDelay = math.max(0.0, number(wardCfg.breakRechargeDelaySeconds, 1.0))
+    wardRechargeDelay = 0.0
     if cfg.debugLogging == true then
         if requiemDebugEnabled() then print(string.format('%s WARD POWER BREAK | spell=%s | power=%.1f | before=%.1f | deficit=%.1f | result=PASS | effects=%s',
             TAG, tostring(spellId), incoming, before, math.max(0.0, incoming - before), parts)) end
@@ -245,6 +217,7 @@ end
 -- stationary channeling stays perfectly continuous and movement does not cause
 -- per-frame VFX restarts.
 local WORLD_AURA_VFX_ID = 'requiem_reflect_world_aura_051'
+    ..(ownerActor and (':'..tostring(ownerActor.id)) or '')
 local worldAuraActive = false
 local worldAuraPos = nil
 local worldAuraCell = nil
@@ -254,7 +227,7 @@ local function reflectVisualCfg()
     return type(cfg.visuals) == 'table' and cfg.visuals or {}
 end
 
-local function removeWorldAura(reason)
+removeWorldAura = function(reason)
     if worldAuraActive then
         pcall(world.vfx.remove, WORLD_AURA_VFX_ID)
         if cfg.debugLogging == true then
@@ -381,6 +354,24 @@ local function updateWorldAura()
     end
 end
 
+local function sameBlockingSource(a,b)
+    return a and b and a.provider==b.provider and a.object==b.object and a.slot==b.slot
+        and a.recordId==b.recordId and a.enchantmentId==b.enchantmentId
+end
+
+-- The local Guard owns readiness/input. GLOBAL independently authenticates the
+-- live native worn source before every update and projectile decision.
+local function refreshBlockingSource()
+    if not state.active then return end
+    local live=cfg.enabled~=false and not core.isWorldPaused() and validWardActor(state.player)
+    if live then refreshActorAim() end
+    if live and not wardProfiles.isBlockingProvider(state.provider) then return end
+    local fresh=live and blockingSources.validate(state.player,state.blockingSource)
+    if fresh and sameBlockingSource(fresh,state.blockingSource) then return end
+    state.active=false;state.blockingSource=nil
+    resetWardPower('block-source-lost');removeWorldAura('block-source-lost')
+end
+
 local function sameObject(a, b)
     if not a or not b then return false end
     if a == b then return true end
@@ -422,6 +413,14 @@ local function sourceHasAoE(id)
         if number(e.area, 0) > 0 then return true end
     end
     return false
+end
+
+local function isOnHitEnchantment(id)
+    local magic=core.magic
+    local enums=magic and magic.ENCHANTMENT_TYPE
+    local records=magic and magic.enchantments and magic.enchantments.records
+    local record=records and records[tostring(id or '')]
+    return record and enums and record.type==enums.CastOnStrike
 end
 
 local function canReflect(spellId, data)
@@ -477,7 +476,7 @@ local function emitReflected(spellId, sourceAttacker, hitPos, data)
     local launched = success and proj ~= nil
     if launched then
         local id = recordId(proj)
-        if id then reflectedSfp[id] = true end
+        if id then rememberReturned(id) end
     end
     if cfg.debugLogging == true then
         if requiemDebugEnabled() then print(string.format('%s REFLECT | spell=%s | launch=%s | originalCaster=%s | testArea=%.1f | dir=(%.3f,%.3f,%.3f)',
@@ -529,18 +528,32 @@ local function handleSfpCollision(data, source)
 
     -- Collision data itself does not necessarily carry userData. Track the
     -- projectile returned by our reflected launch as a second authoritative tag.
-    if userData.requiemReflected == true or (projectileId and reflectedSfp[projectileId]) then
+    local returned=userData.requiemReflected == true or (projectileId and reflectedSfp[projectileId])
+    if returned then
         if source == 'collision' then queueDamageCheck({
             actor = target, target = target, spellId = data.spellId, hitPos = data.hitPos,
             projectile = data.projectile, userData = { requiemReflected = true },
         }) end
-        if projectileId then reflectedSfp[projectileId] = nil end
-        return
+        -- Keep the recent returned id through duplicate callbacks and other
+        -- defender owners; only the bounded shared history evicts it.
     end
 
     if not state.active or not sameObject(target, state.player) then return end
 
     local spellId = tostring(data.spellId or '')
+    -- Authored and crafted native weapon enchantments are contact powers,
+    -- including SFP's magic-hit notification. CastOnUse projectiles retain
+    -- the existing spell collision route and its Ward/Mirror decision.
+    if isOnHitEnchantment(spellId) then return end
+    local carrierSelector=string.lower(spellId):match('^(.-)_projectile$')
+    local carrierProfile=carrierSelector and castProfiles.get(carrierSelector)
+    if carrierProfile and carrierProfile.delivery=='projectile'
+        and castProfiles.projectileWardRoute(carrierProfile) then
+        -- Trusted carriers are inert. Their gameplay collision reaches the
+        -- existing mental/targeted Ward owner, which consumes power once.
+        -- Even zero-power SFP blocking would cancel/veto the gameplay route.
+        return
+    end
     local selectorId = string.lower(tostring(cfg.selectorSpellId or 'requiem_shalidors_mirror'))
     local wardSelectorId = string.lower(tostring((type(cfg.wardSpell) == 'table' and cfg.wardSpell.selectorSpellId) or 'requiem_arcane_ward_1'))
 
@@ -548,7 +561,7 @@ local function handleSfpCollision(data, source)
     -- that application too, but it is not hostile incoming magic and must never
     -- consume/break its own WardPower. The attacker check also protects future
     -- self-targeted channel effects that reuse this framework.
-    if string.lower(spellId) == selectorId or string.lower(spellId) == wardSelectorId or sameObject(data.attacker, state.player) then
+    if string.lower(spellId) == selectorId or string.lower(spellId) == wardSelectorId or string.lower(spellId)==cfg.wardSpell2.selectorSpellId or sameObject(data.attacker, state.player) then
         if cfg.debugLogging == true then
             if requiemDebugEnabled() then print(string.format('%s SELF MAGIC IGNORE | source=%s | spell=%s | caster=%s',
                 TAG, tostring(source), tostring(spellId ~= '' and spellId or '?'), objectLabel(data.attacker))) end
@@ -556,9 +569,12 @@ local function handleSfpCollision(data, source)
         return
     end
 
-    local key = sfpProjectileKey(data)
+    local key = tostring(target.id)..'\0'..tostring(sfpProjectileKey(data))
     if handledSfp[key] then return end
     handledSfp[key] = true
+    handledSfpOrder[#handledSfpOrder+1]=key
+    local limit=math.max(1,math.floor(tonumber(cfg.incomingProjectileHistoryLimit) or 1))
+    if #handledSfpOrder>limit then handledSfp[table.remove(handledSfpOrder,1)]=nil end
 
     local isTest = userData.requiemReflectTestIncoming == true
         or string.lower(spellId) == string.lower(tostring(cfg.testBoltSpellId or 'requiem_reflect_channel_test_bolt'))
@@ -590,12 +606,245 @@ local function handleSfpCollision(data, source)
     end
 
     queuePlayerProtectionCheck(data)
-    if providerName() == 'reflect' then
+    if not returned and require('scripts.Requiem.ward_profiles').reflectsProjectiles(providerName()) then
         emitReflected(spellId, data.attacker, data.hitPos, data)
     elseif cfg.debugLogging == true then
         if requiemDebugEnabled() then print(string.format('%s WARD BLOCK | source=SFP | spell=%s | caster=%s | outwardProjectile=false',
             TAG, tostring(spellId), objectLabel(data.attacker))) end
     end
+end
+
+-- Requiem-owned elemental/Sun delivery asks the existing Ward owner to decide the
+-- player hit before its victim-local resolver can roll Reflect/Absorption.
+-- This path does not arm an SFP veto token or add a second native spell.
+local function handleOwnedElementalWardCheck(data)
+    local probe = balance.destructionStreams and balance.destructionStreams.ownedDelivery or {}
+    local hitId=type(data)=='table' and (data.hitId or data.sourceId)
+    local targetedProfile=type(data)=='table' and data.projectileId~=nil and castProfiles.get(data.spellId)
+    local targetedRequest=targetedProfile and castProfiles.projectileWardRoute(targetedProfile)=='targeted'
+    if targetedRequest then
+        if type(data.hitId)~='string' or data.projectileId==nil
+            or data.hitId~='targeted:'..tostring(data.projectileId)
+            or not data.target or not data.target:isValid()
+            or not types.Actor.objectIsInstance(data.target) or types.Actor.isDead(data.target)
+            or not data.attacker or not data.attacker:isValid()
+            or not types.Actor.objectIsInstance(data.attacker) then return end
+        local key=tostring(data.target.id)..'\0'..data.hitId
+        if handledOwnedElemental[key] then return end
+        handledOwnedElemental[key]=true
+        handledOwnedElementalOrder[#handledOwnedElementalOrder+1]=key
+        if #handledOwnedElementalOrder>(tonumber(probe.recentHitLimit) or 256) then
+            handledOwnedElemental[table.remove(handledOwnedElementalOrder,1)]=nil
+        end
+        local decision,wardBroke='PASS',false
+        if state.active and sameObject(data.target,state.player) and not sameObject(data.target,data.attacker) then
+            local powerData={attacker=data.attacker,forcedEffects={0}}
+            if targetedProfile.targetEffect=='mobility' then
+                -- Mobility records are inert baseCost=0 markers. Charge the
+                -- one selected gameplay magnitude, not zero or all variants.
+                local kind=require('scripts.Requiem.mobility_load').kind(data.spellId)
+                local def=kind and balance.mobilityMagic[kind]
+                if not def then return end
+                local empowered=data.empowered==true and castProfiles.empoweredDefinition(targetedProfile)
+                powerData.requiemOwnedMagicPower=def[empowered and 'empowered' or 'normal']
+            elseif targetedProfile.targetEffect=='surface-light' then
+                powerData.requiemOwnedMagicPower=balance.magic.alteration.spells.requiem_alt_light.magnitude
+            end
+            if consumeWardPowerForSpell(data.spellId,powerData) then
+                decision=require('scripts.Requiem.ward_profiles').reflectsProjectiles(providerName()) and data.reflected~=true and 'REFLECT' or 'BLOCK'
+            else wardBroke=true end
+        end
+        core.sendGlobalEvent('RequiemTargetedProjectileWardResult',{
+            projectileId=data.projectileId,spellId=data.spellId,target=data.target,attacker=data.attacker,
+            decision=decision,wardBroke=wardBroke,
+            origin=decision=='REFLECT' and state.origin or nil,
+            direction=decision=='REFLECT' and state.direction or nil,
+        })
+        return
+    end
+    local mentalRequest=type(data)=='table'
+        and tostring(data.spellId or ''):find('requiem_illusion_',1,true)==1
+    if (probe.enabled ~= true and not mentalRequest)
+        or type(data) ~= 'table' or type(hitId) ~= 'string'
+        or not data.target or not data.target:isValid()
+        or (not types.Actor.objectIsInstance(data.target) and not mentalRequest)
+        or not data.attacker or not data.attacker:isValid()
+        or sameObject(data.target, data.attacker) then return end
+    local spellId = tostring(data.spellId or '')
+    local knownSpell,elementDef,mentalDef = false,nil,nil
+    local weapon=require('scripts.Requiem.bow_enchantments').weaponDefinition(spellId)
+    if weapon then knownSpell=true;elementDef=weapon end
+    if spellId:find('requiem_illusion_',1,true)==1 then
+        mentalDef=require('scripts.Requiem.illusion_control_rules').definition(spellId)
+        if mentalDef then
+            if type(data.sourceId)~='string' or type(data.power)~='number'
+                or type(data.durationSeconds)~='number' or type(data.wardPower)~='number'
+                or data.power~=data.power or data.durationSeconds~=data.durationSeconds
+                or data.wardPower~=data.wardPower or data.power==math.huge
+                or data.durationSeconds==math.huge or data.wardPower==math.huge
+                or data.power<=0 or data.durationSeconds<=0 or data.wardPower<0 then return end
+            knownSpell=true
+            if not types.Player.objectIsInstance(data.target)
+                and not types.NPC.objectIsInstance(data.target)
+                and not types.Creature.objectIsInstance(data.target) then return end
+        end
+    end
+    for id, def in pairs(balance.destructionStreams.spells) do
+        if spellId == id..'_segment' or spellId == id..'_empowered_segment' then
+            knownSpell = true
+            elementDef = def
+            break
+        end
+    end
+    if not knownSpell then
+        for id,def in pairs(balance.destructionProjectiles.spells) do
+            if spellId==id..'_bolt' or spellId==id..'_empowered_bolt' then
+                knownSpell=true;elementDef=def;break
+            end
+        end
+    end
+    if not knownSpell then
+        for id,def in pairs(balance.destructionAdept.spells) do
+            if spellId==id..'_bolt' or spellId==id..'_empowered_bolt' then
+                knownSpell=true;elementDef=def;break
+            end
+        end
+    end
+    if not knownSpell then
+        for id,def in pairs((balance.restorationSun and balance.restorationSun.spells) or {}) do
+            if spellId==id..'_bolt' or spellId==id..'_empowered_bolt' then
+                knownSpell=true;elementDef=def;break
+            end
+        end
+    end
+    if not knownSpell then
+        for id,def in pairs(balance.destructionCloaks.spells) do
+            if spellId==id..'_cloak' or spellId==id..'_empowered_cloak' then
+                knownSpell=true;elementDef=def;break
+            end
+        end
+    end
+    if not knownSpell and (spellId=='requiem_firenova_nova'
+        or spellId=='requiem_firenova_empowered_nova') then
+        knownSpell=true;elementDef=balance.destructionExpert.firenova
+    end
+    if not knownSpell and spellId=='requiem_fire_storm_nova' then
+        knownSpell=true;elementDef=balance.masterDestruction.fireStorm
+    end
+    if not knownSpell then return end
+    local key=tostring(data.target.id)..'\0'..hitId
+    if handledOwnedElemental[key] then return end
+    handledOwnedElemental[key] = true
+    handledOwnedElementalOrder[#handledOwnedElementalOrder + 1] = key
+    if #handledOwnedElementalOrder > (tonumber(probe.recentHitLimit) or 256) then
+        handledOwnedElemental[table.remove(handledOwnedElementalOrder, 1)] = nil
+    end
+
+    if mentalDef then
+        local wardBroke=false
+        if state.active and sameObject(data.target,state.player) then
+            if consumeWardPowerForSpell(spellId,{
+                attacker=data.attacker,requiemOwnedMagicPower=data.wardPower,
+            }) then
+                if require('scripts.Requiem.ward_profiles').reflectsProjectiles(providerName()) and data.reflected~=true then
+                    data.attacker:sendEvent('RequiemIllusionControlHit',{
+                        attacker=data.target,spellId=spellId,
+                        sourceId=data.sourceId..':ward-return',
+                        power=data.power,durationSeconds=data.durationSeconds,
+                        wardPower=data.wardPower,reflected=true,absorptionMagicka=data.absorptionMagicka,
+                    })
+                end
+                -- A delivered hostile attempt is spent even if the Ward
+                -- stopped it. The victim/caster never receives cast XP.
+                if data.token~=nil then data.attacker:sendEvent('RequiemTargetedSpellResult',{
+                    token=data.token,spellId=spellId,result='SPENT',reason='ward-blocked',
+                }) end
+                return
+            end
+            wardBroke=true
+        end
+        -- A broken Ward passes the complete payload, matching the existing
+        -- owned damage route. Absorption and initial MR remain victim-local.
+        data.target:sendEvent('RequiemIllusionControlHit',{
+            attacker=data.attacker,spellId=spellId,sourceId=data.sourceId,
+            power=data.power,durationSeconds=data.durationSeconds,
+            wardPower=data.wardPower,token=data.token,
+            reflected=data.reflected,wardChecked=true,wardBroke=wardBroke,
+            crimeEligible=data.crimeEligible,absorptionMagicka=data.absorptionMagicka,
+        })
+        return
+    end
+
+    local wardBroke = false
+    local weaponHit=weapon~=nil or (data.fromWeapon==true and elementDef.damageType=='sun')
+    if not weaponHit and state.active and sameObject(data.target, state.player) then
+        local direct=math.max(0,tonumber(data.damage) or 0)
+        local secondary=elementDef.resourceEffect and
+            math.max(0,tonumber(data.resourceDamage) or direct)
+            or math.max(0,tonumber(data.resourceDamage) or 0)
+        local boltScale=spellId:find('_empowered_cloak$',1)
+            and balance.destructionCloaks.empoweredMagnitudeMultiplier
+            or spellId:find('_empowered_bolt$',1)
+                and balance.destructionProjectiles.empoweredMagnitudeMultiplier
+            or spellId:find('_empowered_nova$',1)
+                and balance.destructionProjectiles.empoweredMagnitudeMultiplier or 1
+        local burn=elementDef.element=='fire' and balance.destructionStreams.burningEnabled
+            and math.max(0,tonumber(elementDef.burnDps or balance.destructionStreams.burnDps) or 0)
+                *boltScale or 0
+        local physical=math.max(0,tonumber(data.physicalDamage) or 0)
+        local dot=math.max(0,tonumber(elementDef.dotHealthDps) or 0)
+            +math.max(0,tonumber(elementDef.dotMagickaDps) or 0)
+        dot=dot*boltScale
+        local profile=data.elementalProfile
+        if profile and profile.element=='fire' then
+            local publicId=spellId
+            for _,suffix in ipairs({'_empowered_segment','_segment',
+                '_empowered_bolt','_bolt','_empowered_cloak','_cloak',
+                '_empowered_nova','_nova'}) do
+                if publicId:sub(-#suffix)==suffix then
+                    publicId=publicId:sub(1,-#suffix-1)
+                    break
+                end
+            end
+            local meta=require('scripts.Requiem.spell_catalog').get(publicId)
+            local rules=require('scripts.Requiem.destruction_perk_rules')
+            if not (meta and rules.controlUnlocked(profile,meta.rank)) then burn=0
+            else burn=burn*rules.healthPowerMultiplier(profile) end
+        else burn=0 end
+        if profile then dot=dot*require('scripts.Requiem.destruction_perk_rules').powerMultiplier(profile) end
+        if consumeWardPowerForSpell(spellId, {
+            attacker=data.attacker,magMin=data.damage,magMax=data.damage,
+            requiemOwnedMagicPower=elementDef.damageType=='sun'
+                and direct+secondary+physical+burn+dot or nil,
+            requiemOwnedElementalPower=elementDef.damageType~='sun'
+                and direct+secondary+physical+burn+dot or nil,
+        }) then
+            if require('scripts.Requiem.ward_profiles').reflectsProjectiles(providerName()) and data.reflected~=true then
+                data.attacker:sendEvent('RequiemElementalStreamHit', {
+                    hitId=data.hitId..':ward-return',attacker=data.target,
+                    damage=data.damage,resourceDamage=data.resourceDamage,
+                    physicalDamage=data.physicalDamage,hitPos=data.hitPos,
+                    spellId=spellId,reflected=true,
+                    elementalProfile=data.elementalProfile,streamToken=data.streamToken,absorptionMagicka=data.absorptionMagicka,
+                    fromWeapon=data.fromWeapon,
+                })
+            end
+            if cfg.debugLogging == true and requiemDebugEnabled() then
+                print(string.format('%s OWNED ELEMENTAL BLOCK | hit=%s | provider=%s | spell=%s',
+                    TAG, data.hitId, providerName(), spellId))
+            end
+            return
+        end
+        wardBroke = true
+    end
+    data.target:sendEvent('RequiemElementalStreamHit', {
+        hitId=data.hitId,attacker=data.attacker,damage=data.damage,
+        resourceDamage=data.resourceDamage,
+        physicalDamage=data.physicalDamage,hitPos=data.hitPos,
+        spellId=spellId,reflected=data.reflected,wardChecked=true,wardBroke=wardBroke,
+        elementalProfile=data.elementalProfile,streamToken=data.streamToken,absorptionMagicka=data.absorptionMagicka,
+        fromWeapon=data.fromWeapon,
+    })
 end
 
 local function handleMagicHit(data)
@@ -606,32 +855,11 @@ local function handleMagicHit(data)
         local damage = type(data.damage) == 'table' and number(data.damage.health, 0) or 0
         if requiemDebugEnabled() then print(string.format('%s REFLECTED HIT EVENT | spell=%s | target=%s | reportedHealthDamage=%.2f | area=%s',
             TAG, tostring(data.spellId or '?'), objectLabel(target), damage, tostring(data.area or 0))) end
-        return
     end
 
     -- Fallback for SFP versions/configurations where the magic-hit event arrives
     -- but the lower-level collision event does not.
     handleSfpCollision(data, 'magic-hit')
-end
-
-local function extractVanillaInfo(info)
-    if type(info) ~= 'table' then return nil, nil end
-    local caster = info.caster or info.attacker
-    local candidates = {
-        info.spellId, info.sourceId, info.id,
-        recordId(info.spell), recordId(info.source), recordId(info.item), recordId(info.enchantment),
-    }
-    for _, id in ipairs(candidates) do
-        if id and tostring(id) ~= '' then return tostring(id), caster end
-    end
-    if cfg.debugLogging == true and not fieldDumped then
-        fieldDumped = true
-        local fields = {}
-        for k, v in pairs(info) do fields[#fields + 1] = tostring(k) .. '=' .. tostring(v) end
-        table.sort(fields)
-        if requiemDebugEnabled() then print(TAG .. ' VANILLA SpellCastInfo UNKNOWN | ' .. table.concat(fields, ' | ')) end
-    end
-    return nil, caster
 end
 
 local function installSfpTargetFilter()
@@ -640,9 +868,10 @@ local function installSfpTargetFilter()
         if requiemDebugEnabled() then print(TAG .. ' WARNING | SFP addTargetFilter unavailable; SFP impacts cannot be pre-vetoed') end
         return
     end
-    I.MagExp.addTargetFilter(function(target)
-        -- SFP applies spells directly through activeSpells:add(), so native
-        -- Spell Absorption never gets a chance to stop an SFP projectile. The
+    sfpTargetFilter=function(target)
+        -- SFP applies the payload through activeSpells:add() after collision.
+        -- Native Spell Absorption can act on that payload, but cannot cancel
+        -- the already-arrived projectile before this Ward filter. The
         -- collision handler arms exactly one short-lived veto token only after
         -- WardPower has accepted that hit. A broken ward therefore lets the
         -- spell pass through normally.
@@ -657,25 +886,9 @@ local function installSfpTargetFilter()
             return false
         end
         return true
-    end)
+    end
     sfpTargetFilterInstalled = true
     if requiemDebugEnabled() then print(TAG .. ' SFP TARGET FILTER installed | conditional WardPower veto') end
-end
-
-local function installVanillaProjectileHook()
-    local P = I.Projectiles
-    if not P or type(P.addOnProjectileHitHandler) ~= 'function' then
-        if requiemDebugEnabled() then print(TAG .. ' OpenMW 0.51 | Projectiles interface unavailable; native Reflect interception + REAL SFP return projectile enabled for vanilla projectiles') end
-        return
-    end
-    P.addOnProjectileHitHandler(P.TYPES.Magic, function(projectile, hitResult)
-        if not state.active or not hitResult or not sameObject(hitResult.hitObject, state.player) then return end
-        local spellId, caster = extractVanillaInfo(projectile and projectile.userData)
-        if spellId then emitReflected(spellId, caster, hitResult.hitPos, nil) end
-        -- false would only stop other Lua handlers; it does NOT cancel the engine
-        -- impact, so native reflection is handled by the 100% native Reflect guard on the player.
-    end)
-    if cfg.debugLogging == true then if requiemDebugEnabled() then print(TAG .. ' VANILLA PROJECTILE HOOK installed') end end
 end
 
 local function removeTestCaster()
@@ -727,14 +940,39 @@ end
 
 local function onState(data)
     if type(data) ~= 'table' then return end
+    refreshBlockingSource()
+    local actor=data.actor or data.player or state.player
+    if data.active==true and (cfg.enabled==false or core.isWorldPaused()
+        or wardBreakLockout>0 or not validWardActor(actor)) then return end
     local wasActive = state.active
+    local provider=wardProfiles.provider(data.provider or state.provider)
+    local blocking=wardProfiles.isBlockingProvider(provider)
+    local source
+    if data.active==true and blocking then
+        if cfg.enabled==false or core.isWorldPaused() or not validWardActor(actor) then return end
+        source=blockingSources.validate(actor,data.blockingSource)
+        if not source or source.provider~=provider then return end
+    elseif data.blockingSource~=nil then return end
+    -- A late ordinary channel stop cannot revoke a newer equipped provider.
+    if data.active~=true and state.blockingSource and provider~=state.provider then return end
+    local changed=wasActive and (provider~=state.provider
+        or (blocking and not sameBlockingSource(state.blockingSource,source)))
     state.active = data.active == true
-    state.player = data.player or state.player
-    state.direction = data.direction or state.direction
-    state.origin = data.origin or state.origin
-    state.thirdPerson = data.thirdPerson == true
-    state.provider = tostring(data.provider or state.provider or 'reflect') == 'ward' and 'ward' or 'reflect'
-    if state.active and not wasActive then
+    state.player = actor
+    if actor and not types.Player.objectIsInstance(actor) then
+        refreshActorAim()
+    else
+        state.direction = data.direction or state.direction
+        state.origin = data.origin or state.origin
+        state.thirdPerson = data.thirdPerson == true
+    end
+    state.provider = provider
+    state.blockingSource=state.active and source or nil
+    if state.active and (not wasActive or changed) then
+        -- Equipped artifacts have fixed configured power, never caller potency.
+        state.snapshot=blocking and wardProfiles.snapshot(provider,0,false,false) or data.snapshot
+    end
+    if state.active and (not wasActive or changed) then
         resetWardPower('channel-start')
         spawnWorldAura('channel-start')
     elseif state.active then
@@ -743,7 +981,8 @@ local function onState(data)
         resetWardPower('channel-stop')
         removeWorldAura('channel-stop')
     end
-    if state.active and not wasActive and testCfg.enabled == true and testCfg.autoIncomingProjectile == true then
+    if state.active and not wasActive and types.Player.objectIsInstance(state.player)
+        and testCfg.enabled == true and testCfg.autoIncomingProjectile == true then
         if not (testCfg.oncePerSession == true and testFiredThisSession) then
             testCountdown = math.max(0.05, number(testCfg.incomingDelaySeconds, 1.0))
         end
@@ -971,224 +1210,10 @@ local function updatePlayerProtectionChecks(dt)
     end
 end
 
-local function actorKey(actor)
-    return tostring(actor)
-end
-
-local function setHealthCurrent(actor, value)
-    if not actor then return false end
-    local ok, stat = pcall(Actor.stats.dynamic.health, actor)
-    if not ok or not stat then return false end
-    local maxHealth = math.max(0.0, number(stat.base, 0.0) + number(stat.modifier, 0.0))
-    local target = math.max(0.0, math.min(maxHealth, number(value, number(stat.current, 0.0))))
-    local setOk = pcall(function() stat.current = target end)
-    return setOk
-end
-
-local function removeNativeReflectedInstance(actor, spell)
-    if not actor or not spell or not spell.activeSpellId then return false end
-    local ok, spells = pcall(Actor.activeSpells, actor)
-    if not ok or not spells then return false end
-    local removed = pcall(spells.remove, spells, spell.activeSpellId)
-    if cfg.debugLogging == true then
-        if requiemDebugEnabled() then print(string.format('%s NATIVE REFLECT INSTANCE CANCEL | target=%s | spell=%s | activeId=%s | removed=%s',
-            TAG, objectLabel(actor), tostring(spell.id or '?'), tostring(spell.activeSpellId), tostring(removed))) end
-    end
-    return removed
-end
-
-local function rollbackImmediateNativeHealthDamage(actor, beforeHealth, spellId, power)
-    local now = healthCurrent(actor)
-    if now == nil or beforeHealth == nil then return 0.0 end
-    local lost = math.max(0.0, beforeHealth - now)
-    if lost <= 0.001 then return 0.0 end
-
-    -- OpenMW may apply a zero-duration damage effect before Lua observes the
-    -- reflected ActiveSpell. Undo only up to this spell's computed power so an
-    -- unrelated hit in the same 30 ms window is not fully erased.
-    local undo = math.min(lost, math.max(0.0, number(power, 0.0)))
-    if undo <= 0.001 then return 0.0 end
-    local restored = setHealthCurrent(actor, now + undo)
-    if cfg.debugLogging == true then
-        if requiemDebugEnabled() then print(string.format('%s NATIVE REFLECT HEALTH ROLLBACK | target=%s | spell=%s | lost=%.2f | undo=%.2f | restored=%s',
-            TAG, objectLabel(actor), tostring(spellId), lost, undo, tostring(restored))) end
-    end
-    return restored and undo or 0.0
-end
-
-local function applyBrokenVanillaSpellToPlayer(spellId, originalCaster)
-    if not state.player or not I.MagExp or type(I.MagExp.applySpellToActor) ~= 'function' then
-        return false
-    end
-    local hitPos = state.player.position + util.vector3(0, 0, 90)
-    local ok, result = pcall(I.MagExp.applySpellToActor,
-        tostring(spellId), originalCaster, state.player, hitPos,
-        false, nil, nil, true, true,
-        { requiemWardBrokenPassThrough = true, requiemOriginalVanillaSpell = true },
-        false, false, false)
-    if cfg.debugLogging == true then
-        if requiemDebugEnabled() then print(string.format('%s VANILLA BREAK PASS | spell=%s | caster=%s | applied=%s | result=%s',
-            TAG, tostring(spellId), objectLabel(originalCaster), tostring(ok), tostring(result))) end
-    end
-    return ok
-end
-
-local function sourceHasHostileTargetEffect(id)
-    id = tostring(id or '')
-    if id == '' then return false end
-
-    local rec = core.magic.spells.records[id] or core.magic.enchantments.records[id]
-    if not rec or not rec.effects then return false end
-
-    -- Native Reflect only gives us the reflected ActiveSpell after the engine
-    -- has processed the incoming vanilla projectile.  For this 0.51 fallback,
-    -- a reflected source must contain at least one Target-range effect.
-    -- Do not require the MagicEffect record's `harmful` flag here: some
-    -- vanilla/modded effect records do not expose it consistently through Lua.
-    for _, effect in pairs(rec.effects) do
-        if effect.range == core.magic.RANGE.Target then
-            return true
-        end
-    end
-    return false
-end
-
-local function emitNativeReturnProjectile(spellId, originalCaster)
-    -- This is the REAL reflected spell. It flies in the player's current aim
-    -- direction and carries the original spell payload. There is deliberately
-    -- no homing and no target veto: the player has to aim and can miss.
-    local launched = emitReflected(spellId, originalCaster, nil, {
-        attacker = originalCaster,
-        spellId = tostring(spellId),
-        unreflectable = false,
-        userData = { requiemOriginalVanillaSpell = true },
-    })
-    if cfg.debugLogging == true then
-        if requiemDebugEnabled() then print(string.format('%s VANILLA REAL RETURN | spell=%s | originalCaster=%s | launched=%s | aimControlled=true',
-            TAG, tostring(spellId), objectLabel(originalCaster), tostring(launched))) end
-    end
-    return launched
-end
-
-local function reflectedSpellProbeKey(actor, spell)
-    return tostring(actor) .. '|' .. tostring(spell and spell.activeSpellId or spell and spell.id or '?')
-end
-
-local function effectListForLog(spell)
-    local parts = {}
-    if spell and spell.effects then
-        for _, effect in pairs(spell.effects) do
-            local mag = number(effect.magnitudeThisFrame,
-                number(effect.maxMagnitude, number(effect.minMagnitude, 0.0)))
-            parts[#parts + 1] = string.format('%s=%.1f',
-                tostring(effect.id or '?'), math.max(0.0, mag))
-        end
-    end
-    return table.concat(parts, ',')
-end
-
-local function probeNativeReflections(dt)
-    if not state.active or not state.player then
-        nativeReflectedSeen = {}
-        nativeActorHealth = {}
-        nativeReflectProbeTimer = 0.0
-        nativeReflectProbePrimed = false
-        return
-    end
-
-    nativeReflectProbeTimer = nativeReflectProbeTimer - dt
-    if nativeReflectProbeTimer > 0.0 then return end
-    nativeReflectProbeTimer = 0.03
-
-    if not nativeReflectProbePrimed then
-        for _, actor in pairs(world.activeActors) do
-            if isValid(actor) and not sameObject(actor, state.player) then
-                local ok, spells = pcall(Actor.activeSpells, actor)
-                if ok and spells then
-                    for _, spell in pairs(spells) do
-                        nativeReflectedSeen[reflectedSpellProbeKey(actor, spell)] = true
-                    end
-                end
-                nativeActorHealth[actorKey(actor)] = healthCurrent(actor)
-            end
-        end
-        nativeReflectProbePrimed = true
-        if cfg.debugLogging == true then if requiemDebugEnabled() then print(TAG .. ' NATIVE REFLECT PROBE PRIMED') end end
-        return
-    end
-
-    for _, actor in pairs(world.activeActors) do
-        if isValid(actor) and not sameObject(actor, state.player) then
-            local keyActor = actorKey(actor)
-            local previousHealth = nativeActorHealth[keyActor]
-            local dx = actor.position.x - state.player.position.x
-            local dy = actor.position.y - state.player.position.y
-            local dz = actor.position.z - state.player.position.z
-            local dist2 = dx*dx + dy*dy + dz*dz
-
-            if dist2 <= (2500.0 * 2500.0) then
-                local ok, spells = pcall(Actor.activeSpells, actor)
-                if ok and spells then
-                    for _, spell in pairs(spells) do
-                        local caster = spell and spell.caster or nil
-                        local id = string.lower(tostring(spell and spell.id or ''))
-                        local key = reflectedSpellProbeKey(actor, spell)
-                        if not nativeReflectedSeen[key] then
-                            nativeReflectedSeen[key] = true
-
-                            if id ~= ''
-                                and id ~= string.lower(tostring(cfg.guardSpellId or 'requiem_reflect_channel_guard'))
-                                and id ~= string.lower(tostring(cfg.selectorSpellId or 'requiem_shalidors_mirror'))
-                                and id ~= string.lower(tostring((type(cfg.wardSpell) == 'table' and cfg.wardSpell.selectorSpellId) or 'requiem_arcane_ward_1')) then
-
-                                local power, details = wardPowerRules.sourcePower(id, nil, wardCfg)
-                                local powerParts = details and details.parts and table.concat(details.parts, ',') or ''
-                                local hostileTarget = sourceHasHostileTargetEffect(id)
-                                local selfCaster = caster and sameObject(caster, actor) or false
-
-                                if cfg.debugLogging == true then
-                                    if requiemDebugEnabled() then print(string.format(
-                                        '%s NEW ACTIVE SPELL | target=%s | spell=%s | caster=%s | selfCaster=%s | hostileTarget=%s | power=%.1f | recordEffects=%s | activeEffects=%s',
-                                        TAG, objectLabel(actor), tostring(id), objectLabel(caster),
-                                        tostring(selfCaster), tostring(hostileTarget),
-                                        number(power, 0.0), tostring(powerParts), effectListForLog(spell)
-                                    )) end
-                                end
-
-                                if selfCaster and hostileTarget and number(power, 0.0) > 0.0 then
-                                    -- Native Reflect is ONLY our OpenMW 0.51 interception hook.
-                                    -- Remove/undo its gameplay result before doing anything else.
-                                    removeNativeReflectedInstance(actor, spell)
-                                    rollbackImmediateNativeHealthDamage(actor, previousHealth, id, power)
-
-                                    -- Now Requiem owns the outcome. WardPower decides whether
-                                    -- the spell becomes a real player-fired projectile or passes
-                                    -- through after breaking the ward.
-                                    local reflected = consumeWardPowerForSpell(id, { attacker = actor })
-                                    if reflected then
-                                        if providerName() == 'reflect' then
-                                            emitNativeReturnProjectile(id, actor)
-                                        elseif cfg.debugLogging == true then
-                                            if requiemDebugEnabled() then print(string.format('%s WARD BLOCK | source=vanilla | spell=%s | caster=%s | outwardProjectile=false',
-                                                TAG, tostring(id), objectLabel(actor))) end
-                                        end
-                                    else
-                                        applyBrokenVanillaSpellToPlayer(id, actor)
-                                    end
-                                end
-                            end
-                        end
-                    end
-                end
-            end
-
-            nativeActorHealth[keyActor] = healthCurrent(actor)
-        end
-    end
-end
-
 local function onUpdate(dt)
+    refreshBlockingSource()
     dt = math.max(0, number(dt, 0))
+    if not core.isWorldPaused() then wardBreakLockout=math.max(0,wardBreakLockout-dt) end
     if sfpVetoTokenTtl > 0 then
         sfpVetoTokenTtl = math.max(0.0, sfpVetoTokenTtl - dt)
         if sfpVetoTokenTtl <= 0 then sfpVetoTokens = 0 end
@@ -1201,7 +1226,6 @@ local function onUpdate(dt)
     end
     updateDamageChecks(dt)
     updatePlayerProtectionChecks(dt)
-    probeNativeReflections(dt)
     updateWorldAura()
     if isValid(testCaster) then
         testCasterLifetime = testCasterLifetime - dt
@@ -1230,7 +1254,6 @@ local function onInit()
     removeWorldAura('init')
     resetWardPower('init')
     installSfpTargetFilter()
-    installVanillaProjectileHook()
     if requiemDebugEnabled() then print(string.format('%s v0.96z81fi GLOBAL armed | sfp=%s | sfpVeto=%s | aoe=%s | autoTest=%s | Mirror=%.0fWP | Ward=%.0fWP/%.0f%%phys | hitVerification=true',
         TAG, tostring(I.MagExp ~= nil), tostring(sfpTargetFilterInstalled), tostring(cfg.allowAoE == true), tostring(testCfg.autoIncomingProjectile == true),
         math.max(0.0, number(wardCfg.maxPower, 200.0)),
@@ -1239,9 +1262,10 @@ local function onInit()
 end
 
 local function onLoad()
+    -- Every protection source is transient; the local actor must reactivate it.
+    state.active=false;state.blockingSource=nil
+    wardBreakLockout=0
     removeWorldAura('load')
-    handledSfp = {}
-    reflectedSfp = {}
     pendingDamageChecks = {}
     pendingPlayerProtectionChecks = {}
     testCountdown = nil
@@ -1254,18 +1278,119 @@ local function onLoad()
     wardHudPublishTimer = 0.0
     wardHudLastActive = nil
     wardHudLastCurrent = nil
-    nativeReflectProbeTimer = 0.0
-    nativeReflectedSeen = {}
-    nativeReflectProbePrimed = false
-    nativeActorHealth = {}
     resetWardPower('load')
 end
 
+-- Public item-hit adapter: weapon contacts pass Ward/Mirror. Native resistance
+-- and absorption remain with the existing item payload owner.
+local function resolveEnchantmentHit(enchantId,attacker,target,indices)
+    return 'pass'
+end
+
 return {
+    actor=function()return state.player end,
+    active=function()return state.active end,
+    canRetire=function()
+        return not state.active and wardBreakLockout<=0 and sfpVetoTokens<=0
+            and sfpVetoTokenTtl<=0 and #pendingDamageChecks==0 and #pendingPlayerProtectionChecks==0
+            and testCountdown==nil and testLaunchCountdown==nil
+            and not isValid(testCaster) and not isValid(testEmitter) and not worldAuraActive
+    end,
+    ensureFilter=installSfpTargetFilter,
+    filterTarget=function(target)return not sfpTargetFilter or sfpTargetFilter(target)end,
+    interfaceName='RequiemWard',
+    interface={resolveEnchantmentHit=resolveEnchantmentHit},
     engineHandlers = { onInit=onInit, onLoad=onLoad, onUpdate=onUpdate },
     eventHandlers = {
         RequiemReflectChannelState = onState,
-        MagExp_ProjectileCollision = function(data) handleSfpCollision(data, 'collision') end,
-        MagExp_OnMagicHit = handleMagicHit,
+        MagExp_ProjectileCollision = function(data) refreshBlockingSource();handleSfpCollision(data, 'collision') end,
+        MagExp_OnMagicHit = function(data) refreshBlockingSource();handleMagicHit(data) end,
+        RequiemTargetedProjectileWardCheck = function(data) refreshBlockingSource();handleOwnedElementalWardCheck(data) end,
+        RequiemElementalStreamWardCheck = function(data) refreshBlockingSource();handleOwnedElementalWardCheck(data) end,
+        RequiemIllusionControlWardCheck = function(data) refreshBlockingSource();handleOwnedElementalWardCheck(data) end,
+    },
+}
+
+end -- newOwner
+
+local defaultOwner=newOwner()
+local owners={}
+local sfpFilterInstalled=false
+local function actorKey(actor)
+    if not actor then return nil end
+    local ok,key=pcall(function()
+        local id=actor.id
+        return id~=nil and tostring(id)~='' and tostring(id) or nil
+    end)
+    return ok and key or nil
+end
+local function ownerFor(actor)
+    if actor and types.Player.objectIsInstance(actor) then return defaultOwner end
+    local key=actorKey(actor)
+    return key and owners[key] or nil
+end
+local function installTargetFilter()
+    local cfg=balance.reflectChannel
+    if sfpFilterInstalled or cfg.useSfpTargetFilter~=true
+        or not I.MagExp or type(I.MagExp.addTargetFilter)~='function' then return end
+    defaultOwner.ensureFilter()
+    for _,owner in pairs(owners)do owner.ensureFilter()end
+    I.MagExp.addTargetFilter(function(target)
+        local owner=ownerFor(target)
+        return not owner or owner.filterTarget(target)
+    end)
+    sfpFilterInstalled=true
+end
+local function onState(data)
+    if type(data)~='table' then return end
+    if data.actor~=nil and data.player~=nil and data.actor~=data.player then return end
+    local actor=data.actor or data.player
+    local owner=ownerFor(actor)
+    if not owner and data.active==true and validWardActor(actor) then
+        local key=actorKey(actor)
+        if not key then return end
+        owner=newOwner(actor);owners[key]=owner
+        owner.engineHandlers.onInit()
+    end
+    if owner then owner.eventHandlers.RequiemReflectChannelState(data)end
+end
+local function dispatch(name,data)
+    if type(data)~='table' then return end
+    local target
+    if name=='MagExp_ProjectileCollision' or name=='MagExp_OnMagicHit' then
+        target=data.actor or data.target or data.hitObject
+    else target=data.target end
+    local owner=ownerFor(target) or defaultOwner
+    owner.eventHandlers[name](data)
+end
+local function onInit()
+    defaultOwner.engineHandlers.onInit();installTargetFilter()
+end
+local function onLoad()
+    defaultOwner.engineHandlers.onLoad()
+    for _,owner in pairs(owners)do owner.engineHandlers.onLoad()end
+    owners={};reflectedSfp={};reflectedSfpOrder={}
+    handledSfp={};handledSfpOrder={};handledOwnedElemental={};handledOwnedElementalOrder={}
+end
+local function onUpdate(dt)
+    installTargetFilter()
+    defaultOwner.engineHandlers.onUpdate(dt)
+    for key,owner in pairs(owners)do
+        owner.engineHandlers.onUpdate(dt)
+        -- Retain broken/pending owners until their legitimate work completes,
+        -- then release the whole closure. An inactive NPC is not polled forever.
+        if owner.canRetire() then owner.engineHandlers.onLoad();owners[key]=nil end
+    end
+end
+return {
+    interfaceName='RequiemWard',interface=defaultOwner.interface,
+    engineHandlers={onInit=onInit,onLoad=onLoad,onUpdate=onUpdate},
+    eventHandlers={
+        RequiemReflectChannelState=onState,
+        MagExp_ProjectileCollision=function(data)dispatch('MagExp_ProjectileCollision',data)end,
+        MagExp_OnMagicHit=function(data)dispatch('MagExp_OnMagicHit',data)end,
+        RequiemTargetedProjectileWardCheck=function(data)dispatch('RequiemTargetedProjectileWardCheck',data)end,
+        RequiemElementalStreamWardCheck=function(data)dispatch('RequiemElementalStreamWardCheck',data)end,
+        RequiemIllusionControlWardCheck=function(data)dispatch('RequiemIllusionControlWardCheck',data)end,
     },
 }

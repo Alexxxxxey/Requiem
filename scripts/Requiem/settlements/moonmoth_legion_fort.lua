@@ -1,0 +1,33 @@
+-- Generated from Morrowind.esm by tools/build_settlement_schedules.py.
+return {grids={{-1,-3}},places={
+    ["moonmoth legion fort, interior"]={cell="moonmoth legion fort, interior", publicNight=true},
+    ["moonmoth legion fort, prison towers"]={cell="moonmoth legion fort, prison towers"},
+},edges={
+    {"street","moonmoth legion fort, interior",86189,353485,{-5062,-18284,1129},{-116,18,-47}},
+    {"moonmoth legion fort, interior","moonmoth legion fort, prison towers",353484,468115,{130,1276,-431},{-12,5,-46}},
+    {"street","moonmoth legion fort, prison towers",398344,468155,{-4592,-17408,2160},{525,-254,1232}},
+    {"street","moonmoth legion fort, prison towers",398345,468184,{-5568,-17392,2144},{-1539,-286,1248}},
+    {"street","moonmoth legion fort, prison towers",398346,468190,{-4240,-17424,1968},{717,2,720}},
+    {"street","moonmoth legion fort, prison towers",398347,468199,{-5891,-17408,1701},{-1747,2,464}},
+    {"street","moonmoth legion fort, prison towers",398349,468208,{-3936,-18688,1221},{749,-1758,464}},
+    {"street","moonmoth legion fort, prison towers",398352,468227,{-3712,-18560,2192},{749,-1806,1232}},
+    {"moonmoth legion fort, interior","moonmoth legion fort, prison towers",398678,468247,{-608,1024,-48},{-1283,-254,464}},
+    {"moonmoth legion fort, interior","moonmoth legion fort, prison towers",398679,468246,{384,1024,-48},{269,-254,464}},
+},residents={
+    [0x02ae23]={id="imperial guard", day="street", point={-4356,-18314,1017}, role="watch"},
+    [0x02ae24]={id="imperial guard", day="street", point={-5377,-18840,994}, role="watch", shiftPost=175653},
+    [0x02ae25]={id="imperial guard captain", day="street", point={-5690,-18407,1017}, role="watch", shiftPost=175652},
+    [0x02ae26]={id="imperial archer", day="street", point={-3946,-17470,1875}, role="watch"},
+    [0x02ae27]={id="imperial archer", day="street", point={-5795,-19343,1631}, role="watch", shiftPost=175656},
+    [0x02ae28]={id="imperial archer", day="street", point={-6308,-17513,1631}, role="watch", shiftPost=175655},
+    [0x056401]={id="erla", day="moonmoth legion fort, interior", point={502,119,-121}, role="townMerchant", bedFaction="imperial legion", factionBeds={{"moonmoth legion fort, interior",353409},{"moonmoth legion fort, interior",353409,2},{"moonmoth legion fort, interior",353408},{"moonmoth legion fort, interior",353408,2},{"moonmoth legion fort, interior",353410},{"moonmoth legion fort, interior",353410,2}}, seat=353535, evening="moonmoth legion fort, interior", breakPoint={-116,18,-47}, preferredBunk={"moonmoth legion fort, interior",353408}},
+    [0x056402]={id="amarie charien", day="moonmoth legion fort, interior", point={-732,41,-115}, role="townMerchant", bedFaction="imperial legion", factionBeds={{"moonmoth legion fort, interior",353410},{"moonmoth legion fort, interior",353410,2},{"moonmoth legion fort, interior",353408},{"moonmoth legion fort, interior",353408,2},{"moonmoth legion fort, interior",353409},{"moonmoth legion fort, interior",353409,2}}, seat=353536, evening="moonmoth legion fort, interior", breakPoint={-608,1024,-48}, preferredBunk={"moonmoth legion fort, interior",353410,2}},
+    [0x056403]={id="radd hard-heart", day="moonmoth legion fort, interior", point={-173,694,-110}, role="townStaff", bedFaction="imperial legion", factionBeds={{"moonmoth legion fort, interior",353410},{"moonmoth legion fort, interior",353410,2},{"moonmoth legion fort, interior",353408},{"moonmoth legion fort, interior",353408,2},{"moonmoth legion fort, interior",353409},{"moonmoth legion fort, interior",353409,2}}, seat=353567, evening="moonmoth legion fort, interior", breakPoint={-116,18,-47}, preferredBunk={"moonmoth legion fort, interior",353410}},
+    [0x056404]={id="urfing", day="moonmoth legion fort, interior", point={515,641,-112}, role="townMerchant", bedFaction="imperial legion", factionBeds={{"moonmoth legion fort, interior",353409},{"moonmoth legion fort, interior",353409,2},{"moonmoth legion fort, interior",353408},{"moonmoth legion fort, interior",353408,2},{"moonmoth legion fort, interior",353410},{"moonmoth legion fort, interior",353410,2}}, seat=353548, evening="moonmoth legion fort, interior", breakPoint={-732,41,-115}, preferredBunk={"moonmoth legion fort, interior",353409,2}},
+    [0x056405]={id="peragon", day="moonmoth legion fort, interior", point={-609,1562,-112}, role="townMerchant", seat=353590, evening="moonmoth legion fort, interior", breakPoint={-116,18,-47}},
+    [0x056406]={id="crulius pontanian", day="moonmoth legion fort, interior", point={140,1533,-109}, role="townMerchant", seat=353562, evening="moonmoth legion fort, interior", breakPoint={-1005,1754,-106}},
+    [0x056407]={id="naspis apinia", day="moonmoth legion fort, interior", point={-122,998,-116}, role="townMerchant", seat=353547, evening="moonmoth legion fort, interior", breakPoint={502,119,-121}},
+    [0x056408]={id="somutis vunnis", day="moonmoth legion fort, interior", point={-1005,1754,-106}, role="townMerchant", seat=353592, evening="moonmoth legion fort, interior", breakPoint={384,1024,-48}},
+    [0x056409]={id="larrius varro", day="moonmoth legion fort, interior", point={244,1962,-357}, nativeDay=true, role="townStaff", bedFaction="imperial legion", factionBeds={{"moonmoth legion fort, interior",353409},{"moonmoth legion fort, interior",353409,2},{"moonmoth legion fort, interior",353408},{"moonmoth legion fort, interior",353408,2},{"moonmoth legion fort, interior",353410},{"moonmoth legion fort, interior",353410,2}}, seat=353593, evening="moonmoth legion fort, interior", breakPoint={130,1276,-431}, preferredBunk={"moonmoth legion fort, interior",353409}},
+    [0x07247f]={id="solea nuccusius", day="moonmoth legion fort, prison towers", point={-111,565,-128}, role="protected"},
+}}

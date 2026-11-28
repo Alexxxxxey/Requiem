@@ -1,0 +1,174 @@
+diff --git a/apps/openmw/mwlua/uibindings.hpp b/apps/openmw/mwlua/uibindings.hpp
+--- a/apps/openmw/mwlua/uibindings.hpp
++++ b/apps/openmw/mwlua/uibindings.hpp
+@@ -7,6 +7,19 @@
+ {
+     struct Context;
+ 
++    // Private optional viewport ray lease. Normal activation remains native.
++    bool getRequiemSelectionPoint(float& x, float& y);
++    void tickRequiemSelectionPoint();
++    void clearRequiemSelectionPoint();
++    bool isRequiemInteractionFocus();
++    class RequiemInteractionFocus
++    {
++        bool mPrevious;
++    public:
++        RequiemInteractionFocus();
++        ~RequiemInteractionFocus();
++    };
++
+     sol::table initUserInterfacePackage(const Context& context);
+ }
+ 
+diff --git a/apps/openmw/mwlua/uibindings.cpp b/apps/openmw/mwlua/uibindings.cpp
+--- a/apps/openmw/mwlua/uibindings.cpp
++++ b/apps/openmw/mwlua/uibindings.cpp
+@@ -3,6 +3,7 @@
+ #include <algorithm>
+ #include <atomic>
+ #include <cstdint>
++#include <cmath>
+ #include <memory>
+ 
+ #include <components/esm3/loadbody.hpp>
+@@ -34,6 +35,32 @@
+ 
+ namespace MWLua
+ {
++    namespace
++    {
++        float sRequiemSelectionX = 0.5f, sRequiemSelectionY = 0.5f;
++        int sRequiemSelectionLease = 0;
++        bool sRequiemInteractionFocus = false;
++    }
++
++    RequiemInteractionFocus::RequiemInteractionFocus() : mPrevious(sRequiemInteractionFocus)
++    { sRequiemInteractionFocus = true; }
++    RequiemInteractionFocus::~RequiemInteractionFocus() { sRequiemInteractionFocus = mPrevious; }
++    bool isRequiemInteractionFocus() { return sRequiemInteractionFocus; }
++    bool getRequiemSelectionPoint(float& x, float& y)
++    {
++        if (sRequiemSelectionLease <= 0)
++            return false;
++        x = sRequiemSelectionX;
++        y = sRequiemSelectionY;
++        return true;
++    }
++    void tickRequiemSelectionPoint()
++    {
++        if (sRequiemSelectionLease > 0)
++            --sRequiemSelectionLease;
++    }
++    void clearRequiemSelectionPoint() { sRequiemSelectionLease = 0; }
++
+     namespace
+     {
+         class RequiemAppearanceError : public std::runtime_error
+@@ -406,6 +433,32 @@
+                     return sol::nullopt;
+                 return LObject(target);
+             };
++            api["REQUIEM_WORLD_SELECTION"] = 1;
++            worldTooltips["selectionVersion"] = 1;
++            worldTooltips["setSelectionPoint"] = [luaManager = context.mLuaManager](
++                const SelfObject& self, const sol::optional<osg::Vec2f>& point) {
++                requireRequiemAppearancePlayer(self);
++                if (point && (!std::isfinite(point->x()) || !std::isfinite(point->y())
++                    || point->x() < 0 || point->x() > 1 || point->y() < 0 || point->y() > 1))
++                    throw std::runtime_error("Invalid Requiem selection viewport point");
++                const auto epoch = luaManager->getRequiemAppearanceWorldGeneration();
++                luaManager->addAction([luaManager, epoch, player = Object(self.ptr()), point] {
++                    if (epoch != luaManager->getRequiemAppearanceWorldGeneration())
++                        return;
++                    requireRequiemAppearancePlayer(player);
++                    if (!point) { clearRequiemSelectionPoint(); return; }
++                    sRequiemSelectionX = point->x();
++                    sRequiemSelectionY = point->y();
++                    sRequiemSelectionLease = 2;
++                }, "Requiem selection ray lease");
++            };
++            worldTooltips["getSelectionPoint"] = [](const SelfObject& self) -> sol::optional<osg::Vec2f> {
++                requireRequiemAppearancePlayer(self);
++                float x, y;
++                if (MWBase::Environment::get().getWindowManager()->isGuiMode() || !getRequiemSelectionPoint(x, y))
++                    return sol::nullopt;
++                return osg::Vec2f(x, y);
++            };
+             api["_requiemWorldTooltips"] = LuaUtil::makeStrictReadOnly(worldTooltips);
+         }
+         api["_setHudVisibility"] = [luaManager = context.mLuaManager](bool state) {
+diff --git a/apps/openmw/mwlua/luamanagerimp.cpp b/apps/openmw/mwlua/luamanagerimp.cpp
+--- a/apps/openmw/mwlua/luamanagerimp.cpp
++++ b/apps/openmw/mwlua/luamanagerimp.cpp
+@@ -1,4 +1,5 @@
+ #include "luamanagerimp.hpp"
++#include "uibindings.hpp"
+ 
+ #include <filesystem>
+ 
+@@ -311,6 +312,7 @@
+ 
+     void LuaManager::synchronizedUpdateUnsafe()
+     {
++        tickRequiemSelectionPoint();
+         if (mNewGameStarted)
+         {
+             mNewGameStarted = false;
+@@ -387,6 +389,7 @@
+         // Revoke optional appearance sessions before any player/world pointers
+         // are cleared. The ordinary delayed-action queue is unchanged.
+         ++mRequiemAppearanceWorldGeneration;
++        clearRequiemSelectionPoint();
+         LuaUi::clearGameInterface();
+         mUiResourceManager.clear();
+         MWBase::Environment::get().getWorld()->getPostProcessor()->disableDynamicShaders();
+diff --git a/apps/openmw/mwworld/worldimp.cpp b/apps/openmw/mwworld/worldimp.cpp
+--- a/apps/openmw/mwworld/worldimp.cpp
++++ b/apps/openmw/mwworld/worldimp.cpp
+@@ -1,4 +1,5 @@
+ #include "worldimp.hpp"
++#include "../mwlua/uibindings.hpp"
+ 
+ #include <charconv>
+ #include <vector>
+@@ -1672,6 +1673,7 @@
+ 
+     void World::updateFocusObject()
+     {
++        MWLua::RequiemInteractionFocus selectionScope;
+         try
+         {
+             // inform the GUI about focused object
+@@ -1714,7 +1716,13 @@
+             rayToObject = mRendering->castCameraToViewportRay(x, y, maxDistance, ignorePlayer);
+         }
+         else
+-            rayToObject = mRendering->castCameraToViewportRay(0.5f, 0.5f, maxDistance, ignorePlayer);
++        {
++            float x = 0.5f, y = 0.5f;
++            if (MWLua::isRequiemInteractionFocus()
++                && mRendering->getCamera()->getMode() == MWRender::Camera::Mode::ThirdPerson)
++                MWLua::getRequiemSelectionPoint(x, y);
++            rayToObject = mRendering->castCameraToViewportRay(x, y, maxDistance, ignorePlayer);
++        }
+ 
+         focusObject = rayToObject.mHitObject;
+         if (focusObject.isEmpty() && rayToObject.mHitRefnum.isSet())
+diff --git a/apps/openmw/mwworld/player.cpp b/apps/openmw/mwworld/player.cpp
+--- a/apps/openmw/mwworld/player.cpp
++++ b/apps/openmw/mwworld/player.cpp
+@@ -1,4 +1,5 @@
+ #include "player.hpp"
++#include "../mwlua/uibindings.hpp"
+ 
+ #include <stdexcept>
+ 
+@@ -196,6 +197,7 @@
+         if (playerStats.isParalyzed() || playerStats.getKnockedDown() || playerStats.isDead())
+             return;
+ 
++        MWLua::RequiemInteractionFocus selectionScope;
+         MWWorld::Ptr toActivate = MWBase::Environment::get().getWorld()->getFocusObject();
+ 
+         if (toActivate.isEmpty())

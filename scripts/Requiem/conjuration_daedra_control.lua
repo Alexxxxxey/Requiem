@@ -52,8 +52,10 @@ local function process(activeSpell)
 
     if id=='requiem_conj_banish_daedra' then
         local power=num(cfg.banishPower,30)
-        if hasTag('summoned') and level<=power then
-            core.sendGlobalEvent('RequiemBanishSummonedActor',{actor=self,power=power,source=caster})
+        if level<=power then
+            core.sendGlobalEvent('RequiemBanishSummonedActor',{
+                actor=self,power=power,source=caster,allowWorldDaedra=true,
+            })
             if DEBUG then if requiemDebugEnabled() then print(string.format('[Requiem:DaedraControl] BANISH | target=%s level=%.0f power=%.0f action=despawn',tostring(self.recordId),level,power)) end end
         else
             local damage=addMagicDamage(num(cfg.banishFallbackMagicDamage,power))

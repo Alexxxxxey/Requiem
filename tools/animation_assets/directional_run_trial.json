@@ -1,0 +1,101 @@
+{
+  "status": "IMPLEMENTED / INSTALLED TRIAL / NOT FINAL",
+  "bodyReference": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json",
+  "sourceDirectory": "docs/assets/directional_jog_20261120",
+  "output": "Animations/xbase_anim/zz_requiem_directional_run.kf",
+  "clipGapSeconds": 0.1,
+  "engineUpperBodyFraction": 0.5,
+  "defaults": {
+    "status": "INSTALLED TRIAL / TEST / NOT FINAL",
+    "poseRefinementsEnabled": false,
+    "timingMode": "source",
+    "firstFrame": 0,
+    "lastFrame": 22,
+    "sampleFps": 60,
+    "trunkLeanDegrees": 0.0,
+    "neckLeanDegrees": 0.0,
+    "headLeanDegrees": 0.0,
+    "strideScale": 1.0,
+    "footOutwardDegrees": 0.0,
+    "footYawCorrectionStrength": 0.0,
+    "footYawCorrectionMaxDegrees": 0.0,
+    "legReachMargin": 0.02,
+    "swingThighDriveDegrees": 0.0,
+    "swingKneeFoldDegrees": 0.0,
+    "swingThighPeak": 0.65,
+    "swingKneePeak": 0.38,
+    "lateralAnkleMeanOutwardUnits": 0.0,
+    "lateralAnkleExcursionScale": 1.0,
+    "groundPercentile": 15,
+    "motionKind": "locomotion-set",
+    "groundReference": "footSkinMinimum",
+    "clavicleDepressionDegrees": 4.0,
+    "footsteps": true
+  },
+  "clips": [
+    {
+      "key": "back",
+      "source": "backward",
+      "mirror": false,
+      "engineYawDegrees": 0,
+      "backward": true,
+      "profile": {
+        "firstFrame": 0,
+        "lastFrame": 24,
+        "animationGroup": "requiemjogback"
+      }
+    },
+    {
+      "key": "forwardLeft",
+      "source": "forward_diagonal",
+      "mirror": false,
+      "engineYawDegrees": 45,
+      "backward": false,
+      "profile": {
+        "firstFrame": 0,
+        "lastFrame": 25,
+        "animationGroup": "requiemjogforwardleft",
+        "legLaneOffsetUnits": 0.5,
+        "kneePoleOutwardUnits": 2.0
+      }
+    },
+    {
+      "key": "forwardRight",
+      "source": "forward_diagonal",
+      "mirror": true,
+      "engineYawDegrees": -45,
+      "backward": false,
+      "profile": {
+        "firstFrame": 0,
+        "lastFrame": 25,
+        "animationGroup": "requiemjogforwardright",
+        "legLaneOffsetUnits": 0.5,
+        "kneePoleOutwardUnits": 2.0
+      }
+    },
+    {
+      "key": "backRight",
+      "source": "backward_diagonal",
+      "mirror": false,
+      "engineYawDegrees": 45,
+      "backward": true,
+      "profile": {
+        "firstFrame": 0,
+        "lastFrame": 22,
+        "animationGroup": "requiemjogbackright"
+      }
+    },
+    {
+      "key": "backLeft",
+      "source": "backward_diagonal",
+      "mirror": true,
+      "engineYawDegrees": -45,
+      "backward": true,
+      "profile": {
+        "firstFrame": 0,
+        "lastFrame": 22,
+        "animationGroup": "requiemjogbackleft"
+      }
+    }
+  ]
+}

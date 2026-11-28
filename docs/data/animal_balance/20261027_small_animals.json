@@ -1,0 +1,474 @@
+{
+  "status": "IMPLEMENTED; focused models, native record preservation and KF parsing TESTED; actual gameplay UNTESTED",
+  "scope": {
+    "exactAIRecords": 13,
+    "nativeFields": [
+      "AIDT.Fight",
+      "AIDT.Flee"
+    ]
+  },
+  "addons": {
+    "Requiem.omwaddon": {
+      "beforeSha256": "e8952f870e52a095fefbf0cf2a9868a68e44537fdc628b266ba87b77f999b3dc",
+      "expectedSha256": "ba4e2c4f6e9590126575970bfe57a81fe1b287de702e3cb2f97be63c97184c14",
+      "changedRecords": 13,
+      "details": [
+        {
+          "recordId": "kwama forager",
+          "beforeFight": 85,
+          "beforeFlee": 20,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "kwama forager blighted",
+          "beforeFight": 85,
+          "beforeFlee": 20,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "kwama forager_tb",
+          "beforeFight": 85,
+          "beforeFlee": 20,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_blighted",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_cave_fgrh",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_cave_fgt",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_cave_hhte1",
+          "beforeFight": 0,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_cave_hhte2",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_diseased",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_plague",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_plague_hall1",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_plague_hall1a",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        }
+      ],
+      "otherBytesUnchanged": true,
+      "afterSha256": "ba4e2c4f6e9590126575970bfe57a81fe1b287de702e3cb2f97be63c97184c14"
+    },
+    "Requiem_RU.omwaddon": {
+      "beforeSha256": "c5c2c2c3c908d37aa6df11aa1b9e16735e9651547131cc6aa8c7bd25d8ff3502",
+      "expectedSha256": "c559526011386dc162b696de9ed4ba0b1b2fef3e999c79eac352bb969f15c563",
+      "changedRecords": 13,
+      "details": [
+        {
+          "recordId": "kwama forager",
+          "beforeFight": 85,
+          "beforeFlee": 20,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "kwama forager blighted",
+          "beforeFight": 85,
+          "beforeFlee": 20,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "kwama forager_tb",
+          "beforeFight": 85,
+          "beforeFlee": 20,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_blighted",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_cave_fgrh",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_cave_fgt",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_cave_hhte1",
+          "beforeFight": 0,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_cave_hhte2",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_diseased",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_plague",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_plague_hall1",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_plague_hall1a",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        }
+      ],
+      "otherBytesUnchanged": true,
+      "afterSha256": "c559526011386dc162b696de9ed4ba0b1b2fef3e999c79eac352bb969f15c563"
+    },
+    "Requiem_EN.omwaddon": {
+      "beforeSha256": "65c58de53a9759f1b041024f5e1d0d0b7e683d7efdc049e3affef10f644ca83b",
+      "expectedSha256": "1ea593904a4ea93cf7410fb488bbd74b3b068171a3999be4ef3adb808bfeaebd",
+      "changedRecords": 13,
+      "details": [
+        {
+          "recordId": "kwama forager",
+          "beforeFight": 85,
+          "beforeFlee": 20,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "kwama forager blighted",
+          "beforeFight": 85,
+          "beforeFlee": 20,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "kwama forager_tb",
+          "beforeFight": 85,
+          "beforeFlee": 20,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_blighted",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_cave_fgrh",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_cave_fgt",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_cave_hhte1",
+          "beforeFight": 0,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 100
+        },
+        {
+          "recordId": "rat_cave_hhte2",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_diseased",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_plague",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_plague_hall1",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        },
+        {
+          "recordId": "rat_plague_hall1a",
+          "beforeFight": 85,
+          "beforeFlee": 30,
+          "afterFight": 0,
+          "afterFlee": 0
+        }
+      ],
+      "otherBytesUnchanged": true,
+      "afterSha256": "1ea593904a4ea93cf7410fb488bbd74b3b068171a3999be4ef3adb808bfeaebd"
+    }
+  },
+  "readOnlySourcesUnchanged": {
+    "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+    "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Tribunal.esm": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630",
+    "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Bloodmoon.esm": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997",
+    "/Users/aleksey/Games/mods/Tamriel Data (SD) 44537 26.08 2026-08-23T18-34Z 9AnoA0Zl/00 Data Files/Tamriel_Data.esm": "e94ca3a5c62e0228ac3782e813cae58c4e10da2e9e8b7611e0a8f5ff9a98d06f",
+    "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm": "b7e87201c2683415cafc3a23462acd32dd6c9b276b91da2813a6f17ef0412e5f",
+    "/Users/aleksey/Downloads/ui/UiModes.omwscripts.esp": "4f29d185367afb6645ce1fd0bfcb5072d6fcfc639bbacd8fe7fc25254fbb695a",
+    "/Users/aleksey/Code/Requiem/Requiem/generated/Reqtificator/Requiem_Reqtificator.omwaddon": "fd291f9a3992d5fb7d439f373f466e589daee35e1e72c0318b08cedaf3997694"
+  },
+  "locomotion": {
+    "xkwama forager.kf": {
+      "root": "Root Bone",
+      "sha256": "ba193c9b20f0713400ef45aafe1b046d480065ab91a8c45f909abb07e843e834",
+      "walkforward": {
+        "loopStart": 0.13333334028720856,
+        "loopStop": 1.600000023841858,
+        "xyStart": [
+          4.555975596787221e-09,
+          -0.10422857850790024
+        ],
+        "xyStop": [
+          -9.353929044664255e-07,
+          21.399295806884766
+        ],
+        "velocity": 14.661493730311115
+      },
+      "runforward": {
+        "loopStart": 1.8000000715255737,
+        "loopStop": 2.866666793823242,
+        "xyStart": [
+          4.5559760408764305e-09,
+          -0.10422858595848083
+        ],
+        "xyStop": [
+          -6.640606443397701e-06,
+          151.91937255859375
+        ],
+        "velocity": 142.52211863991013
+      },
+      "ratio": 9.720845724283908
+    },
+    "xrust rat.kf": {
+      "root": "Bip01",
+      "sha256": "9c324a2dd5001087096b83da85a767c344f96e1fc4dffa5fb1b611ab7918e4d1",
+      "walkforward": {
+        "loopStart": 23.399999618530273,
+        "loopStop": 24.866666793823242,
+        "xyStart": [
+          0.4424816370010376,
+          25.254535675048828
+        ],
+        "xyStop": [
+          0.4424816370010376,
+          67.43621063232422
+        ],
+        "velocity": 28.760222951638326
+      },
+      "runforward": {
+        "loopStart": 25.933334350585938,
+        "loopStop": 26.733333587646484,
+        "xyStart": [
+          0.4424816370010376,
+          55.79349899291992
+        ],
+        "xyStop": [
+          0.4424816370010376,
+          230.66580200195312
+        ],
+        "velocity": 218.59058722552035
+      },
+      "ratio": 7.600448285574515
+    }
+  },
+  "builderCheck": "PASS",
+  "pythonTests": "21 PASS",
+  "date": "2026-10-27",
+  "animationRootMotion": {
+    "xkwama forager.kf": {
+      "root": "Root Bone",
+      "sha256": "ba193c9b20f0713400ef45aafe1b046d480065ab91a8c45f909abb07e843e834",
+      "walkforward": {
+        "loopStart": 0.13333334028720856,
+        "loopStop": 1.600000023841858,
+        "xyStart": [
+          4.555975596787221e-09,
+          -0.10422857850790024
+        ],
+        "xyStop": [
+          -9.353929044664255e-07,
+          21.399295806884766
+        ],
+        "velocity": 14.661493730311115
+      },
+      "runforward": {
+        "loopStart": 1.8000000715255737,
+        "loopStop": 2.866666793823242,
+        "xyStart": [
+          4.5559760408764305e-09,
+          -0.10422858595848083
+        ],
+        "xyStop": [
+          -6.640606443397701e-06,
+          151.91937255859375
+        ],
+        "velocity": 142.52211863991013
+      },
+      "ratio": 9.720845724283908
+    },
+    "xrust rat.kf": {
+      "root": "Bip01",
+      "sha256": "9c324a2dd5001087096b83da85a767c344f96e1fc4dffa5fb1b611ab7918e4d1",
+      "walkforward": {
+        "loopStart": 23.399999618530273,
+        "loopStop": 24.866666793823242,
+        "xyStart": [
+          0.4424816370010376,
+          25.254535675048828
+        ],
+        "xyStop": [
+          0.4424816370010376,
+          67.43621063232422
+        ],
+        "velocity": 28.760222951638326
+      },
+      "runforward": {
+        "loopStart": 25.933334350585938,
+        "loopStop": 26.733333587646484,
+        "xyStart": [
+          0.4424816370010376,
+          55.79349899291992
+        ],
+        "xyStop": [
+          0.4424816370010376,
+          230.66580200195312
+        ],
+        "velocity": 218.59058722552035
+      },
+      "ratio": 7.600448285574515
+    }
+  },
+  "motionMethod": "OpenMW 0.51 Animation::calcAnimVelocity last loop start/stop XY displacement, Run/Walk ratio; CharacterController root motion and default reference scale 1.",
+  "runtimeValidation": {
+    "luaSyntaxChecks": 8,
+    "finalFocusedModels": 10,
+    "registeredPaths": 202,
+    "nativeBuilderPythonTests": 21,
+    "additionalPassedConsumers": [
+      "test_predator_attacks",
+      "test_predator_tactics",
+      "test_predator_evasion",
+      "test_property_watch"
+    ],
+    "newActualOwnerModels": [
+      "test_small_animal_behavior",
+      "test_small_animal_observer",
+      "test_small_animal_movement_tempo"
+    ],
+    "finalLifecycleFollowUp": "2 changed-file syntax / 2 actual helper-observer models PASS, including queued same-frame native Combat admission and independent package removal/reacquisition.",
+    "nativeAddonCheck": "PASS: approved creature profiles and two unchanged cadence GMSTs verified in all three addons",
+    "actualNativeGameplay": "UNTESTED",
+    "broaderUnrelatedFixture": "test_pure_bonus_reads.lua:37 expects exactly29 full-reader result fields; fails before affected movement/animation code; not modified."
+  }
+}

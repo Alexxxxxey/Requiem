@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-27",
+  "runtime": "Installed OpenMW 0.51.0 (2026-06-05), current configured mod list, fresh disposable games",
+  "scope": "Read native Scrib-to-Player contacts and current poison source lifecycle; no balance/gameplay correction.",
+  "original_report": {
+    "status": "NOT REPRODUCED",
+    "notes": "User confirms God Mode off; original log lacks payload diagnostics. Do not attribute original report to God Mode or claim fixed."
+  },
+  "native_results": {
+    "direct_receiver": "TESTED: queued=true, Poison Resistance=0, God Mode=false; native marker and zero-Poison witness both last2s, owned Paralyze1 then0.",
+    "synthetic_native_combat": "TESTED: I.Combat.onHit with actual Scrib attacker reaches actual difficulty tail and same2s source.",
+    "actual_scrib_bites": "TESTED: actual native AI bites add Paralyze1; same-source zero-Poison witness lives2s; later contacts reject as paralysis-protected until10s protection ends.",
+    "visual_fall": "NOT IMPLEMENTED: existing native additive Paralyze freezes standing; no Requiem knockdown/knockout lease requested or added.",
+    "movement_attempt": "INCONCLUSIVE: scripted lateral input recorded0 distance both during paralysis and free comparison. Do not label physical locomotion test PASS."
+  },
+  "fixtures": "Temporary local/global harness only moved own new-game player near existing Scrib, started native combat, provided test health, inspected sources and attempted comparison input; both scripts and registrations removed after capture. No user save loaded/written.",
+  "direct_excerpt": [
+    "[22:13:05.046 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe] record\trequiem_poison_paralysis\t2\t1\t1",
+    "[22:13:05.046 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe] record\tpoison\t2\t0\t0",
+    "[22:13:05.046 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe]\tbefore\tPR\t0\tparalyze\t0\tgod\tfalse",
+    "[22:13:05.047 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe] apply\ttrue\tqueued",
+    "[22:13:05.294 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe]\tafter\tPR\t0\tparalyze\t1\tgod\tfalse",
+    "[22:13:05.294 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe] source\treq_animal_poison_scrib\tGenerated:0x1d",
+    "[22:13:05.294 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe] effect\trequiem_poison_paralysis\t2\t1.7528896331787\tnil",
+    "[22:13:05.294 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe] effect\tpoison\t2\t1.7528896331787\t0",
+    "[22:13:07.590 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe]\texpired\tPR\t0\tparalyze\t0\tgod\tfalse"
+  ],
+  "native_bites_excerpt": [
+    "[22:17:49.228 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe]\tbefore\tPR\t0\tparalyze\t0\tgod\tfalse",
+    "[22:17:50.494 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] difficulty-tail\ttrue\tmelee\t10\tnil",
+    "[22:17:50.495 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] tail-result\ttrue\tnil\tnil\tnil\tnil\t10095",
+    "[22:17:50.866 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe]\tnatural:3\tPR\t0\tparalyze\t1\tgod\tfalse",
+    "[22:17:51.936 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] difficulty-tail\ttrue\tmelee\t10\tnil",
+    "[22:17:51.936 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] tail-result\tfalse\tnil\tnil\tnil\tnil\t10085",
+    "[22:17:52.859 I] L@0x1[scripts/requiem/scrib_native_probe.lua]:\t[ScribProbe]\tnatural:5\tPR\t0\tparalyze\t0\tgod\tfalse",
+    "[22:17:53.478 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] difficulty-tail\ttrue\tmelee\t10\tnil",
+    "[22:17:53.478 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] tail-result\tfalse\tnil\tnil\tnil\tnil\t10075",
+    "[22:17:54.854 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] difficulty-tail\ttrue\tmelee\t10\tnil",
+    "[22:17:54.854 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] tail-result\tfalse\tnil\tnil\tnil\tnil\t10065",
+    "[22:17:56.010 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] difficulty-tail\ttrue\tmelee\t10\tnil",
+    "[22:17:56.010 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] tail-result\tfalse\tnil\tnil\tnil\tnil\t10055",
+    "[22:17:57.276 I] L@0x1[scripts/requiem/combat.lua]:\t[ScribProbe] difficulty-tail\ttrue\tmelee\t10\tnil"
+  ],
+  "diagnostic_excerpt": [
+    "[22:22:21.015 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=true reason=queued | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=0.00 owned=0 episode=nil",
+    "[22:22:21.040 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=episode-started ok=true reason=source-admitted | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=Generated:0x1f | poisonRes=0.00 protection=0.00 owned=0 episode=Generated:0x1f | effects=requiem_poison_paralysis[0 left=1.9700126647949 duration=2 magnitude=nil],poison[1 left=1.9700126647949 duration=2 magnitude=0]",
+    "[22:22:21.040 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=paralysis-enabled ok=true reason=resistance-below-threshold | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=Generated:0x1f | poisonRes=0.00 protection=0.00 owned=1 episode=Generated:0x1f",
+    "[22:22:22.622 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=0.00 owned=1 episode=Generated:0x1f",
+    "[22:22:23.024 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=episode-ended ok=false reason=source-ended | target=openmw.self[object@0x1 (NPC, \"player\")] source=nil proc=nil active=Generated:0x1f | poisonRes=0.00 protection=10.00 owned=1 episode=Generated:0x1f",
+    "[22:22:23.024 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=paralysis-disabled ok=false reason=source-ended | target=openmw.self[object@0x1 (NPC, \"player\")] source=nil proc=nil active=Generated:0x1f | poisonRes=0.00 protection=10.00 owned=0 episode=nil",
+    "[22:22:24.473 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=8.56 owned=0 episode=nil",
+    "[22:22:26.055 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=7.05 owned=0 episode=nil",
+    "[22:22:27.732 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=5.31 owned=0 episode=nil",
+    "[22:22:29.340 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=3.71 owned=0 episode=nil",
+    "[22:22:30.801 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=2.28 owned=0 episode=nil",
+    "[22:22:32.099 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=0.94 owned=0 episode=nil",
+    "[22:22:33.562 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=true reason=queued | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=0.00 owned=0 episode=nil",
+    "[22:22:33.589 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=episode-started ok=true reason=source-admitted | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=Generated:0x20 | poisonRes=0.00 protection=0.00 owned=0 episode=Generated:0x20 | effects=requiem_poison_paralysis[0 left=1.9722279310226 duration=2 magnitude=nil],poison[1 left=1.9722279310226 duration=2 magnitude=0]",
+    "[22:22:33.589 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=paralysis-enabled ok=true reason=resistance-below-threshold | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=Generated:0x20 | poisonRes=0.00 protection=0.00 owned=1 episode=Generated:0x20",
+    "[22:22:34.796 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=0.00 owned=1 episode=Generated:0x20",
+    "[22:22:35.560 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=episode-ended ok=false reason=source-ended | target=openmw.self[object@0x1 (NPC, \"player\")] source=nil proc=nil active=Generated:0x20 | poisonRes=0.00 protection=10.00 owned=1 episode=Generated:0x20",
+    "[22:22:35.560 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=paralysis-disabled ok=false reason=source-ended | target=openmw.self[object@0x1 (NPC, \"player\")] source=nil proc=nil active=Generated:0x20 | poisonRes=0.00 protection=10.00 owned=0 episode=nil",
+    "[22:22:36.540 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=9.04 owned=0 episode=nil",
+    "[22:22:38.105 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=7.48 owned=0 episode=nil",
+    "[22:22:39.900 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=5.72 owned=0 episode=nil",
+    "[22:22:41.222 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=4.35 owned=0 episode=nil",
+    "[22:22:42.671 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=2.97 owned=0 episode=nil",
+    "[22:22:43.986 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=1.59 owned=0 episode=nil",
+    "[22:22:45.852 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=true reason=queued | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=0.00 owned=0 episode=nil",
+    "[22:22:45.868 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=episode-started ok=true reason=source-admitted | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=Generated:0x21 | poisonRes=0.00 protection=0.00 owned=0 episode=Generated:0x21 | effects=requiem_poison_paralysis[0 left=1.9832504987717 duration=2 magnitude=nil],poison[1 left=1.9832504987717 duration=2 magnitude=0]",
+    "[22:22:45.869 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=paralysis-enabled ok=true reason=resistance-below-threshold | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=Generated:0x21 | poisonRes=0.00 protection=0.00 owned=1 episode=Generated:0x21",
+    "[22:22:47.239 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=apply ok=false reason=paralysis-protected | target=openmw.self[object@0x1 (NPC, \"player\")] source=object@0x45 (Creature, \"scrib\") proc=req_animal_poison_scrib active=nil | poisonRes=0.00 protection=0.00 owned=1 episode=Generated:0x21",
+    "[22:22:47.862 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=episode-ended ok=false reason=source-ended | target=openmw.self[object@0x1 (NPC, \"player\")] source=nil proc=nil active=Generated:0x21 | poisonRes=0.00 protection=10.00 owned=1 episode=Generated:0x21",
+    "[22:22:47.862 I] L@0x1[scripts/requiem/alchemy_poison_actor.lua]:\t[Requiem:AnimalPoison] event=paralysis-disabled ok=false reason=source-ended | target=openmw.self[object@0x1 (NPC, \"player\")] source=nil proc=nil active=Generated:0x21 | poisonRes=0.00 protection=10.00 owned=0 episode=nil"
+  ],
+  "validation": {
+    "syntax": "PASS",
+    "models": "8 focused Lua models PASS; old unrelated identity/starter fixture failures remain documented separately.",
+    "native_diagnostics": "TESTED: enable/end/protection/rejection receipts in actual Player context; no poison-receiver runtime error."
+  },
+  "unchanged": [
+    "balance",
+    "native addons",
+    "third-party resources",
+    "save schema",
+    "Reqtificator patch"
+  ]
+}

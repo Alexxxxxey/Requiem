@@ -29,26 +29,26 @@ local function clamp(value, minValue, maxValue)
     return math.max(minValue, math.min(maxValue, value))
 end
 
-local function getSanctuaryMagnitude(actor)
+local function getEffectMagnitude(actor, effectId)
     if not actor or not Actor.objectIsInstance(actor) then
         return 0.0
     end
 
-    local okEffects, effects = pcall(Actor.activeEffects, actor)
-    if not okEffects or not effects then
-        return 0.0
-    end
+    local ok, value = pcall(function()
+        local effects = Actor.activeEffects(actor)
+        local effect = effects and effects:getEffect(effectId)
+        return effect and tonumber(effect.magnitude)
+    end)
+    if not ok or not value or value ~= value or value == math.huge or value == -math.huge then return 0.0 end
+    return math.max(0.0, value)
+end
 
-    local okEffect, effect = pcall(
-        effects.getEffect,
-        effects,
-        core.magic.EFFECT_TYPE.Sanctuary
-    )
-    if not okEffect or not effect then
-        return 0.0
-    end
-
-    return math.max(0.0, tonumber(effect.magnitude) or 0.0)
+local function isLiveAttacker(actor)
+    local ok, valid = pcall(function()
+        return actor and actor:isValid() and Actor.objectIsInstance(actor)
+            and not Actor.isDead(actor)
+    end)
+    return ok and valid == true
 end
 
 local function sourceAppliesToAttack(source, attack)
@@ -126,13 +126,51 @@ local function collectSources(actor, attack)
         end
     end
 
+    -- Blur contributes to the same single passive Avoidance roll on every
+    -- actor. Its pure custom effect never re-enters the native hit formula.
+    local blurCfg = cfg.blur or {}
+    if blurCfg.enabled == true and type(blurCfg.effectId) == 'string' then
+        local source = {
+            id = 'requiem.magic.blur', label = 'Blur',
+            chance = getEffectMagnitude(actor, blurCfg.effectId)
+                * math.max(0.0, tonumber(blurCfg.chancePerMagnitude) or 0.0),
+            stackGroup = blurCfg.stackGroup or 'illusion-blur',
+            stackMode = blurCfg.stackMode or 'max',
+            melee = true, ranged = true,
+        }
+        if sourceAppliesToAttack(source, attack) then
+            local normalized = normalizeSource(source, 'requiem.magic.blur')
+            if normalized then result[#result + 1] = normalized end
+        end
+    end
+
+    -- Blindness belongs to the attacker: its weapon contact grants the victim
+    -- another source in this same roll. A metadata query without an attack
+    -- must never display the victim's own blindness as defensive Avoidance.
+    local blindCfg = cfg.blind or {}
+    if blindCfg.enabled == true and type(blindCfg.effectId) == 'string'
+        and attack and isLiveAttacker(attack.attacker) then
+        local source = {
+            id = 'requiem.magic.blind', label = 'Blind',
+            stackGroup = blindCfg.stackGroup or 'illusion-blind',
+            stackMode = blindCfg.stackMode or 'max',
+            melee = true, ranged = true,
+        }
+        if sourceAppliesToAttack(source, attack) then
+            source.chance = getEffectMagnitude(attack.attacker, blindCfg.effectId)
+                * math.max(0.0, tonumber(blindCfg.chancePerMagnitude) or 0.0)
+            local normalized = normalizeSource(source, 'requiem.magic.blind')
+            if normalized then result[#result + 1] = normalized end
+        end
+    end
+
     -- Future Sanctuary/"Светоч" bridge. Deliberately disabled in v0.63g.
     local sanctuaryCfg = cfg.sanctuary or {}
     if sanctuaryCfg.enabled == true then
         local source = {
             id = 'requiem.magic.sanctuary',
             label = 'Sanctuary',
-            chance = getSanctuaryMagnitude(actor)
+            chance = getEffectMagnitude(actor, core.magic.EFFECT_TYPE.Sanctuary)
                 * math.max(0.0, tonumber(sanctuaryCfg.chancePerMagnitude) or 0.01),
             stackGroup = sanctuaryCfg.stackGroup or 'sanctuary',
             stackMode = sanctuaryCfg.stackMode or 'additive',

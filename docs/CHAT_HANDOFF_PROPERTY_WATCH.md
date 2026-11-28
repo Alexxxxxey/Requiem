@@ -1,0 +1,13 @@
+# CHAT HANDOFF — Live lost-visitor corrections, 2026-10-06
+
+- Commit: base3c597cd; uncommitted actual local working tree, unrelated changes preserved.
+- Goal: fix approach despite visibility and enable the user's Pelagiad shop test.
+- Design: movement checking requires prior recognition +continuous obstruction/invisibility; clear-LoS head/FOV turning does not count. Shared confirmed scoped witnesses suppress new lost/heard checks and another seeing witness ends an active check. Own confirmed sight immediately ends approach. No visual/hostile detection or access/crime changes.
+- Implementation: existing observer pulse factors feed checkNeeded and transient global RequiemPropertyWatchSight TTL cache; no hidden live coordinates. onclear/inactive/expiry/scope/load clears witness state. PRIVATE guard hearing under invisibility/occlusion remains; open-view hearing only turns. Reviewed Pelagiad merchant added from matching content/live ownership and services.
+- Files: property_watch_npc/global/rules, balance_config; property_catalog_data; manual_reviews +generated catalog JSON/CSV; Lua watch/catalog and Python exporter tests; relevant DESIGN/issues/changelog/test guide. Player relay, observer/HUD, native run/door helpers, movement, raw facts, omwscripts and startup fixtures unchanged.
+- Config: visibleSettleSeconds2→0; existing.75s loss delay remains. Developer nonzero grace retains earlier short accompaniment for controlled tests.13 reviewed shops,64 total reviews; unreviewed cells remain excluded.
+- Save: witness and idle memory transient, global onload resets sight registry; existing home/package/run restoration retained. No old-save migration.
+- Tests: stage expanded actual watcher model and6 Python exporter tests PASS; Actual installed7 changed Lua syntax checks,4 focused Lua models and6 Python exporter tests PASS;18 reviewed files and11 protected baseline files verified; registrations/raw facts unchanged. New coverage: other-witness suppression/release/expiry/clear, clear-LoS FOV loss, distant reacquisition before approach, open-view sound guard, live Pelagiad merchant and non-owner guard. Existing frozen-point, invisibility, search/sweep/doors/run/32 control ownership recovery models retained. Game UNTESTED.
+- Known issues: review coverage still limited; native geometry/control signatures and unknown third-party manual controllers need game checks. New scope does not auto-promote other shops.
+- Open questions: none blocking.
+- Next: restart OpenMW, stand visible among Arobar guards, hide from all and reappear at range; test corner in Pelagiad merchant shop, silent invisibility/PRIVATE guard sound, doors/current save-load; send openmw.log. No ZIP requested.

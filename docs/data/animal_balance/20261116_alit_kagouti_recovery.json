@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-16",
+  "status": "TESTED scoped native OpenMW smoke; visual acceptance UNTESTED",
+  "probe": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-alit-kagouti-_frl2_dw",
+  "completed": true,
+  "species": {
+    "alit": {
+      "starts": 9,
+      "hits": 9,
+      "minimumStartIntervalSeconds": 2.795,
+      "recoveryCounts": {
+        "circle:power=true": 3,
+        "circle:power=false": 6
+      },
+      "ownedSamples": 38,
+      "ownedMovingSamples": 16,
+      "sideControlValues": [
+        0.0
+      ],
+      "resolvedDamage": {
+        "runningPower:97.5": 1,
+        "power:97.5": 2,
+        "normal:65": 6
+      }
+    },
+    "kagouti": {
+      "starts": 12,
+      "hits": 11,
+      "minimumStartIntervalSeconds": 2.542,
+      "recoveryCounts": {
+        "brace:power=true": 4
+      },
+      "ownedSamples": 12,
+      "ownedMovingSamples": 0,
+      "sideControlValues": [
+        0.0
+      ],
+      "resolvedDamage": {
+        "normal:90": 7,
+        "power:135": 4
+      }
+    }
+  },
+  "limitations": [
+    "Ordinary variants only; no native save/load, narrow interiors, animation replacers or crowds.",
+    "Movement and attack logs establish actual controls/displacement, not visual smoothness.",
+    "Inherited content mesh-path and external Lua Physics initialization errors reproduced; neither changed."
+  ],
+  "kagoutiNote": "12th start was still in windup when the finite probe ended; 11 completed swings each delivered one contact. Four power hits retained 15% final penetration; normal hits retained 0%.",
+  "evidence": [
+    "TACTIC_PHASE alit 1.0079604201019",
+    "[Requiem:CreatureContact] alit RECOVERY_BEGIN | mode=circle | power=true",
+    "[Requiem:CreatureContact] alit RECOVERY_END | reason=finished-or-interrupted",
+    "[Requiem:CreatureContact] alit RECOVERY_BEGIN | mode=circle | power=true",
+    "[Requiem:CreatureContact] alit RECOVERY_END | reason=lost-sight",
+    "[Requiem:CreatureContact] alit RECOVERY_BEGIN | mode=circle | power=false",
+    "[Requiem:CreatureContact] alit RECOVERY_END | reason=arrived",
+    "[Requiem:CreatureContact] alit RECOVERY_BEGIN | mode=circle | power=false",
+    "[Requiem:CreatureContact] alit RECOVERY_END | reason=arrived",
+    "[Requiem:CreatureContact] alit RECOVERY_BEGIN | mode=circle | power=false",
+    "[Requiem:CreatureContact] alit RECOVERY_END | reason=finished-or-interrupted",
+    "TACTIC_PHASE alit-retreat 16.0022169929",
+    "[Requiem:CreatureContact] alit RECOVERY_BEGIN | mode=circle | power=false",
+    "[Requiem:CreatureContact] alit RECOVERY_END | reason=finished-or-interrupted",
+    "[Requiem:CreatureContact] alit RECOVERY_BEGIN | mode=circle | power=false",
+    "[Requiem:CreatureContact] alit RECOVERY_END | reason=arrived",
+    "[Requiem:CreatureContact] alit RECOVERY_BEGIN | mode=circle | power=false",
+    "[Requiem:CreatureContact] alit RECOVERY_END | reason=finished-or-interrupted",
+    "[Requiem:CreatureContact] alit RECOVERY_BEGIN | mode=circle | power=true",
+    "TACTIC_PHASE kagouti 28.015355052426",
+    "[Requiem:CreatureContact] alit RECOVERY_END | reason=inactive",
+    "[Requiem:CreatureContact] kagouti RECOVERY_BEGIN | mode=brace | power=true",
+    "[Requiem:CreatureContact] kagouti RECOVERY_END | reason=finished-or-interrupted",
+    "[Requiem:CreatureContact] kagouti RECOVERY_BEGIN | mode=brace | power=true",
+    "[Requiem:CreatureContact] kagouti RECOVERY_END | reason=finished-or-interrupted",
+    "TACTIC_PHASE kagouti-retreat 48.007060663775",
+    "[Requiem:CreatureContact] kagouti RECOVERY_BEGIN | mode=brace | power=true",
+    "[Requiem:CreatureContact] kagouti RECOVERY_END | reason=finished-or-interrupted",
+    "[Requiem:CreatureContact] kagouti RECOVERY_BEGIN | mode=brace | power=true",
+    "[Requiem:CreatureContact] kagouti RECOVERY_END | reason=finished-or-interrupted",
+    "TACTIC_COMPLETE"
+  ]
+}

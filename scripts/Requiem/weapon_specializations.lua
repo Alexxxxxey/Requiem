@@ -2,7 +2,7 @@
 -- Canonical melee weapon specialization profiles.
 --
 -- Weapon.TYPE decides handedness/family.  Requiem adds a stable specialization
--- id and exactly one armor-penetrating attack direction per melee family.
+-- id and one armor-penetrating direction, with explicit record exceptions.
 -- Perks/effects grant AP; the weapon profile only decides whether that AP is
 -- allowed to apply to the current Chop/Slash/Thrust attack.
 
@@ -49,6 +49,42 @@ end
 
 function M.forWeaponType(weaponType)
     return byWeaponType[weaponType]
+end
+
+local recordDirections, overrideTypes
+local function loadRecordDirections()
+    if recordDirections then return end
+    recordDirections, overrideTypes = {}, {}
+    local config = require('scripts.Requiem.balance_config').enchantingMvp.reviewedUniqueMelee
+    for _, profile in ipairs(config.profiles) do
+        local direction = profile.penetratingAttack
+        if direction then
+            assert(direction == 'chop' or direction == 'slash' or direction == 'thrust',
+                'Invalid unique weapon penetrating direction')
+            recordDirections[string.lower(profile.recordId)] = {
+                weaponType = profile.sourceWeaponType, direction = direction,
+            }
+            overrideTypes[profile.sourceWeaponType] = true
+        end
+    end
+end
+
+function M.penetratingAttack(record, item)
+    local family = record and byWeaponType[record.type]
+    if not family then return nil end
+    loadRecordDirections()
+    if not overrideTypes[record.type] then return family.penetratingAttack end
+    local id = string.lower(tostring(record.id or ''))
+    local override = recordDirections[id]
+    if not override and id:match('^generated:') then
+        -- Only registered poison/temper origins inherit physical identity.
+        -- Names, shared ENCH and museum suffixes do not enroll other weapons.
+        local original = require('scripts.Requiem.smithing_upgrade_cache')
+            .originalRecordId(item or record)
+        override = original and recordDirections[string.lower(original)]
+    end
+    if override and override.weaponType == record.type then return override.direction end
+    return family.penetratingAttack
 end
 
 function M.byId(id)

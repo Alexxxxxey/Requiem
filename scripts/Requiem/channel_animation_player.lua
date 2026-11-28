@@ -1,6 +1,8 @@
 ---@omw-context player
 -- Morrowind Requiem v0.96z81hg CHANNEL / RIGHT-HAND BOUND WEAPON PROFILE
--- Uses OSSC animation groups with Jim's Channeled Magic-style held-pose logic:
+-- Own prepared gestures share cast_animation.lua with NPCs: one selected arm,
+-- or both for empowerment; one start, READY freeze, same-state resume.
+-- Channels retain Jim's Channeled Magic-style held-pose logic:
 -- Channel spells preserve the old held-pose behavior. Profiled release spells
 -- may additionally provide a target preparation duration: the early hand/fist
 -- motion is time-stretched, the final hand-raise stays at normal speed, and the
@@ -114,6 +116,10 @@ local function log(msg)
     if cfg.debugLogging == true then if requiemDebugEnabled() then print(TAG .. ' ' .. msg) end end
 end
 
+local flight=require('scripts.Requiem.flight_animated_compat').new(log)
+local castAnimation=require('scripts.Requiem.cast_animation')
+local preparedTimeline=castAnimation.new(function(msg) log('[Requiem:CastingAnimation] '..msg) end)
+
 local function upperBodyPriorities()
     return {
         [animation.BONE_GROUP.RightArm] = animation.PRIORITY.Block,
@@ -133,8 +139,10 @@ local function blendedOptions(startKey, stopKey, speed, startPoint, autoDisable)
         autoDisable = autoDisable == true,
         loops = 0,
         forceLoop = false,
-        blendMask = animation.BLEND_MASK.UpperBody,
-        priority = upperBodyPriorities(),
+        blendMask = state.route and state.route.leftArmOnly and animation.BLEND_MASK.LeftArm
+            or state.route and state.route.rightArmOnly and animation.BLEND_MASK.RightArm or animation.BLEND_MASK.UpperBody,
+        priority = state.route and state.route.leftArmOnly and {[animation.BONE_GROUP.LeftArm]=animation.PRIORITY.Block}
+            or state.route and state.route.rightArmOnly and {[animation.BONE_GROUP.RightArm]=animation.PRIORITY.Block} or upperBodyPriorities(),
     }
 end
 
@@ -144,30 +152,25 @@ local function hasGroup(group)
 end
 
 local function resolveProfile(profileKey)
-    local profiles = cfg.profiles or {}
-    local p = profiles[profileKey] or profiles.default or {}
-    local group = tostring(p.group or cfg.defaultGroup or 'quickbuff')
-    local keys = {
-        start = tostring(p.startKey or 'start'),
-        release = tostring(p.releaseKey or 'release'),
-        stop = tostring(p.stopKey or 'stop'),
-    }
-
-    if hasGroup(group) then return group, keys, false end
-
-    if cfg.fallbackToSpellcast ~= false and hasGroup('spellcast') then
-        return 'spellcast', {
-            start = 'self start',
-            release = 'self release',
-            stop = 'self stop',
-        }, true
+    local route=castAnimation.resolve({animationProfile=profileKey,type='channel'},'channel')
+    state.route=route
+    if hasGroup(route.group) then
+        return route.group,{start=route.startKey,release=route.readyKey,stop=route.stopKey},false
     end
-
-    return nil, nil, false
+    return nil,nil,false
 end
 
-local function cancelCurrent()
+local function releaseSupportingArm()
+    if state.supportingArm then state.supportingArm.cancel();state.supportingArm=nil end
+end
+local function releaseFingerHold()
+    if state.fingers then state.fingers.cancel();state.fingers=nil end
+end
+
+local function cancelCurrent(keepSupportingArm)
+    releaseFingerHold()
     if state.group then pcall(animation.cancel, self, state.group) end
+    if not keepSupportingArm then releaseSupportingArm() end
     state.phase = 'none'
     state.elapsed = 0
     state.watchdog = 0
@@ -226,8 +229,12 @@ local function playWindup(targetSeconds)
         -- A cast shorter than the normal-speed final hand raise cannot preserve
         -- that final phase at x1.0. Keep short casts stable by uniformly fitting
         -- the whole windup; the two-phase slow-fist model is for long casts.
-        if state.targetWindupSeconds <= finalSeconds + 0.05 then
-            local uniform = clamp(natural / state.targetWindupSeconds, 0.05, math.max(0.05, number(timing.maxInitialSpeed, 3.0)))
+        -- Channel clips must reach their complete working pose at activation.
+        -- The old slow-fist split could hit its speed cap and freeze a short
+        -- Ward partway through opening the palm.
+        if (state.route and state.route.mode=='channel') or state.targetWindupSeconds <= finalSeconds + 0.05 then
+            local uniform = state.route and state.route.mode=='channel' and natural/state.targetWindupSeconds
+                or clamp(natural / state.targetWindupSeconds, 0.05, math.max(0.05, number(timing.maxInitialSpeed, 3.0)))
             state.splitDone = true
             state.firstPhaseTargetSeconds = 0.0
             state.firstPhaseSpeed = uniform
@@ -281,17 +288,18 @@ local function playWindup(targetSeconds)
     return true
 end
 
-local function holdPose(isReassertion, requestedPoint)
+local function holdPose(isReassertion)
+    releaseFingerHold()
     if not state.group or not state.keys then return false end
     local controller = I.AnimationController
     if not controller or type(controller.playBlendedAnimation) ~= 'function' then return false end
 
     pcall(animation.cancel, self, state.group)
-    local holdPoint = clamp(requestedPoint ~= nil and requestedPoint or cfg.holdStartPoint, 0.0, 0.999)
+    local holdPoint = 0
     local ok, err = pcall(function()
         controller.playBlendedAnimation(state.group, blendedOptions(
-            state.keys.start,
             state.keys.release,
+            state.keys.stop,
             0.0,
             holdPoint,
             false
@@ -305,6 +313,7 @@ local function holdPose(isReassertion, requestedPoint)
     pcall(animation.setSpeed, self, state.group, 0.0)
     state.phase = 'hold'
     state.watchdog = 0
+    state.fingers=castAnimation.holdFingers(state.route)
     if isReassertion then
         state.reassertions = state.reassertions + 1
         log('HOLD REASSERT | group=' .. tostring(state.group) .. ' | count=' .. tostring(state.reassertions))
@@ -358,6 +367,8 @@ local function freezeTimedWindupAtReady()
     if ok then
         state.phase = 'hold'
         state.watchdog = 0
+        releaseFingerHold()
+        state.fingers=castAnimation.holdFingers(state.route)
         log(string.format(
             'TIMED WINDUP READY HOLD | group=%s | elapsed=%.3fs | completion=%s | current=%s | releaseTime=%s',
             tostring(state.group), state.elapsed, tostring(completion), tostring(currentTime), tostring(state.textReleaseTime)
@@ -365,10 +376,8 @@ local function freezeTimedWindupAtReady()
         return true
     end
 
-    local timing = preparationTimingConfig()
-    local point = clamp(timing.readyHoldPoint, 0.90, 0.999)
-    log(string.format('TIMED WINDUP READY HOLD FALLBACK | group=%s | elapsed=%.3fs | completion=%s | point=%.3f', tostring(state.group), state.elapsed, tostring(completion), point))
-    return holdPose(false, point)
+    log(string.format('TIMED WINDUP READY HOLD FALLBACK | group=%s | elapsed=%.3fs | completion=%s | exactReady=true', tostring(state.group), state.elapsed, tostring(completion)))
+    return holdPose(false)
 end
 
 local function maintainHold(dt)
@@ -381,11 +390,7 @@ local function maintainHold(dt)
         return animation.getCompletion(self, state.group), animation.getSpeed(self, state.group)
     end)
     if not ok or completion == nil or speed == nil then
-        local point = nil
-        if state.timedWindup then
-            point = clamp(preparationTimingConfig().readyHoldPoint, 0.90, 0.999)
-        end
-        holdPose(true, point)
+        holdPose(true)
         return
     end
     if math.abs(number(speed, 0)) > 0.001 then
@@ -394,6 +399,7 @@ local function maintainHold(dt)
 end
 
 local function playRelease()
+    releaseFingerHold()
     if not state.group or not state.keys then
         state.phase = 'none'
         return false
@@ -425,11 +431,39 @@ local function playRelease()
     return true
 end
 
-local function start(profileKey, targetWindupSeconds)
+local function start(profileKey, targetWindupSeconds, prepared, castMode, spellId, castProfile)
+    if castMode=='channelPrepared' then
+        return prepared==true and preparedTimeline.adoptChannelHold()
+    end
+    if castMode=='channelEmpowered' then
+        -- Adopt the already prepared own two-hand hold; no second animation.
+        return prepared==true and preparedTimeline.phase()=='hold'
+    end
+    if castMode then
+        if state.group or state.supportingArm then cancelCurrent();state.active=false;state.group=nil;state.keys=nil end
+        cancelOsscTransientAnimations()
+        local route=castAnimation.resolve(castProfile or {animationProfile=profileKey},castMode)
+        if castAnimation.needsSupportingArm(route) then
+            state.supportingArm=castAnimation.holdSupportingArm(route)
+            if not state.supportingArm then return false end
+        end
+        local played=preparedTimeline.start(route,targetWindupSeconds,spellId)
+        if not played then releaseSupportingArm() end
+        return played
+    end
+    preparedTimeline.cancel()
     if cfg.enabled == false then return false end
     profileKey = tostring(profileKey or 'default')
-    if state.active and state.profileKey == profileKey then return true end
-    if state.active then
+    if state.active and state.profileKey == profileKey then
+        if prepared then state.preparedChannel = true end
+        return true -- Adopt the existing timed windup/hold; never restart it.
+    end
+    -- Initialization can precede third-party script attachment. Refresh on each
+    -- compatible cast, preserving a positive cache while the reply is in flight.
+    if ((cfg.profiles or {})[profileKey] or {}).flightAnimatedCompatibility then
+        flight.probe()
+    end
+    if state.group or state.supportingArm then
         cancelCurrent()
         state.active = false
     end
@@ -437,28 +471,53 @@ local function start(profileKey, targetWindupSeconds)
     cancelOsscTransientAnimations()
 
     local group, keys, fallback = resolveProfile(profileKey)
+    if castAnimation.needsSupportingArm(state.route) then
+        state.supportingArm=castAnimation.holdSupportingArm(state.route)
+        if not state.supportingArm then
+            log('START REJECTED | supporting arm unavailable')
+            state.group=nil;state.keys=nil
+            return false
+        end
+    end
     state.active = true
     state.profileKey = profileKey
+    state.preparedChannel = prepared == true
     state.group = group
     state.keys = keys
     state.reassertions = 0
     state.elapsed = 0
     state.watchdog = 0
 
+    if flight.available(state.profileKey) then
+        state.phase = 'external-flight'
+        flight.begin()
+        log('POSE DELEGATED | Flight Animated')
+        return true
+    end
     if not group then
         log('START WITHOUT ANIMATION | profile=' .. profileKey .. ' | no usable animation group')
+        cancelCurrent();state.active=false;state.profileKey=nil
         return false
     end
     log('START | profile=' .. profileKey .. ' | group=' .. group .. ' | fallback=' .. tostring(fallback))
-    return playWindup(targetWindupSeconds)
+    local played
+    if state.preparedChannel then played=holdPose(false) else played=playWindup(targetWindupSeconds) end
+    if not played then cancelCurrent();state.active=false;state.profileKey=nil;state.group=nil;state.keys=nil end
+    return played
 end
 
 local function stop(reason, finishAnimation)
+    if preparedTimeline.phase() ~= 'none' then
+        if finishAnimation then return preparedTimeline.resume() end
+        preparedTimeline.cancel(reason);releaseSupportingArm();return true
+    end
+    flight.stop()
     if not state.active and state.phase == 'none' then return true end
     log('STOP | profile=' .. tostring(state.profileKey) .. ' | reason=' .. tostring(reason or 'release'))
+    local external = state.phase == 'external-flight'
     state.active = false
     state.profileKey = nil
-    if finishAnimation == false then
+    if external or finishAnimation == false then
         cancelCurrent()
         state.group = nil
         state.keys = nil
@@ -466,6 +525,7 @@ local function stop(reason, finishAnimation)
     end
     local played = playRelease()
     if not played then
+        cancelCurrent()
         state.group = nil
         state.keys = nil
     end
@@ -473,6 +533,10 @@ local function stop(reason, finishAnimation)
 end
 
 local function hardReset(reason)
+    flight.stop()
+    preparedTimeline.cancel(reason)
+    releaseFingerHold()
+    releaseSupportingArm()
     if state.group then pcall(animation.cancel, self, state.group) end
     log('RESET | reason=' .. tostring(reason or 'reset'))
     state.active = false
@@ -501,8 +565,27 @@ end
 local function onFrame(dt)
     dt = math.max(0, number(dt, 0))
     if core.isWorldPaused() then return end
+    if preparedTimeline.phase() ~= 'none' then
+        preparedTimeline.update(dt)
+        if preparedTimeline.phase()=='none' then releaseSupportingArm() end
+        return
+    end
 
     if state.active then
+        if flight.available(state.profileKey) then
+            if state.phase ~= 'external-flight' then
+                cancelCurrent(true)
+                state.phase = 'external-flight'
+                flight.begin()
+                log('POSE DELEGATED | Flight Animated')
+            end
+            flight.update(dt)
+            return -- Do not run the hold watchdog against external flight poses.
+        elseif state.phase == 'external-flight' then
+            flight.stop()
+            log('POSE RESUMED | first person / Flight animations unavailable')
+            if state.preparedChannel then holdPose(false) else playWindup(nil) end
+        end
         state.elapsed = state.elapsed + dt
         if state.phase == 'windup' then
             if state.timedWindup then
@@ -537,6 +620,7 @@ local function onFrame(dt)
         local ok, completion = pcall(animation.getCompletion, self, state.group)
         if not ok or completion == nil or number(completion, 1) >= 0.999 then
             state.phase = 'none'
+            releaseSupportingArm()
             state.group = nil
             state.keys = nil
         end
@@ -549,14 +633,17 @@ return {
         version = 4,
         start = start,
         stop = stop,
-        isActive = function() return state.active end,
-        getPhase = function() return state.phase end,
-        getGroup = function() return state.group end,
-        isPrepared = function() return state.active == true and state.phase == 'hold' end,
+        isActive = function() return state.active or preparedTimeline.phase() ~= 'none' end,
+        getPhase = function() return preparedTimeline.phase() ~= 'none' and preparedTimeline.phase() or state.phase end,
+        getGroup = function() return preparedTimeline.group() or state.group end,
+        isPrepared = function() return preparedTimeline.phase() == 'hold' or (state.active == true and state.phase == 'hold') end,
+    },
+    eventHandlers = {
+        RequiemFlightAnimatedPresence = flight.presence,
     },
     engineHandlers = {
-        onInit = function() hardReset('init') end,
-        onLoad = function() hardReset('load') end,
+        onInit = function() hardReset('init'); flight.reset(); flight.probe() end,
+        onLoad = function() hardReset('load'); flight.reset(); flight.probe() end,
         onInactive = function() hardReset('inactive') end,
         onFrame = onFrame,
     },

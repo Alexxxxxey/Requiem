@@ -11,6 +11,7 @@ local core = require('openmw.core')
 local types = require('openmw.types')
 local self = require('openmw.self')
 local anim = require('openmw.animation')
+local I = require('openmw.interfaces')
 local balance = require('scripts.Requiem.balance_config')
 
 local Actor = types.Actor
@@ -237,6 +238,18 @@ local function onUpdate(dt)
 
     local stance = Actor.getStance(self)
     local weapon = getCarriedRight()
+
+    -- Item-origin binding transforms this exact drawn source in place. The
+    -- bound owner already equips the replacement; restoring/sheathing the old
+    -- item here would interrupt its cast recovery and force a second draw.
+    local bound = I.RequiemBoundWeapons
+    if bound and bound.isEnchantmentReplacement
+        and bound.isEnchantmentReplacement(weapon, lastWeapon)
+    then
+        lastWeapon = weapon
+        lastStance = stance
+        return
+    end
 
     -- Only ordinary weapons are handled here. Requiem's lockpick minigame owns
     -- Lockpick/Probe swaps so the two state machines can never fight each other.

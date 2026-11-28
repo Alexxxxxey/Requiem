@@ -1,0 +1,19 @@
+{
+  "id": "requiem_robert_female_hands_feet_v1",
+  "status": "LOCAL TEXTURE TRIAL / native art acceptance pending",
+  "bodyJson": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+  "bodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "guide": "docs/assets/bodies/female_fit_v1/robert_hands_feet_v1/generated_guide.png",
+  "guideSha256": "8f2a6ad151128db000995c79b384848eb2f52786659472096dbf5b782c3873ce",
+  "referenceTexture": "im_f.dds",
+  "textures": ["br_f.dds", "de_f.dds", "he_f.dds", "im_f.dds", "no_f.dds", "or_f.dds", "rg_f.dds", "we_f.dds"],
+  "parts": ["Tri Left hand", "Tri Right Hand", "Tri Right Foot"],
+  "resolution": 2048,
+  "detailRadius": 12,
+  "maxReferenceDelta": 32,
+  "strength": 0.75,
+  "insetKernel": 9,
+  "edgeFeather": 5,
+  "raceGainRange": [0.35, 1.4],
+  "scope": "Imagegen-authored local luminance detail only; preserve each race RGB pigment/broad lighting, source UV, geometry, body/heads and underwear. Original DXT1 blocks outside hand/foot UV support remain exact. Lower mip blocks include filtered support. No bump/normal/material feature dependency."
+}

@@ -1,0 +1,53 @@
+{
+  "animation_group": "requiemjumpforward",
+  "motion_kind": "jump",
+  "source_frames": [
+    16,
+    43
+  ],
+  "duration": 0.9,
+  "source_to_native_scale": 102.18512418460773,
+  "ground_offset": -4.167961147186551,
+  "art_config": {
+    "status": "INSTALLED TRIAL / TEST / NOT FINAL",
+    "poseRefinementsEnabled": false,
+    "timingMode": "source",
+    "firstFrame": 16,
+    "lastFrame": 43,
+    "sampleFps": 60,
+    "trunkLeanDegrees": 0.0,
+    "neckLeanDegrees": 0.0,
+    "headLeanDegrees": 0.0,
+    "strideScale": 1.0,
+    "footOutwardDegrees": 0.0,
+    "footYawCorrectionStrength": 0.0,
+    "footYawCorrectionMaxDegrees": 0.0,
+    "legReachMargin": 0.02,
+    "swingThighDriveDegrees": 0.0,
+    "swingKneeFoldDegrees": 0.0,
+    "swingThighPeak": 0.65,
+    "swingKneePeak": 0.38,
+    "lateralAnkleMeanOutwardUnits": 0.0,
+    "lateralAnkleExcursionScale": 1.0,
+    "groundPercentile": 15,
+    "animationGroup": "requiemjumpforward",
+    "movementMode": "forward run or sprint takeoff",
+    "motionKind": "jump",
+    "apexFrame": 24,
+    "landingFrame": 31
+  },
+  "markers": {
+    "start": 0.0,
+    "apex": 0.26666666666666666,
+    "land": 0.5,
+    "stop": 0.9
+  },
+  "source_motion_sha256": "3178f42b9db1ba6b63cecc75b442778c911e72439fc001f4fc59617682255064",
+  "channels": 33,
+  "validation": {
+    "native_kf_roundtrip": "PASS",
+    "cyclic_closure": "NOT APPLICABLE"
+  },
+  "scope": "Robert original; visual pose only; native jump trajectory/payment unchanged",
+  "kf_sha256": "1e528e208b89f8784a90c7c79f1e2783590619d46ecb0579d9a92caf77627a3c"
+}

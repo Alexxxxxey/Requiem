@@ -155,6 +155,15 @@ if mutationCfg.enabled ~= false then
     })
 end
 
+add({
+    id = 'mystic_dodge', spellId = 'requiem_mystic_dodge',
+    nameKey = 'MysticDodgeName', descriptionKey = 'MysticDodgeDescription',
+    cooldownSeconds = 0, mode = 'toggleState', selectorType = 'power',
+    selectorSchool = 'mysticism', requiredPerkId = 'requiem.mysticism.mystic_dodge',
+    onMessageKey = 'MysticDodgeOn', offMessageKey = 'MysticDodgeOff',
+    autoGrantPerk = true, testGrant = false, debugTag = '[Requiem:MysticDodge]',
+})
+
 local byId = {}
 local bySpellId = {}
 for _, def in ipairs(definitions) do

@@ -105,32 +105,23 @@ M.lines = {
     },
     curePoison = {
         vanillaFamily = 'Cure Poison',
+        fixedTier = 'standard',
         records = {
-            bargain = 'requiem_potion_cure_poison_b',
-            cheap = 'requiem_potion_cure_poison_c',
             standard = 'p_cure_poison_s',
-            quality = 'requiem_potion_cure_poison_q',
-            exclusive = 'requiem_potion_cure_poison_e',
         },
     },
     cureCommonDisease = {
         vanillaFamily = 'Cure Common Disease',
+        fixedTier = 'standard',
         records = {
-            bargain = 'requiem_potion_cure_common_b',
-            cheap = 'requiem_potion_cure_common_c',
             standard = 'p_cure_common_s',
-            quality = 'requiem_potion_cure_common_q',
-            exclusive = 'requiem_potion_cure_common_e',
         },
     },
     cureBlightDisease = {
         vanillaFamily = 'Cure Blight Disease',
+        fixedTier = 'standard',
         records = {
-            bargain = 'requiem_potion_cure_blight_b',
-            cheap = 'requiem_potion_cure_blight_c',
             standard = 'p_cure_blight_s',
-            quality = 'requiem_potion_cure_blight_q',
-            exclusive = 'requiem_potion_cure_blight_e',
         },
     },
     resistFire = {
@@ -315,13 +306,59 @@ M.lines = {
     },
 }
 
+-- Requiem-owned poison bottles never replace ordinary world potions.
+for _, key in ipairs({ 'damageHealth', 'lingeringDamageHealth', 'paralysis' }) do
+    local records = {}
+    for _, tier in ipairs(M.tierOrder) do records[tier] = 'requiem_poison_' .. string.lower(key) .. '_' .. tier end
+    M.lines[key] = { records = records }
+end
+
 function M.get(effectKey)
     return M.lines[effectKey]
 end
 
 function M.recordId(effectKey, tierKey)
     local line = M.lines[effectKey]
-    return line and line.records and line.records[tierKey] or nil
+    return line and line.records and line.records[M.effectiveTier(effectKey, tierKey)] or nil
+end
+
+-- Internal active payloads for adverse effects in drinkable mixtures. These
+-- records are never distributed as bottles or accepted as weapon coatings.
+function M.drinkPayloadRecordId(effectKey, tierKey)
+    if effectKey ~= 'damageHealth' and effectKey ~= 'lingeringDamageHealth' and effectKey ~= 'paralysis' then return nil end
+    if not M.recordId(effectKey, tierKey) then return nil end
+    return 'requiem_drink_' .. string.lower(effectKey) .. '_' .. tierKey
+end
+
+-- Fixed cures have one record and one appearance/value at every brewing cap.
+-- Standard is the retained bottle template, not an additional crafting gate.
+function M.isFixed(effectKey)
+    local line = M.lines[effectKey]
+    return line ~= nil and line.fixedTier ~= nil
+end
+
+function M.effectiveTier(effectKey, tierKey)
+    local line = M.lines[effectKey]
+    return line and line.fixedTier or tierKey
+end
+
+function M.tiers(effectKey)
+    local line = M.lines[effectKey]
+    if not line then return {} end
+    return line.fixedTier and { line.fixedTier } or M.tierOrder
+end
+
+function M.isFixedResult(groups)
+    if not groups or #groups == 0 then return false end
+    for _, group in ipairs(groups) do
+        if not M.isFixed(group.key) then return false end
+    end
+    return true
+end
+
+function M.resultTier(groups, tierKey)
+    if M.isFixedResult(groups) then return M.effectiveTier(groups[1].key, tierKey) end
+    return tierKey
 end
 
 function M.visual(tierKey)

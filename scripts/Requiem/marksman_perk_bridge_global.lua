@@ -9,6 +9,16 @@
 local world = require('openmw.world')
 
 local cachedByActor = {}
+local crime
+local function rangedCrime()
+    if not crime then crime=require('scripts.Requiem.ranged_crime_global') end
+    return crime
+end
+
+local function reset()
+    -- Derived snapshots are republished by their actor owners after loading.
+    cachedByActor = {}
+end
 
 local function actorKey(actor)
     if not actor then return nil end
@@ -48,7 +58,20 @@ local function sendAllTo(target)
 end
 
 return {
+    engineHandlers = {
+        onNewGame=function() reset(); if crime then crime.load(nil) end end,
+        onLoad=function(s)
+            reset()
+            if crime or (s and s.rangedCrime) then rangedCrime().load(s and s.rangedCrime) end
+        end,
+        onSave=function() if crime then return {rangedCrime=crime.save()} end end,
+        onUpdate=function(dt) if crime then crime.update(dt) end end,
+    },
     eventHandlers = {
+        RequiemRangedCrimeImpact=function(d) rangedCrime().impact(d) end,
+        RequiemRangedCrimeConflict=function(d) if crime then crime.conflict(d) end end,
+        RequiemRangedCrimeEnded=function(d) if crime then crime.ended(d) end end,
+        RequiemRangedCrimeWitness=function(d) if crime then crime.witness(d) end end,
         RequiemMarksmanActorOffenseUpdate = function(data)
             if type(data) ~= 'table' or tonumber(data.version) ~= 2 then return end
             if not data.actor or type(data.status) ~= 'table' then return end

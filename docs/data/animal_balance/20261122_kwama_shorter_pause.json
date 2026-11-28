@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-22",
+  "status": "IMPLEMENTED; scoped models and native timing TESTED; user visual acceptance UNTESTED",
+  "userClarification": "Shorten the pause itself; head/idle animation unchanged. Prior input readiness fix did not address the reported long idle wait.",
+  "balanceChange": {
+    "key": "actorTraits.speciesPackages.kwamaWarrior.attack.nativeCadence.intervalSeconds",
+    "before": 2,
+    "after": 1.3,
+    "scope": [
+      "kwama warrior",
+      "kwama warrior blighted",
+      "kwama warrior shurdan"
+    ],
+    "unchangedPhasesSeconds": [
+      0.42,
+      0.18,
+      0.5
+    ],
+    "nominalIdleAfterRecoverySeconds": 0.2
+  },
+  "checks": {
+    "syntax": [
+      "scripts/Requiem/balance_config.lua",
+      "tools/test_animal_combat.lua",
+      "tools/test_small_animal_attacks.lua"
+    ],
+    "suites": [
+      "test_animal_combat",
+      "test_small_animal_attacks",
+      "test_creature_attack_contact",
+      "test_animal_balance_profiles"
+    ],
+    "result": "3 syntax / 4 suites PASS"
+  },
+  "native": {
+    "log": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-pause-v58it4zh/native.log",
+    "sha256": "7785357feae8d22a10d81299d4628fa8a2235c7db656375c6696a1d6040d590f",
+    "fixture": "Separate temporary OpenMW profile; three exact warriors, stationary player, native attacks, owned Hit delivery; test bootstraps disabled in a temporary balance copy. Production scripts from the configured repository.",
+    "metrics": {
+      "kwama warrior": {
+        "starts": 9,
+        "ownedContacts": 8,
+        "intervalSeconds": [
+          1.3238997500000007,
+          1.3393608339999998
+        ],
+        "idleToNextStartSeconds": [
+          0.2017087919999998,
+          0.22626212499999987
+        ],
+        "ownedHitToNextStartSeconds": [
+          0.7037173750000001,
+          0.7183381659999997
+        ],
+        "damage": [
+          65.0
+        ]
+      },
+      "kwama warrior blighted": {
+        "starts": 9,
+        "ownedContacts": 9,
+        "intervalSeconds": [
+          1.3193050829999997,
+          1.338274124999998
+        ],
+        "idleToNextStartSeconds": [
+          0.20565458300000117,
+          0.23415745799999854
+        ],
+        "ownedHitToNextStartSeconds": [
+          0.7026429169999986,
+          0.7294608750000009
+        ],
+        "damage": [
+          94.0
+        ]
+      },
+      "kwama warrior shurdan": {
+        "starts": 5,
+        "ownedContacts": 5,
+        "intervalSeconds": [
+          1.3274182920000044,
+          1.339704042000001
+        ],
+        "idleToNextStartSeconds": [
+          0.20209137500000196,
+          0.23901070800000213
+        ],
+        "ownedHitToNextStartSeconds": [
+          0.7076099169999992,
+          0.7216030830000015
+        ],
+        "damage": [
+          94.0
+        ]
+      }
+    },
+    "startupErrors": [
+      "Load[scripts/requiem/content.lua] onContentFilesLoaded failed. Lua error: Path should start with 'meshes\\'",
+      "Global[scripts/maxyari/luaphysics/physicsdestructibleglobal.lua] onInit failed: Lua error: This function cannot be used until the game is fully initialized.",
+      "Failed to open video: Resource 'video/new_game.webm' not found"
+    ],
+    "limits": "Timing and contact smoke, not visual acceptance. The ordinary warrior's final ninth START is cut short by fixture removal at the 12-second sample boundary (eight completed hits). Existing unrelated content mesh-path and LuaPhysics init errors persist; no diagnostic or changed cadence errors."
+  },
+  "compatibility": {
+    "saveSchemaChanged": false,
+    "migration": false,
+    "externalEdits": false,
+    "addonRebuild": false,
+    "localizationChanges": false
+  },
+  "sourceSha256": {
+    "scripts/Requiem/balance_config.lua": "806ce71b9cda7a80b5380ab738261ac6cb504f2f2f20295f3a73682ad4d43c75",
+    "tools/test_animal_combat.lua": "885cdc3d0bd521041c2f4649b90f16e8fea608d9f5578172829c991d82072081",
+    "tools/test_small_animal_attacks.lua": "8b18dcd7f86137f17855dfa0024e81bbdba88583200a57d20cf73d6ebb070123"
+  }
+}

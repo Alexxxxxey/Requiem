@@ -1,0 +1,28 @@
+local r=require('scripts.Requiem.mark_slots')
+local function point(n)return {cellId='cell'..n,name='Location '..n,x=n,y=n*2,z=n*3,yaw=.5,exterior=false}end
+local s=r.restore(nil)
+assert(not s.active and #r.occupied(s)==0)
+local choices,menu=r.markChoices(s,false);assert(#choices==1 and choices[1]==1 and not menu)
+assert(r.set(s,1,point(1),false) and s.active==1)
+assert(not r.set(s,2,point(2),false))
+assert(r.set(s,1,point(2),false) and #r.occupied(s)==1)
+for i=1,3 do
+ choices,menu=r.markChoices(s,true);assert(#choices==3 and menu)
+ assert(r.set(s,i,point(i),true))
+end
+assert(not r.set(s,4,point(4),true))
+choices,menu=r.markChoices(s,false);assert(#choices==3 and menu)
+assert(r.set(s,2,point(20),false) and s.active==2 and s.slots[1].x==1 and s.slots[3].x==3)
+choices,menu=r.recallChoices(s,false);assert(#choices==1 and choices[1]==2 and not menu)
+choices,menu=r.recallChoices(s,true);assert(#choices==3 and menu)
+assert(r.activate(s,3));choices=r.recallChoices(s,false);assert(choices[1]==3)
+-- Opening/cancelling menus is a pure read: no slot or active mutation.
+local saved=r.restore(s)
+r.markChoices(s,true);r.recallChoices(s,true)
+assert(s.active==saved.active and s.slots[2].x==saved.slots[2].x)
+local loaded=r.restore(saved);assert(loaded.active==3 and #r.occupied(loaded)==3)
+loaded.slots[1].x=999;assert(saved.slots[1].x==1)
+local bad=r.restore({active=3,slots={[1]=point(1),[2]={cellId='bad',x=0/0},[4]=point(4)}})
+assert(bad.active==1 and #r.occupied(bad)==1)
+assert(not r.set(bad,1,{cellId='bad',x=math.huge},false))
+print('PASS: pure Mark rules; 0/1/2/3 slots; normal replacement only; empowered choices; active Recall; cancellation; detached serialized-state roundtrip; invalid-state sanitization. Real engine save/load NOT tested; old-save migration intentionally unsupported.')

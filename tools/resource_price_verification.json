@@ -1,0 +1,865 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-12",
+  "status": "IMPLEMENTED_NATIVE_RECORD_SAVE_LOAD_TESTED_UI_QUOTES_UNTESTED",
+  "mainAddonSha256": "527575306b180a52cb1f24e905fa7eb3d21f156e02e9a98ab75ce03ddf6adb11",
+  "balanceConfigSha256": "0a0894c6c7c6e2673c570f0e14fecfb85243e534a0405b7055e27314ae76d61a",
+  "approvedLogicalValues": 17,
+  "nativePriceTargets": 22,
+  "independentBuilderTests": 12,
+  "builder": {
+    "targets": [
+      {
+        "recordId": "ingred_adamantium_ore_01",
+        "key": "adamantiumOre",
+        "type": "INGR",
+        "before": 50,
+        "value": 50,
+        "source": "Tribunal.esm",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "ingred_raw_ebony_01",
+        "key": "rawEbony",
+        "type": "INGR",
+        "before": 60,
+        "value": 60,
+        "source": "Morrowind.esm",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "ingred_raw_glass_01",
+        "key": "rawGlass",
+        "type": "INGR",
+        "before": 100,
+        "value": 100,
+        "source": "Morrowind.esm",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "ingred_raw_stalhrim_01",
+        "key": "rawStalhrim",
+        "type": "INGR",
+        "before": 200,
+        "value": 200,
+        "source": "Bloodmoon.esm",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_adamantium_01",
+        "key": "adamantiumIngot",
+        "type": "MISC",
+        "before": 125,
+        "value": 125,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_dwarven_01",
+        "key": "dwarvenIngot",
+        "type": "MISC",
+        "before": 30,
+        "value": 30,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_ebony_01",
+        "key": "ebonyIngot",
+        "type": "MISC",
+        "before": 150,
+        "value": 150,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_gold_01",
+        "key": "goldIngot",
+        "type": "MISC",
+        "before": 200,
+        "value": 200,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_gold_02",
+        "key": "goldIngot",
+        "type": "MISC",
+        "before": 200,
+        "value": 200,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_gold_03",
+        "key": "goldIngot",
+        "type": "MISC",
+        "before": 200,
+        "value": 200,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_iron_01",
+        "key": "ironIngot",
+        "type": "MISC",
+        "before": 7,
+        "value": 7,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_orichalcum_01",
+        "key": "orichalcumIngot",
+        "type": "MISC",
+        "before": 45,
+        "value": 45,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_silver_01",
+        "key": "silverIngot",
+        "type": "MISC",
+        "before": 50,
+        "value": 50,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_silver_02",
+        "key": "silverIngot",
+        "type": "MISC",
+        "before": 50,
+        "value": 50,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_silver_03",
+        "key": "silverIngot",
+        "type": "MISC",
+        "before": 50,
+        "value": 50,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_silver_04",
+        "key": "silverIngot",
+        "type": "MISC",
+        "before": 50,
+        "value": 50,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_steel_01",
+        "key": "steelIngot",
+        "type": "MISC",
+        "before": 20,
+        "value": 20,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_coal_01",
+        "key": "coal",
+        "type": "INGR",
+        "before": 5,
+        "value": 5,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_oregold_01",
+        "key": "goldOre",
+        "type": "INGR",
+        "before": 100,
+        "value": 100,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_oreiron_01",
+        "key": "ironOre",
+        "type": "INGR",
+        "before": 2,
+        "value": 2,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_oreorichalcum_01",
+        "key": "orichalcumOre",
+        "type": "INGR",
+        "before": 20,
+        "value": 20,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_oresilver_01",
+        "key": "silverOre",
+        "type": "INGR",
+        "before": 25,
+        "value": 25,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      }
+    ],
+    "targetCount": 22,
+    "existingTargets": 22,
+    "newOverrides": 0,
+    "allOtherBodyRecordsPreserved": true,
+    "sourceHashesPreserved": true,
+    "existingMasterIndicesPreserved": true,
+    "masters": [
+      "Morrowind.esm",
+      "Tribunal.esm",
+      "Tamriel_Data.esm",
+      "Bloodmoon.esm"
+    ],
+    "nativeLoader": "PASS"
+  },
+  "binaryPreservation": {
+    "status": "PASS",
+    "previousAddonSha256": "d3b0b133a50ad780ea5984f23d29d7394d9e338de1418aa6a776dbc111c73714",
+    "addonSha256": "527575306b180a52cb1f24e905fa7eb3d21f156e02e9a98ab75ce03ddf6adb11",
+    "existingPriceRecordsChanged": 13,
+    "newRawOverrides": 9,
+    "allOtherRecordBytesAndOrderPreserved": true,
+    "all88CellsAnd197ReferencesByteUnchanged": true,
+    "existingMasterIndicesPreserved": true,
+    "appendedMasters": [
+      "Bloodmoon.esm"
+    ],
+    "localizationAddonsByteUnchanged": true,
+    "prices": [
+      {
+        "recordId": "ingred_adamantium_ore_01",
+        "key": "adamantiumOre",
+        "type": "INGR",
+        "before": 300,
+        "value": 50,
+        "source": "Tribunal.esm",
+        "addedOverride": true,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "ingred_raw_ebony_01",
+        "key": "rawEbony",
+        "type": "INGR",
+        "before": 200,
+        "value": 60,
+        "source": "Morrowind.esm",
+        "addedOverride": true,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "ingred_raw_glass_01",
+        "key": "rawGlass",
+        "type": "INGR",
+        "before": 200,
+        "value": 100,
+        "source": "Morrowind.esm",
+        "addedOverride": true,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "ingred_raw_stalhrim_01",
+        "key": "rawStalhrim",
+        "type": "INGR",
+        "before": 300,
+        "value": 200,
+        "source": "Bloodmoon.esm",
+        "addedOverride": true,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_adamantium_01",
+        "key": "adamantiumIngot",
+        "type": "MISC",
+        "before": 25,
+        "value": 125,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_dwarven_01",
+        "key": "dwarvenIngot",
+        "type": "MISC",
+        "before": 65,
+        "value": 30,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_ebony_01",
+        "key": "ebonyIngot",
+        "type": "MISC",
+        "before": 25,
+        "value": 150,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_gold_01",
+        "key": "goldIngot",
+        "type": "MISC",
+        "before": 1000,
+        "value": 200,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_gold_02",
+        "key": "goldIngot",
+        "type": "MISC",
+        "before": 1000,
+        "value": 200,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_gold_03",
+        "key": "goldIngot",
+        "type": "MISC",
+        "before": 1000,
+        "value": 200,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_iron_01",
+        "key": "ironIngot",
+        "type": "MISC",
+        "before": 25,
+        "value": 7,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_orichalcum_01",
+        "key": "orichalcumIngot",
+        "type": "MISC",
+        "before": 25,
+        "value": 45,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_silver_01",
+        "key": "silverIngot",
+        "type": "MISC",
+        "before": 200,
+        "value": 50,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_silver_02",
+        "key": "silverIngot",
+        "type": "MISC",
+        "before": 200,
+        "value": 50,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_silver_03",
+        "key": "silverIngot",
+        "type": "MISC",
+        "before": 200,
+        "value": 50,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_silver_04",
+        "key": "silverIngot",
+        "type": "MISC",
+        "before": 200,
+        "value": 50,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "rq_ingot_steel_01",
+        "key": "steelIngot",
+        "type": "MISC",
+        "before": 75,
+        "value": 20,
+        "source": "Requiem.omwaddon",
+        "addedOverride": false,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_coal_01",
+        "key": "coal",
+        "type": "INGR",
+        "before": 1,
+        "value": 5,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": true,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_oregold_01",
+        "key": "goldOre",
+        "type": "INGR",
+        "before": 250,
+        "value": 100,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": true,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_oreiron_01",
+        "key": "ironOre",
+        "type": "INGR",
+        "before": 20,
+        "value": 2,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": true,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_oreorichalcum_01",
+        "key": "orichalcumOre",
+        "type": "INGR",
+        "before": 200,
+        "value": 20,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": true,
+        "nonValueBytesPreserved": true
+      },
+      {
+        "recordId": "t_ingmine_oresilver_01",
+        "key": "silverOre",
+        "type": "INGR",
+        "before": 150,
+        "value": 25,
+        "source": "Tamriel_Data.esm",
+        "addedOverride": true,
+        "nonValueBytesPreserved": true
+      }
+    ]
+  },
+  "nativeIntegration": {
+    "schemaVersion": 2,
+    "status": "PASS",
+    "engine": "OpenMW0.51.0 f4bec41444",
+    "scope": {
+      "priceTargets": 22,
+      "ingots": 13,
+      "rawResources": 9,
+      "unchangedControls": 2,
+      "nativeRecords": 24,
+      "ruBeforeAndAfterSaveLoad": true,
+      "enStartup": true
+    },
+    "inputs": {
+      "stagedAddons": {
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_approved/staged/Requiem.omwaddon": "527575306b180a52cb1f24e905fa7eb3d21f156e02e9a98ab75ce03ddf6adb11",
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_approved/staged/Requiem_RU.omwaddon": "ad862b23f2521e2208a7ffed8e08d96f797abdbf0a8145fcf96d9dc93f96c2c8",
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_approved/staged/Requiem_EN.omwaddon": "eadac0dbb09251ce03155e2255824497e110cbe2f2e4f4ea80740bbaa5b2b45f"
+      },
+      "stagedBalance": {
+        "path": "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_approved/staged/scripts/Requiem/balance_config.lua",
+        "sha256": "2dc6033f700f653406ecff0870d473d081ee959f09631a5bf4f880d8f30f013b"
+      },
+      "unchangedSinceTest": {
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_approved/staged/Requiem.omwaddon": true,
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_approved/staged/Requiem_RU.omwaddon": true,
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_approved/staged/Requiem_EN.omwaddon": true
+      },
+      "targets": "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/targets.json",
+      "targetsSha256": "51ca06df7d802efc1c1315e9f63ea0651993e7a132c56b2532f83a219f1faddc",
+      "testedBalanceSnapshots": {
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/staged/data/scripts/Requiem/balance_config.lua": "2dc6033f700f653406ecff0870d473d081ee959f09631a5bf4f880d8f30f013b",
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/english/data/scripts/Requiem/balance_config.lua": "2dc6033f700f653406ecff0870d473d081ee959f09631a5bf4f880d8f30f013b"
+      }
+    },
+    "checks": [
+      {
+        "id": "rq_ingot_iron_01",
+        "type": "MISC",
+        "beforeValue": 25,
+        "expectedValue": 7,
+        "ruValue": 7,
+        "enValue": 7,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_steel_01",
+        "type": "MISC",
+        "beforeValue": 75,
+        "expectedValue": 20,
+        "ruValue": 20,
+        "enValue": 20,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_silver_01",
+        "type": "MISC",
+        "beforeValue": 200,
+        "expectedValue": 50,
+        "ruValue": 50,
+        "enValue": 50,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_silver_02",
+        "type": "MISC",
+        "beforeValue": 200,
+        "expectedValue": 50,
+        "ruValue": 50,
+        "enValue": 50,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_silver_03",
+        "type": "MISC",
+        "beforeValue": 200,
+        "expectedValue": 50,
+        "ruValue": 50,
+        "enValue": 50,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_silver_04",
+        "type": "MISC",
+        "beforeValue": 200,
+        "expectedValue": 50,
+        "ruValue": 50,
+        "enValue": 50,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_gold_01",
+        "type": "MISC",
+        "beforeValue": 1000,
+        "expectedValue": 200,
+        "ruValue": 200,
+        "enValue": 200,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_gold_02",
+        "type": "MISC",
+        "beforeValue": 1000,
+        "expectedValue": 200,
+        "ruValue": 200,
+        "enValue": 200,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_gold_03",
+        "type": "MISC",
+        "beforeValue": 1000,
+        "expectedValue": 200,
+        "ruValue": 200,
+        "enValue": 200,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_orichalcum_01",
+        "type": "MISC",
+        "beforeValue": 25,
+        "expectedValue": 45,
+        "ruValue": 45,
+        "enValue": 45,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_adamantium_01",
+        "type": "MISC",
+        "beforeValue": 25,
+        "expectedValue": 125,
+        "ruValue": 125,
+        "enValue": 125,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_ebony_01",
+        "type": "MISC",
+        "beforeValue": 25,
+        "expectedValue": 150,
+        "ruValue": 150,
+        "enValue": 150,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "rq_ingot_dwarven_01",
+        "type": "MISC",
+        "beforeValue": 65,
+        "expectedValue": 30,
+        "ruValue": 30,
+        "enValue": 30,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "t_ingmine_oreiron_01",
+        "type": "INGR",
+        "beforeValue": 20,
+        "expectedValue": 2,
+        "ruValue": 2,
+        "enValue": 2,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "t_ingmine_oresilver_01",
+        "type": "INGR",
+        "beforeValue": 150,
+        "expectedValue": 25,
+        "ruValue": 25,
+        "enValue": 25,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "t_ingmine_oregold_01",
+        "type": "INGR",
+        "beforeValue": 250,
+        "expectedValue": 100,
+        "ruValue": 100,
+        "enValue": 100,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "t_ingmine_oreorichalcum_01",
+        "type": "INGR",
+        "beforeValue": 200,
+        "expectedValue": 20,
+        "ruValue": 20,
+        "enValue": 20,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "ingred_adamantium_ore_01",
+        "type": "INGR",
+        "beforeValue": 300,
+        "expectedValue": 50,
+        "ruValue": 50,
+        "enValue": 50,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "ingred_raw_ebony_01",
+        "type": "INGR",
+        "beforeValue": 200,
+        "expectedValue": 60,
+        "ruValue": 60,
+        "enValue": 60,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "ingred_raw_glass_01",
+        "type": "INGR",
+        "beforeValue": 200,
+        "expectedValue": 100,
+        "ruValue": 100,
+        "enValue": 100,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "ingred_raw_stalhrim_01",
+        "type": "INGR",
+        "beforeValue": 300,
+        "expectedValue": 200,
+        "ruValue": 200,
+        "enValue": 200,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "t_ingmine_coal_01",
+        "type": "INGR",
+        "beforeValue": 1,
+        "expectedValue": 5,
+        "ruValue": 5,
+        "enValue": 5,
+        "control": false,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "ingred_scrap_metal_01",
+        "type": "INGR",
+        "beforeValue": 20,
+        "expectedValue": 20,
+        "ruValue": 20,
+        "enValue": 20,
+        "control": true,
+        "nonValueFieldsUnchanged": true
+      },
+      {
+        "id": "misc_dwrv_gear00",
+        "type": "MISC",
+        "beforeValue": 100,
+        "expectedValue": 100,
+        "ruValue": 100,
+        "enValue": 100,
+        "control": true,
+        "nonValueFieldsUnchanged": true
+      }
+    ],
+    "assertions": {
+      "all24ExpectedValuesRu": true,
+      "all24ExpectedValuesEn": true,
+      "all24FieldsIdenticalBeforeAfterRuSaveLoad": true,
+      "allNonValueFieldsEqualNativeBaselineRuEn": true,
+      "namesWeightsModelsIconsEffectsFlagsUnchanged": true,
+      "scrap20Cog100Unchanged": true,
+      "nativeBaselineValuesWeightsMatchedPriorBinaryAuditCount": 24,
+      "priceOverrideScriptsUsed": false,
+      "productionBalanceCopiedWithoutChanges": true
+    },
+    "artifacts": {
+      "baselineSnapshot": "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/baseline/native_records.json",
+      "ruBeforeAfterSnapshot": "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/staged/native_records.json",
+      "enSnapshot": "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/english/native_records.json",
+      "logs": [
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/baseline/native_baseline.log",
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/staged/native_ru_save_load.log",
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/english/native_en_startup.log"
+      ],
+      "logHashes": {
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/baseline/native_baseline.log": "670f1fd7eaf44c16f5699e4afc308e2d56bcc1728d1dc89785b530cf883a406a",
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/staged/native_ru_save_load.log": "6e0f0f456cb8e3bce27b5d28c3f442ca8f69fd86013cf9008562c94d3aa33f38",
+        "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/english/native_en_startup.log": "0ad83ff3e2f5a0e9ddfb3b1c657ffc66e2b799d8b69951cf6cbd7309694ff62f"
+      },
+      "privateSave": "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_native_validation/runtime/staged/userdata/saves/_____/RESOURCE_PRICE_TECHNICAL_SAVE_ONLY.omwsave",
+      "privateSaveSha256": "bacf1562a53e7f165b74b4d5f62306d4d6bc8d9e52031cfaa387f020c88575fe"
+    },
+    "isolation": {
+      "mainConfigBeforeSha256": "9f4c84a4a2a26470401539fc266b7eeba28b47c6e1afae6473664bd2cd76d13e",
+      "mainConfigAfterSha256": "9f4c84a4a2a26470401539fc266b7eeba28b47c6e1afae6473664bd2cd76d13e",
+      "mainConfigUnchanged": true,
+      "liveAddonsUnchanged": {
+        "/Users/aleksey/Code/Requiem/Requiem/Requiem.omwaddon": true,
+        "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon": true,
+        "/Users/aleksey/Code/Requiem/Requiem/Requiem_EN.omwaddon": true
+      },
+      "userSaveDirectoryUsed": false,
+      "privateSaveInsidePrivateUserData": true,
+      "stageModifiedByTestAgent": false,
+      "externalModsModified": false,
+      "privateEngineExitCodes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "newEngineErrors": [],
+    "knownBaselineErrors": [
+      "[22:01:46.877 E] Global[scripts/maxyari/luaphysics/physicsdestructibleglobal.lua] onInit failed: Lua error: This function cannot be used until the game is fully initialized.",
+      "[22:14:21.122 E] Global[scripts/maxyari/luaphysics/physicsdestructibleglobal.lua] onInit failed: Lua error: This function cannot be used until the game is fully initialized.",
+      "[22:15:56.227 E] Global[scripts/maxyari/luaphysics/physicsdestructibleglobal.lua] onInit failed: Lua error: This function cannot be used until the game is fully initialized."
+    ],
+    "limits": [
+      "This verifies native base inventory values, not merchant buy/sell quotes or trade UI.",
+      "No geometry or mining payout was rerun because those records/references/runtime were outside the price-only change.",
+      "EN prices were tested at startup; save/load was tested in the current RU profile.",
+      "Only a private technical save was created/loaded; existing player saves were not opened.",
+      "Native tests used merged balance2dc6033f...; the later staff-only physicalDamage=0 addition was compared statically, with17 resource values identical, and was not natively retested."
+    ],
+    "postTestUnrelatedMerge": {
+      "finalBalancePath": "/Users/aleksey/.codex/.chatgpt-projects/g-p-6a8637d781c481919f6c02af44573a71/work/resource_price_approved/staged/scripts/Requiem/balance_config.lua",
+      "finalBalanceSha256": "85feaf79ab1e1ab08439a7d6e2f8cc21d678e21b5041d7ed4c6d04a5720b3b18",
+      "testedBalanceSha256": "2dc6033f700f653406ecff0870d473d081ee959f09631a5bf4f880d8f30f013b",
+      "onlyStaffTestBlockChanged": true,
+      "resourceValues17Identical": true,
+      "resourceValues": {
+        "ironOre": 2,
+        "coal": 5,
+        "silverOre": 25,
+        "goldOre": 100,
+        "orichalcumOre": 20,
+        "adamantiumOre": 50,
+        "rawEbony": 60,
+        "rawGlass": 100,
+        "rawStalhrim": 200,
+        "ironIngot": 7,
+        "steelIngot": 20,
+        "silverIngot": 50,
+        "goldIngot": 200,
+        "orichalcumIngot": 45,
+        "adamantiumIngot": 125,
+        "ebonyIngot": 150,
+        "dwarvenIngot": 30
+      },
+      "nativePriceTarget22BytesUnchanged": true,
+      "nativeAddonSha256": "527575306b180a52cb1f24e905fa7eb3d21f156e02e9a98ab75ce03ddf6adb11",
+      "description": "Added staffTest.physicalDamage=0 after native tests. Parent explicitly requested no repeat for this unrelated staff-only field; final full config bytes were not natively retested."
+    }
+  },
+  "priceScope": "Base record values; merchant multipliers unchanged",
+  "sourceResearch": "Requiem6.0.2 and explicit user-approved proposal; accepted custom adamantium/glass/coal interpretation",
+  "oldSaveMigration": false,
+  "recipesWeightsModelsNamesEffectsWorldReferencesChanged": false,
+  "concurrentMerge": {
+    "status": "PASS",
+    "staffPrototypeConfigPreserved": true,
+    "existingChangelogContentPreserved": true,
+    "newBalanceSha256": "0a0894c6c7c6e2673c570f0e14fecfb85243e534a0405b7055e27314ae76d61a",
+    "mainNativeUnchanged": "527575306b180a52cb1f24e905fa7eb3d21f156e02e9a98ab75ce03ddf6adb11",
+    "nativeTestBalanceSha256": "2dc6033f700f653406ecff0870d473d081ee959f09631a5bf4f880d8f30f013b",
+    "postTestStaffPhysicalDamagePreserved": true,
+    "priceTableBlockUnchanged": true,
+    "postTestStaffParametersPreserved": true
+  }
+}

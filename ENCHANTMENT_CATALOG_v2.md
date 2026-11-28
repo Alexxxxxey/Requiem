@@ -1,5 +1,7 @@
 # Morrowind Requiem — Enchantment Catalog v2
 
+This is the initial MVP snapshot. Later decisions updated the allowed effects, including Paralysis and resource damage/absorption. [Current transfer audit](docs/audits/ENCHANTMENT_TRANSFER.md).
+
 ## Learnable archetypes in the first catalog
 
 - Fire Damage — weapon

@@ -1,0 +1,291 @@
+{
+  "status": "DECIDED / IMPLEMENTED; automated checks PASS; native gameplay UNTESTED",
+  "date": "2026-10-25",
+  "scope": 324,
+  "pricesChanged": 311,
+  "pricesUnchanged": 13,
+  "strengthProfilesChanged": 17,
+  "minimumValue": 4,
+  "maximumValue": 18000,
+  "canonicalAuthority": "balance.economy.apparelValues -> existing native CLOT CTDT.value writer; no separate runtime valuation",
+  "configSha256": "244f48c4e15114e65531723286c7dc9e94344eac6f070f3b2a8a8cca007b1b3c",
+  "otherConfigBytesPreserved": true,
+  "addons": {
+    "Requiem.omwaddon": {
+      "beforeRecordsIncludingHeader": 1131,
+      "afterRecordsIncludingHeader": 1172,
+      "changedExistingCLOT": 270,
+      "addedPriceOnlyCLOT": 41,
+      "nonPriceFieldsAndAllOtherRecordsPreserved": true,
+      "sha256": "3041dcd748536aadac3429ed3dd8b65c99e68ae804eecf5d4ad60002b2a4fb63"
+    },
+    "Requiem_RU.omwaddon": {
+      "beforeRecordsIncludingHeader": 44395,
+      "afterRecordsIncludingHeader": 44436,
+      "changedExistingCLOT": 270,
+      "addedPriceOnlyCLOT": 41,
+      "nonPriceFieldsAndAllOtherRecordsPreserved": true,
+      "sha256": "24892817f621942a8c06f5961c3ae4245193100c37293f5c49877bbfbf8aab04"
+    },
+    "Requiem_EN.omwaddon": {
+      "beforeRecordsIncludingHeader": 1008,
+      "afterRecordsIncludingHeader": 1049,
+      "changedExistingCLOT": 270,
+      "addedPriceOnlyCLOT": 41,
+      "nonPriceFieldsAndAllOtherRecordsPreserved": true,
+      "sha256": "920f9d2d534da1ee3c12d3234abc4799ee07b1a197229587f65f5d7adc77cf1e"
+    }
+  },
+  "officialMastersSha256": {
+    "Morrowind.esm": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+    "Tribunal.esm": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630",
+    "Bloodmoon.esm": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997"
+  },
+  "reviewMetadataEntries": 856,
+  "reviewMetadataEffectsUpdated": 17,
+  "other839MetadataEntriesAndAllClassificationFlagsPreserved": true,
+  "fourReviewCsvSourceColumnsPreserved": true,
+  "nativePricesVerified": 972,
+  "nativeENCHAndAllScriptsDialogueAndOtherRecordsPreserved": true,
+  "table": "apparel_balance_20261025.csv",
+  "tableSha256": "0e6e1a6f24fb80a29f559d501052098105bb050085578ff764098dd6ee427d11",
+  "strengthChangedIds": [
+    "peakstar_belt_unique",
+    "ring_shashev_unique",
+    "sanguineamuletenterprise",
+    "sanguineamuletglibspeech",
+    "sanguinebeltbalancedarmor",
+    "sanguinebeltstolidarmor",
+    "sanguinelglovesafekeeping",
+    "sanguinerglovehornyfist",
+    "sanguineringgoldenw",
+    "sanguineringgreenw",
+    "sanguineringredw",
+    "sanguineringsilverw",
+    "sanguineringtranscendw",
+    "sanguineringunseenw",
+    "sheogorath's signet ring",
+    "shoes of st. rilms",
+    "st. felm's fire"
+  ],
+  "priceComparisonProof": {
+    "status": "PRICE TABLE ACCEPTED BY ROOT; implementation belongs to root/builder owner",
+    "explicitValues": 324,
+    "uniqueIDs": 324,
+    "matchesBaselineIDs": true,
+    "allStrictlyPositiveIntegers": true,
+    "minValue": 4,
+    "maxValue": 18000,
+    "withinNativeUint16": true,
+    "plannedStrengthProfilesMatchedRoot": 17,
+    "changedPrices": 311,
+    "unchangedPrices": 13,
+    "unchangedIDs": [
+      "caius_pants",
+      "caius_shirt",
+      "expensive_shirt_hair",
+      "maras_blouse",
+      "maras_skirt",
+      "peakstar_pants_unique",
+      "restoration_shirt",
+      "sarandas_shoes_2",
+      "tailored_trousers",
+      "zenithar_frock",
+      "madstone",
+      "foe-quern",
+      "ring_mentor_unique"
+    ],
+    "ordinaryUnenchantedPricesPreserved": 10,
+    "barilzarScriptOnlyPrice": 5000,
+    "sameSlotCompleteConfiguredMechanicsDuplicateGroups": 32,
+    "duplicateItems": 70,
+    "differentPriceDuplicateGroups": [
+      {
+        "ids": [
+          "caius_pants",
+          "peakstar_pants_unique",
+          "tailored_trousers"
+        ],
+        "prices": [
+          4,
+          40,
+          40
+        ]
+      },
+      {
+        "ids": [
+          "caius_shirt",
+          "expensive_shirt_hair",
+          "maras_blouse",
+          "restoration_shirt",
+          "zenithar_frock"
+        ],
+        "prices": [
+          4,
+          100,
+          400,
+          4,
+          150
+        ]
+      }
+    ],
+    "positiveHierarchyPairsChecked": 352,
+    "positiveHierarchyInversions": [],
+    "positiveHierarchyEqualPriceTies": [],
+    "chargedSources": [
+      {
+        "id": "amulet of almsivi intervention",
+        "itemPrice": 500,
+        "fullRecharge5Percent": 25.0,
+        "castType": "release",
+        "maxCharge": 40,
+        "chargeCost": 8,
+        "uses": 5.0,
+        "nominalRechargePerUse": 5.0
+      },
+      {
+        "id": "amulet of ashamanu (unique)",
+        "itemPrice": 1500,
+        "fullRecharge5Percent": 75.0,
+        "castType": "release",
+        "maxCharge": 530,
+        "chargeCost": 106,
+        "uses": 5.0,
+        "nominalRechargePerUse": 15.0
+      },
+      {
+        "id": "amulet of divine intervention",
+        "itemPrice": 500,
+        "fullRecharge5Percent": 25.0,
+        "castType": "release",
+        "maxCharge": 40,
+        "chargeCost": 8,
+        "uses": 5.0,
+        "nominalRechargePerUse": 5.0
+      },
+      {
+        "id": "amulet of levitating",
+        "itemPrice": 1500,
+        "fullRecharge5Percent": 75.0,
+        "castType": "channel",
+        "maxCharge": 600,
+        "chargeCost": 5,
+        "chargePerSecond": 10,
+        "nominalSecondsPerReserve": 60.0,
+        "nominalRechargeGoldPerSecond": 1.25
+      },
+      {
+        "id": "amulet of mark",
+        "itemPrice": 1000,
+        "fullRecharge5Percent": 50.0,
+        "castType": "release",
+        "maxCharge": 90,
+        "chargeCost": 18,
+        "uses": 5.0,
+        "nominalRechargePerUse": 10.0
+      },
+      {
+        "id": "amulet of recall",
+        "itemPrice": 1200,
+        "fullRecharge5Percent": 60.0,
+        "castType": "release",
+        "maxCharge": 90,
+        "chargeCost": 18,
+        "uses": 5.0,
+        "nominalRechargePerUse": 12.0
+      },
+      {
+        "id": "amulet of water walking",
+        "itemPrice": 600,
+        "fullRecharge5Percent": 30.0,
+        "castType": "channel",
+        "maxCharge": 600,
+        "chargeCost": 5,
+        "chargePerSecond": 10,
+        "nominalSecondsPerReserve": 60.0,
+        "nominalRechargeGoldPerSecond": 0.5
+      },
+      {
+        "id": "adusamsi's_ring",
+        "itemPrice": 500,
+        "fullRecharge5Percent": 25.0,
+        "castType": "release",
+        "maxCharge": 40,
+        "chargeCost": 8,
+        "uses": 5.0,
+        "nominalRechargePerUse": 5.0
+      },
+      {
+        "id": "detect_enchantment_ring",
+        "itemPrice": 800,
+        "fullRecharge5Percent": 40.0,
+        "castType": "channel",
+        "maxCharge": 250,
+        "chargeCost": 2,
+        "chargePerSecond": 4,
+        "nominalSecondsPerReserve": 62.5,
+        "nominalRechargeGoldPerSecond": 0.64
+      },
+      {
+        "id": "hawkshaw ring",
+        "itemPrice": 300,
+        "fullRecharge5Percent": 15.0,
+        "castType": "release",
+        "maxCharge": 50,
+        "chargeCost": 10,
+        "uses": 5.0,
+        "nominalRechargePerUse": 3.0
+      },
+      {
+        "id": "mark_ring",
+        "itemPrice": 1000,
+        "fullRecharge5Percent": 50.0,
+        "castType": "release",
+        "maxCharge": 90,
+        "chargeCost": 18,
+        "uses": 5.0,
+        "nominalRechargePerUse": 10.0
+      },
+      {
+        "id": "ondusi's key",
+        "itemPrice": 600,
+        "fullRecharge5Percent": 30.0,
+        "castType": "release",
+        "maxCharge": 100,
+        "chargeCost": 20,
+        "uses": 5.0,
+        "nominalRechargePerUse": 6.0
+      },
+      {
+        "id": "recall_ring",
+        "itemPrice": 1200,
+        "fullRecharge5Percent": 60.0,
+        "castType": "release",
+        "maxCharge": 90,
+        "chargeCost": 18,
+        "uses": 5.0,
+        "nominalRechargePerUse": 12.0
+      },
+      {
+        "id": "ring of telekinesis_unique",
+        "itemPrice": 1200,
+        "fullRecharge5Percent": 60.0,
+        "castType": "channel",
+        "maxCharge": 300,
+        "chargeCost": 5,
+        "chargePerSecond": 10,
+        "nominalSecondsPerReserve": 30.0,
+        "nominalRechargeGoldPerSecond": 2.0
+      }
+    ],
+    "valueMapSha256": "6eb29629eab7ebeaab85f9f6be9228e715f50a427a6ebc7dc0719aed182a01b5",
+    "notes": [
+      "No repository changes, builds or gameplay tests.",
+      "Signature comparison includes selected charges/spell/skill/ceiling, complete effects/conditions, learning, special owner and attached script; it does not claim equal total historical/visual/quest value.",
+      "The positive hierarchy comparison excludes penalties, per-piece/unarmored/other intrinsic conditional keys, scripts and special controllers. It is not a universal combat-power score.",
+      "Full recharge uses the unchanged baseline5% objective value rule; per-use and per-second numbers are nominal amortization, not a promise of each rounded partial NPC quote.",
+      "All classifications, sourceIDs, rarity flags and physical fields remain outside this proposal."
+    ]
+  },
+  "saveCompatibility": "No schema or old-save migration; current owners unchanged. Full restart reloads base records and LOAD effect magnitudes."
+}

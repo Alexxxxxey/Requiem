@@ -4,12 +4,13 @@
 -- OpenMW's native physical hit roll depends on weapon skill, Agility, Luck,
 -- Fatigue, Fortify Attack/Blind and the victim's evasion/Sanctuary effects.
 -- Requiem no longer uses that RNG layer for physical contact resolution:
--- if the engine collision/contact test reaches an actor, the native roll is
--- forced to succeed. Explicit Requiem Avoidance is resolved later in combat.lua.
+-- Native-owned contacts force that roll to succeed; explicit Requiem Avoidance
+-- resolves later in Combat. Owned PLAYER/NPC melee and exact reviewed short-bite
+-- creatures instead force the early native roll to miss: their existing
+-- Hit-time owners supply one live contact through the common victim pipeline.
 --
--- Keeping this as a separate local adapter preserves OpenMW's full successful-hit
--- pipeline (on-strike enchantments, successful-hit skill use, disease contact,
--- weapon handling, etc.) instead of reconstructing normal hits after a failed roll.
+-- Shared Requiem owners restore owned weapon XP, payment and shield retaliation;
+-- Other ranged/unarmed/creature/foreign strikes retain their native pipeline.
 -- PLAYER + NPC + CREATURE local script.
 
 print = require('scripts.Requiem.debug_log').print
@@ -90,6 +91,21 @@ local function updateContactAuthority()
         return
     end
 
+    -- Empty contact selectors must never become a manual item cast. Native AI
+    -- sees zero usable effects; this guard also rejects direct selection and
+    -- malformed known bindings without borrowing their native payload.
+    if Actor.getStance and Actor.getSelectedEnchantedItem and Actor.getSelectedSpell
+        and Actor.getStance(self)==Actor.STANCE.Spell and Actor.getSelectedSpell(self)==nil then
+        local selected=Actor.getSelectedEnchantedItem(self)
+        if require('scripts.Requiem.bow_enchantments').isOwnedMeleeSelector(selected) then
+            self.controls.use=self.ATTACK_TYPE.NoAttack
+            if self.type~=Player then
+                Actor.clearSelectedCastable(self)
+                Actor.setStance(self,Actor.STANCE.Weapon)
+            end
+        end
+    end
+
     -- Remove the old hidden Sanctuary correction so the real Sanctuary
     -- magnitude remains intact for the future explicit Avoidance bridge.
     modifyEffectTo('sanctuary', EFFECT.Sanctuary, 0.0)
@@ -97,7 +113,21 @@ local function updateContactAuthority()
     -- OpenMW compares roll0to99 against hit chance without clamping the returned
     -- hit chance. A very large hidden Fortify Attack therefore guarantees that a
     -- physical collision/contact reaches the normal successful-hit pipeline.
-    modifyEffectTo('fortifyAttack', EFFECT.FortifyAttack, FORCE_BONUS)
+    local attackBonus=FORCE_BONUS
+    local contact=balance.combat.meleeContact
+    if require('scripts.Requiem.creature_attack_profiles').ownsNativeContact(self,types) then
+        attackBonus=-contact.nativeMissPenalty
+    end
+    if (self.type==Player or self.type==types.NPC) and contact and contact.enabled then
+        local item=Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedRight)
+        local rules=require('scripts.Requiem.bow_enchantments')
+        if (self.type==Player and rules.ownsPhysicalContact(item)) or rules.ownsNpcContact(self,item) then
+            -- Prevent the engine's stale release-time victim from producing
+            -- native enchantment/skill/elemental-shield side effects at Hit.
+            attackBonus=-contact.nativeMissPenalty
+        end
+    end
+    modifyEffectTo('fortifyAttack', EFFECT.FortifyAttack, attackBonus)
 
     -- v0.63g active Dodge needs an EARLY i-frame, before native on-strike
     -- processing. During the brief invulnerability window we temporarily add an
@@ -116,7 +146,7 @@ local function updateContactAuthority()
     if self.type == Player and not logged then
         logged = true
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:ContactAuthority] v0.63g armed | physical contact => native success | hidden FortifyAttack +%.0f | Weapon Skill / AGI / Luck / Fatigue / Sanctuary no longer decide hit success | Dodge i-frames use early native Sanctuary override | explicit Avoidance resolved by Requiem',
+            '[Requiem:ContactAuthority] armed | native-owned contact => native success +%.0f | owned player melee => Hit-time receipt, native success suppressed | explicit Avoidance resolved by Requiem | Dodge uses early native Sanctuary',
             FORCE_BONUS
         )) end
     end
@@ -167,6 +197,7 @@ return {
     interface = {
         version = 3,
         getBreakdown = getBreakdown,
+        refresh = updateContactAuthority,
     },
     engineHandlers = {
         onUpdate = onUpdate,

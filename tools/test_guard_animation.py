@@ -1,0 +1,289 @@
+"""Check all own Guard assets, directional bash and openly licensed audio."""
+import hashlib
+import argparse
+import json
+import math
+import struct
+from pathlib import Path
+from build_bed_animation import SOURCES, add, animation_keys, boundary_value, dot, inverse, length, mul, read_kf, sub, tracks, turn, unit
+from build_casting_animation import bone_parent
+from build_guard_animation import FAMILIES, RIGS, RAISE_SECONDS, LOWER_SECONDS, BASH_SECONDS, HIT_SECONDS, TIMING, BEAST_FP_FILE, BEAST_FP_SHA256
+
+ROOT = Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--meshes',type=Path,help='Official KF inputs for independent native-stance geometry checks')
+args=parser.parse_args()
+
+
+def frame(bones, side, time, parent=((0,0,0),(1,0,0,0))):
+    p, q = parent
+    for part in ('Clavicle','UpperArm','Forearm','Hand'):
+        rotation, position, _ = bones['Bip01 '+side+' '+part]
+        p = add(p, turn(q, position[1][0][1]))
+        q = mul(q, boundary_value(rotation,time,None))
+    return p, q
+
+
+def shaft_contact(left,right,attachment,offset):
+    # Describe contact in the palm's frame, allowing a roll about the weapon
+    # axis while rejecting grip sliding, separation or a change of shaft angle.
+    lp,lq=left;rp,rq=right
+    origin=add(rp,turn(rq,offset))
+    direction=turn(mul(rq,attachment),(0,1,0))
+    axial=dot(sub(lp,origin),direction)
+    radial=add(sub(origin,lp),tuple(axial*v for v in direction))
+    return axial,turn(inverse(lq),direction),turn(inverse(lq),radial)
+
+
+def finger_frames(bones,side,time):
+    prefix='Bip01 '+side+' ';world={}
+    def fk(name):
+        if name not in world:
+            rotation,position,_=bones[name]
+            p,q=position[1][0][1],boundary_value(rotation,time,None)
+            parent=bone_parent(name)
+            if parent!=prefix+'Hand':
+                pp,pq=fk(parent);p,q=add(pp,turn(pq,p)),mul(pq,q)
+            world[name]=(p,q)
+        return world[name]
+    for name in bones:
+        if name.startswith(prefix+'Finger'):fk(name)
+    return world
+
+
+def check_support_closure(bones,time,source_frame,rig,family):
+    # Check authored phalange openings independently of the builder. Actual
+    # skinned triangle/haft intersection is covered by test_guard_skin_contact.
+    openings=({'1':(13,-51,38),'2':(1,-36,25),'3':(-12,2,-10),'4':(-5,-29,5)} if family=='greatsword' else
+              {'1':(3,-61,37),'2':(-4,-44,16),'3':(-10,-13,-13),'4':(-15,-45,1)})
+    for name in finger_frames(bones,'L',time):
+        source_name=name.replace(' L ',' R ')
+        _,source_q=source_frame(source_name);_,parent_q=source_frame(bone_parent(source_name))
+        q=mul(inverse(parent_q),source_q);expected=(q[0],-q[1],-q[2],q[3])
+        digit=name.split('Finger')[1]
+        if digit[0] in openings:
+            angle=math.radians(openings[digit[0]][int(digit[1:] or 0)])/2
+            expected=mul((math.cos(angle),0,0,math.sin(angle)),expected)
+        actual=boundary_value(bones[name][0],time,None)
+        assert abs(dot(actual,expected))>.99999,(rig,family,name,'FP support finger loses authored surface clearance')
+
+
+for rig in RIGS:
+    blocks=read_kf((ROOT/'Animations'/rig/'requiem_guard.kf').read_bytes())
+    keys, bones=animation_keys(blocks), tracks(blocks)
+    assert len(keys)==36, (rig,len(keys))
+    assert not any(part in name for name in bones for part in ('Camera','Weapon','Shield','Spine','Head','Pelvis','Parry'))
+    assert all(any(part in name for part in ('Clavicle','UpperArm','Forearm','Hand','Finger')) for name in bones)
+    groups={name.split(':')[0] for name in keys}
+    assert len(groups)==16
+    for name,(rotation,position,scaling) in bones.items():
+        assert len(position[1])==1 and not scaling[1]
+        assert all(abs(dot(q,q)-1)<1e-5 for _,q,_ in rotation[1])
+        assert all(a[0]<b[0] for a,b in zip(rotation[1],rotation[1][1:]))
+        for group in groups:
+            start,stop=(keys[group+': '+key]for key in ('start','stop'))
+            samples=[q for t,q,_ in rotation[1] if start<=t<=stop]
+            assert all(dot(a,b)>.98 for a,b in zip(samples,samples[1:])),(rig,group,name,'rotation step')
+    for side in ('L','R'):
+        if not rig.endswith('.1st'):
+            hand=bones['Bip01 '+side+' Hand'];along=unit(hand[1][1][0][1])
+            held=keys['requiemguardunarmed: stop']
+            times=[held]+[t for t,q,_ in hand[0][1] if any(keys[group+': start']<=t<=keys[group+': stop'] for group in ('requiemguardunarmed','requiemguardunarmedlower'))]
+            for time in times:
+                direction=turn(boundary_value(hand[0],time,None),(1,0,0))
+                assert dot(unit(direction),along)>.999999,(rig,side,'bent TP unarmed wrist',time)
+        prefix='Bip01 '+side+' Finger'
+        fingers=finger_frames(bones,side,keys['requiemguardunarmed: stop'])
+        digits=sorted({name[len(prefix)] for name in fingers if not name.startswith(prefix+'0')})
+        for digit in digits:
+            tip=max((name for name in fingers if name.startswith(prefix+digit)),key=lambda name:int(name[len(prefix)+1:] or 0))
+            assert turn(fingers[tip][1],(1,0,0))[0]<-.55,(rig,side,digit,'finger not folded into the fist')
+        for a,b in zip(digits,digits[1:]):
+            base=fingers[prefix+b][0][2]-fingers[prefix+a][0][2]
+            closed=fingers[prefix+b+'1'][0][2]-fingers[prefix+a+'1'][0][2]
+            assert .45<closed/base<.8,(rig,side,a,b,'spread or crossed fist fingers',closed/base)
+        if len(digits)==4:
+            pinky=turn(fingers[prefix+'42'][1],(1,0,0))
+            ring=turn(fingers[prefix+'32'][1],(1,0,0))
+            assert pinky[1]>ring[1]+.2,(rig,side,'pinky overfolds behind the other fingers')
+        thumb=max((name for name in fingers if name.startswith(prefix+'0')),key=lambda name:int(name[len(prefix)+1:] or 0))
+        p,q=fingers[thumb]
+        folded_surface=max(p[1] for name,(p,q) in fingers.items() if not name.startswith(prefix+'0'))
+        # Permit near-contact while keeping the thumb outside the folded chain.
+        assert p[1]>folded_surface+.3,(rig,side,'thumb intersects the folded finger surface')
+        # A tight thumb can cover the middle phalanx below the knuckle row.
+        assert p[0]<fingers[prefix+digits[0]][0][0],(rig,side,'thumb extended instead of folded outside')
+        assert turn(fingers[prefix+'0'][1],(1,0,0))[2]*(1 if side=='L' else -1)>.5,(rig,side,'thumb base splays away from the curled fingers')
+        assert turn(q,(1,0,0))[2]*(1 if side=='L' else -1)>.8,(rig,side,'thumb does not cross the curled digits')
+        assert abs(turn(q,(1,0,0))[1])<.2,(rig,side,'thumb tip projects away from the closed fingers')
+    for family in FAMILIES:
+        group='requiemguard'+family
+        start,stop=(keys[group+': '+key]for key in ('start','stop'))
+        lower_start,lower_stop=(keys[group+'lower: '+key]for key in ('start','stop'))
+        assert abs(stop-start-RAISE_SECONDS[family])<1e-5
+        assert abs(lower_stop-lower_start-LOWER_SECONDS)<1e-5
+        for rotation,_,_ in bones.values():
+            assert abs(dot(boundary_value(rotation,start,None),boundary_value(rotation,lower_stop,None)))>.99999
+            assert abs(dot(boundary_value(rotation,stop,None),boundary_value(rotation,lower_start,None)))>.99999
+    if args.meshes:
+        data=(args.meshes/RIGS[rig]).read_bytes()
+        assert hashlib.sha256(data).hexdigest()==SOURCES[RIGS[rig]]
+        native_blocks=read_kf(data);native=tracks(native_blocks);native_keys=animation_keys(native_blocks)
+        neutral_native,neutral_keys=native,native_keys
+        for family in FAMILIES:
+            if family=='shield':continue
+            native,native_keys=neutral_native,neutral_keys
+            if rig=='xbase_animkna.1st' and family=='unarmed':
+                data=(args.meshes/BEAST_FP_FILE).read_bytes()
+                assert hashlib.sha256(data).hexdigest()==BEAST_FP_SHA256
+                blocks=read_kf(data);native,native_keys=tracks(blocks),animation_keys(blocks)
+            stance='idlehh' if family=='unarmed' else 'idle2c' if family in ('greatsword','axe') else 'idle2w' if family=='polearm' else 'idle1h'
+            source_time=native_keys[stance+': start'];source_world={}
+            def source_frame(name):
+                if name not in source_world:
+                    rotation,position,_=native[name]
+                    p,q=boundary_value(position,source_time,None),boundary_value(rotation,source_time,None)
+                    parent=bone_parent(name)
+                    if parent:
+                        pp,pq=source_frame(parent);p,q=add(pp,turn(pq,p)),mul(pq,q)
+                    source_world[name]=(p,q)
+                return source_world[name]
+            parent_p,parent_q=source_frame('Bip01 Neck')
+            held=keys['requiemguard'+family+': stop'];owned={}
+            for side in ('L','R'):
+                p,q=parent_p,parent_q
+                for part in ('Clavicle','UpperArm','Forearm','Hand'):
+                    name='Bip01 '+side+' '+part;rotation,position,_=bones[name]
+                    p,q=add(p,turn(q,position[1][0][1])),mul(q,boundary_value(rotation,held,None))
+                    owned[name]=(p,q)
+            if family=='unarmed':
+                for side in ('L','R'):
+                    prefix='Bip01 '+side+' '
+                    shoulder=owned[prefix+'UpperArm'][0];elbow=owned[prefix+'Forearm'][0];wrist,q=owned[prefix+'Hand']
+                    normal,fingers=turn(q,(0,1,0)),turn(q,(1,0,0))
+                    inward,up=(.9,.95) if rig.endswith('.1st') else (.6,.4)
+                    assert normal[1]<-inward and fingers[2]>up,(rig,side,'fist does not face the actor',normal,fingers)
+                    assert elbow[2]<shoulder[2]-2 and elbow[2]<wrist[2]-10,(rig,side,'raised elbow',shoulder,elbow,wrist)
+                    if not rig.endswith('.1st'):
+                        left=owned['Bip01 L UpperArm'][0];right=owned['Bip01 R UpperArm'][0]
+                        across=sub(right,left);width=math.hypot(across[0],across[1]);across=(across[0]/width,across[1]/width,0)
+                        center=tuple((a+b)*.5 for a,b in zip(left,right))
+                        lateral=dot(sub(elbow,center),across)*(1 if side=='R' else -1)
+                        assert lateral>width*.25,(rig,side,'upper arm crosses the turned chest',lateral,width)
+                    local_hand=boundary_value(bones[prefix+'Hand'][0],held,None)
+                    rest_hand=boundary_value(neutral_native[prefix+'Hand'][0],neutral_keys['idle: start'],None)
+                    deviation=mul(local_hand,inverse(rest_hand));along=unit(bones[prefix+'Hand'][1][1][0][1])
+                    assert dot(unit(turn(deviation,along)),along)>math.cos(math.radians(60)),(rig,side,'folded fist wrist')
+            else:
+                attachment=boundary_value(native['Weapon Bone'][0],source_time,(1,0,0,0))
+                if family in ('greatsword','axe','polearm'):
+                    offset=boundary_value(native['Weapon Bone'][1],source_time,(0,0,0))
+                    expected=shaft_contact(source_frame('Bip01 L Hand'),source_frame('Bip01 R Hand'),attachment,offset)
+                    for time in (keys['requiemguard'+family+': start'],held):
+                        actual=shaft_contact(frame(bones,'L',time,(parent_p,parent_q)),frame(bones,'R',time,(parent_p,parent_q)),attachment,offset)
+                        assert abs(actual[0]-expected[0])<.05,(rig,family,'support grip slides along the shaft')
+                        if rig.endswith('.1st') and family in ('greatsword','axe') and time==held:
+                            d,p=actual[1:]
+                            check_support_closure(bones,held,source_frame,rig,family)
+                            assert length(sub(d,(0,0,-1)))<1e-4,(rig,family,'FP shaft tilts away from the supporting knuckle row',d)
+                            assert length(sub(p,(5.72,2.12,0)))<.01,(rig,family,'FP shaft misses the enclosing supporting palm',p)
+                        else:
+                            assert length(sub(actual[1],expected[1]))<1e-4,(rig,family,'support grip turns off the shaft')
+                            assert length(sub(actual[2],expected[2]))<.05,(rig,family,'support palm loses shaft contact')
+                    for side in ('L','R'):
+                        elbow=owned['Bip01 '+side+' Forearm'][0]
+                        wrist_margin=5 if side=='L' else 3
+                        assert elbow[2]<owned['Bip01 '+side+' UpperArm'][0][2]-3 and elbow[2]<owned['Bip01 '+side+' Hand'][0][2]-wrist_margin,(rig,family,side,'two-hand elbow rises toward the face or above the grip')
+                    if family in ('greatsword','axe') and not rig.endswith('.1st'):
+                        left=owned['Bip01 L UpperArm'][0];right=owned['Bip01 R UpperArm'][0]
+                        across=sub(right,left);across=unit((across[0],across[1],0));front=(-across[1],across[0],0)
+                        center=tuple((a+b)*.5 for a,b in zip(left,right));half_width=dot(sub(right,center),across)
+                        # Sample both complete limb segments against a chest
+                        # envelope, including forearm crossings before the fist.
+                        # Native mesh inspection remains necessary for replacers.
+                        for side in ('L','R'):
+                            points=[owned['Bip01 '+side+' '+part][0] for part in ('UpperArm','Forearm','Hand')]
+                            for a,b in zip(points,points[1:]):
+                                for t in (.2,.4,.6,.8,1):
+                                    point=tuple(x+(y-x)*t for x,y in zip(a,b));offset=sub(point,center)
+                                    lateral=dot(offset,across);depth=dot(offset,front);height=offset[2]+8
+                                    clearance=(lateral/(half_width*.8+2))**2+(depth/12)**2+(height/14)**2
+                                    assert clearance>1,(rig,family,side,'arm intersects the chest envelope',t,clearance)
+                direction=turn(mul(owned['Bip01 R Hand'][1],attachment),(0,1,0))
+                sign=1 if family=='polearm' else -1
+                transverse=-dot(direction,across) if family in ('greatsword','axe') and not rig.endswith('.1st') else direction[0]*sign
+                assert abs(direction[2])<.2 and transverse>.95,(rig,family,'weapon is not horizontal across its native stance',direction)
+                if family in ('sword','supported'):
+                    shoulder=owned['Bip01 R UpperArm'][0];wrist=owned['Bip01 R Hand'][0]
+                    height=wrist[2]-shoulder[2]
+                    assert 0<height<8,(rig,family,'guard hand misses the revised FP/TP height',height)
+                    # Retain native rest rather than prescribing a universal
+                    # height: the beast idle has its own hunched proportions.
+                    for name,(rotation,position,scaling) in bones.items():
+                        if ' L ' not in name:continue
+                        expected=unit(boundary_value(native[name][0],source_time,None))
+                        for group in ('requiemguard'+family,'requiemguard'+family+'lower'):
+                            for time,q,tangent in rotation[1]:
+                                if keys[group+': start']<=time<=keys[group+': stop']:
+                                    assert abs(dot(q,expected))>.999999,(rig,family,name,'free arm left its native idle pose',time)
+                    if not rig.endswith('.1st'):
+                        left=owned['Bip01 L UpperArm'][0];right=owned['Bip01 R UpperArm'][0]
+                        across=sub(right,left);width=math.hypot(across[0],across[1]);across=(across[0]/width,across[1]/width,0)
+                        center=tuple((a+b)*.5 for a,b in zip(left,right))
+                        for part,drop in (('Forearm',8),('Hand',10)):
+                            point=owned['Bip01 L '+part][0]
+                            assert point[2]<left[2]-drop,(rig,family,part,'free arm is raised')
+                            lateral=-dot(sub(point,center),across)
+                            assert lateral>width*.5,(rig,family,part,'free arm crosses the turned chest',lateral,width)
+                        elbow=owned['Bip01 R Forearm'][0]
+                        lateral=dot(sub(elbow,center),across)
+                        assert lateral>width*.35,(rig,family,'armed elbow folds inward against the torso',lateral,width)
+                        assert elbow[2]<right[2]-4,(rig,family,'armed elbow is raised above its outward guard')
+                        hand='Bip01 R Hand'
+                        local_hand=boundary_value(bones[hand][0],held,None)
+                        rest_hand=boundary_value(neutral_native[hand][0],neutral_keys['idle: start'],None)
+                        deviation=mul(local_hand,inverse(rest_hand));along=unit(bones[hand][1][1][0][1])
+                        assert dot(unit(turn(deviation,along)),along)>math.cos(math.radians(45)),(rig,family,'outward armed elbow folds the wrist')
+                if rig.endswith('.1st') and family in ('sword','supported'):
+                    assert owned['Bip01 R Forearm'][0][2]<owned['Bip01 R Hand'][0][2]-10,(rig,family,'FP armed elbow obscures the view')
+                for side in ('L','R') if family in ('greatsword','axe','polearm') else ('R',):
+                    name='Bip01 '+side+' Hand'
+                    local_hand=boundary_value(bones[name][0],held,None)
+                    rest_hand=boundary_value(neutral_native[name][0],neutral_keys['idle: start'],None)
+                    along=unit(bones[name][1][1][0][1]);deviation=mul(local_hand,inverse(rest_hand))
+                    assert dot(unit(turn(deviation,along)),along)>math.cos(math.radians(60)),(rig,family,side,'folded weapon wrist')
+    held=keys['requiemguardshield: stop']
+    for kind,duration in (('hit',HIT_SECONDS),('bash',BASH_SECONDS)):
+        group='requiemguardshield'+kind
+        start,stop=(keys[group+': '+key] for key in ('start','stop'))
+        assert abs(stop-start-duration)<1e-5
+        for rotation,_,_ in bones.values():
+            expected=boundary_value(rotation,held,None)
+            for t in (start,stop):
+                assert abs(dot(expected,boundary_value(rotation,t,None)))>.99999,(rig,kind,'handover mismatch')
+    start,windup,hit,recovery,stop=(keys['requiemguardshieldbash: '+key]for key in ('start','windup','hit','recovery','stop'))
+    assert start<windup<hit<recovery<stop
+    assert abs(hit-start-TIMING['shieldBashHitSeconds'])<1e-5
+    left_start,left_hit=frame(bones,'L',start),frame(bones,'L',hit)
+    left_windup=frame(bones,'L',windup)
+    assert length(sub(left_hit[0],left_start[0]))>5,(rig,'no forward stroke')
+    assert dot(sub(left_hit[0],left_start[0]),sub(left_windup[0],left_start[0]))<0,(rig,'windup faces wrong direction')
+    assert abs(dot(left_start[1],left_hit[1]))>.99999,(rig,'shield turns edge-first')
+    for t,q,_ in bones['Bip01 R Hand'][0][1]:
+        if start<=t<=stop:
+            for name,(rotation,_,_) in bones.items():
+                if ' R ' in name:
+                    assert abs(dot(boundary_value(rotation,held,None),boundary_value(rotation,t,None)))>.99999
+
+sources=json.loads((ROOT/'THIRD_PARTY_LICENSES/KenneyImpactSounds.sources.json').read_text())
+assert sources['license']=='CC0-1.0' and 'CC0' in (ROOT/sources['licenseFile']).read_text()
+for row in sources['files']:
+    data=(ROOT/row['file']).read_bytes()
+    assert hashlib.sha256(data).hexdigest()==row['sha256']
+    offset=data.index(b'\x01vorbis')+7
+    version,channels,rate=struct.unpack_from('<IBI',data,offset)
+    assert version==0 and 1<=channels<=2 and rate==44100
+    assert struct.unpack_from('<Q',data,data.rfind(b'OggS')+6)[0]>0
+print('PASS: five own Guard rigs, compact fists with exterior folded thumbs, exact raise/lower/hold boundaries, face-forward bash, isolated arms, and five licensed CC0 sounds.')
+if args.meshes:
+    print('PASS: native-stance palms, both lowered elbows, TP chest clearance, horizontal weapons, shaft contact and bounded wrists on all five rigs.')

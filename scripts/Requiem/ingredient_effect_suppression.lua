@@ -243,7 +243,24 @@ local function clearEffects(id)
     return replaceEffects(id, {})
 end
 
+local function applyIngredientValues()
+    local overrides = (balance.alchemyMvp or {}).ingredientValueOverrides or {}
+    for id, configured in pairs(overrides) do
+        local source = content.ingredients.records[id]
+        local value = tonumber(configured)
+        if source and value then
+            -- Keep the winning native name/model/script/weight and effect array.
+            -- Later marker overrides inherit this authored price through template.
+            content.ingredients.records[id] = {
+                template = source,
+                value = math.max(0, math.floor(value)),
+            }
+        end
+    end
+end
+
 local function onContentFilesLoaded()
+    applyIngredientValues()
     if not ensureFoodMarkerEffect() then
         error('[Requiem:IngredientClassification] failed to create requiem_food_marker')
     end

@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-28",
+  "status": "IMPLEMENTED; user live Blighted Rat stationary deadband reproduced and native repaired repeated bites TESTED; other-source native validation UNTESTED",
+  "originalScreenshot": "screenshot072.png",
+  "nativeFailure": {
+    "sourceActorId": "@0x5b1",
+    "sourceRecordId": "rat_blighted",
+    "actorPosition": [
+      3652.074462890625,
+      -53068.9375,
+      1156.7913818359375
+    ],
+    "playerPosition": [
+      3704.197998046875,
+      -53169.5546875,
+      1180.446044921875
+    ],
+    "physicalGap": 24.191725114211,
+    "preferredStartGap": 24,
+    "nativeBiteReach": 32,
+    "yawDegrees": 7.6098836953014,
+    "navigationArrivalTolerance": 4,
+    "cause": "Valid opposing surface rays admitted a physical gap already within32. Desired remaining approach0.1917 lay within navigator arrival4, but attack gate required<=24, leaving a permanent stationary deadband. No collider-overlap/terrain-ray failure in this case."
+  },
+  "repair": "Acquire at min(reach, preferredGap + existing bite navigation destination tolerance). Current rat/Forager limits28/40, preferred movement goals24/36 and strict actual Hit32/48 unchanged. Hound unaffected. No new configurable number or saved state.",
+  "nativeMethod": "User running game inspected in place via supported Lua console; no Player movement. Public debug.reloadLua applied fix, conservatively released the current combat episode and rat returned to Wander. After reading its Wander package, restored the SAME test rat to captured coordinates/heading, without forced Combat, attacks or resource changes; existing perception naturally restarted Combat and regular attacks. Player coordinates verified unchanged. Game left open on verified main-menu pause; no save/load or extra Requiem script/registration.",
+  "nativeAfter": {
+    "firstStart": "[01:11:23.483 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_START | variant=normal1 | group=attack1 | serial=7 | surfaceGap=24.9 | reach=32.0",
+    "firstHit": "[01:11:23.915 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal1 | serial=7 | surfaceGap=6.4 | reach=32.0",
+    "hitsObserved": 58,
+    "firstSixHits": [
+      "[01:11:23.915 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal1 | serial=7 | surfaceGap=6.4 | reach=32.0",
+      "[01:11:25.221 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal2 | serial=8 | surfaceGap=12.2 | reach=32.0",
+      "[01:11:26.501 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal3 | serial=9 | surfaceGap=0.4 | reach=32.0",
+      "[01:11:27.835 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal1 | serial=10 | surfaceGap=8.5 | reach=32.0",
+      "[01:11:29.167 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal2 | serial=11 | surfaceGap=14.5 | reach=32.0",
+      "[01:11:30.451 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal3 | serial=12 | surfaceGap=2.2 | reach=32.0"
+    ],
+    "verifiedPlayer": "[01:12:21.268 I] L@0x1[scripts/omw/console/player.lua]:\t[CloseBiteProbe] VERIFIED_PLAYER\t(3704.197998046875, -53169.5546875, 1180.446044921875)\t9375",
+    "selectedEvents": [
+      "[01:11:23.224 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] DECISION | combat-requested | mode=combat | target=@0x1",
+      "[01:11:23.224 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] RUN_CONTROL | pathPoints=2",
+      "[01:11:23.483 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_START | variant=normal1 | group=attack1 | serial=7 | surfaceGap=24.9 | reach=32.0",
+      "[01:11:23.915 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal1 | serial=7 | surfaceGap=6.4 | reach=32.0",
+      "[01:11:23.932 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b1 | variant=normal1 | serial=7 | raw=15",
+      "[01:11:24.716 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_START | variant=normal2 | group=attack2 | serial=8 | surfaceGap=24.9 | reach=32.0",
+      "[01:11:25.221 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal2 | serial=8 | surfaceGap=12.2 | reach=32.0",
+      "[01:11:25.235 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b1 | variant=normal2 | serial=8 | raw=15",
+      "[01:11:26.022 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_START | variant=normal3 | group=attack3 | serial=9 | surfaceGap=25.2 | reach=32.0",
+      "[01:11:26.501 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal3 | serial=9 | surfaceGap=0.4 | reach=32.0",
+      "[01:11:26.518 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b1 | variant=normal3 | serial=9 | raw=15",
+      "[01:11:27.414 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_START | variant=normal1 | group=attack1 | serial=10 | surfaceGap=26.9 | reach=32.0",
+      "[01:11:27.835 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal1 | serial=10 | surfaceGap=8.5 | reach=32.0",
+      "[01:11:27.844 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b1 | variant=normal1 | serial=10 | raw=15",
+      "[01:11:28.670 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_START | variant=normal2 | group=attack2 | serial=11 | surfaceGap=27.4 | reach=32.0",
+      "[01:11:29.167 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal2 | serial=11 | surfaceGap=14.5 | reach=32.0",
+      "[01:11:29.186 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b1 | variant=normal2 | serial=11 | raw=15",
+      "[01:11:29.968 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_START | variant=normal3 | group=attack3 | serial=12 | surfaceGap=27.2 | reach=32.0",
+      "[01:11:30.451 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal3 | serial=12 | surfaceGap=2.2 | reach=32.0",
+      "[01:11:30.495 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b1 | variant=normal3 | serial=12 | raw=15",
+      "[01:11:31.277 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_START | variant=normal1 | group=attack1 | serial=13 | surfaceGap=27.0 | reach=32.0",
+      "[01:11:31.742 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal1 | serial=13 | surfaceGap=8.8 | reach=32.0"
+    ]
+  },
+  "checks": {
+    "syntax": 2,
+    "models": 5,
+    "registrations": 202,
+    "newModelCases": [
+      "real executor/runner at stationary screenshot gap24.191725 for200frames with>=5 hits",
+      "exact acquisition28/40, just outside closes toward preferred24/36",
+      "oversized arrival tolerance cannot acquire beyond32/48",
+      "old-threshold mutation fails screenshot gap regression"
+    ]
+  },
+  "nativeDiagnostics": [
+    "[01:01:42.746 I] L@0x1[scripts/omw/console/player.lua]:\t[CloseBiteProbe] ROOTS\t@0x5b1\t(3652.074462890625, -53068.9375, 1156.7913818359375)\t(3704.197998046875, -53169.5546875, 1180.446044921875)\tBBOX\t(3637.5732421875, -53051.9140625, 1173.7625732421875)\t(53.42626953125, 67.55859375, 25.177734375)",
+    "[01:02:13.816 I] L@0x1[scripts/omw/console/player.lua]:\t[CloseBiteProbe] RAY\t0.35\t(3652.074462890625, -53068.9375, 1166.209228515625)\t(3704.197998046875, -53169.5546875, 1189.8638916015625)\ttrue\tobject@0x1 (NPC, \"player\")\t(3690.729736328125, -53143.5546875, 1183.751708984375)\tREVERSE\ttrue\tobject@0x5b1 (Creature, \"rat_blighted\")\t(3679.8369140625, -53122.52734375, 1178.808349609375)",
+    "[01:02:13.816 I] L@0x1[scripts/omw/console/player.lua]:\t[CloseBiteProbe] RAY\t0.65\t(3652.074462890625, -53068.9375, 1181.31591796875)\t(3704.197998046875, -53169.5546875, 1204.9705810546875)\ttrue\tobject@0x1 (NPC, \"player\")\t(3690.729736328125, -53143.5546875, 1198.8583984375)\tREVERSE\ttrue\tobject@0x5b1 (Creature, \"rat_blighted\")\t(3679.8369140625, -53122.52734375, 1193.9150390625)",
+    "[01:02:41.044 I] L@0x1[scripts/omw/console/player.lua]:\t[CloseBiteProbe] ADMISSION\t24.191725114211\tnil\tSTART\t24\tREACH\t32\tYAW\t7.6098836953014",
+    "[01:10:25.510 I] Global[scripts/omw/console/global.lua]:\t[CloseBiteProbe] AFTER_RELOAD\t(3914.85546875, -50795.91796875, 880.4327392578125)\t(3704.197998046875, -53169.5546875, 1180.446044921875)",
+    "[01:10:43.817 I] L@0x5b1[scripts/omw/console/local.lua]:\t[CloseBiteProbe] PACKAGE\tWander\tnil",
+    "[01:11:17.693 I] Global[scripts/omw/console/global.lua]:\t[CloseBiteProbe] RESTORE_CASE\t@0x5b1\t(3652.074462890625, -53068.9375, 1156.7913818359375)\t(3704.197998046875, -53169.5546875, 1180.446044921875)",
+    "[01:12:21.268 I] L@0x1[scripts/omw/console/player.lua]:\t[CloseBiteProbe] VERIFIED_PLAYER\t(3704.197998046875, -53169.5546875, 1180.446044921875)\t9375"
+  ],
+  "sourceSha256": {
+    "scripts/Requiem/predator_attacks.lua": "82db086d96607ce21ce97cee703599634721bfa5797ec7c310068c22b5c0406c",
+    "tools/test_small_animal_attacks.lua": "87a3189795d967a571761f041447a88516efcd3defaa4b804c00fb11935af027"
+  },
+  "nativeLogSha256": "62e01ec55f591144d08d8a689ea2ed44d0f1c7aaacf6a31cc8196c5b22a39dfc"
+}

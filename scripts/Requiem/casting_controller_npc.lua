@@ -1,4 +1,4 @@
----@omw-context npc
+---@omw-context npc creature
 -- Morrowind Requiem v0.96z81gs NPC MAGIC CONTROLLER
 --
 -- NPCs use the same declarative Requiem spell profiles/cost authority and the
@@ -6,9 +6,7 @@
 -- is *who requests the cast*: player input for the player, Combat Brain / NPC
 -- AI for an NPC.
 --
--- Current concrete executor coverage is Conjuration (18 implemented summon
--- profiles).  The controller is intentionally executor-dispatched so future
--- Alteration/Destruction/etc. profiles plug into this same actor-symmetric path.
+-- Explicit cast requests use the caller's target. Spell selection belongs to the caller.
 
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
@@ -24,6 +22,7 @@ local profiles = require('scripts.Requiem.spell_cast_profiles')
 local costRules = require('scripts.Requiem.magic_cost_rules')
 local catalog = require('scripts.Requiem.spell_catalog')
 local castVfx = require('scripts.Requiem.casting_vfx')
+local castingStatus = require('scripts.Requiem.casting_status_rules')
 
 local Actor = types.Actor
 local cfg = ((balance.magicCasting or {}).npc or {})
@@ -60,6 +59,9 @@ end
 local function log(message)
     if cfg.debugLogging ~= false then if requiemDebugEnabled() then print(TAG .. ' ' .. tostring(message)) end end
 end
+
+local castAnimation=require('scripts.Requiem.cast_animation')
+local preparedTimeline=castAnimation.new(function(msg) log('[Requiem:CastingAnimation] '..msg) end)
 
 local function actorPerks()
     return I.RequiemActorPerks or I.RequiemPerks
@@ -166,6 +168,7 @@ local function startWindupSound(spellId, source, prepareTime)
 end
 
 local function playReleaseSound(spellId)
+    castVfx.release(spellId)
     local audio = castCfg.preparedReleaseAudio or {}
     if audio.enabled == false or not core.sound or type(core.sound.playSound3d) ~= 'function' then return false end
     local school = spellSchool(spellId)
@@ -199,8 +202,10 @@ local function animationOptions(startKey, stopKey, speed, autoDisable)
         loops = 0,
         forceLoop = false,
         autoDisable = autoDisable == true,
-        blendMask = animation.BLEND_MASK.UpperBody,
-        priority = upperBodyPriorities(),
+        blendMask = state and state.route and state.route.leftArmOnly and animation.BLEND_MASK.LeftArm
+            or state and state.route and state.route.rightArmOnly and animation.BLEND_MASK.RightArm or animation.BLEND_MASK.UpperBody,
+        priority = state and state.route and state.route.leftArmOnly and {[animation.BONE_GROUP.LeftArm]=animation.PRIORITY.Block}
+            or state and state.route and state.route.rightArmOnly and {[animation.BONE_GROUP.RightArm]=animation.PRIORITY.Block} or upperBodyPriorities(),
     }
 end
 
@@ -210,15 +215,12 @@ local function hasAnimationGroup(group)
 end
 
 local function resolveAnimation()
-    local group = tostring(cfg.animationGroup or 'quickbuff')
-    if group ~= '' and hasAnimationGroup(group) then
-        return group, { start='start', release='release', stop='stop' }
+    local route=castAnimation.resolve(state.profile,'quick')
+    state.route=route
+    if hasAnimationGroup(route.group) then
+        return route.group,{start=route.startKey,release=route.readyKey,stop=route.stopKey}
     end
-    local fallback = tostring(cfg.fallbackAnimationGroup or 'spellcast')
-    if fallback ~= '' and hasAnimationGroup(fallback) then
-        return fallback, { start='self start', release='self release', stop='self stop' }
-    end
-    return nil, nil
+    return nil,nil
 end
 
 local function startWindupAnimation(prepareTime)
@@ -228,12 +230,17 @@ local function startWindupAnimation(prepareTime)
         log('ANIMATION UNAVAILABLE | gameplay timer remains authoritative')
         return false
     end
+    if state.mode ~= 'quick' then
+        state.continuousAnimation = true
+        return preparedTimeline.start(castAnimation.resolve(state.profile,
+            state.empowered and 'preparedEmpowered' or 'preparedNormal'),prepareTime,state.spellId)
+    end
     local group, keys = resolveAnimation()
     if not group then
         log('ANIMATION GROUP MISSING | gameplay timer remains authoritative')
         return false
     end
-    local natural = math.max(0.05, number(cfg.naturalWindupSeconds, 0.34))
+    local natural = animation.getTextKeyTime(self,group..': '..keys.release)-animation.getTextKeyTime(self,group..': '..keys.start)
     local speed = prepareTime > 0.0 and clamp(natural / prepareTime, 0.05, 3.0) or 1.0
     pcall(animation.cancel, self, group)
     local ok, err = pcall(controller.playBlendedAnimation, group,
@@ -264,6 +271,7 @@ local function releaseAnimation()
 end
 
 local function cancelAnimation()
+    preparedTimeline.cancel()
     if state and state.animationGroup then pcall(animation.cancel, self, state.animationGroup) end
 end
 
@@ -344,6 +352,26 @@ local function chooseMode(profile, requested)
 end
 
 local function executeDirect(spellId, executor, castState)
+    if executor=='targeted-direct' then
+        local api=I.RequiemTargetedSpells
+        local target=castState.target
+        if castState.profile.targetSelf or castState.profile.ownedNova then target=self.object end
+        return api and api.releaseAt(spellId,target,castState.empowered,castState.reservedCost)==true,'targeted'
+    end
+    if executor=='self-buff-direct' and castState.profile.releaseInterface=='RequiemElementalCloak' then
+        local api=I.RequiemElementalCloak
+        return api and api.cast(spellId,castState.empowered),'cloak'
+    end
+    if executor=='self-buff-direct' and castState.profile.managedSelfBuff then
+        local api=I[castState.profile.releaseInterface]
+        if not api or type(api.applied)~='function' or type(api.canRelease)~='function' then
+            return false,'maintained-interface-unavailable'
+        end
+        local okCan,can=pcall(api.canRelease,spellId)
+        if not okCan or can~=true then return false,'maintained-release-rejected' end
+        local ok,applied=pcall(api.applied,spellId,castState.empowered==true,nil)
+        return ok and applied==true,ok and 'maintained' or tostring(applied)
+    end
     if executor == 'conjuration-direct' then
         local conj = I.RequiemConjuration
         if not conj or type(conj.castDirect) ~= 'function' then return false, 'conjuration-interface-unavailable' end
@@ -372,6 +400,9 @@ end
 local function clearState(reason, refund)
     if not state then return end
     local old = state
+    if old.phase=='channeling' and I.RequiemDetectChannel then
+        I.RequiemDetectChannel.setExternalActive(false,reason,old.channelProvider)
+    end
     stopWindupSound(reason)
     castVfx.stop(reason or 'clear-state')
     cancelAnimation()
@@ -385,12 +416,26 @@ end
 
 local function releaseCurrent()
     if not state then return false end
+    if castingStatus.blocksSpell(self) then clearState('silenced',true);return false end
     local s = state
+    if not profiles.hasRequiredHands(s.profile,self) then clearState('hands-occupied',true);return false end
     stopWindupSound('release')
-    releaseAnimation()
+    if not s.continuousAnimation then releaseAnimation() end
     playReleaseSound(s.spellId)
 
-    local ok, detail = executeDirect(s.spellId, s.executor, s)
+    if s.channelProvider then
+        local api=I.RequiemDetectChannel
+        if api and api.setExternalActive(true,'actor-cast',s.channelProvider,{target=s.target,empowered=s.empowered}) then
+            s.phase='channeling'
+            if s.continuousAnimation and s.profile.masterRitual and s.profile.animationHand=='both'
+                and not preparedTimeline.adoptChannelHold() then clearState('channel-pose-unavailable',false);return false end
+            return true
+        end
+        clearState('channel-unavailable',false)
+        return false
+    end
+    local dispatched,ok,detail=pcall(executeDirect,s.spellId,s.executor,s)
+    if not dispatched then detail,ok=ok,false end
     castVfx.stop(ok and 'release' or 'release-failed')
     if not ok then
         local reserved = s.reservedCost
@@ -417,15 +462,25 @@ local function requestCast(spellId, target, options)
     options = type(options) == 'table' and options or {}
     spellId = tostring(spellId or options.spellId or '')
     if cfg.enabled == false then return false, 'npc-magic-disabled' end
+    if castingStatus.blocksSpell(self) then return false,'silenced' end
+    local control=I.RequiemIllusionControl
+    if control and control.isControlled and control.isControlled() then return false,'illusion-control' end
+    local elemental=I.RequiemElementalControl
+    if elemental and ((elemental.isFrozen and elemental.isFrozen())
+        or (elemental.isShocked and elemental.isShocked())) then
+        return false, 'elemental-control'
+    end
     if spellId == '' then return false, 'missing-spell' end
     if state then return false, 'busy' end
     if cooldown > 0.0 then return false, 'cooldown' end
 
     local profile = profiles.get(spellId)
-    if not profile or tostring(profile.type or 'release') ~= 'release' then
+    if not profile then
         return false, 'missing-requiem-cast-profile'
     end
-    local executor = profiles.releaseExecutor(profile)
+    if not profiles.hasRequiredHands(profile,self) then return false,'hands-occupied' end
+    local channel=profile.type=='channel' and profile.channelInterface=='RequiemDetectChannel'
+    local executor = channel and 'channel' or profiles.releaseExecutor(profile)
     if not executor then return false, 'missing-release-executor' end
 
     local mode, empowered, modeErr = chooseMode(profile, options.mode)
@@ -438,9 +493,10 @@ local function requestCast(spellId, target, options)
     local empoweredDef = empowered and profiles.empoweredDefinition(profile) or nil
     local magickaMultiplier = empoweredDef and math.max(0.0, number(empoweredDef.magickaMultiplier, 1.0)) or 1.0
     local durationMultiplier = empoweredDef and math.max(0.0, number(empoweredDef.durationMultiplier, 1.0)) or 1.0
-    local breakdown = costRules.getCostBreakdown(spellId)
-    if not breakdown then return false, 'missing-cost-breakdown' end
-    local finalCost = math.max(0.0, number(breakdown.finalCost, 0.0)) * magickaMultiplier
+    local breakdown = not channel and costRules.getCostBreakdown(spellId)
+    if not channel and not breakdown then return false, 'missing-cost-breakdown' end
+    local baseCost=breakdown and math.max(0,number(breakdown.finalCost)) or 0
+    local finalCost=baseCost*magickaMultiplier
 
     -- Auto prefers Empowered only when both the configured reserve fraction and
     -- actual affordability permit it.  Otherwise it falls back rather than
@@ -452,7 +508,7 @@ local function requestCast(spellId, target, options)
             magickaMultiplier = 1.0
             durationMultiplier = 1.0
             mode = profiles.quickCastEnabled(profile) and 'quick' or 'ready'
-            finalCost = math.max(0.0, number(breakdown.finalCost, 0.0))
+            finalCost=baseCost
         end
     end
 
@@ -465,7 +521,8 @@ local function requestCast(spellId, target, options)
 
     sequence = sequence + 1
     local prepareTime = math.max(0.0, profiles.prepareTime(profile, empowered))
-    local hold = mode == 'ready' and math.max(0.0, number(options.readyHoldSeconds or options.holdSeconds, 0.0)) or 0.0
+        * castingStatus.castTimeMultiplier(self)
+    local hold = mode ~= 'quick' and math.max(0.0, number(options.readyHoldSeconds or options.holdSeconds, 0.0)) or 0.0
     state = {
         token = sequence,
         spellId = spellId,
@@ -480,19 +537,31 @@ local function requestCast(spellId, target, options)
         reservedCost = finalCost,
         elapsed = 0.0,
         phase = 'preparing',
+        channelProvider=channel and (profile.channelProvider or spellId),
         target = valid(target) and target or resolveTarget(options),
         source = tostring(options.source or 'npc-ai'),
         windupSoundId = nil,
     }
 
-    local vfxOk, vfx = castVfx.start(spellId)
+    if mode ~= 'quick' or channel then
+        Actor.setStance(self,Actor.STANCE.Spell)
+        if self.controls then self.controls.use=self.ATTACK_TYPE.NoAttack end
+    end
+    local vfxOk, vfx = castVfx.start(spellId,state.empowered and 'preparedEmpowered' or 'quick',
+        {preparing=true,profile=profile})
     log(string.format('CAST VFX START | spell=%s | effect=%s | particle=%s | castStatic=%s | handModel=%s | castModel=%s | left=%s | right=%s | cast=%s | ok=%s',
         spellId, tostring(vfx and vfx.effectId or 'none'), tostring(vfx and vfx.particle or ''),
         tostring(vfx and vfx.castStatic or ''), tostring(vfx and vfx.handModel or ''),
         tostring(vfx and vfx.castModel or ''), tostring(vfx and vfx.left or false),
         tostring(vfx and vfx.right or false), tostring(vfx and vfx.cast or false), tostring(vfxOk)))
     startWindupSound(spellId, state.source, prepareTime)
-    startWindupAnimation(prepareTime)
+    if not startWindupAnimation(prepareTime) and state.continuousAnimation then
+        if self.type~=types.Creature then
+            clearState('animation-unavailable',true);return false,'animation-unavailable'
+        end
+        preparedTimeline.cancel()
+        state.continuousAnimation=false
+    end
     log(string.format(
         'NPC CAST START | actor=%s | record=%s | spell=%s | mode=%s | empowered=%s | prepare=%.3f | readyHold=%.3f | cost=%.2f | magickaBefore=%.2f | magickaAfter=%.2f | executor=%s | source=%s',
         tostring(self.id), tostring(self.recordId), spellId, mode, tostring(empowered), prepareTime, hold,
@@ -513,16 +582,50 @@ end
 local function onUpdate(dt)
     dt = math.max(0.0, number(dt, 0.0))
     cooldown = math.max(0.0, cooldown - dt)
+    if core.isWorldPaused() then return end
+    if not state then preparedTimeline.update(dt);return end
+    if not profiles.hasRequiredHands(state.profile,self) then cancelCast('hands-occupied');return end
+    if castingStatus.blocksSpell(self) then
+        cancelCast('silenced')
+        return
+    end
+    local control=I.RequiemIllusionControl
+    if control and control.isControlled and control.isControlled() then
+        if state then cancelCast('illusion-control') end
+        return
+    end
+    preparedTimeline.update(dt)
     if not state then return end
-
     local health = Actor.stats.dynamic.health(self)
     if health and number(health.current, 1.0) <= 0.0 then
         cancelCast('caster-dead')
         return
     end
 
+    if state.phase=='channeling' then
+        local api=I.RequiemDetectChannel
+        if not api or not api.isActive() or (state.target and not valid(state.target)) then
+            cancelCast('channel-ended')
+        elseif state.profile.channel and state.profile.channel.lockMovement then
+            self.controls.movement=0;self.controls.sideMovement=0
+        end
+        return
+    end
+    if state.profile.ritualLockMovementDuringPreparation then
+        self.controls.movement=0;self.controls.sideMovement=0
+    end
+    if state.continuousAnimation then
+        if self.controls then self.controls.use=self.ATTACK_TYPE.NoAttack end
+        if preparedTimeline.phase()=='none' then cancelCast('animation-lost');return end
+        if state.phase=='releasing' then
+            if preparedTimeline.phase()=='recovery' then releaseCurrent() end
+            return
+        end
+    end
+
     state.elapsed = state.elapsed + dt
-    if state.phase == 'preparing' and state.elapsed + 0.0001 >= state.prepareTime then
+    if state.phase == 'preparing' and state.elapsed + 0.0001 >= state.prepareTime
+        and (not state.continuousAnimation or preparedTimeline.phase()=='hold') then
         if state.readyHoldSeconds > 0.0001 then
             state.phase = 'ready'
             state.elapsed = 0.0
@@ -530,10 +633,14 @@ local function onUpdate(dt)
             log(string.format('NPC CAST READY | actor=%s | spell=%s | hold=%.3f',
                 tostring(self.id), tostring(state.spellId), state.readyHoldSeconds))
         else
-            releaseCurrent()
+            if state.continuousAnimation then
+                stopWindupSound('release');preparedTimeline.resume();state.phase='releasing'
+            else releaseCurrent() end
         end
     elseif state.phase == 'ready' and state.elapsed + 0.0001 >= state.readyHoldSeconds then
-        releaseCurrent()
+        if state.continuousAnimation then
+            preparedTimeline.resume();state.phase='releasing'
+        else releaseCurrent() end
     end
 end
 
@@ -541,11 +648,14 @@ local function onInit()
     state = nil
     cooldown = 0.0
     sequence = 0
-    log(string.format('v0.96z81gq armed | actor=%s | record=%s | sharedProfiles=true | sharedCosts=true | directExecutors=conjuration-direct',
+    log(string.format('v0.96z81gq armed | actor=%s | record=%s | sharedProfiles=true | sharedCosts=true',
         tostring(self.id), tostring(self.recordId)))
 end
 
-local function onLoad()
+local function onLoad(saved)
+    clearState('load',false)
+    if saved and saved.reservedCost then refundMagicka(saved.reservedCost) end
+    preparedTimeline.cancel()
     -- In-progress preparation is deliberately not serialized in this first
     -- actor-symmetric pass; a save/load simply cancels the transient cast.
     state = nil
@@ -558,6 +668,7 @@ return {
         version = 1,
         requestCast = requestCast,
         cancelCast = cancelCast,
+        refundTargetedCost=refundMagicka,
         isCasting = function() return state ~= nil end,
         getState = function()
             if not state then return nil end
@@ -577,7 +688,9 @@ return {
     engineHandlers = {
         onInit = onInit,
         onLoad = onLoad,
-        onUpdate = onUpdate,
+        onSave = function() return state and {reservedCost=state.reservedCost} end,
+        onInactive = function() clearState('inactive',true);preparedTimeline.cancel() end,
+        onUpdate = function(dt) onUpdate(dt);castVfx.update(dt) end,
     },
     eventHandlers = {
         RequiemNpcMagicCastRequest = function(data)

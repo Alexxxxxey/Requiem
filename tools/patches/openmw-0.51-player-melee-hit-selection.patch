@@ -1,0 +1,58 @@
+diff --git a/apps/openmw/mwmechanics/character.cpp b/apps/openmw/mwmechanics/character.cpp
+--- a/apps/openmw/mwmechanics/character.cpp
++++ b/apps/openmw/mwmechanics/character.cpp
+@@ -1015,15 +1015,26 @@
+                 attackType = ESM::Weapon::AT_Slash;
+             else if (action == "thrust hit")
+                 attackType = ESM::Weapon::AT_Thrust;
+             // We want to avoid hit keys that come out of nowhere (e.g. in the follow animation)
+             // and processing multiple hit keys for a single attack
+             if (mReadyToHit)
+             {
++                // Requiem proposal: select the player's armed melee target at contact.
++                // Other actors, unarmed attacks and random creature animations retain
++                // their existing release-time evaluation.
++                if (mPtr == getPlayer() && isRealWeapon(mWeaponType)
++                    && getWeaponType(mWeaponType)->mWeaponClass == ESM::WeaponType::Melee
++                    && !isRandomAttackAnimation(mCurrentWeapon))
++                {
++                    mAttackSuccess = charClass.evaluateHit(mPtr, mAttackVictim, mAttackHitPos);
++                    if (!mAttackSuccess)
++                        mAttackStrength = 0.f;
++                }
+                 charClass.hit(mPtr, mAttackStrength, attackType, mAttackVictim, mAttackHitPos, mAttackSuccess);
+                 mReadyToHit = false;
+             }
+         }
+         else if (isRandomAttackAnimation(groupname) && action == "start")
+         {
+             std::multimap<float, std::string>::const_iterator hitKey = key;
+             // Not all animations have a hit key defined. If there is none, the hit happens with the start key.
+@@ -1152,24 +1163,26 @@
+     void CharacterController::prepareHit()
+     {
+         if (mReadyToHit)
+             return;
+         auto& prng = MWBase::Environment::get().getWorld()->getPrng();
+         mAttackStrength = calculateWindUp();
+         if (mAttackStrength == -1.f)
+             mAttackStrength = std::min(1.f, 0.1f + Misc::Rng::rollClosedProbability(prng));
+         ESM::WeaponType::Class weapclass = getWeaponType(mWeaponType)->mWeaponClass;
++        const bool contactTimePlayerMelee = mPtr == getPlayer() && isRealWeapon(mWeaponType)
++            && weapclass == ESM::WeaponType::Melee && !isRandomAttackAnimation(mCurrentWeapon);
+         if (weapclass != ESM::WeaponType::Ranged)
+         {
+-            if (weapclass != ESM::WeaponType::Thrown)
++            if (weapclass != ESM::WeaponType::Thrown && !contactTimePlayerMelee)
+             {
+                 mAttackSuccess = mPtr.getClass().evaluateHit(mPtr, mAttackVictim, mAttackHitPos);
+                 if (!mAttackSuccess)
+                     mAttackStrength = 0.f;
+             }
+             playSwishSound();
+         }
+         mReadyToHit = true;
+     }
+ 
+     bool CharacterController::updateWeaponState()
+     {

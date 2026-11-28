@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout">
+    <!-- Empty Window skins are supported by the stock Book/Scroll layouts.
+         Keep this native modal root, with Requiem-owned backgrounds as children
+         rather than modifying the installation's shared dialog/button skins. -->
+    <Widget type="Window" skin="" layer="Modal" position="0 0 560 200" align="Center" name="_Main">
+
+        <!-- Match the current flatPanelAlpha=0.60 shell without fading text. -->
+        <Widget type="ImageBox" skin="ImageBox" position="0 0 560 200" align="Stretch" name="RequiemNameBackdrop">
+            <Property key="ImageTexture" value="textures\Requiem\white.png"/>
+            <Property key="Colour" value="0 0 0"/>
+            <Property key="Alpha" value="0.60"/>
+            <Property key="NeedMouse" value="false"/>
+            <Property key="NeedKey" value="false"/>
+        </Widget>
+
+        <!-- C++ requires LabelT and resets its caption to the general sName.
+             Keep that contract hidden; our independent heading names this field. -->
+        <Widget type="TextBox" skin="HeaderText" position="0 0 1 1" name="LabelT">
+            <Property key="Caption" value="#{sName}"/>
+            <Property key="Visible" value="false"/>
+            <Property key="Enabled" value="false"/>
+        </Widget>
+        <!-- Native class identity only; gameplay choices belong to the Requiem editor. -->
+        <Widget type="TextBox" skin="HeaderText" position="24 20 512 28" name="RequiemNameHeading" align="HStretch Top">
+            <Property key="Caption" value="#{Requiem:ChargenNativeClassName}"/>
+            <Property key="TextAlign" value="Center"/>
+            <Property key="NeedMouse" value="false"/>
+        </Widget>
+        <!-- The 0.50 selection overlay composes over the shell to 0.80, matching
+             current Requiem selection areas. Only this background is translucent. -->
+        <Widget type="ImageBox" skin="ImageBox" position="24 66 512 42" align="HStretch Top" name="RequiemNameFieldBackdrop">
+            <Property key="ImageTexture" value="textures\Requiem\white.png"/>
+            <Property key="Colour" value="0 0 0"/>
+            <Property key="Alpha" value="0.50"/>
+            <Property key="NeedMouse" value="false"/>
+            <Property key="NeedKey" value="false"/>
+        </Widget>
+        <!-- Keep the same editable skin as the original CreateClass dialog.
+             The Requiem shell stays flat; native text/caret/selection use the
+             established MW_TextEdit client rather than the Lua UI skin.
+             TextColour comes from that ResourceSkin: layout properties do not
+             expand fontcolour tags, which parse as transparent RGBA instead. -->
+        <Widget type="EditBox" skin="MW_TextEdit" position="36 73 488 28" name="EditName" align="HStretch Top">
+            <Property key="Caption" value="#{sCustomClassName}"/>
+            <Property key="TextAlign" value="Left VCenter"/>
+        </Widget>
+
+        <!-- Keep named widgets for native C++ lookups and its valid defaults. -->
+        <Widget type="Widget" skin="" position="8 38 480 116" align="Left Top" name="RequiemHiddenClassMechanics">
+            <Property key="Visible" value="false"/>
+            <Property key="Enabled" value="false"/>
+
+            <!-- Specialization -->
+            <Widget type="TextBox" skin="HeaderText" position="0 0 156 18" name="SpecializationT" align="Left Top">
+                <Property key="Caption" value="#{sChooseClassMenu1}"/>
+                <Property key="TextAlign" value="Left Top"/>
+                <UserString key="ToolTipType" value="Layout"/>
+                <UserString key="ToolTipLayout" value="TextToolTip"/>
+                <UserString key="Caption_Text" value="#{sCreateClassMenuHelp1}"/>
+            </Widget>
+
+            <Widget type="Button" skin="SandTextButton" position="0 18 166 18" name="SpecializationName" align="Left Top">
+                <Property key="TextAlign" value="Left Top"/>
+            </Widget>
+
+            <Widget type="VBox" skin="" position="0 41 166 76" align="Stretch">
+                <Property key="Spacing" value="0"/>
+
+                <!-- Favorite Attributes -->
+                <Widget type="AutoSizedEditBox" skin="HeaderText" position="0 0 166 18" name="FavoriteAttributesT" align="Left Top">
+                    <Property key="Caption" value="#{sChooseClassMenu2}"/>
+                    <Property key="TextAlign" value="Left Top"/>
+                    <Property key="Static" value="true"/>
+                    <UserString key="ToolTipType" value="Layout"/>
+                    <UserString key="ToolTipLayout" value="TextToolTip"/>
+                    <UserString key="Caption_Text" value="#{sCreateClassMenuHelp2}"/>
+                    <Property key="MultiLine" value="true"/>
+                    <Property key="WordWrap" value="true"/>
+                </Widget>
+
+                <Widget type="MWAttribute" skin="MW_StatNameButton" position="0 0 166 18" name="FavoriteAttribute0" align="Left Top"/>
+                <Widget type="MWAttribute" skin="MW_StatNameButton" position="0 0 166 18" name="FavoriteAttribute1" align="Left Top"/>
+             </Widget>
+
+            <!-- Major Skills -->
+            <Widget type="TextBox" skin="HeaderText" position="166 0 166 18" name="MajorSkillT" align="Left Top">
+                <Property key="Caption" value="#{sChooseClassMenu3}"/>
+                <Property key="TextAlign" value="Left Top"/>
+                <Property key="MultiLine" value="true"/>
+                <Property key="WordWrap" value="true"/>
+            </Widget>
+
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="166 18 166 18" name="MajorSkill0" align="Left Top"/>
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="166 36 166 18" name="MajorSkill1" align="Left Top"/>
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="166 54 166 18" name="MajorSkill2" align="Left Top"/>
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="166 72 166 18" name="MajorSkill3" align="Left Top"/>
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="166 90 166 18" name="MajorSkill4" align="Left Top"/>
+
+            <!-- Minor Skills -->
+            <Widget type="TextBox" skin="HeaderText" position="332 0 166 18" name="MinorSkillT" align="Left Top">
+                <Property key="Caption" value="#{sChooseClassMenu4}"/>
+                <Property key="TextAlign" value="Left Top"/>
+            </Widget>
+
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="332 18 166 18" name="MinorSkill0" align="Left Top"/>
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="332 36 166 18" name="MinorSkill1" align="Left Top"/>
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="332 54 166 18" name="MinorSkill2" align="Left Top"/>
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="332 72 166 18" name="MinorSkill3" align="Left Top"/>
+            <Widget type="MWSkill" skin="MW_StatNameButton" position="332 90 166 18" name="MinorSkill4" align="Left Top"/>
+
+        </Widget>
+
+        <!-- Dialog buttons -->
+        <Widget type="HBox" position="24 138 512 34" align="HStretch Bottom">
+            <Widget type="Spacer"/>
+            <Widget type="AutoSizedButton" skin="MW_Button" name="DescriptionButton">
+                <Property key="Visible" value="false"/>
+                <Property key="Enabled" value="false"/>
+                <Property key="Caption" value="#{sCreateClassMenu1}"/>
+            </Widget>
+            <Widget type="AutoSizedButton" skin="MW_Button" name="BackButton">
+                <Property key="Visible" value="false"/>
+                <Property key="Enabled" value="false"/>
+                <Property key="Caption" value="#{sBack}"/>
+            </Widget>
+            <Widget type="AutoSizedButton" skin="SandTextButtonC" name="OKButton">
+                <Property key="Caption" value="#{Interface:OK}"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="Spacer"/>
+        </Widget>
+
+    </Widget>
+</MyGUI>

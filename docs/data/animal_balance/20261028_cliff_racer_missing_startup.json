@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-28",
+  "status": "Native pre-repair failure and post-repair startup/ray-contact confirmation; broader gameplay feel remains UNTESTED",
+  "engine": "OpenMW0.51.0",
+  "cliff_racer_spawns_in_log": 0,
+  "cause": "LOAD content registration fails on runtime-only core.magic in birthsign catalogue; later channel-scroll test grant throws unknown ID before animal fixture setup. pending was already consumed, so fixture is not retried.",
+  "captured_rows": [
+    "[22:40:52.086 E] Load[scripts/requiem/content.lua] onContentFilesLoaded failed. Lua error: [string \"scripts/requiem/birthsign_catalog.lua\"]:54: attempt to index field 'magic' (a nil value)",
+    "[22:40:52.086 E] stack traceback:",
+    "[22:40:52.086 E] \t[string \"scripts/requiem/birthsign_catalog.lua\"]:54: in function 'register'",
+    "[22:40:52.086 E] \t[string \"scripts/requiem/content.lua\"]:1988: in function <[string \"scripts/requiem/content.lua\"]:1924>",
+    "[22:40:52.087 E] Load[scripts/requiem/channel_scroll_content.lua] onContentFilesLoaded failed. Lua error: [string \"scripts/requiem/channel_scroll_content.lua\"]:53: [Requiem:ChannelScroll] missing inert Illusion lifetime effect",
+    "[22:40:52.087 E] stack traceback:",
+    "[22:40:52.087 E] \t[C]: in function 'assert'",
+    "[22:40:52.087 E] Load[scripts/requiem/channel_scroll_content.lua] onContentFilesLoaded failed. Lua error: [string \"scripts/requiem/channel_scroll_content.lua\"]:53: [Requiem:ChannelScroll] missing inert Illusion lifetime effect",
+    "[22:40:52.087 E] stack traceback:",
+    "[22:40:52.087 E] \t[C]: in function 'assert'",
+    "[22:40:52.087 E] \t[string \"scripts/requiem/channel_scroll_content.lua\"]:53: in function <[string \"scripts/requiem/channel_scroll_content.lua\"]:10>",
+    "[22:40:52.108 E] Load[scripts/requiem/staff_test_content.lua] onContentFilesLoaded failed. Lua error: [string \"scripts/requiem/staff_test_content.lua\"]:62: assertion failed!",
+    "[22:40:52.108 E] stack traceback:",
+    "[22:40:52.108 E] \t[C]: in function 'assert'",
+    "[22:40:52.108 E] Load[scripts/requiem/staff_test_content.lua] onContentFilesLoaded failed. Lua error: [string \"scripts/requiem/staff_test_content.lua\"]:62: assertion failed!",
+    "[22:40:52.108 E] stack traceback:",
+    "[22:40:52.108 E] \t[C]: in function 'assert'",
+    "[22:40:52.108 E] \t[string \"scripts/requiem/staff_test_content.lua\"]:62: in function <[string \"scripts/requiem/staff_test_content.lua\"]:9>",
+    "[22:40:52.126 E] Load[scripts/requiem/item_world_summaries_content.lua] onContentFilesLoaded failed. Lua error: [string \"scripts/requiem/equipment_summary_records.lua\"]:38: Missing equipment summary enchantment: requiem_unique_bitter_mercy_en",
+    "[22:40:52.126 E] stack traceback:",
+    "[22:40:52.126 E] \t[C]: in function 'assert'",
+    "[22:40:52.126 E] Load[scripts/requiem/item_world_summaries_content.lua] onContentFilesLoaded failed. Lua error: [string \"scripts/requiem/equipment_summary_records.lua\"]:38: Missing equipment summary enchantment: requiem_unique_bitter_mercy_en",
+    "[22:40:52.126 E] stack traceback:",
+    "[22:40:52.126 E] \t[C]: in function 'assert'",
+    "[22:40:52.126 E] \t[string \"scripts/requiem/equipment_summary_records.lua\"]:38: in function 'plan'",
+    "[22:40:52.126 E] \t[string \"scripts/requiem/equipment_summary_records.lua\"]:44: in function 'add'",
+    "[22:40:52.126 E] \t[string \"scripts/requiem/equipment_summary_records.lua\"]:61: in function 'contact'",
+    "[22:40:52.126 E] \t[string \"scripts/requiem/equipment_summary_records.lua\"]:67: in function 'register'",
+    "[22:40:55.822 E] Global[scripts/requiem/alteration_test_starter_global.lua] onUpdate failed. Lua error: failed to create manual cell ref for Empty{} (unknown ID)",
+    "[22:40:55.822 E] stack traceback:",
+    "[22:40:55.822 E] \t[C]: in function 'createObject'",
+    "[22:40:55.822 E] \t[string \"scripts/requiem/channel_scroll_test_setup.lua\"]:19: in function 'grant'",
+    "[22:40:55.822 E] \t[string \"scripts/requiem/channel_scroll_test_setup.lua\"]:23: in function 'setup'",
+    "[22:40:55.822 E] \t[string \"scripts/requiem/alteration_test_starter_globa...\"]:408: in function <[string \"scripts/requiem/alteration_test_starter_globa...\"]:324>",
+    "[22:40:55.822 E] \t[C]: in ?"
+  ],
+  "intended_repairs": [
+    "Resolve native effect IDs through LOAD content.magicEffects records without changing effect values.",
+    "Queue admitted animal fixtures and finish pending placement before unrelated test item/helper failures."
+  ],
+  "balance_or_flight_change": false,
+  "post_repair_native": {
+    "status": "TESTED: LOAD/startup/spawn/airborne placement and repeated physical-ray contact only",
+    "counts": {
+      "spawns": 1,
+      "airborne_ready": 1,
+      "content_or_starter_failures": 0,
+      "attack_starts": 46,
+      "physical_ray_contacts": 45,
+      "misses": 0,
+      "clearances": 45,
+      "watch_circles_total": 0
+    },
+    "spawns": [
+      "[22:46:35.534 I] Global[scripts/requiem/alteration_test_starter_global.lua]:\t[Requiem:CliffRacerTest] SPAWN | record=cliff racer | actor=@0x1aa | forward=1800 | side=0"
+    ],
+    "airborne_ready": [
+      "[22:46:35.866 I] Global[scripts/requiem/alteration_test_starter_global.lua]:\t[Requiem:CliffRacerTest] AIRBORNE_READY | actor=@0x1aa | height=300"
+    ],
+    "early_actor_rows": [
+      "[22:46:35.900 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] RUN_CONTROL | flight=true",
+      "[22:46:38.192 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] DECISION | watch-expired | mode=combat | target=@0x1",
+      "[22:46:38.192 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] DECISION | combat-requested | mode=combat | target=@0x1",
+      "[22:46:38.192 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | approach",
+      "[22:46:39.513 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] ATTACK_START | variant=swoop | group=attack2 | serial=1",
+      "[22:46:39.514 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | attack",
+      "[22:46:39.514 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_INTERCEPT | windup=0.394 | predictedDistance=141.9",
+      "[22:46:39.872 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] ATTACK_HIT | variant=swoop | serial=1 | rayDistance=95.3 | reach=120.0",
+      "[22:46:39.875 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] ATTACK_CANCEL | reason=flight-contact-consumed",
+      "[22:46:39.876 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | clearance",
+      "[22:46:39.876 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_CLEARANCE | reason=hit | from=(4218.5126953125, -53262.86328125, 1266.9781494140625) | goal=(4246.32373046875, -53407.26171875, 1342.7867431640625)",
+      "[22:46:40.309 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | reacquire",
+      "[22:46:40.492 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | approach",
+      "[22:46:43.122 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] ATTACK_START | variant=swoop | group=attack2 | serial=2"
+    ],
+    "recent_actor_rows": [
+      "[22:48:36.065 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | clearance",
+      "[22:48:36.065 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_CLEARANCE | reason=hit | from=(4178.77392578125, -53345.296875, 1247.7874755859375) | goal=(4101.2998046875, -53470.28515625, 1342.7867431640625)",
+      "[22:48:36.684 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | reacquire",
+      "[22:48:36.789 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | approach",
+      "[22:48:38.744 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] ATTACK_START | variant=swoop | group=attack2 | serial=45",
+      "[22:48:38.744 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | attack",
+      "[22:48:38.744 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_INTERCEPT | windup=0.394 | predictedDistance=126.6",
+      "[22:48:39.119 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] ATTACK_HIT | variant=swoop | serial=45 | rayDistance=97.9 | reach=120.0",
+      "[22:48:39.154 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] ATTACK_CANCEL | reason=flight-contact-consumed",
+      "[22:48:39.154 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | clearance",
+      "[22:48:39.154 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_CLEARANCE | reason=hit | from=(3969.59521484375, -53233.9609375, 1247.7869873046875) | goal=(3940.32421875, -53089.84765625, 1342.7867431640625)",
+      "[22:48:39.727 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | reacquire",
+      "[22:48:39.756 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | approach",
+      "[22:48:40.987 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] ATTACK_START | variant=swoop | group=attack2 | serial=46",
+      "[22:48:40.987 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_PHASE | attack",
+      "[22:48:40.987 I] L@0x1aa[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x1aa] FLIGHT_INTERCEPT | windup=0.394 | predictedDistance=129.4"
+    ],
+    "limit": "No direct HP attribution or full native terrain/pack/save/feel acceptance inferred from the source Hit logs."
+  },
+  "source_sha256_after_repair": {
+    "scripts/Requiem/birthsign_catalog.lua": "739a23a03f9caaaf39ca72eefec6e3fd7def961d4019dd602a269919d462ccfc",
+    "scripts/Requiem/alteration_test_starter_global.lua": "741e665912b5b1ddff8e81d5fee73c88babe54aaafb30293beaf5699c3617aed",
+    "tools/test_birthsigns.lua": "e6085d967d5e103c478a74716d030395e8f9af2112720eae668f7f149fc89ca7",
+    "tools/test_cliff_racer_starter.lua": "3b7095c9f7d197f13b5f9db78da69eb53ca7c1f8460ba7db102f1359f6aea9ed"
+  }
+}

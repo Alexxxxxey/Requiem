@@ -36,20 +36,16 @@ M.effects = {
     impactResistance = { magicEffectId = 'requiem_fortify_impact_resistance', profile = 'impactResistance', supported = true },
     spellCostReduction = { magicEffectId = 'requiem_spell_cost_reduction', profile = 'spellCost', supported = true },
     spellAbsorption = { magicEffectId = 'requiem_spell_absorption', profile = 'spellAbsorption', supported = true },
-    invisibility = { magicEffectId = 'invisibility', profile = 'invisibility', supported = true, noMagnitude = true },
+    invisibility = { magicEffectId = 'requiem_potion_invisibility', templateEffectId = 'invisibility',
+        nameKey = 'AlchemyPotionInvisibilityEffectName', profile = 'invisibility', supported = true, noMagnitude = true },
     lockpickingPrecision = { magicEffectId = 'requiem_lockpicking_precision', profile = 'lockpickingPrecision', supported = true },
     pickpocketExpertise = { magicEffectId = 'requiem_pickpocket_expertise', profile = 'pickpocketExpertise', supported = true },
     waterBreathing = { magicEffectId = 'waterbreathing', profile = 'waterBreathing', supported = true, noMagnitude = true },
 
-    -- Weapon poisons are a separate gameplay pass. Drinking these as ordinary
-    -- potions would damage/paralyse the player, so the MVP intentionally hides them.
-    damageHealth = { magicEffectId = 'damagehealth', profile = 'poison', supported = false },
-    damageMagicka = { magicEffectId = 'damagemagicka', profile = 'poison', supported = false },
-    damageStamina = { magicEffectId = 'damagefatigue', profile = 'poison', supported = false },
-    lingeringDamageHealth = { magicEffectId = 'damagehealth', profile = 'poison', supported = false },
-    lingeringDamageMagicka = { magicEffectId = 'damagemagicka', profile = 'poison', supported = false },
-    lingeringDamageStamina = { magicEffectId = 'damagefatigue', profile = 'poison', supported = false },
-    paralysis = { magicEffectId = 'paralyze', profile = 'poison', supported = false },
+    -- Poison bottles use inert selectors; the weapon payload uses magicEffectId.
+    damageHealth = { nameKey = 'AlchemyPoisonDamageHealthName', magicEffectId = 'poison', profile = 'poison', supported = true, bottleEffectId = 'requiem_poison_bottle_damagehealth' },
+    lingeringDamageHealth = { nameKey = 'AlchemyPoisonLingeringHealthName', magicEffectId = 'poison', profile = 'poison', supported = true, bottleEffectId = 'requiem_poison_bottle_lingeringdamagehealth' },
+    paralysis = { magicEffectId = 'requiem_poison_paralysis', profile = 'poison', supported = true, bottleEffectId = 'requiem_poison_bottle_paralysis', noMagnitude = true },
 }
 
 M.tierOrder = { 'bargain', 'cheap', 'standard', 'quality', 'exclusive' }
@@ -58,6 +54,23 @@ function M.get(key) return M.effects[key] end
 function M.isSupported(key)
     local e = M.effects[key]
     return e ~= nil and e.supported == true
+end
+function M.isPoison(key)
+    local e = M.effects[key]
+    return e ~= nil and e.profile == 'poison'
+end
+function M.isCraftable(key, kind)
+    return M.isSupported(key) and (kind == nil or M.isPoison(key) == (kind == 'poison'))
+end
+-- Any beneficial effect makes the complete mixture drinkable, including its
+-- adverse effects. Only an entirely harmful mixture is a weapon poison.
+function M.resultKind(groups)
+    if not groups or #groups == 0 then return 'potion' end
+    for _, group in ipairs(groups) do
+        local key = type(group) == 'table' and group.key or group
+        if not M.isPoison(key) then return 'potion' end
+    end
+    return 'poison'
 end
 function M.potionRecordId(effectKey, tierKey)
     return string.format('requiem_alchemy_%s_%s', tostring(effectKey), tostring(tierKey))

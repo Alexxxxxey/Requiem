@@ -1,5 +1,5 @@
--- Morrowind Requiem v0.96s <-> Stats Window Extender integration
--- Compact Requiem-style Character Sheet.
+-- Requiem-owned Character Statistics and optional Stats Window Extender bridge.
+-- The owned indicator page uses the shared plain-language source presenter.
 -- Gameplay systems own formulas; this file only presents their public values.
 
 print = require('scripts.Requiem.debug_log').print
@@ -13,6 +13,8 @@ local balance = require('scripts.Requiem.balance_config')
 local skillModel = require('scripts.Requiem.skill_model')
 local stealthNoise = require('scripts.Requiem.stealth_noise')
 local impactModel = require('scripts.Requiem.impact_model')
+local attributePresentation = require('scripts.Requiem.character_attribute_presentation')
+local statTooltips = require('scripts.Requiem.character_stat_tooltips')
 
 local Actor = types.Actor
 local Weapon = types.Weapon
@@ -53,20 +55,11 @@ local DERIVED = I.RequiemDerivedAttributes
 local PERKS = I.RequiemPerks
 local COMBAT = I.Combat
 
-if not SW then
-    if DEBUG then if requiemDebugEnabled() then print('[Requiem:StatsWindow] Stats Window Extender interface not found; integration disabled') end end
-    return {}
-end
-if not AR or not AR.getState then
-    if DEBUG then if requiemDebugEnabled() then print('[Requiem:StatsWindow] RequiemLeveling interface unavailable; integration disabled') end end
-    return {}
-end
-
-local C = SW.Constants
-if not C or not C.DefaultSections or not SW.LineBuilders or not SW.LineBuilders.SKILL then
-    if DEBUG then if requiemDebugEnabled() then print('[Requiem:StatsWindow] Unsupported Stats Window Extender API; integration disabled') end end
-    return {}
-end
+-- Requiem owns these read-only values even when SWE is not installed.
+-- The old SWE registration below is only an optional compatibility consumer.
+local C = SW and SW.Constants
+local supported = SW and AR and AR.getState and C and C.DefaultSections
+    and SW.LineBuilders and SW.LineBuilders.SKILL
 
 local function number(value, fallback)
     value = tonumber(value)
@@ -102,7 +95,7 @@ local function profileFromStatsWindow()
     return profile
 end
 
-SW.trackStat(PROFILE_STAT, currentProfile)
+if supported then SW.trackStat(PROFILE_STAT, currentProfile)end
 
 local function requiemSkillLine(skillId)
     return {
@@ -126,11 +119,34 @@ local function requiemSkillLine(skillId)
 end
 
 local function skillLine(skillId)
-    if skillModel.hasDisplayOverride(skillId) then return requiemSkillLine(skillId) end
-    if core.stats.Skill.records[skillId] then return SW.LineBuilders.SKILL(skillId) end
+    if skillModel.hasCustomDisplayName(skillId) then return requiemSkillLine(skillId) end
+    if core.stats.Skill.records[skillId] then
+        local line = SW.LineBuilders.SKILL(skillId)
+        if skillId == 'sneak' then
+            -- Hide only our native adapter, retaining external Fortify/Damage
+            -- Skill presentation and the default base/progression tooltip.
+            local originalValue = line.value
+            line.value = function()
+                local stealth = I.RequiemStealth
+                local value = stealth and stealth.getSourceSneak and stealth.getSourceSneak()
+                if value == nil then return originalValue() end
+                local stat = types.NPC.stats.skills.sneak(self)
+                local colors = C.Colors or {}
+                local color = value>stat.base and colors.POSITIVE or (value<stat.base and colors.DAMAGED or nil)
+                return {string=tostring(math.floor(value)),color=color}
+            end
+        end
+        if SW.TooltipBuilders and SW.TooltipBuilders.HEADER then
+            -- Keep native values/colors and the source-Sneak adapter while
+            -- replacing stale descriptions with canonical skill/XP details.
+            line.tooltip=requiemSkillLine(skillId).tooltip
+        end
+        return line
+    end
     return nil
 end
 
+if supported then
 SW.modifySection(C.DefaultSections.MAJOR_SKILLS, {
     trackedStats = { [PROFILE_STAT] = true },
     builder = function()
@@ -169,6 +185,8 @@ SW.modifySection(C.DefaultSections.MISC_SKILLS, {
     end,
 })
 
+end
+
 local function regenBreakdown()
     if REGEN and REGEN.getBreakdown then return REGEN.getBreakdown() end
     return {
@@ -204,12 +222,15 @@ local function resourceRegenState()
     return { inCombat = true, multiplier = 1.0, outOfCombatMultiplier = 2.0, combatHoldRemaining = 0.0 }
 end
 
+local readingSnapshot, cachedResources, cachedDerived = false, nil, nil
 local function resourceBreakdown()
-    if AR.getResourceBreakdown then return AR.getResourceBreakdown() end
+    if readingSnapshot then return cachedResources end
+    if AR and AR.getResourceBreakdown then return AR.getResourceBreakdown() end
     return nil
 end
 
 local function derivedBreakdown()
+    if readingSnapshot then return cachedDerived end
     if DERIVED and DERIVED.getBreakdown then return DERIVED.getBreakdown() end
     return nil
 end
@@ -244,17 +265,11 @@ local function tooltipHeader(title, text)
     return nil
 end
 
-local ATTRIBUTE_LABELS = {
-    strength = 'AttributeStrength',
-    intelligence = 'AttributeIntelligence',
-    willpower = 'AttributeWillpower',
-    agility = 'AttributeAgility',
-    speed = 'AttributeSpeed',
-    endurance = 'AttributeEndurance',
-    personality = 'AttributePersonality',
-    luck = 'AttributeLuck',
-}
-local ATTRIBUTE_ORDER = { 'strength', 'intelligence', 'willpower', 'agility', 'speed', 'endurance', 'personality', 'luck' }
+local ATTRIBUTE_LABELS, ATTRIBUTE_ORDER = {}, {}
+for _, attribute in ipairs(attributePresentation.order) do
+    ATTRIBUTE_LABELS[attribute.id] = attribute.labelKey
+    ATTRIBUTE_ORDER[#ATTRIBUTE_ORDER + 1] = attribute.id
+end
 local SPECIALIZATION_LABELS = {
     combat = 'ClassProfileCombat',
     magic = 'ClassProfileMagic',
@@ -315,40 +330,26 @@ local function levelProgressTooltip()
     })
 end
 
-local function healthTooltip()
+local function resourceTooltip(id)
     local b = resourceBreakdown()
-    if not b or not b.health then return L('StatsUnavailable') end
-    local r = b.health
-    local text = L('StatsHealthFormulaTooltip', {
-        base = fixed1(r.baseConstant), attribute = attributeName(r.attributeId), attributeValue = fixed1(r.attributeValue),
-        multiplier = fixed2(r.attributeMultiplier), attributeContribution = signed1(r.attributeContribution), racial = signed1(r.racialModifier),
+    if not b or not b[id] then return L('StatsUnavailable') end
+    local r = b[id]
+    -- Leveling publishes the frozen starting pool, not the retired live
+    -- attribute formula. The racial modifier is already in that starting pool.
+    local text = L('StatsResourceFormulaTooltip', {
+        base = fixed1(r.startingBase), racial = signed1(r.racialModifier),
         investments = tostring(r.investments or 0), points = fixed1(r.pointsPerInvestment), investmentContribution = signed1(r.investmentContribution), result = fixed1(r.finalBase),
     })
-    return appendResourceMagicTooltip(text, 'health', r.finalBase)
+    return appendResourceMagicTooltip(text, id, r.finalBase)
 end
 
+local function healthTooltip()return resourceTooltip('health')end
 local function magickaTooltip()
-    local b = resourceBreakdown()
-    if not b or not b.magicka then return L('StatsUnavailable') end
-    local r = b.magicka
-    local text = L('StatsMagickaFormulaTooltip', {
-        base = fixed1(r.baseConstant), attribute = attributeName(r.attributeId), attributeValue = fixed1(r.attributeValue),
-        multiplier = fixed2(r.attributeMultiplier), attributeContribution = signed1(r.attributeContribution), racial = signed1(r.racialModifier),
-        investments = tostring(r.investments or 0), points = fixed1(r.pointsPerInvestment), investmentContribution = signed1(r.investmentContribution), result = fixed1(r.finalBase),
-    })
-    return appendResourceMagicTooltip(text, 'magicka', r.finalBase)
+    return resourceTooltip('magicka')
 end
 
 local function fatigueTooltip()
-    local b = resourceBreakdown()
-    if not b or not b.fatigue then return L('StatsUnavailable') end
-    local r = b.fatigue
-    local text = L('StatsFatigueFormulaTooltip', {
-        base = fixed1(r.baseConstant), strength = fixed1(r.strength), endurance = fixed1(r.endurance), agility = fixed1(r.agility), willpower = fixed1(r.willpower),
-        sum = fixed1(r.attributeSum), multiplier = fixed2(r.attributeMultiplier), attributeContribution = signed1(r.attributeContribution), racial = signed1(r.racialModifier),
-        investments = tostring(r.investments or 0), points = fixed1(r.pointsPerInvestment), investmentContribution = signed1(r.investmentContribution), result = fixed1(r.finalBase),
-    })
-    return appendResourceMagicTooltip(text, 'fatigue', r.finalBase)
+    return resourceTooltip('fatigue')
 end
 
 local function regenTooltip()
@@ -358,6 +359,7 @@ local function regenTooltip()
         willpowerBonus = signedPercent(b.willpowerBonusPercent), externalBonus = signedPercent(b.externalBonusPercent),
         totalBonus = signedPercent(b.totalBonusPercent), combatRate = fixed3(b.combatPercentPerSecond or b.finalPercentPerSecond),
         modeMultiplier = fixed2(b.resourceMultiplier or 1.0), finalRate = fixed3(b.finalPercentPerSecond),
+        casting = L(b.castingSuppressed and 'StatsYes' or 'StatsNo'),
     })
 end
 
@@ -418,15 +420,51 @@ local function damageCurrentText()
     })
 end
 
+local damageProfiles={
+    melee={label='StatsDamageMeleeLabel',group='strength',attribute='AttributeStrength',
+        total='meleeDamagePercent',contribution='attributeMeleeDamagePercent',direct='pureMeleeDamagePercent',scope='StatsDamageMeleeScope'},
+    short={label='StatsDamageShortLabel',group='agility',attribute='AttributeAgility',
+        total='shortBladeDamagePercent',contribution='attributeShortBladeDamagePercent',direct='pureShortBladeDamagePercent',scope='StatsDamageShortScope'},
+    ranged={label='StatsDamageRangedLabel',group='agility',attribute='AttributeAgility',
+        total='rangedDamagePercent',contribution='attributeRangedDamagePercent',direct='pureRangedDamagePercent',scope='StatsDamageRangedScope'},
+    unarmed={label='StatsDamageUnarmedLabel',group='strength',attribute='AttributeStrength',flat=true,
+        total='handToHandFlatBonus',contribution='attributeHandToHandFlatBonus',direct='pureHandToHandFlatBonus',scope='StatsDamageUnarmedScope'},
+}
+local function damageBonusTooltip(id,breakdown)
+    local profile=damageProfiles[id]
+    local b=breakdown or derivedBreakdown()or{}
+    local row=b[profile.group]or{}
+    local function finite(value)
+        value=tonumber(value)
+        if value and value==value and value>-math.huge and value<math.huge then return value end
+    end
+    local contribution,direct,total=finite(row[profile.contribution]),finite(row[profile.direct]),finite(row[profile.total])
+    local attributeValue=finite(row.value)
+    if not contribution or not direct or not total then return L('StatsUnavailable')end
+    local function decimal(value,signed)
+        if math.abs(value)<.0005 then value=0 end
+        return (string.format(signed and '%+.3f'or'%.3f',value):gsub('(%..-)0+$','%1'):gsub('%.$',''))
+    end
+    local function amount(value,signed)
+        local text=decimal(value,signed)
+        return profile.flat and L('StatsDamageAmount',{value=text})or text..'%'
+    end
+    -- Display the owner's actual components and result; never reconstruct the
+    -- attribute curve or turn this contribution into a full attack estimate.
+    return L('StatsDamageBonusTooltip',{
+        attribute=L(profile.attribute),attributeValue=attributeValue and decimal(attributeValue)or'—',
+        attributeBonus=amount(contribution,true),directBonus=amount(direct,true),
+        attributeTerm=amount(contribution),operation=direct<0 and '-'or'+',directTerm=amount(math.abs(direct)),
+        total=amount(total,true),scope=L(profile.scope),
+    })
+end
 local function damageCurrentTooltip()
-    local b = derivedBreakdown() or {}
-    local str, agi = b.strength or {}, b.agility or {}
-    return L('StatsDamageBreakdownTooltip', {
-        melee = signedPercent(str.meleeDamagePercent), meleeAttribute = signedPercent(str.attributeMeleeDamagePercent), meleeExternal = signedPercent(str.pureMeleeDamagePercent),
-        short = signedPercent(agi.shortBladeDamagePercent), shortAttribute = signedPercent(agi.attributeShortBladeDamagePercent), shortExternal = signedPercent(agi.pureShortBladeDamagePercent),
-        ranged = signedPercent(agi.rangedDamagePercent), rangedAttribute = signedPercent(agi.attributeRangedDamagePercent), rangedExternal = signedPercent(agi.pureRangedDamagePercent),
-        unarmed = signed1(str.handToHandFlatBonus), unarmedAttribute = signed1(str.attributeHandToHandFlatBonus), unarmedExternal = signed1(str.pureHandToHandFlatBonus),
-    }) .. '\n\n' .. L('StatsDamageTooltip')
+    local b=derivedBreakdown()or{}
+    local parts={}
+    for _,id in ipairs({'melee','short','ranged','unarmed'})do
+        parts[#parts+1]=L(damageProfiles[id].label)..'\n'..damageBonusTooltip(id,b)
+    end
+    return table.concat(parts,'\n\n')
 end
 
 local function percentRangeText(range)
@@ -440,6 +478,7 @@ end
 local function noArmorPenetrationSummary(signature)
     return {
         text = '-', details = L('StatsUnavailable'), cap = 80.0, signature = signature or 'none',
+        values = {onehanded='—',twohanded='—',marksman='—'},
     }
 end
 
@@ -452,6 +491,7 @@ local function zeroArmorPenetrationSummary(cap)
         details = L('StatsArmorPenetrationExplicitSourcesOnly', { cap = fixed1(cap) }),
         cap = cap,
         signature = 'explicit-sources-zero/' .. fixed1(cap),
+        values = {onehanded=zero,twohanded=zero,marksman=zero},
     }
 end
 
@@ -492,7 +532,7 @@ local function armorPenetrationSummary()
         onehanded = range('onehanded'), twohanded = range('twohanded'),
         bow = percentRangeText(ranged.bow), bowReference = referenceText(ranged.bow),
         crossbow = percentRangeText(ranged.crossbow), crossbowReference = referenceText(ranged.crossbow),
-        thrown = percentRangeText(ranged.thrown),
+        thrown = percentRangeText(ranged.thrown), thrownReference = referenceText(ranged.thrown),
         cap = fixed1(number(data.capPercent, configuredCap)),
     })
 
@@ -500,11 +540,13 @@ local function armorPenetrationSummary()
         range('onehanded'), range('twohanded'), marksman,
         percentRangeText(ranged.bow), tostring(ranged.bow and ranged.bow.reference or ''),
         percentRangeText(ranged.crossbow), tostring(ranged.crossbow and ranged.crossbow.reference or ''),
-        percentRangeText(ranged.thrown),
+        percentRangeText(ranged.thrown), tostring(ranged.thrown and ranged.thrown.reference or ''),
     }, '/')
 
     return {
         text = text, details = details, cap = number(data.capPercent, configuredCap), signature = signature,
+        values = {onehanded=range('onehanded'),twohanded=range('twohanded'),marksman=marksman},
+        data=data,
     }
 end
 
@@ -552,8 +594,8 @@ local function impactResistanceCurrentText()
     return string.format('%.1f%%', number(b.resistance, 0.0) * 100.0)
 end
 
-local function impactResistanceTooltip()
-    local b = impactResistanceBreakdown()
+local function impactResistanceTooltip(b)
+    b = b or impactResistanceBreakdown()
     local rcfg = ((((balance.combat or {}).impact or {}).impactResistance) or {})
     return L('StatsImpactResistanceTooltip', {
         total = fixed1(number(b.resistance, 0.0) * 100.0),
@@ -704,6 +746,7 @@ local function mobilityBreakdown()
     local effective = ((1.0 + speedSources / 100.0) * (1.0 - armorPenalty / 100.0) - 1.0) * 100.0
     return {
         speedSources = speedSources, armorPenalty = armorPenalty, effective = effective,
+        eaw=number(m.equippedArmorWeight,0), load=number(m.mobilityLoad,m.equippedArmorWeight or 0),
         carry = b.strength and number(b.strength.carryCapacity, 0.0) or 0.0,
     }
 end
@@ -718,7 +761,7 @@ local function mobilityCurrentTooltip()
     return L('StatsMobilityTooltip', {
         speedSources = signedPercent(m.speedSources), armorPenalty = '-' .. fixed1(m.armorPenalty) .. '%',
         effectiveMovement = signedPercent(m.effective), carry = fixed1(m.carry),
-    })
+    }) .. '\n' .. L('StatsMobilityLoad', {eaw=fixed1(m.eaw), load=fixed1(m.load)})
 end
 
 local function movementNoiseBreakdown()
@@ -760,54 +803,37 @@ end
 -- vanilla lines instead of living beside them.
 
 local function attributeContributionText(attributeId)
-    local b = derivedBreakdown() or {}
-    if attributeId == 'strength' then
-        local r = b.strength or {}
-        return L('StatsAttributeStrengthContribution', {
-            melee = signedPercent(r.attributeMeleeDamagePercent), carry = signed1(r.attributeCarryBonus), unarmed = signed1(r.attributeHandToHandFlatBonus),
-        })
-    elseif attributeId == 'endurance' then
-        local r = b.endurance or {}
-        return L('StatsAttributeEnduranceContribution', {
-            disease = signedPercent(r.attributeDiseaseResistancePercent), poison = signedPercent(r.attributePoisonResistancePercent), fatigue = signedPercent(r.attributeFatigueRegenPercent),
-        })
-    elseif attributeId == 'agility' then
-        local r = b.agility or {}
-        return L('StatsAttributeAgilityContribution', {
-            short = signedPercent(r.attributeShortBladeDamagePercent), ranged = signedPercent(r.attributeRangedDamagePercent),
-        })
-    elseif attributeId == 'speed' then
-        local r = b.speed or {}
-        return L('StatsAttributeSpeedContribution', { movement = signedPercent(r.attributeMovementPercent) })
-    elseif attributeId == 'willpower' then
-        local r = b.willpower or {}
-        return L('StatsAttributeWillpowerContribution', {
-            regen = signedPercent(r.attributeMagickaRegenPercent), magic = signedPercent(r.attributeMagicResistancePercent),
-        })
-    elseif attributeId == 'intelligence' then
-        local r = b.intelligence or {}
-        return L('StatsAttributeIntelligenceContribution', { cost = reductionPercent(r.spellCostReductionPercent) })
-    end
-    return L('StatsAttributeNoDerivedContribution')
+    local breakdown=derivedBreakdown()
+    return attributePresentation.contribution(attributeId,breakdown,L)
 end
 
 local function attributeCurrentValue(attributeId)
     local getter = Actor.stats.attributes[attributeId]
-    if not getter then return 0.0 end
-    local stat = getter(self)
-    return number(stat and stat.modified, 0.0)
+    local stat = getter and getter(self)
+    local source
+    if attributeId == 'speed' then
+        -- Hide the movement owner's engine adapter without scanning the whole
+        -- derived/equipment breakdown for every numeric attribute row.
+        local movement = I.RequiemMovement
+        if movement and type(movement.getSourceSpeed) == 'function' then
+            local ok, value = pcall(movement.getSourceSpeed)
+            if ok then source = { speed = { value = value } } end
+        end
+    end
+    return attributePresentation.value(attributeId, source, stat)
 end
 
 local function attributeRowValue(attributeId)
     -- v0.65b: keep the Stats Window compact. Requiem bonuses live only in
     -- the dynamic hover tooltip; the row itself mirrors the clean vanilla
     -- presentation and shows just the current modified Attribute value.
-    return string.format('%.0f', attributeCurrentValue(attributeId))
+    local value = attributeCurrentValue(attributeId)
+    return value ~= nil and string.format('%.0f', value) or '—'
 end
 
 local function attributeTooltipText(attributeId)
     return L('StatsAttributeCurrentValue', {
-        value = string.format('%.0f', attributeCurrentValue(attributeId)),
+        value = attributeRowValue(attributeId),
     }) .. '\n\n' .. L('StatsAttributeContributionHeader') .. ':\n'
         .. attributeContributionText(attributeId)
 end
@@ -830,7 +856,7 @@ local function attributeSnapshot()
     return table.concat(parts, '|')
 end
 
-SW.trackStat(ATTRIBUTE_STAT, attributeSnapshot)
+if supported then SW.trackStat(ATTRIBUTE_STAT, attributeSnapshot)end
 
 local function attributeLineId(attributeId)
     -- Prefer an explicit StatsWindow default-line constant when the installed
@@ -882,11 +908,11 @@ local function installRequiemAttributeSection()
     return true
 end
 
-installRequiemAttributeSection()
+if supported then installRequiemAttributeSection()end
 
 -- ---------- Compact Character Sheet ----------
 
-local levelStats = C.DefaultSections.LEVEL_STATS
+local levelStats = supported and C.DefaultSections.LEVEL_STATS
 if levelStats then
     SW.addLineToSection(LINE_HEADER, levelStats, {
         label = L('StatsRequiemHeader'),
@@ -984,7 +1010,7 @@ if levelStats then
             tooltip = function() return tooltipHeader(L('StatsCurrentMovementNoise'), movementNoiseCurrentTooltip()) end,
         })
     end
-else
+elseif supported then
     if DEBUG then if requiemDebugEnabled() then print('[Requiem:StatsWindow] LEVEL_STATS unavailable; Character Sheet lines skipped') end end
 end
 
@@ -1042,7 +1068,7 @@ local function characterSheetSignature()
         fixed3(deff('magic', 'finalProtectionPercent')), fixed3(deff('fire', 'finalProtectionPercent')), fixed3(deff('frost', 'finalProtectionPercent')), fixed3(deff('shock', 'finalProtectionPercent')), fixed3(deff('poison', 'finalProtectionPercent')),
         fixed3(physical.armorRating), fixed3(physical.damageReductionPercent),
         fixed3(number(impact.resistance, 0.0) * 100.0), fixed3(number(impact.coverageResistance, 0.0) * 100.0), fixed3(number(impact.massResistance, 0.0) * 100.0), fixed3(number(impact.trainingResistance, 0.0) * 100.0), fixed3(impact.weightedArmorMass), tostring(impact.armoredPieces or 0), tostring(impact.juggernaut == true),
-        tostring(armorPenetration.signature or ''), fixed3(mobility.effective), fixed3(fatigueRegen),
+        tostring(armorPenetration.signature or ''), fixed3(mobility.effective), fixed3(mobility.eaw), fixed3(mobility.load), fixed3(fatigueRegen),
         fixed3(movementNoiseBreakdown().percent), fixed3(movementNoiseBreakdown().armorWeight),
         fixed3(ds.attributeMeleeDamagePercent), fixed3(ds.attributeCarryBonus), fixed3(ds.attributeHandToHandFlatBonus),
         fixed3(de.attributeDiseaseResistancePercent), fixed3(de.attributePoisonResistancePercent), fixed3(de.attributeFatigueRegenPercent),
@@ -1054,6 +1080,7 @@ local function characterSheetSignature()
 end
 
 local function onUpdate(dt)
+    if not supported then return end
     -- Performance: the character-sheet signature is intentionally expensive
     -- (armor/AP/impact/mobility/regen breakdowns plus a large signature table).
     -- There is no reason to rebuild it while the player is simply standing in
@@ -1076,9 +1103,141 @@ local function onUpdate(dt)
     end
 end
 
-SW.setDirty()
-if DEBUG then if requiemDebugEnabled() then print('[Requiem:StatsWindow] v0.96z79b Impact Resistance + Health/Magicka/Fatigue regeneration display + stable Movement Noise modifier + Sneak noise bridge armed') end end
+if supported then SW.setDirty()end
+if supported and DEBUG then if requiemDebugEnabled() then print('[Requiem:StatsWindow] v0.96z79b Impact Resistance + Health/Magicka/Fatigue regeneration display + stable Movement Noise modifier + Sneak noise bridge armed') end end
+
+local statisticsReads
+local function beginStatisticsRead()
+    -- One snapshot per owner; no new gameplay formulas and no SWE reads.
+    local function get(api, method)
+        if not api or type(api[method])~='function' then return nil end
+        local ok,value=pcall(api[method]);return ok and value or nil
+    end
+    cachedResources=get(AR,'getResourceBreakdown')
+    cachedDerived=get(DERIVED,'getBreakdown')
+    statisticsReads={}
+    readingSnapshot=true
+end
+local function endStatisticsRead()
+    readingSnapshot=false;cachedResources=nil;cachedDerived=nil;statisticsReads=nil
+end
+local function maximum(id)
+    local r=cachedResources and cachedResources[id]
+    return r and fixed1(effectiveResourceMaximum(id,r.finalBase)) or '—'
+end
+-- The same canonical descriptions serve the optional SWE bridge above and the
+-- owned page. Build only the hovered breakdown, not all tooltips every refresh.
+local function statisticsRead(reader)
+    if not statisticsReads[reader]then statisticsReads[reader]={pcall(reader)}end
+    local result=statisticsReads[reader]
+    if not result[1]then error(result[2])end
+    return result[2]
+end
+local function strengthStats()return (derivedBreakdown()or{}).strength or{}end
+local function agilityStats()return (derivedBreakdown()or{}).agility or{}end
+local function fatigueRegenStats()return ((derivedBreakdown()or{}).runtime or{}).regeneration or{}end
+local function atomicStat(label,reader,key,format,tooltip)
+    return {label,function()return format(statisticsRead(reader)[key])end,tooltip}
+end
+local function damageStat(id)
+    local profile=damageProfiles[id]
+    return atomicStat(profile.label,profile.group=='strength'and strengthStats or agilityStats,
+        profile.total,profile.flat and signed1 or signedPercent)
+end
+local function percent(value)return fixed1(value)..'%'end
+local function perSecond(value)return L('StatsPercentPerSecond',{value=fixed3(value)})end
+local function defenseStat(label,key)
+    return {label,function()return defenseValueText(statisticsRead(defenseBreakdown)[key])end}
+end
+local function specialStat(label,key)
+    return {label,function()
+        local d=statisticsRead(damageTakenBreakdown)
+        local value
+        if key=='fire'or key=='frost'or key=='shock'then value=(d.effective or{})[key]
+        else value=((d.sources or{})[key]or{}).reductionPercent end
+        assert(type(value)=='number'and value==value and value>-math.huge and value<math.huge)
+        return reductionPercent(value)
+    end}
+end
+-- The hovered description reads the same owner snapshots as the visible rows.
+-- Gameplay calculations stay in those owners; the presenter only names terms.
+local tooltipReaders={ap=armorPenetrationSummary,physical=physicalDefenseBreakdown,
+    impact=impactResistanceBreakdown,special=damageTakenBreakdown,healthRegen=healthRegenBreakdown,
+    magickaRegen=regenBreakdown,fatigueRegen=fatigueRegenStats,mobility=mobilityBreakdown,noise=movementNoiseBreakdown}
+local function indicatorTooltip(id)
+    return statTooltips.describe(id,{L=L,derived=derivedBreakdown(),resources=resourceBreakdown(),
+        balance=balance,actor=self,types=types,core=core,interfaces=I,
+        aliases=function(key)return require('scripts.Requiem.timed_self_buff').effectAliases(key)end,
+        read=function(key)return statisticsRead(assert(tooltipReaders[key]))end})
+end
+local function penetrationValue(family)
+    local summary=statisticsRead(armorPenetrationSummary)
+    if summary.data and summary.data.enabled==false then return '0.0%'end
+    if summary.signature and summary.signature:find('explicit-sources-zero',1,true)then return '0.0%'end
+    local p=statTooltips.apProfile(summary.data,family)
+    if not p then return '—'end
+    return p.subtype and percentRangeText({min=p.normalPercent/100,max=p.powerPercent/100})or percentRangeText(p)
+end
+local statisticsRows={
+    {'StatsHealthFormula',function()return maximum('health')end},
+    {'StatsMagickaFormula',function()return maximum('magicka')end},
+    {'StatsFatigueFormula',function()return maximum('fatigue')end},
+    damageStat('melee'),damageStat('short'),damageStat('ranged'),damageStat('unarmed'),
+}
+for _,entry in ipairs(statTooltips.apFamilies)do
+    local family=entry[1]
+    statisticsRows[#statisticsRows+1]={'StatsAP_'..family,function()return penetrationValue(family)end}
+end
+for _,row in ipairs({
+    atomicStat('StatsArmorRatingLabel',physicalDefenseBreakdown,'armorRating',fixed1),
+    atomicStat('StatsPhysicalReductionLabel',physicalDefenseBreakdown,'damageReductionPercent',percent),
+    {'StatsCurrentImpactResistance',impactResistanceCurrentText},
+    defenseStat('StatsDefenseMagicLabel','magic'),defenseStat('StatsDefenseAbsorptionLabel','spellAbsorption'),
+    defenseStat('StatsDefenseFireLabel','fire'),defenseStat('StatsDefenseFrostLabel','frost'),
+    defenseStat('StatsDefenseShockLabel','shock'),defenseStat('StatsDefensePoisonLabel','poison'),
+    defenseStat('StatsDefenseCommonDiseaseLabel','diseaseCommon'),defenseStat('StatsDefenseBlightDiseaseLabel','diseaseBlight'),
+    specialStat('StatsSpecialPhysicalReductionLabel','physical'),specialStat('StatsSpecialMagicReductionLabel','magic'),
+    specialStat('StatsSpecialElementalReductionLabel','elemental'),specialStat('StatsSpecialFireReductionLabel','fire'),
+    specialStat('StatsSpecialFrostReductionLabel','frost'),specialStat('StatsSpecialShockReductionLabel','shock'),
+    specialStat('StatsSpecialPoisonReductionLabel','poison'),
+    atomicStat('StatsHealthRegenerationLabel',healthRegenBreakdown,'finalPercentPerSecond',perSecond),
+    atomicStat('StatsMagickaRegenerationLabel',regenBreakdown,'finalPercentPerSecond',perSecond),
+    atomicStat('StatsFatigueRegenerationLabel',fatigueRegenStats,'fatiguePercentPerSecond',perSecond),
+    atomicStat('StatsMovementSpeedLabel',mobilityBreakdown,'effective',signedPercent),
+    atomicStat('StatsCarryCapacityLabel',mobilityBreakdown,'carry',fixed1),
+    {'StatsCurrentMovementNoise',movementNoiseCurrentText},
+})do statisticsRows[#statisticsRows+1]=row end
+for _,definition in ipairs(statisticsRows)do
+    local id=definition[1]
+    definition[3]=function()return indicatorTooltip(id)end
+end
+
+local function statisticsSnapshot()
+    beginStatisticsRead()
+    local rows={}
+    for index,definition in ipairs(statisticsRows)do
+        local ok,value=pcall(definition[2])
+        if index>=4 and not cachedDerived then ok=false end
+        rows[#rows+1]={id=definition[1],title=L(definition[1]),text=ok and tostring(value) or '—',
+            hasTooltip=definition[3]~=nil}
+    end
+    endStatisticsRead()
+    return rows
+end
+local function statisticsTooltip(id)
+    for index,definition in ipairs(statisticsRows)do
+        if definition[1]==id and definition[3]then
+            beginStatisticsRead()
+            local ok,value=pcall(definition[3])
+            if index>=4 and not cachedDerived then ok=false end
+            endStatisticsRead()
+            return ok and tostring(value) or L('StatsUnavailable')
+        end
+    end
+end
 
 return {
+    interfaceName = 'RequiemCharacterStats',
+    interface = { getSnapshot = statisticsSnapshot, getTooltip = statisticsTooltip },
     engineHandlers = { onUpdate = onUpdate },
 }

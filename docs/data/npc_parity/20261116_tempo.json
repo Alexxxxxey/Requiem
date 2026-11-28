@@ -1,0 +1,255 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED; focused models and three-weapon native phase/contact smoke TESTED; visual/full gameplay acceptance UNTESTED",
+  "source_sha256": {
+    "scripts/Requiem/balance_config.lua": "b50f4f8ae387e33766c301c220cc125ca0c7e3ed0799a847b7d27268d416cc8b",
+    "scripts/Requiem/melee_handling_rules.lua": "fa3581b8918504098d48599e7a4680c208cacc08631c395239013bd4f5f6a162",
+    "scripts/Requiem/attack_tempo.lua": "a7bd2f5a2ebe68c79398ed4157a7e0de08e40e756f96731b7f69b146ac8f4507",
+    "scripts/Requiem/ranged_handling.lua": "fa02c42853989d8683335837a2e3ce4ccc2cbfb4ee305871ae8f141bf9bc59bc",
+    "tools/test_npc_melee_tempo.lua": "5cecdf5c81fb290630ad1ed811cf0464089f410ff9909985637bbf7ee29b68fc"
+  },
+  "model_tests_passed": [
+    "test_npc_melee_tempo.lua",
+    "test_melee_handling_tempo.lua",
+    "test_physical_slow.lua",
+    "test_ranged_handling_tempo.lua",
+    "test_power_stamina_gate.lua",
+    "test_running_power_burst.lua",
+    "test_sanguine_bow_handling.lua",
+    "test_sanguine_combat_bonuses.lua",
+    "test_small_animal_movement_tempo.lua",
+    "test_creature_behavior.lua",
+    "test_predator_attacks.lua",
+    "test_actor_metadata_loading.lua"
+  ],
+  "lua_syntax_targets": [
+    "scripts/Requiem/balance_config.lua",
+    "scripts/Requiem/melee_handling_rules.lua",
+    "scripts/Requiem/attack_tempo.lua",
+    "scripts/Requiem/ranged_handling.lua",
+    "tools/test_npc_melee_tempo.lua"
+  ],
+  "regression_proof": "New NPC model fails pre-task ranged_handling at the first normalized windup assertion; passes current implementation.",
+  "native": {
+    "engine": "OpenMW 0.51.0 f4bec41444",
+    "temporary_profile": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-npc-tempo-native-5udu91pt",
+    "cohort": {
+      "iron longsword": {
+        "contacts": 10,
+        "ready": true,
+        "keys": [
+          {
+            "group": "weapononehand",
+            "key": "slash start",
+            "time": 4.926533148,
+            "playback_speed": 1.6332550048828
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash min attack",
+            "time": 5.129490347,
+            "playback_speed": 1.6332550048828
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash min hit",
+            "time": 5.217726334,
+            "playback_speed": 1.9729399681091
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash hit",
+            "time": 5.318319089,
+            "playback_speed": 1.9729399681091
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash medium follow start",
+            "time": 5.334985757,
+            "playback_speed": 0.63638305664062
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash medium follow stop",
+            "time": 5.856888547,
+            "playback_speed": 0.63638305664062
+          },
+          {
+            "group": "weapononehand",
+            "key": "thrust start",
+            "time": 5.956888555,
+            "playback_speed": 0.93331909179688
+          },
+          {
+            "group": "weapononehand",
+            "key": "thrust min attack",
+            "time": 6.090542008,
+            "playback_speed": 0.93331909179688
+          }
+        ],
+        "measured_follow_seconds": {
+          "samples": 9,
+          "min": 0.5068316670000002,
+          "median": 0.5166667080000007,
+          "max": 0.5219027899999995
+        },
+        "expected_follow_seconds_with_fixture_bosmer_5_percent_haste": 0.5238095238095238
+      },
+      "iron dagger": {
+        "contacts": 11,
+        "ready": true,
+        "keys": [
+          {
+            "group": "weapononehand",
+            "key": "slash start",
+            "time": 13.640682966,
+            "playback_speed": 1.9599059820175
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash min attack",
+            "time": 13.798793509,
+            "playback_speed": 1.9599059820175
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash min hit",
+            "time": 13.902802458,
+            "playback_speed": 2.6870584487915
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash hit",
+            "time": 13.96946913,
+            "playback_speed": 2.6870584487915
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash large follow start",
+            "time": 13.986135798,
+            "playback_speed": 0.5957356095314
+          },
+          {
+            "group": "weapononehand",
+            "key": "slash large follow stop",
+            "time": 14.430031698,
+            "playback_speed": 0.5957356095314
+          },
+          {
+            "group": "weapononehand",
+            "key": "thrust start",
+            "time": 14.53185775,
+            "playback_speed": 1.11998295784
+          },
+          {
+            "group": "weapononehand",
+            "key": "thrust min attack",
+            "time": 14.650525793,
+            "playback_speed": 1.11998295784
+          }
+        ],
+        "measured_follow_seconds": {
+          "samples": 11,
+          "min": 0.43333336799900124,
+          "median": 0.43861718100000147,
+          "max": 0.4446595250000005
+        },
+        "expected_follow_seconds_with_fixture_bosmer_5_percent_haste": 0.4476190476190476
+      },
+      "iron warhammer": {
+        "contacts": 7,
+        "ready": true,
+        "keys": [
+          {
+            "group": "weapontwohand",
+            "key": "chop start",
+            "time": 25.651349027999,
+            "playback_speed": 1.0181663036346
+          },
+          {
+            "group": "weapontwohand",
+            "key": "chop min attack",
+            "time": 25.831278343999,
+            "playback_speed": 1.0181663036346
+          },
+          {
+            "group": "weapontwohand",
+            "key": "chop min hit",
+            "time": 26.310055540999,
+            "playback_speed": 1.0951097011566
+          },
+          {
+            "group": "weapontwohand",
+            "key": "chop hit",
+            "time": 26.362501790999,
+            "playback_speed": 1.0951097011566
+          },
+          {
+            "group": "weapontwohand",
+            "key": "chop large follow start",
+            "time": 26.362501790999,
+            "playback_speed": 1.0951097011566
+          },
+          {
+            "group": "weapontwohand",
+            "key": "chop hit",
+            "time": 26.380198999999,
+            "playback_speed": 0.41177725791931
+          },
+          {
+            "group": "weapontwohand",
+            "key": "chop large follow start",
+            "time": 26.380198999999,
+            "playback_speed": 0.41177725791931
+          },
+          {
+            "group": "weapontwohand",
+            "key": "chop large follow stop",
+            "time": 27.183342869999,
+            "playback_speed": 0.41177725791931
+          }
+        ],
+        "measured_follow_seconds": {
+          "samples": 6,
+          "min": 0.8000000639999953,
+          "median": 0.8018862150000032,
+          "max": 0.8072584960000029
+        },
+        "expected_follow_seconds_with_fixture_bosmer_5_percent_haste": 0.8095238095238094
+      }
+    },
+    "valid_logs": [
+      "run-dagger-hammer.log",
+      "run.log"
+    ],
+    "limitations": [
+      "Installed full-profile LOAD mesh-path error and LuaPhysics onInit error pre-exist this task; no dependency modifications.",
+      "Initial first-actor sword runs did not confirm readiness because the temporary fixture used player.cell before its queued teleport completed. Final fixture uses the explicit exterior cell; superseded runs are not passes.",
+      "Earlier invalid temporary balance override failed syntax and was corrected before valid runs; repository config was not affected.",
+      "NPC natural AI chose partial charge; no changes to damage geometry or attack-cost ownership.",
+      "Key callbacks may repeat at native Follow entry; physical contact observations remain separate from raw animation key counts."
+    ]
+  },
+  "wider_suite_failures_reproduced_with_pre_task_config_and_helper": {
+    "test_weapon_attack_speed.lua": "line119 assumes learning now found-only Attack Speed enchantment",
+    "test_melee_handling_metadata.lua": "existing armor fixture throws Unmanaged exact armor value (record depends on table iteration)"
+  },
+  "unverified": [
+    "visual smoothness and player acceptance",
+    "other animation replacers",
+    "native save/load mid-swing",
+    "NPC-to-NPC",
+    "native interruption and weapon swap",
+    "encounter balance",
+    "full actor mechanic parity"
+  ],
+  "saves": "No new saved Lua state or old-save migration. Engine owns animation/cooldown; each phase reads the current equipped source.",
+  "no_changes": [
+    "NPC perks/stats",
+    "native addons",
+    "RU/EN strings",
+    "external dependencies",
+    "player phase durations",
+    "NPC hit geometry and Fatigue policy"
+  ]
+}

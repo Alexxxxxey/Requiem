@@ -1,5 +1,5 @@
 ---@omw-context player
--- Morrowind Requiem v0.96z81cu — timed, accumulating in-window craft confirmation.
+-- Morrowind Requiem — native post-action crafting notifications.
 -- Uses Requiem recipe data and transaction authority; Crafting Framework is not
 -- required for this window or for crafting execution.
 
@@ -34,34 +34,23 @@ local closeCallback = nil
 local profession = 'smithing'
 local scrollOffset = 0
 local selectedKey = nil
+local displayedRecipes = {}
 local materialIndex = 1
 local requestSerial = 0
 local pendingRecipe = nil
 local selectedHammerId = nil
+local toolUiGeneration, hoveredHammer = 0, nil
 local serviceMode = false
 local serviceActor = nil
-local craftNotice = nil
-local craftNoticeTimer = 0
-local craftNoticeSeriesKey = nil
-local craftNoticeSeriesCount = 0
-local craftNoticeSeriesPaid = 0
 local VISIBLE_ROWS = 5
-
-local smithingNoticeCfg = (((balance or {}).perks or {}).smithing or {}).craftNotifications or {}
-
-local function successNoticeSeconds()
-    return math.max(0.1, tonumber(smithingNoticeCfg.successSeconds) or 3.0)
+local layoutViewportWidth, layoutViewportHeight
+local function professionWindow(key)
+    return require('scripts.Requiem.crafting_window_pair').new(key,function()return element end,function()
+        return ownsInterfaceMode and itemPicker.keyboardAllowed('smithing-crafting')
+    end)
 end
-
-local function failureNoticeSeconds()
-    return math.max(0.1, tonumber(smithingNoticeCfg.failureSeconds) or 4.0)
-end
-
-local function resetCraftNoticeSeries()
-    craftNoticeSeriesKey=nil
-    craftNoticeSeriesCount=0
-    craftNoticeSeriesPaid=0
-end
+local professionWindows={smithing=professionWindow('SmithingCraft'),smelting=professionWindow('Smelting')}
+local windows=professionWindows.smithing
 
 local materialLabelKeys = {
     iron='EquipmentMaterialIron', steel='EquipmentMaterialSteel', silver='EquipmentMaterialSilver',
@@ -74,21 +63,51 @@ local materialLabelKeys = {
     daedric='EquipmentMaterialDaedric',
 }
 
-local function text(label, width, header)
+local function text(label, width, header, height, alignment)
     return {
         type=ui.TYPE.Text, template=header and I.MWUI.templates.textHeader or I.MWUI.templates.textNormal,
-        props={ text=tostring(label or ''), autoSize=width==nil, size=width and util.vector2(width,28) or nil,
-            textSize=header and 18 or 14, textAlignV=ui.ALIGNMENT.Center, textShadow=true },
+        props={text=itemPicker.cleanDisplayText(label),autoSize=width==nil,
+            size=width and util.vector2(width,height or 28) or nil,
+            textSize=header and 18 or 14,textAlignH=alignment or ui.ALIGNMENT.Start,
+            textAlignV=ui.ALIGNMENT.Center,textShadow=true,multiline=true,wordWrap=true},
     }
 end
 
 local function button(label, fn, width)
     return {
         type=ui.TYPE.Text, template=I.MWUI.templates.textHeader,
-        props={ text=tostring(label or ''), autoSize=false, size=util.vector2(width or 120,28), textSize=15,
-            textAlignH=ui.ALIGNMENT.Center, textAlignV=ui.ALIGNMENT.Center },
-        events={ mouseClick=async:callback(function() if fn then fn() end; return false end) },
+        props={text=itemPicker.cleanDisplayText(label),autoSize=false,size=util.vector2(width or 120,28),textSize=15,
+            textAlignH=ui.ALIGNMENT.Center,textAlignV=ui.ALIGNMENT.Center},
+        events={mouseClick=async:callback(function() if fn then fn() end;return false end)},
     }
+end
+
+local function logicalViewport()
+    local index=ui.layers and ui.layers.indexOf and ui.layers.indexOf('Windows')
+    local layer=index and ui.layers[index]
+    return layer and layer.size and layer.size.x>0 and layer.size.y>0 and layer.size or ui.screenSize()
+end
+
+local function layoutMetrics()
+    local viewport=logicalViewport()
+    local ownTools=profession=='smithing' and not serviceMode
+    local subtitleHeight=viewport.y<510 and 0 or (serviceMode and 28 or 36)
+    local resultHeight=112+(serviceMode and 28 or 0)
+    local base=26+subtitleHeight+40+122+resultHeight+28+6*4+24
+    if subtitleHeight==0 then base=base-4 end
+    local available=windows.defaults(viewport,ownTools).availableHeight
+    local cardHeight=itemPicker.readingHeight(available,base-80+68,80)
+    base=base+cardHeight-80;resultHeight=resultHeight+cardHeight-80
+    local m=windows.smithingMetrics(viewport,ownTools,base)
+    m.ownTools,m.subtitleHeight,m.resultHeight,m.resultCardHeight=ownTools,subtitleHeight,resultHeight,cardHeight
+    return m
+end
+
+local function windowShell(content,width,height,name)
+    local shell=itemPicker.fixedWindow(content,width,height,{layer='Windows',fixed=true,gap=4,
+        padding={left=12,right=12,top=10,bottom=10},arrange=ui.ALIGNMENT.Start})
+    shell.name=name
+    return shell
 end
 
 local function lower(v) return string.lower(tostring(v or '')) end
@@ -117,7 +136,7 @@ local function learningMultiplier()
 end
 
 local function awardXp(recipe)
-    if not recipe then return end
+    if not recipe or recipe.profession == 'smelting' then return end
     local leveling = I.RequiemLeveling
     if not leveling or type(leveling.addSkillXp) ~= 'function' then return end
     local breakdown = smithingXp.breakdown(recipe.resultId, 'crafting', {
@@ -181,7 +200,13 @@ local function availableRecipes()
     local src = profession == 'smelting' and catalog.smelting or catalog.smithing
     local out = {}
     for _, recipe in ipairs(src or {}) do
-        if recipeUnlocked(recipe) then out[#out+1] = recipe end
+        local available = true
+        if recipe.operation == 'gemGrinding' then
+            local input = recipe.ingredients and recipe.ingredients[1]
+            available = recordInfo(recipe.resultId) ~= nil and input ~= nil
+                and recordInfo(input.recordId) ~= nil
+        end
+        if available and recipeUnlocked(recipe) then out[#out+1] = recipe end
     end
     table.sort(out, function(a,b)
         local am, bm = tostring(a.material or ''), tostring(b.material or '')
@@ -242,17 +267,11 @@ local function hammerState(requiredSkill)
     return hammers, selected, ok, req
 end
 
-local function cycleHammer(delta)
-    local hammers = smithingTools.inventoryHammers(self)
-    local selected = smithingTools.cycle(hammers, selectedHammerId, delta)
-    selectedHammerId = selected and selected.recordId or nil
-    rebuild()
-end
-
 local function recipeStatus(recipe)
     local skill = armorerBase()
-    local needSkill = math.max(1, tonumber(recipe.skillRequirement) or 1)
-    local enoughSkill = serviceMode or skill >= needSkill
+    local processing = recipe.profession == 'smelting'
+    local needSkill = processing and 0 or math.max(1, tonumber(recipe.skillRequirement) or 1)
+    local enoughSkill = serviceMode or processing or skill >= needSkill
     local enoughMaterials = true
     for _, req in ipairs(recipe.ingredients or {}) do
         if inventoryCount(req.recordId) < (tonumber(req.count) or 0) then enoughMaterials = false; break end
@@ -271,14 +290,19 @@ local function recipeStatus(recipe)
         detail = L('NpcServiceResultValue',{value=tostring(resultValue)}) .. ' • ' .. L('NpcServiceCost',{cost=tostring(serviceCost)})
         if not enoughGold then detail = detail .. ' • ' .. L('NpcServiceNotEnoughGold') end
     else
-        detail = L('SmithingCraftSkillLine', { have=tostring(math.floor(skill)), need=tostring(math.floor(needSkill)) })
+        detail = processing and L('SmithingProcessingRequirements')
+            or L('SmithingCraftSkillLine', { have=tostring(math.floor(skill)), need=tostring(math.floor(needSkill)) })
     end
     return enoughSkill and enoughMaterials and enoughTool and enoughGold, enoughSkill, enoughMaterials, enoughTool, detail, tool, toolReq, serviceCost, resultValue, enoughGold
 end
 
 local function destroyElement()
+    windows.finish()
+    toolUiGeneration=toolUiGeneration+1;hoveredHammer=nil
     itemPicker.hideTooltip()
+    itemPicker.unregisterKeyboardMenu('smithing-crafting')
     if element then element:destroy(); element=nil end
+    displayedRecipes={}
     if ownsInterfaceMode and I.UI and I.UI.removeMode then pcall(I.UI.removeMode, 'Interface') end
     ownsInterfaceMode=false
     modeFrames=nil
@@ -287,9 +311,21 @@ end
 function M.close()
     local cb = closeCallback
     closeCallback=nil
-    pendingRecipe=nil
     destroyElement()
     if cb then pcall(cb) end
+end
+
+function M.saveState()
+    -- Canonical recipes contain only plain data. Preserve an in-flight result
+    -- receipt across a current save without keeping any transient window.
+    return {requestSerial=requestSerial,pendingRecipe=pendingRecipe}
+end
+
+function M.loadState(saved)
+    M.close()
+    requestSerial=math.max(0,tonumber(saved and saved.requestSerial) or 0)
+    pendingRecipe=type(saved)=='table' and saved.pendingRecipe or nil
+    if pendingRecipe then profession=pendingRecipe.recipe.profession or 'smithing' end
 end
 
 local function selectFirst(filtered, first)
@@ -303,7 +339,7 @@ local function requestCraft(recipe)
     if pendingRecipe then return end
     local canCraft, _, _, _, _, tool, toolReq, serviceCost, resultValue = recipeStatus(recipe)
     if not canCraft then
-        if serviceMode and playerGold() < (tonumber(serviceCost) or 0) then ui.showMessage(L('NpcServiceNotEnoughGold')) end
+        if serviceMode and playerGold() < (tonumber(serviceCost) or 0) then ui.showMessage(L('NpcServiceNotEnoughGold'),{showInDialogue=false}) end
         return
     end
     requestSerial=requestSerial+1
@@ -316,13 +352,88 @@ local function requestCraft(recipe)
         actor=self, token=requestSerial, resultId=recipe.resultId, resultCount=recipe.resultCount or 1,
         ingredients=ingredients, profession=recipe.profession, material=recipe.material, complexity=recipe.complexity,
         toolRecordId=tool and tool.recordId or nil,
+        toolItem=tool and tool.item or nil,
         requiredToolQuality=toolReq and toolReq.quality or 0,
         serviceMode=serviceMode, serviceActor=serviceActor,
     })
     rebuild()
 end
 
+-- Companion tool choices remain live beside the main menu; there is no modal shield.
+local function hammerList(hammers,requiredSkill,hasRequirement,requirement,metrics)
+    local generation=toolUiGeneration
+    local width=metrics.sideWidth-28
+    local function active()
+        return generation==toolUiGeneration and element~=nil and ownsInterfaceMode
+            and not pendingRecipe and not serviceMode and profession=='smithing'
+            and I.UI and I.UI.getMode and I.UI.getMode()=='Interface'
+    end
+    local rows={}
+    for _,tool in ipairs(hammers) do
+        local id=tool.recordId
+        local available
+        if hasRequirement then available=smithingTools.qualifies(tool,requiredSkill)==true end
+        local condition=tostring(math.floor(tonumber(tool.condition) or 0))..'/'..tostring(math.floor(tonumber(tool.maxCondition) or 0))
+        local row=itemPicker.itemRow {
+            width=width,height=metrics.hammerHeight,icon=tool.record and tool.record.icon or nil,iconSize=math.min(44,metrics.hammerHeight-4),
+            title=tostring((tool.record and tool.record.name) or id),wrapTitle=true,
+            detail=L('ItemPickerCondition')..': '..condition,
+            selected=id==selectedHammerId,available=available,
+            onClick=function()
+                if not active() then return end
+                for _,current in ipairs(smithingTools.inventoryHammers(self)) do
+                    if current.recordId==id then selectedHammerId=id;rebuild();return end
+                end
+            end,
+        }
+        row.name='smithingHammer.'..id
+        row.events.mouseMove=async:callback(function(event)
+            if active() then
+                hoveredHammer=id
+                local spec=itemPicker.itemTooltipSpec(tool.item) or {title=(tool.record and tool.record.name) or id}
+                spec.width=500;spec.viewport=metrics.viewport
+                spec.footer=hasRequirement and (L('SmithingToolRequired',{tool=requiredHammerName(requirement)})
+                    ..' • '..L(available and 'SmithingToolSuitable' or 'SmithingToolTooWeak'))
+                    or L('SmithingToolNoCurrentRequirement')
+                itemPicker.showTooltip('smithing-hammer|'..id,event and event.position,spec)
+            end
+            return false
+        end)
+        row.events.focusLoss=async:callback(function()
+            if generation==toolUiGeneration and hoveredHammer==id then hoveredHammer=nil;itemPicker.hideTooltip() end
+            return false
+        end)
+        rows[#rows+1]=row
+    end
+    if #rows==0 then rows[1]=text(L('SmithingToolNone'),width,false) end
+    local list={type=ui.TYPE.Flex,name='smithingHammerRows',
+        props={horizontal=false,gap=4,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(width,metrics.sideHeight-56)},content=ui.content(rows)}
+    local title=text(L('SmithingToolHeader'),width,true,28)
+    local panel=windowShell({title,list},
+        metrics.sideWidth,metrics.sideHeight,'smithingHammerList')
+    panel.events={
+        mouseMove=async:callback(function()if active() then hoveredHammer='panel' end;return false end),
+        focusLoss=async:callback(function()
+            if generation==toolUiGeneration and hoveredHammer=='panel' then hoveredHammer=nil end
+            return false
+        end),
+    }
+    return panel,title
+end
+
 local function buildLayout()
+    windows.setActions({{id='craft',label=L('SmithingCraftButton'),key='E',enabled=false},
+        {id='close',label=L('SmithingTemperClose'),key='Escape',run=M.close}})
+    local metrics=layoutMetrics()
+    local width,innerWidth=metrics.bodyWidth,metrics.innerWidth
+    local rowWidth=innerWidth-30
+    VISIBLE_ROWS=metrics.visibleRows
+    layoutViewportWidth,layoutViewportHeight=metrics.viewport.x,metrics.viewport.y
+    local generation=toolUiGeneration
+    local function active()
+        return generation==toolUiGeneration and element~=nil and ownsInterfaceMode and not pendingRecipe
+            and I.UI and I.UI.getMode and I.UI.getMode()=='Interface'
+    end
     local all = availableRecipes()
     local materials = materialsFor(all)
     if materialIndex < 1 then materialIndex=1 end
@@ -358,6 +469,7 @@ local function buildLayout()
         if a.canCraft ~= b.canCraft then return a.canCraft == true end
         return lower(recipeName(a.recipe)) < lower(recipeName(b.recipe))
     end)
+    displayedRecipes=filtered
     local maxOffset=math.max(0,#filtered-VISIBLE_ROWS)
     scrollOffset=math.max(0,math.min(scrollOffset,maxOffset))
     local first=scrollOffset+1
@@ -369,175 +481,117 @@ local function buildLayout()
         local entry=filtered[i]
         local recipe=entry.recipe
         local rec=recordInfo(recipe.resultId)
-        local disabledColor = entry.canCraft and nil or itemPicker.disabledTextColor
         rows[#rows+1]=itemPicker.itemRow {
-            width=620,height=50,icon=rec and rec.icon or nil,iconSize=42,
-            title=recipeName(recipe), detail=entry.status,
-            rightText=(recipe.resultCount or 1)>1 and ('x'..tostring(recipe.resultCount)) or '', rightWidth=44,
-            titleColor=disabledColor, detailColor=disabledColor, rightTextColor=disabledColor,
-            selected=entry.key==selectedKey,
+            width=rowWidth,height=58,icon=rec and rec.icon or nil,iconSize=42,
+            title=recipeName(recipe),detail=entry.status,wrapTitle=true,wrapDetail=true,
+            rightText=(recipe.resultCount or 1)>1 and ('x'..tostring(recipe.resultCount)) or '',rightWidth=32,
+            available=entry.canCraft and pendingRecipe==nil,selected=entry.key==selectedKey,
             tooltipKey='craft-result-list|'..entry.key,
-            tooltipSpec=itemPicker.recordTooltipSpec(recipe.resultId, { subtitle=L('SmithingCraftResult') }),
-            onClick=function() selectedKey=entry.key; rebuild() end,
+            tooltipSpec=function() if active() then hoveredHammer=nil;return itemPicker.recordTooltipSpec(recipe.resultId,{weaponSummary=true,subtitle=L('SmithingCraftResult')}) end end,
+            onClick=function()if active() then selectedKey=entry.key;rebuild() end end,
         }
     end
-    if #filtered==0 then rows[#rows+1]=text(L('SmithingCraftNoRecipes'),620,false) end
-    local listRows={type=ui.TYPE.Flex,props={horizontal=false,gap=3,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(620,264)},content=ui.content(rows)}
+    if #filtered==0 then rows[1]=text(L('SmithingCraftNoRecipes'),rowWidth,false) end
+    local listRows={type=ui.TYPE.Flex,props={horizontal=false,gap=3,arrange=ui.ALIGNMENT.Start,autoSize=false,
+        size=util.vector2(rowWidth,metrics.listHeight)},content=ui.content(rows)}
     local scrollbar=itemPicker.verticalScrollbar {
-        totalRows=#filtered,visibleRows=VISIBLE_ROWS,offset=scrollOffset,maxOffset=maxOffset,width=22,height=264,
-        onOffsetChanged=function(value) scrollOffset=value; selectedKey=nil; rebuild() end,
+        totalRows=#filtered,visibleRows=VISIBLE_ROWS,offset=scrollOffset,maxOffset=maxOffset,width=22,height=metrics.listHeight,
+        onPointerFocus=function(focused)if focused and active() then hoveredHammer=nil end end,
+        onOffsetChanged=function(value)if active() then scrollOffset=value;selectedKey=nil;rebuild() end end,
     }
     local listBlock=itemPicker.area({
-        {type=ui.TYPE.Flex,props={horizontal=true,gap=8,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(650,264)},content=ui.content({listRows,scrollbar})},
-    },666,279,{padding={left=8,right=8,top=7,bottom=7}})
+        {type=ui.TYPE.Flex,props={horizontal=true,gap=8,arrange=ui.ALIGNMENT.Start,autoSize=false,
+            size=util.vector2(innerWidth,metrics.listHeight)},content=ui.content({listRows,scrollbar})},
+    },width,metrics.listHeight+10,{padding={left=8,right=8,top=5,bottom=5}})
+    listBlock.name='smithingRecipeList'
+    local tabs={}
+    for _,material in ipairs(materials) do tabs[#tabs+1]={id=material,label=materialName(material)} end
+    local materialNav=profession=='smelting' and text(L('SmithingSmeltTitle'),width,true,40,ui.ALIGNMENT.Center)
+        or itemPicker.sectionTabs {name='smithingMaterialTabs',tabs=tabs,active=currentMaterial,width=width,height=40,
+            enabled=not pendingRecipe,onSelect=function(id)
+                if not active() then return end
+                for index,material in ipairs(materials) do
+                    if material==id then materialIndex=index;scrollOffset=0;selectedKey=nil;rebuild();return end
+                end
+            end}
 
-    local materialNav
-    if profession == 'smelting' then
-        materialNav={type=ui.TYPE.Flex,props={horizontal=true,arrange=ui.ALIGNMENT.Center},content=ui.content({text(L('SmithingSmeltTitle'),260,true)})}
-    elseif currentMaterial == '__none__' then
-        materialNav={type=ui.TYPE.Flex,props={horizontal=true,arrange=ui.ALIGNMENT.Center},content=ui.content({
-            text(L('SmithingCraftMaterial')..': '..materialName(currentMaterial),380,true),
-        })}
-    else
-        materialNav={type=ui.TYPE.Flex,props={horizontal=true,gap=10,arrange=ui.ALIGNMENT.Center},content=ui.content({
-            button('<',function() materialIndex=materialIndex-1;if materialIndex<1 then materialIndex=#materials end;scrollOffset=0;selectedKey=nil;rebuild() end,50),
-            text(L('SmithingCraftMaterial')..': '..materialName(currentMaterial),260,true),
-            button('>',function() materialIndex=materialIndex+1;if materialIndex>#materials then materialIndex=1 end;scrollOffset=0;selectedKey=nil;rebuild() end,50),
-        })}
-    end
-
-    local ingredientRows={}
+    local ingredientWidth=(innerWidth-6)/2
+    local columns={{},{}}
     if selected then
-        for _, req in ipairs((selected.recipe and selected.recipe.ingredients) or {}) do
+        for index,req in ipairs(selected.recipe.ingredients or {}) do
             local rec=recordInfo(req.recordId)
             local have=inventoryCount(req.recordId)
             local need=math.max(0,math.floor(tonumber(req.count) or 0))
-            ingredientRows[#ingredientRows+1]=itemPicker.itemRow {
-                width=320,height=42,icon=rec and rec.icon or nil,iconSize=34,
-                title=ingredientName(req), detail=L('SmithingCraftIngredientCount',{have=tostring(have),need=tostring(need)}),
-                selected=false, rightText=have>=need and '✓' or '!', rightWidth=28,
-                tooltipKey='craft-ingredient|'..tostring(req.recordId),
-                tooltipSpec=itemPicker.recordTooltipSpec(req.recordId),
+            local column=columns[math.floor((index-1)/2)+1]
+            column[#column+1]=itemPicker.itemRow {
+                width=ingredientWidth,height=44,icon=rec and rec.icon or nil,iconSize=32,
+                title=ingredientName(req),detail=L('SmithingCraftIngredientCount',{have=tostring(have),need=tostring(need)}),
+                available=have>=need,tooltipKey='craft-ingredient|'..tostring(req.recordId),
+                tooltipSpec=function()if active() then hoveredHammer=nil;return itemPicker.recordTooltipSpec(req.recordId,{weaponSummary=true}) end end,
             }
         end
     end
-    local ingredientBody
-    if #ingredientRows==0 then
-        ingredientBody=text('-',650,false)
-    else
-        local columns={}
-        for index,row in ipairs(ingredientRows) do
-            local columnIndex=math.floor((index-1)/2)+1
-            columns[columnIndex]=columns[columnIndex] or {}
-            columns[columnIndex][#columns[columnIndex]+1]=row
-        end
-        local columnWidgets={}
-        for _,rowsForColumn in ipairs(columns) do
-            columnWidgets[#columnWidgets+1]={
-                type=ui.TYPE.Flex,
-                props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(320,86)},
-                content=ui.content(rowsForColumn),
-            }
-        end
-        ingredientBody={type=ui.TYPE.Flex,props={horizontal=true,gap=6,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(650,86)},content=ui.content(columnWidgets)}
+    local ingredientColumns={}
+    for _,column in ipairs(columns) do
+        ingredientColumns[#ingredientColumns+1]={type=ui.TYPE.Flex,props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start,
+            autoSize=false,size=util.vector2(ingredientWidth,90)},content=ui.content(column)}
     end
-    -- Reserve exactly two ingredient slots vertically; additional ingredients
-    -- continue to the right so the rest of the window never shifts.
-    local ingredientHeight = 130
     local ingredientsBlock=itemPicker.area({
-        {type=ui.TYPE.Flex,props={horizontal=false,gap=4,arrange=ui.ALIGNMENT.Start},content=ui.content({
-            text(L('SmithingCraftIngredients'),650,true),
-            ingredientBody,
+        {type=ui.TYPE.Flex,props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start},content=ui.content({
+            text(L('SmithingCraftIngredients'),innerWidth,true,20),
+            {type=ui.TYPE.Flex,props={horizontal=true,gap=6,arrange=ui.ALIGNMENT.Start,
+                autoSize=false,size=util.vector2(innerWidth,90)},content=ui.content(ingredientColumns)},
         })},
-    },666,ingredientHeight,{padding={left=8,right=8,top=5,bottom=5}})
+    },width,122,{padding={left=8,right=8,top=5,bottom=5}})
 
-    local toolBlock = nil
-    if profession == 'smithing' and not serviceMode then
-        local needSkill = selected and math.max(1, tonumber((selected.recipe and selected.recipe.skillRequirement) or 1) or 1) or 1
-        local hammers, tool, toolOk, toolReq = hammerState(needSkill)
-        local reqName = requiredHammerName(toolReq)
-        local toolRow
-        if tool then
-            local toolName = tostring((tool.record and tool.record.name) or tool.recordId)
-            local detail = L('SmithingToolRequired', { tool=reqName }) .. ' • ' .. (toolOk and L('SmithingToolSuitable') or L('SmithingToolTooWeak'))
-            toolRow = itemPicker.itemRow {
-                width=530,height=48,icon=tool.record and tool.record.icon or nil,iconSize=40,
-                title=toolName,detail=detail,rightText=(tonumber(tool.count) or 1)>1 and ('x'..tostring(tool.count)) or '',rightWidth=34,
-                selected=true,item=tool.item,tooltipKey='smithing-hammer|'..tool.recordId,
-            }
-        else
-            toolRow = itemPicker.itemRow {
-                width=530,height=48,title=L('SmithingToolNone'),
-                detail=L('SmithingToolRequired', { tool=reqName }), selected=false,
-            }
-        end
-        local selector = {type=ui.TYPE.Flex,props={horizontal=true,gap=8,arrange=ui.ALIGNMENT.Center},content=ui.content({
-            button('<',function() cycleHammer(-1) end,48), toolRow, button('>',function() cycleHammer(1) end,48),
-        })}
-        toolBlock=itemPicker.area({
-            {type=ui.TYPE.Flex,props={horizontal=false,gap=4,arrange=ui.ALIGNMENT.Start},content=ui.content({
-                text(L('SmithingToolHeader'),650,true), selector,
-            })},
-        },666,92,{padding={left=8,right=8,top=5,bottom=5}})
-    end
-
-    local resultContent={}
-    local craftButton=nil
-    resultContent[#resultContent+1]=text(L('SmithingCraftResult'),650,true,20)
+    local resultContent={text(L('SmithingCraftResult'),innerWidth,true,20)}
     if selected then
-        local recipe = selected.recipe
-        local canCraft=selected.canCraft
+        local recipe=selected.recipe
         local resultCount=math.max(1,math.floor(tonumber(recipe.resultCount) or 1))
-        local resultTitle=recipeName(recipe)
-        if resultCount > 1 then resultTitle=resultTitle..' ×'..tostring(resultCount) end
-        local resultSpec=itemPicker.recordTooltipSpec(recipe.resultId,{title=resultTitle})
-        resultContent[#resultContent+1]=itemPicker.resultCard(resultSpec,{
-            width=650,height=58,
+        local title=recipeName(recipe)..(resultCount>1 and (' ×'..tostring(resultCount)) or '')
+        local spec=itemPicker.recordTooltipSpec(recipe.resultId,{title=title,weaponSummary=true})
+        local row=itemPicker.resultCard(spec,{
+            width=innerWidth,height=metrics.resultCardHeight,update=function()if element then element:update() end end,
+            available=selected.canCraft and not pendingRecipe,
         })
+        row.name='smithingResultPreview';resultContent[#resultContent+1]=row
         if serviceMode then
-            local resultValue, serviceCost=recipeServiceValues(recipe)
-            resultContent[#resultContent+1]=text(L('NpcServiceResultValue',{value=tostring(resultValue)})..' · '..L('NpcServiceCost',{cost=tostring(serviceCost)})..' · '..L('NpcServiceGoldHave',{have=tostring(playerGold())}),650,false)
+            local resultValue,serviceCost=recipeServiceValues(recipe)
+            resultContent[#resultContent+1]=text(L('NpcServiceResultValue',{value=tostring(resultValue)})..' · '..L('NpcServiceCost',{cost=tostring(serviceCost)})..' · '..L('NpcServiceGoldHave',{have=tostring(playerGold())}),innerWidth,false,26)
         end
-        craftButton=button(canCraft and not pendingRecipe and L('SmithingCraftButton') or '-',function() requestCraft(recipe) end,140)
+        windows.setActions({{id='craft',label=L('SmithingCraftButton'),key='E',enabled=selected.canCraft and not pendingRecipe,
+            run=function()if active()then requestCraft(recipe)end end},
+            {id='close',label=L('SmithingTemperClose'),key='Escape',run=M.close}})
     else
-        resultContent[#resultContent+1]=text(L('SmithingCraftNoRecipes'),650,false,58,ui.ALIGNMENT.Center)
-        craftButton=button('-',nil,140)
+        resultContent[#resultContent+1]=text(L('SmithingCraftNoRecipes'),innerWidth,false,44)
     end
     local resultBlock=itemPicker.area({
         {type=ui.TYPE.Flex,props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start},content=ui.content(resultContent)},
-    },666,serviceMode and 120 or 92,{padding={left=8,right=8,top=6,bottom=6},alpha=0.30})
-    local noticeText = craftNotice or ' '
-    local noticeBlock=itemPicker.area({
-        {type=ui.TYPE.Flex,props={horizontal=true,arrange=ui.ALIGNMENT.Center},content=ui.content({
-            text(noticeText,650,craftNotice~=nil),
-        })},
-    },666,42,{padding={left=8,right=8,top=6,bottom=6},alpha=craftNotice and 0.30 or 0.0})
-
-    local actionBlock=itemPicker.area({
-        {type=ui.TYPE.Flex,props={horizontal=true,arrange=ui.ALIGNMENT.End},content=ui.content({craftButton})},
-    },666,42,{padding={left=8,right=8,top=7,bottom=7},alpha=0.0})
-
-    local footer={type=ui.TYPE.Flex,props={horizontal=true,gap=10,arrange=ui.ALIGNMENT.Center},content=ui.content({
-        text(#filtered>0 and (tostring(first)..'–'..tostring(last)..' / '..tostring(#filtered)) or '0 / 0',130,false),
-        button(L('SmithingTemperClose'),M.close,120),
+    },width,metrics.resultHeight,{padding={left=8,right=8,top=5,bottom=5},alpha=0.30})
+    local footer={type=ui.TYPE.Flex,props={horizontal=true,gap=8,align=ui.ALIGNMENT.Center,arrange=ui.ALIGNMENT.Center,
+        autoSize=false,size=util.vector2(width,28)},content=ui.content({
+        text(#filtered>0 and (tostring(first)..'–'..tostring(last)..' / '..tostring(#filtered)) or '0 / 0',80,false),
     })}
-
     local title=profession=='smelting' and L('SmithingSmeltTitle') or L('SmithingCraftTitle')
     local subtitle=serviceMode and L('NpcSmithingSubtitle') or (profession=='smelting' and L('SmithingSmeltSubtitle') or L('SmithingCraftSubtitle'))
-    local content={
-        text(title,nil,true), text(subtitle,nil,false), text(L('ItemPickerHoverHint'),nil,false),
-        materialNav,listBlock,ingredientsBlock,
-    }
-    if toolBlock then content[#content+1]=toolBlock end
-    content[#content+1]=resultBlock
-    content[#content+1]=noticeBlock
-    content[#content+1]=actionBlock
-    content[#content+1]=footer
-    local windowHeight = (profession=='smelting' and 868 or 962) + (serviceMode and 28 or 0)
-    return itemPicker.fixedWindow(content,706,windowHeight,{layer='Windows'})
+    local content={text(title,width,true,26,ui.ALIGNMENT.Center),materialNav,listBlock,ingredientsBlock,resultBlock,footer}
+    if metrics.subtitleHeight>0 then table.insert(content,2,text(subtitle,width,false,metrics.subtitleHeight,ui.ALIGNMENT.Center)) end
+    local main=windowShell(content,metrics.mainWidth,metrics.height,'smithingMainWindow')
+    main.events={mouseMove=async:callback(function()
+        if active() and hoveredHammer then hoveredHammer=nil;itemPicker.hideTooltip() end
+        return false
+    end)}
+    local tools,toolsTitle
+    if metrics.ownTools then
+        local needSkill=selected and math.max(1,tonumber(selected.recipe.skillRequirement) or 1) or 1
+        local hammers,_,_,toolReq=hammerState(needSkill)
+        tools,toolsTitle=hammerList(hammers,needSkill,selected~=nil,toolReq,metrics)
+    end
+    return windows.smithingWindows(main,content[1],tools,toolsTitle,metrics,rebuild,'smithingWindows')
 end
 
 rebuild=function()
+    toolUiGeneration=toolUiGeneration+1
     itemPicker.hideTooltip()
     if element then
         -- Keep the root UI element alive while the scrollbar thumb is being
@@ -549,6 +603,7 @@ rebuild=function()
     else
         element=ui.create(buildLayout(),{noWarnUnused=true})
     end
+    itemPicker.registerKeyboardMenu('smithing-crafting',function() return element~=nil end)
 end
 
 function M.open(kind, onClose, opts)
@@ -557,9 +612,9 @@ function M.open(kind, onClose, opts)
     serviceMode=opts.serviceMode==true
     serviceActor=serviceMode and opts.serviceActor or nil
     profession = ((kind == 'Requiem Smelting') or (kind == 'smelting')) and 'smelting' or 'smithing'
+    windows=professionWindows[profession]
     closeCallback=onClose
-    scrollOffset=0;selectedKey=nil;materialIndex=1;pendingRecipe=nil;selectedHammerId=nil
-    craftNotice=nil;craftNoticeTimer=0;resetCraftNoticeSeries()
+    scrollOffset=0;selectedKey=nil;materialIndex=1;selectedHammerId=nil
     rebuild()
     modeFrames=2
     if requiemDebugEnabled() then print(string.format('[Requiem:NativeCrafting] OPEN | profession=%s | service=%s | actor=%s',profession,tostring(serviceMode),tostring(serviceActor))) end
@@ -567,8 +622,39 @@ end
 
 function M.isOpen() return element ~= nil end
 
+function M.onKeyPress(key)
+    if windows.onKeyPress and windows.onKeyPress(key) then return true end
+    if not element or pendingRecipe or not ownsInterfaceMode then return false end
+    if not (I.UI and I.UI.getMode) or I.UI.getMode()~='Interface' then return false end
+    if not itemPicker.keyboardAllowed('smithing-crafting') then return false end
+    local direction=itemPicker.navigationDirection(key)
+    if not direction then return false end
+    if hoveredHammer then
+        local hammers=smithingTools.inventoryHammers(self)
+        local selectedIndex=1
+        for index,tool in ipairs(hammers) do if tool.recordId==selectedHammerId then selectedIndex=index;break end end
+        local tool=hammers[math.max(1,math.min(#hammers,selectedIndex+direction))]
+        if tool and tool.recordId~=selectedHammerId then selectedHammerId=tool.recordId;rebuild() end
+        return true
+    end
+    local selectedIndex=nil
+    for index,entry in ipairs(displayedRecipes) do
+        if entry.key==selectedKey then selectedIndex=index; break end
+    end
+    local nextIndex,nextOffset=itemPicker.selectionStep(#displayedRecipes,selectedIndex,direction,scrollOffset,VISIBLE_ROWS)
+    local entry=nextIndex and displayedRecipes[nextIndex] or nil
+    if entry and (entry.key~=selectedKey or nextOffset~=scrollOffset) then
+        selectedKey=entry.key
+        scrollOffset=nextOffset
+        rebuild()
+    end
+    return true
+end
+
 function M.onMouseWheel(vertical, _horizontal)
-    if not element then return false end
+    if not element or pendingRecipe or not ownsInterfaceMode then return false end
+    if not (I.UI and I.UI.getMode) or I.UI.getMode()~='Interface' then return false end
+    if hoveredHammer then return true end
     local all=availableRecipes()
     local materials=materialsFor(all)
     if materialIndex < 1 then materialIndex=1 end
@@ -589,16 +675,7 @@ function M.onMouseWheel(vertical, _horizontal)
 end
 
 function M.update(_dt)
-    local dt = math.max(0, tonumber(_dt) or 0)
-    if craftNotice and craftNoticeTimer > 0 then
-        craftNoticeTimer = craftNoticeTimer - dt
-        if craftNoticeTimer <= 0 then
-            craftNotice=nil
-            craftNoticeTimer=0
-            resetCraftNoticeSeries()
-            if element then rebuild() end
-        end
-    end
+    M.onFrame()
     if modeFrames then
         modeFrames=modeFrames-1
         if modeFrames<=0 then
@@ -618,6 +695,16 @@ function M.update(_dt)
     end
 end
 
+function M.onFrame()
+    windows.onFrame()
+    if not element then return end
+    if ownsInterfaceMode and I.UI and I.UI.getMode and I.UI.getMode()~='Interface' then
+        M.close();return
+    end
+    local viewport=logicalViewport()
+    if viewport.x~=layoutViewportWidth or viewport.y~=layoutViewportHeight then rebuild() end
+end
+
 function M.onCraftResult(data)
     local pending=pendingRecipe
     if not pending or tonumber(data and data.token)~=tonumber(pending.token) then return end
@@ -627,35 +714,16 @@ function M.onCraftResult(data)
 
         local perCraftCount=math.max(1,math.floor(tonumber(pending.recipe.resultCount) or 1))
         local paid=math.max(0,math.floor(tonumber(data.serviceCost) or 0))
-        local seriesKey=table.concat({
-            tostring(profession),
-            tostring(pending.recipe.key or pending.recipe.resultId or '?'),
-            pending.serviceMode and 'service' or 'self',
-        },'|')
-
-        if craftNoticeSeriesKey==seriesKey and craftNotice~=nil and craftNoticeTimer>0 then
-            craftNoticeSeriesCount=craftNoticeSeriesCount+perCraftCount
-            craftNoticeSeriesPaid=craftNoticeSeriesPaid+paid
-        else
-            craftNoticeSeriesKey=seriesKey
-            craftNoticeSeriesCount=perCraftCount
-            craftNoticeSeriesPaid=paid
-        end
-
         local message=L('SmithingCraftCreated',{
             item=recipeName(pending.recipe),
-            count=tostring(craftNoticeSeriesCount),
+            count=tostring(perCraftCount),
         })
-        if craftNoticeSeriesPaid>0 then
-            message=message..' · '..L('NpcServicePaid',{cost=tostring(craftNoticeSeriesPaid)})
+        if paid>0 then
+            message=message..' · '..L('NpcServicePaid',{cost=tostring(paid)})
         end
-        craftNotice=L('SmithingCraftNoticeSuccess')..': '..message
-        craftNoticeTimer=successNoticeSeconds()
-
-        -- While the Requiem crafting window is visible, the in-window notice is
-        -- authoritative. Avoid queueing native messages that only become visible
-        -- after the player closes the NPC service window.
-        if not element then ui.showMessage(message) end
+        -- NPC services retain Dialogue underneath Interface. Explicitly route
+        -- the result to the native on-screen notification, not that dialogue.
+        ui.showMessage(message,{showInDialogue=false})
     else
         local reason=tostring(data and data.reason or 'unknown')
         local message
@@ -666,14 +734,11 @@ function M.onCraftResult(data)
         else
             message=L('SmithingCraftTransactionFailed')
         end
-        resetCraftNoticeSeries()
-        craftNotice=L('SmithingCraftNoticeFailure')..': '..message
-        craftNoticeTimer=failureNoticeSeconds()
-        if not element then ui.showMessage(message) end
+        ui.showMessage(message,{showInDialogue=false})
         if requiemDebugEnabled() then print('[Requiem:NativeCrafting] FAILED | '..reason) end
     end
     if element then rebuild() end
 end
 
-if requiemDebugEnabled() then print('[Requiem:NativeCrafting] READY | v0.96z81cu | timed accumulating craft confirmation + no delayed native service-message queue + craft/smelt actionable-first sorting + gray blocked rows + fixed material layout + selectable hammer technical gate') end
+if requiemDebugEnabled() then print('[Requiem:NativeCrafting] READY | native post-action notifications + visible result details + material tabs + right-side hammer selector') end
 return M

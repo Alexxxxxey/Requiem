@@ -136,33 +136,35 @@ local function reworkMoonAndStar()
     local moonCfg = socialCfg.moonAndStar or {}
     local id = tostring(moonCfg.enchantmentId or 'moon_and_star_en')
     local bonus = math.max(0, tonumber(moonCfg.dialogueCheckBonus) or 30)
+    local dispositionBonus = math.max(0, tonumber(moonCfg.dispositionBonus) or 0)
     local record = content.enchantments.records[id]
     local effectId = defs.speechChecks and defs.speechChecks.id
-    if not record or not effectId then return false, 'missing-record-or-effect' end
+    local dispositionId = defs.disposition and defs.disposition.id
+    if not record or not effectId or not dispositionId then return false, 'missing-record-or-effect' end
 
-    local changed = false
-    local effects = {}
+    local wanted = {[effectId]=bonus,[dispositionId]=dispositionBonus}
+    local effects, seen = {}, {}
     for _, e in ipairs(record.effects or {}) do
-        local copy = cloneMagicEffect(e)
-        if tostring(e.id or '') == tostring(effectId) then
-            copy.magnitudeMin = bonus
-            copy.magnitudeMax = bonus
-            changed = true
+        local id = tostring(e.id or '')
+        -- This exact artifact keeps its Speech checks, replacing raw attribute
+        -- boosts with real NPC disposition through the existing shared owner.
+        if id ~= 'fortifyattribute' and (wanted[id] == nil or not seen[id]) then
+            local copy = cloneMagicEffect(e)
+            if wanted[id] ~= nil then
+                copy.magnitudeMin, copy.magnitudeMax = wanted[id], wanted[id]
+                seen[id] = true
+            end
+            effects[#effects + 1] = copy
         end
-        effects[#effects + 1] = copy
     end
-    if not changed then
-        effects[#effects + 1] = {
-            id = effectId,
-            range = content.RANGE and content.RANGE.Self or 0,
-            area = 0,
-            magnitudeMin = bonus,
-            magnitudeMax = bonus,
-            duration = 0,
-        }
+    for _, id in ipairs({effectId,dispositionId}) do
+        if not seen[id] then
+            effects[#effects + 1] = {id=id,range=content.RANGE and content.RANGE.Self or 0,
+                area=0,duration=0,magnitudeMin=wanted[id],magnitudeMax=wanted[id]}
+        end
     end
     content.enchantments.records[id] = { template = record, effects = effects }
-    return true, changed and 'upgraded-existing' or 'added-effect'
+    return true, 'speech-and-disposition'
 end
 
 local function hideNativeCreationEffects()

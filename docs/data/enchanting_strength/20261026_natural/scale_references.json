@@ -1,0 +1,4238 @@
+{
+  "status": "Natural linear calibration:67 previous global ordinary maxima preserved at native Golden Saint400",
+  "method": "Targets are previous actual global maxima across compatible armor/clothing, with weapon scales separate. Reference is the best currently eligible base plus actual native Golden Saint400. Neither400 nor the target is a runtime ceiling.",
+  "counts": {
+    "forms": 107,
+    "comparisons": 165,
+    "scaleRows": 67,
+    "weapon": 11,
+    "passive": 56,
+    "goldenOnlyPlans": 5998,
+    "fullPlans": 372988
+  },
+  "nativeGoldenSaint": {
+    "id": "golden saint",
+    "power": 400,
+    "soulValue": 400,
+    "name": "Золотой святоша",
+    "source": "Morrowind.esm",
+    "winningSource": "Requiem.omwaddon",
+    "mwscript": "",
+    "baseHealth": 1000,
+    "nativeReferences": 18,
+    "availability": "native-reference"
+  },
+  "rows": [
+    {
+      "key": "absorb_magicka",
+      "mode": "weapon",
+      "target": 20,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.5,
+      "coefficientRational": "20/40",
+      "previousScale": {
+        "maximum": 20,
+        "minimum": 1,
+        "perPower": 0.6
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 1,
+          "fixed": false,
+          "magnitude": 20,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 20,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "newReferenceMaximum": 20,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 20,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "absorb_stamina",
+      "mode": "weapon",
+      "target": 25,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.625,
+      "coefficientRational": "25/40",
+      "previousScale": {
+        "maximum": 25,
+        "minimum": 1,
+        "perPower": 0.75
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 1,
+          "fixed": false,
+          "magnitude": 25,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 25,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.625
+      },
+      "newReferenceMaximum": 25,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 25,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "all_melee_damage",
+      "mode": "passive",
+      "target": 12,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.3,
+      "coefficientRational": "12/40",
+      "previousScale": {
+        "maximum": 12,
+        "minimum": 1,
+        "perPower": 0.4
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 12,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 12,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 12,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.3
+      },
+      "newReferenceMaximum": 12,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 12,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 9,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "attack_speed",
+      "mode": "passive",
+      "target": 8,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.2,
+      "coefficientRational": "8/40",
+      "previousScale": {
+        "maximum": 8,
+        "minimum": 1,
+        "perPower": 0.25
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 8,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 8,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 8,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.2
+      },
+      "newReferenceMaximum": 8,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 8,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 6,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "attack_speed",
+      "mode": "weapon",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "axe_damage",
+      "mode": "passive",
+      "target": 20,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.5,
+      "coefficientRational": "20/40",
+      "previousScale": {
+        "maximum": 20,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 20,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "newReferenceMaximum": 20,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "banish_daedra",
+      "mode": "weapon",
+      "target": 20,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.5,
+      "coefficientRational": "20/40",
+      "previousScale": {
+        "maximum": 20,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 1,
+          "fixed": false,
+          "magnitude": 20,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 20,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "newReferenceMaximum": 20,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 20,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "block",
+      "mode": "passive",
+      "target": 10,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.25,
+      "coefficientRational": "10/40",
+      "previousScale": {
+        "maximum": 10,
+        "minimum": 1,
+        "perPower": 0.35
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 10,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 10,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 10,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.25
+      },
+      "newReferenceMaximum": 10,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 10,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 8,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "blunt_damage",
+      "mode": "passive",
+      "target": 20,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.5,
+      "coefficientRational": "20/40",
+      "previousScale": {
+        "maximum": 20,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 20,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "newReferenceMaximum": 20,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "bow_draw_speed",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.4
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 12,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 11,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "carry_weight",
+      "mode": "passive",
+      "target": 50,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.25,
+      "coefficientRational": "50/40",
+      "previousScale": {
+        "maximum": 50,
+        "minimum": 1,
+        "perPower": 1.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_greaves",
+          "baseName": "Поножи ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 50,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 50,
+          "baseId": "bm_ice_greaves",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 50,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.25
+      },
+      "newReferenceMaximum": 50,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 50,
+          "baseId": "bm_ice_greaves",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 43,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "daedra_summon_duration",
+      "mode": "passive",
+      "target": 40,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.0,
+      "coefficientRational": "40/40",
+      "previousScale": {
+        "maximum": 40,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 40,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 40,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 34,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1
+      },
+      "newReferenceMaximum": 40,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 40,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 34,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "damage_magicka",
+      "mode": "weapon",
+      "target": 40,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.0,
+      "coefficientRational": "40/40",
+      "previousScale": {
+        "maximum": 40,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 1,
+          "fixed": false,
+          "magnitude": 40,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 40,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1
+      },
+      "newReferenceMaximum": 40,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 40,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "damage_stamina",
+      "mode": "weapon",
+      "target": 40,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.0,
+      "coefficientRational": "40/40",
+      "previousScale": {
+        "maximum": 40,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 1,
+          "fixed": false,
+          "magnitude": 40,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 40,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1
+      },
+      "newReferenceMaximum": 40,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 40,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "fall_damage_reduction",
+      "mode": "passive",
+      "target": 50,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.25,
+      "coefficientRational": "50/40",
+      "previousScale": {
+        "maximum": 50,
+        "minimum": 1,
+        "perPower": 2
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_boots",
+          "baseName": "Сапоги ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 50,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 50,
+          "baseId": "bm_ice_boots",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 50,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.25
+      },
+      "newReferenceMaximum": 50,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 50,
+          "baseId": "bm_ice_boots",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 38,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "fatigue_regeneration",
+      "mode": "passive",
+      "target": 50,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.25,
+      "coefficientRational": "50/40",
+      "previousScale": {
+        "maximum": 50,
+        "minimum": 1,
+        "perPower": 1.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_greaves",
+          "baseName": "Поножи ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 50,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 50,
+          "baseId": "bm_ice_greaves",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 50,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.25
+      },
+      "newReferenceMaximum": 50,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 50,
+          "baseId": "bm_ice_greaves",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 43,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "fire_damage",
+      "mode": "weapon",
+      "target": 35,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.875,
+      "coefficientRational": "35/40",
+      "previousScale": {
+        "maximum": 35,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 1,
+          "fixed": false,
+          "magnitude": 35,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 35,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.875
+      },
+      "newReferenceMaximum": 35,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 35,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "fire_spell_damage",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 15,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 13,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "fortify_health",
+      "mode": "passive",
+      "target": 60,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.5,
+      "coefficientRational": "60/40",
+      "previousScale": {
+        "maximum": 60,
+        "minimum": 1,
+        "perPower": 1.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 60,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 60,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 51,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.5
+      },
+      "newReferenceMaximum": 60,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 60,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 51,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "fortify_magicka",
+      "mode": "passive",
+      "target": 80,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 2.0,
+      "coefficientRational": "80/40",
+      "previousScale": {
+        "maximum": 80,
+        "minimum": 1,
+        "perPower": 2
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 80,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 80,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 68,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 2
+      },
+      "newReferenceMaximum": 80,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 80,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 68,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "fortify_stamina",
+      "mode": "passive",
+      "target": 60,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.5,
+      "coefficientRational": "60/40",
+      "previousScale": {
+        "maximum": 60,
+        "minimum": 1,
+        "perPower": 1.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 60,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 60,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 51,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.5
+      },
+      "newReferenceMaximum": 60,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 60,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 51,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "frost_damage",
+      "mode": "weapon",
+      "target": 35,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.875,
+      "coefficientRational": "35/40",
+      "previousScale": {
+        "maximum": 35,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 1,
+          "fixed": false,
+          "magnitude": 35,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 35,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.875
+      },
+      "newReferenceMaximum": 35,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 35,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "hand_to_hand_damage",
+      "mode": "passive",
+      "target": 6,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.15,
+      "coefficientRational": "6/40",
+      "previousScale": {
+        "maximum": 6,
+        "minimum": 1,
+        "perPower": 0.2
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 6,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 6,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 6,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.15
+      },
+      "newReferenceMaximum": 6,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 6,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 5,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "health_regeneration",
+      "mode": "passive",
+      "target": 75,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.875,
+      "coefficientRational": "75/40",
+      "previousScale": {
+        "maximum": 75,
+        "minimum": 1,
+        "perPower": 2.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_cuirass",
+          "baseName": "Кираса ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 75,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 75,
+          "baseId": "bm_ice_cuirass",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 75,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.875
+      },
+      "newReferenceMaximum": 75,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 75,
+          "baseId": "bm_ice_cuirass",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 64,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "heavy_armor_per_piece",
+      "mode": "passive",
+      "target": 2,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.05,
+      "coefficientRational": "2/40",
+      "previousScale": {
+        "maximum": 2,
+        "minimum": 1,
+        "perPower": 0.05
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 2,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 2,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 2,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.05
+      },
+      "newReferenceMaximum": 2,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 2,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 2,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "impact_resistance",
+      "mode": "passive",
+      "target": 30,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.75,
+      "coefficientRational": "30/40",
+      "previousScale": {
+        "maximum": 30,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 30,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 30,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.75
+      },
+      "newReferenceMaximum": 30,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 26,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "jump_height",
+      "mode": "passive",
+      "target": 35,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.875,
+      "coefficientRational": "35/40",
+      "previousScale": {
+        "maximum": 35,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_boots",
+          "baseName": "Сапоги ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 35,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 35,
+          "baseId": "bm_ice_boots",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 30,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.875
+      },
+      "newReferenceMaximum": 35,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 35,
+          "baseId": "bm_ice_boots",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 26,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "light_armor_per_piece",
+      "mode": "passive",
+      "target": 2,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.05,
+      "coefficientRational": "2/40",
+      "previousScale": {
+        "maximum": 2,
+        "minimum": 1,
+        "perPower": 0.05
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 2,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 2,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 2,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.05
+      },
+      "newReferenceMaximum": 2,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 2,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 2,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "lockpicking_precision",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 11,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "long_blade_damage",
+      "mode": "passive",
+      "target": 20,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.5,
+      "coefficientRational": "20/40",
+      "previousScale": {
+        "maximum": 20,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 20,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "newReferenceMaximum": 20,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "magicka_regeneration",
+      "mode": "passive",
+      "target": 50,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.25,
+      "coefficientRational": "50/40",
+      "previousScale": {
+        "maximum": 50,
+        "minimum": 1,
+        "perPower": 1.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 50,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 50,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 50,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.25
+      },
+      "newReferenceMaximum": 50,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 50,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 43,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "medium_armor_per_piece",
+      "mode": "passive",
+      "target": 2,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.05,
+      "coefficientRational": "2/40",
+      "previousScale": {
+        "maximum": 2,
+        "minimum": 1,
+        "perPower": 0.05
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 2,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 2,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 2,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.05
+      },
+      "newReferenceMaximum": 2,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 2,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 2,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "melee_damage",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.4
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 12,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 11,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "movement_speed",
+      "mode": "passive",
+      "target": 10,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.25,
+      "coefficientRational": "10/40",
+      "previousScale": {
+        "maximum": 10,
+        "minimum": 1,
+        "perPower": 0.25
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_boots",
+          "baseName": "Сапоги ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 10,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 10,
+          "baseId": "bm_ice_boots",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 8,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.25
+      },
+      "newReferenceMaximum": 10,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 10,
+          "baseId": "bm_ice_boots",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 8,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "muffle",
+      "mode": "passive",
+      "target": 75,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.875,
+      "coefficientRational": "75/40",
+      "previousScale": {
+        "maximum": 75,
+        "minimum": 1,
+        "perPower": 2.1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_boots",
+          "baseName": "Сапоги ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 75,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 75,
+          "baseId": "bm_ice_boots",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 24,
+          "previousResult": 50,
+          "baseId": "exquisite_shoes_01",
+          "capacity": 240
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.875
+      },
+      "newReferenceMaximum": 75,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 75,
+          "baseId": "bm_ice_boots",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 24,
+          "result": 45,
+          "baseId": "exquisite_shoes_01",
+          "capacity": 240
+        }
+      }
+    },
+    {
+      "key": "one_handed_armor_penetration",
+      "mode": "passive",
+      "target": 10,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.25,
+      "coefficientRational": "10/40",
+      "previousScale": {
+        "maximum": 10,
+        "minimum": 1,
+        "perPower": 0.3
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 10,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 10,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 9,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.25
+      },
+      "newReferenceMaximum": 10,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 10,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 8,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "pickpocket_expertise",
+      "mode": "passive",
+      "target": 10,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.25,
+      "coefficientRational": "10/40",
+      "previousScale": {
+        "maximum": 10,
+        "minimum": 1,
+        "perPower": 0.4
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 10,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 10,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 10,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.25
+      },
+      "newReferenceMaximum": 10,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 10,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 8,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "ranged_damage",
+      "mode": "passive",
+      "target": 12,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.3,
+      "coefficientRational": "12/40",
+      "previousScale": {
+        "maximum": 12,
+        "minimum": 1,
+        "perPower": 0.4
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 12,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 12,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 12,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.3
+      },
+      "newReferenceMaximum": 12,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 12,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 9,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "resistblightdisease",
+      "mode": "passive",
+      "target": 50,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.25,
+      "coefficientRational": "50/40",
+      "previousScale": {
+        "maximum": 50,
+        "minimum": 1,
+        "perPower": 1.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 50,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 50,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 50,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.25
+      },
+      "newReferenceMaximum": 50,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 50,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 43,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "resistcommondisease",
+      "mode": "passive",
+      "target": 50,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.25,
+      "coefficientRational": "50/40",
+      "previousScale": {
+        "maximum": 50,
+        "minimum": 1,
+        "perPower": 1.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 50,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 50,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 50,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1.25
+      },
+      "newReferenceMaximum": 50,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 50,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 43,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "resistfire",
+      "mode": "passive",
+      "target": 30,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.75,
+      "coefficientRational": "30/40",
+      "previousScale": {
+        "maximum": 30,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 30,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 30,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.75
+      },
+      "newReferenceMaximum": 30,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 26,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "resistfrost",
+      "mode": "passive",
+      "target": 30,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.75,
+      "coefficientRational": "30/40",
+      "previousScale": {
+        "maximum": 30,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 30,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 30,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.75
+      },
+      "newReferenceMaximum": 30,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 26,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "resistmagicka",
+      "mode": "passive",
+      "target": 20,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.5,
+      "coefficientRational": "20/40",
+      "previousScale": {
+        "maximum": 20,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 20,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 20,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 17,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "newReferenceMaximum": 20,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 20,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 17,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "resistpoison",
+      "mode": "passive",
+      "target": 30,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.75,
+      "coefficientRational": "30/40",
+      "previousScale": {
+        "maximum": 30,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 30,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 30,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.75
+      },
+      "newReferenceMaximum": 30,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 26,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "resistshock",
+      "mode": "passive",
+      "target": 30,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.75,
+      "coefficientRational": "30/40",
+      "previousScale": {
+        "maximum": 30,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 30,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 30,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.75
+      },
+      "newReferenceMaximum": 30,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 30,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 26,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "shield",
+      "mode": "passive",
+      "target": 20,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.5,
+      "coefficientRational": "20/40",
+      "previousScale": {
+        "maximum": 20,
+        "minimum": 1,
+        "perPower": 0.7
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 20,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 20,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 20,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "newReferenceMaximum": 20,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 20,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 17,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "shock_damage",
+      "mode": "weapon",
+      "target": 35,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.875,
+      "coefficientRational": "35/40",
+      "previousScale": {
+        "maximum": 35,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 1,
+          "fixed": false,
+          "magnitude": 35,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 35,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.875
+      },
+      "newReferenceMaximum": 35,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 35,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "short_blade_attack_speed",
+      "mode": "passive",
+      "target": 12,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.3,
+      "coefficientRational": "12/40",
+      "previousScale": {
+        "maximum": 12,
+        "minimum": 1,
+        "perPower": 0.4
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 12,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 12,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 12,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.3
+      },
+      "newReferenceMaximum": 12,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 12,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 9,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "short_blade_damage",
+      "mode": "passive",
+      "target": 20,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.5,
+      "coefficientRational": "20/40",
+      "previousScale": {
+        "maximum": 20,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 20,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "newReferenceMaximum": 20,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "soul_trap",
+      "mode": "weapon",
+      "target": 30,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.75,
+      "coefficientRational": "30/40",
+      "previousScale": {
+        "maximum": 30,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 30,
+          "fixed": false,
+          "magnitude": 0,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 30,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.75
+      },
+      "newReferenceMaximum": 30,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 30,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "spear_damage",
+      "mode": "passive",
+      "target": 20,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.5,
+      "coefficientRational": "20/40",
+      "previousScale": {
+        "maximum": 20,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 20,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "newReferenceMaximum": 20,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 20,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "spell_absorption",
+      "mode": "passive",
+      "target": 10,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.25,
+      "coefficientRational": "10/40",
+      "previousScale": {
+        "maximum": 10,
+        "minimum": 1,
+        "perPower": 0.35
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_shield",
+          "baseName": "Ледяной щит",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 10,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 10,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 10,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.25
+      },
+      "newReferenceMaximum": 10,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 10,
+          "baseId": "bm_ice_shield",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 9,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "spell_cost_reduction",
+      "mode": "passive",
+      "target": 5,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.125,
+      "coefficientRational": "5/40",
+      "previousScale": {
+        "maximum": 5,
+        "minimum": 1,
+        "perPower": 0.15
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 5,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 5,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 5,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.125
+      },
+      "newReferenceMaximum": 5,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 5,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 4,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "spell_cost_reduction_alteration",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 15,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 13,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "spell_cost_reduction_conjuration",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 15,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 13,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "spell_cost_reduction_destruction",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 15,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 13,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "spell_cost_reduction_illusion",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 15,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 13,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "spell_cost_reduction_mysticism",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 15,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 13,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "spell_cost_reduction_restoration",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 15,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 13,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "stamina_cost_reduction",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.4
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_greaves",
+          "baseName": "Поножи ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_greaves",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 14,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_greaves",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 13,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "summon_duration",
+      "mode": "passive",
+      "target": 25,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.625,
+      "coefficientRational": "25/40",
+      "previousScale": {
+        "maximum": 25,
+        "minimum": 1,
+        "perPower": 0.75
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 25,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 25,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 25,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.625
+      },
+      "newReferenceMaximum": 25,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 25,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 21,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "turn_undead",
+      "mode": "weapon",
+      "target": 25,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.625,
+      "coefficientRational": "25/40",
+      "previousScale": {
+        "maximum": 25,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "baseName": "Stalhrim Warhammer",
+          "capacity": 400,
+          "charge": 400,
+          "cost": 40,
+          "duration": 1,
+          "fixed": false,
+          "magnitude": 25,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "strike"
+        }
+      ],
+      "perKind": {
+        "weapon": {
+          "rawPower": 40,
+          "previousResult": 25,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.625
+      },
+      "newReferenceMaximum": 25,
+      "perKindAfter": {
+        "weapon": {
+          "rawPower": 40,
+          "result": 25,
+          "baseId": "t_nor_stalhrimwarhammer_01",
+          "capacity": 400
+        }
+      }
+    },
+    {
+      "key": "two_handed_armor_penetration",
+      "mode": "passive",
+      "target": 10,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.25,
+      "coefficientRational": "10/40",
+      "previousScale": {
+        "maximum": 10,
+        "minimum": 1,
+        "perPower": 0.3
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 10,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 10,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 9,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.25
+      },
+      "newReferenceMaximum": 10,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 10,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 8,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "unarmored_armor",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 34,
+      "suggestedPerPower": 0.4411764705882353,
+      "coefficientRational": "15/34",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "exquisite_robe_01",
+          "baseName": "Изящная мантия",
+          "capacity": 340,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 34,
+          "power": 34,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 15,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.44117647058824
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "clothing": {
+          "rawPower": 34,
+          "result": 15,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "undead_summon_duration",
+      "mode": "passive",
+      "target": 40,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 1.0,
+      "coefficientRational": "40/40",
+      "previousScale": {
+        "maximum": 40,
+        "minimum": 1,
+        "perPower": 1
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 40,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 40,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "previousResult": 34,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 1
+      },
+      "newReferenceMaximum": 40,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 40,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 34,
+          "result": 34,
+          "baseId": "exquisite_robe_01",
+          "capacity": 340
+        }
+      }
+    },
+    {
+      "key": "visual_detection_reduction",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.5
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_gauntletr",
+          "baseName": "Правая перчатка ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 15,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_gauntletr",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 11,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    },
+    {
+      "key": "weapon_charge_cost_reduction",
+      "mode": "passive",
+      "target": 15,
+      "referenceRawPower": 40,
+      "suggestedPerPower": 0.375,
+      "coefficientRational": "15/40",
+      "previousScale": {
+        "maximum": 15,
+        "minimum": 1,
+        "perPower": 0.4
+      },
+      "referenceSoul": "golden saint",
+      "referenceSoulPower": 400,
+      "rawReferenceWitnesses": [
+        {
+          "baseId": "bm_ice_helmet",
+          "baseName": "Шлем ледяной брони",
+          "capacity": 400,
+          "charge": 0,
+          "cost": 0,
+          "duration": 0,
+          "fixed": false,
+          "magnitude": 15,
+          "normalPower": 40,
+          "power": 40,
+          "soulId": "golden saint",
+          "soulPower": 400,
+          "trigger": "constant"
+        }
+      ],
+      "perKind": {
+        "armor": {
+          "rawPower": 40,
+          "previousResult": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "previousResult": 12,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      },
+      "newScale": {
+        "minimum": 1,
+        "perPower": 0.375
+      },
+      "newReferenceMaximum": 15,
+      "perKindAfter": {
+        "armor": {
+          "rawPower": 40,
+          "result": 15,
+          "baseId": "bm_ice_helmet",
+          "capacity": 400
+        },
+        "clothing": {
+          "rawPower": 30,
+          "result": 11,
+          "baseId": "exquisite_ring_01",
+          "capacity": 300
+        }
+      }
+    }
+  ]
+}

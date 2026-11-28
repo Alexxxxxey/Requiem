@@ -11,6 +11,10 @@
 -- stored by scripts/Requiem/actor_perks.lua and do not mutate this file.
 
 return {
+    -- Only the GLOBAL activation handler needs the compiled numeric sheets.
+    getStatBases = function(recordId)
+        return require('scripts.Requiem.npc_stat_sheets')[recordId]
+    end,
     byRecordId = {
         -- Example (disabled):
         -- ['some npc id'] = {

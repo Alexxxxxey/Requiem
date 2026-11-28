@@ -1,0 +1,45 @@
+Begin gardingScript
+
+short NoLore
+short doOnce
+
+; Requiem owns admission, rules, damage and the nonlethal outcome.
+; This bridge keeps the original journal and greeting at Bero's manor.
+if ( GetJournalIndex HH_BeroSupport < 100 )
+	if ( OnDeath == 1 )
+		Set req_garding_duel_request to 0
+		Set req_garding_duel_result to 0
+		Journal HH_BeroSupport 200
+		return
+	endif
+endif
+
+; Failed or cancelled bouts must stop even after the player leaves the manor.
+; This fist duel does not own the Arena's DuelActive global.
+if ( req_garding_duel_result > 1 )
+	SetFight 0
+	StopCombat
+	Set req_garding_duel_result to 0
+	return
+endif
+
+if ( GetPCCell "Vivec, St. Olms Haunted Manor" == 0 )
+	return
+endif
+
+if ( req_garding_duel_result > 0 )
+	SetFight 0
+	StopCombat
+	if ( req_garding_duel_result == 1 )
+		if ( GetJournalIndex HH_BeroSupport == 50 )
+			Journal HH_BeroSupport 70
+			Set req_garding_duel_result to 0
+			ForceGreeting
+			return
+		endif
+	endif
+	Set req_garding_duel_result to 0
+	return
+endif
+
+End

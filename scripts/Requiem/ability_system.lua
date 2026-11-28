@@ -11,7 +11,7 @@ print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
 local core = require('openmw.core')
-local input = require('openmw.input')
+local gameplayInput = require('scripts.Requiem.gameplay_input')
 local self = require('openmw.self')
 local types = require('openmw.types')
 local ui = require('openmw.ui')
@@ -76,6 +76,7 @@ local function remaining(def)
 end
 
 local function modifyOwnedEffect(def, desired)
+    if def.mode == 'toggleState' then return true, 'state-only' end
     local effectId = tostring(def.effectId or '')
     if effectId == '' then return false, 'missing-effect-id' end
     desired = math.max(0.0, number(desired, 0.0))
@@ -100,8 +101,9 @@ local function activateToggle(def)
         return false
     end
     toggles[def.id] = newState
+    if def.debugTag and requiemDebugEnabled() then print(def.debugTag .. ' MODE | enabled=' .. tostring(newState)) end
     local name = l10n(def.nameKey)
-    ui.showMessage(newState and l10n('AbilityToggleOnMessage', { name = name }) or l10n('AbilityToggleOffMessage', { name = name }))
+    ui.showMessage(newState and l10n(def.onMessageKey or 'AbilityToggleOnMessage', { name = name }) or l10n(def.offMessageKey or 'AbilityToggleOffMessage', { name = name }))
     return true
 end
 
@@ -117,6 +119,7 @@ end
 
 local function activate(def)
     if not def or cfg.enabled == false then return false, 'disabled' end
+    if not require('scripts.Requiem.casting_status_rules').magicAttempt(self) then return false,'quest-duel' end
     if not raceAllowed(def) then return false, 'wrong-race' end
     if not perkAllowed(def) then return false, 'missing-perk' end
     local left = remaining(def)
@@ -126,7 +129,7 @@ local function activate(def)
     end
 
     local ok = false
-    if def.mode == 'toggleEffect' then
+    if def.mode == 'toggleEffect' or def.mode == 'toggleState' then
         ok = activateToggle(def)
     elseif def.mode == 'event' then
         ok = activateEvent(def)
@@ -153,7 +156,10 @@ end
 
 local function setToggleState(id, active, silent)
     local def = catalog.get(id)
-    if not def or def.mode ~= 'toggleEffect' then return false, 'not-toggle' end
+    if not def or (def.mode ~= 'toggleEffect' and def.mode ~= 'toggleState') then return false, 'not-toggle' end
+    if active == true and not require('scripts.Requiem.casting_status_rules').magicAttempt(self) then
+        return false,'quest-duel'
+    end
     if active == true and not raceAllowed(def) then return false, 'wrong-race' end
     if active == true and not perkAllowed(def) then return false, 'missing-perk' end
     local desired = active == true and math.max(0.0, number(def.magnitude, 0.0)) or 0.0
@@ -162,7 +168,7 @@ local function setToggleState(id, active, silent)
     toggles[def.id] = active == true
     if silent ~= true then
         local name = l10n(def.nameKey)
-        ui.showMessage(active == true and l10n('AbilityToggleOnMessage', { name = name }) or l10n('AbilityToggleOffMessage', { name = name }))
+        ui.showMessage(active == true and l10n(def.onMessageKey or 'AbilityToggleOnMessage', { name = name }) or l10n(def.offMessageKey or 'AbilityToggleOffMessage', { name = name }))
     end
     return true, 'ok'
 end
@@ -170,14 +176,16 @@ end
 local function onFrame()
     if cfg.enabled == false then return end
 
+    local nextPressed = gameplayInput.booleanAction(common.abilityActionKey)
+    local justPressed = nextPressed and not abilityPressed
+    abilityPressed = nextPressed
+    if not gameplayInput.allowed() then return end
+
     -- Selector spells are display/selection records only. If the player presses
     -- the ordinary native Use/Cast action while one is selected, suppress the
     -- native spell path so there is no accidental Magicka transaction or cast animation.
     blockNativeCastForSelectedAbility()
 
-    local nextPressed = input.getBooleanActionValue(common.abilityActionKey) == true
-    local justPressed = nextPressed and not abilityPressed
-    abilityPressed = nextPressed
     if not justPressed or core.isWorldPaused() then return end
 
     local def = selectedAbility()
@@ -188,6 +196,19 @@ end
 local function onUpdate(dt)
     dt = math.max(0.0, number(dt, 0.0))
     if core.isWorldPaused() then return end
+    -- Perk-owned selectors follow live ownership, including removal/reacquisition.
+    local spells = Actor.spells(self)
+    for _, def in ipairs(catalog.all()) do
+        if def.autoGrantPerk and spells and I.RequiemPerks and I.RequiemPerks.isActive then
+            if abilityAllowed(def) then
+                local record = core.magic.spells.records[def.spellId]
+                if record and not spells[def.spellId] then spells:add(record) end
+            else
+                if spells[def.spellId] then spells:remove(def.spellId) end
+                toggles[def.id] = false
+            end
+        end
+    end
     for id, value in pairs(cooldowns) do
         value = math.max(0.0, number(value, 0.0) - dt)
         cooldowns[id] = value

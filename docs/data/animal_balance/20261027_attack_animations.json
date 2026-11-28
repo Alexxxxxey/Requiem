@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-27",
+  "status": "Original KF text-key presence statically TESTED; actual playback/event ordering UNTESTED",
+  "source": "read-only extraction from original Morrowind/Tribunal/Bloodmoon BSA; no assets distributed or modified",
+  "animations": [
+    {
+      "family": "kagouti",
+      "sourceArchive": "Morrowind.bsa",
+      "file": "xleastkagouti.kf",
+      "sha256": "f16948a9dd981ac1f051989dcd008e22cb63f84d00d23e678eb88337cd178c76",
+      "textKeys": [
+        "attack1: hit",
+        "attack1: start",
+        "attack1: stop",
+        "attack2: hit",
+        "attack2: start",
+        "attack2: stop",
+        "attack3: hit",
+        "attack3: start",
+        "attack3: stop"
+      ]
+    },
+    {
+      "family": "durzog",
+      "sourceArchive": "Tribunal.bsa",
+      "file": "xdurzog.kf",
+      "sha256": "bdcc26072f96a219e966fe0669589e538b10ede71293e12960978733ae79d946",
+      "textKeys": [
+        "attack1: hit",
+        "attack1: start",
+        "attack1: stop",
+        "attack2: hit",
+        "attack2: start",
+        "attack2: stop",
+        "attack3: hit",
+        "attack3: start",
+        "attack3: stop"
+      ]
+    },
+    {
+      "family": "bear",
+      "sourceArchive": "Bloodmoon.bsa",
+      "file": "xbear_black_larger.kf",
+      "sha256": "8986b175c5ca67ebe19d3f645355d33539ed3ab27939aeecbe5aba3b535047d9",
+      "textKeys": [
+        "attack1: hit",
+        "attack1: start",
+        "attack1: stop",
+        "attack2: hit",
+        "attack2: start",
+        "attack2: stop",
+        "attack3: hit",
+        "attack3: start",
+        "attack3: stop"
+      ]
+    },
+    {
+      "family": "horker",
+      "sourceArchive": "Bloodmoon.bsa",
+      "file": "xhorker.kf",
+      "sha256": "9cd30960e2387e806d3317f43b6e30911c3afa8fbbac9ddce10386160e1c3f18",
+      "textKeys": [
+        "attack1: hit",
+        "attack1: start",
+        "attack1: stop",
+        "attack2: hit",
+        "attack2: start",
+        "attack2: stop",
+        "attack3: hit",
+        "attack3: start",
+        "attack3: stop",
+        "swimattack1: hit",
+        "swimattack1: start",
+        "swimattack1: stop",
+        "swimattack2: hit",
+        "swimattack2: start",
+        "swimattack2: stop",
+        "swimattack3: hit",
+        "swimattack3: start",
+        "swimattack3: stop"
+      ]
+    },
+    {
+      "family": "bristleback",
+      "sourceArchive": "Bloodmoon.bsa",
+      "file": "xmount.kf",
+      "sha256": "5204fb3afefef3e2d53240445c6468e9fad101d835e3dc945b5540da13f350ef",
+      "textKeys": [
+        "attack1: hit",
+        "attack1: start",
+        "attack1: stop",
+        "attack2: hit",
+        "attack2: start",
+        "attack2: stop",
+        "attack3: hit",
+        "attack3: start",
+        "attack3: stop"
+      ]
+    }
+  ],
+  "boarAttack3": {
+    "nativeStartSeconds": 26.933334350585938,
+    "nativeHitSeconds": 27.266666412353516,
+    "nativeStopSeconds": 27.600000381469727,
+    "startToHitSeconds": 0.3333320617675781,
+    "configuredWitnessTtlSeconds": 0.8
+  },
+  "gameplay": "UNTESTED"
+}

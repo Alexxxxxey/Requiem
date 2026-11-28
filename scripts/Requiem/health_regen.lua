@@ -1,5 +1,5 @@
 -- Morrowind Requiem v0.96z79a
--- Skyrim Requiem-style hidden natural Health regeneration for Player and NPCs.
+-- Skyrim Requiem-style hidden Health regeneration for Player/NPC/biped actors.
 --
 -- Requiem concept:
 --   Base HealRate = 0.2% of maximum Health per second.
@@ -8,6 +8,8 @@
 --
 -- We model exactly that relationship with our custom effect:
 --   restored/s = MaxHealth * 0.2% * (effectMagnitude / 100)
+-- Percentage-regeneration penalties scale that rate plus mutation regeneration
+-- by max(0, 1 - penalty / 100); they never turn absent regeneration into damage.
 --
 -- Flat Restore Health effects remain completely separate.  Unlike Magicka and
 -- Fatigue percentage regeneration, modern Requiem does not speed Health regen
@@ -20,6 +22,10 @@ local self = require('openmw.self')
 local types = require('openmw.types')
 local I = require('openmw.interfaces')
 local balance = require('scripts.Requiem.balance_config')
+local actorRules = require('scripts.Requiem.ward_actor_rules')
+-- The same anatomy gate as the other equipment owners preserves natural
+-- nonhumanoid creature balance while enabling worn/created regeneration.
+if not actorRules.isEligible(self) then return {} end
 
 local Actor = types.Actor
 local cfg = balance.healthRegen or {}
@@ -27,6 +33,8 @@ local cfg = balance.healthRegen or {}
 local UPDATE_INTERVAL = math.max(0.05, tonumber(cfg.updateIntervalSeconds) or 0.25)
 local BASE_REGEN_PERCENT = math.max(0.0, tonumber(cfg.basePercentMaxHealthPerSecond) or 0.20)
 local EXTERNAL_EFFECT_ID = tostring(cfg.externalEffectId or 'requiem_fortify_health_regeneration')
+local penaltyEffect = (((balance.pureBonuses or {}).effects or {}).healthRegenerationPenalty or {})
+local PENALTY_EFFECT_ID = penaltyEffect.id
 local DEBUG = cfg.debugLogging == true
 local TAG = '[Requiem:HealthRegen]'
 
@@ -42,14 +50,19 @@ local function maximumHealth()
     )
 end
 
-local function externalRegenBonusPercent()
+local function positiveEffectMagnitude(effectId)
+    if not effectId then return 0.0 end
     local activeEffects = Actor.activeEffects(self)
     if not activeEffects then return 0.0 end
 
-    local effect = activeEffects:getEffect(EXTERNAL_EFFECT_ID)
+    local effect = activeEffects:getEffect(effectId)
     if not effect then return 0.0 end
 
     return math.max(0.0, tonumber(effect.magnitude) or 0.0)
+end
+
+local function externalRegenBonusPercent()
+    return positiveEffectMagnitude(EXTERNAL_EFFECT_ID)
 end
 
 local function mutationRegenPercentMaxPerSecond()
@@ -61,19 +74,30 @@ local function mutationRegenPercentMaxPerSecond()
     return math.max(0.0, tonumber(mutation.healthPercentMaxPerSecond) or 0.0)
 end
 
-local function getBreakdown()
+local function getBreakdown(expired)
     local bonus = externalRegenBonusPercent()
     local mutationRate = mutationRegenPercentMaxPerSecond()
-    local finalRate = BASE_REGEN_PERCENT * (bonus / 100.0) + mutationRate
+    local penalty = positiveEffectMagnitude(PENALTY_EFFECT_ID)
+    if expired then
+        bonus = math.max(0, bonus - (expired.healthRegeneration or 0))
+        penalty = math.max(0, penalty - (expired.healthRegenerationPenalty or 0))
+    end
+    local penaltyMultiplier = math.max(0.0, 1.0 - penalty / 100.0)
+    -- A penalty scales the complete percentage regeneration source, including
+    -- mutation regeneration. It never becomes damage or affects flat healing.
+    local finalRate = (BASE_REGEN_PERCENT * (bonus / 100.0) + mutationRate) * penaltyMultiplier
     local maximum = maximumHealth()
     return {
         basePercentPerSecond = BASE_REGEN_PERCENT,
         externalBonusPercent = bonus,
         mutationPercentPerSecond = mutationRate,
+        penaltyPercent = penalty,
+        penaltyMultiplier = penaltyMultiplier,
         finalPercentPerSecond = finalRate,
         maximumHealth = maximum,
         finalPointsPerSecond = maximum * (finalRate / 100.0),
         externalEffectId = EXTERNAL_EFFECT_ID,
+        penaltyEffectId = PENALTY_EFFECT_ID,
     }
 end
 

@@ -1,0 +1,242 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED; scoped model/native checks TESTED; visual/full encounter/native current-save checks UNTESTED",
+  "commit": "uncommitted on 3c597cd; unrelated workspace changes retained",
+  "model_tests_passed": [
+    "tools/test_npc_melee_contact.lua",
+    "tools/test_owned_melee_contact.lua",
+    "tools/test_owned_melee_native_gate.lua",
+    "tools/test_owned_melee_shield_retaliation.lua",
+    "tools/test_power_stamina_gate.lua",
+    "tools/test_npc_melee_tempo.lua",
+    "tools/test_physical_slow.lua",
+    "tools/test_actor_metadata_loading.lua",
+    "tools/test_ranged_handling_tempo.lua",
+    "tools/test_sanguine_bow_handling.lua",
+    "tools/test_small_animal_movement_tempo.lua",
+    "tools/test_owned_melee_payload_content.lua",
+    "tools/test_weapon_poison.lua",
+    "tools/test_creature_attack_contact.lua",
+    "tools/test_owned_melee_enchant_transaction.lua",
+    "tools/test_bow_enchantments.lua",
+    "tools/test_offhand_thrown_combat.lua"
+  ],
+  "syntax_targets_passed": 16,
+  "registered_paths_verified": 248,
+  "sha256": {
+    "scripts/Requiem/npc_melee_attack.lua": "bfbeeaf928cd3c19b24ace47a9c91146756cfe4adabf1facbd8d445dfb0e4356",
+    "scripts/Requiem/ranged_handling.lua": "0a59f8e2bb45d2682a0bffbc85dcfaa6b2a5a45bdb538e2e73bdcb2dc57b95b8",
+    "scripts/Requiem/charge_contact_assist.lua": "c1e9d35d56567b1f9513bc68f93c3026b6c87b9dea59602c9d33b0fb99d2e072",
+    "scripts/Requiem/charge_contact_fallback.lua": "015793b6e77a25a3d8090cf9fc9d4d40489f27ed35104471f07e99dd2b5cbf09",
+    "scripts/Requiem/combat_stamina.lua": "0d6adf2a2127fe524539d965cc44054a3f8ddfbe9988b3190a72a88e059326d8",
+    "scripts/Requiem/combat_accuracy.lua": "6517cba62bef9292cece3684201628a04c0402c50c91e964d8b196d6b56730f4",
+    "scripts/Requiem/bow_enchantments.lua": "7b04f3e5b7385c5ccdf85ea7e71520544e2ab150a596d8a37e88f9f772d74319",
+    "scripts/Requiem/bow_enchantments_actor.lua": "8b94ddcf98336299d7c6708561ca0b5045739f82ea84bccef8ab9c2c8bc2ccdc",
+    "scripts/Requiem/balance_config.lua": "724466a9c972a29db18b353df290632e23ed2d5fd2c4450e564a371d3acff511",
+    "Requiem.omwscripts": "197a99fcc16c91954fc353ffa889426c15c6fbacace430f7c7f00649df854703"
+  },
+  "native": {
+    "engine": "OpenMW 0.51.0 f4bec41444",
+    "profile": "isolated temporary config/data/user; no user saves or dependencies edited",
+    "accepted_log": "contact-cases-valid.log",
+    "cases": {
+      "stationary": {
+        "hits": 4,
+        "misses": 0,
+        "modes": {
+          "NORMAL": 1,
+          "POWER": 3
+        },
+        "downgraded": 0,
+        "native_strengths": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "after": [
+          95.085,
+          88.862500121051,
+          88.545968323617,
+          88.862500121051
+        ]
+      },
+      "low-fatigue": {
+        "hits": 5,
+        "misses": 0,
+        "modes": {
+          "NORMAL": 5
+        },
+        "downgraded": 3,
+        "native_strengths": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "retreat": {
+        "hits": 0,
+        "misses": 5,
+        "modes": {
+          "POWER": 3,
+          "NORMAL": 2
+        },
+        "downgraded": 0,
+        "native_strengths": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "after": [
+          86.138424803668,
+          95.085,
+          88.862500056753,
+          93.682825567981,
+          88.862500121051
+        ]
+      },
+      "approach": {
+        "hits": 4,
+        "misses": 0,
+        "modes": {
+          "POWER": 3,
+          "NORMAL": 2
+        },
+        "downgraded": 0,
+        "native_strengths": [
+          0.9377,
+          0.7709,
+          0.1011,
+          0.4396
+        ],
+        "after": [
+          88.86250287878,
+          88.523086398842,
+          95.084999821186,
+          88.862502861023
+        ]
+      },
+      "behind": {
+        "hits": 0,
+        "misses": 4,
+        "modes": {
+          "POWER": 2,
+          "NORMAL": 2
+        },
+        "downgraded": 0,
+        "native_strengths": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "after": [
+          88.862500056753,
+          95.085000121051,
+          95.085000056753,
+          88.862500121051
+        ]
+      },
+      "dagger": {
+        "hits": 5,
+        "misses": 0,
+        "modes": {
+          "NORMAL": 1,
+          "POWER": 4
+        },
+        "downgraded": 0,
+        "native_strengths": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "after": [
+          95.217,
+          90.858653090668,
+          91.172500018158,
+          91.172500008513,
+          91.1725
+        ]
+      },
+      "hammer": {
+        "hits": 4,
+        "misses": 0,
+        "modes": {
+          "POWER": 3,
+          "NORMAL": 1
+        },
+        "downgraded": 0,
+        "native_strengths": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "after": [
+          82.953859912563,
+          81.907487182617,
+          94.766000009313,
+          83.28000027569
+        ]
+      }
+    },
+    "hit_steps": 31,
+    "owned_contacts": 22,
+    "geometry_misses": 9,
+    "power_downgrades_at_fatigue_1": 3,
+    "low_fatigue_no_free_refund": true,
+    "source": {
+      "attacker": "fargoth",
+      "weapons": [
+        "iron longsword",
+        "iron dagger",
+        "iron warhammer"
+      ],
+      "victim": "Player; main/native shared Combat path"
+    },
+    "notes": [
+      "AI chooses its native attack fraction; three directions observed.",
+      "The approach case moved away during min-attack and back after release: native retained nonzero strength, yet fresh Hit target/contact succeeded.",
+      "One additional approach release was cancelled when the temporary test actor was removed; not counted as a hit step.",
+      "Victim prefilter probe also sees failed native attack notifications. These carry no damage and are vetoed before Requiem observers; only owned receipts reach gameplay.",
+      "Resource samples include native movement and regeneration/correction; exact isolated price arithmetic is model-tested, not inferred solely from before/after native stat samples.",
+      "Probe-only NPC regen set to zero; production balance unchanged.",
+      "Earlier event-order experiments that skipped/replayed the release, or stopped on the exact max boundary, were rejected; accepted implementation retains one native release and sets its speed after the ended event.",
+      "After the accepted smoke, concurrent balance edits added only unrelated furniture side-probe dimensions; the NPC combat sections are unchanged. Final hashes include those unrelated edits."
+    ],
+    "preexisting_errors": [
+      "Requiem LOAD mesh-path validation",
+      "LuaPhysics onInit before game initialization"
+    ],
+    "new_requiem_runtime_errors": []
+  },
+  "limitations": [
+    "Extreme discounted cost below native fee with zero-clamped native balance: conservative no-refund branch may overcharge the small remaining balance.",
+    "A replacer with zero min-hit/max-attack ratio cannot encode native strength in release offset.",
+    "Actual native NPC-vs-NPC, interruption/equipment swap, current save/load mid-swing, walls and full enchanted/poisoned NPC combat remain model-only; no visual acceptance."
+  ],
+  "other_suite_failures": [
+    {
+      "test": "tools/test_standard_melee_enchantments.lua:362",
+      "reason": "pre-existing created-effect duration/magnitude assertion",
+      "reproduced_with_pre_task_sources": true
+    }
+  ],
+  "engine_references": [
+    "https://github.com/OpenMW/openmw/blob/f4bec41444/apps/openmw/mwmechanics/character.cpp",
+    "https://github.com/OpenMW/openmw/blob/f4bec41444/apps/openmw/mwmechanics/combat.cpp"
+  ]
+}

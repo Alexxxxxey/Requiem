@@ -1,0 +1,114 @@
+{
+  "status": "PASS; native gameplay UNTESTED",
+  "baseline": "/tmp/requiem-enchant-natural/AFTER/crafted.json",
+  "current": "/tmp/requiem-material-reserve-20261026/after/crafted.json",
+  "calls": 384960,
+  "forms": 107,
+  "routes": 165,
+  "numericRoutes": 122,
+  "fixedProfiles": 43,
+  "checkedStrengthFields": 1650,
+  "changedStrengthFields": 0,
+  "changedFixedProfiles": 0,
+  "ordinarySoulReference": 400,
+  "ordinaryMaxRawPower": 40,
+  "ordinaryStrengthUnchanged": true,
+  "unchangedEligibleBaseIdentities": true,
+  "unchangedRejectedBases": true,
+  "newUnknowns": 0,
+  "nativeSourceDataUnchangedExceptLogicalStaffMetadata": true,
+  "nativeSoulsAndGemsUnchanged": true,
+  "capacityWitnesses": [
+    {
+      "id": "glass_cuirass",
+      "capacity": 300,
+      "material": "glass"
+    },
+    {
+      "id": "adamantium_cuirass",
+      "capacity": 340,
+      "material": "adamantium"
+    },
+    {
+      "id": "indoril cuirass",
+      "capacity": 340,
+      "material": "indoril"
+    },
+    {
+      "id": "ebony_cuirass",
+      "capacity": 380,
+      "material": "ebony"
+    },
+    {
+      "id": "daedric_cuirass",
+      "capacity": 600,
+      "material": "daedric"
+    },
+    {
+      "id": "bm_ice_cuirass",
+      "capacity": 800,
+      "material": "stalhrim"
+    }
+  ],
+  "baselineSha256": "af9fd80eb3546cfe57a7c1167e5fdb9f82541aa3928a70374eda47c14e414de2",
+  "currentSha256": "746c6a90a5130f0e31a621017acb0563051245dda835bd726f024ef121631328",
+  "approvedMaterialChanges": {
+    "glass": {
+      "before": 240,
+      "after": 300
+    },
+    "adamantium": {
+      "before": 260,
+      "after": 340
+    },
+    "indoril": {
+      "before": 260,
+      "after": 340
+    },
+    "ebony": {
+      "before": 280,
+      "after": 380
+    },
+    "daedric": {
+      "before": 340,
+      "after": 600
+    },
+    "stalhrim": {
+      "before": 400,
+      "after": 800
+    }
+  },
+  "beforeFileSha256": {
+    "scripts/Requiem/balance_config.lua": "9a8d91f22391a40bc7d2b5aa4d5806f5f3e643ca35f6cdc86597e32ae4b70465",
+    "Requiem.omwaddon": "48110c2e27fbac2865fb0b9d92ceba06e3fc4aacd6c07b39558631d2c0ebadcc",
+    "Requiem_RU.omwaddon": "1c014a0af88c07cbd91c1ab17e0080751ba9b5b62c3bef7ae082a6ca1800efac",
+    "Requiem_EN.omwaddon": "fbf22c203c22ed2663d1c3e1990c542fa3443f1ea05693777c5c6accbcad309f",
+    "scripts/Requiem/enchanting_rules.lua": "a721b275a0a9f56caf40b6941170085fc89bf190f685a7372b2a5d2f28da942d"
+  },
+  "afterFileSha256": {
+    "scripts/Requiem/balance_config.lua": "730d53345d86d8ca02eaac26d49d6dd6fb1abcbfdc32618cedbfcea69ec5a214",
+    "Requiem.omwaddon": "48110c2e27fbac2865fb0b9d92ceba06e3fc4aacd6c07b39558631d2c0ebadcc",
+    "Requiem_RU.omwaddon": "1c014a0af88c07cbd91c1ab17e0080751ba9b5b62c3bef7ae082a6ca1800efac",
+    "Requiem_EN.omwaddon": "fbf22c203c22ed2663d1c3e1990c542fa3443f1ea05693777c5c6accbcad309f",
+    "scripts/Requiem/enchanting_rules.lua": "a721b275a0a9f56caf40b6941170085fc89bf190f685a7372b2a5d2f28da942d"
+  },
+  "onlySixApprovedConfigValuesChanged": true,
+  "baseAddonsAndCreationRulesUnchanged": true,
+  "focusedLuaModelsPassed": 17,
+  "changedLuaSyntaxChecksPassed": 5,
+  "registeredPathsChecked": 202,
+  "luaOnlyNativePreservationPassed": true,
+  "reqtificator": {
+    "regenerated": true,
+    "check": "PASS",
+    "records": 1302,
+    "importedItems": 0,
+    "unknownMaterials": 0,
+    "unreviewedEnchantments": 16
+  },
+  "ordinaryComparisonScope": "Existing min/max endpoints across materials and souls at first and maximum skill, plus dual maxima; individual higher-material items may become stronger.",
+  "masterSoulGate": 600,
+  "specialNativeSoulsAllowed": false,
+  "oldSaveMigration": false,
+  "baselinePublishedReport": "docs/data/enchanting_strength/20261026_natural/comparison_after.json"
+}

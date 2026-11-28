@@ -1,0 +1,5364 @@
+{
+  "date": "2026-10-27",
+  "status": "Independent native-source / resolved-profile audit TESTED; native gameplay UNTESTED",
+  "method": {
+    "baselineSnapshot": "/tmp/requiem-animal-native-magic-20261027.json",
+    "baselineSnapshotSha256": "3785b9e10972c0aebea5496f730e419eeec45d61c641b27d253dd37bb95f7a58",
+    "actualLoadedCREAAndSPELReparsed": true,
+    "actualLoadedOrderMatchesPreimplementationSnapshot": true,
+    "all115CREASpellListsMatchPreimplementationSnapshot": true,
+    "all31UsedNativeSPELRecordsMatchPreimplementationSnapshot": true,
+    "expectedFinalPassivesIndependentlyTranscribedFromApprovedDesign": true,
+    "noNativeRecordsWritten": true,
+    "scope": "115 exact approved official sources; no unknown TD/OAAB animals",
+    "note": "NPCS are audited as native initial spellbooks. Local Actor.spells removals and registered Ability additions are modeled; actual engine execution remains untested. Diseases/Blights remain their original native records, not new blanket resistances."
+  },
+  "summary": {
+    "animals": 115,
+    "families": 47,
+    "uniqueNativeSpells": 31,
+    "actualNativeSpellRemovals": 41,
+    "diseaseCarrierRecordsPreserved": 43,
+    "nativeDiseaseSpellIdsPreserved": {
+      "ash woe blight": 1,
+      "ash-chancre": 21,
+      "ataxia": 2,
+      "black-heart blight": 4,
+      "chanthrax blight": 2,
+      "collywobbles": 2,
+      "crimson_plague": 3,
+      "droops": 2,
+      "helljoint": 1,
+      "rotbone": 1,
+      "swamp fever": 1,
+      "witbane": 1,
+      "yellow tick": 2
+    },
+    "removedNativeSpellOccurrences": {
+      "alit bite": 2,
+      "frostbite": 2,
+      "immune to fire": 4,
+      "immune to frost": 3,
+      "immune to paralysis": 1,
+      "immune to poison": 1,
+      "kwama_poison": 1,
+      "poisonbloom": 1,
+      "regenerate [ability]": 4,
+      "resist magicka_50": 2,
+      "resist paralysis": 2,
+      "scrib_paralysis": 4,
+      "shalk_firebite": 4,
+      "snowshield": 2,
+      "spark": 2,
+      "weakness fire_50": 2,
+      "weakness frost_60": 4
+    },
+    "remainingUnreviewedNativeMagicAttacks": 0,
+    "remainingUnreviewedNativeResistances": 0,
+    "remainingNativeRegeneration": {
+      "bm_bear_be_unique": {
+        "spellId": "bm_bearregen_unique",
+        "restoreHealthPerSecond": 5
+      }
+    },
+    "allFinalInnateEffectsEqualApprovedTable": true,
+    "nativeGameplay": "UNTESTED"
+  },
+  "sourceProtection": {
+    "baselineEvidence": "docs/data/animal_balance/20261027_defense_fixes.json",
+    "nativeAddonsAndAllLoadedSourcesUnchanged": true,
+    "files": [
+      {
+        "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm",
+        "sha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+        "baselineSha256": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+        "unchanged": true
+      },
+      {
+        "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Tribunal.esm",
+        "sha256": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630",
+        "baselineSha256": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630",
+        "unchanged": true
+      },
+      {
+        "path": "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Bloodmoon.esm",
+        "sha256": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997",
+        "baselineSha256": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997",
+        "unchanged": true
+      },
+      {
+        "path": "/Users/aleksey/Games/mods/Tamriel Data (SD) 44537 26.08 2026-08-23T18-34Z 9AnoA0Zl/00 Data Files/Tamriel_Data.esm",
+        "sha256": "e94ca3a5c62e0228ac3782e813cae58c4e10da2e9e8b7611e0a8f5ff9a98d06f",
+        "baselineSha256": "e94ca3a5c62e0228ac3782e813cae58c4e10da2e9e8b7611e0a8f5ff9a98d06f",
+        "unchanged": true
+      },
+      {
+        "path": "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm",
+        "sha256": "b7e87201c2683415cafc3a23462acd32dd6c9b276b91da2813a6f17ef0412e5f",
+        "baselineSha256": "b7e87201c2683415cafc3a23462acd32dd6c9b276b91da2813a6f17ef0412e5f",
+        "unchanged": true
+      },
+      {
+        "path": "/Users/aleksey/Downloads/ui/UiModes.omwscripts.esp",
+        "sha256": "4f29d185367afb6645ce1fd0bfcb5072d6fcfc639bbacd8fe7fc25254fbb695a",
+        "baselineSha256": "4f29d185367afb6645ce1fd0bfcb5072d6fcfc639bbacd8fe7fc25254fbb695a",
+        "unchanged": true
+      },
+      {
+        "path": "/Users/aleksey/Code/Requiem/Requiem/Requiem.omwaddon",
+        "sha256": "e8952f870e52a095fefbf0cf2a9868a68e44537fdc628b266ba87b77f999b3dc",
+        "baselineSha256": "e8952f870e52a095fefbf0cf2a9868a68e44537fdc628b266ba87b77f999b3dc",
+        "unchanged": true
+      },
+      {
+        "path": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+        "sha256": "c5c2c2c3c908d37aa6df11aa1b9e16735e9651547131cc6aa8c7bd25d8ff3502",
+        "baselineSha256": "c5c2c2c3c908d37aa6df11aa1b9e16735e9651547131cc6aa8c7bd25d8ff3502",
+        "unchanged": true
+      },
+      {
+        "path": "/Users/aleksey/Code/Requiem/Requiem/generated/Reqtificator/Requiem_Reqtificator.omwaddon",
+        "sha256": "fd291f9a3992d5fb7d439f373f466e589daee35e1e72c0318b08cedaf3997694",
+        "baselineSha256": "fd291f9a3992d5fb7d439f373f466e589daee35e1e72c0318b08cedaf3997694",
+        "unchanged": true
+      },
+      {
+        "path": "/Users/aleksey/Code/Requiem/Requiem/Requiem_EN.omwaddon",
+        "sha256": "65c58de53a9759f1b041024f5e1d0d0b7e683d7efdc049e3affef10f644ca83b",
+        "baselineSha256": "65c58de53a9759f1b041024f5e1d0d0b7e683d7efdc049e3affef10f644ca83b",
+        "unchanged": true
+      }
+    ]
+  },
+  "nativeSpellCatalog": {
+    "alit bite": {
+      "id": "alit bite",
+      "name": "Укус алита",
+      "type": 0,
+      "typeName": "Spell",
+      "cost": 3,
+      "flags": 1,
+      "effects": [
+        {
+          "effectId": 27,
+          "skill": -1,
+          "attribute": -1,
+          "range": 1,
+          "area": 0,
+          "duration": 5,
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "00820007671927e43093d4adb6699ac9f625c8b4811a63e9253b7fd52ac85f69"
+    },
+    "ash woe blight": {
+      "id": "ash woe blight",
+      "name": "Пепельная скорбь",
+      "type": 2,
+      "typeName": "Blight",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 1,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 2,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 20,
+          "max": 40
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "aac45a21c218f6cdb70ee14b5000e274c8fd91ceb592a7d7a8d406c91b8d5dfc"
+    },
+    "ash-chancre": {
+      "id": "ash-chancre",
+      "name": "Пепельная язва",
+      "type": 2,
+      "typeName": "Blight",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 6,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 20,
+          "max": 40
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "20baf37eebb62d306e2d41a0b7c527c489a17cef58b6ead2a2b07fe369f19a6c"
+    },
+    "ataxia": {
+      "id": "ataxia",
+      "name": "Атаксия",
+      "type": 3,
+      "typeName": "Disease",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 0,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 10
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 3,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 10
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "7d88c48078f05dd49721480d931a3f53d52879fa27fb801360e044f9b993b581"
+    },
+    "black-heart blight": {
+      "id": "black-heart blight",
+      "name": "Черное сердце",
+      "type": 2,
+      "typeName": "Blight",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 0,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 5,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 20,
+          "max": 40
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "816ac0f0b63ae01c18a11a8b467c6fd81f734ffb79c55878f2987a91d2718ede"
+    },
+    "bm_bearregen_unique": {
+      "id": "bm_bearregen_unique",
+      "name": "Регенерация",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 4,
+      "effects": [
+        {
+          "effectId": 75,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 5,
+          "max": 5
+        }
+      ],
+      "winner": "Bloodmoon.esm",
+      "recordSha256": "df507d309287e37d5b868dd15a6a4bbfa1f9ebd90fc086ccc426a7165c858b28"
+    },
+    "chanthrax blight": {
+      "id": "chanthrax blight",
+      "name": "Чьязва",
+      "type": 2,
+      "typeName": "Blight",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 3,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 20,
+          "max": 40
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 4,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 20,
+          "max": 40
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "58e06e363d7acfcf88e9b7d76270af63364f8fd11d6bc0ffab96555d543b380d"
+    },
+    "collywobbles": {
+      "id": "collywobbles",
+      "name": "Расстройство желудка",
+      "type": 3,
+      "typeName": "Disease",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 0,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 10
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 5,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 10
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 4,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 10
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "6c87f2f541e05f5e36dbc48951e21147df171cfe4bd54daafb28f13d86544488"
+    },
+    "crimson_plague": {
+      "id": "crimson_plague",
+      "name": "Кровавая чума",
+      "type": 3,
+      "typeName": "Disease",
+      "cost": 0,
+      "flags": 4,
+      "effects": [
+        {
+          "effectId": 20,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 100,
+          "max": 100
+        },
+        {
+          "effectId": 21,
+          "skill": 20,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 0,
+          "min": 10,
+          "max": 20
+        },
+        {
+          "effectId": 21,
+          "skill": 8,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 0,
+          "min": 10,
+          "max": 20
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 0,
+          "range": 0,
+          "area": 0,
+          "duration": 0,
+          "min": 10,
+          "max": 10
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 5,
+          "range": 0,
+          "area": 0,
+          "duration": 0,
+          "min": 10,
+          "max": 10
+        }
+      ],
+      "winner": "Tribunal.esm",
+      "recordSha256": "bb6180867b987e513c6b28375c4d32148aae564c149c4c90da6d10a9d670dcf1"
+    },
+    "droops": {
+      "id": "droops",
+      "name": "Изнеможение",
+      "type": 3,
+      "typeName": "Disease",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 0,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 30
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "1c02da71ba8191e1856db6effba1dbab0793cc853a0d476953a3339be82c05e0"
+    },
+    "frostbite": {
+      "id": "frostbite",
+      "name": "Холодный укус",
+      "type": 0,
+      "typeName": "Spell",
+      "cost": 6,
+      "flags": 1,
+      "effects": [
+        {
+          "effectId": 16,
+          "skill": -1,
+          "attribute": -1,
+          "range": 1,
+          "area": 0,
+          "duration": 1,
+          "min": 15,
+          "max": 30
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "dd2a4f2139ba0c1e47ade72b48b610b2c0ae40efd8b333cf8546f3a0a24427d9"
+    },
+    "helljoint": {
+      "id": "helljoint",
+      "name": "Адская подагра",
+      "type": 3,
+      "typeName": "Disease",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 3,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 10
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 4,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 10
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "fd1a4490958b981494a7d9b6c2ba13129c5535bd3e7628482a3ba73576e53c31"
+    },
+    "immune to fire": {
+      "id": "immune to fire",
+      "name": "Иммунность к огню",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 90,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 100,
+          "max": 100
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "ed1f7c95627a83ef7be87f549ab12533884a28586c3099b22000263ec2680c2f"
+    },
+    "immune to frost": {
+      "id": "immune to frost",
+      "name": "Иммунитет к холоду",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 91,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 100,
+          "max": 100
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "fab8e080b44cb2ef576fd01d5fa618df367c9f8de5faf81544b359aea9f06d7c"
+    },
+    "immune to paralysis": {
+      "id": "immune to paralysis",
+      "name": "Иммунитет к параличу",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 99,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 100,
+          "max": 100
+        }
+      ],
+      "winner": "Bloodmoon.esm",
+      "recordSha256": "39b5795fce382c045b92cf72119d7facdfac67688364a962a09040a3ded73aff"
+    },
+    "immune to poison": {
+      "id": "immune to poison",
+      "name": "Иммунитет к яду",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 97,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 100,
+          "max": 100
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "e0ca404f03243f8f006f9c85ae53757ed7b57249f223c95b909f66ba032055e3"
+    },
+    "kwama_poison": {
+      "id": "kwama_poison",
+      "name": "Отрава квама",
+      "type": 0,
+      "typeName": "Spell",
+      "cost": 12,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 27,
+          "skill": -1,
+          "attribute": -1,
+          "range": 1,
+          "area": 0,
+          "duration": 40,
+          "min": 1,
+          "max": 3
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "ab7fd18df82a5be24652f17045065ab7b6026f5b774aaf350270afa4d79187a0"
+    },
+    "poisonbloom": {
+      "id": "poisonbloom",
+      "name": "Ядовитый цветок",
+      "type": 0,
+      "typeName": "Spell",
+      "cost": 39,
+      "flags": 1,
+      "effects": [
+        {
+          "effectId": 27,
+          "skill": -1,
+          "attribute": -1,
+          "range": 2,
+          "area": 10,
+          "duration": 5,
+          "min": 1,
+          "max": 20
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "9cb6247955e37a6ae8e8afa231d268ff1b15ae1f7c12f09233aaca1d0b0d3ad6"
+    },
+    "regenerate [ability]": {
+      "id": "regenerate [ability]",
+      "name": "Регенерация",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 75,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 1,
+          "max": 5
+        }
+      ],
+      "winner": "Tribunal.esm",
+      "recordSha256": "4f93355204b7e42b4f5f62b13bb6ffd64fa51f7087fa15a55b9491f959e1b168"
+    },
+    "resist magicka_50": {
+      "id": "resist magicka_50",
+      "name": "Сопротивление магии",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 93,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 50,
+          "max": 50
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "22c4b521d86f5c985f609d9f7f7bb24fd461e7a511e31c5bf311a38f40a60b76"
+    },
+    "resist paralysis": {
+      "id": "resist paralysis",
+      "name": "Сопротивление параличу",
+      "type": 0,
+      "typeName": "Spell",
+      "cost": 300,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 99,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 30,
+          "min": 50,
+          "max": 50
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "3b619c687e6aa809e9cf06ae030457b0af4702fcba540849b0b63ebd4c25e905"
+    },
+    "rotbone": {
+      "id": "rotbone",
+      "name": "Гниение костей",
+      "type": 3,
+      "typeName": "Disease",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 20,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 0,
+          "min": 3,
+          "max": 3
+        }
+      ],
+      "winner": "Tribunal.esm",
+      "recordSha256": "f8c6f9c183b576a7b8d28997d90298eca1513f312a0dd22f799928e9e86bcc01"
+    },
+    "scrib_paralysis": {
+      "id": "scrib_paralysis",
+      "name": "Паралич",
+      "type": 0,
+      "typeName": "Spell",
+      "cost": 12,
+      "flags": 1,
+      "effects": [
+        {
+          "effectId": 45,
+          "skill": -1,
+          "attribute": -1,
+          "range": 1,
+          "area": 0,
+          "duration": 6,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "a4cc6a923357765604a4ae82eb1af384de3e1e0115531f2fd8d377bf6dfd3c9c"
+    },
+    "shalk_firebite": {
+      "id": "shalk_firebite",
+      "name": "Огненный укус шалка",
+      "type": 0,
+      "typeName": "Spell",
+      "cost": 5,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 14,
+          "skill": -1,
+          "attribute": -1,
+          "range": 1,
+          "area": 5,
+          "duration": 1,
+          "min": 3,
+          "max": 6
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "8bf562c18631bb2c96e509a177e09e84a838bebf44db06678276e8280959a3d0"
+    },
+    "snowshield": {
+      "id": "snowshield",
+      "name": "Снежный щит",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 91,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 0,
+          "min": 20,
+          "max": 20
+        }
+      ],
+      "winner": "Bloodmoon.esm",
+      "recordSha256": "fb4d186f95384b669e61b030d299b1568a61a71d2c1c533c9c0935f7d21a038d"
+    },
+    "spark": {
+      "id": "spark",
+      "name": "Искра",
+      "type": 0,
+      "typeName": "Spell",
+      "cost": 7,
+      "flags": 1,
+      "effects": [
+        {
+          "effectId": 15,
+          "skill": -1,
+          "attribute": -1,
+          "range": 2,
+          "area": 5,
+          "duration": 1,
+          "min": 2,
+          "max": 20
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "a94061329efe822a93ce3c49b9748461e4bd396acd1d49094a16a5a5cc852869"
+    },
+    "swamp fever": {
+      "id": "swamp fever",
+      "name": "Болотная лихорадка",
+      "type": 3,
+      "typeName": "Disease",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 0,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 20
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 5,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 20
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "83c6110bb29a2ef4d04f0281d04ee9859d9d735b0809ba79660c4bb04acc7a94"
+    },
+    "weakness fire_50": {
+      "id": "weakness fire_50",
+      "name": "Уязвимость к огню",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 28,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 0,
+          "min": 50,
+          "max": 50
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "5b0ecb13a0f5cc93fa497ea644917d94ae1396d8390adeafadbf3e88545c9808"
+    },
+    "weakness frost_60": {
+      "id": "weakness frost_60",
+      "name": "Уязвимость к холоду",
+      "type": 1,
+      "typeName": "Ability",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 29,
+          "skill": -1,
+          "attribute": -1,
+          "range": 0,
+          "area": 0,
+          "duration": 0,
+          "min": 60,
+          "max": 60
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "cb0b2b953892759a388d108addd2a8efd05152d85204422d8f4b7cac189c58a4"
+    },
+    "witbane": {
+      "id": "witbane",
+      "name": "Разжижение мозга",
+      "type": 3,
+      "typeName": "Disease",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 3,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 40
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "1ac53eaf784dbf4b7be2cc7d8b6962591faabe771e601b65bf0b9994b119a093"
+    },
+    "yellow tick": {
+      "id": "yellow tick",
+      "name": "Желтый клещ",
+      "type": 3,
+      "typeName": "Disease",
+      "cost": 0,
+      "flags": 0,
+      "effects": [
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 0,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 10
+        },
+        {
+          "effectId": 17,
+          "skill": -1,
+          "attribute": 4,
+          "range": 0,
+          "area": 0,
+          "duration": 1,
+          "min": 10,
+          "max": 10
+        }
+      ],
+      "winner": "Morrowind.esm",
+      "recordSha256": "7b89a7507832cc1d128ed7fe04f03cb6b7546f47bcf306f768c6ab6877877c0b"
+    }
+  },
+  "animals": [
+    {
+      "recordId": "alit",
+      "name": "Алит",
+      "family": "alit",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "bf4ef1e5791084f9b83ed847c1ccb213bed716c18e74a6ceea0754fe5e4f9a97",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_25"
+      ],
+      "addedPassives": {
+        "resistPoison": 25
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 25
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 25
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "alit_blighted",
+      "name": "Моровой алит",
+      "family": "alit",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "5dfa95802aabe89dee06832a24bb3ae02bd356d6fc1c23233f6f4f9567144a03",
+      "scriptPreserved": "diseaseBlackHeart",
+      "initialNativeSpells": [
+        "alit bite",
+        "black-heart blight"
+      ],
+      "removedNativeSpells": [
+        "alit bite"
+      ],
+      "keptNativeSpells": [
+        "black-heart blight"
+      ],
+      "keptNativeDiseases": [
+        "black-heart blight"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_25"
+      ],
+      "addedPassives": {
+        "resistPoison": 25
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 25
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 25
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 3,
+        "nameKey": "AnimalAlitVenomName",
+        "spellId": "req_animal_poison_alit",
+        "procId": "alitVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "alitVenom",
+          "spellId": "req_animal_poison_alit"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "alit_diseased",
+      "name": "Зараженный алит",
+      "family": "alit",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "cde72b912c36a5db36cf224c4ce3812fea05f5102a1966656c99b7dc2af900df",
+      "scriptPreserved": "diseaseAtaxia",
+      "initialNativeSpells": [
+        "alit bite",
+        "ataxia"
+      ],
+      "removedNativeSpells": [
+        "alit bite"
+      ],
+      "keptNativeSpells": [
+        "ataxia"
+      ],
+      "keptNativeDiseases": [
+        "ataxia"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_25"
+      ],
+      "addedPassives": {
+        "resistPoison": 25
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 25
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 25
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 3,
+        "nameKey": "AnimalAlitVenomName",
+        "spellId": "req_animal_poison_alit",
+        "procId": "alitVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "alitVenom",
+          "spellId": "req_animal_poison_alit"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_bear_be_unique",
+      "name": "Добрый зверь",
+      "family": "goodBeast",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "9fa04adce400424ffc149b98d9ebf08cddfab648d1227bbea00e09aefc1f6a94",
+      "scriptPreserved": "beastbearScript",
+      "initialNativeSpells": [
+        "bm_bearregen_unique"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "bm_bearregen_unique"
+      ],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [
+        "bm_bearregen_unique"
+      ],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {
+        "restoreHealthPerSecond": 5
+      },
+      "expectedApprovedInnateEffects": {
+        "restoreHealthPerSecond": 5
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 25,
+        "knockdownAttackKinds": {
+          "heavyPower": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_bear_black",
+      "name": "Медведь гризли",
+      "family": "bear",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "0a9f87018b515260c7039e6c155f851b5349bec45edc1b5cccc55fd6b908eca2",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "regenerate [ability]"
+      ],
+      "removedNativeSpells": [
+        "regenerate [ability]"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 25,
+        "knockdownAttackKinds": {
+          "heavyPower": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_bear_black_claw_uniq",
+      "name": "Медведь гризли",
+      "family": "bear",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "c3db88408368c89deec05de5e9133cd87900b4429b990e7482a9a735581d099e",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 25,
+        "knockdownAttackKinds": {
+          "heavyPower": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_bear_black_fat",
+      "name": "Медведь гризли",
+      "family": "bear",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "3a3792893d904d568c886da38e44b90faea9d9a40a95338623181a46373f7240",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "regenerate [ability]"
+      ],
+      "removedNativeSpells": [
+        "regenerate [ability]"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 25,
+        "knockdownAttackKinds": {
+          "heavyPower": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_bear_black_summon",
+      "name": "Медведь гризли",
+      "family": "bear",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "05a13cdc26bf6584d1b95f83545e56134e31842ae65781284b07cef0c5825ea8",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "regenerate [ability]"
+      ],
+      "removedNativeSpells": [
+        "regenerate [ability]"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 25,
+        "knockdownAttackKinds": {
+          "heavyPower": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_bear_brown",
+      "name": "Чумной медведь",
+      "family": "bearBrown",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "c092f1641c04578e28644cce4ab36d99c897992168142c29965606fe37278697",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ataxia",
+        "regenerate [ability]",
+        "resist magicka_50",
+        "resist paralysis"
+      ],
+      "removedNativeSpells": [
+        "regenerate [ability]",
+        "resist magicka_50",
+        "resist paralysis"
+      ],
+      "keptNativeSpells": [
+        "ataxia"
+      ],
+      "keptNativeDiseases": [
+        "ataxia"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 25,
+        "knockdownAttackKinds": {
+          "heavyPower": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_bear_snow_unique",
+      "name": "Снежный медведь",
+      "family": "bearSnow",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "fc89a935f743e6b61525948f8442a1d5e99747ed3785ee1334fc402ce20a85ad",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "snowshield",
+        "frostbite",
+        "weakness fire_50"
+      ],
+      "removedNativeSpells": [
+        "snowshield",
+        "frostbite",
+        "weakness fire_50"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfrost_50"
+      ],
+      "addedPassives": {
+        "resistFrost": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFrost": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFrost": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 50,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 25,
+        "knockdownAttackKinds": {
+          "heavyPower": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_bear_spr_unique",
+      "name": "Спиритический медведь",
+      "family": "spiritBear",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "90d1f4309cf0bd472b1de746a3a6d06165ca40b1c4fa5de6fd7b6a5d1d7638bc",
+      "scriptPreserved": "spiritBearScript",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistmagicka_25"
+      ],
+      "addedPassives": {
+        "resistMagicka": 25
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistMagicka": 25
+      },
+      "expectedApprovedInnateEffects": {
+        "resistMagicka": 25
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 25,
+        "frost": 25,
+        "shock": 25
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 25,
+        "knockdownAttackKinds": {
+          "heavyPower": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_frost_boar",
+      "name": "Клыкастый щетиноспин",
+      "family": "bristleback",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "9ca247ebff1d30e8690b37bc9ce59d4a50deba2df20bd59a04611d2d60007c28",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "immune to paralysis",
+        "immune to poison",
+        "immune to frost"
+      ],
+      "removedNativeSpells": [
+        "immune to paralysis",
+        "immune to poison",
+        "immune to frost"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfrost_50",
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistFrost": 50,
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFrost": 50,
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFrost": 50,
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 50,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "knockdownAttackKinds": {
+          "running": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_horker",
+      "name": "Хоркер",
+      "family": "horker",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "7239db771dc42dada11b2c259e9c50ecdcdc749672cc196f4ac49671adeb09c4",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "immune to frost"
+      ],
+      "removedNativeSpells": [
+        "immune to frost"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfrost_50"
+      ],
+      "addedPassives": {
+        "resistFrost": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFrost": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFrost": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 50,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "powerStaggerMultiplier": 1.5
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_horker_large",
+      "name": "Хоркер",
+      "family": "horker",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "41cebe7c554d18e69846074ee4995a6a9971cf31c8d343a535740dfd3a278a2d",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "immune to frost"
+      ],
+      "removedNativeSpells": [
+        "immune to frost"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfrost_50"
+      ],
+      "addedPassives": {
+        "resistFrost": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFrost": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFrost": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 50,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "powerStaggerMultiplier": 1.5
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_horker_swim_unique",
+      "name": "Пловец",
+      "family": "swimmer",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "f5365c41086fb559c5374d15b16878fa883f62b6a8aacef486db4927d6836607",
+      "scriptPreserved": "swimmerScript",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfrost_50"
+      ],
+      "addedPassives": {
+        "resistFrost": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFrost": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFrost": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 50,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "powerStaggerMultiplier": 1.5
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_wolf_caenlorn1",
+      "name": "Каэнлорнский волк",
+      "family": "caenlornWolf",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "58a3cb8f9f7e59a14fac6647d3ce5bfb62ac19ddf30a415e7d9befa4c239b1f5",
+      "scriptPreserved": "caenScript",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_wolf_caenlorn2",
+      "name": "Каэнлорнский волк",
+      "family": "caenlornWolf",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "01191bb38429fe5eb5dd713696dbc3a1f0610a6240e7377e47fedc8c96004999",
+      "scriptPreserved": "caenScript",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_wolf_caenlorn3",
+      "name": "Каэнлорнский волк",
+      "family": "caenlornWolf",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "4b79f104f9d285772c27aa1debfb4d2c37383ac8973863a49b7e3c9edf2b63e4",
+      "scriptPreserved": "caenScript",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_wolf_grey",
+      "name": "Волк",
+      "family": "wolf",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "b21bb77f0e7053ee670c96805c69ae7e0f1d824b60cf43e8035580524ad2c367",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_wolf_grey_lvl_1",
+      "name": "Волк",
+      "family": "wolfYoung",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "76ca50a9481ff1d422e215683b2fa19562e0b32a4424ef410347cf833ed5ab8d",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_wolf_grey_summon",
+      "name": "Волк",
+      "family": "wolf",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "0835295c51a939e3562831c9c3e26c98b1e278379d7fcc73f51bea6b0a93e32d",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_wolf_hroldar",
+      "name": "Волк",
+      "family": "hroldarWolf",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "3a1d96be7ec0b753dae0a2074d621cbb75ac1e9f1ef5ef43bad5bca33dc79953",
+      "scriptPreserved": "ColonyWolf_Hroldar",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_wolf_red",
+      "name": "Чумной волк",
+      "family": "wolfRed",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "03e7e925942e88de2cfa716f0cea8e16d83a5d4f291005c75778c4362571c59f",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "yellow tick",
+        "resist magicka_50",
+        "resist paralysis"
+      ],
+      "removedNativeSpells": [
+        "resist magicka_50",
+        "resist paralysis"
+      ],
+      "keptNativeSpells": [
+        "yellow tick"
+      ],
+      "keptNativeDiseases": [
+        "yellow tick"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "bm_wolf_snow_unique",
+      "name": "Снежный волк",
+      "family": "wolfSnow",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "6706242cfd0fc8fbe31db25cadffa64235ccd107a4c78bccb24de46b4a29c55f",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "snowshield",
+        "frostbite",
+        "weakness fire_50"
+      ],
+      "removedNativeSpells": [
+        "snowshield",
+        "frostbite",
+        "weakness fire_50"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfrost_50"
+      ],
+      "addedPassives": {
+        "resistFrost": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFrost": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFrost": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 50,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "cliff racer",
+      "name": "Скальный наездник",
+      "family": "cliffRacer",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "4d3a2c9f385a60fe9f60054b333a00c0896ceb14a1a5101d0eecaf3fb8bbcb9c",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "cliff racer_blighted",
+      "name": "Моровой скальный наездник",
+      "family": "cliffRacer",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "1a39058280ce24804aad628a188a80d03ec4c2aab07597488cd33bbb2296dcb3",
+      "scriptPreserved": "diseaseAshChancre",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "cliff racer_diseased",
+      "name": "Больной скальный наездник",
+      "family": "cliffRacer",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "af653d74c4631300d18491cdc0cbe3a42d05c0afeb04b046a1d6ad8f95d7e644",
+      "scriptPreserved": "diseaseHelljoint",
+      "initialNativeSpells": [
+        "helljoint"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "helljoint"
+      ],
+      "keptNativeDiseases": [
+        "helljoint"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "dreugh",
+      "name": "Дреуг",
+      "family": "dreugh",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "ef4594fe1b039a1f1f4a8ac003049aca977d5b0452e2fcf4afcf1c89d1cb34e7",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 15
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "dreugh_koal",
+      "name": "Вождь - дреуг",
+      "family": "chiefDreugh",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "0a7f627feadb8edc30f39d87a6a10f796d047c18981e8c3911108b36e55d1f10",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 25
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "durzog_diseased",
+      "name": "Зараженный дурзог",
+      "family": "durzogWild",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "b6681588c17fe12763dbcf556f2f93f14b4012e0c03986f9cb0b608047e8144c",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "rotbone"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "rotbone"
+      ],
+      "keptNativeDiseases": [
+        "rotbone"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 10,
+        "powerStaggerMultiplier": 1.5
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "durzog_war",
+      "name": "Боевой дурзог",
+      "family": "durzogWar",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "b6b10bc6f0afe3fe242cb849aaed6a3e49a8023783282173cde8397b4f32c430",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 20,
+        "powerStaggerMultiplier": 1.5
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "durzog_war_trained",
+      "name": "Боевой дурзог",
+      "family": "durzogTrained",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "ca0e4e2706d39a9a931255754db059ff65232c655a6a1c673b413d50038f4906",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 15,
+        "powerStaggerMultiplier": 1.5
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "durzog_wild",
+      "name": "Дикий дурзог",
+      "family": "durzogWild",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "5f8b25dbea4498ec5feaa270662e4b06dabfcb9e8d174a8af102806cce2114e0",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 10,
+        "powerStaggerMultiplier": 1.5
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "durzog_wild_weaker",
+      "name": "Дикий дурзог",
+      "family": "weakDurzog",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "b594789ce202b1511864399e8de6108402fbea8c4171b891bcdb04390a8b7234",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 10,
+        "powerStaggerMultiplier": 1.5
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "guar",
+      "name": "Гуар",
+      "family": "guar",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "e90b76a8a5591ccd175f7855dbb49b5c0c4f16cac6b796a62d7471410cce116a",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "guar_feral",
+      "name": "Дикий гуар",
+      "family": "guar",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "63c2dc383ccbd9ba54d52193371028b8eb8ad66043f74dc3983dd417a83c4e27",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "guar_llovyn_unique",
+      "name": "Пробка",
+      "family": "corkyGuar",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "0ab85cd6bc1293b2572f2c2616b0e8b0ca0a7997d8cc32b5b3baf0091b118a4a",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "guar_pack",
+      "name": "Вьючный гуар",
+      "family": "guar",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "c9da155a84d57f1dc6deb430121c93a0c4dc6ee6a5563eed79c8844744d307db",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "guar_pack_tarvyn_unique",
+      "name": "Гуар Тарвина",
+      "family": "traderGuar",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "7729a0170c18a6f9437e84e52a80dadcc2391c3a0149f52ac0be52355b8cb46b",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "guar_rollie_unique",
+      "name": "Ролли Гуар",
+      "family": "traderGuar",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "e01305fcdeb2a00a00cf4a5a6afac11d5142be714a9cd4ce8e47898e7f443741",
+      "scriptPreserved": "rollie",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "guar_white_unique",
+      "name": "Белый гуар",
+      "family": "whiteGuar",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "8a6967e8347a202aee53205de42a0823b80dd3179e4ff385344af8888fbd6daa",
+      "scriptPreserved": "whiteguarScript",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kagouti",
+      "name": "Кагути",
+      "family": "kagouti",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "ec25f2aa6a9171e7295baf09f64d6f64b26a70a856ae90d89c7874755b0c3cae",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 15,
+        "knockdownAttackKinds": {
+          "headStrike": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kagouti_blighted",
+      "name": "Моровой кагути",
+      "family": "kagouti",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "4cbd040076483c03e9091f315478f89a086821a9c53f3859c3a21932032f0635",
+      "scriptPreserved": "diseaseChanthrax",
+      "initialNativeSpells": [
+        "chanthrax blight"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "chanthrax blight"
+      ],
+      "keptNativeDiseases": [
+        "chanthrax blight"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 15,
+        "knockdownAttackKinds": {
+          "headStrike": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kagouti_diseased",
+      "name": "Зараженный кагути",
+      "family": "kagouti",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "eb76b4d613c1222536ae54135f3283335962190bf0528b63db7180b5f41bae43",
+      "scriptPreserved": "diseaseYellowTick",
+      "initialNativeSpells": [
+        "yellow tick"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "yellow tick"
+      ],
+      "keptNativeDiseases": [
+        "yellow tick"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 15,
+        "knockdownAttackKinds": {
+          "headStrike": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kagouti_hrk",
+      "name": "Кагути",
+      "family": "kagoutiLeader",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "3d1e602c774e267eeacf98867e314e48e4f31b7bf47059b20fe9efce9adf785b",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 15,
+        "knockdownAttackKinds": {
+          "headStrike": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kagouti_mating",
+      "name": "Спаривающийся кагути",
+      "family": "kagouti",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "e0e3fc21a36217c336eb5ea4eea7611055b24d3d4926f7a8af55d6d2d6e890dd",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "armorPenetrationPercent": 15,
+        "knockdownAttackKinds": {
+          "headStrike": true
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama forager",
+      "name": "Фуражир квама",
+      "family": "kwamaForager",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "1302951406bf739a08c2fb7fa4f6ae681997f9938576b76c29ae2ddb43e3a8d6",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama forager blighted",
+      "name": "Фуражир квама",
+      "family": "kwamaForager",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "91c9319355121acdb2b85576c02a4d09fb03e2cc56b1f05762f1d36bae281835",
+      "scriptPreserved": "diseaseAshChancre",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama forager_tb",
+      "name": "Фуражир квама",
+      "family": "kwamaForager",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "a6f428d22b390f2dc6aae154e2f84bacf1b78238fd2c89238971d51ad89dd766",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "147cf655ad07e3aedc02db01d5d316df274d53f143f423adbd4930eb538b8602",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_abaesen",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "854baa60c44ff1306cd58f72c891132844334a877539ef9be659d4a5d5aaa7dd",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_ahanibi",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "cbfcbc8ed184619676540e14e77272f69d0a1b7531f253269edf4781d0fdf58e",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_akimaes",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "67f065328cf05a38ba429abc77dbf05dbca93b67df8140f55a389565b8635b31",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_eluba",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "df3da39f6195a11183d91866d2777606cf37a9cddd3fd1534b91b6a73a131a6b",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_eretammus",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "fbe1f0dbcff95afb6f4baa0c8f90b61484ca782a715f4e17ff8b055942bf4106",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_gnisis",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "27d15fb603e470dbed1e0c87b068c10b98c760327523f45b8da4b093905025ee",
+      "scriptPreserved": "kwamaQueenGnisis",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_hairat",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "2980c6ce493b2b44db8e88e881bf15f138ac539f8002aca6a8750041895c28db",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_hhem",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "7f7ab3d2e28c361ef2f41b679343ff45704169d8605896bbcfca375a859e13db",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_madas",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "e71116157f5a56102d489575d4cd5fce3ea1b4433d69a0b72022faee9aa73661",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_maesa",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "57623e035081d0244ee22ec5b71756cde3fe6eb823924015c6eec2c0838f0578",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_matus",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "9cfe01c65f18bab700dd7088aa2cabb0e39180dc3794c7a0a23687d419cfa3ea",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_mudan",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "2643dc19c85c1e1f41f1be95fcf860fdcb60af98b6e4e5e6b7edd98e034c6026",
+      "scriptPreserved": "kwamaQueenMudan",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_mudan_c",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "19357f4ac8a625236459cfd8205dfbd317b1051d9b219e499e96916fa1aab234",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_panabanit",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "d405eec8281c1eb69989db865d2bfba524d316c346335128a1d15ecacad30521",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_sarimisun",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "257d9dd47d84689c22d12560b1bfc451606110eaeec62920623c688ce8f5d5d1",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_shurdan",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "42b337a30e999afe26bc89ede72672ce7b6e7021a07089fea6e2ff9dc666fb01",
+      "scriptPreserved": "kwamaQueenShurdan",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_shurdan_c",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "b9ec1b1affeacef042685374193d665cd141245c5ba2a73782165193ad1c1efb",
+      "scriptPreserved": "kwamaQueenShurdan",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_sinamusa",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "8f8fc249adff1692ec911608f90347e3d13deb405263c60666c675ab0deeef43",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama queen_zalkin",
+      "name": "Матка квама",
+      "family": "kwamaQueen",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "3441f8456273fe16fb1ac1192bb9b3c4d50999cd5339c0657e2262c40afd97fd",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama warrior",
+      "name": "Воин квама",
+      "family": "kwamaWarrior",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "09075b30cc0022944217f09f0e57c5809c515b7a34cc2a5481a775edf62f9624",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "kwama_poison"
+      ],
+      "removedNativeSpells": [
+        "kwama_poison"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 5,
+        "nameKey": "AnimalKwamaVenomName",
+        "spellId": "req_animal_poison_kwama",
+        "procId": "kwamaVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "kwamaVenom",
+          "spellId": "req_animal_poison_kwama"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama warrior blighted",
+      "name": "Воин квама",
+      "family": "kwamaWarrior",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "e972c4ff0e5dce36b9dfca3be63c3ff9e00cc3a78d5d98452a0c355e1a29b884",
+      "scriptPreserved": "diseaseAshChancre",
+      "initialNativeSpells": [
+        "spark",
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [
+        "spark"
+      ],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 5,
+        "nameKey": "AnimalKwamaVenomName",
+        "spellId": "req_animal_poison_kwama",
+        "procId": "kwamaVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "kwamaVenom",
+          "spellId": "req_animal_poison_kwama"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama warrior shurdan",
+      "name": "Моровой воин квама",
+      "family": "kwamaWarrior",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "9bf68aa98af9896b7f8073c4b1bde58a80e142ddd1dd54f6024482d57fcf4e69",
+      "scriptPreserved": "kwamaShurdan1",
+      "initialNativeSpells": [
+        "spark",
+        "chanthrax blight"
+      ],
+      "removedNativeSpells": [
+        "spark"
+      ],
+      "keptNativeSpells": [
+        "chanthrax blight"
+      ],
+      "keptNativeDiseases": [
+        "chanthrax blight"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_75"
+      ],
+      "addedPassives": {
+        "resistPoison": 75
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 75
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 75
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 5,
+        "nameKey": "AnimalKwamaVenomName",
+        "spellId": "req_animal_poison_kwama",
+        "procId": "kwamaVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "kwamaVenom",
+          "spellId": "req_animal_poison_kwama"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama worker",
+      "name": "Рабочий квама",
+      "family": "kwamaWorker",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "355d6284a3a5f66c31b6f53c9b0ad7a3dcca688e0eb8b5a8dadf0a4272267559",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama worker blighted",
+      "name": "Рабочий квама",
+      "family": "kwamaWorker",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "f424b4faf994ee079c6f304c60322b3145c38eed38446e8bdb89dd7541b878a9",
+      "scriptPreserved": "diseaseAshChancreKW",
+      "initialNativeSpells": [
+        "ash-chancre"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama worker diseased",
+      "name": "Зараженный рабочий квама",
+      "family": "kwamaWorker",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "7ea10fcf62dbba6df0a848ab12fd9379ddb78301bb0f98742ca54eb9c2b680ab",
+      "scriptPreserved": "diseaseDroops",
+      "initialNativeSpells": [
+        "droops"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "droops"
+      ],
+      "keptNativeDiseases": [
+        "droops"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "kwama worker entrance",
+      "name": "Рабочий квама",
+      "family": "kwamaWorker",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "14bdc2ab7d9fb6d6a6b7071478eec6c75283b6651d9522157bdf18ed5eef7837",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "mudcrab",
+      "name": "Грязекраб",
+      "family": "mudcrab",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "edc433fcaf2212fe23150c2828c0d823cbbed6ff8c53a32d8274563d983c03fc",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "mudcrab-diseased",
+      "name": "Зараженный грязекраб",
+      "family": "mudcrab",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "ddb5fca4ed2203c765467720b7e688082baf5f62225ed9c98146ac81b7e703ac",
+      "scriptPreserved": "diseaseSwampFever",
+      "initialNativeSpells": [
+        "swamp fever"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "swamp fever"
+      ],
+      "keptNativeDiseases": [
+        "swamp fever"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "mudcrab_hrmudcrabnest",
+      "name": "Грязекраб",
+      "family": "mudcrab",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "d21bf94c82157be0ca38c5fd07237d8ad7f7941e2a8ef515dd7769c0778058aa",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "mudcrab_unique",
+      "name": "Грязекраб",
+      "family": "mudcrab",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "d33ce083d5d779d24b3c231540ad41ecdb9ba10f6d0882b06debc63f11323c43",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "netch_betty",
+      "name": "Самка нетча",
+      "family": "netchBetty",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "ccc2f85809926f9c94db404ef028fc6c5b8905fc4440a8cd1b3f1cd0a154296c",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_80",
+        "req_trait_resistshock_85"
+      ],
+      "addedPassives": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 85
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 10,
+        "nameKey": "AnimalNetchVenomName",
+        "spellId": "req_animal_poison_netch",
+        "procId": "netchVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "netchVenom",
+          "spellId": "req_animal_poison_netch"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "netch_betty_ilgn",
+      "name": "Самка нетча",
+      "family": "netchBetty",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "d8457c945c5eb86af539a5ae0894480dacca04825d2b9f60ade570eb670f6009",
+      "scriptPreserved": "Netch_breeding",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_80",
+        "req_trait_resistshock_85"
+      ],
+      "addedPassives": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 85
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 10,
+        "nameKey": "AnimalNetchVenomName",
+        "spellId": "req_animal_poison_netch",
+        "procId": "netchVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "netchVenom",
+          "spellId": "req_animal_poison_netch"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "netch_betty_ranched",
+      "name": "Самка нетча",
+      "family": "netchBetty",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "eecee4889e122fbf0c01a1624d56a47bfe1895c39de85c006a3109aa23ab9f65",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_80",
+        "req_trait_resistshock_85"
+      ],
+      "addedPassives": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 85
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 10,
+        "nameKey": "AnimalNetchVenomName",
+        "spellId": "req_animal_poison_netch",
+        "procId": "netchVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "netchVenom",
+          "spellId": "req_animal_poison_netch"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "netch_bull",
+      "name": "Самец нетча",
+      "family": "netchBull",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "7322b6e8ba0211b592a205a68f67536d57488cb821aecdee365facfaf46cce0a",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "poisonbloom"
+      ],
+      "removedNativeSpells": [
+        "poisonbloom"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_80",
+        "req_trait_resistshock_85"
+      ],
+      "addedPassives": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 85
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 10,
+        "nameKey": "AnimalNetchVenomName",
+        "spellId": "req_animal_poison_netch",
+        "procId": "netchVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "netchVenom",
+          "spellId": "req_animal_poison_netch"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "netch_bull_ilgn",
+      "name": "Самец нетча",
+      "family": "netchBull",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "f054cd51ed6086781b9facfdde57c8e873d4a8ef762a5c5bd1cc76252c1827eb",
+      "scriptPreserved": "Netch_breeding",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_80",
+        "req_trait_resistshock_85"
+      ],
+      "addedPassives": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 85
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 10,
+        "nameKey": "AnimalNetchVenomName",
+        "spellId": "req_animal_poison_netch",
+        "procId": "netchVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "netchVenom",
+          "spellId": "req_animal_poison_netch"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "netch_bull_ranched",
+      "name": "Самец нетча",
+      "family": "netchBull",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "56143c4a316c460dc32ac204d5e69e8cf4fbd75c6ef4af5539930257d88ac19d",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_80",
+        "req_trait_resistshock_85"
+      ],
+      "addedPassives": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 85
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 10,
+        "nameKey": "AnimalNetchVenomName",
+        "spellId": "req_animal_poison_netch",
+        "procId": "netchVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "netchVenom",
+          "spellId": "req_animal_poison_netch"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "netch_giant_unique",
+      "name": "Гигантский самец нетча",
+      "family": "giantNetch",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "790e2f28ea629be01f9891b33d5f42b4a86c42f540e5c389b486f71b7413f2b2",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_80",
+        "req_trait_resistshock_85"
+      ],
+      "addedPassives": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 80,
+        "resistShock": 85
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 85
+      },
+      "onHit": {
+        "durationSeconds": 5,
+        "effectId": "poison",
+        "magnitude": 10,
+        "nameKey": "AnimalNetchVenomName",
+        "spellId": "req_animal_poison_netch",
+        "procId": "netchVenom"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "netchVenom",
+          "spellId": "req_animal_poison_netch"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "nix-hound",
+      "name": "Никс-гончая",
+      "family": "nixHound",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "92bc6b8ab5e00b4685f517967d1695e5ce8903a197ab78675ad3fe999e4dc910",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "nix-hound blighted",
+      "name": "Моровая никс-гончая",
+      "family": "nixHound",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "2626dec6c0317dd037e8bb021c371c67c6ae055fe3c9fdccbe4a25155b307887",
+      "scriptPreserved": "diseaseBlackHeart",
+      "initialNativeSpells": [
+        "black-heart blight"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "black-heart blight"
+      ],
+      "keptNativeDiseases": [
+        "black-heart blight"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat",
+      "name": "Крыса",
+      "family": "rat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "822de0a45eba65e846a6556b2dda803b83c1c2b497b92f348da90bcbed59db97",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_blighted",
+      "name": "Моровая крыса",
+      "family": "rat",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "3dd8aecd9e0c0ddb01d2ad11dfa3467d314dfb692b46fd61310089d4cb701087",
+      "scriptPreserved": "diseaseBlackHeart",
+      "initialNativeSpells": [
+        "black-heart blight"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "black-heart blight"
+      ],
+      "keptNativeDiseases": [
+        "black-heart blight"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_cave_fgrh",
+      "name": "Пещерная крыса",
+      "family": "rat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "49bf94f31c7eec4c4bfb2491c2123085b8233f0f6cdc29dec5872abb935060f2",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_cave_fgt",
+      "name": "Пещерная крыса",
+      "family": "rat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "1a28c340db099943f55716aadcaaa06bac429f727d7277d3ddd1f588b1011c76",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_cave_hhte1",
+      "name": "Дикая крыса",
+      "family": "rat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "24c31bf410c872bbfbe4bbdab5433c4db2afb9e4c85521e4fb53b788c1ca0a34",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_cave_hhte2",
+      "name": "Моровая дикая крыса",
+      "family": "rat",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "5c4662150d0566e0800967d26bf4bcdd25ab1dd283d0ccd06690b18298bb3e99",
+      "scriptPreserved": "diseaseBlackHeart",
+      "initialNativeSpells": [
+        "black-heart blight"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "black-heart blight"
+      ],
+      "keptNativeDiseases": [
+        "black-heart blight"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_diseased",
+      "name": "Зараженная крыса",
+      "family": "rat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "e9b9031426dae521d17cde3fdc6eae9cd98839873f38be3c68c649b94e895e92",
+      "scriptPreserved": "diseaseWitbane",
+      "initialNativeSpells": [
+        "witbane"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "witbane"
+      ],
+      "keptNativeDiseases": [
+        "witbane"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_pack_rerlas",
+      "name": "Вьючная крыса",
+      "family": "rerlasRat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "95f90d0006d6b9f344559077f983f968aea594d87c3e86d3ca61864473eb70cc",
+      "scriptPreserved": "packrat",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_plague",
+      "name": "Зараженная крыса",
+      "family": "rat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "499974cd7ad95004089b9dd97271074d86f507d8c07ad48dafb0f9ecc4e04bec",
+      "scriptPreserved": "PlagueRat1",
+      "initialNativeSpells": [
+        "crimson_plague"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "crimson_plague"
+      ],
+      "keptNativeDiseases": [
+        "crimson_plague"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_plague_hall1",
+      "name": "Зараженная крыса",
+      "family": "rat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "5e0a6b4d307e4fa33c9bdca0ff10f85473cc8db61c52954d46ca8c3edc912108",
+      "scriptPreserved": "PlagueHallRat1",
+      "initialNativeSpells": [
+        "crimson_plague"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "crimson_plague"
+      ],
+      "keptNativeDiseases": [
+        "crimson_plague"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_plague_hall1a",
+      "name": "Зараженная крыса",
+      "family": "rat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "d1476296db54cc353eb37e78beb72b090b542d2996d81201f42d2caee66f1b9e",
+      "scriptPreserved": "PlagueHallRat1",
+      "initialNativeSpells": [
+        "crimson_plague"
+      ],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [
+        "crimson_plague"
+      ],
+      "keptNativeDiseases": [
+        "crimson_plague"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_rerlas",
+      "name": "Крыса",
+      "family": "rerlasRat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "9a26b4294134b1f1eaa82770b12961651f806af48c7e723a7c1bc02c19181ede",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_telvanni_unique",
+      "name": "Канализационная крыса Телванни",
+      "family": "telvanniRat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "c08c181a3d31cc0689cc6c8a06d632a305cad0d2dd3ba0438bd2587f0524e6b8",
+      "scriptPreserved": "eb_pestScript",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "rat_telvanni_unique_2",
+      "name": "Канализационная крыса Телванни",
+      "family": "telvanniRat",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "cc73cc632243098f312a2b8cc6cd7a6c1589577afa99144da6d9c7ba2125b4ad",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "scrib",
+      "name": "Скриб",
+      "family": "scrib",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "fc2728072f7ed2ec32fc72af4061a6133a30e93b0339fbe59fe8c05b9c2088db",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "scrib_paralysis"
+      ],
+      "removedNativeSpells": [
+        "scrib_paralysis"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 2,
+        "effectId": "requiem_poison_paralysis",
+        "magnitude": 1,
+        "nameKey": "AnimalScribParalysisName",
+        "poisonWitness": true,
+        "spellId": "req_animal_poison_scrib",
+        "procId": "scribParalysis"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "scribParalysis",
+          "spellId": "req_animal_poison_scrib"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "scrib blighted",
+      "name": "Моровой скриб",
+      "family": "scrib",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "f1a30007ae6d748ebba8921f82b15be6601e2dce94a32691b71ad7ba2c2cfbb9",
+      "scriptPreserved": "diseaseAshChancre",
+      "initialNativeSpells": [
+        "ash-chancre",
+        "scrib_paralysis"
+      ],
+      "removedNativeSpells": [
+        "scrib_paralysis"
+      ],
+      "keptNativeSpells": [
+        "ash-chancre"
+      ],
+      "keptNativeDiseases": [
+        "ash-chancre"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 2,
+        "effectId": "requiem_poison_paralysis",
+        "magnitude": 1,
+        "nameKey": "AnimalScribParalysisName",
+        "poisonWitness": true,
+        "spellId": "req_animal_poison_scrib",
+        "procId": "scribParalysis"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "scribParalysis",
+          "spellId": "req_animal_poison_scrib"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "scrib diseased",
+      "name": "Зараженный скриб",
+      "family": "scrib",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "d5393fa8be2a97f68c5e0de15775857905cd90dcecef452d23df3060ce21fd29",
+      "scriptPreserved": "diseaseDroops",
+      "initialNativeSpells": [
+        "droops",
+        "scrib_paralysis"
+      ],
+      "removedNativeSpells": [
+        "scrib_paralysis"
+      ],
+      "keptNativeSpells": [
+        "droops"
+      ],
+      "keptNativeDiseases": [
+        "droops"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 2,
+        "effectId": "requiem_poison_paralysis",
+        "magnitude": 1,
+        "nameKey": "AnimalScribParalysisName",
+        "poisonWitness": true,
+        "spellId": "req_animal_poison_scrib",
+        "procId": "scribParalysis"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "scribParalysis",
+          "spellId": "req_animal_poison_scrib"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "scrib_rerlas",
+      "name": "Скриб",
+      "family": "rerlasScrib",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "6f68b7c1187b8ed0d39b766635457cb4fc8ec5900117206b87294ccef0c25cbb",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "scrib_paralysis"
+      ],
+      "removedNativeSpells": [
+        "scrib_paralysis"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 2,
+        "effectId": "requiem_poison_paralysis",
+        "magnitude": 1,
+        "nameKey": "AnimalScribParalysisName",
+        "poisonWitness": true,
+        "spellId": "req_animal_poison_scrib",
+        "procId": "scribParalysis"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "scribParalysis",
+          "spellId": "req_animal_poison_scrib"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "scrib_vaba-amus",
+      "name": "Ваба-амус",
+      "family": "scrib",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "f345e93484d18cfc4b719751cdaa0d3982cd56a2c74b2338b8d8a52ff217fdc1",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistpoison_50"
+      ],
+      "addedPassives": {
+        "resistPoison": 50
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistPoison": 50
+      },
+      "expectedApprovedInnateEffects": {
+        "resistPoison": 50
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": {
+        "durationSeconds": 2,
+        "effectId": "requiem_poison_paralysis",
+        "magnitude": 1,
+        "nameKey": "AnimalScribParalysisName",
+        "poisonWitness": true,
+        "spellId": "req_animal_poison_scrib",
+        "procId": "scribParalysis"
+      },
+      "attack": {
+        "onHit": {
+          "procId": "scribParalysis",
+          "spellId": "req_animal_poison_scrib"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "shalk",
+      "name": "Шалк",
+      "family": "shalk",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "b3b64d3a67698041470ded1136febed43cab8dab5189d8298391d72124e1f693",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "immune to fire",
+        "weakness frost_60",
+        "shalk_firebite"
+      ],
+      "removedNativeSpells": [
+        "immune to fire",
+        "weakness frost_60",
+        "shalk_firebite"
+      ],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfire_75",
+        "req_trait_resistpoison_50",
+        "req_trait_weaknessfrost_25"
+      ],
+      "addedPassives": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 75,
+        "frost": -25,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "elementalDamage": {
+          "fire": 20,
+          "spellId": "req_animal_fire_shalk"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "shalk_blighted",
+      "name": "Моровой шалк",
+      "family": "shalk",
+      "variant": "blighted",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "5fac5cfea6a92253f4ada8e955a41718a3b02526e93daee3d2b5bb25c1d25f19",
+      "scriptPreserved": "diseaseAshWoe",
+      "initialNativeSpells": [
+        "ash woe blight",
+        "immune to fire",
+        "weakness frost_60",
+        "shalk_firebite"
+      ],
+      "removedNativeSpells": [
+        "immune to fire",
+        "weakness frost_60",
+        "shalk_firebite"
+      ],
+      "keptNativeSpells": [
+        "ash woe blight"
+      ],
+      "keptNativeDiseases": [
+        "ash woe blight"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfire_75",
+        "req_trait_resistpoison_50",
+        "req_trait_weaknessfrost_25"
+      ],
+      "addedPassives": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 75,
+        "frost": -25,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "elementalDamage": {
+          "fire": 20,
+          "spellId": "req_animal_fire_shalk"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "shalk_diseased",
+      "name": "Зараженный шалк",
+      "family": "shalk",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "dfeee1f0527084a5c9f75c1dde1420e8cb9000b9e2a3c122b8f49f429be970c4",
+      "scriptPreserved": "diseaseCollywobbles",
+      "initialNativeSpells": [
+        "weakness frost_60",
+        "immune to fire",
+        "collywobbles",
+        "shalk_firebite"
+      ],
+      "removedNativeSpells": [
+        "weakness frost_60",
+        "immune to fire",
+        "shalk_firebite"
+      ],
+      "keptNativeSpells": [
+        "collywobbles"
+      ],
+      "keptNativeDiseases": [
+        "collywobbles"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfire_75",
+        "req_trait_resistpoison_50",
+        "req_trait_weaknessfrost_25"
+      ],
+      "addedPassives": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 75,
+        "frost": -25,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "elementalDamage": {
+          "fire": 20,
+          "spellId": "req_animal_fire_shalk"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "shalk_diseased_hram",
+      "name": "Зараженный шалк",
+      "family": "weakShalk",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "c506f5a8dccdb4f970d182c007b2554226ec6680ca7bcd9061bd372b0d906368",
+      "scriptPreserved": "",
+      "initialNativeSpells": [
+        "collywobbles",
+        "shalk_firebite",
+        "immune to fire",
+        "weakness frost_60"
+      ],
+      "removedNativeSpells": [
+        "shalk_firebite",
+        "immune to fire",
+        "weakness frost_60"
+      ],
+      "keptNativeSpells": [
+        "collywobbles"
+      ],
+      "keptNativeDiseases": [
+        "collywobbles"
+      ],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": [
+        "req_trait_resistfire_75",
+        "req_trait_resistpoison_50",
+        "req_trait_weaknessfrost_25"
+      ],
+      "addedPassives": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "finalInnateEffectsBeforeCommonCaps": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "expectedApprovedInnateEffects": {
+        "resistFire": 75,
+        "resistPoison": 50,
+        "weaknessFrost": 25
+      },
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 75,
+        "frost": -25,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {
+        "elementalDamage": {
+          "fire": 20,
+          "spellId": "req_animal_fire_shalk"
+        }
+      },
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "slaughterfish",
+      "name": "Рыба-убийца",
+      "family": "slaughterfish",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "d2df3396f60eb5155f10b04fe99b6ce295bd673da85ec2e0ddbfb23984337361",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "slaughterfish_hr_sfavd",
+      "name": "Старик - Синий плавник",
+      "family": "oldBluefin",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "2243b61b910810246d92a3536326b7960fb2a118adf546bd9a512266dbe56ca3",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    },
+    {
+      "recordId": "slaughterfish_small",
+      "name": "Малая рыба-убийца",
+      "family": "slaughterfishSmall",
+      "variant": "",
+      "winningCREASource": "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon",
+      "winningCREASha256": "ec8e51fb583d013ea71012dace16d2b7f30704cf997ba7efa32e9d96d60d5a85",
+      "scriptPreserved": "",
+      "initialNativeSpells": [],
+      "removedNativeSpells": [],
+      "keptNativeSpells": [],
+      "keptNativeDiseases": [],
+      "remainingNativeMagicAttacks": [],
+      "remainingNativeAbilities": [],
+      "addedPassiveAbilities": {},
+      "addedPassives": {},
+      "finalInnateEffectsBeforeCommonCaps": {},
+      "expectedApprovedInnateEffects": {},
+      "ordinaryElementalDefenseAfterMRBridgeAnd90Cap": {
+        "fire": 0,
+        "frost": 0,
+        "shock": 0
+      },
+      "onHit": null,
+      "attack": {},
+      "nativeSpellAuditPassed": true
+    }
+  ],
+  "validation": {
+    "status": "Scoped models/static/source checks TESTED; native gameplay UNTESTED",
+    "luaModels": [
+      "tools/test_actor_traits.lua",
+      "tools/test_animal_combat.lua",
+      "tools/test_animal_poison.lua",
+      "tools/test_alchemy_poison.lua",
+      "tools/test_poison_property_loading.lua",
+      "tools/test_weapon_poison.lua",
+      "tools/test_restoration_cure.lua",
+      "tools/test_animal_balance_profiles.lua",
+      "tools/test_animal_armor.lua",
+      "tools/test_daedra_armor.lua",
+      "tools/test_creature_behavior.lua",
+      "tools/test_creature_resistance_cap.lua",
+      "tools/test_daedra_normal_weapons.lua",
+      "tools/test_spirit_bear_tags.lua",
+      "tools/test_nix_hound_starter.lua",
+      "tools/test_selected_item_content.lua",
+      "tools/test_predator_tactics.lua",
+      "tools/test_predator_evasion.lua",
+      "tools/test_physical_slow.lua",
+      "tools/test_visual_confirmation.lua",
+      "tools/test_impact_weapon_classification.lua",
+      "tools/test_impact_reaction_state.lua",
+      "tools/test_volendrung_impact.lua",
+      "tools/test_volendrung_combat.lua",
+      "tools/test_charge_mass.lua",
+      "tools/test_native_knockout.lua",
+      "tools/test_physical_avoidance_blind.lua",
+      "tools/test_physical_avoidance_blur.lua",
+      "tools/test_elemental_hit_delivery.lua",
+      "tools/test_predator_attacks.lua"
+    ],
+    "uniqueLuaModelCount": 30,
+    "changedLuaSyntaxCount": 20,
+    "pythonNativeBuilderFixtures": 19,
+    "registeredPaths": 202,
+    "nativePhysicalStatBuilderCheck": "PASS; three existing addons byte-identical",
+    "reqtificator": {
+      "changedFiles": [
+        "generated/Reqtificator/report.json"
+      ],
+      "changedReportKeys": [
+        "policySourceHashes"
+      ],
+      "patchAndRuntimeByteIdentical": true,
+      "inventoryAndEquipmentBalanceUnchanged": true
+    },
+    "nativeAnimationsEvidence": "docs/data/animal_balance/20261027_attack_animations.json",
+    "sourceReferences": {
+      "poisonCure": "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwmechanics/spelleffects.cpp#L415-L420",
+      "zeroPoisonDuration": "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwmechanics/spelleffects.cpp#L1325-L1330",
+      "currentActiveSpellIdSave": "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwmechanics/activespells.cpp#L648-L665"
+    }
+  }
+}

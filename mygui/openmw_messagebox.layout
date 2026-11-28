@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout">
+    <!-- Native timed tutorial notices retain VBox autosizing/stacking. A flat
+         black skin supplies the shell without a second child in the VBox flow. -->
+    <Widget type="VBox" skin="FullBlackBG" layer="Notification" position="0 0 0 0" name="_Main">
+        <Property key="Alpha" value="0.60"/>
+        <Property key="Padding" value="14"/>
+        <Property key="AutoResize" value="true"/>
+        <Widget type="AutoSizedEditBox" skin="MW_TextEditClient" position="0 0 400 0" name="message" align="Left Top">
+            <!-- Keep text opaque independently of the translucent shell. -->
+            <Property key="InheritsAlpha" value="false"/>
+            <Property key="FontName" value="Default"/>
+            <Property key="TextAlign" value="Center"/>
+            <Property key="Static" value="true"/>
+            <Property key="WordWrap" value="true"/>
+            <Property key="MultiLine" value="true"/>
+            <Property key="VisibleVScroll" value="true"/>
+        </Widget>
+    </Widget>
+</MyGUI>

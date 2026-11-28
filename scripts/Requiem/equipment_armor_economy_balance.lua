@@ -207,6 +207,33 @@ while changed and passes < 5 do
     end
 end
 
+-- 2026-10-26: reviewed enchantment/rarity prices are exact item overrides.
+-- Apply after physical-base inheritance so an enchanted variant neither loses
+-- its premium nor passes that premium to other same-model variants. Ordinary
+-- family prices, all weights, Armor Rating and Smithing policy stay independent.
+for recordId, value in pairs(cfg.armorValues or {}) do
+    -- equipment_stats already resolves museum `_x` identities to their main
+    -- source. Materialize that same entry only when the alias has an exact
+    -- price, so its value can be authored independently without mutating main.
+    if type(recordId) == 'string' and recordId:sub(-2) == '_x' and not items[recordId] then
+        local base = items[recordId:sub(1, -3)]
+        if base and recordSlot(recordId) == base.armorEconomySlot then
+            items[recordId] = shallowCopy(base)
+            counts.records = counts.records + 1
+            if base.requiemValue ~= nil then counts.value = counts.value + 1 end
+            if base.weight ~= nil then counts.weight = counts.weight + 1 end
+            if base.armorEconomySlot == 'shield' then counts.shields = counts.shields + 1 end
+        end
+    end
+    assert(type(recordId) == 'string' and recordId == lower(recordId)
+        and items[recordId], 'Unmanaged exact armor value: ' .. tostring(recordId))
+    assert(type(value) == 'number' and value == math.floor(value)
+        and value >= 0 and value <= 2147483647,
+        'Exact armor value must be an integer in 0..2147483647: ' .. recordId)
+    items[recordId].requiemValue = value
+    items[recordId].armorEconomyPriceSource = 'exact-item'
+end
+
 return {
     version = 'v0.96z81dm',
     items = items,

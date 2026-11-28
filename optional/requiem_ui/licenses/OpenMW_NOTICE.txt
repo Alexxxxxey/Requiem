@@ -1,0 +1,29 @@
+Requiem native UI — OpenMW resource attribution
+
+The native MyGUI XML layouts/skins in this optional data root are modified
+versions of OpenMW 0.51.0 resources, revision
+f4bec41444214a7903bebd178389ca22ca13f646.
+OpenMW contributors; licensed under the GNU General Public License, version 3.
+The full upstream license is included as OpenMW_GPL-3.0.txt.
+
+Upstream source at the exact revision:
+https://github.com/OpenMW/openmw/tree/f4bec41444214a7903bebd178389ca22ca13f646/files/mygui
+https://github.com/OpenMW/openmw/blob/f4bec41444214a7903bebd178389ca22ca13f646/LICENSE
+
+Requiem modifications (2026-10-31): flat translucent surfaces, borderless
+chrome, text palette, selected-row feedback, functional thin scrollbars,
+and the existing Requiem dialogue disposition/Persuasion presentation.
+Native widget identities, controller contracts and localized captions remain.
+The inventory and container layouts were modified on 2026-11-01 for paired
+inventories, with localized labels and a resizable action row.
+
+Corresponding editable source and deterministic generator are in the Requiem
+repository at tools/native_theme_source/openmw_0_51,
+tools/build_requiem_native_theme.py, scripts/Requiem/balance_config.lua
+and mygui/openmw_dialogue_window.layout. Source snapshots include SHA-256
+provenance and can be rebuilt without an OpenMW installation or network.
+
+All generated DDS textures are newly drawn geometric Requiem primitives.
+Original game/mod texture pixels are not copied. The dimensions-only manifest
+records stock DDS sizes to retain native and Lua widget contracts.
+Interface Reimagined code, textures and layouts are not included or required.

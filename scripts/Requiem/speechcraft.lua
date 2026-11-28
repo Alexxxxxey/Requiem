@@ -12,6 +12,7 @@ local I = require('openmw.interfaces')
 local balance = require('scripts.Requiem.balance_config')
 local massData = require('scripts.Requiem.speechcraft_mass_data')
 local pureBonuses = require('scripts.Requiem.pure_bonuses')
+local socialActors = require('scripts.Requiem.social_actor_rules')
 
 local Actor = types.Actor
 local NPC = types.NPC
@@ -27,7 +28,6 @@ end
 local resolved = {}
 local pendingBribe = {}
 local dispositionSnapshots = {}
-local vanillaPersuasionWarningShown = false
 local vanillaPersuasionRollbacks = {}
 local postDialogueRollbackFrames = 0
 local clearRollbacksWhenDone = false
@@ -113,16 +113,24 @@ local function speechcraftPerks()
     return out
 end
 
-local function effectiveDialogueSpeech()
+local function effectiveDialogueSpeech(actor)
     local base = clamp(playerSkill('speechcraft'), 0.0, 100.0)
     local perks = speechcraftPerks()
     local silverCfg = ((((balance.perks or {}).speechcraft or {}).silverTongue) or {})
-    local unlockSkill = silverCfg.unlockDialogueSkillScaling ~= false and perks.silverTongue == true
+    local unlockSkill = (silverCfg.unlockDialogueSkillScaling ~= false and perks.silverTongue == true)
+        or pureBonuses.effectMagnitude(self, 'dialogueSkillUnlock') > 0
     local skillContribution = unlockSkill and base or 0.0
     local silver = perks.silverTongue and math.max(0.0, number(silverCfg.dialogueCheckBonus, 15.0)) or 0.0
+    local oppositeSex = actor ~= nil and socialActors.oppositeSex(NPC, self, actor)
+    if perks.silverTongue and oppositeSex then
+        silver = silver + math.max(0.0, number(silverCfg.oppositeSexDialogueExtraBonus, 0.0))
+    end
     local magic = math.max(0.0, number(pureBonuses.effectMagnitude(self, 'speechChecks'), 0.0))
+    if oppositeSex then
+        magic = magic + math.max(0.0, number(pureBonuses.effectMagnitude(self, 'oppositeSexSpeech'), 0.0))
+    end
     local cap = math.max(100.0, number(cfg.socialCheckMaxEffectiveSpeech, 150.0))
-    return clamp(skillContribution + silver + magic, 0.0, cap), base, skillContribution, silver, magic, perks
+    return clamp(skillContribution + silver + magic, 0.0, cap), base, skillContribution, silver, magic, perks, oppositeSex
 end
 
 local function playerCombatThreat()
@@ -154,7 +162,7 @@ end
 local function compute(barrier, actor)
     local disposition = number(NPC.getDisposition(actor, self), 0.0)
     local gap = math.max(0.0, number(barrier.requiredDisposition, 0.0) - disposition)
-    local checkSpeech, playerSpeech, dialogueSkillContribution, silverTongueBonus, magicSpeechBonus, speechPerks = effectiveDialogueSpeech()
+    local checkSpeech, playerSpeech, dialogueSkillContribution, silverTongueBonus, magicSpeechBonus, speechPerks, oppositeSex = effectiveDialogueSpeech(actor)
     local npcSpeech = skill(actor, 'speechcraft')
 
     local pcfg = cfg.persuade or {}
@@ -210,6 +218,7 @@ local function compute(barrier, actor)
         silverTongueBonus = silverTongueBonus,
         magicSpeechBonus = magicSpeechBonus,
         silverTongue = speechPerks.silverTongue == true,
+        oppositeSex = oppositeSex,
         npcSpeech = npcSpeech,
         persuade = persuade,
         persuadeRequired = persuadeRequired,
@@ -274,10 +283,6 @@ local function neutralizeVanillaPersuasion(actor, recordId, infoId)
         '%s VANILLA PERSUASION BLOCK | actor=%s restoreBaseD=%s record=%s info=%s | gameplay=NEUTRALIZED | ui=ENGINE_HARDCODED',
         TAG, tostring(actor.recordId), tostring(restore), tostring(recordId), tostring(infoId)
     )) end
-    if not vanillaPersuasionWarningShown then
-        vanillaPersuasionWarningShown = true
-        pcall(ui.showMessage, 'Requiem: стандартное меню убеждения отключено как механика; используйте проверки прямо в диалогах.')
-    end
 end
 
 
@@ -366,8 +371,8 @@ local function gateResponse(barrier, actor)
 
     if cfg.debugLogging == true then
         if requiemDebugEnabled() then print(string.format(
-            '%s GATE | %s | topic=%s source=%s category=%s actor=%s | D %.1f/%d gap %.1f | Speech base=%.1f active=%.1f silver=+%.1f magic=+%.1f effective=%.1f | Persuade %.1f >= %.1f => %s | Intimidate %.1f >= %.1f => %s | Bribe %d gold (have %d) => %s | NPC speech %.1f threat %.1f Fight %.1f Flee %.1f',
-            TAG, barrier.key, tostring(barrier.topic), tostring(barrier.sourceInfoId), tostring(barrier.category), tostring(actor.recordId),
+            '%s GATE | %s | topic=%s source=%s category=%s actor=%s oppositeSex=%s | D %.1f/%d gap %.1f | Speech base=%.1f active=%.1f silver=+%.1f magic=+%.1f effective=%.1f | Persuade %.1f >= %.1f => %s | Intimidate %.1f >= %.1f => %s | Bribe %d gold (have %d) => %s | NPC speech %.1f threat %.1f Fight %.1f Flee %.1f',
+            TAG, barrier.key, tostring(barrier.topic), tostring(barrier.sourceInfoId), tostring(barrier.category), tostring(actor.recordId), tostring(r.oppositeSex),
             r.disposition, barrier.requiredDisposition, r.gap,
             r.playerSpeech, r.dialogueSkillContribution, r.silverTongueBonus, r.magicSpeechBonus, r.checkSpeech,
             r.checkSpeech, r.persuadeRequired, tostring(r.persuade),
@@ -508,7 +513,6 @@ local function onLoad(data)
     resolved = (type(data) == 'table' and type(data.resolved) == 'table') and data.resolved or {}
     pendingBribe = {}
     dispositionSnapshots = {}
-    vanillaPersuasionWarningShown = false
     vanillaPersuasionRollbacks = {}
     postDialogueRollbackFrames = 0
     clearRollbacksWhenDone = false

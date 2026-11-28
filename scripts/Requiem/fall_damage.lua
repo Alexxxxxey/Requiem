@@ -15,6 +15,7 @@ local types = require('openmw.types')
 local balance = require('scripts.Requiem.balance_config')
 local pure = require('scripts.Requiem.pure_bonuses')
 local I = require('openmw.interfaces')
+local mobility = require('scripts.Requiem.mobility_load')
 
 local Actor = types.Actor
 local Player = types.Player
@@ -23,6 +24,7 @@ local cfg = balance.fallDamage or {}
 local airborne = false
 local peakZ = nil
 local lastZ = nil
+local slowSampleZ, slowSampleTime = nil, 0
 
 local function number(value, fallback)
     value = tonumber(value)
@@ -32,6 +34,7 @@ end
 
 local function resetTracking(z)
     airborne = false
+    slowSampleZ, slowSampleTime = nil, 0
     peakZ = nil
     lastZ = z
 end
@@ -56,8 +59,13 @@ end
 local function jumpSafeDistance()
     local magic = core.magic
     local effectType = magic and magic.EFFECT_TYPE
-    local magnitude = effectMagnitude(effectType and effectType.Jump)
-    return magnitude * math.max(0.0, number(cfg.jumpEffectSafeDistancePerMagnitude, 1.0))
+    local effect=Actor.activeEffects(self):getEffect(effectType and effectType.Jump)
+    local magnitude=effect and effect.magnitude or 0
+    -- A pending Requiem Jump charge never grants landing protection.
+    if I.RequiemJumpCharge then
+        magnitude = math.max(0, magnitude-I.RequiemJumpCharge.getOwnedMagnitude())
+    end
+    return math.max(0,magnitude) * math.max(0.0, number(cfg.jumpEffectSafeDistancePerMagnitude, 1.0))
 end
 
 local function applyLandingDamage(fallDistance)
@@ -78,7 +86,7 @@ local function applyLandingDamage(fallDistance)
     end
     local racialReduction = math.max(0.0, math.min(100.0, tonumber((pure.get(self) or {}).fallDamageReductionPercent) or 0.0))
     local racialMultiplier = 1.0 - racialReduction / 100.0
-    damage = damage * perkMultiplier * racialMultiplier
+    damage = damage * perkMultiplier * racialMultiplier * mobility.get(self).fallMultiplier
     if damage <= 0.0 then return end
 
     local health = Actor.stats.dynamic.health(self)
@@ -101,7 +109,7 @@ local function actorRelevant()
     return not ok or relevant == true
 end
 
-local function onUpdate(_dt)
+local function onUpdate(dt)
     local z = number(self.position and self.position.z, 0.0)
 
     if not actorRelevant() or Actor.isDead(self) then
@@ -111,6 +119,7 @@ local function onUpdate(_dt)
 
     if core.isWorldPaused() then
         lastZ = z
+        slowSampleZ, slowSampleTime = nil, 0
         return
     end
 
@@ -136,6 +145,25 @@ local function onUpdate(_dt)
         elseif peakZ == nil or z > peakZ then
             peakZ = z
         end
+        -- Keep the existing height -> damage formula. Only after an observed
+        -- airborne descent under Slowfall, cap stored height by kinetic energy's
+        -- equivalent drop v^2/(2g). A late activation is not immunity. Do not use
+        -- the shortened ground-contact frame as a false low-speed sample.
+        local effectType = core.magic and core.magic.EFFECT_TYPE
+        if effectMagnitude(effectType and effectType.SlowFall) > 0 then
+            if slowSampleZ == nil then slowSampleZ=z; slowSampleTime=0
+            else
+                slowSampleTime=slowSampleTime+math.max(0,dt)
+                if slowSampleTime >= cfg.slowfallSampleSeconds then
+                    local descent=slowSampleZ-z
+                    if descent > 0 then
+                        local speed=descent/slowSampleTime
+                        peakZ=math.min(peakZ,z+speed*speed/(2*cfg.gravityUnits))
+                    end
+                    slowSampleZ=z;slowSampleTime=0
+                end
+            end
+        else slowSampleZ=nil;slowSampleTime=0 end
         return
     end
 

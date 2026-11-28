@@ -1,0 +1,1135 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "title": "Cliff Racer pursuit and melee-contact investigation",
+  "status": "OBSERVED NATIVE LOG EVIDENCE; subsequent pursuit and physical-contact fixes remain untested by this capture",
+  "scope": {
+    "evidenceVersion": "Before the pursuit improvements and removal of the visual-bounds admission gate implemented after this capture",
+    "nativeEvidence": [
+      "Two player-requested melee diagnostic marks were emitted in a real OpenMW game session.",
+      "The marks retained three Hit-time swing snapshots and five candidate snapshots.",
+      "The default F8 manual-marker route is the implementation under user test; the physical key code itself is not included in these log rows.",
+      "The capture proves basic manual-marker report generation in game, not every rebind, pause, save/load or asynchronous-result case."
+    ],
+    "notValidated": [
+      "The subsequent physical-contact fix.",
+      "The subsequent Cliff Racer pursuit or attack changes.",
+      "Visual weapon-to-model contact or true closest distance between collision bodies.",
+      "A controlled improvement in player hit rate."
+    ],
+    "runtimeCommit": "Not recorded in the captured diagnostic rows; current working-tree code must not be assumed to be the captured runtime version."
+  },
+  "source": {
+    "originalLog": "/Users/aleksey/Library/Preferences/openmw/openmw.log",
+    "capturedLog": "/tmp/requiem-melee-mark-current.log",
+    "sha256": "b03b19519c2b5fc33aab983e623f226566a7072a4d88451bd92de652fa17579d",
+    "bytes": 2985840,
+    "lines": 7945,
+    "lastLogLine": "[02:57:37.305 I] Quitting peacefully.",
+    "extraction": "Only Requiem:MeleeMark JSON rows and aggregate relevant combat/evasion counts are persisted; unrelated log content is excluded."
+  },
+  "counts": {
+    "markerRows": {
+      "MARK": 2,
+      "SWING": 3,
+      "CANDIDATE": 5,
+      "RESULT": 0
+    },
+    "playerMelee": {
+      "hits": 9,
+      "misses": 52,
+      "missReasons": {
+        "bounds-range": 32,
+        "reach": 13,
+        "front-arc": 7
+      }
+    },
+    "cliffRacer": {
+      "actor": "@0x5af",
+      "recordId": "cliff racer",
+      "attackHits": 13,
+      "attackMisses": 10,
+      "missFirstCollider": {
+        "none": 9,
+        "world": 1
+      },
+      "evadeStarts": 22,
+      "evadeEnds": 21,
+      "attackReachLogged": 120
+    },
+    "comparisonCaveat": "These are uncontrolled session totals: 9 player contacts / 52 player misses versus 13 racer hits / 10 racer misses. Different attack opportunities and player actions prevent using these counts as a before/after balance test."
+  },
+  "audit": {
+    "weaponRecordId": "ebony spear_hrce_unique",
+    "weaponReachWorldUnits": 115.2,
+    "allMarkedSwingsWereGeometricMisses": true,
+    "resultRowsExplanation": "No marked swing reached the victim Combat pipeline; zero RESULT rows are expected for these three geometric misses.",
+    "cases": [
+      {
+        "mark": 1,
+        "serial": 4,
+        "hitLogTimestamp": "02:53:34.221",
+        "markLogTimestamp": "02:53:35.246",
+        "snapshotAgeAtMarkSeconds": 1.025011,
+        "outcome": "MISS",
+        "rejection": "reach",
+        "limit": 115.2,
+        "sampledSurfaceGap": 123.686168,
+        "sampledExcess": 8.486168,
+        "samples": [
+          {
+            "index": 1,
+            "failure": "target-surface",
+            "firstRayHit": false
+          },
+          {
+            "index": 2,
+            "exactOpposedActorHits": true,
+            "gap": 123.686168,
+            "surfaceVerticalSeparation": 112.359375
+          }
+        ],
+        "firstObservedToHitSeconds": 0.190745,
+        "playerPositionChangeSinceFirstObserved": {
+          "x": -18.113769,
+          "y": -25.011719,
+          "z": 10.21399
+        },
+        "targetPositionChangeSinceFirstObserved": {
+          "x": 0.194824,
+          "y": -0.203125,
+          "z": 0.17688
+        },
+        "rootFrontAngleDegrees": 19.812719,
+        "conclusion": "The measured sample pair exceeds the configured limit. This is not proof that every physically possible sample or the visible spear tip was outside reach."
+      },
+      {
+        "mark": 2,
+        "serial": 24,
+        "hitLogTimestamp": "02:55:09.924",
+        "markLogTimestamp": "02:55:12.581",
+        "snapshotAgeAtMarkSeconds": 2.65713,
+        "outcome": "MISS",
+        "rejection": "bounds-range",
+        "limit": 115.2,
+        "visualBroadGap": 201.705322,
+        "sameHitDiagnosticSurfaceGaps": [
+          86.77408,
+          81.962956
+        ],
+        "exactOpposedActorHitsInBothSamples": true,
+        "firstDiagnosticSampleStartsAtRecordedEye": true,
+        "firstDiagnosticForwardRayHitsTargetFirst": true,
+        "rootFrontAngleDegrees": 2.735885,
+        "existingFrontArcFormulaAdmitsPose": true,
+        "existingPitchFormulaAdmitsPose": true,
+        "playerPositionChangeSinceFirstObserved": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "targetPositionChangeSinceFirstObserved": {
+          "x": 7.444336,
+          "y": -1.9375,
+          "z": 1.31189
+        },
+        "renderBoundsBottom": 1449.655518,
+        "targetPhysicalSurfaceZ": 1340.961548,
+        "renderBottomAbovePhysicalSurface": 108.69397,
+        "visualBroadRejectContradictsInRangePhysicalWitness": true,
+        "conclusion": "Confirmed false exclusion by the visual-bounds admission gate. The same Hit-time diagnostic rays already find exact player/target physical surfaces inside the configured reach. The first starts at the recorded eye and hits the exact target first. The render envelope does not contain the relevant physical surface."
+      },
+      {
+        "mark": 2,
+        "serial": 25,
+        "hitLogTimestamp": "02:55:10.977",
+        "markLogTimestamp": "02:55:12.581",
+        "snapshotAgeAtMarkSeconds": 1.603985,
+        "outcome": "MISS",
+        "rejection": "reach",
+        "limit": 115.2,
+        "sampledSurfaceGap": 115.22254,
+        "sampledExcess": 0.02254,
+        "samples": [
+          {
+            "index": 1,
+            "failure": "target-surface",
+            "firstRayHit": false
+          },
+          {
+            "index": 2,
+            "exactOpposedActorHits": true,
+            "gap": 115.22254,
+            "surfaceVerticalSeparation": 106.15625
+          }
+        ],
+        "firstObservedToHitSeconds": 0.184721,
+        "playerPositionChangeSinceFirstObserved": {
+          "x": -6.231934,
+          "y": 0.867188,
+          "z": 0.562012
+        },
+        "targetPositionChangeSinceFirstObserved": {
+          "x": 0.705078,
+          "y": -0.148437,
+          "z": 0.037964
+        },
+        "rootFrontAngleDegrees": 4.769431,
+        "nearbyEvadeStartLogTimestamp": "02:55:10.715",
+        "conclusion": "The measured sample pair is only 0.02254 world units outside the strict limit. The log does not prove true closest-body distance or visual weapon contact; evasion timing alone does not prove it caused this rejection."
+      }
+    ],
+    "limits": [
+      "A measured opposing-ray gap is the distance between that ray pair's surfaces, not an exhaustive minimum distance between bodies.",
+      "Raw diagnostic visual bounds and physical surfaces may disagree for animated flying creatures.",
+      "The report cannot establish where the visible weapon tip was without animation/visual evidence.",
+      "The 32 bounds-range misses in aggregate are not all proven false; only marked serial 24 includes the confirming physical witnesses in this capture."
+    ]
+  },
+  "rawMarkerRows": [
+    {
+      "logLine": 2056,
+      "logTimestamp": "02:53:35.246",
+      "type": "MARK",
+      "payload": {
+        "context": {
+          "simulationTime": 44.543426,
+          "source": {
+            "cell": "exterior(0, -7, \"sys::default\")",
+            "object": "openmw.self[object@0x1 (NPC, \"player\")]",
+            "pitch": -0.9375,
+            "position": {
+              "x": 4581.862305,
+              "y": -54266.175781,
+              "z": 1460.659546
+            },
+            "recordId": "player",
+            "yaw": -2.394496
+          }
+        },
+        "count": 1.0,
+        "latestSerial": 4.0,
+        "mark": 1.0,
+        "time": 1742931.043688
+      }
+    },
+    {
+      "logLine": 2057,
+      "logTimestamp": "02:53:35.246",
+      "type": "SWING",
+      "payload": {
+        "afterMark": false,
+        "age": 1.025011,
+        "attack": "Thrust",
+        "charge": 0.5,
+        "chargeActive": false,
+        "eye": {
+          "x": 4526.662598,
+          "y": -54246.175781,
+          "z": 1565.803223
+        },
+        "firstObserved": {
+          "attack": "Thrust",
+          "candidates": [
+            {
+              "cell": "exterior(0, -7, \"sys::default\")",
+              "centerDistance": 159.44221,
+              "object": "object@0x5af (Creature, \"cliff racer\")",
+              "pitch": 0.566301,
+              "position": {
+                "x": 4526.190918,
+                "y": -54342.691406,
+                "z": 1537.273071
+              },
+              "recordId": "cliff racer",
+              "yaw": -0.778916
+            }
+          ],
+          "charge": 0.5,
+          "chargeActive": false,
+          "mode": "NORMAL",
+          "observedAt": 1742929.826599,
+          "serial": 4.0,
+          "simulationTime": 43.325092,
+          "source": {
+            "cell": "exterior(0, -7, \"sys::default\")",
+            "object": "openmw.self[object@0x1 (NPC, \"player\")]",
+            "pitch": -1.0,
+            "position": {
+              "x": 4544.776367,
+              "y": -54221.164062,
+              "z": 1435.747192
+            },
+            "recordId": "player",
+            "yaw": -2.371058
+          },
+          "weapon": "ebony spear_hrce_unique",
+          "weaponObject": "object@0x162 (Weapon, \"ebony spear_hrce_unique\")"
+        },
+        "mark": 1.0,
+        "mode": "NORMAL",
+        "nearestRejected": {
+          "gap": 123.686168,
+          "object": "object@0x5af (Creature, \"cliff racer\")",
+          "reach": 115.2,
+          "reason": "reach"
+        },
+        "observedAt": 1742930.017344,
+        "outcome": "MISS",
+        "reach": 115.2,
+        "route": "hit-key",
+        "serial": 4.0,
+        "simulationTime": 43.463645,
+        "source": {
+          "cell": "exterior(0, -7, \"sys::default\")",
+          "object": "openmw.self[object@0x1 (NPC, \"player\")]",
+          "pitch": -1.03125,
+          "position": {
+            "x": 4526.662598,
+            "y": -54246.175781,
+            "z": 1445.961182
+          },
+          "recordId": "player",
+          "yaw": -2.792933
+        },
+        "sourceBounds": {
+          "bottom": 1445.961182,
+          "maxX": 4646.504639,
+          "maxY": -54126.33374,
+          "middle": 1505.882202,
+          "minX": 4406.820557,
+          "minY": -54366.017822,
+          "top": 1565.803223
+        },
+        "time": 1742930.018676,
+        "weapon": "ebony spear_hrce_unique",
+        "weaponObject": "object@0x162 (Weapon, \"ebony spear_hrce_unique\")"
+      }
+    },
+    {
+      "logLine": 2058,
+      "logTimestamp": "02:53:35.246",
+      "type": "CANDIDATE",
+      "payload": {
+        "evidence": {
+          "accepted": false,
+          "bounds": {
+            "bottom": 1547.512939,
+            "maxX": 4757.165039,
+            "maxY": -54175.402344,
+            "middle": 1716.052124,
+            "minX": 4356.766602,
+            "minY": -54573.832031,
+            "top": 1884.591309
+          },
+          "broadGap": 0.0,
+          "cell": "exterior(0, -7, \"sys::default\")",
+          "centerDistance": 133.134474,
+          "gap": 123.686168,
+          "limit": 115.2,
+          "object": "object@0x5af (Creature, \"cliff racer\")",
+          "pitch": 0.566301,
+          "position": {
+            "x": 4526.385742,
+            "y": -54342.894531,
+            "z": 1537.449951
+          },
+          "reason": "reach",
+          "recordId": "cliff racer",
+          "samples": [
+            {
+              "casts": [
+                {
+                  "hit": false
+                }
+              ],
+              "failure": "target-surface",
+              "from": {
+                "x": 4526.662598,
+                "y": -54246.175781,
+                "z": 1565.803223
+              },
+              "to": {
+                "x": 4526.385742,
+                "y": -54342.894531,
+                "z": 1565.803223
+              }
+            },
+            {
+              "casts": [
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4526.430664,
+                    "y": -54327.164062,
+                    "z": 1681.866821
+                  },
+                  "object": "object@0x5af (Creature, \"cliff racer\")"
+                },
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4526.578613,
+                    "y": -54275.457031,
+                    "z": 1569.507446
+                  },
+                  "object": "object@0x1 (NPC, \"player\")"
+                }
+              ],
+              "from": {
+                "x": 4526.662598,
+                "y": -54246.175781,
+                "z": 1505.882202
+              },
+              "gap": 123.686168,
+              "to": {
+                "x": 4526.385742,
+                "y": -54342.894531,
+                "z": 1716.052124
+              }
+            }
+          ],
+          "yaw": -0.778916
+        },
+        "index": 1.0,
+        "mark": 1.0,
+        "serial": 4.0
+      }
+    },
+    {
+      "logLine": 4349,
+      "logTimestamp": "02:55:12.581",
+      "type": "MARK",
+      "payload": {
+        "context": {
+          "simulationTime": 136.125416,
+          "source": {
+            "cell": "exterior(0, -7, \"sys::default\")",
+            "object": "openmw.self[object@0x1 (NPC, \"player\")]",
+            "pitch": -1.039546,
+            "position": {
+              "x": 4258.255371,
+              "y": -51904.878906,
+              "z": 1133.121582
+            },
+            "recordId": "player",
+            "yaw": 1.740252
+          }
+        },
+        "count": 2.0,
+        "latestSerial": 25.0,
+        "mark": 2.0,
+        "time": 1743028.378658
+      }
+    },
+    {
+      "logLine": 4350,
+      "logTimestamp": "02:55:12.581",
+      "type": "SWING",
+      "payload": {
+        "afterMark": false,
+        "age": 2.65713,
+        "attack": "Thrust",
+        "charge": 0.5,
+        "chargeActive": false,
+        "eye": {
+          "x": 4308.59668,
+          "y": -51911.945312,
+          "z": 1247.950195
+        },
+        "firstObserved": {
+          "attack": "Thrust",
+          "candidates": [
+            {
+              "cell": "exterior(0, -7, \"sys::default\")",
+              "centerDistance": 105.686966,
+              "object": "object@0x5af (Creature, \"cliff racer\")",
+              "pitch": -0.067062,
+              "position": {
+                "x": 4388.774902,
+                "y": -51926.492188,
+                "z": 1195.897583
+              },
+              "recordId": "cliff racer",
+              "yaw": -1.527051
+            },
+            {
+              "cell": "exterior(0, -7, \"sys::default\")",
+              "centerDistance": 571.211969,
+              "object": "object@0x45 (Creature, \"scrib\")",
+              "pitch": 0.030127,
+              "position": {
+                "x": 4656.960938,
+                "y": -51482.261719,
+                "z": 986.126282
+              },
+              "recordId": "scrib",
+              "yaw": -1.404949
+            }
+          ],
+          "charge": 0.5,
+          "chargeActive": false,
+          "mode": "NORMAL",
+          "observedAt": 1743025.568478,
+          "serial": 24.0,
+          "simulationTime": 133.298944,
+          "source": {
+            "cell": "exterior(0, -7, \"sys::default\")",
+            "object": "openmw.self[object@0x1 (NPC, \"player\")]",
+            "pitch": -1.008296,
+            "position": {
+              "x": 4308.59668,
+              "y": -51911.945312,
+              "z": 1128.595459
+            },
+            "recordId": "player",
+            "yaw": 1.724627
+          },
+          "weapon": "ebony spear_hrce_unique",
+          "weaponObject": "object@0x162 (Weapon, \"ebony spear_hrce_unique\")"
+        },
+        "mark": 2.0,
+        "mode": "NORMAL",
+        "nearestRejected": {
+          "gap": 201.705322,
+          "object": "object@0x5af (Creature, \"cliff racer\")",
+          "reach": 115.2,
+          "reason": "bounds-range"
+        },
+        "observedAt": 1743025.72063,
+        "outcome": "MISS",
+        "reach": 115.2,
+        "route": "hit-key",
+        "serial": 24.0,
+        "simulationTime": 133.465238,
+        "source": {
+          "cell": "exterior(0, -7, \"sys::default\")",
+          "object": "openmw.self[object@0x1 (NPC, \"player\")]",
+          "pitch": -1.102046,
+          "position": {
+            "x": 4308.59668,
+            "y": -51911.945312,
+            "z": 1128.595459
+          },
+          "recordId": "player",
+          "yaw": 1.709002
+        },
+        "sourceBounds": {
+          "bottom": 1128.595459,
+          "maxX": 4427.951416,
+          "maxY": -51792.590576,
+          "middle": 1188.272827,
+          "minX": 4189.241943,
+          "minY": -52031.300049,
+          "top": 1247.950195
+        },
+        "time": 1743025.721528,
+        "weapon": "ebony spear_hrce_unique",
+        "weaponObject": "object@0x162 (Weapon, \"ebony spear_hrce_unique\")"
+      }
+    },
+    {
+      "logLine": 4351,
+      "logTimestamp": "02:55:12.582",
+      "type": "CANDIDATE",
+      "payload": {
+        "evidence": {
+          "accepted": false,
+          "bounds": {
+            "bottom": 1449.655518,
+            "maxX": 4760.419434,
+            "maxY": -51723.839844,
+            "middle": 1533.988281,
+            "minX": 4304.95459,
+            "minY": -52142.074219,
+            "top": 1618.321045
+          },
+          "broadGap": 201.705322,
+          "cell": "exterior(0, -7, \"sys::default\")",
+          "centerDistance": 112.504801,
+          "diagnosticOnlySamples": [
+            {
+              "casts": [
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4349.001465,
+                    "y": -51919.546875,
+                    "z": 1340.961548
+                  },
+                  "object": "object@0x5af (Creature, \"cliff racer\")"
+                },
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4314.524414,
+                    "y": -51913.058594,
+                    "z": 1261.595459
+                  },
+                  "object": "object@0x1 (NPC, \"player\")"
+                }
+              ],
+              "from": {
+                "x": 4308.59668,
+                "y": -51911.945312,
+                "z": 1247.950195
+              },
+              "gap": 86.77408,
+              "to": {
+                "x": 4396.219238,
+                "y": -51928.429688,
+                "z": 1449.655518
+              }
+            },
+            {
+              "casts": [
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4347.295898,
+                    "y": -51919.226562,
+                    "z": 1340.961548
+                  },
+                  "object": "object@0x5af (Creature, \"cliff racer\")"
+                },
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4327.180664,
+                    "y": -51915.441406,
+                    "z": 1261.595459
+                  },
+                  "object": "object@0x1 (NPC, \"player\")"
+                }
+              ],
+              "from": {
+                "x": 4308.59668,
+                "y": -51911.945312,
+                "z": 1188.272827
+              },
+              "gap": 81.962956,
+              "to": {
+                "x": 4396.219238,
+                "y": -51928.429688,
+                "z": 1533.988281
+              }
+            }
+          ],
+          "gap": 201.705322,
+          "limit": 115.2,
+          "object": "object@0x5af (Creature, \"cliff racer\")",
+          "pitch": 0.151017,
+          "position": {
+            "x": 4396.219238,
+            "y": -51928.429688,
+            "z": 1197.209473
+          },
+          "reason": "bounds-range",
+          "recordId": "cliff racer",
+          "yaw": -1.388016
+        },
+        "index": 1.0,
+        "mark": 2.0,
+        "serial": 24.0
+      }
+    },
+    {
+      "logLine": 4352,
+      "logTimestamp": "02:55:12.582",
+      "type": "CANDIDATE",
+      "payload": {
+        "evidence": {
+          "accepted": false,
+          "bounds": {
+            "bottom": 984.851624,
+            "maxX": 4689.689941,
+            "maxY": -51451.011719,
+            "middle": 1002.833252,
+            "minX": 4600.794434,
+            "minY": -51517.785156,
+            "top": 1020.81488
+          },
+          "broadGap": 342.06634,
+          "cell": "exterior(0, -7, \"sys::default\")",
+          "centerDistance": 564.489481,
+          "diagnosticOnlySamples": [
+            {
+              "casts": [
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4627.464844,
+                    "y": -51511.890625,
+                    "z": 1027.650879
+                  },
+                  "object": "object@0x45 (Creature, \"scrib\")"
+                },
+                {
+                  "hit": false
+                }
+              ],
+              "failure": "source-surface",
+              "from": {
+                "x": 4308.59668,
+                "y": -51911.945312,
+                "z": 1128.595459
+              },
+              "to": {
+                "x": 4649.058594,
+                "y": -51484.796875,
+                "z": 1020.81488
+              }
+            },
+            {
+              "casts": [
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4627.464844,
+                    "y": -51511.890625,
+                    "z": 1014.594727
+                  },
+                  "object": "object@0x45 (Creature, \"scrib\")"
+                },
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4326.84668,
+                    "y": -51889.046875,
+                    "z": 1178.332642
+                  },
+                  "object": "object@0x1 (NPC, \"player\")"
+                }
+              ],
+              "from": {
+                "x": 4308.59668,
+                "y": -51911.945312,
+                "z": 1188.272827
+              },
+              "gap": 509.340969,
+              "to": {
+                "x": 4649.058594,
+                "y": -51484.796875,
+                "z": 1002.833252
+              }
+            }
+          ],
+          "gap": 342.06634,
+          "limit": 115.2,
+          "object": "object@0x45 (Creature, \"scrib\")",
+          "pitch": 0.030127,
+          "position": {
+            "x": 4649.058594,
+            "y": -51484.796875,
+            "z": 986.193665
+          },
+          "reason": "bounds-range",
+          "recordId": "scrib",
+          "yaw": -1.395681
+        },
+        "index": 2.0,
+        "mark": 2.0,
+        "serial": 24.0
+      }
+    },
+    {
+      "logLine": 4353,
+      "logTimestamp": "02:55:12.582",
+      "type": "SWING",
+      "payload": {
+        "afterMark": false,
+        "age": 1.603985,
+        "attack": "Thrust",
+        "charge": 0.5,
+        "chargeActive": false,
+        "eye": {
+          "x": 4323.812988,
+          "y": -51914.0625,
+          "z": 1245.365845
+        },
+        "firstObserved": {
+          "attack": "Thrust",
+          "candidates": [
+            {
+              "cell": "exterior(0, -7, \"sys::default\")",
+              "centerDistance": 102.60333,
+              "object": "object@0x5af (Creature, \"cliff racer\")",
+              "pitch": 0.490006,
+              "position": {
+                "x": 4404.654297,
+                "y": -51932.273438,
+                "z": 1194.925293
+              },
+              "recordId": "cliff racer",
+              "yaw": -1.375231
+            },
+            {
+              "cell": "exterior(0, -7, \"sys::default\")",
+              "centerDistance": 542.664476,
+              "object": "object@0x45 (Creature, \"scrib\")",
+              "pitch": 0.020749,
+              "position": {
+                "x": 4612.618164,
+                "y": -51474.558594,
+                "z": 982.749451
+              },
+              "recordId": "scrib",
+              "yaw": -1.414103
+            }
+          ],
+          "charge": 0.5,
+          "chargeActive": false,
+          "mode": "NORMAL",
+          "observedAt": 1743026.588167,
+          "serial": 25.0,
+          "simulationTime": 134.335317,
+          "source": {
+            "cell": "exterior(0, -7, \"sys::default\")",
+            "object": "openmw.self[object@0x1 (NPC, \"player\")]",
+            "pitch": -1.180171,
+            "position": {
+              "x": 4330.044922,
+              "y": -51914.929688,
+              "z": 1126.660522
+            },
+            "recordId": "player",
+            "yaw": 1.709002
+          },
+          "weapon": "ebony spear_hrce_unique",
+          "weaponObject": "object@0x162 (Weapon, \"ebony spear_hrce_unique\")"
+        },
+        "mark": 2.0,
+        "mode": "NORMAL",
+        "nearestRejected": {
+          "gap": 115.22254,
+          "object": "object@0x5af (Creature, \"cliff racer\")",
+          "reach": 115.2,
+          "reason": "reach"
+        },
+        "observedAt": 1743026.772888,
+        "outcome": "MISS",
+        "reach": 115.2,
+        "route": "hit-key",
+        "serial": 25.0,
+        "simulationTime": 134.456593,
+        "source": {
+          "cell": "exterior(0, -7, \"sys::default\")",
+          "object": "openmw.self[object@0x1 (NPC, \"player\")]",
+          "pitch": -1.195796,
+          "position": {
+            "x": 4323.812988,
+            "y": -51914.0625,
+            "z": 1127.222534
+          },
+          "recordId": "player",
+          "yaw": 1.709002
+        },
+        "sourceBounds": {
+          "bottom": 1127.222534,
+          "maxX": 4441.956299,
+          "maxY": -51795.919189,
+          "middle": 1186.294189,
+          "minX": 4205.669678,
+          "minY": -52032.205811,
+          "top": 1245.365845
+        },
+        "time": 1743026.774673,
+        "weapon": "ebony spear_hrce_unique",
+        "weaponObject": "object@0x162 (Weapon, \"ebony spear_hrce_unique\")"
+      }
+    },
+    {
+      "logLine": 4354,
+      "logTimestamp": "02:55:12.582",
+      "type": "CANDIDATE",
+      "payload": {
+        "evidence": {
+          "accepted": false,
+          "bounds": {
+            "bottom": 1226.252686,
+            "maxX": 4768.750488,
+            "maxY": -51790.59375,
+            "middle": 1384.358887,
+            "minX": 4307.833496,
+            "minY": -52092.796875,
+            "top": 1542.465088
+          },
+          "broadGap": 0.0,
+          "cell": "exterior(0, -7, \"sys::default\")",
+          "centerDistance": 107.590359,
+          "gap": 115.22254,
+          "limit": 115.2,
+          "object": "object@0x5af (Creature, \"cliff racer\")",
+          "pitch": 0.490006,
+          "position": {
+            "x": 4405.359375,
+            "y": -51932.421875,
+            "z": 1194.963257
+          },
+          "reason": "reach",
+          "recordId": "cliff racer",
+          "samples": [
+            {
+              "casts": [
+                {
+                  "hit": false
+                }
+              ],
+              "failure": "target-surface",
+              "from": {
+                "x": 4323.812988,
+                "y": -51914.0625,
+                "z": 1245.365845
+              },
+              "to": {
+                "x": 4405.359375,
+                "y": -51932.421875,
+                "z": 1245.365845
+              }
+            },
+            {
+              "casts": [
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4386.774414,
+                    "y": -51928.238281,
+                    "z": 1339.21814
+                  },
+                  "object": "object@0x5af (Creature, \"cliff racer\")"
+                },
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4343.067871,
+                    "y": -51918.398438,
+                    "z": 1233.06189
+                  },
+                  "object": "object@0x1 (NPC, \"player\")"
+                }
+              ],
+              "from": {
+                "x": 4323.812988,
+                "y": -51914.0625,
+                "z": 1186.294189
+              },
+              "gap": 115.22254,
+              "to": {
+                "x": 4405.359375,
+                "y": -51932.421875,
+                "z": 1384.358887
+              }
+            }
+          ],
+          "yaw": -1.375231
+        },
+        "index": 1.0,
+        "mark": 2.0,
+        "serial": 25.0
+      }
+    },
+    {
+      "logLine": 4355,
+      "logTimestamp": "02:55:12.582",
+      "type": "CANDIDATE",
+      "payload": {
+        "evidence": {
+          "accepted": false,
+          "bounds": {
+            "bottom": 982.385437,
+            "maxX": 4648.597656,
+            "maxY": -51445.058594,
+            "middle": 1000.547974,
+            "minX": 4559.00293,
+            "minY": -51512.246094,
+            "top": 1018.71051
+          },
+          "broadGap": 325.49224,
+          "cell": "exterior(0, -7, \"sys::default\")",
+          "centerDistance": 539.070805,
+          "diagnosticOnlySamples": [
+            {
+              "casts": [
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4587.632324,
+                    "y": -51508.507812,
+                    "z": 1026.196899
+                  },
+                  "object": "object@0x45 (Creature, \"scrib\")"
+                },
+                {
+                  "hit": false
+                }
+              ],
+              "failure": "source-surface",
+              "from": {
+                "x": 4323.812988,
+                "y": -51914.0625,
+                "z": 1127.222534
+              },
+              "to": {
+                "x": 4607.182617,
+                "y": -51478.453125,
+                "z": 1018.71051
+              }
+            },
+            {
+              "casts": [
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4587.632324,
+                    "y": -51508.507812,
+                    "z": 1013.362915
+                  },
+                  "object": "object@0x45 (Creature, \"scrib\")"
+                },
+                {
+                  "hit": true,
+                  "hitPosition": {
+                    "x": 4336.851074,
+                    "y": -51894.019531,
+                    "z": 1177.747803
+                  },
+                  "object": "object@0x1 (NPC, \"player\")"
+                }
+              ],
+              "from": {
+                "x": 4323.812988,
+                "y": -51914.0625,
+                "z": 1186.294189
+              },
+              "gap": 488.398313,
+              "to": {
+                "x": 4607.182617,
+                "y": -51478.453125,
+                "z": 1000.547974
+              }
+            }
+          ],
+          "gap": 325.49224,
+          "limit": 115.2,
+          "object": "object@0x45 (Creature, \"scrib\")",
+          "pitch": 0.020749,
+          "position": {
+            "x": 4607.182617,
+            "y": -51478.453125,
+            "z": 983.892639
+          },
+          "reason": "bounds-range",
+          "recordId": "scrib",
+          "yaw": -1.395668
+        },
+        "index": 2.0,
+        "mark": 2.0,
+        "serial": 25.0
+      }
+    }
+  ],
+  "animationTimingAudit": {
+    "status": "READ-ONLY installed vanilla KF and primary OpenMW0.51 source audit; not a native gameplay test of the new pursuit",
+    "asset": "xcliffracer.kf",
+    "sha256": "a6abc12f648a2b1c1209bc11aa8e789336f741a06f16a8c026a9e2656b5bd078",
+    "attack2": {
+      "start": 6.733333588,
+      "hit": 7.533333302,
+      "stop": 8.933333397,
+      "keyClockWindup": 0.799999714,
+      "oldSpeed": 1.5,
+      "oldWindupSeconds": 0.533333143
+    },
+    "api": "getCurrentTime returns absolute animation key clock; divide remaining hit-current by actual animation speed; missing group/key can return nil",
+    "sources": [
+      "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwrender/animation.cpp#L1245",
+      "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwlua/animationbindings.cpp#L124"
+    ]
+  },
+  "implementationValidation": {
+    "status": "IMPLEMENTED; focused modeled tests PASS; new native gameplay UNTESTED",
+    "commit": "3c597cd7bf6ce867070e0de4456b2432a298fce8",
+    "workingTree": "Uncommitted shared checkout; HEAD alone does not include these changes",
+    "sourceSha256": {
+      "scripts/Requiem/balance_config.lua": "7e62347bcb979c927e027f84e3465f8127b6b5804a88649d7045a7376ef09409",
+      "scripts/Requiem/cliff_racer_tactics.lua": "488c6342b86a1dbbcd5bd6dad299a83b6b4c436a1ef4525f26b1530416b95bfc",
+      "scripts/Requiem/predator_attacks.lua": "3ecda2c848785b78c1a1569b1b82dba7d5679b4ab96b1197d698b06ce45adf3e",
+      "scripts/Requiem/charge_contact_assist.lua": "edecbbbe027cc014e3355221e4d5401bce39f501500e87bb1b882827933a668d"
+    },
+    "tuning": {
+      "flightSpeedMultiplier": {
+        "before": 1.2,
+        "after": 1.5,
+        "relativeIncreasePercent": 25
+      },
+      "swoopPlaybackSpeed": {
+        "before": 1.5,
+        "after": 2.2
+      },
+      "nativeAttack2NominalWindupSeconds": 0.3636362336363636,
+      "physicalRayReach": 120,
+      "damageNormalBlighted": [
+        40,
+        58
+      ],
+      "pursuit": {
+        "minTargetSpeed": 90,
+        "minAwaySpeed": 30,
+        "minSampleSeconds": 0.04,
+        "maxSampleSeconds": 0.35,
+        "maxObservedSpeed": 1600,
+        "maxSampleDistance": 600,
+        "flankDistance": 240,
+        "flankForwardDistance": 140,
+        "flankArrivalDistance": 150,
+        "flankForwardMargin": 20,
+        "extraLeadSeconds": 0.35,
+        "maxLeadSeconds": 1.2,
+        "maxLeadDistance": 600,
+        "turnDegreesPerSecond": 180,
+        "strikeDistance": 125,
+        "abortDistance": 145,
+        "aimDegrees": 22,
+        "terminalCommitSeconds": 0.1,
+        "retrySeconds": 0.25,
+        "telegraphSeconds": 0.2
+      }
+    },
+    "contactCorrection": "Visual broadGap is retained as diagnostics only; strict opposing physical surface witnesses, Reach, arc/pitch and LOS still decide player contact",
+    "tests": {
+      "luaSyntaxChecks": 11,
+      "registeredPaths": 202,
+      "models": [
+        "tools/test_cliff_racer_pursuit.lua",
+        "tools/test_cliff_racer_tactics.lua",
+        "tools/test_cliff_racer_attacks.lua",
+        "tools/test_cliff_racer_observer.lua",
+        "tools/test_cliff_racer_movement.lua",
+        "tools/test_cliff_racer_evasion.lua",
+        "tools/test_property_watch_flight.lua",
+        "tools/test_predator_attacks.lua",
+        "tools/test_predator_tactics.lua",
+        "tools/test_predator_evasion.lua",
+        "tools/test_small_animal_observer.lua",
+        "tools/test_small_animal_behavior.lua",
+        "tools/test_creature_attack_contact.lua",
+        "tools/test_small_animal_attacks.lua",
+        "tools/test_owned_melee_contact.lua",
+        "tools/test_owned_melee_native_gate.lua",
+        "tools/test_melee_contact_marker.lua",
+        "tools/test_melee_contact_diagnostics.lua",
+        "tools/test_melee_contact_geometry.lua"
+      ],
+      "result": "PASS"
+    },
+    "independentReview": "Separate read-only agent reviewed pursuit source and independently ran the new real runner/executor pursuit model; no material bug found",
+    "nativePending": [
+      "Pursuit speed/animation/physical contact on actual terrain and variable framerate",
+      "Player render-envelope false-negative repair after restarting OpenMW",
+      "Packs, native/current-save lifecycle, original stationary and evasive interactions"
+    ],
+    "externalChanges": false,
+    "addonChanges": false,
+    "oldSaveMigration": false
+  }
+}

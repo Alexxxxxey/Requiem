@@ -1,0 +1,541 @@
+{
+  "status": "READ-ONLY AUDIT — prior native overrides retained; Lua-only capacity adds no native overrides",
+  "comparison": "Current W/A/C overrides versus winning independent Morrowind/Tribunal/Bloodmoon/Tamriel_Data/OAAB_Data master records, in that order. This is not an installed replacer load-order simulation. Native addon records are whole-record overrides even when only some fields differ.",
+  "limitations": [
+    "Older gameplay/localization overrides can still take precedence over visual replacers depending on load order. This task removes only the new capacity-only override delta.",
+    "English display-name differences are expected against the installed Russian official masters.",
+    "Counts for field categories overlap; prior Requiem-only cursed equipment is listed separately rather than compared to unrelated masters."
+  ],
+  "sourceHashes": {
+    "Morrowind.esm": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+    "Tribunal.esm": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630",
+    "Bloodmoon.esm": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997",
+    "Tamriel_Data.esm": "e94ca3a5c62e0228ac3782e813cae58c4e10da2e9e8b7611e0a8f5ff9a98d06f",
+    "OAAB_Data.esm": "b7e87201c2683415cafc3a23462acd32dd6c9b276b91da2813a6f17ef0412e5f"
+  },
+  "addons": {
+    "Requiem.omwaddon": {
+      "SHA256": "48110c2e27fbac2865fb0b9d92ceba06e3fc4aacd6c07b39558631d2c0ebadcc",
+      "matchesPreCapacityBaseline": true,
+      "totalEquipmentRecords": 1322,
+      "recordsByType": {
+        "ARMO": 412,
+        "WEAP": 586,
+        "CLOT": 324
+      },
+      "existingMasterOverrides": 1312,
+      "priorRequiemOnlyItems": [
+        {
+          "id": "rq_cursed_daedric_longsword",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_shortsword",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_mace",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_war_axe",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_claymore",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_battle_axe",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_spear",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_warhammer",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_shield",
+          "kind": "ARMO"
+        },
+        {
+          "id": "rq_cursed_daedric_towershield",
+          "kind": "ARMO"
+        }
+      ],
+      "identicalToMasterIgnoringRecordOrder": 7,
+      "sourceMasterCounts": {
+        "Morrowind.esm": 907,
+        "Tribunal.esm": 167,
+        "Bloodmoon.esm": 175,
+        "OAAB_Data.esm": 37,
+        "Tamriel_Data.esm": 26
+      },
+      "differingFieldClasses": {
+        "bodyParts": 2,
+        "displayName": 81,
+        "enchantmentLink": 771,
+        "icon": 1,
+        "model": 3,
+        "physicalStats": 513,
+        "price": 711,
+        "recordHeaderFlags": 1,
+        "script": 1,
+        "subrecordOrderOrPresence": 32
+      },
+      "differingFieldClassesByType": {
+        "ARMO": {
+          "bodyParts": 2,
+          "displayName": 3,
+          "enchantmentLink": 118,
+          "model": 2,
+          "physicalStats": 2,
+          "price": 400,
+          "recordHeaderFlags": 1,
+          "script": 1,
+          "subrecordOrderOrPresence": 20
+        },
+        "WEAP": {
+          "enchantmentLink": 370,
+          "icon": 1,
+          "model": 1,
+          "physicalStats": 511,
+          "subrecordOrderOrPresence": 1
+        },
+        "CLOT": {
+          "displayName": 78,
+          "enchantmentLink": 283,
+          "price": 311,
+          "subrecordOrderOrPresence": 11
+        }
+      },
+      "nativeStatFieldDifferences": {
+        "price": 711,
+        "reach": 510,
+        "speed": 162,
+        "weaponFlags": 27,
+        "weight": 3
+      },
+      "nativeSubrecordTagDifferences": {
+        "AODT": 400,
+        "BNAM": 2,
+        "CTDT": 311,
+        "ENAM": 771,
+        "FNAM": 81,
+        "INDX": 2,
+        "ITEX": 1,
+        "MODL": 3,
+        "SCRI": 1,
+        "WPDT": 511
+      },
+      "examples": {
+        "bodyParts": [
+          "tenpaceboots",
+          "tenpaceboots_x"
+        ],
+        "displayName": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "restoration_shirt",
+          "belt of feet of notorgo",
+          "belt of free action"
+        ],
+        "enchantmentLink": [
+          "wooden staff of war",
+          "wooden staff of chastening",
+          "wooden staff of peace",
+          "wooden staff of shaming",
+          "wooden staff of divine"
+        ],
+        "icon": [
+          "shortbow of sanguine sureflight"
+        ],
+        "model": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "shortbow of sanguine sureflight"
+        ],
+        "physicalStats": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "wooden staff of war",
+          "wooden staff of chastening",
+          "wooden staff of peace"
+        ],
+        "price": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "shoes of st. rilms",
+          "shoes_of_conviction",
+          "zenithar's_wiles"
+        ],
+        "recordHeaderFlags": [
+          "tenpaceboots_x"
+        ],
+        "script": [
+          "tenpaceboots_x"
+        ],
+        "subrecordOrderOrPresence": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "ebony_bow_auriel",
+          "expensive_shirt_hair",
+          "peakstar_pants_unique"
+        ]
+      },
+      "nativeCapacityDifferences": 0
+    },
+    "Requiem_RU.omwaddon": {
+      "SHA256": "1c014a0af88c07cbd91c1ab17e0080751ba9b5b62c3bef7ae082a6ca1800efac",
+      "matchesPreCapacityBaseline": true,
+      "totalEquipmentRecords": 1322,
+      "recordsByType": {
+        "ARMO": 412,
+        "WEAP": 586,
+        "CLOT": 324
+      },
+      "existingMasterOverrides": 1312,
+      "priorRequiemOnlyItems": [
+        {
+          "id": "rq_cursed_daedric_longsword",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_shortsword",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_mace",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_war_axe",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_claymore",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_battle_axe",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_spear",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_warhammer",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_shield",
+          "kind": "ARMO"
+        },
+        {
+          "id": "rq_cursed_daedric_towershield",
+          "kind": "ARMO"
+        }
+      ],
+      "identicalToMasterIgnoringRecordOrder": 7,
+      "sourceMasterCounts": {
+        "Morrowind.esm": 907,
+        "Tribunal.esm": 167,
+        "Bloodmoon.esm": 175,
+        "OAAB_Data.esm": 37,
+        "Tamriel_Data.esm": 26
+      },
+      "differingFieldClasses": {
+        "bodyParts": 2,
+        "displayName": 81,
+        "enchantmentLink": 771,
+        "icon": 1,
+        "model": 3,
+        "physicalStats": 513,
+        "price": 711,
+        "recordHeaderFlags": 1,
+        "script": 1,
+        "subrecordOrderOrPresence": 32
+      },
+      "differingFieldClassesByType": {
+        "ARMO": {
+          "bodyParts": 2,
+          "displayName": 3,
+          "enchantmentLink": 118,
+          "model": 2,
+          "physicalStats": 2,
+          "price": 400,
+          "recordHeaderFlags": 1,
+          "script": 1,
+          "subrecordOrderOrPresence": 20
+        },
+        "WEAP": {
+          "enchantmentLink": 370,
+          "icon": 1,
+          "model": 1,
+          "physicalStats": 511,
+          "subrecordOrderOrPresence": 1
+        },
+        "CLOT": {
+          "displayName": 78,
+          "enchantmentLink": 283,
+          "price": 311,
+          "subrecordOrderOrPresence": 11
+        }
+      },
+      "nativeStatFieldDifferences": {
+        "price": 711,
+        "reach": 510,
+        "speed": 162,
+        "weaponFlags": 27,
+        "weight": 3
+      },
+      "nativeSubrecordTagDifferences": {
+        "AODT": 400,
+        "BNAM": 2,
+        "CTDT": 311,
+        "ENAM": 771,
+        "FNAM": 81,
+        "INDX": 2,
+        "ITEX": 1,
+        "MODL": 3,
+        "SCRI": 1,
+        "WPDT": 511
+      },
+      "examples": {
+        "bodyParts": [
+          "tenpaceboots",
+          "tenpaceboots_x"
+        ],
+        "displayName": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "restoration_shirt",
+          "belt of feet of notorgo",
+          "belt of free action"
+        ],
+        "enchantmentLink": [
+          "wooden staff of war",
+          "wooden staff of chastening",
+          "wooden staff of peace",
+          "wooden staff of shaming",
+          "wooden staff of divine"
+        ],
+        "icon": [
+          "shortbow of sanguine sureflight"
+        ],
+        "model": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "shortbow of sanguine sureflight"
+        ],
+        "physicalStats": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "wooden staff of war",
+          "wooden staff of chastening",
+          "wooden staff of peace"
+        ],
+        "price": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "shoes of st. rilms",
+          "shoes_of_conviction",
+          "zenithar's_wiles"
+        ],
+        "recordHeaderFlags": [
+          "tenpaceboots_x"
+        ],
+        "script": [
+          "tenpaceboots_x"
+        ],
+        "subrecordOrderOrPresence": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "ebony_bow_auriel",
+          "expensive_shirt_hair",
+          "peakstar_pants_unique"
+        ]
+      },
+      "nativeCapacityDifferences": 0
+    },
+    "Requiem_EN.omwaddon": {
+      "SHA256": "fbf22c203c22ed2663d1c3e1990c542fa3443f1ea05693777c5c6accbcad309f",
+      "matchesPreCapacityBaseline": true,
+      "totalEquipmentRecords": 1322,
+      "recordsByType": {
+        "ARMO": 412,
+        "WEAP": 586,
+        "CLOT": 324
+      },
+      "existingMasterOverrides": 1312,
+      "priorRequiemOnlyItems": [
+        {
+          "id": "rq_cursed_daedric_longsword",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_shortsword",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_mace",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_war_axe",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_claymore",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_battle_axe",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_spear",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_warhammer",
+          "kind": "WEAP"
+        },
+        {
+          "id": "rq_cursed_daedric_shield",
+          "kind": "ARMO"
+        },
+        {
+          "id": "rq_cursed_daedric_towershield",
+          "kind": "ARMO"
+        }
+      ],
+      "identicalToMasterIgnoringRecordOrder": 0,
+      "sourceMasterCounts": {
+        "Morrowind.esm": 907,
+        "Tribunal.esm": 167,
+        "Bloodmoon.esm": 175,
+        "OAAB_Data.esm": 37,
+        "Tamriel_Data.esm": 26
+      },
+      "differingFieldClasses": {
+        "bodyParts": 2,
+        "displayName": 1249,
+        "enchantmentLink": 771,
+        "icon": 1,
+        "model": 3,
+        "physicalStats": 513,
+        "price": 711,
+        "recordHeaderFlags": 1,
+        "script": 1,
+        "subrecordOrderOrPresence": 32
+      },
+      "differingFieldClassesByType": {
+        "ARMO": {
+          "bodyParts": 2,
+          "displayName": 402,
+          "enchantmentLink": 118,
+          "model": 2,
+          "physicalStats": 2,
+          "price": 400,
+          "recordHeaderFlags": 1,
+          "script": 1,
+          "subrecordOrderOrPresence": 20
+        },
+        "WEAP": {
+          "displayName": 523,
+          "enchantmentLink": 370,
+          "icon": 1,
+          "model": 1,
+          "physicalStats": 511,
+          "subrecordOrderOrPresence": 1
+        },
+        "CLOT": {
+          "displayName": 324,
+          "enchantmentLink": 283,
+          "price": 311,
+          "subrecordOrderOrPresence": 11
+        }
+      },
+      "nativeStatFieldDifferences": {
+        "price": 711,
+        "reach": 510,
+        "speed": 162,
+        "weaponFlags": 27,
+        "weight": 3
+      },
+      "nativeSubrecordTagDifferences": {
+        "AODT": 400,
+        "BNAM": 2,
+        "CTDT": 311,
+        "ENAM": 771,
+        "FNAM": 1249,
+        "INDX": 2,
+        "ITEX": 1,
+        "MODL": 3,
+        "SCRI": 1,
+        "WPDT": 511
+      },
+      "examples": {
+        "bodyParts": [
+          "tenpaceboots",
+          "tenpaceboots_x"
+        ],
+        "displayName": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "wooden staff of war",
+          "wooden staff of chastening",
+          "wooden staff of peace"
+        ],
+        "enchantmentLink": [
+          "wooden staff of war",
+          "wooden staff of chastening",
+          "wooden staff of peace",
+          "wooden staff of shaming",
+          "wooden staff of divine"
+        ],
+        "icon": [
+          "shortbow of sanguine sureflight"
+        ],
+        "model": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "shortbow of sanguine sureflight"
+        ],
+        "physicalStats": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "wooden staff of war",
+          "wooden staff of chastening",
+          "wooden staff of peace"
+        ],
+        "price": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "shoes of st. rilms",
+          "shoes_of_conviction",
+          "zenithar's_wiles"
+        ],
+        "recordHeaderFlags": [
+          "tenpaceboots_x"
+        ],
+        "script": [
+          "tenpaceboots_x"
+        ],
+        "subrecordOrderOrPresence": [
+          "tenpaceboots",
+          "tenpaceboots_x",
+          "ebony_bow_auriel",
+          "expensive_shirt_hair",
+          "peakstar_pants_unique"
+        ]
+      },
+      "nativeCapacityDifferences": 0
+    }
+  }
+}

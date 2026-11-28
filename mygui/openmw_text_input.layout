@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout">
+    <!-- Preserve TextInputDialog's field, validation and native keyboard focus. -->
+    <Widget type="Window" skin="" layer="Modal" position="0 0 560 200" align="Center" name="_Main">
+        <Widget type="ImageBox" skin="ImageBox" position="0 0 560 200" align="Stretch" name="RequiemNameBackdrop">
+            <Property key="ImageTexture" value="textures\Requiem\white.png"/>
+            <Property key="Colour" value="0 0 0"/>
+            <Property key="Alpha" value="0.60"/>
+            <Property key="NeedMouse" value="false"/>
+            <Property key="NeedKey" value="false"/>
+        </Widget>
+        <Widget type="TextBox" skin="HeaderText" position="24 20 512 28" name="LabelT" align="HStretch Top">
+            <Property key="TextAlign" value="Center"/>
+            <Property key="NeedMouse" value="false"/>
+        </Widget>
+        <Widget type="ImageBox" skin="ImageBox" position="24 66 512 42" align="HStretch Top" name="RequiemNameFieldBackdrop">
+            <Property key="ImageTexture" value="textures\Requiem\white.png"/>
+            <Property key="Colour" value="0 0 0"/>
+            <Property key="Alpha" value="0.50"/>
+            <Property key="NeedMouse" value="false"/>
+            <Property key="NeedKey" value="false"/>
+        </Widget>
+        <!-- Let MW_TextEdit supply its resolved, opaque text/caret colours. -->
+        <Widget type="EditBox" skin="MW_TextEdit" position="36 73 488 28" name="TextEdit" align="HStretch Top">
+            <Property key="TextAlign" value="Left VCenter"/>
+        </Widget>
+        <Widget type="HBox" skin="" position="24 142 512 34" align="HStretch Bottom">
+            <Widget type="Spacer"/>
+            <Widget type="AutoSizedButton" skin="SandTextButtonC" name="OKButton">
+                <Property key="Caption" value="#{Interface:OK}"/>
+                <Property key="TextAlign" value="Center"/>
+                <UserString key="TextPadding" value="24 8"/>
+            </Widget>
+            <Widget type="Spacer"/>
+        </Widget>
+    </Widget>
+</MyGUI>

@@ -1,5 +1,4 @@
--- Morrowind Requiem v0.38
--- Morrowind-style skill-level notification + Character Level progress.
+-- Compact Requiem skill-level notification + Character Level progress.
 --
 -- IMPORTANT:
 -- - The notification appears ONLY when a skill's BASE level increases.
@@ -11,25 +10,25 @@ requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
 local core = require('openmw.core')
 local I = require('openmw.interfaces')
-local self = require('openmw.self')
-local types = require('openmw.types')
 local ui = require('openmw.ui')
 local util = require('openmw.util')
 local skillModel = require('scripts.Requiem.skill_model')
+local chargenProgress = require('scripts.Requiem.chargen_progress')
+local meterStyle = require('scripts.Requiem.resource_meter')
+local balance = require('scripts.Requiem.balance_config')
 
 local DEBUG_LOGGING = true
 
-local HUD_LAYER = 'HUD'
-local WHITE_TEXTURE_PATH = 'textures/Requiem/white.png'
-
-local PANEL_WIDTH = 470
-local PANEL_HEIGHT = 100
-local CONTENT_WIDTH = 430
-local BAR_WIDTH = 430
-local BAR_HEIGHT = 10
-
--- Lower-center notification, clear of the crosshair and most HUD widgets.
-local HUD_RELATIVE_Y = 0.78
+local HUD_LAYER = 'Notification' -- Native non-picking layer; no input or UI mode owner.
+local presentation = (balance.uiPresentation or {}).skillProgressHud or {}
+local PANEL_WIDTH = tonumber(presentation.width) or 520
+local PADDING = tonumber(presentation.padding) or 16
+local GAP = tonumber(presentation.gap) or 4
+local SKILL_TEXT_SIZE = tonumber(presentation.skillTextSize) or 22
+local BAR_HEIGHT = tonumber(presentation.barHeight) or 18
+local HUD_RELATIVE_Y = tonumber(presentation.relativeY) or 0.16
+local GOLD = util.color.rgb(0.87, 0.74, 0.49)
+local IVORY = util.color.rgb(0.88, 0.91, 0.97)
 
 local DISPLAY_SECONDS = 3.00
 local FADE_SECONDS = 0.50
@@ -39,15 +38,13 @@ local FADE_SECONDS = 0.50
 local SKILL_SCAN_INTERVAL = 0.20
 
 local l10n = core.l10n('Requiem')
-local whiteTexture = ui.texture({
-    path = WHITE_TEXTURE_PATH,
-})
 
 local element = nil
 local initialized = false
 local skillBaseSnapshot = {}
 local visibleUntil = 0.0
 local skillScanElapsed = 0.0
+local notification, viewportWidth, viewportHeight
 
 local function clamp(value, minValue, maxValue)
     if value < minValue then
@@ -109,24 +106,40 @@ local function destroyElement()
         element:destroy()
         element = nil
     end
+    notification, viewportWidth, viewportHeight = nil, nil, nil
 end
 
-local function makeText(text, template, width, height, align)
+local function viewport()
+    local index = ui.layers and ui.layers.indexOf and ui.layers.indexOf(HUD_LAYER)
+    local layer = index and ui.layers[index]
+    local size = layer and layer.size
+    if size and size.x > 0 and size.y > 0 then return size end
+    return ui.screenSize()
+end
+
+local function makeText(name, text, x, y, width, height, size, color, align)
     return {
+        name = name,
         type = ui.TYPE.Text,
-        template = template,
+        template = I.MWUI.templates.textNormal,
         props = {
             text = tostring(text),
             autoSize = false,
+            position = util.vector2(x, y),
             size = util.vector2(width, height),
+            textSize = size,
+            textColor = color,
             textAlignH = align or ui.ALIGNMENT.Start,
             textAlignV = ui.ALIGNMENT.Center,
             textShadow = true,
+            multiline = true,
+            wordWrap = true,
+            propagateEvents = true,
         },
     }
 end
 
-local function buildLevelProgressBar(levelState)
+local function buildLevelProgressBar(levelState, width, x, y)
     local levelXp = tonumber(levelState.levelXp) or 0.0
     local required = tonumber(levelState.levelXpRequired) or 1.0
 
@@ -135,58 +148,35 @@ local function buildLevelProgressBar(levelState)
         normalized = clamp(levelXp / required, 0.0, 1.0)
     end
 
-    local fillWidth = math.floor(BAR_WIDTH * normalized + 0.5)
+    local fillWidth = math.floor(math.max(0,width-10) * normalized + 0.5)
     if normalized > 0 and fillWidth < 1 then
         fillWidth = 1
     end
 
     return {
+        name = 'skillHudCharacterXpBar',
         type = ui.TYPE.Container,
         props = {
-            size = util.vector2(BAR_WIDTH, BAR_HEIGHT),
+            position = util.vector2(x, y),
+            size = util.vector2(width, BAR_HEIGHT),
+            autoSize = false,
+            propagateEvents = true,
         },
-        content = ui.content({
-            {
-                type = ui.TYPE.Image,
-                props = {
-                    position = util.vector2(0, 0),
-                    size = util.vector2(BAR_WIDTH, BAR_HEIGHT),
-                    resource = whiteTexture,
-                    -- Dark brown-black track; the Morrowind box/border around
-                    -- the whole notification supplies the strong visual frame.
-                    color = util.color.rgb(0.08, 0.065, 0.045),
-                    alpha = 0.92,
-                },
-            },
-            {
-                type = ui.TYPE.Image,
-                props = {
-                    position = util.vector2(0, 0),
-                    size = util.vector2(fillWidth, BAR_HEIGHT),
-                    resource = whiteTexture,
-                    -- Muted parchment/gold fill, close to MWUI sand text.
-                    color = util.color.rgb(0.72, 0.62, 0.40),
-                    alpha = 0.95,
-                },
-            },
-            {
-                type = ui.TYPE.Container,
-                template = I.MWUI.templates.box,
-                props = {
-                    position = util.vector2(0, 0),
-                    size = util.vector2(BAR_WIDTH, BAR_HEIGHT),
-                },
-            },
-        }),
+        content = ui.content(meterStyle.content{prefix='skillHudCharacterXp',
+            width=width,height=BAR_HEIGHT,filled=fillWidth,color=GOLD,light=IVORY}),
     }
 end
 
-local function buildLayout(skillId, skillBase, levelState, alpha)
-    local level = math.floor(
-        (tonumber(levelState.characterLevel) or 1) + 0.00001
-    )
-    local levelXp = tonumber(levelState.levelXp) or 0.0
-    local required = tonumber(levelState.levelXpRequired) or 0.0
+local function buildLayout(skillId, skillBase, levelState, alpha, screen)
+    local barWidth = meterStyle.width(screen.x)
+    local width = math.max(1, math.min(math.max(PANEL_WIDTH,barWidth+PADDING*2),screen.x-PADDING*2))
+    local contentWidth = math.max(1, width - PADDING * 2)
+    barWidth=math.min(barWidth,contentWidth)
+    local skillHeight = SKILL_TEXT_SIZE + 6
+    local skillY = PADDING
+    local barY = skillY + skillHeight + GAP
+    local height = barY + BAR_HEIGHT + PADDING
+    local centerY = clamp(screen.y * HUD_RELATIVE_Y, height / 2 + PADDING, screen.y - height / 2 - PADDING)
 
     local title = string.format(
         l10n('SkillHudSkillIncreased'),
@@ -194,78 +184,22 @@ local function buildLayout(skillId, skillBase, levelState, alpha)
         skillBase
     )
 
-    local progressText = string.format(
-        l10n('SkillHudLevelProgress'),
-        levelXp,
-        required
-    )
-
-    local levelText = string.format(
-        l10n('SkillHudCharacterLevel'),
-        level
-    )
-
     return {
+        name = 'requiemSkillProgressHud',
         layer = HUD_LAYER,
-        type = ui.TYPE.Container,
-        template = I.MWUI.templates.boxSolidThick,
+        type = ui.TYPE.Widget,
         props = {
-            relativePosition = util.vector2(0.5, HUD_RELATIVE_Y),
+            position = util.vector2(screen.x / 2, centerY),
             anchor = util.vector2(0.5, 0.5),
-            size = util.vector2(PANEL_WIDTH, PANEL_HEIGHT),
+            size = util.vector2(width, height),
+            autoSize = false,
             alpha = alpha,
+            propagateEvents = true,
         },
         content = ui.content({
-            {
-                type = ui.TYPE.Container,
-                template = I.MWUI.templates.padding,
-                props = {
-                    size = util.vector2(PANEL_WIDTH, PANEL_HEIGHT),
-                },
-                content = ui.content({
-                    {
-                        type = ui.TYPE.Flex,
-                        props = {
-                            horizontal = false,
-                            gap = 4,
-                            size = util.vector2(CONTENT_WIDTH, 78),
-                        },
-                        content = ui.content({
-                            makeText(
-                                title,
-                                I.MWUI.templates.textHeader,
-                                CONTENT_WIDTH,
-                                24,
-                                ui.ALIGNMENT.Center
-                            ),
-                            {
-                                type = ui.TYPE.Flex,
-                                props = {
-                                    horizontal = true,
-                                    size = util.vector2(CONTENT_WIDTH, 20),
-                                },
-                                content = ui.content({
-                                    makeText(
-                                        progressText,
-                                        I.MWUI.templates.textNormal,
-                                        CONTENT_WIDTH - 110,
-                                        20,
-                                        ui.ALIGNMENT.Start
-                                    ),
-                                    makeText(
-                                        levelText,
-                                        I.MWUI.templates.textNormal,
-                                        110,
-                                        20,
-                                        ui.ALIGNMENT.End
-                                    ),
-                                }),
-                            },
-                            buildLevelProgressBar(levelState),
-                        }),
-                    },
-                }),
-            },
+            makeText('skillHudSkill', title, PADDING, skillY, contentWidth, skillHeight,
+                SKILL_TEXT_SIZE, GOLD, ui.ALIGNMENT.Center),
+            buildLevelProgressBar(levelState, barWidth, (width-barWidth)/2, barY),
         }),
     }
 end
@@ -279,8 +213,11 @@ local function showSkillLevelUp(skillId, skillBase)
     visibleUntil = core.getRealTime() + DISPLAY_SECONDS
 
     destroyElement()
+    local screen = viewport()
+    notification = { skillId = skillId, skillBase = skillBase, levelState = levelState }
+    viewportWidth, viewportHeight = screen.x, screen.y
     element = ui.create(
-        buildLayout(skillId, skillBase, levelState, 1.0),
+        buildLayout(skillId, skillBase, levelState, 1.0, screen),
         { noWarnUnused = true }
     )
 
@@ -305,14 +242,6 @@ local function showSkillLevelUp(skillId, skillBase)
             )
         )) end
     end
-end
-
-local function isCharGenFinished()
-    if not types.Player or not types.Player.isCharGenFinished then
-        return true
-    end
-    local ok, finished = pcall(types.Player.isCharGenFinished, self)
-    return ok and finished == true
 end
 
 local function syncSnapshotsSilently()
@@ -398,13 +327,20 @@ local function updateFade()
     end
 end
 
-local function onUpdate(dt)
-    -- The fade is the only part that benefits from frame-rate updates, and only
-    -- while the short notification widget actually exists.
-    if element then
-        updateFade()
-    end
+local function onFrame()
+    -- UI-only work remains safe while Console/MainMenu pauses gameplay. The
+    -- original real-time deadline still expires; no skill scans run here.
+    updateFade()
+    if not element or not notification then return end
+    local screen = viewport()
+    if screen.x == viewportWidth and screen.y == viewportHeight then return end
+    viewportWidth, viewportHeight = screen.x, screen.y
+    element.layout = buildLayout(notification.skillId, notification.skillBase,
+        notification.levelState, element.layout.props.alpha, screen)
+    element:update()
+end
 
+local function onUpdate(dt)
     skillScanElapsed = skillScanElapsed + math.max(0.0, tonumber(dt) or 0.0)
     if skillScanElapsed < SKILL_SCAN_INTERVAL then
         return
@@ -413,10 +349,11 @@ local function onUpdate(dt)
 
     -- Race/class chargen rewrites skill bases in large jumps. Those are starting
     -- stats, not skill level-ups, so never show the gameplay notification here.
-    -- Keep snapshots synchronized so there is no delayed popup after chargen.
-    if not isCharGenFinished() then
+    -- The committed paper-stage profile becomes the first gameplay baseline.
+    if not chargenProgress.isGameplayReady() then
         destroyElement()
         syncSnapshotsSilently()
+        initialized = false -- The committed profile must become the new baseline.
         return
     end
 
@@ -428,8 +365,18 @@ local function onUpdate(dt)
     detectSkillLevelUps()
 end
 
+local function reset()
+    destroyElement()
+    initialized = false
+    skillBaseSnapshot = {}
+    visibleUntil, skillScanElapsed = 0, 0
+end
+
 return {
     engineHandlers = {
         onUpdate = onUpdate,
+        onFrame = onFrame,
+        onLoad = reset,
+        onInactive = reset,
     },
 }

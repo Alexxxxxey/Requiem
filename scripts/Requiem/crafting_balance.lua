@@ -11,6 +11,7 @@ return {
     stations = c.stations,
     debug = c.debug,
     ammunition = c.ammunition,
+    gemPowders = c.gemPowders,
     armorer = c.armorer,
     costs = c.costs,
 

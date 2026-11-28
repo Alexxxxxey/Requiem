@@ -1,0 +1,488 @@
+{
+  "status": "IMPLEMENTED / MEASURED PILLOW AND REST BEARING TRIAL / VISUAL ACCEPTANCE PENDING",
+  "families": [
+    "bed",
+    "ground",
+    "highbed",
+    "climbbed"
+  ],
+  "sources": [
+    {
+      "name": "sleeping_idle",
+      "suffix": "",
+      "directory": "docs/assets/sleep_motion_20261120/sleeping_idle",
+      "kneePoleOutwardUnits": 15,
+      "legLaneHorizontalOnly": false,
+      "legLaneSides": [
+        "L"
+      ],
+      "legLaneOffsetUnits": 2,
+      "thighTwistDegrees": {
+        "L": 30,
+        "R": -30
+      },
+      "transitionDirectory": "docs/assets/sleep_motion_20261120/sleeping_idle/transition",
+      "loopLegLaneOffsetUnits": 1.5,
+      "entrySeconds": 6.4,
+      "support": {
+        "sourceLegBlendStartSeconds": 3.8,
+        "sourceLegBlendSeconds": 0.5,
+        "torsoReleaseStartSeconds": 3.8,
+        "heelReleaseStartSeconds": {
+          "L": 4.0,
+          "R": 5.65
+        }
+      },
+      "restHipLaneUnits": 2.0,
+      "freezeRestArmContacts": true,
+      "restFit": {
+        "supportProfiles": ["lowpillow"],
+        "headTargetXY": [-36, 0],
+        "restSupport": {
+          "fitLower": [-12, -8, -8, -10, -35, -40],
+          "fitUpper": [12, 8, 8, 10, 35, 40],
+          "angleRegularization": [0.25, 0.25, 0.15, 0.06, 0.06],
+          "plantHands": true,
+          "handOffsets": {"R": [0, 12, 0]},
+          "elbowOffsets": {"R": [0, 25, 0]}
+        }
+      }
+    },
+    {
+      "name": "laying_sleeping",
+      "suffix": "sleep2",
+      "heelSettleSeconds": {
+        "lowpillow": [3.1, 3.4],
+        "canopy": [3.2, 4.0],
+        "flat": [3.2, 3.9]
+      },
+      "directory": "docs/assets/sleep_motion_20261120/laying_sleeping",
+      "transitionDirectory": "docs/assets/sleep_motion_20261120/laying_sleeping/transition",
+      "sourceEntryStopSeconds": 3.8,
+      "goalBlendSeconds": 1.0,
+      "support": {
+        "sourceLegBlendStartSeconds": 4.0,
+        "sourceLegBlendSeconds": 0.8,
+        "torsoReleaseStartSeconds": 4.0,
+        "heelReleaseStartSeconds": {
+          "L": 4.05,
+          "R": 4.05
+        }
+      },
+      "restFootExtensionUnits": 3.5,
+      "restHandsOnTorso": true,
+      "restRefinement": {
+        "supportProfiles": ["lowpillow"],
+        "loopSeconds": 5.6,
+        "breathingAmplitude": 0.5,
+        "headMotionAmplitude": 0.2,
+        "footNarrowingUnits": 6,
+        "kneeFlexDegrees": 6,
+        "anklePlantarFlexDegrees": 55,
+        "kneePoleDistanceUnits": 40,
+        "palmClearance": 0.45,
+        "handPitchDegrees": {"L": 8, "R": 14},
+        "handOffsets": {"L": [9, -1], "R": [8, 1]},
+        "wristRelaxDegrees": {"L": 6, "R": -8},
+        "entrySettleSeconds": 1.6,
+        "entryHandSupportStartSeconds": 2.7,
+        "entryHandSupportBlendSeconds": 0.3,
+        "fitToleranceUnits": 0.0001,
+        "contactIterations": 8
+      }
+    }
+  ],
+  "sampleFps": 30,
+  "entryRestReference": {
+    "supportProfiles": ["lowpillow"],
+    "settleStartSeconds": 2.7,
+    "settleStopSeconds": 3.1
+  },
+  "mattressClearance": 0.6,
+  "entrySeconds": 4.8,
+  "riseSeconds": 4.8,
+  "rigReferenceDirectory": "docs/assets/sleep_motion_20261120/rigs",
+  "headReference": "docs/assets/sleep_motion_20261120/head_support_reference.json",
+  "headTargetXY": [
+    -42,
+    0
+  ],
+  "bodyFloorMargin": 0.3,
+  "transitionAnchorBlendSeconds": 0.35,
+  "transitionSettleBlendSeconds": 0.65,
+  "footEdgeStartY": 60,
+  "footEdgeBlendUnits": 18,
+  "footEdgeClearance": 13,
+  "transitionBodyClearance": 0.45,
+  "contactReachSofteningUnits": {
+    "arms": 2,
+    "legs": 1.5
+  },
+  "commonMattressBounds": [
+    [
+      -61,
+      -35
+    ],
+    [
+      110,
+      35
+    ]
+  ],
+  "hingeBlendSeconds": 0.5,
+  "rotationSmoothingSigmaFrames": 3,
+  "entryLegLaneUnits": 9,
+  "entryLegLaneStartSeconds": 1.7,
+  "entryLegLaneBlendSeconds": 0.6,
+  "loopLegLaneOffsetUnits": 0,
+  "supportAnticipationFrames": 9,
+  "supportSmoothingSigmaFrames": 2,
+  "mountReferenceDirectory": "docs/assets/sleep_motion_20261120/mount_reference",
+  "mountGoalBlendSeconds": 1.6,
+  "mountReachSettleAmount": 0.85,
+  "nativeGroundOffsetUnits": 1,
+  "sharedEntrySource": {
+    "directory": "docs/assets/sleep_motion_20261120/sleeping_idle/transition",
+    "seconds": 6.4
+  },
+  "bedSupport": {
+    "handReference": "docs/assets/furniture_motion_sources_20261119/sit_to_stand/robert.kf",
+    "contactStartSeconds": 1.3,
+    "contactBlendSeconds": 0.35,
+    "torsoFitStartSeconds": 2.55,
+    "torsoFitBlendSeconds": 0.55,
+    "torsoFitReleaseSeconds": 0.8,
+    "fitBounds": [
+      [
+        -20,
+        -25
+      ],
+      [
+        20,
+        25
+      ]
+    ],
+    "fitWeight": 4,
+    "fitRegularization": 0.02,
+    "fitEvaluations": 40,
+    "footPhases": {
+      "R": [
+        1.65,
+        2.9
+      ],
+      "L": [
+        1.95,
+        3.3
+      ]
+    },
+    "swingThrough": [
+      15,
+      65,
+      13
+    ],
+    "swingThroughSeconds": 0.55,
+    "landingLeadSeconds": 0.28,
+    "landingAdvanceUnits": 8,
+    "preLandingZ": 14,
+    "minimumKneePoleZ": 18,
+    "swingKneeLiftUnits": 14,
+    "palmStartSeconds": 2.25,
+    "palmApproachSeconds": 0.55,
+    "palmReleaseSeconds": 3.25,
+    "palmReleaseBlendSeconds": 0.55,
+    "palmXY": [
+      -18,
+      20
+    ],
+    "palmPoleLateralUnits": 10,
+    "contactIterations": 5,
+    "heelPlantBlendSeconds": 0.25,
+    "heelReleaseBlendSeconds": 0.75,
+    "endpointBlendSeconds": 0.45,
+    "bendPlaneDegreesPerFrame": 12,
+    "armFitStartSeconds": 1.8,
+    "armFitBlendSeconds": 0.9,
+    "shoulderContactClearance": 0.3,
+    "maximumClavicleLiftDegrees": 10,
+    "contactBorderSlope": 3,
+    "floorReachMarginUnits": 0,
+    "floorReachBlendSeconds": 1.2,
+    "floorApproachUnits": 6,
+    "floorApproachStartSeconds": 0.35,
+    "floorApproachSeconds": 1.0,
+    "elbowOutwardUnits": 18,
+    "elbowForwardUnits": 6,
+    "minimumElbowContactZ": 8,
+    "headContactIterations": 16,
+    "headContactClearance": 0.35,
+    "headContactStepDegrees": 5,
+    "headContactUpperBackShare": 0.65,
+    "bracedElbowForwardUnits": 0
+  },
+  "entryLegSupport": {
+    "supportProfiles": ["lowpillow"],
+    "poleDistanceUnits": 40,
+    "thighTwistDegrees": 0,
+    "twistSearchSteps": 36,
+    "swingThroughBySide": {"R": [50, 40, 14], "L": [35, 45, 14]}
+  },
+  "edgeEntry": {
+    "supportProfiles": ["lowpillow"],
+    "releasedHandSupport": {
+      "sources": ["sleeping_idle"],
+      "entryHandSupportSides": ["L"],
+      "entryHandSupportStartSeconds": 2.7,
+      "entryHandSupportBlendSeconds": 0.2
+    },
+    "handSupport": {
+      "torsoFrame": true,
+      "entryHandSupportSides": ["R"],
+      "entryHandSupportStartSeconds": 1.5,
+      "entryHandSupportBlendSeconds": 0.35,
+      "entryHandSupportReleaseSeconds": 4.05,
+      "entryHandSupportReleaseBlendSeconds": 0.35,
+      "palmClearance": 0.45,
+      "contactIterations": 6,
+      "fitToleranceUnits": 0.01
+    },
+    "pelvisClock": {
+      "times": [0, 1.35, 1.7, 2.15, 2.65, 3.1],
+      "sourceTimes": [0, 1.35, 1.55, 1.65, 2.5, 3.1]
+    },
+    "upperBodyLead": {
+      "times": [0, 0.8, 1.4, 1.8, 2.2, 2.8, 3.1],
+      "sourceTimes": [0, 0.8, 1.45, 2.05, 2.5, 3.0, 3.1]
+    },
+    "restoreBaseline": {"startSeconds": 2.7, "seconds": 0.4},
+    "forwardLean": {
+      "degrees": 12,
+      "startSeconds": 0.2,
+      "inSeconds": 0.7,
+      "releaseSeconds": 1.6,
+      "outSeconds": 0.65
+    },
+    "supportOverrides": {
+      "palmXY": [-32, 32],
+      "elbowOutwardUnits": 26,
+      "bracedElbowPoles": {"L": [-32, 52, 18]},
+      "palmStartSeconds": 1.4,
+      "palmApproachSeconds": 0.55,
+      "armFitStartSeconds": 1.1,
+      "armFitBlendSeconds": 0.7,
+      "footPhases": {"R": [1.65, 2.9], "L": [2.4, 3.3]}
+    }
+  },
+  "restSupport": {
+    "fitStart": [
+      -3,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fitLower": [
+      -12,
+      -20,
+      -20,
+      -25,
+      -35,
+      -40
+    ],
+    "fitUpper": [
+      12,
+      20,
+      20,
+      25,
+      35,
+      40
+    ],
+    "angleRegularization": [
+      0.025,
+      0.06,
+      0.06,
+      0.04,
+      0.04
+    ],
+    "headFacingRegularization": 0.02,
+    "contactWeight": 10,
+    "fitEvaluations": 160,
+    "iterations": 12,
+    "palmClearance": 0.6,
+    "elbowFootwardUnits": 16,
+    "elbowLateralUnits": 14,
+    "minimumElbowZ": 8,
+    "contactCorrectionWeight": 0.5,
+    "upperBackFraction": 0.6,
+    "bodyPenetrationWeight": 20,
+    "handSupportRadius": 9,
+    "handSupportPercentile": 90,
+    "armCorrectionSteps": 8,
+    "clavicleIterations": 10
+  },
+  "supportProfiles": [
+    {
+      "name": "flat",
+      "suffix": "",
+      "headTargetXY": [
+        -42,
+        0
+      ]
+    },
+    {
+      "name": "canopy",
+      "suffix": "pillow",
+      "headTargetXY": [
+        -54,
+        0
+      ],
+      "pillow": {
+        "bounds": [
+          [
+            -75.48,
+            -40.38
+          ],
+          [
+            -33.52,
+            41.16
+          ]
+        ],
+        "topBounds": [
+          [
+            -66.61,
+            -27.7
+          ],
+          [
+            -46.04,
+            29.34
+          ]
+        ],
+        "height": 9.83
+      },
+      "referenceModels": [
+        "f/furn_com_bed_01.nif",
+        "f/furn_com_bed_06.nif"
+      ]
+    },
+    {
+      "name": "lowpillow",
+      "suffix": "lowpillow",
+      "bank": "requiem_bed_lowpillow.kf",
+      "headTargetXY": [
+        -42,
+        0
+      ],
+      "pillow": {
+        "bounds": [
+          [
+            -58,
+            -47
+          ],
+          [
+            -26,
+            47
+          ]
+        ],
+        "topBounds": [
+          [
+            -52,
+            -28
+          ],
+          [
+            -32,
+            28
+          ]
+        ],
+        "height": 9.265811920166016,
+        "meshSurface": "tools/animation_assets/furniture_study/bed_pillow_support_v1.json"
+      }
+    }
+  ],
+  "bankCueHoldSeconds": 0.02,
+  "proneRoll": {
+    "enabled": true,
+    "supportProfiles": [
+      "lowpillow"
+    ],
+    "startSeconds": 3.1,
+    "settleSeconds": 0.7,
+    "turnStartSeconds": 4.0,
+    "turnStopSeconds": 6.1,
+    "bearingWeight": 10,
+    "bearingRegularization": 0.025,
+    "fitLower": [
+      -12,
+      -20
+    ],
+    "fitUpper": [
+      12,
+      20
+    ],
+    "fitEvaluations": 45,
+    "poleDistance": 40,
+    "contactIterations": 4,
+    "headIterations": 12,
+    "headClearance": 0.35,
+    "headStepDegrees": 2,
+    "paths": {
+      "leftFoot": {
+        "times": [
+          3.1,
+          3.8,
+          4.6,
+          5.4,
+          6.4
+        ],
+        "points": [
+          [
+            57,
+            18,
+            4
+          ],
+          [
+            52,
+            10,
+            5
+          ],
+          [
+            63,
+            -12,
+            4
+          ]
+        ]
+      },
+      "rightFoot": {
+        "times": [
+          3.1,
+          4.3,
+          5.1,
+          5.7,
+          6.4
+        ],
+        "points": [
+          [
+            68,
+            -19,
+            4
+          ],
+          [
+            30,
+            -22,
+            4
+          ],
+          [
+            38,
+            20,
+            4
+          ]
+        ]
+      }
+    },
+    "armClearance": 0.3,
+    "clavicleStepDegrees": 3,
+    "armContactIterations": 16,
+    "palmContactIterations": 6,
+    "minimumClavicleLever": 12,
+    "armStartSeconds": 4.15,
+    "armStopSeconds": 5.5
+  }
+}

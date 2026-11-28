@@ -59,6 +59,25 @@ function M.lockTier(lockLevel, recordId, keyRecordId)
     return nil
 end
 
+-- Object adapter for magic and future security callers. All engine numeric
+-- difficulty stays here and goes through the same canonical lockTier resolver.
+-- Scripts, quests and mere possession of an assigned key are NOT extra flags.
+function M.resolveLock(object)
+    local types = require('openmw.types')
+    if not object or not object:isValid() or
+        not (types.Door.objectIsInstance(object) or types.Container.objectIsInstance(object)) then
+        return { result = 'INVALID_TARGET' }
+    end
+    local lockable = types.Lockable
+    if not lockable.isLocked(object) then return { result = 'UNLOCKED' } end
+    local key = lockable.getKeyRecord(object)
+    local keyId = key and key.id or ''
+    local level = lockable.getLockLevel(object)
+    if M.isKeyOnlyLock(level, object.recordId, keyId) then return { result = 'KEY_ONLY' } end
+    local row = M.lockTier(level, object.recordId, keyId)
+    return { result = row and 'LOCKED' or 'INVALID_TARGET', tier = row and row.tier }
+end
+
 function M.toolTier(kind, quality)
     local thresholds = kind == 'probe' and cfg.probeQualityThresholds or cfg.lockpickQualityThresholds
     local q = number(quality, 0.0)
@@ -118,12 +137,10 @@ function M.requiredPerkTier(tierRow)
     return math.max(1, math.floor(number(tierRow.requiredPerkTier, tierRow.tier or 99)))
 end
 
-function M.securityPerkTier(status)
+function M.securityPerkTier(status, bonus)
     status = status or {}
-    if status.masterlyLockpicking == true then return 3 end
-    if status.locksmithingLore == true then return 2 end
-    if status.cheapTricks == true then return 1 end
-    return 0
+    local tier = status.masterlyLockpicking == true and 3 or status.locksmithingLore == true and 2 or status.cheapTricks == true and 1 or 0
+    return math.min(3, tier + math.max(0, math.floor(number(bonus, 0))))
 end
 
 function M.tierNameKey(tierRow)

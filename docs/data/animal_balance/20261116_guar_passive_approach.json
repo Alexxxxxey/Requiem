@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED; scoped models and native approach/hit smoke TESTED",
+  "correction": "Only feral Guars flee proximity/rushing. Ordinary/pack watch/turn; actual-hit escape retained.",
+  "tests": {
+    "syntax_checks": 2,
+    "lua_suites": [
+      "small_animal_behavior",
+      "small_animal_observer",
+      "small_animal_movement_tempo",
+      "pack_guar"
+    ],
+    "builder_check": "PASS: no addon changes"
+  },
+  "native": {
+    "guar": {
+      "close_samples": 11,
+      "close_run_samples": 0,
+      "close_max_forward": 0.0,
+      "moving_run_samples_after_hit": 8
+    },
+    "guar_pack": {
+      "close_samples": 11,
+      "close_run_samples": 0,
+      "close_max_forward": 0.0,
+      "moving_run_samples_after_hit": 9
+    },
+    "guar_feral": {
+      "close_samples": 11,
+      "close_run_samples": 7,
+      "close_max_forward": 0.99999743700027,
+      "moving_run_samples_after_hit": 4
+    }
+  },
+  "log_path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-guar-passive-rrxwdwxw/run.log",
+  "log_sha256": "758086701e7b7ba93df79fb6c520d3cb5cd2ef1dbac2fc33aa8306bdbd69cb33",
+  "limits": [
+    "Player close approach is scripted teleport; hit invokes real Combat.onHit with synthetic successful zero-damage receipt.",
+    "No manual weapon-input, native save/load or quest-follow acceptance in this probe.",
+    "Existing content mesh-path and Lua Physics initialization errors remain; external dependencies untouched."
+  ]
+}

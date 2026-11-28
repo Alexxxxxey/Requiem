@@ -49,7 +49,7 @@ end
 
 function M.flatPanelAlpha()
     local cfg = (balance or {}).uiPresentation or {}
-    return tonumber(cfg.flatPanelAlpha) or 0.68
+    return tonumber(cfg.flatPanelAlpha) or 0.60
 end
 
 -- Borderless panel used by the compact Sun's Dusk-inspired Requiem UI.
@@ -69,7 +69,9 @@ function M.flatPanelTemplate(opts)
         }
     end
     return {
-        type = ui.TYPE.Container,
+        -- Container wraps its children. Lists with a fixed viewport need
+        -- their background to cover that viewport even when only one row fits.
+        type = opts.fixed and ui.TYPE.Widget or ui.TYPE.Container,
         content = ui.content({
             {
                 type = ui.TYPE.Image,
@@ -78,7 +80,7 @@ function M.flatPanelTemplate(opts)
                     resource = ui.texture { path='white' },
                     color = opts.color or util.color.hex('000000'),
                     alpha = opts.alpha == nil and M.flatPanelAlpha() or opts.alpha,
-                    size = util.vector2(p.left + p.right, p.top + p.bottom),
+                    size = opts.fixed and util.vector2(0, 0) or util.vector2(p.left + p.right, p.top + p.bottom),
                     propagateEvents = true,
                 },
             },
@@ -87,6 +89,7 @@ function M.flatPanelTemplate(opts)
                 props = {
                     position = util.vector2(p.left, p.top),
                     relativeSize = util.vector2(1, 1),
+                    size = opts.fixed and util.vector2(-p.left - p.right, -p.top - p.bottom) or nil,
                     propagateEvents = true,
                 },
             },

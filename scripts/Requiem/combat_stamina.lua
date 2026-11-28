@@ -2,13 +2,17 @@
 -- Morrowind Requiem v0.96z75a
 -- Skyrim-style Normal Attack / Power Attack stamina layer.
 --
--- MELEE:
+-- PLAYER / native-fallback MELEE:
 --   tap/short hold -> NORMAL
 --   hold >= configured threshold -> POWER
 --
--- OpenMW still performs the native attack internally. At release we refund the
+-- Owned NPC melee instead freezes mode/price on animation release and settles
+-- the total against the actual native fee at Hit (including misses). Interrupted
+-- commits pay once; no controls timer reclassifies or charges these attacks.
+--
+-- On the remaining input-driven route, at release we refund the
 -- engine's continuous melee Fatigue formula, then charge exactly one discrete
--- Requiem cost. This keeps vanilla animations, AI and hit detection intact while
+-- Requiem cost. This keeps that route's native animation/AI/contact while
 -- removing Morrowind's continuous swing-strength stamina economy.
 --
 -- RANGED keeps the additive draw-cost behavior; bows are intentionally
@@ -27,6 +31,7 @@ local self = require('openmw.self')
 local types = require('openmw.types')
 local I = require('openmw.interfaces')
 local balance = require('scripts.Requiem.balance_config')
+local nativeKnockout = require('scripts.Requiem.native_knockout')
 local equipmentStats = require('scripts.Requiem.equipment_stats')
 local armorWeightModel = require('scripts.Requiem.armor_weight')
 local marksmanWeaponClass = require('scripts.Requiem.marksman_weapon_class')
@@ -49,6 +54,7 @@ local rangedDrawCost = 0.0
 local rangedHoldCost = 0.0
 local attackStartingFatigue = nil
 local attackProfile = nil
+local attackFullDrawSeconds = nil
 
 local SKILL_BY_WEAPON_TYPE = {
     [Weapon.TYPE.ShortBladeOneHand] = 'onehanded',
@@ -131,11 +137,12 @@ local function getFatigue()
     return Actor.stats.dynamic.fatigue(self)
 end
 
-local function racialStaminaCostMultiplier()
+local function racialStaminaCostMultiplier(profile)
+    profile = profile or attackProfile
     -- Martial Endurance applies to weapon attacks only. Hand-to-Hand remains
     -- unchanged; blocking is handled independently in guard.lua.
-    if not attackProfile or attackProfile.weapon ~= true then return 1.0 end
-    local reduction = math.max(0.0, math.min(100.0, tonumber((pure.get(self) or {}).staminaCostReductionPercent) or 0.0))
+    if not profile or profile.weapon ~= true then return 1.0 end
+    local reduction = math.max(0.0, math.min(100.0, tonumber((pure.get(self, 'staminaCostReductionPercent') or {}).staminaCostReductionPercent) or 0.0))
     return 1.0 - reduction / 100.0
 end
 
@@ -147,13 +154,20 @@ local function intoxicationStaminaCostMultiplier()
     return math.max(1.0, number(state.attackBlockStaminaCostMultiplier, 1.0))
 end
 
-local function spendFatigue(amount)
+local function spendFatigue(amount, profile, quoted)
     amount = math.max(0.0, number(amount, 0.0))
-        * racialStaminaCostMultiplier()
-        * intoxicationStaminaCostMultiplier()
+        * (quoted and 1 or racialStaminaCostMultiplier(profile) * intoxicationStaminaCostMultiplier())
     if amount <= EPSILON then return 0.0 end
     local fatigue = getFatigue()
     if not fatigue then return 0.0 end
+    if nativeKnockout.isActive() then
+        if number(fatigue.current, 0.0) < 0.0 then return 0.0 end
+        local before = nativeKnockout.virtualCurrent()
+        if before == nil then return 0.0 end
+        local paid = math.min(math.max(0.0, before), amount)
+        if not nativeKnockout.setVirtualCurrent(math.max(0.0, before - amount)) then return 0.0 end
+        return paid
+    end
     local before = number(fatigue.current, 0.0)
     local paid = math.min(math.max(0.0, before), amount)
     fatigue.current = math.max(0.0, before - amount)
@@ -165,6 +179,13 @@ local function refundFatigue(amount)
     if amount <= EPSILON then return 0.0 end
     local fatigue = getFatigue()
     if not fatigue then return 0.0 end
+    if nativeKnockout.isActive() then
+        local before = nativeKnockout.virtualCurrent()
+        if before == nil then return 0.0 end
+        local after = math.min(dynamicMaximum(fatigue), before + amount)
+        if not nativeKnockout.setVirtualCurrent(after) then return 0.0 end
+        return math.max(0.0, after - before)
+    end
     local before = number(fatigue.current, 0.0)
     local maximum = dynamicMaximum(fatigue)
     local after = math.min(maximum, before + amount)
@@ -202,8 +223,12 @@ local function isRangedType(t)
         or t == Weapon.TYPE.MarksmanThrown
 end
 
-local function makeAttackProfile()
-    local weaponItem, record = getRightHandWeapon()
+local function makeAttackProfile(source)
+    local weaponItem, record
+    if source then
+        record=Weapon.record(source)
+        weaponItem=source
+    else weaponItem,record=getRightHandWeapon() end
     if not record then
         local skill = getSkill('handtohand')
         return {
@@ -289,19 +314,20 @@ local function rangedFullDrawSeconds(profile)
     local baseSeconds = math.max(0.05, number(cfg.rangedFullDrawSeconds, 0.80))
     if not profile or profile.rangedKind ~= 'bow' then return baseSeconds end
 
-    -- ranged_handling.lua changes SHOOT playback speed. Mirror that multiplier
-    -- here so draw cost reaches 100% and hold drain begins at the same visual
-    -- point for Light and Heavy bows.
+    -- Mirror ranged_handling.lua's draw factors against the configured reference
+    -- duration. This remains an input timer, not an engine animation clock.
     local handling = (balance.combat or {}).rangedHandling or {}
+    if handling.enabled == false then return baseSeconds end
     local byKind = (handling.animationSpeedMultiplier or {})[profile.rangedKind or ''] or {}
     local speed = profile.rangedClass and byKind[profile.rangedClass] or nil
     if speed == nil then speed = byKind.default end
     speed = math.max(0.05, number(speed, 1.0))
-    speed = speed * math.max(0.05, 1.0 + math.max(0.0, number((pure.get(self) or {}).attackSpeedPercent, 0.0)) / 100.0)
+    local bonuses = pure.get(self, 'attackSpeedPercent', 'attackSlowMultiplier', 'bowDrawSpeedPercent') or {}
+    speed = speed * math.max(0.05, 1.0 + math.max(0.0, number(bonuses.attackSpeedPercent, 0.0)) / 100.0)
+    speed = math.max(0.05, speed * (bonuses.attackSlowMultiplier or 1))
+    speed = speed * math.max(0.05,1.0+math.max(0.0,number(bonuses.bowDrawSpeedPercent,0))/100.0)
 
     -- Quick Shot speeds the same start -> max-attack bow phase by 50%.
-    -- Mirror it here so draw Fatigue still reaches 100% exactly when the bow
-    -- becomes visually fully drawn and hold drain starts immediately after.
     local status = marksmanStatus()
     if status and status.quickShot == true then
         local perkCfg = (((balance.perks or {}).marksman or {}).quickShot or {})
@@ -311,8 +337,18 @@ local function rangedFullDrawSeconds(profile)
     return baseSeconds / speed
 end
 
+local function rangedInitialCosts(profile)
+    local mult=rangedSkillMultiplier(profile.skill)*rangedClassFatigueMultiplier(profile)
+    return math.max(0,number(cfg.rangedExtraBaseCost,2))*mult,
+        profile.fixedDraw and profile.weight>0
+            and profile.weight*math.max(0,number(cfg.rangedWeaponWeightCostAtFullDraw,.35))*mult or 0
+end
+
 local function beginAttack()
     attackProfile = makeAttackProfile()
+    -- Playback speed is fixed when the draw animation phase starts. Keep this
+    -- attack's payment window fixed too when an effect expires during the draw.
+    attackFullDrawSeconds = rangedFullDrawSeconds(attackProfile)
     attackElapsed = 0.0
     attackAccumulatedCost = 0.0
     rangedDrawCost = 0.0
@@ -322,19 +358,12 @@ local function beginAttack()
 
     -- Ranged keeps v0.48 additive behavior.
     if attackProfile.ranged then
-        local mult = rangedSkillMultiplier(attackProfile.skill)
-            * rangedClassFatigueMultiplier(attackProfile)
-        local paidBase = spendFatigue(
-            math.max(0.0, number(cfg.rangedExtraBaseCost, 2.0)) * mult
-        )
+        local baseCost,weightCost=rangedInitialCosts(attackProfile)
+        local paidBase = spendFatigue(baseCost)
         attackAccumulatedCost = attackAccumulatedCost + paidBase
         rangedDrawCost = rangedDrawCost + paidBase
-        if attackProfile.fixedDraw and attackProfile.weight > 0.0 then
-            local paidWeight = spendFatigue(
-                attackProfile.weight
-                * math.max(0.0, number(cfg.rangedWeaponWeightCostAtFullDraw, 0.35))
-                * mult
-            )
+        if weightCost>0 then
+            local paidWeight = spendFatigue(weightCost)
             attackAccumulatedCost = attackAccumulatedCost + paidWeight
             rangedDrawCost = rangedDrawCost + paidWeight
         end
@@ -348,7 +377,7 @@ local function updateRangedDrawCost(dt)
         return
     end
 
-    local fullDrawSeconds = rangedFullDrawSeconds(attackProfile)
+    local fullDrawSeconds = attackFullDrawSeconds
     local oldElapsed = math.min(attackElapsed, fullDrawSeconds)
     local newElapsed = math.min(attackElapsed + dt, fullDrawSeconds)
     if newElapsed <= oldElapsed + EPSILON then return end
@@ -375,7 +404,7 @@ local function updateRangedHoldCost(dt)
         return
     end
 
-    local fullDrawSeconds = rangedFullDrawSeconds(attackProfile)
+    local fullDrawSeconds = attackFullDrawSeconds
     local oldElapsed = attackElapsed
     local newElapsed = attackElapsed + dt
     if newElapsed <= fullDrawSeconds + EPSILON then return end
@@ -396,7 +425,8 @@ local function getNativeMeleeStrengthEstimate()
     return clamp(attackElapsed / full, 0.0, 1.0)
 end
 
-local function calculateNativeMeleeCost(strength)
+local function calculateNativeMeleeCost(strength, profile)
+    profile=profile or attackProfile
     local encumbrance = 0.0
     local capacity = 0.0
     pcall(function() encumbrance = number(Actor.getEncumbrance(self), 0.0) end)
@@ -408,9 +438,9 @@ local function calculateNativeMeleeCost(strength)
 
     local native = number(core.getGMST('fFatigueAttackBase'), 0.0)
         + normalizedEncumbrance * number(core.getGMST('fFatigueAttackMult'), 0.0)
-    if attackProfile and attackProfile.weight > 0.0 then
+    if profile and profile.weight > 0.0 then
         native = native
-            + attackProfile.weight
+            + profile.weight
             * clamp(strength, 0.0, 1.0)
             * number(core.getGMST('fWeaponFatigueMult'), 0.0)
     end
@@ -434,7 +464,7 @@ local function getMeleeMode()
     end
 
     local threshold = math.max(0.05, number(modeCfg.powerHoldSeconds, 0.35))
-    if attackElapsed >= threshold then return 'POWER' end
+    if attackElapsed >= threshold and not ((self.type==NPC or self.type==Player) and Actor.isSwimming(self)) then return 'POWER' end
     return 'NORMAL'
 end
 
@@ -482,10 +512,11 @@ local function armorPowerAttackPenaltyMultiplier(mode)
     return 1.0 + weight / reference, weight
 end
 
-local function calculateDiscreteMeleeCost(mode)
-    local weight = attackProfile and attackProfile.weight or 0.0
-    local skill = attackProfile and attackProfile.skill or 100.0
-    local skillId = attackProfile and attackProfile.skillId or 'unknown'
+local function calculateDiscreteMeleeCost(mode, profile)
+    profile = profile or attackProfile
+    local weight = profile and profile.weight or 0.0
+    local skill = profile and profile.skill or 100.0
+    local skillId = profile and profile.skillId or 'unknown'
     local skillMult
     local weightMult = perkWeaponWeightFatigueMultiplier(skillId)
     if mode == 'POWER' then
@@ -509,6 +540,24 @@ local function calculateDiscreteMeleeCost(mode)
     return raw * skillMult * perkMult, skillMult, perkMult, weightMult
 end
 
+-- Read-only quote from the same profile/formula/multipliers used by payment.
+-- AttackTempo owns admission and latches the result before native release cost.
+local function canAffordPowerAttack()
+    local profile = attackProfile or makeAttackProfile()
+    if not profile or profile.ranged then return false, 0.0 end
+    local cost = calculateDiscreteMeleeCost('POWER', profile)
+    cost = math.max(0.0, cost)
+        * racialStaminaCostMultiplier(profile) * intoxicationStaminaCostMultiplier()
+    local fatigue = getFatigue()
+    if not fatigue or nativeKnockout.isActive() then return false, cost end
+    return number(fatigue.current, 0.0) >= cost, cost
+end
+
+local function clearAttack()
+    activeAttack,attackProfile,attackFullDrawSeconds,attackStartingFatigue=false,nil,nil,nil
+    attackElapsed,attackAccumulatedCost,rangedDrawCost,rangedHoldCost=0,0,0,0
+end
+
 local function finishAttack()
     if not attackProfile then
         activeAttack = false
@@ -520,7 +569,7 @@ local function finishAttack()
             local fatigue = getFatigue()
             local after = fatigue and number(fatigue.current, 0.0) or 0.0
             local maximum = fatigue and dynamicMaximum(fatigue) or 0.0
-            local full = rangedFullDrawSeconds(attackProfile)
+            local full = attackFullDrawSeconds
             if requiemDebugEnabled() then print(string.format(
                 '[Requiem:AttackStamina] RANGED actor=%s | %s | class=%s handling x%.2f | SkillDiag(%s) %.1f training x%.2f | total x%.2f | Draw %.2f | DrawCost %.2f | HoldCost %.2f | Extra %.2f | Fatigue %.2f -> %.2f / %.2f',
                 tostring(self), attackProfile.name, tostring(attackProfile.rangedClass or '-'),
@@ -560,13 +609,70 @@ local function finishAttack()
         end
     end
 
-    activeAttack = false
-    attackElapsed = 0.0
-    attackAccumulatedCost = 0.0
-    rangedDrawCost = 0.0
-    rangedHoldCost = 0.0
-    attackStartingFatigue = nil
-    attackProfile = nil
+    clearAttack()
+end
+
+-- NPC weapon attacks are committed by the actual animation release, never by
+-- controls.use's independent elapsed clock. Payment and native reconciliation
+-- share a bounded, actor-local receipt; a cancelled/pre-load swing cannot pay
+-- or refund a second time.
+local npcPayment
+local npcLoadedPayment=false
+local cancelNpcMelee
+local function commitNpcMelee(serial, weapon, requestedMode)
+    if npcLoadedPayment then npcLoadedPayment=false;cancelNpcMelee(npcPayment.serial) end
+    if not require('scripts.Requiem.bow_enchantments').ownsNpcContact(self,weapon)
+        or type(serial)~='number' or serial<1 or serial%1~=0
+        or (requestedMode~='POWER' and requestedMode~='NORMAL') then return nil end
+    if npcPayment and serial<=npcPayment.serial then
+        if serial==npcPayment.serial and weapon==npcPayment.weapon then return npcPayment.mode end
+        return nil
+    end
+    local current=getRightHandWeapon()
+    if current~=weapon or Actor.isDead(self) then return nil end
+    local profile=makeAttackProfile(weapon)
+    local mode=requestedMode
+    local cost=calculateDiscreteMeleeCost(mode,profile)
+    local finalCost=cost*racialStaminaCostMultiplier(profile)*intoxicationStaminaCostMultiplier()
+    if mode=='POWER' and (nativeKnockout.isActive() or not getFatigue()
+        or number(getFatigue().current,0)<finalCost) then
+        mode='NORMAL';cost=calculateDiscreteMeleeCost(mode,profile)
+    end
+    finalCost=cost*racialStaminaCostMultiplier(profile)*intoxicationStaminaCostMultiplier()
+    npcPayment={serial=serial,weapon=weapon,mode=mode,cost=finalCost}
+    if DEBUG and requiemDebugEnabled() then print(string.format(
+        '[Requiem:NpcMeleeStamina] RELEASE actor=%s serial=%s requested=%s mode=%s committed=%.4f',
+        tostring(self),serial,requestedMode,mode,finalCost)) end
+    return mode
+end
+local function settleNpcMelee(serial,nativeStrength)
+    local row=npcPayment
+    if not row or row.serial~=serial or row.settled then return end
+    row.settled=true
+    -- Npc::hit charges even an empty/missed victim. It uses the CURRENT native
+    -- WEAP weight, not Requiem's logical construction weight, and the strength
+    -- retained by C++ before we restore the released animation's visual pose.
+    local _,record=getRightHandWeapon()
+    local nativeCost=calculateNativeMeleeCost(nativeStrength,{weight=record and record.weight or 0})
+    -- Settle the committed total at Hit. Paying in full at release and then
+    -- refunding nativeCost creates free Fatigue at zero: native subtraction
+    -- clamps at zero. For cost >= nativeCost this net debit is exact even when
+    -- either debit exhausts the actor. Never manufacture a positive refund
+    -- from a clamped-zero native balance under unusually large cost discounts.
+    local credit=cfg.refundNativeMeleeCost~=false and nativeCost or 0
+    local remaining=row.cost-credit
+    local adjusted
+    if remaining>=0 then adjusted=-spendFatigue(remaining,nil,true)
+    elseif number(getFatigue().current,0)>0 then adjusted=refundFatigue(-remaining)
+    else adjusted=0 end
+    if DEBUG and requiemDebugEnabled() then print(string.format(
+        '[Requiem:NpcMeleeStamina] HIT actor=%s serial=%s mode=%s nativeStrength=%.4f native=%.4f total=%.4f correction=%.4f',
+        tostring(self),serial,row.mode,nativeStrength,nativeCost,row.cost,adjusted)) end
+end
+cancelNpcMelee=function(serial)
+    if not npcPayment or npcPayment.serial~=serial or npcPayment.settled then return end
+    npcPayment.settled=true
+    spendFatigue(npcPayment.cost,nil,true)
 end
 
 local function shouldTrackAttack()
@@ -577,7 +683,17 @@ local function shouldTrackAttack()
 end
 
 local function onUpdate(dt)
+    if npcLoadedPayment then npcLoadedPayment=false;cancelNpcMelee(npcPayment.serial) end
+    if self.type==NPC and require('scripts.Requiem.bow_enchantments').ownsNpcContact(self,getRightHandWeapon()) then
+        activeAttack=false;attackProfile=nil;attackElapsed=0;attackFullDrawSeconds=nil
+        return
+    end
     dt = math.max(0.0, number(dt, 0.0))
+    if self.type==Player and Actor.getStance(self)==Actor.STANCE.Weapon
+        and require('scripts.Requiem.airborne_attack').inJump(Actor,self) then
+        clearAttack()
+        return
+    end
     local attacking = shouldTrackAttack()
     if attacking then
         if not activeAttack then
@@ -594,7 +710,49 @@ local function onUpdate(dt)
     end
 end
 
-local function onLoad()
+-- A custom left throw does not enter native controls.use or the native throw
+-- action. Reuse this owner's exact ranged profile/costs without borrowing the
+-- weapon in CarriedRight or starting a second native attack.
+local offhandShots={byId={},order={}}
+function offhandShots.fired(data)
+    if self.type~=Player or type(data)~='table' or type(data.shotId)~='string' or data.shotId==''
+        or type(data.recordId)~='string' or offhandShots.byId[data.shotId] then return end
+    local record=Weapon.record(data.recordId)
+    if not record or record.type~=Weapon.TYPE.MarksmanThrown then return end
+    local row={shotId=data.shotId,recordId=data.recordId}
+    offhandShots.byId[row.shotId]=row;offhandShots.order[#offhandShots.order+1]=row.shotId
+    while #offhandShots.order>balance.combat.meleeContact.recentHitLimit do
+        offhandShots.byId[table.remove(offhandShots.order,1)]=nil
+    end
+    if cfg.enabled~=false then
+        local profile=makeAttackProfile(data.recordId)
+        local baseCost,weightCost=rangedInitialCosts(profile)
+        local nativeCost=calculateNativeMeleeCost(1,profile)
+        row.fatiguePaid=spendFatigue(nativeCost+baseCost+weightCost,profile)
+    end
+end
+function offhandShots.confirmed(data)
+    if self.type~=Player or type(data)~='table' then return end
+    local row=offhandShots.byId[data.shotId]
+    if not row or row.recordId~=data.recordId or row.xp then return end
+    row.xp=true -- consume before asynchronous progression or another callback
+    self.object:sendEvent('Requiem_ConvertedContactSkillUse',{
+        skillId='marksman',scale=1,outcome='OFFHAND_CONTACT',source='ranged',
+    })
+    if data.enchantmentApplied==true and I.SkillProgression then
+        I.SkillProgression.skillUsed('enchant',{
+            useType=I.SkillProgression.SKILL_USE_TYPES.Enchant_CastOnStrike,
+        })
+    end
+end
+function offhandShots.save()
+    local rows={}
+    for _,id in ipairs(offhandShots.order) do rows[#rows+1]=offhandShots.byId[id] end
+    return {offhandShots=rows}
+end
+local function onLoad(data)
+    npcPayment=type(data)=='table' and data.npcPayment or nil
+    npcLoadedPayment=npcPayment~=nil and not npcPayment.settled
     activeAttack = false
     attackElapsed = 0.0
     attackAccumulatedCost = 0.0
@@ -602,11 +760,33 @@ local function onLoad()
     rangedHoldCost = 0.0
     attackStartingFatigue = nil
     attackProfile = nil
+    attackFullDrawSeconds = nil
+    offhandShots.byId,offhandShots.order={},{}
+    for _,row in ipairs(type(data)=='table' and data.offhandShots or {}) do
+        if type(row)=='table' and type(row.shotId)=='string' and type(row.recordId)=='string'
+            and not offhandShots.byId[row.shotId] then
+            offhandShots.byId[row.shotId]=row;offhandShots.order[#offhandShots.order+1]=row.shotId
+        end
+    end
+    while #offhandShots.order>balance.combat.meleeContact.recentHitLimit do
+        offhandShots.byId[table.remove(offhandShots.order,1)]=nil
+    end
 end
 
 return {
+    interfaceName = 'RequiemAttackStamina',
+    interface = { version = 2, canAffordPowerAttack = canAffordPowerAttack,
+        commitNpcMelee=commitNpcMelee, settleNpcMelee=settleNpcMelee, cancelNpcMelee=cancelNpcMelee },
     engineHandlers = {
         onUpdate = onUpdate,
         onLoad = onLoad,
+        onSave = function()
+            local data=offhandShots.save()
+            if npcPayment then data.npcPayment={serial=npcPayment.serial,mode=npcPayment.mode,
+                cost=npcPayment.cost,settled=npcPayment.settled} end
+            return data
+        end,
     },
+    eventHandlers={RequiemOffhandThrownFired=offhandShots.fired,
+        RequiemOffhandThrownHitConfirmed=offhandShots.confirmed},
 }

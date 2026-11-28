@@ -1,0 +1,67 @@
+{
+  "directories": [
+    "Animations",
+    "CF_recipes",
+    "textures",
+    "l10n",
+    "licenses",
+    "meshes",
+    "THIRD_PARTY_LICENSES",
+    "icons",
+    "scripts",
+    "Sound",
+    "mygui",
+    "compat",
+    "optional",
+    "docs/assets/ore_placement",
+    "docs/assets/requiem_cities",
+    "tools/native_theme_source/openmw_0_51"
+  ],
+  "files": [
+    "Requiem.omwscripts",
+    "Requiem.omwaddon",
+    "Requiem_RU.omwaddon",
+    "Requiem_EN.omwaddon",
+    "README.md",
+    "PROPERTY_DEBUG_TEST_RU.txt",
+    "PROPERTY_CATALOG_TEST_RU.txt",
+    "PROPERTY_WATCH_TEST_RU.txt",
+    "ORE_PLACEMENT_TEST_RU.txt",
+    "docs/DESIGN/ORE_PLACEMENT_PLAN.csv",
+    "docs/DESIGN/ORE_CANDIDATE_AUDIT.csv",
+    "docs/DESIGN/ORE_PLACEMENT_VEINS.csv",
+    "docs/DESIGN/ORE_PLACEMENT_MAPS.md",
+    "docs/DESIGN/REQUIEM_CITIES.md",
+    "docs/audits/BALMORA_BUILDINGS.md",
+    "tools/build_requiem_native_theme.py"
+  ],
+  "script_data_roots": [
+    {
+      "directory": "",
+      "registration": "Requiem.omwscripts"
+    },
+    {
+      "directory": "optional/requiem_cities",
+      "registration": "Requiem_Cities.omwscripts"
+    },
+    {
+      "directory": "optional/requiem_ui",
+      "registration": "RequiemUI.omwscripts"
+    },
+    {
+      "directory": "optional/requiem_hud",
+      "registration": "RequiemHUD.omwscripts"
+    },
+    {
+      "directory": "optional/requiem_suns_dusk",
+      "registration": "RequiemSunsDusk.omwscripts"
+    }
+  ],
+  "exclude_components": [
+    "__pycache__"
+  ],
+  "exclude_suffixes": [
+    ".pyc",
+    ".pyo"
+  ]
+}

@@ -4,6 +4,7 @@
 -- can use exactly the same rounding and coefficients.
 
 local balance = require('scripts.Requiem.balance_config')
+local rankedDuration = require('scripts.Requiem.ranked_duration')
 
 local M = {}
 
@@ -16,7 +17,7 @@ local function number(value, fallback)
 end
 
 function M.skillStep(value)
-    return math.max(0, math.min(100, math.floor(number(value, 0.0) + 0.00001)))
+    return rankedDuration.skillStep(value)
 end
 
 function M.boundPercentPerSkill()
@@ -89,11 +90,86 @@ function M.stabilizedPercentPerSkill(rank)
 end
 
 function M.stabilizedMultiplier(rank, skill)
-    return 1.0 + M.skillStep(skill) * M.stabilizedPercentPerSkill(rank) / 100.0
+    return rankedDuration.multiplier(skill, M.stabilizedPercentPerSkill(rank))
 end
 
 function M.stabilizedDuration(baseDuration, rank, skill)
     return math.max(1, math.floor(math.max(0.1, number(baseDuration, 60.0)) * M.stabilizedMultiplier(rank, skill) + 0.5))
+end
+
+-- The actor owner supplies the live magnitude; LOAD never imports engine APIs.
+function M.summonMultiplier(bonusPercent)
+    return 1.0 + math.max(0.0, number(bonusPercent, 0.0)) / 100.0
+end
+
+-- Creature lifetime bonuses add together before they multiply the existing
+-- perk/cast result. Keep the tag selection in this pure helper so LOAD and the
+-- live owner cannot disagree about which typed item applies.
+function M.summonBonusKeys(meta)
+    local tags = type(meta) == 'table' and meta.tags or nil
+    if type(tags) ~= 'table' or tags.summon ~= true then return {} end
+    local keys = { 'summonDuration' }
+    if tags.undead == true then
+        keys[#keys + 1] = 'undeadSummonDuration'
+    elseif tags.daedra == true then
+        keys[#keys + 1] = 'daedraSummonDuration'
+    end
+    return keys
+end
+
+function M.summonBonusPercent(meta, magnitude)
+    local bonus = 0.0
+    for _, key in ipairs(M.summonBonusKeys(meta)) do
+        bonus = bonus + math.max(0.0, number(magnitude(key), 0.0))
+    end
+    return bonus
+end
+
+-- Status records must exist before a future actor equips these passives. Each
+-- slot contributes either no item or one of its authored profiles; alternatives
+-- in the same physical slot must not be treated as simultaneous equipment.
+-- Native Ring8 occupies either of two slots, including two copies of one ring.
+function M.possibleSummonBonuses(meta)
+    local eligible = {}
+    for _, key in ipairs(M.summonBonusKeys(meta)) do eligible[key] = true end
+    if next(eligible) == nil then return { 0.0 } end
+
+    local bySlot = {}
+    local itemCfg = balance.enchantingMvp or {}
+    for _, family in ipairs({ 'glovePassives', 'beltPassives', 'robePassives', 'amuletPassives', 'ringPassives', 'helmetPassives' }) do
+        for _, profile in ipairs((itemCfg[family] or {}).profiles or {}) do
+            local bonus = 0.0
+            for _, effect in ipairs(profile.effects or {}) do
+                if eligible[effect.key] then
+                    bonus = bonus + math.max(0.0, number(effect.magnitude, 0.0))
+                end
+            end
+            -- ARMO Helmet0 is one physical slot; its two Bloodworm identities
+            -- are alternatives. Keep ARMO and CLOT numeric type spaces apart.
+            local armorType=tonumber(profile.sourceArmorType)
+            local slot = armorType and ('armor:'..armorType) or tonumber(profile.sourceClothingType)
+            if bonus > 0.0 and slot then
+                bySlot[slot] = bySlot[slot] or { [0.0] = true }
+                bySlot[slot][bonus] = true
+            end
+        end
+    end
+
+    local sums = { [0.0] = true }
+    for clothingType, choices in pairs(bySlot) do
+        local slotCount = clothingType == 8 and 2 or 1 -- Native CLOT Ring type, not a balance limit.
+        for _ = 1, slotCount do
+            local combined = {}
+            for sum in pairs(sums) do
+                for bonus in pairs(choices) do combined[sum + bonus] = true end
+            end
+            sums = combined
+        end
+    end
+    local values = {}
+    for bonus in pairs(sums) do values[#values + 1] = bonus end
+    table.sort(values)
+    return values
 end
 
 return M

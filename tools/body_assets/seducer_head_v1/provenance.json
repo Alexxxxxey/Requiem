@@ -1,0 +1,63 @@
+{
+  "sourceAssetLicense": "CC0-1.0",
+  "repository": "https://github.com/makehumancommunity/mpfb2",
+  "commit": "9de0707fdc88438d7c53a1a2ac7937d9221e2431",
+  "licenseSource": "https://github.com/makehumancommunity/mpfb2/blob/9de0707fdc88438d7c53a1a2ac7937d9221e2431/LICENSE.md",
+  "licensePath": "/private/tmp/requiem_seducer_mpfb_source/LICENSE.md",
+  "baseHeader": [
+    "# This is a mesh file for MakeHuman",
+    "#",
+    "# This asset was explicitly released as CC0 in september 2020. The license",
+    "# text for CC0 can be found in the root of this repository.",
+    "#",
+    "# The copyright holders at the point of the release to CC0 were:",
+    "#",
+    "# Copyright (C) 2020 Data Collection AB, https://www.datacollection.se",
+    "# Copyright (C) 2020 Joel Palmius",
+    "# Copyright (C) 2020 Jonas Hauquier",
+    "#",
+    "# The primary legal contact for MakeHuman is Data Collection AB.",
+    "#",
+    "# For more information, see homepage at http://www.makehumancommunity.org",
+    "#"
+  ],
+  "inputs": {
+    "base.obj": {
+      "path": "/private/tmp/requiem_seducer_mpfb_source/base.obj",
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/9de0707fdc88438d7c53a1a2ac7937d9221e2431/src/mpfb/data/3dobjs/base.obj"
+    },
+    "caucasian-female-young.target.gz": {
+      "path": "/private/tmp/requiem_seducer_mpfb_source/caucasian-female-young.target.gz",
+      "sha256": "e9d6212373ac5f1e2c596fa145e363385f4d169c3c6c88ede3bab93b681af041",
+      "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/9de0707fdc88438d7c53a1a2ac7937d9221e2431/src/mpfb/data/targets/macrodetails/caucasian-female-young.target.gz"
+    },
+    "LICENSE.md": {
+      "path": "/private/tmp/requiem_seducer_mpfb_source/LICENSE.md",
+      "sha256": "5cefb60680cb9efd4550a2e65d719021cfbec9dad3658481d11d48ae863ce04d",
+      "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/9de0707fdc88438d7c53a1a2ac7937d9221e2431/LICENSE.md"
+    }
+  },
+  "derivedHead": {
+    "path": "female_head.json",
+    "sha256": "c64fe01dec84ba480b38170ece21d37522360d4768e93bfaf55297f99de41166",
+    "vertices": 4354,
+    "faces": 4328
+  },
+  "topology": {
+    "nonManifoldEdges": 0,
+    "boundaryComponents": 1,
+    "neckBoundaryNodes": 50,
+    "neckCutY": 5.4
+  },
+  "sourceFilesUnchanged": true,
+  "programLogicImported": false,
+  "addonInstalled": false,
+  "notes": [
+    "Only the explicitly supplied graphical assets are consumed; this tool never downloads or edits dependencies.",
+    "Female-young macro is additive at1.0; body topology, per-corner UVs and source-face provenance are retained.",
+    "Eye/tooth/tongue/eyelash helper meshes and joint markers are placement guides, not final character assets.",
+    "Source axes are X horizontal, Y up, Z front; swap Y/Z with face/UV winding reversal if mapping to +Y-front native coordinates.",
+    "This head extraction is not proof of native neck attachment, animation, shader or final appearance."
+  ]
+}

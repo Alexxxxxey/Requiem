@@ -24,6 +24,15 @@
 			<Widget type="Widget" position="15 8 176 371" align="Right VStretch">
 				<Widget type="MWList" skin="MW_SimpleList" position="0 -24 176 395" name="TopicsList" align="Left Top HStretch">
 				</Widget>
+				<!-- Native NPC admission shifts the clipped list down. Catch the remaining
+				     part of its first button at the same font height, above every real service. -->
+				<Widget type="AutoSizedEditBox" skin="SandText" position="0 -14 176 1"
+				        align="Left Top" name="RequiemPersuasionHitMask">
+					<Property key="Caption" value="#{sPersuasion}"/>
+					<Property key="Alpha" value="0"/>
+					<Property key="NeedKey" value="false"/>
+					<Property key="NeedMouse" value="true"/>
+				</Widget>
 			</Widget>
 
 			<!-- The Goodbye button -->

@@ -7,7 +7,6 @@
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
-local animation = require('openmw.animation')
 local async = require('openmw.async')
 local camera = require('openmw.camera')
 local core = require('openmw.core')
@@ -22,8 +21,10 @@ local util = require('openmw.util')
 
 local balance = require('scripts.Requiem.balance_config')
 local contextUi = require('scripts.Requiem.context_ui')
+local itemPicker = require('scripts.Requiem.item_picker_ui')
 local common = require('scripts.Requiem.guard_common')
 local securityRules = require('scripts.Requiem.security_rules')
+local bookReadRules = require('scripts.Requiem.book_read_rules')
 
 local Actor = types.Actor
 local Apparatus = types.Apparatus
@@ -44,21 +45,31 @@ local legacySecuritySettings = storage.playerSection(common.securitySettingsGrou
 local hasUsableProbeInInventory
 
 local prompt = nil
+local worldCardUntil = 0
+local promptDelegated = false
 local choice = nil
+local probeHints
+local probeChoices = {}
+local probeChoiceIndex = nil
+local probeChoiceOffset = 0
+local PROBE_VISIBLE_ROWS = 5
 local ownsInterfaceMode = false
+local placement=require('scripts.Requiem.window_placement')
+local probeWindow=placement.new('ProbeChoice',function()return choice end,function()
+    return ownsInterfaceMode and itemPicker.keyboardAllowed('context-probe')
+end)
+local probePageRows = PROBE_VISIBLE_ROWS
+local probeViewport
 local target = nil
 local scanTimer = 0
 local rayPending = false
 local raySerial = 0
 local missTime = 0
+local frameScanAt
+local frameSurface
 local controlsCaptured = false
-local CHOICE_TARGET_MAX_EXTRA = 48.0
 local probeAvailabilityCached = false
 local probeAvailabilityCacheUntil = 0.0
-local temporaryProbeState = nil
-local temporaryProbeSerial = 0
-local probeRestoreGeneration = 0
-local CONTEXT_PROBE_VFX_ID = 'requiem_context_probe_visual'
 
 local function number(v, fallback)
     v = tonumber(v)
@@ -87,7 +98,12 @@ local function destroyPrompt()
 end
 
 local function destroyChoice()
+    probeWindow.finish()
+    itemPicker.unregisterKeyboardMenu('context-probe')
+    itemPicker.hideTooltip()
     if choice then choice:destroy(); choice = nil end
+    if probeHints then probeHints.destroy() end
+    probeChoices={};probeChoiceIndex=nil;probeChoiceOffset=0
     if ownsInterfaceMode and I.UI and I.UI.removeMode then
         pcall(I.UI.removeMode, 'Interface')
     end
@@ -111,7 +127,7 @@ local function releaseControls()
 end
 
 local function refreshControls()
-    if choice or target then captureControls() else releaseControls() end
+    if choice or (target and target.kind ~= 'lock-info' and target.binding ~= 'Activate') then captureControls() else releaseControls() end
 end
 
 local function playerRecordId()
@@ -207,27 +223,16 @@ local function lockDetail(object)
     return localized('ContextLockTier', { tier=tier }, 'Lock: ' .. tier)
 end
 
-local function withinContextUseDistance(object, extra, hitPos)
+local function withinContextUseDistance(object, hitPos)
     if not validObject(object) then return false end
-    local maxDistance = math.max(1.0, number(core.getGMST('iMaxActivateDist'), 192.0) + number(extra, 0))
+    local maxDistance=require('scripts.Requiem.world_interaction_range').limit()
 
-    -- Large statics (fireplaces, ovens, long anvils, etc.) can have their record
-    -- origin far away from the visible surface the player is actually aiming at.
-    -- Prefer the rendering-ray hit point so contextual reach matches what the
-    -- player sees, and fall back to the reference origin for non-ray callers.
-    if hitPos then
-        local okHit, hitDistance = pcall(function()
-            local cameraDistance = (hitPos - camera.getPosition()):length()
-            local playerDistance = (hitPos - self.position):length()
-            return math.min(cameraDistance, playerDistance)
-        end)
-        if okHit and hitDistance ~= nil then
-            return hitDistance <= maxDistance
-        end
-    end
-
-    local ok, distance = pcall(function() return (object.position - self.position):length() end)
-    return ok and distance <= maxDistance
+    -- Use the aimed surface, with the same actual camera compensation as
+    -- native activation. Object origins are only for non-ray callers.
+    local ok,distance=pcall(function()
+        return require('scripts.Requiem.world_focus').interactionDistance(hitPos or object.position)
+    end)
+    return ok and distance<=maxDistance
 end
 
 local function settingEnabled(key, legacySection)
@@ -291,83 +296,126 @@ local function suppressDoorInspectionInSettlement(object)
     return tostring(cell.name or '') ~= ''
 end
 
-local function targetFromRayResult(result)
+local function withinBookReadDistance(object,hitPos)
+    return withinContextUseDistance(object,hitPos)
+end
+
+-- Presentation uses this same classifier, skipping only reach. Preview results
+-- are descriptors, never assigned to the actual target or used to capture F.
+local function targetFromRayResult(result,preview)
     local object = result and result.hitObject
     if not validObject(object) then return nil end
+    local function admit(t,inRange)
+        if not inRange and not preview then return nil end
+        t.outOfRange=not inRange
+        t.disabled=not inRange
+        t.rangeLimited=t.kind~='lock-info'
+        t.activationInRange=inRange
+        t.hitOffset=result.hitPos and result.hitPos-object.position or nil
+        return t
+    end
+    local chairs=I.RequiemChair
+    if chairs then
+        local title,allowed,tooFar=chairs.describe(object,result.hitPos,preview)
+        if title then return admit({kind='chair',object=object,title=title,binding='Activate',blocked=not allowed},not tooFar) end
+    end
+    local beds=I.RequiemBed
+    local title,tooFar
+    if beds then title,tooFar=beds.describe(object,result.hitPos,preview) end
+    if title then return admit({kind='bed',object=object,title=title,binding='Activate'},not tooFar) end
 
-    local smithing = smithingStation(object)
+    local near=withinContextUseDistance(object,result.hitPos)
+    if contextCfg.enabled == false then
+        local detail=lockDetail(object)
+        if detail then return admit({kind='lock-info',object=object,recordId=lower(object.recordId),detail=detail},near) end
+        return nil
+    end
+    if I.RequiemPackGuar then
+        local _,label,order=I.RequiemPackGuar.describe(object)
+        if order then return admit({kind='pack-guar',object=object,order=order,label=label},near) end
+    end
+    if bookReadRules.canReadWorld(object,self) then
+        return admit({kind='book-read',object=object,recordId=lower(object.recordId)},withinBookReadDistance(object,result.hitPos))
+    end
+    local pockets=I.RequiemPickpocket
+    if pockets then
+        local allowed=pockets.canOffer(object,result.hitPos)
+        if allowed or (preview and pockets.canPreview and pockets.canPreview(object)) then
+            return admit({kind='pickpocket',object=object,recordId=lower(object.recordId)},allowed)
+        end
+    end
+    local smithing=smithingStation(object)
     if smithing then
-        local api = I.RequiemSmithingUpgrade
-        local portable = api and type(api.isPortableMode) == 'function' and api.isPortableMode() == true
-        if not portable then return smithing end
+        local api=I.RequiemSmithingUpgrade
+        local portable=api and type(api.isPortableMode)=='function' and api.isPortableMode()==true
+        if not portable then
+            return admit(smithing,near)
+        end
     end
-
-    local enchanting = configuredContextTarget(
-        object, 'enchanting', contextCfg.enchantingTargetRecordIds, contextCfg.enchantingTargetRecordIdPatterns)
-    if enchanting and withinContextUseDistance(object, CHOICE_TARGET_MAX_EXTRA, result and result.hitPos) then return enchanting end
-
-    local cooking = configuredContextTarget(
-        object, 'cooking', contextCfg.cookingTargetRecordIds, contextCfg.cookingTargetRecordIdPatterns)
+    local enchanting=configuredContextTarget(
+        object,'enchanting',contextCfg.enchantingTargetRecordIds,contextCfg.enchantingTargetRecordIdPatterns)
+    if enchanting then return admit(enchanting,near) end
+    local cooking=configuredContextTarget(
+        object,'cooking',contextCfg.cookingTargetRecordIds,contextCfg.cookingTargetRecordIdPatterns)
     if not cooking then
-        local compat = I.RequiemSunsDuskCompat
-        if compat and type(compat.isActive) == 'function' and compat.isActive() == true
-            and type(compat.isCookingTarget) == 'function' then
-            local ok, yes = pcall(compat.isCookingTarget, object)
-            if ok and yes == true then
-                cooking = { kind='cooking', object=object, recordId=lower(object.recordId), source='suns-dusk-compat' }
+        local compat=I.RequiemSunsDuskCompat
+        if compat and type(compat.isActive)=='function' and compat.isActive()==true
+            and type(compat.isCookingTarget)=='function' then
+            local ok,yes=pcall(compat.isCookingTarget,object)
+            if ok and yes==true then
+                cooking={kind='cooking',object=object,recordId=lower(object.recordId),source='suns-dusk-compat'}
             end
         end
     end
-    if cooking and withinContextUseDistance(object, CHOICE_TARGET_MAX_EXTRA, result and result.hitPos) then return cooking end
-
-    if withinContextUseDistance(object, CHOICE_TARGET_MAX_EXTRA, result and result.hitPos) then
-        local okContainer, isContainer = pcall(Container.objectIsInstance, object)
-        local okDoor, isDoor = pcall(Door.objectIsInstance, object)
-        if (okContainer and isContainer == true) or (okDoor and isDoor == true) then
+    if cooking then return admit(cooking,near) end
+    if near or preview then
+        local okContainer,isContainer=pcall(Container.objectIsInstance,object)
+        local okDoor,isDoor=pcall(Door.objectIsInstance,object)
+        if (okContainer and isContainer==true) or (okDoor and isDoor==true) then
+            local detail=lockDetail(object)
             if detectedTrap(object) then
-                if trapDisarmContextActionEnabled() then
-                    return { kind='trap-disarm', object=object, recordId=lower(object.recordId), detail=lockDetail(object) }
+                if trapDisarmContextActionEnabled() and hasSecurityRootPerk()
+                    and hasUsableProbeInInventory and hasUsableProbeInInventory() then
+                    return admit({kind='trap-disarm',object=object,recordId=lower(object.recordId),detail=detail},near)
                 end
-                return nil
+            elseif not knownSafeLockable(object) and canOfferTrapInspection()
+                and not suppressDoorInspectionInSettlement(object) then
+                return admit({kind='container',object=object,recordId=lower(object.recordId),detail=detail},near)
             end
-            -- Once the player has opened this reference, or Requiem has already
-            -- cleared/disarmed its trap, do not keep offering redundant inspection.
-            if knownSafeLockable(object) then return nil end
-            if canOfferTrapInspection() and not suppressDoorInspectionInSettlement(object) then
-                return { kind='container', object=object, recordId=lower(object.recordId), detail=lockDetail(object) }
-            end
+            if detail then return admit({kind='lock-info',object=object,recordId=lower(object.recordId),detail=detail},near) end
         end
     end
-
-    local okApp, isApp = pcall(Apparatus.objectIsInstance, object)
-    if okApp and isApp == true and withinContextUseDistance(object, CHOICE_TARGET_MAX_EXTRA, result and result.hitPos) and not takingWouldBeOwnershipCrime(object) then
-        return {
-            kind='alchemy',
-            object=object,
-            recordId=lower(object.recordId),
-        }
+    local okApp,isApp=pcall(Apparatus.objectIsInstance,object)
+    if okApp and isApp==true and not takingWouldBeOwnershipCrime(object) then
+        return admit({kind='alchemy',object=object,recordId=lower(object.recordId)},near)
     end
     return nil
 end
 
 local function rayEndpoints()
-    local from = camera.getPosition()
-    local dir = camera.viewportToWorldVector(util.vector2(0.5, 0.5)):normalize()
-    local distance = math.max(number(core.getGMST('iMaxActivateDist'), 192.0), number(smithCfg.forgeDistance, 320.0))
-    return from, from + dir * distance
+    return require('scripts.Requiem.world_focus').rayEndpoints()
 end
 
 local function targetSame(a, b)
     if not a or not b then return a == b end
-    return a.kind == b.kind and a.object == b.object and a.stationKind == b.stationKind and a.detail == b.detail
+    return a.kind == b.kind and a.object == b.object and a.stationKind == b.stationKind and a.detail == b.detail and a.blocked == b.blocked and a.order == b.order
 end
 
 local function promptLabels(t)
     if not t then return nil, nil end
-    if t.kind == 'smithing' then
+    if t.kind == 'lock-info' then return nil,t.detail end
+    if t.blocked then return nil,nil end
+    if t.kind == 'bed' then return localized('BedLieDown',nil,'Lie down'),nil end
+    if t.kind == 'chair' then return localized('ChairSit',nil,'Sit down'),nil end
+    if t.kind == 'pack-guar' then return t.label,nil end
+    if t.kind == 'book-read' then
+        return localized('ContextBookReadAction',nil,'Read'),nil
+    elseif t.kind == 'smithing' then
         return localized('ContextSmithingAction', nil, 'Smithing'), nil
     elseif t.kind == 'container' then
         return localized('ContextTrapInspectAction', nil, 'Check for traps'), t.detail
+    elseif t.kind == 'pickpocket' then
+        return localized('ContextPickpocketAction', nil, 'Pick pockets'), nil
     elseif t.kind == 'trap-disarm' then
         return localized('ContextTrapDisarmAction', nil, 'Disarm trap'), t.detail
     elseif t.kind == 'alchemy' then
@@ -380,21 +428,43 @@ local function promptLabels(t)
     return nil, nil
 end
 
+local survivalPromptHidden=false
+local function survivalOwnsPrimary(object)
+    local compat=I.RequiemSunsDuskCompat
+    return compat and compat.hasWorldPrimaryAction and compat.hasWorldPrimaryAction(object)==true
+end
+
+local function promptKey(t)
+    if t.binding=='Activate' then return false end
+    if input.KEY and input.KEY.F and type(input.getKeyName)=='function' then return input.getKeyName(input.KEY.F) end
+    return 'F'
+end
+
+local function worldPrompt(t,fading)
+    if not t or survivalOwnsPrimary(t.object) then return nil end
+    local action,detail=promptLabels(t)
+    if not action and not detail and not t.title then return nil end
+    return {title=t.title,binding=t.binding,object=t.object,kind=t.kind,stationKind=t.stationKind,
+        action=action,detail=detail,key=promptKey(t),fading=fading==true,
+        disabled=t.disabled,outOfRange=t.outOfRange,rangeLimited=t.rangeLimited,
+        activationInRange=t.activationInRange}
+end
+
 local function showPrompt(t)
     destroyPrompt()
-    if not t or choice then return end
+    if t and survivalOwnsPrimary(t.object) then survivalPromptHidden=true;return end
+    if core.getRealTime()<worldCardUntil then promptDelegated=true;return end
+    -- Stock OpenMW already draws the native bed tooltip. The bed descriptor
+    -- is for the optional world card, which replaces that native tooltip.
+    if not t or t.kind=='bed' or choice then return end
     local action, detail = promptLabels(t)
-    if not action then return end
-    local keyLabel = 'F'
-    if input.KEY and input.KEY.F and type(input.getKeyName) == 'function' then
-        local ok, name = pcall(input.getKeyName, input.KEY.F)
-        if ok and name and tostring(name) ~= '' then keyLabel = tostring(name) end
-    end
-    prompt = ui.create(contextUi.promptLayout(keyLabel, action, detail), { noWarnUnused=true })
+    if not action and not detail then return end
+    prompt = ui.create(contextUi.promptLayout(promptKey(t), action, detail), { noWarnUnused=true })
 end
 
 local function setTarget(newTarget)
     if targetSame(target, newTarget) then
+        if target then target.activationInRange=newTarget.activationInRange;target.hitOffset=newTarget.hitOffset end
         refreshControls()
         return
     end
@@ -409,7 +479,7 @@ local function applyScanResult(newTarget, elapsed)
         setTarget(newTarget)
         return
     end
-    if target then
+    if target and target.kind ~= 'pickpocket' then
         missTime = missTime + (elapsed or number(contextCfg.scanInterval, 0.05))
         if missTime < number(contextCfg.graceTime, 0.20) then
             refreshControls()
@@ -427,6 +497,7 @@ local function scan(elapsed)
         return
     end
     if rayPending then return end
+    frameScanAt=nil
     local from, to = rayEndpoints()
     rayPending = true
     raySerial = raySerial + 1
@@ -439,18 +510,55 @@ local function scan(elapsed)
     end), from, to, { ignore=self.object })
 end
 
+-- Called by the world card from onFrame, where synchronous rendering rays are
+-- available. Reuse the same classifier, target, controls and miss grace instead
+-- of drawing a partial card while the periodic asynchronous scan catches up.
+local function refreshWorldPrompt(object)
+    if not validObject(object) or choice or I.UI.getMode()~=nil or core.isWorldPaused() then return false end
+    local from,to=rayEndpoints()
+    local result=nearby.castRenderingRay(from,to,{ignore=self.object})
+    local now=core.getRealTime()
+    local elapsed=frameScanAt and math.max(0,now-frameScanAt) or 0
+    frameScanAt=now
+    -- An older queued HUD scan must not overwrite this newer frame sample.
+    -- Input revalidation rays have their own callbacks and remain untouched.
+    raySerial=raySerial+1;rayPending=false
+    scanTimer=number(contextCfg.scanInterval,0.05)
+    local matched=result and result.hitObject==object
+    if matched and result.hitPos then
+        frameSurface={object=object,origin=object.position,hitPos=result.hitPos}
+    elseif frameSurface and (frameSurface.object~=object
+        or (frameSurface.origin-object.position):length()>0) then frameSurface=nil end
+    local current=matched and targetFromRayResult(result) or nil
+    local sample=matched and result or nil
+    if not matched then
+        local ok,focused=pcall(function()
+            local owner=ui._requiemWorldTooltips
+            return owner and owner.version==1 and owner.getTarget(self)
+        end)
+        if ok and focused==object then
+            -- Native focus confirms identity, not an input hit. This point is
+            -- only for the display classifier; F still casts its own fresh ray.
+            sample={hitObject=object,hitPos=frameSurface and frameSurface.hitPos or object.position}
+            if bookReadRules.canReadWorld(object,self) then current=targetFromRayResult(sample) end
+        end
+    end
+    local display=current or (sample and targetFromRayResult(sample,true))
+    if display and display.outOfRange then
+        -- A visible disabled row cannot retain the previous in-range F target.
+        missTime=0;setTarget(nil)
+    else applyScanResult(current,elapsed) end
+    return worldPrompt(display),sample and withinContextUseDistance(object,sample.hitPos)
+
+end
+
 local function equippedProbe()
-    local ok, item = pcall(Actor.getEquipment, self, Actor.EQUIPMENT_SLOT.CarriedRight)
-    if not ok or not validObject(item) then return nil end
-    local okProbe, isProbe = pcall(Probe.objectIsInstance, item)
-    if okProbe and isProbe == true then return item end
-    return nil
+    local owner = I.RequiemEquipmentCompatibility
+    return owner and owner.getSelectedTool and owner.getSelectedTool('probe')
 end
 
 local function probeCondition(item, record)
-    local current = number(record and record.maxCondition, 0)
-    local okData, itemData = pcall(Item.itemData, item)
-    if okData and itemData and tonumber(itemData.condition) ~= nil then current = tonumber(itemData.condition) end
+    local current = require('scripts.Requiem.security_tools').condition(item)
     return current, number(record and record.maxCondition, current)
 end
 
@@ -476,7 +584,7 @@ local function availableProbes()
                             icon=tostring(record.icon or ''),
                             condition=cur, maxCondition=max,
                             quality=number(record.quality, 0),
-                            count=math.max(1, math.floor(number(item.count, 1))),
+                            count=(row and row.count or 0)+math.max(1, math.floor(number(item.count, 1))),
                         }
                     else
                         row.count = row.count + math.max(1, math.floor(number(item.count, 1)))
@@ -508,175 +616,57 @@ local function closeChoice()
     refreshControls()
 end
 
-local function currentRightHand()
-    local ok, item = pcall(Actor.getEquipment, self, Actor.EQUIPMENT_SLOT.CarriedRight)
-    if ok and validObject(item) then return item end
-    return nil
-end
-
-local function setRightHand(item)
-    local okEquipment, equipment = pcall(Actor.getEquipment, self)
-    if not okEquipment or type(equipment) ~= 'table' then return false end
-    equipment[Actor.EQUIPMENT_SLOT.CarriedRight] = validObject(item) and item or nil
-    return pcall(Actor.setEquipment, self, equipment)
-end
-
-local function currentStance()
-    local ok, stance = pcall(Actor.getStance, self)
-    if ok then return stance end
-    return Actor.STANCE.Nothing
-end
-
-local function setStance(stance)
-    if stance == nil then stance = Actor.STANCE.Nothing end
-    local ok = pcall(Actor.setStance, self, stance)
-    return ok == true
-end
-
-local function removeTemporaryProbeVisual()
-    pcall(animation.removeVfx, self, CONTEXT_PROBE_VFX_ID)
-end
-
-local function showTemporaryProbeVisual(probe)
-    removeTemporaryProbeVisual()
-    if not validObject(probe) then return false end
-    local okRecord, record = pcall(Probe.record, probe)
-    if not okRecord or not record or not record.model or tostring(record.model) == '' then return false end
-    local boneName = 'Weapon Bone'
-    local okBone, hasBone = pcall(animation.hasBone, self, boneName)
-    if not okBone or hasBone ~= true then boneName = 'Bip01 R Hand' end
-    local ok, err = pcall(animation.addVfx, self, tostring(record.model), {
-        boneName = boneName,
-        loop = true,
-        vfxId = CONTEXT_PROBE_VFX_ID,
-        useAmbientLighting = false,
-    })
-    if contextCfg.debugLogging ~= false then
-        if requiemDebugEnabled() then print(string.format('%sPROBE VISUAL | model=%s | bone=%s | ok=%s%s', TAG,
-            tostring(record.model), boneName, tostring(ok), ok and '' or (' | '..tostring(err)))) end
-    end
-    return ok == true
-end
-
-local function sameItem(a, b)
-    if not validObject(a) or not validObject(b) then return not validObject(a) and not validObject(b) end
-    return a == b
-end
-
-local function restoreTemporaryProbe(reason)
-    local state = temporaryProbeState
-    if not state then return end
-    temporaryProbeState = nil
-    probeRestoreGeneration = probeRestoreGeneration + 1
-    local generation = probeRestoreGeneration
-
-    -- OpenMW 0.51 can defer/ignore a right-hand swap while pickprobe is still in
-    -- its attack phase. End that phase first, hide our guaranteed probe visual,
-    -- request a specific-item unequip, and only then restore the previous hand.
-    pcall(animation.cancel, self, 'pickprobe')
-    removeTemporaryProbeVisual()
-    if validObject(state.probe) then
-        pcall(function() self:sendEvent('Unequip', { item=state.probe }) end)
-    end
-    setStance(Actor.STANCE.Nothing)
-
-    local function applyRestore(stage)
-        if probeRestoreGeneration ~= generation then return end
-        local previous = validObject(state.previousRight) and state.previousRight or nil
-        local current = currentRightHand()
-        local ok = true
-        if not sameItem(current, previous) then
-            if validObject(current) and current == state.probe then
-                pcall(function() self:sendEvent('Unequip', { item=current }) end)
-            end
-            ok = setRightHand(previous)
-        end
-        if previous then
-            -- Restore exactly the stance that existed before the temporary probe.
-            setStance(state.previousStance or Actor.STANCE.Nothing)
-        else
-            -- Explicitly keep the actor out of Weapon stance; otherwise OpenMW's
-            -- empty right hand is rendered as raised fists after PickProbe.
-            setStance(Actor.STANCE.Nothing)
-        end
-        local after = currentRightHand()
-        if contextCfg.debugLogging ~= false then
-            if requiemDebugEnabled() then print(string.format('%sPROBE RESTORE APPLY | reason=%s | stage=%s | previous=%s | current=%s | ok=%s | stance=%s', TAG,
-                tostring(reason or '?'), tostring(stage),
-                tostring(previous and previous.recordId or 'empty'),
-                tostring(after and after.recordId or 'empty'), tostring(ok), tostring(currentStance()))) end
-        end
-    end
-
-    -- First pass after the cancelled attack has advanced one simulation beat,
-    -- then two verification retries for animation/equipment mods that react late.
-    local first = math.max(0.02, number(contextCfg.probeRestoreSettleSeconds, 0.06))
-    local retry = math.max(first + 0.02, number(contextCfg.probeRestoreRetrySeconds, 0.18))
-    local finalRetry = math.max(retry + 0.02, number(contextCfg.probeRestoreFinalRetrySeconds, 0.36))
-    applyRestore('immediate-neutralize')
-    async:newUnsavableSimulationTimer(first, function() applyRestore('settled') end)
-    async:newUnsavableSimulationTimer(retry, function() applyRestore('verify') end)
-    async:newUnsavableSimulationTimer(finalRetry, function() applyRestore('final-verify') end)
-
-    if contextCfg.debugLogging ~= false then
-        if requiemDebugEnabled() then print(string.format('%sPROBE RESTORE | reason=%s | previous=%s | deferred=true', TAG, tostring(reason or '?'),
-            tostring(state.previousRight and state.previousRight.recordId or 'empty'))) end
-    end
-end
-
-local function requestProbeInspection(object, temporary)
+local function requestProbeInspection(object, probe, hitOffset)
     if not validObject(object) then return end
-    self:sendEvent('RequiemSecurityContextInspect', { object=object, temporaryProbe=temporary == true })
-end
-
-local function requestTrapDisarm(object)
-    if not validObject(object) then return end
-    self:sendEvent('RequiemSecurityContextDisarm', { object=object })
-end
-
-local function equipProbeAndInspect(row, object)
-    if not row or not validObject(row.item) or not validObject(object) then
-        closeChoice()
+    local point=hitOffset and object.position+hitOffset or object.position
+    if not require('scripts.Requiem.world_focus').withinReach(point) then
         return
     end
-    restoreTemporaryProbe('new-selection')
-    temporaryProbeSerial = temporaryProbeSerial + 1
-    local serial = temporaryProbeSerial
-    temporaryProbeState = {
-        serial=serial,
-        previousRight=currentRightHand(),
-        previousStance=currentStance(),
-        probe=row.item,
-        target=object,
-    }
-    probeRestoreGeneration = probeRestoreGeneration + 1
-    local okSet = setRightHand(row.item)
-    local okStance = true
-    if okSet and currentStance() ~= Actor.STANCE.Weapon then
-        okStance = setStance(Actor.STANCE.Weapon)
-    end
-    local okVisual = okSet and showTemporaryProbeVisual(row.item)
-    probeAvailabilityCacheUntil = 0.0
+    self:sendEvent('RequiemSecurityContextInspect', { object=object, probe=probe, hitOffset=hitOffset })
+end
+
+local function requestTrapDisarm(object, hitOffset)
+    if not validObject(object) then return end
+    local point=hitOffset and object.position+hitOffset or object.position
+    if not require('scripts.Requiem.world_focus').withinReach(point) then return end
+    self:sendEvent('RequiemSecurityContextDisarm', { object=object,hitOffset=hitOffset })
+end
+
+local function equipProbeAndInspect(row, object, hitOffset)
+    -- A one-off choice does not replace either hand or the persistent tool slot.
     closeChoice()
-    if not okSet or not okStance then
-        restoreTemporaryProbe(not okSet and 'equip-failed' or 'stance-failed')
-        return
-    end
-    if contextCfg.debugLogging ~= false then
-        if requiemDebugEnabled() then print(string.format('%sPROBE EQUIP | probe=%s | target=%s | stance=%s | visual=%s | autoInspect=deferred', TAG, row.id, tostring(object.recordId or '?'), tostring(currentStance()), tostring(okVisual))) end
-    end
-    async:newUnsavableSimulationTimer(math.max(0.02, number(contextCfg.probeEquipSettleSeconds, 0.14)), function()
-        local state = temporaryProbeState
-        if not state or state.serial ~= serial then return end
-        if not validObject(state.probe) or not validObject(state.target) then
-            restoreTemporaryProbe('stale-before-inspect')
-            return
-        end
-        requestProbeInspection(state.target, true)
-    end)
+    if not row or not require('scripts.Requiem.security_tools').carried(self.object, row.item, 'probe') then return end
+    requestProbeInspection(object, row.item, hitOffset)
 end
 
-local function openProbeChoice(object)
+local function rebuildProbeChoice(reveal)
+    itemPicker.hideTooltip()
+    for index,entry in ipairs(probeChoices)do entry.selected=index==probeChoiceIndex end
+    probeViewport=placement.viewport()
+    if not probeHints then probeHints=require('scripts.Requiem.loadout_action_hints').newMenu(function()
+        return choice~=nil and ownsInterfaceMode and itemPicker.keyboardAllowed('context-probe')
+    end) end
+    local entry=probeChoiceIndex and probeChoices[probeChoiceIndex]
+    local inset=probeHints.update(probeViewport,{
+        {id='probeSelect',label=core.l10n('RequiemMagic')('Select'),key='Enter',enabled=entry and entry.onClick~=nil or false,
+            run=function()if entry and entry.onClick then entry.onClick()end end},
+        {id='probeCancel',label=localized('ContextCancel',nil,'Cancel'),key='Escape',run=closeChoice},
+    })
+    local layout,pageRows,offset=contextUi.choicePanel(
+        localized('ContextProbeChoiceTitle',nil,'Choose a probe:'),probeChoices,
+        {width=350,window=probeWindow,screen=probeViewport,bottomInset=inset,resize=function()rebuildProbeChoice(true)end,
+            visibleRows=PROBE_VISIBLE_ROWS,offset=probeChoiceOffset,reveal=reveal and probeChoiceIndex,
+            onOffsetChanged=function(value)
+                probeChoiceOffset=value
+                rebuildProbeChoice()
+            end})
+    probePageRows,probeChoiceOffset=pageRows,offset
+    if choice then choice.layout=layout;choice:update()
+    else choice=ui.create(layout,{noWarnUnused=true})end
+    itemPicker.registerKeyboardMenu('context-probe',function()return choice~=nil end)
+end
+
+local function openProbeChoice(object,hitOffset)
     if not validObject(object) then return end
     local rows = availableProbes()
     destroyPrompt()
@@ -697,26 +687,48 @@ local function openProbeChoice(object)
             rightText='x' .. tostring(row.count),
             rightWidth=42,
             icon=row.icon,
-            item=row.item,
-            tooltipKey='probe|'..tostring(row.id),
+            -- All needed information is inline; do not attach an item hover
+            -- callback that can recreate a tooltip after selecting the probe.
             height=50,
-            onClick=function() equipProbeAndInspect(picked, object) end,
+            onClick=function() equipProbeAndInspect(picked, object,hitOffset) end,
         }
     end
     if #choices == 0 then
         choices[#choices+1] = { label=localized('ContextProbeNoTools', nil, 'No usable probes'), onClick=nil }
     end
-    choices[#choices+1] = { label=localized('ContextCancel', nil, 'Cancel'), onClick=closeChoice }
 
     if I.UI and I.UI.getMode and I.UI.getMode() == nil and I.UI.addMode then
         ownsInterfaceMode = pcall(I.UI.addMode, 'Interface', { windows={} })
     end
-    choice = ui.create(contextUi.choicePanel(
-        localized('ContextProbeChoiceTitle', nil, 'Choose a probe:'),
-        choices,
-        { width=350, relativePosition=util.vector2(0.5,0.52) }
-    ), { noWarnUnused=true })
+    probeChoices=choices
+    rebuildProbeChoice()
     captureControls()
+end
+
+local function onKeyPress(event)
+    if not choice or not ownsInterfaceMode or not itemPicker.keyboardAllowed('context-probe') then return false end
+    if probeHints and probeHints.onKeyPress(event) then return true end
+    local direction=itemPicker.navigationDirection(event)
+    if direction then
+        local index,offset=itemPicker.selectionStep(#probeChoices,probeChoiceIndex,direction,probeChoiceOffset,probePageRows)
+        if index~=probeChoiceIndex or offset~=probeChoiceOffset then
+            probeChoiceIndex=index;probeChoiceOffset=offset
+            rebuildProbeChoice()
+        end
+        return true
+    end
+    if not itemPicker.isSelectionConfirmKey(event) then return false end
+    local entry=probeChoiceIndex and probeChoices[probeChoiceIndex] or nil
+    if entry and entry.onClick then entry.onClick()end
+    return true
+end
+
+local function onMouseWheel(vertical,_horizontal)
+    if not choice or not itemPicker.keyboardAllowed('context-probe') then return false end
+    local maximum=math.max(0,#probeChoices-probePageRows)
+    local offset=itemPicker.wheelOffset(probeChoiceOffset,maximum,vertical)
+    if offset~=probeChoiceOffset then probeChoiceOffset=offset;rebuildProbeChoice()end
+    return true
 end
 
 local function actionContainer(t)
@@ -727,16 +739,16 @@ local function actionContainer(t)
     end
     local probe = equippedProbe()
     if probe then
-        requestProbeInspection(t.object, false)
+        requestProbeInspection(t.object, probe,t.hitOffset)
     elseif trapAutoEquipProbeEnabled() then
-        openProbeChoice(t.object)
+        openProbeChoice(t.object,t.hitOffset)
     else
         ui.showMessage(localized('SecurityContextEquipProbeFirst', nil, 'Equip a probe first.'))
     end
 end
 
 local function actionTrapDisarm(t)
-    requestTrapDisarm(t.object)
+    requestTrapDisarm(t.object,t.hitOffset)
 end
 
 local function nearbyLegalApparatus()
@@ -755,40 +767,46 @@ local function nearbyLegalApparatus()
 end
 
 local function runContextAction()
-    if contextCfg.enabled == false then return end
-    local t = target
-    if not t or choice then return end
-    if t.kind == 'smithing' then
-        destroyPrompt()
-        local api = I.RequiemSmithingUpgrade
-        if api and type(api.openHub) == 'function' then api.openHub(t.stationKind) end
-    elseif t.kind == 'container' then
-        actionContainer(t)
-    elseif t.kind == 'trap-disarm' then
-        destroyPrompt()
-        actionTrapDisarm(t)
-    elseif t.kind == 'alchemy' then
-        destroyPrompt()
-        local api = I.RequiemAlchemyMvp
-        if api and type(api.open) == 'function' then
-            api.open({
-                worldActivator=t.object,
-                nearbyApparatus=nearbyLegalApparatus(),
-            })
+    if contextCfg.enabled == false or survivalOwnsPrimary() then return end
+    local previous=target
+    if not previous or choice or previous.binding=='Activate' or previous.kind=='lock-info' then return end
+    -- Every action uses a fresh ray and the same classifier/range as its card.
+    local from,to=rayEndpoints()
+    nearby.asyncCastRenderingRay(async:callback(function(result)
+        if target~=previous or choice or I.UI.getMode()~=nil then return end
+        local t=targetFromRayResult(result)
+        if not t or t.kind~=previous.kind or t.object~=previous.object then setTarget(nil);return end
+        if t.kind=='pack-guar' then
+            if t.order==previous.order then I.RequiemPackGuar.command(t.object,t.order) end
+        elseif t.kind=='book-read' then
+            destroyPrompt()
+            core.sendGlobalEvent('RequiemBookRead',{player=self.object,item=t.object,
+                reach=(self.position-t.object.position):length()})
+        elseif t.kind=='pickpocket' then
+            destroyPrompt()
+            if not I.RequiemPickpocket.open(t.object,result.hitPos) then setTarget(nil) end
+        elseif t.kind=='smithing' then
+            destroyPrompt()
+            local api=I.RequiemSmithingUpgrade
+            if api and type(api.openHub)=='function' then api.openHub(t.stationKind) end
+        elseif t.kind=='container' then actionContainer(t)
+        elseif t.kind=='trap-disarm' then destroyPrompt();actionTrapDisarm(t)
+        elseif t.kind=='alchemy' then
+            destroyPrompt()
+            local api=I.RequiemAlchemyMvp
+            if api and type(api.open)=='function' then
+                api.open({worldActivator=t.object,worldActivatorHitOffset=t.hitOffset,nearbyApparatus=nearbyLegalApparatus()})
+            end
+        elseif t.kind=='enchanting' then
+            destroyPrompt()
+            local api=I.RequiemEnchanting
+            if api and type(api.open)=='function' then api.open({source='world-context',worldActivator=t.object}) end
+        elseif t.kind=='cooking' then
+            destroyPrompt()
+            local api=I.RequiemCooking
+            if api and type(api.open)=='function' then api.open({source='world-context',worldActivator=t.object}) end
         end
-    elseif t.kind == 'enchanting' then
-        destroyPrompt()
-        local api = I.RequiemEnchanting
-        if api and type(api.open) == 'function' then
-            api.open({ source='world-context', worldActivator=t.object })
-        end
-    elseif t.kind == 'cooking' then
-        destroyPrompt()
-        local api = I.RequiemCooking
-        if api and type(api.open) == 'function' then
-            api.open({ source='world-context', worldActivator=t.object })
-        end
-    end
+    end),from,to,{ignore=self.object})
 end
 
 input.registerTriggerHandler('ToggleWeapon', async:callback(function()
@@ -796,17 +814,8 @@ input.registerTriggerHandler('ToggleWeapon', async:callback(function()
 end))
 
 local function onUpdate(dt)
-    if contextCfg.enabled == false then
-        raySerial = raySerial + 1
-        rayPending = false
-        scanTimer = 0
-        missTime = 0
-        target = nil
-        destroyPrompt()
-        destroyChoice()
-        releaseControls()
-        return
-    end
+    -- Even with contextual actions disabled, scan for passive lock information.
+    if contextCfg.enabled == false and choice then destroyChoice() end
     local delta = number(dt, 0)
     if choice then
         -- ESC / an external UI-mode close must also tear down our panel and
@@ -831,12 +840,31 @@ local function onUpdate(dt)
     end
 end
 
+local function onFrame()
+    if probeHints then probeHints.onFrame() end
+    if not choice and target and survivalOwnsPrimary(target.object) then
+        survivalPromptHidden=true;destroyPrompt()
+    elseif survivalPromptHidden then
+        survivalPromptHidden=false;showPrompt(target)
+    end
+    if promptDelegated and core.getRealTime()>=worldCardUntil
+        and I.UI.getMode()==nil and not core.isWorldPaused() then
+        promptDelegated=false
+        showPrompt(target)
+    end
+    if not choice then return end
+    local viewport=placement.viewport()
+    if viewport.x~=probeViewport.x or viewport.y~=probeViewport.y then rebuildProbeChoice(true) end
+end
+
 local function reset()
-    restoreTemporaryProbe('reset')
+    worldCardUntil=0;promptDelegated=false
     raySerial = raySerial + 1
     rayPending = false
     scanTimer = 0
     missTime = 0
+    frameScanAt=nil
+    frameSurface=nil
     target = nil
     destroyPrompt()
     destroyChoice()
@@ -851,10 +879,22 @@ local function onInit()
 end
 
 return {
-    engineHandlers={onInit=onInit,onLoad=function() reset() end,onUpdate=onUpdate,onInactive=reset},
-    eventHandlers={
-        RequiemSecurityContextInspectFinished=function(data)
-            restoreTemporaryProbe(data and data.reason or 'inspection-finished')
+    interfaceName='RequiemContextActions',
+    interface={version=1,
+        -- Presentation only. Action admission/input and the scan owner stay here.
+        isOwnershipCrime=takingWouldBeOwnershipCrime,
+        setWorldCardActive=function(enabled)
+            worldCardUntil=enabled and core.getRealTime()+number(contextCfg.presentationLeaseSeconds,.2) or 0
+            if not enabled then frameScanAt=nil;frameSurface=nil end
+            if enabled then promptDelegated=true;destroyPrompt()end
+        end,
+        isWorldCardActive=function()return core.getRealTime()<worldCardUntil end,
+        refreshWorldPrompt=refreshWorldPrompt,
+        getWorldPrompt=function(object)
+            if choice or not target or not validObject(target.object)
+                or (object and target.object~=object) or survivalOwnsPrimary(target.object) then return nil end
+            return worldPrompt(target,missTime>0)
         end,
     },
+    engineHandlers={onInit=onInit,onLoad=function() reset() end,onUpdate=onUpdate,onFrame=onFrame,onKeyPress=onKeyPress,onMouseWheel=onMouseWheel,onInactive=reset},
 }

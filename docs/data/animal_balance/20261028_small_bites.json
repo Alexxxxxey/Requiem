@@ -1,0 +1,364 @@
+{
+  "date": "2026-10-28",
+  "status": "IMPLEMENTED; native close approach and real HP damage TESTED for four attacking source variants; broader acceptance UNTESTED",
+  "environment": "Installed OpenMW macOS; disposable fresh startup test, no save loaded or saved; game closed after check",
+  "method": "Temporary Requiem global probe moved only the player 180 units in front of each existing startup actor for eight seconds. Existing perception/AI chose combat; no forced attacks, AI packages, creature resources or damage. Health sampled every 0.5 seconds. Probe and its registration removed after testing.",
+  "configuredBiteReach": {
+    "rats": 32,
+    "kwamaForagers": 48,
+    "measure": "opposed physical surface gap at animation Hit, same geometry helper as owned player melee"
+  },
+  "nativeInitialRegression": "First probe showed close route stalls at zero horizontal distance to a navmesh point 6–10 units above the actor. Optional close-route floor tolerance 30 fixed this; horizontal tolerance remains 4 and bite reach remains strict.",
+  "phases": [
+    {
+      "phase": 1,
+      "recordId": "rat_diseased",
+      "actorId": "@0x5b0",
+      "start": "00:29:38.724",
+      "contacts": [
+        {
+          "time": "00:29:40.016",
+          "variant": "normal1",
+          "serial": 1,
+          "surfaceGap": 0.5,
+          "reach": 32.0
+        },
+        {
+          "time": "00:29:41.462",
+          "variant": "normal2",
+          "serial": 2,
+          "surfaceGap": 6.5,
+          "reach": 32.0
+        },
+        {
+          "time": "00:29:42.870",
+          "variant": "normal3",
+          "serial": 3,
+          "surfaceGap": 0.0,
+          "reach": 32.0
+        }
+      ],
+      "resolved": [
+        {
+          "variant": "normal1",
+          "serial": 1,
+          "raw": 10.0
+        },
+        {
+          "variant": "normal2",
+          "serial": 2,
+          "raw": 10.0
+        },
+        {
+          "variant": "normal3",
+          "serial": 3,
+          "raw": 10.0
+        }
+      ],
+      "runFallbacks": 0,
+      "firstSampleHealth": 10035.0,
+      "lastSampleHealth": 10005.0,
+      "afterHealth": 10005.0,
+      "actualPlayerHealthLoss": 30.0,
+      "afterHealthObservation": "next phase first sample before its first hit",
+      "maxObservedSurfaceGap": 6.5
+    },
+    {
+      "phase": 2,
+      "recordId": "rat_blighted",
+      "actorId": "@0x5b1",
+      "start": "00:29:46.711",
+      "contacts": [
+        {
+          "time": "00:29:47.859",
+          "variant": "normal1",
+          "serial": 1,
+          "surfaceGap": 0.8,
+          "reach": 32.0
+        },
+        {
+          "time": "00:29:49.235",
+          "variant": "normal2",
+          "serial": 2,
+          "surfaceGap": 6.6,
+          "reach": 32.0
+        },
+        {
+          "time": "00:29:50.507",
+          "variant": "normal3",
+          "serial": 3,
+          "surfaceGap": 0.4,
+          "reach": 32.0
+        }
+      ],
+      "resolved": [
+        {
+          "variant": "normal1",
+          "serial": 1,
+          "raw": 15.0
+        },
+        {
+          "variant": "normal2",
+          "serial": 2,
+          "raw": 15.0
+        },
+        {
+          "variant": "normal3",
+          "serial": 3,
+          "raw": 15.0
+        }
+      ],
+      "runFallbacks": 0,
+      "firstSampleHealth": 10005.0,
+      "lastSampleHealth": 9960.0,
+      "afterHealth": 9960.0,
+      "actualPlayerHealthLoss": 45.0,
+      "afterHealthObservation": "next phase first sample before its first hit",
+      "maxObservedSurfaceGap": 6.6
+    },
+    {
+      "phase": 3,
+      "recordId": "kwama forager",
+      "actorId": "@0x5b2",
+      "start": "00:29:54.742",
+      "contacts": [
+        {
+          "time": "00:29:55.996",
+          "variant": "normal1",
+          "serial": 1,
+          "surfaceGap": 23.9,
+          "reach": 48.0
+        },
+        {
+          "time": "00:29:57.866",
+          "variant": "normal2",
+          "serial": 2,
+          "surfaceGap": 13.3,
+          "reach": 48.0
+        },
+        {
+          "time": "00:29:59.478",
+          "variant": "normal3",
+          "serial": 3,
+          "surfaceGap": 13.3,
+          "reach": 48.0
+        },
+        {
+          "time": "00:30:00.812",
+          "variant": "normal1",
+          "serial": 4,
+          "surfaceGap": 6.2,
+          "reach": 48.0
+        },
+        {
+          "time": "00:30:02.691",
+          "variant": "normal2",
+          "serial": 5,
+          "surfaceGap": 0.3,
+          "reach": 48.0
+        }
+      ],
+      "resolved": [
+        {
+          "variant": "normal1",
+          "serial": 1,
+          "raw": 15.0
+        },
+        {
+          "variant": "normal2",
+          "serial": 2,
+          "raw": 15.0
+        },
+        {
+          "variant": "normal3",
+          "serial": 3,
+          "raw": 15.0
+        },
+        {
+          "variant": "normal1",
+          "serial": 4,
+          "raw": 15.0
+        },
+        {
+          "variant": "normal2",
+          "serial": 5,
+          "raw": 15.0
+        }
+      ],
+      "runFallbacks": 0,
+      "firstSampleHealth": 9960.0,
+      "lastSampleHealth": 9900.0,
+      "afterHealth": 9885.0,
+      "actualPlayerHealthLoss": 75.0,
+      "afterHealthObservation": "next phase first sample before its first hit",
+      "maxObservedSurfaceGap": 23.9
+    },
+    {
+      "phase": 4,
+      "recordId": "kwama forager blighted",
+      "actorId": "@0x5b3",
+      "start": "00:30:02.715",
+      "contacts": [
+        {
+          "time": "00:30:04.096",
+          "variant": "normal1",
+          "serial": 1,
+          "surfaceGap": 25.2,
+          "reach": 48.0
+        },
+        {
+          "time": "00:30:05.725",
+          "variant": "normal2",
+          "serial": 2,
+          "surfaceGap": 15.1,
+          "reach": 48.0
+        },
+        {
+          "time": "00:30:07.151",
+          "variant": "normal3",
+          "serial": 3,
+          "surfaceGap": 15.1,
+          "reach": 48.0
+        },
+        {
+          "time": "00:30:08.327",
+          "variant": "normal1",
+          "serial": 4,
+          "surfaceGap": 8.6,
+          "reach": 48.0
+        },
+        {
+          "time": "00:30:09.954",
+          "variant": "normal2",
+          "serial": 5,
+          "surfaceGap": 0.3,
+          "reach": 48.0
+        }
+      ],
+      "resolved": [
+        {
+          "variant": "normal1",
+          "serial": 1,
+          "raw": 22.0
+        },
+        {
+          "variant": "normal2",
+          "serial": 2,
+          "raw": 22.0
+        },
+        {
+          "variant": "normal3",
+          "serial": 3,
+          "raw": 22.0
+        },
+        {
+          "variant": "normal1",
+          "serial": 4,
+          "raw": 22.0
+        },
+        {
+          "variant": "normal2",
+          "serial": 5,
+          "raw": 22.0
+        }
+      ],
+      "runFallbacks": 0,
+      "firstSampleHealth": 9885.0,
+      "lastSampleHealth": 9775.0,
+      "afterHealth": 9775.0,
+      "actualPlayerHealthLoss": 110.0,
+      "afterHealthObservation": "final sample in phase",
+      "maxObservedSurfaceGap": 25.2
+    }
+  ],
+  "acceptedContactCount": 16,
+  "modelStatus": "PASS: 31 Lua syntax checks; 19 focused/shared-consumer models; 202 registrations; 21 native-builder Python tests. Final native-observer robustness refinement reran 2 syntax checks plus the small-creature and existing hound executor models, both PASS.",
+  "nativePending": [
+    "Maximum-range edge and retreat during windup",
+    "Interiors, doors, stairs, replacer collision bounds and all 13 identities",
+    "NPC/Creature victims, weapon shields, native forced healthy aggression and swimming",
+    "Actual disease infection and current-version save/load"
+  ],
+  "sourceAudit": {
+    "nativeContact": "https://raw.githubusercontent.com/OpenMW/openmw/openmw-0.51.0/apps/openmw/mwclass/creature.cpp",
+    "nativeReach": "https://raw.githubusercontent.com/OpenMW/openmw/openmw-0.51.0/apps/openmw/mwmechanics/combat.cpp",
+    "diseaseFormula": "https://github.com/OpenMW/openmw/blob/master/apps/openmw/mwmechanics/disease.hpp",
+    "publicAPI": "Installed omw Combat, AI and AnimationController interfaces read only; no engine or third-party files changed"
+  },
+  "logSha256": "e89c6256704a08cedb9cbc9c1d4a8014db76536af1e5b9597bbf32f4553839c1",
+  "selectedNativeLog": [
+    "[00:29:38.724 I] Global[scripts/requiem/small_bite_native_probe.lua]:\t[SmallBiteProbe] PHASE\t1\trat_diseased\t@0x5b0\t(2895.639892578125, -51450.03515625, 635.34649658203125)\t(2895.639892578125, -51630.03515625, 635.34649658203125)",
+    "[00:29:40.016 I] L@0x5b0[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_diseased [@0x5b0] ATTACK_HIT | variant=normal1 | serial=1 | surfaceGap=0.5 | reach=32.0",
+    "[00:29:40.051 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b0 | variant=normal1 | serial=1 | raw=10",
+    "[00:29:41.462 I] L@0x5b0[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_diseased [@0x5b0] ATTACK_HIT | variant=normal2 | serial=2 | surfaceGap=6.5 | reach=32.0",
+    "[00:29:41.470 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b0 | variant=normal2 | serial=2 | raw=10",
+    "[00:29:42.870 I] L@0x5b0[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_diseased [@0x5b0] ATTACK_HIT | variant=normal3 | serial=3 | surfaceGap=0.0 | reach=32.0",
+    "[00:29:42.885 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b0 | variant=normal3 | serial=3 | raw=10",
+    "[00:29:46.711 I] Global[scripts/requiem/small_bite_native_probe.lua]:\t[SmallBiteProbe] PHASE\t2\trat_blighted\t@0x5b1\t(4087.869873046875, -51208.44140625, 930.9976806640625)\t(4042.993408203125, -51047.8984375, 863.083740234375)",
+    "[00:29:47.859 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal1 | serial=1 | surfaceGap=0.8 | reach=32.0",
+    "[00:29:47.881 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b1 | variant=normal1 | serial=1 | raw=15",
+    "[00:29:49.235 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal2 | serial=2 | surfaceGap=6.6 | reach=32.0",
+    "[00:29:49.249 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b1 | variant=normal2 | serial=2 | raw=15",
+    "[00:29:50.507 I] L@0x5b1[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] rat_blighted [@0x5b1] ATTACK_HIT | variant=normal3 | serial=3 | surfaceGap=0.4 | reach=32.0",
+    "[00:29:50.520 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b1 | variant=normal3 | serial=3 | raw=15",
+    "[00:29:54.742 I] Global[scripts/requiem/small_bite_native_probe.lua]:\t[SmallBiteProbe] PHASE\t3\tkwama forager\t@0x5b2\t(5079.33251953125, -51463.4921875, 1098.3621826171875)\t(4902.50732421875, -51476.12109375, 1067.1650390625)",
+    "[00:29:55.996 I] L@0x5b2[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager [@0x5b2] ATTACK_HIT | variant=normal1 | serial=1 | surfaceGap=23.9 | reach=48.0",
+    "[00:29:56.006 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b2 | variant=normal1 | serial=1 | raw=15",
+    "[00:29:57.866 I] L@0x5b2[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager [@0x5b2] ATTACK_HIT | variant=normal2 | serial=2 | surfaceGap=13.3 | reach=48.0",
+    "[00:29:57.881 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b2 | variant=normal2 | serial=2 | raw=15",
+    "[00:29:59.478 I] L@0x5b2[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager [@0x5b2] ATTACK_HIT | variant=normal3 | serial=3 | surfaceGap=13.3 | reach=48.0",
+    "[00:29:59.492 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b2 | variant=normal3 | serial=3 | raw=15",
+    "[00:30:00.812 I] L@0x5b2[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager [@0x5b2] ATTACK_HIT | variant=normal1 | serial=4 | surfaceGap=6.2 | reach=48.0",
+    "[00:30:00.830 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b2 | variant=normal1 | serial=4 | raw=15",
+    "[00:30:02.691 I] L@0x5b2[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager [@0x5b2] ATTACK_HIT | variant=normal2 | serial=5 | surfaceGap=0.3 | reach=48.0",
+    "[00:30:02.704 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b2 | variant=normal2 | serial=5 | raw=15",
+    "[00:30:02.715 I] Global[scripts/requiem/small_bite_native_probe.lua]:\t[SmallBiteProbe] PHASE\t4\tkwama forager blighted\t@0x5b3\t(6559.83544921875, -50991.47265625, 1491.4974365234375)\t(6724.1708984375, -51053.8046875, 1530.341064453125)",
+    "[00:30:04.096 I] L@0x5b3[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager blighted [@0x5b3] ATTACK_HIT | variant=normal1 | serial=1 | surfaceGap=25.2 | reach=48.0",
+    "[00:30:04.104 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b3 | variant=normal1 | serial=1 | raw=22",
+    "[00:30:05.725 I] L@0x5b3[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager blighted [@0x5b3] ATTACK_HIT | variant=normal2 | serial=2 | surfaceGap=15.1 | reach=48.0",
+    "[00:30:05.733 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b3 | variant=normal2 | serial=2 | raw=22",
+    "[00:30:07.151 I] L@0x5b3[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager blighted [@0x5b3] ATTACK_HIT | variant=normal3 | serial=3 | surfaceGap=15.1 | reach=48.0",
+    "[00:30:07.205 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b3 | variant=normal3 | serial=3 | raw=22",
+    "[00:30:08.327 I] L@0x5b3[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager blighted [@0x5b3] ATTACK_HIT | variant=normal1 | serial=4 | surfaceGap=8.6 | reach=48.0",
+    "[00:30:08.340 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b3 | variant=normal1 | serial=4 | raw=22",
+    "[00:30:09.954 I] L@0x5b3[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] kwama forager blighted [@0x5b3] ATTACK_HIT | variant=normal2 | serial=5 | surfaceGap=0.3 | reach=48.0",
+    "[00:30:09.969 I] L@0x1[scripts/requiem/combat.lua]:\t[Requiem:Predator] ATTACK_RESOLVED | victim=@0x1 | attacker=@0x5b3 | variant=normal2 | serial=5 | raw=22",
+    "[00:30:10.738 I] Global[scripts/requiem/small_bite_native_probe.lua]:\t[SmallBiteProbe] DONE"
+  ],
+  "modelFiles": [
+    "tools/test_creature_bite_gate.lua",
+    "tools/test_creature_attack_contact.lua",
+    "tools/test_small_animal_attacks.lua",
+    "tools/test_small_animal_behavior.lua",
+    "tools/test_small_animal_observer.lua",
+    "tools/test_small_animal_movement_tempo.lua",
+    "tools/test_melee_contact_geometry.lua",
+    "tools/test_owned_melee_contact.lua",
+    "tools/test_owned_melee_native_gate.lua",
+    "tools/test_owned_melee_shield_retaliation.lua",
+    "tools/test_owned_melee_enchant_transaction.lua",
+    "tools/test_predator_attacks.lua",
+    "tools/test_predator_tactics.lua",
+    "tools/test_predator_evasion.lua",
+    "tools/test_property_watch_partial_run.lua",
+    "tools/test_property_watch.lua",
+    "tools/test_animal_balance_profiles.lua",
+    "tools/test_animal_combat.lua",
+    "tools/test_animal_poison.lua"
+  ],
+  "nativeObserverFollowup": "Model-only final refinement retains a foreign attack receipt across unrelated walk/run/idle, rejects interrupted original-group Hit and replaces it on a new attack. The native four-phase probe predates this isolated refinement.",
+  "sourceSha256": {
+    "scripts/Requiem/balance_config.lua": "f87e8c990b2dc38460d998d19cb5005ee20f0e294535ad759e9029442bf8e8f9",
+    "scripts/Requiem/creature_attack_profiles.lua": "710fd0ed74afdc8589dc0800bfd0c1985c048ce7b8781cd698297d7c17246940",
+    "scripts/Requiem/creature_balance_rules.lua": "a9e68ef746a1abc235a5e2fc8c945e5c547d1632aa768ec1f525f662712ff6f0",
+    "scripts/Requiem/melee_contact_geometry.lua": "0e993892ee6d875196ef676dde68154776fd0e18a59f2b219f040285c10c274e",
+    "scripts/Requiem/charge_contact_assist.lua": "d6c9c1c3098ff232cc5dbb1bfe5c235f3e72758ae1992f44e04dec423dcb895c",
+    "scripts/Requiem/predator_attacks.lua": "b187ee82b4b45f28b58ba6a8ec0325cff94d88c0c28f213e637a3228bc481560",
+    "scripts/Requiem/predator_attack_contact.lua": "70f11028fbf4fa646a6d6a9bb075555be3ca81c5f5749e4982371fdd8cfab558",
+    "scripts/Requiem/combat_accuracy.lua": "09f54702abd2292aef0f43c644576bb344431c6008deec33af02d3f640325a4c",
+    "scripts/Requiem/combat.lua": "a211a6ee223277aa143e24faaaa7cf4548352a00a45e091a72b766873f109d67",
+    "scripts/Requiem/bow_enchantments_actor.lua": "8ff66782714aa920812942304e193550f4f61f44b097815e896473946fbc8c97",
+    "scripts/Requiem/small_animal_behavior.lua": "db54bbffee9c6ecef3d5a7e473059186e41676521672be1be4015b9335b68bb8",
+    "scripts/Requiem/property_watch_run.lua": "c61088d2c97437368caea2692210aa7b693cd63f4940684583517b04500918a4"
+  }
+}

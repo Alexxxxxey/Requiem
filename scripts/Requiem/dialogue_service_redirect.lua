@@ -10,8 +10,24 @@ print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
 local I = require('openmw.interfaces')
+local core = require('openmw.core')
+local services = require('scripts.Requiem.dialogue_service_policy').new(I,
+    function(key, args)
+        require('openmw.ui').showMessage(core.l10n('Requiem')(key, args))
+    end,
+    function() return require('scripts.Requiem.training_status_ui') end)
+local facing = require('scripts.Requiem.dialogue_facing_relay').new(
+    require('openmw.self'), require('openmw.types'), core, I.UI,
+    require('scripts.Requiem.balance_config').stealthPrototype.nativeGreeting.dialogue)
 
 local TAG='[Requiem:DialogueServiceRedirect]'
+local scheduleSpeaker
+local function endConversation()
+    if scheduleSpeaker and scheduleSpeaker:isValid() then
+        scheduleSpeaker:sendEvent('RequiemSettlementDialogue',false)
+    end
+    scheduleSpeaker=nil
+end
 local pending=nil
 
 local ROUTES={
@@ -20,8 +36,27 @@ local ROUTES={
 }
 
 local function onUiModeChanged(data)
+    facing.changed(data)
+    services.update()
     if type(data)~='table' then return end
     local newMode=tostring(data.newMode or '')
+    if newMode=='Dialogue' and data.arg and data.arg~=scheduleSpeaker then
+        endConversation()
+        if require('scripts.Requiem.settlement_schedule').resident(data.arg,nil,core) then
+            scheduleSpeaker=data.arg
+            scheduleSpeaker:sendEvent('RequiemSettlementDialogue',true)
+        end
+    elseif scheduleSpeaker then
+        local talking=false
+        for _,mode in ipairs(I.UI.modes) do if mode=='Dialogue' then talking=true end end
+        if not talking then endConversation() end
+    end
+    if newMode=='SpellBuying' and data.arg
+        and require('scripts.Requiem.settlement_schedule').shopClosed(data.arg,require('openmw.nearby'),core) then
+        I.UI.removeMode(newMode)
+        require('openmw.ui').showMessage(core.l10n('Requiem')(data.arg.recordId=='arrille' and 'SeydaShopClosed' or 'TownShopClosed'))
+        return
+    end
     local route=ROUTES[newMode]
     if not route then return end
     if tostring(data.oldMode or '')~='Dialogue' then return end
@@ -30,6 +65,8 @@ local function onUiModeChanged(data)
 end
 
 local function onUpdate()
+    facing.update()
+    services.update()
     if not pending then return end
     local p=pending
     pending=nil
@@ -64,9 +101,9 @@ local function onUpdate()
     end
 end
 
-local function reset() pending=nil end
+local function reset() pending=nil; endConversation(); facing.clear(); services.reset() end
 
 return {
-    engineHandlers={onInit=reset,onLoad=reset,onUpdate=onUpdate},
+    engineHandlers={onInit=reset,onLoad=reset,onInactive=reset,onUpdate=onUpdate},
     eventHandlers={UiModeChanged=onUiModeChanged},
 }

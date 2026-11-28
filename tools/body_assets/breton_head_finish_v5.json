@@ -1,0 +1,44 @@
+{
+  "id": "requiem_breton_v5_hair_finish",
+  "status": "IMPLEMENTED optional preview; limited native front review; final art acceptance pending",
+  "sourceBlend": "docs/assets/mpfb_face_trial/openmw/robert_fit_v4/Breton_Robert_V4.blend",
+  "sourceBlendSha256": "7b63e32a46a9ca7e052b492555ad776baac8bcbbfde509e39cc514594ebfc5ad",
+  "sourceHead": "optional/requiem_visuals/meshes/Requiem/mpfb/br_fit_b4.nif",
+  "sourceHeadSha256": "04304fb87871529b1d646ca3ae7bd3ea79deb1e044b54d67ac0e4b63b2b3ce02",
+  "output": "docs/assets/mpfb_face_trial/openmw/robert_fit_v5",
+  "scope": "Freeze selected V4 body/head/neck/expression coordinates. Fit MakeHuman CC0 bob01; no vanilla hair. Match collar material and shading only.",
+  "hairFit": {
+    "scalpClearanceMeters": 0.0015,
+    "fitIterations": 3,
+    "maximumProjectionDistanceMeters": 0.018
+  },
+  "makehumanHair": {
+    "asset": "tools/body_assets/makehuman_bob01/bob01.obj",
+    "fitControls": "tools/body_assets/breton_mh_hair_controls_v4.npz",
+    "fitGeometry": "docs/assets/mpfb_face_trial/openmw/robert_fit_v5/makehuman_bob01_fit.json",
+    "diffuse": "tools/body_assets/makehuman_bob01/bob01_diffuse.png",
+    "license": "CC0-1.0"
+  },
+  "headNativeToBlend": [
+    [
+      0.012499998956744,
+      7.1661777783900544e-09,
+      1.5818550519272678e-08
+    ],
+    [
+      -7.162054592095235e-09,
+      0.012499994781598465,
+      2.368853939613501e-08
+    ],
+    [
+      -1.5100024473249855e-08,
+      -2.3620432888728992e-08,
+      0.012499998679560182
+    ],
+    [
+      0.00021499439668984876,
+      -0.031107062105209714,
+      1.5576871991163928
+    ]
+  ]
+}

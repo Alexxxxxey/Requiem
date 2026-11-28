@@ -1,0 +1,123 @@
+Begin reqFgWatch
+short initialized
+short outing
+short atStump
+short depositReady
+short deposited
+short observed
+short waitMenu
+short warned
+short inTown
+short nearbyScene
+float due
+float now
+float lastTime
+
+set now to ( DaysPassed * 24 ) + GameHour
+if ( initialized == 0 )
+    set initialized to 1
+    set due to ( DaysPassed * 24 ) + @departureHour@
+    if ( GetJournalIndex MS_Lookout == 21 )
+        set due to due + 24
+    endif
+    set lastTime to now
+endif
+
+set inTown to 0
+set nearbyScene to 0
+if ( GetInterior == 0 )
+    if ( GetPCCell "Seyda Neen" == 1 )
+        set inTown to 1
+        set nearbyScene to 1
+    elseif ( Player->GetDistance "flora_treestump_unique" <= @nearbyRouteDistance@ )
+        set nearbyScene to 1
+    endif
+endif
+
+if ( Fargoth->GetHealth <= 0 )
+    if ( GetJournalIndex MS_Lookout < 30 )
+        Journal MS_Lookout 90
+    endif
+    StopScript reqFgWatch
+    return
+endif
+
+if ( MenuMode == 0 )
+    set waitMenu to 0
+endif
+if ( now < due )
+    set lastTime to now
+    return
+endif
+
+; End a wait that reaches departure once. Starting the route in ordinary
+; play also sets warned, so later waits use the normal hours menu.
+if ( warned == 0 )
+    if ( waitMenu == 1 )
+        if ( inTown == 1 )
+            if ( deposited == 0 )
+                set warned to 1
+                set waitMenu to 0
+                WakeUpPC
+                MessageBox "@watch@"
+                set lastTime to now
+                return
+            endif
+        endif
+    endif
+endif
+
+; The lookout handles the original visible route. Resolve an unattended
+; trip once when enough game time has elapsed, even in an unloaded town.
+if ( deposited == 0 )
+    if ( depositReady == 0 )
+        if ( now >= due + @offscreenHours@ )
+            if ( nearbyScene == 0 )
+                set depositReady to 1
+            elseif ( now - lastTime >= @offscreenHours@ )
+                set depositReady to 1
+            endif
+        endif
+        if ( now >= due + @nightHours@ )
+            set depositReady to 1
+        endif
+    endif
+    if ( depositReady == 0 )
+        if ( nearbyScene == 1 )
+            if ( MenuMode == 0 )
+                ; The town routine may still be bringing him out of his house.
+                if ( Fargoth->GetDistance "flora_treestump_unique" <= @nearbyRouteDistance@ )
+                    set outing to 1
+                    set warned to 1
+                endif
+            endif
+        endif
+    else
+        set deposited to 1
+        set fargothwalk to 2
+        set atStump to 0
+        if ( depositReady == 1 )
+            set outing to 0
+            ; Seeing the approach cannot reveal a deposit skipped during Wait.
+            set observed to 0
+        endif
+@deposit@
+        if ( observed == 1 )
+            Journal MS_Lookout 40
+        endif
+    endif
+endif
+set lastTime to now
+if ( now >= due + @nightHours@ )
+    if ( GetJournalIndex MS_Lookout < 30 )
+        Journal MS_Lookout 90
+    endif
+    StopScript reqFgWatch
+elseif ( deposited == 1 )
+    if ( GetJournalIndex MS_Lookout >= 40 )
+        if ( outing == 0 )
+            StopScript reqFgWatch
+        endif
+    endif
+endif
+End

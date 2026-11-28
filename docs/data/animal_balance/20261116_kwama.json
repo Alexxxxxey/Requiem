@@ -1,0 +1,191 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED; scoped models, records and native smoke TESTED; full gameplay acceptance UNTESTED",
+  "policy": "Healthy workers defend; diseased/blighted workers attack on detection, become peaceful when cured, regain aggression when reinfected. Cure preserves real-hit retaliation. Warriors warn then pursue without distance leash; hidden targets use copied evidence. All20 queens hold without combat-facing or attacks.",
+  "config": {
+    "worker_start_hit_gap": [
+      32,
+      40
+    ],
+    "warrior_start_hit_gap": [
+      48,
+      64
+    ],
+    "worker_windup_interval": [
+      0.45,
+      2
+    ],
+    "warrior_windup_interval": [
+      0.6,
+      2.4
+    ],
+    "warrior_notice_attack": [
+      900,
+      450
+    ],
+    "warrior_hidden_memory_seconds": 12,
+    "disease_poll_seconds": 0.5,
+    "queen_damage": 0,
+    "unchanged": "Other physical stats, venom magnitudes/durations/stacking, native movement and original quest/disease fields"
+  },
+  "native_initial": {
+    "kwama worker": {
+      "samples": 39,
+      "early_combat_samples": 0,
+      "owned_hits": 3
+    },
+    "kwama worker entrance": {
+      "samples": 39,
+      "early_combat_samples": 0,
+      "owned_hits": 3
+    },
+    "kwama worker diseased": {
+      "samples": 39,
+      "early_combat_samples": 8,
+      "owned_hits": 4
+    },
+    "kwama worker blighted": {
+      "samples": 38,
+      "early_combat_samples": 8,
+      "owned_hits": 4
+    },
+    "kwama warrior": {
+      "samples": 54,
+      "early_combat_samples": 0,
+      "owned_hits": 3,
+      "combat_samples_beyond_2500_anchor_offset": 10
+    },
+    "kwama warrior blighted": {
+      "samples": 38,
+      "early_combat_samples": 0,
+      "owned_hits": 3
+    },
+    "kwama warrior shurdan": {
+      "samples": 38,
+      "early_combat_samples": 0,
+      "owned_hits": 2
+    },
+    "kwama queen": {
+      "samples": 23,
+      "early_combat_samples": 0,
+      "owned_hits": 0,
+      "x_span": 0.0,
+      "y_span": 0.0,
+      "facing_span": 0.0
+    },
+    "kwama queen_gnisis": {
+      "samples": 22,
+      "early_combat_samples": 0,
+      "owned_hits": 0,
+      "x_span": 0.0,
+      "y_span": 0.0,
+      "facing_span": 0.0
+    },
+    "kwama queen_shurdan_c": {
+      "samples": 23,
+      "early_combat_samples": 0,
+      "owned_hits": 0,
+      "x_span": 0.0,
+      "y_span": 0.0,
+      "facing_span": 0.0
+    }
+  },
+  "native_same_reference_disease_cycle": {
+    "kwama worker diseased": {
+      "infected": {
+        "samples": 6,
+        "combat_samples": 6,
+        "final_three_combat": true,
+        "fight_base": 0
+      },
+      "cured": {
+        "samples": 9,
+        "combat_samples": 0,
+        "final_three_combat": false,
+        "fight_base": 0
+      },
+      "reinfected_visible": {
+        "samples": 9,
+        "combat_samples": 8,
+        "final_three_combat": true,
+        "fight_base": 0
+      },
+      "provoked_then_cured": {
+        "samples": 9,
+        "combat_samples": 9,
+        "final_three_combat": true,
+        "fight_base": 0
+      }
+    },
+    "kwama worker blighted": {
+      "infected": {
+        "samples": 6,
+        "combat_samples": 6,
+        "final_three_combat": true,
+        "fight_base": 0
+      },
+      "cured": {
+        "samples": 9,
+        "combat_samples": 0,
+        "final_three_combat": false,
+        "fight_base": 0
+      },
+      "reinfected_visible": {
+        "samples": 9,
+        "combat_samples": 9,
+        "final_three_combat": true,
+        "fight_base": 0
+      },
+      "provoked_then_cured": {
+        "samples": 9,
+        "combat_samples": 9,
+        "final_three_combat": true,
+        "fight_base": 0
+      }
+    }
+  },
+  "addon_audit": {
+    "Requiem.omwaddon": {
+      "kwama_changes": 27,
+      "other_creature_changes": [],
+      "other_record_changes_since_snapshot": false,
+      "sha256": "54e7770c88780683507556f562549c458f5eb1c7bbbe3f2c09ee9ef54f4c6b78"
+    },
+    "Requiem_RU.omwaddon": {
+      "kwama_changes": 27,
+      "other_creature_changes": [],
+      "other_record_changes_since_snapshot": false,
+      "sha256": "69741fab7467c85b4a330cb7ff770a59bc9e4a3767c431a4b5f8b8d27829bfec"
+    },
+    "Requiem_EN.omwaddon": {
+      "kwama_changes": 27,
+      "other_creature_changes": [],
+      "other_record_changes_since_snapshot": false,
+      "sha256": "b0fb165ba722441cc9913675eb43de9decbc17ad309905d5729a401e1aabc575"
+    }
+  },
+  "checks": {
+    "distinct_lua_suites": 22,
+    "builder_tests": 25,
+    "idempotence": "PASS",
+    "deferred_return": "Model covers Combat appearing before a later owned return; cure/reinfection and foreign package preservation"
+  },
+  "logs": [
+    {
+      "path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-native-swr0tqna/run.log",
+      "sha256": "5d886abae31e513df21943beb8abb9753a7b13f2f20bb22ebc739d3763036915"
+    },
+    {
+      "path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-cure-nh4void_/run.log",
+      "sha256": "97a71ef41668c042cdd4ac9d92223dd6c324538086ab480733c9e5adccaf4385"
+    }
+  ],
+  "limits": [
+    "Initial10-source fixture preceded the infection/return follow-up; final disease-cycle run validates the changed worker path. Other helper consumers pass regression models.",
+    "Scripted placement and synthetic Combat.onHit provoke events; subsequent fighter hits are real animation-key contacts.",
+    "Disease-cycle event removes/adds native Disease/Blight spells and writes the original script Fight50/90 values; it does not perform a whole queen quest or cast a Cure spell.",
+    "Reinfection uses a newly visible target; one initial reacquisition sample temporarily loses Combat before sustained final Combat. A prior rear-target run correctly respected perception.",
+    "Actual mine corridors/doors/crowding, native save/load, full mental-control interactions, native late-dodge geometry and visual smoothness remain pending.",
+    "Pre-existing content mesh-path LOAD and Lua Physics initialization errors remain; external dependencies untouched. No legacy save migration."
+  ]
+}

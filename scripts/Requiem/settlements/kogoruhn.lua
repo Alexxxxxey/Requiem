@@ -1,0 +1,32 @@
+-- Generated from Morrowind.esm by tools/build_settlement_schedules.py.
+return {grids={{0,14},{1,11}},places={
+    ["kogoruhn, bleeding heart"]={cell="kogoruhn, bleeding heart"},
+    ["kogoruhn, charma's breath"]={cell="kogoruhn, charma's breath"},
+    ["kogoruhn, dome of pollock's eve"]={cell="kogoruhn, dome of pollock's eve"},
+    ["kogoruhn, dome of urso"]={cell="kogoruhn, dome of urso"},
+    ["kogoruhn, hall of maki"]={cell="kogoruhn, hall of maki"},
+    ["kogoruhn, hall of phisto"]={cell="kogoruhn, hall of phisto"},
+    ["kogoruhn, hall of the watchful touch"]={cell="kogoruhn, hall of the watchful touch"},
+    ["kogoruhn, nabith waterway"]={cell="kogoruhn, nabith waterway"},
+    ["kogoruhn, temple of fey"]={cell="kogoruhn, temple of fey"},
+    ["kogoruhn, vault of aerode"]={cell="kogoruhn, vault of aerode"},
+},edges={
+    {"street","kogoruhn, dome of pollock's eve",129310,381677},
+    {"street","kogoruhn, hall of the watchful touch",129311,382093},
+    {"street","kogoruhn, hall of phisto",129312,381988},
+    {"street","kogoruhn, temple of fey",129313,382348},
+    {"street","kogoruhn, dome of urso",129314,381694},
+    {"street","kogoruhn, charma's breath",268902,381482},
+    {"kogoruhn, bleeding heart","kogoruhn, charma's breath",381222,381467},
+    {"kogoruhn, charma's breath","kogoruhn, nabith waterway",381461,382229},
+    {"kogoruhn, hall of maki","kogoruhn, hall of phisto",381721,381989},
+    {"kogoruhn, hall of maki","kogoruhn, vault of aerode",381972,382620},
+    {"kogoruhn, hall of phisto","kogoruhn, hall of the watchful touch",381990,382085},
+},residents={
+    [0x0212ff]={id="feril salmyn", day="street", point={2628,118749,1418}, role="protected"},
+    [0x0237b0]={id="dreamer", day="street", point={4117,121511,2082}, role="protected"},
+    [0x0237b1]={id="dreamer", day="street", point={4524,119126,1407}, role="protected"},
+    [0x05d313]={id="wizard dead 00", day="kogoruhn, hall of maki", point={5,-2770,-380}, role="protected"},
+    [0x05d314]={id="warrior dead 00", day="kogoruhn, hall of maki", point={954,-3928,-383}, role="protected"},
+    [0x05d315]={id="thief dead 00", day="kogoruhn, hall of maki", point={552,-2219,-381}, role="protected"},
+}}

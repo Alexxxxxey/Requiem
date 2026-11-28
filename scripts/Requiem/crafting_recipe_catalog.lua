@@ -43,7 +43,7 @@ local function smeltingRecipes()
         out[#out+1] = {
             key='smelt|'..key, profession='smelting', resultId=resultId,
             resultCount=count or 1, material=material, complexity='simple',
-            category='smelting', knowledge=nil, skillRequirement=1,
+            category='smelting', knowledge=nil, skillRequirement=0,
             ingredients=ingredients, craftingTime=time or 4,
         }
     end
@@ -56,6 +56,18 @@ local function smeltingRecipes()
     add('steel', M.steelIngot, 'steel', {ing('ironIngot',1), ing('coal',1)})
     add('dwemer_scrap', M.dwarvenIngot, 'dwemer', {ing('dwemerScrap',1)})
     add('dwemer_cog', M.dwarvenIngot, 'dwemer', {ing('dwemerCog',1)}, 5, 8)
+    local powderCfg = balance.gemPowders or {}
+    if powderCfg.enabled == true then
+        local powders = require('scripts.Requiem.gem_powder_catalog').powders
+        local yield = math.max(1, math.floor(assert(tonumber(powderCfg.yield), 'Missing gem powder yield')))
+        local time = assert(tonumber(powderCfg.craftingTime), 'Missing gem grinding time')
+        for _, powder in ipairs(powders or {}) do
+            add('powder|'..powder.key, powder.resultId, 'gemstone', {
+                { recordId=powder.inputId, count=1 },
+            }, yield, time)
+            out[#out].operation = 'gemGrinding'
+        end
+    end
     return out
 end
 

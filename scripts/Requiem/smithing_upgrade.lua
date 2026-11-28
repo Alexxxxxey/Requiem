@@ -13,7 +13,6 @@ requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 local async = require('openmw.async')
 local camera = require('openmw.camera')
 local core = require('openmw.core')
-local input = require('openmw.input')
 local I = require('openmw.interfaces')
 local nearby = require('openmw.nearby')
 local self = require('openmw.self')
@@ -31,6 +30,7 @@ local upgradeCache = require('scripts.Requiem.smithing_upgrade_cache')
 local smithingXp = require('scripts.Requiem.smithing_xp')
 local smithingTools = require('scripts.Requiem.smithing_tools')
 local common = require('scripts.Requiem.guard_common')
+local gameplayInput = require('scripts.Requiem.gameplay_input')
 local craftingTooltips = require('scripts.Requiem.crafting_tooltips')
 local craftingUi = require('scripts.Requiem.smithing_crafting_ui')
 local servicePricing = require('scripts.Requiem.service_pricing')
@@ -52,14 +52,26 @@ local protectedRequestSerial = 0
 local modeFrames = nil
 local ownsInterfaceMode = false
 local VISIBLE_ROWS = 5
+local layoutViewportWidth, layoutViewportHeight
+local windows=require('scripts.Requiem.crafting_window_pair').new('SmithingTemper',function()return element end,function()
+    return ownsInterfaceMode and itemPicker.keyboardAllowed('smithing-tempering')
+end)
 local UI_LAYER = 'Windows'
 
 -- Unified smithing interaction state. The main Requiem script owns station
 -- prompts/input so Requiem Crafting can remain a recipe provider only.
 local currentView = 'temper'
+local hubHints=require('scripts.Requiem.loadout_action_hints').newMenu(function()
+    return currentView=='hub' and ownsInterfaceMode and itemPicker.keyboardAllowed('smithing-tempering')
+end)
+local hubWindow=require('scripts.Requiem.window_placement').new('SmithingHub',function()return element end,function()
+    return currentView=='hub' and ownsInterfaceMode and itemPicker.keyboardAllowed('smithing-tempering')
+end)
 local selectedTemperKey = nil
+local displayedTemperItems = {}
 local selectedHammerId = nil
-local hubSource = nil -- 'anvil', 'forge', 'portable', or 'npc-service'
+local toolUiGeneration, hoveredHammer = 0, nil
+local hubSource = nil -- 'anvil', 'forge', 'portable', 'inventory-hammer', or 'npc-service'
 local serviceMode = false
 local serviceActor = nil
 local activeStation = nil
@@ -112,10 +124,14 @@ end
 
 local function smithingRecipeBreakdown(recipe, resultId)
     local recipeData = type(recipe) == 'table' and recipe.userData or nil
-    return smithingXp.breakdown(resultId or (type(recipe) == 'table' and recipe.id), 'crafting', {
+    local breakdown = smithingXp.breakdown(resultId or (type(recipe) == 'table' and recipe.id), 'crafting', {
         complexity = type(recipeData) == 'table' and recipeData.requiemSmithingComplexity or nil,
         material = type(recipeData) == 'table' and recipeData.requiemSmithingMaterial or nil,
     })
+    -- Resource processing never grants Smithing XP, including the optional
+    -- Crafting Framework preview/finalize paths.
+    if recipeProfessionName(recipe) == 'requiem smelting' then breakdown.xp = 0 end
+    return breakdown
 end
 
 local function registerCraftingXpPreview()
@@ -236,8 +252,8 @@ local function registerCraftingXpAuthority()
     return craftingXpAuthorityRegistered
 end
 
-local function syncCache()
-    core.sendGlobalEvent('RequiemSmithingUpgradeLedger', { entries = copy(ledger) })
+local function syncCache(protectedToolToken)
+    core.sendGlobalEvent('RequiemSmithingUpgradeLedger', { actor = self, entries = copy(ledger), protectedToolToken = protectedToolToken })
 end
 
 local function armorerBase()
@@ -378,7 +394,9 @@ local function statusFor(item)
     local entry = currentEntry(item) or {}
     local cur = tonumber(entry.tier) or 0
     if target <= 0 then return rule, nil, l10n('SmithingTemperSkillTooLow') end
-    if target <= cur then
+    local targetTier = (cfg.tiers or {})[target]
+    local targetMultiplier = rules.improvementMultiplier(self, rule, targetTier, serviceMode)
+    if not rules.canImprove(entry, target, targetMultiplier) then
         if not rule.preserveRecordId and cur > 0 and (tonumber(entry.displayVersion) or 0) < 2 then
             local currentTier = (cfg.tiers or {})[cur]
             return rule, cur, l10n('SmithingTemperRelabel', { quality = currentTier and l10n(currentTier.nameKey) or tostring(cur) }), false, {}
@@ -548,6 +566,7 @@ local function stationFromRayResult(result)
     if not obj then return nil end
     local okValid, valid = pcall(function() return obj:isValid() end)
     if not okValid or not valid then return nil end
+    if not require('scripts.Requiem.world_focus').withinReach(result.hitPos or obj.position) then return nil end
     local okId, recordId = pcall(function() return obj.recordId end)
     if not okId then return nil end
 
@@ -574,9 +593,7 @@ local function stationFromRayResult(result)
 end
 
 local function stationRayEndpoints()
-    local from = camera.getPosition()
-    local dir = camera.viewportToWorldVector(util.vector2(0.5, 0.5)):normalize()
-    return from, from + dir * (tonumber(cfg.forgeDistance) or 320)
+    return require('scripts.Requiem.world_focus').rayEndpoints()
 end
 
 -- Synchronous rendering rays are legal from input callbacks in OpenMW 0.51.
@@ -641,23 +658,60 @@ local function scanStation(elapsed)
 end
 
 local function destroyUi()
+    windows.finish()
+    hubWindow.finish()
+    hubHints.destroy()
+    toolUiGeneration=toolUiGeneration+1;hoveredHammer=nil
     itemPicker.hideTooltip()
+    itemPicker.unregisterKeyboardMenu('smithing-tempering')
     if element then element:destroy(); element = nil end
+    displayedTemperItems={}
     if ownsInterfaceMode and I.UI and I.UI.removeMode then pcall(I.UI.removeMode, 'Interface') end
     ownsInterfaceMode = false
 end
 
-local function text(label, width, header)
-    return { type = ui.TYPE.Text, template = header and I.MWUI.templates.textHeader or I.MWUI.templates.textNormal,
-        props = { text = tostring(label), autoSize = width == nil, size = width and util.vector2(width, 28) or nil,
-            textSize = header and 18 or 15, textAlignV = ui.ALIGNMENT.Center } }
+local function text(label, width, header, height, alignment)
+    return {
+        type=ui.TYPE.Text, template=header and I.MWUI.templates.textHeader or I.MWUI.templates.textNormal,
+        props={text=itemPicker.cleanDisplayText(label),autoSize=width==nil,
+            size=width and util.vector2(width,height or 28) or nil,
+            textSize=header and 18 or 14,textAlignH=alignment or ui.ALIGNMENT.Start,
+            textAlignV=ui.ALIGNMENT.Center,textShadow=true,multiline=true,wordWrap=true},
+    }
 end
 
 local function button(label, fn, width)
-    return { type = ui.TYPE.Text, template = I.MWUI.templates.textHeader,
-        props = { text = tostring(label), autoSize = false, size = util.vector2(width or 120, 28), textSize = 15,
-            textAlignH = ui.ALIGNMENT.Center, textAlignV = ui.ALIGNMENT.Center },
-        events = { mouseClick = async:callback(function() if fn then fn() end; return false end) } }
+    return {
+        type=ui.TYPE.Text, template=I.MWUI.templates.textHeader,
+        props={text=itemPicker.cleanDisplayText(label),autoSize=false,size=util.vector2(width or 120,28),textSize=15,
+            textAlignH=ui.ALIGNMENT.Center,textAlignV=ui.ALIGNMENT.Center},
+        events={mouseClick=async:callback(function() if fn then fn() end;return false end)},
+    }
+end
+
+local function logicalViewport()
+    local index=ui.layers and ui.layers.indexOf and ui.layers.indexOf('Windows')
+    local layer=index and ui.layers[index]
+    return layer and layer.size and layer.size.x>0 and layer.size.y>0 and layer.size or ui.screenSize()
+end
+
+local function layoutMetrics()
+    local viewport=logicalViewport()
+    local resultHeight=112+(serviceMode and 28 or 0)
+    local base=26+36+122+resultHeight+28+5*4+24
+    local available=windows.defaults(viewport,not serviceMode).availableHeight
+    local cardHeight=itemPicker.readingHeight(available,base-80+68,80)
+    base=base+cardHeight-80;resultHeight=resultHeight+cardHeight-80
+    local m=windows.smithingMetrics(viewport,not serviceMode,base)
+    m.resultHeight,m.resultCardHeight=resultHeight,cardHeight
+    return m
+end
+
+local function windowShell(content,width,height,name)
+    local shell=itemPicker.fixedWindow(content,width,height,{layer='Windows',fixed=true,gap=4,
+        padding={left=12,right=12,top=10,bottom=10},arrange=ui.ALIGNMENT.Start})
+    shell.name=name
+    return shell
 end
 
 local rebuild
@@ -679,13 +733,6 @@ hammerStateForTarget = function(target)
     return hammers, tool, ok, req
 end
 
-local function cycleTemperHammer(delta)
-    local hammers = smithingTools.inventoryHammers(self)
-    local tool = smithingTools.cycle(hammers, selectedHammerId, delta)
-    selectedHammerId = tool and tool.recordId or nil
-    rebuild()
-end
-
 local function inventoryCount(recordId)
     local inv = Actor.inventory(self)
     if not inv then return 0 end
@@ -703,7 +750,7 @@ end
 temperServiceValues = function(rule, target)
     local tier = target and (cfg.tiers or {})[target] or nil
     if not rule or not tier then return 0, 0 end
-    local mult = tonumber(rule.fixedMultiplier) or tonumber(tier.multiplier) or 1.0
+    local mult = rules.improvementMultiplier(self, rule, tier, serviceMode)
     local resultValue = servicePricing.smithingTemperValue(rule.record or rule.originalRecordId, mult)
     return resultValue, servicePricing.serviceCost(resultValue, 'smithing')
 end
@@ -751,7 +798,8 @@ local function captureEquipmentUse(item)
     return slots, selected
 end
 
-local function applyProtectedUpgrade(item, rule, target, tier, mult)
+local function applyProtectedUpgrade(item, rule, target, tier, mult, toolToken, result)
+    local wasService=result and result.serviceMode==true
     ledger[tostring(item.id)] = {
         recordId = tostring(rule.originalRecordId or item.recordId),
         originalRecordId = tostring(rule.originalRecordId or item.recordId),
@@ -763,20 +811,21 @@ local function applyProtectedUpgrade(item, rule, target, tier, mult)
         qualityNameKey = tier.nameKey,
         qualityShortNameKey = tier.shortNameKey,
         displayVersion = 2,
+        protectedToolToken = toolToken,
     }
-    syncCache()
-    ui.showMessage(l10n('SmithingTemperImproved', { item = displayName(item, rule.record), quality = l10n(tier.nameKey) })..(serviceMode and (' · '..l10n('NpcServicePaid',{cost=tostring(select(2,temperServiceValues(rule,target)))})) or ''))
+    syncCache(toolToken)
+    ui.showMessage(l10n('SmithingTemperImproved', { item = displayName(item, rule.record), quality = l10n(tier.nameKey) })..(wasService and (' · '..l10n('NpcServicePaid',{cost=tostring(result.serviceCost or 0)})) or ''), {showInDialogue=false})
     if I.InventoryExtender and I.InventoryExtender.refresh then
         pcall(I.InventoryExtender.refresh)
     end
-    if not serviceMode then awardTemperingXp(rule.originalRecordId or item.recordId) end
+    if not wasService then awardTemperingXp(rule.originalRecordId or item.recordId) end
     if DEBUG then
         local kind = Weapon.objectIsInstance(item) and 'weapon' or (Armor.objectIsInstance(item) and 'armor' or '?')
         if requiemDebugEnabled() then print(string.format('[Requiem:Tempering] UPGRADE PROTECTED | kind=%s | %s | object=%s | material=%s | tier=%d | x%.3f',
             kind, tostring(rule.originalRecordId or item.recordId), tostring(item.id), tostring(rule.material), target, mult)) end
         pendingCacheVerify = { remaining=0.10, item=item, objectKey=tostring(item.id), expected=mult }
     end
-    rebuild()
+    if element then rebuild() end
 end
 
 local function requestProtectedUpgrade(item, rule, target, tier, mult, requirements, tool, toolReq)
@@ -797,61 +846,36 @@ local function requestProtectedUpgrade(item, rule, target, tier, mult, requireme
         token = token,
         ingredients = copy(requirements or {}),
         toolRecordId = tool and tool.recordId or nil,
+        toolItem = tool and tool.item or nil,
         requiredToolQuality = toolReq and toolReq.quality or 0,
-        serviceMode = serviceMode, serviceActor = serviceActor, multiplier = mult,
+        serviceMode = serviceMode, serviceActor = serviceActor, multiplier = mult, tier = target,
     })
-end
-
-local function previewNumber(v)
-    v=tonumber(v) or 0
-    if math.abs(v-math.floor(v+0.5))<0.01 then return tostring(math.floor(v+0.5)) end
-    return string.format('%.1f',v)
 end
 
 local function futureTemperPreview(item,rule,target)
     if not item or not rule or not target then return nil end
     local tier=(cfg.tiers or {})[target]
     if not tier then return nil end
-    local futureMult=tonumber(rule.fixedMultiplier) or tonumber(tier.multiplier) or 1.0
+    local futureMult=rules.improvementMultiplier(self,rule,tier,serviceMode)
     local currentMult=tonumber((currentEntry(item) or {}).multiplier) or 1.0
     if currentMult<=0 then currentMult=1.0 end
     local ratio=futureMult/currentMult
     local baseName=tostring((rule.record and rule.record.name) or item.recordId or '?')
     local futureName=baseName
     if tier.shortNameKey then futureName=futureName..' ['..l10n(tier.shortNameKey)..']' end
-    local rows={}
-    if Weapon.objectIsInstance(item) and I.Combat and type(I.Combat.getRequiemWeaponDisplayStats)=='function' then
-        local ok,st=pcall(I.Combat.getRequiemWeaponDisplayStats,item,self)
-        if ok and st then
-            if st.mode=='melee' and st.directionalDamage then
-                local function pair(d)
-                    if not d then return nil end
-                    return previewNumber((tonumber(d.normal) or 0)*ratio)..' / '..previewNumber((tonumber(d.power) or 0)*ratio)
-                end
-                rows[#rows+1]={label=l10n('requiemDamageChop'),value=pair(st.directionalDamage.chop)}
-                rows[#rows+1]={label=l10n('requiemDamageSlash'),value=pair(st.directionalDamage.slash)}
-                rows[#rows+1]={label=l10n('requiemDamageThrust'),value=pair(st.directionalDamage.thrust)}
-            elseif st.minDamage~=nil then
-                local curMin,curMax=tonumber(st.minDamage) or 0,tonumber(st.maxDamage) or tonumber(st.minDamage) or 0
-                rows[#rows+1]={label=l10n('requiemDamage'),value=previewNumber(curMin*ratio)..' - '..previewNumber(curMax*ratio)}
-            end
-            if st.logicalReach~=nil then rows[#rows+1]={label=l10n('requiemReach'),value=previewNumber(st.logicalReach)} end
-        end
-    elseif Armor.objectIsInstance(item) and I.Combat and type(I.Combat.getRequiemArmorDisplayStats)=='function' then
-        local ok,st=pcall(I.Combat.getRequiemArmorDisplayStats,item,self)
-        if ok and st and st.armorRating~=nil then
-            local cur=tonumber(st.armorRating) or 0
-            local future=cur*ratio
-            rows[#rows+1]={label=l10n('requiemArmorRating'),value=previewNumber(future)}
-        end
+    local value
+    if not rule.preserveRecordId then value=servicePricing.smithingTemperValue(rule.record or rule.originalRecordId,futureMult) end
+    local spec=itemPicker.itemTooltipSpec(item,{weaponSummary=true,title=futureName,
+        damageMultiplier=ratio,armorMultiplier=ratio,resultValue=value,width=420})
+    if Armor.objectIsInstance(item) then
+        spec.rows[#spec.rows+1]={label=l10n('ItemPickerQuality'),value=l10n(tier.nameKey)}
     end
-    rows[#rows+1]={label=l10n('ItemPickerQuality'),value=l10n(tier.nameKey)}
-    return {
-        name=futureName, icon=rule.record and rule.record.icon or nil,
-        multiplier=futureMult, ratio=ratio,
-        tooltip={title=futureName,icon=rule.record and rule.record.icon or nil,rows=rows,width=420,
-            subtitle=l10n('SmithingTemperPreviewHeader')},
-    }
+    if rule.record and rule.record.enchant and rule.record.enchant~='' then
+        local lines={}
+        require('scripts.Requiem.inventory_window_details').enchantmentLines(item,rule.record,lines)
+        for _,line in ipairs(lines) do spec.rows[#spec.rows+1]={label=line} end
+    end
+    return {name=futureName,icon=spec.icon,multiplier=futureMult,ratio=ratio,tooltip=spec}
 end
 
 local function improve(item)
@@ -865,14 +889,14 @@ local function improve(item)
         local _hammers
         _hammers, tool, toolOk, toolReq = hammerStateForTarget(target)
         if not toolOk then
-            ui.showMessage(l10n('SmithingToolActionBlocked'))
+            ui.showMessage(l10n('SmithingToolActionBlocked'), {showInDialogue=false})
             return
         end
     else
         local _resultValue, serviceCost = temperServiceValues(rule, target)
-        if playerGold() < serviceCost then ui.showMessage(l10n('NpcServiceNotEnoughGold')); return end
+        if playerGold() < serviceCost then ui.showMessage(l10n('NpcServiceNotEnoughGold'), {showInDialogue=false}); return end
     end
-    local mult = tonumber(rule.fixedMultiplier) or tonumber(tier.multiplier) or 1.0
+    local mult = rules.improvementMultiplier(self, rule, tier, serviceMode)
     requirements = consumeMaterial == false and {} or (requirements or materialRequirements(rule))
 
     if rule.preserveRecordId then
@@ -893,6 +917,7 @@ local function improve(item)
         artifact = rule.artifact == true,
         ingredients = copy(requirements),
         toolRecordId = tool and tool.recordId or nil,
+        toolItem = tool and tool.item or nil,
         requiredToolQuality = toolReq and toolReq.quality or 0,
         equippedSlots = equippedSlots,
         selectedEnchanted = selectedEnchanted,
@@ -903,8 +928,83 @@ local function improve(item)
     })
 end
 
+-- Companion tool choices remain live beside the main menu; there is no modal shield.
+local function hammerList(hammers,requiredSkill,hasRequirement,requirement,metrics)
+    local generation=toolUiGeneration
+    local width=metrics.sideWidth-28
+    local function active()
+        return generation==toolUiGeneration and element~=nil and ownsInterfaceMode
+            and not pendingUpgrade and not serviceMode and currentView=='temper'
+            and I.UI and I.UI.getMode and I.UI.getMode()=='Interface'
+    end
+    local rows={}
+    for _,tool in ipairs(hammers) do
+        local id=tool.recordId
+        local available
+        if hasRequirement then available=smithingTools.qualifies(tool,requiredSkill)==true end
+        local condition=tostring(math.floor(tonumber(tool.condition) or 0))..'/'..tostring(math.floor(tonumber(tool.maxCondition) or 0))
+        local row=itemPicker.itemRow {
+            width=width,height=metrics.hammerHeight,icon=tool.record and tool.record.icon or nil,iconSize=math.min(44,metrics.hammerHeight-4),
+            title=tostring((tool.record and tool.record.name) or id),wrapTitle=true,
+            detail=l10n('ItemPickerCondition')..': '..condition,
+            selected=id==selectedHammerId,available=available,
+            onClick=function()
+                if not active() then return end
+                for _,current in ipairs(smithingTools.inventoryHammers(self)) do
+                    if current.recordId==id then selectedHammerId=id;rebuild();return end
+                end
+            end,
+        }
+        row.name='temperHammer.'..id
+        row.events.mouseMove=async:callback(function(event)
+            if active() then
+                hoveredHammer=id
+                local spec=itemPicker.itemTooltipSpec(tool.item) or {title=(tool.record and tool.record.name) or id}
+                spec.width=500;spec.viewport=metrics.viewport
+                spec.footer=hasRequirement and (l10n('SmithingToolRequired',{tool=requiredHammerName(requirement)})
+                    ..' • '..l10n(available and 'SmithingToolSuitable' or 'SmithingToolTooWeak'))
+                    or l10n('SmithingToolNoCurrentRequirement')
+                itemPicker.showTooltip('temper-hammer|'..id,event and event.position,spec)
+            end
+            return false
+        end)
+        row.events.focusLoss=async:callback(function()
+            if generation==toolUiGeneration and hoveredHammer==id then hoveredHammer=nil;itemPicker.hideTooltip() end
+            return false
+        end)
+        rows[#rows+1]=row
+    end
+    if #rows==0 then rows[1]=text(l10n('SmithingToolNone'),width,false) end
+    local list={type=ui.TYPE.Flex,name='temperHammerRows',
+        props={horizontal=false,gap=4,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(width,metrics.sideHeight-56)},content=ui.content(rows)}
+    local title=text(l10n('SmithingToolHeader'),width,true,28)
+    local panel=windowShell({title,list},
+        metrics.sideWidth,metrics.sideHeight,'temperHammerList')
+    panel.events={
+        mouseMove=async:callback(function()if active() then hoveredHammer='panel' end;return false end),
+        focusLoss=async:callback(function()
+            if generation==toolUiGeneration and hoveredHammer=='panel' then hoveredHammer=nil end
+            return false
+        end),
+    }
+    return panel,title
+end
+
 local function buildTemperLayout()
+    windows.setActions({{id='improve',label=l10n('SmithingTemperImproveButton'),key='E',enabled=false},
+        {id='close',label=l10n('SmithingTemperClose'),key='Escape',run=destroyUi}})
+    local metrics=layoutMetrics()
+    local width,innerWidth=metrics.bodyWidth,metrics.innerWidth
+    local rowWidth=innerWidth-30
+    VISIBLE_ROWS=metrics.visibleRows
+    layoutViewportWidth,layoutViewportHeight=metrics.viewport.x,metrics.viewport.y
+    local generation=toolUiGeneration
+    local function active()
+        return generation==toolUiGeneration and element~=nil and ownsInterfaceMode and not pendingUpgrade
+            and currentView=='temper' and I.UI and I.UI.getMode and I.UI.getMode()=='Interface'
+    end
     local items = inventoryItems()
+    displayedTemperItems=items
     local maxOffset = math.max(0, #items - VISIBLE_ROWS)
     scrollOffset = math.max(0, math.min(scrollOffset, maxOffset))
 
@@ -919,197 +1019,104 @@ local function buildTemperLayout()
         selectedTemperKey = temperKey(selectedRow.item)
     end
 
-    local rows = {}
+    local rows={}
     for i=first,last do
-        local row = items[i]
-        local status = row.ui and row.ui.status or ''
-        local count = tonumber(row.item.count) or 1
-        local countSuffix = count > 1 and ('x' .. tostring(count)) or ''
-        local selected = temperKey(row.item) == tostring(selectedTemperKey or '')
-        local disabledColor = (row.ui and row.ui.canApply ~= true) and itemPicker.disabledTextColor or nil
-        rows[#rows+1] = itemPicker.itemRow {
-            width=620,
-            height=50,
-            icon=row.rec and row.rec.icon or nil,
-            iconSize=42,
-            title=row.name,
-            detail=status,
-            rightText=countSuffix,
-            rightWidth=46,
-            titleColor=disabledColor,
-            detailColor=disabledColor,
-            rightTextColor=disabledColor,
-            selected=selected,
-            item=row.item,
+        local row=items[i]
+        local count=tonumber(row.item.count) or 1
+        rows[#rows+1]=itemPicker.itemRow {
+            width=rowWidth,height=58,icon=row.rec and row.rec.icon or nil,iconSize=42,
+            title=row.name,detail=row.ui and row.ui.status or '',wrapTitle=true,wrapDetail=true,
+            rightText=count>1 and ('x'..tostring(count)) or '',rightWidth=32,
+            available=row.ui~=nil and row.ui.canApply==true and not pendingUpgrade,
+            selected=temperKey(row.item)==tostring(selectedTemperKey or ''),
+            tooltipSpec=function()if active() then hoveredHammer=nil;return itemPicker.itemTooltipSpec(row.item,{weaponSummary=true,title=row.name}) end end,
             tooltipKey='temper-current|'..temperKey(row.item),
-            onClick=function()
-                selectedTemperKey = temperKey(row.item)
-                rebuild()
-            end,
+            onClick=function()if active() then selectedTemperKey=temperKey(row.item);rebuild() end end,
         }
     end
-    if #items == 0 then rows[#rows+1] = text(l10n('SmithingTemperNoItems'), 620, false) end
-
-    -- Five rows leave stable vertical room for materials, hammer and preview.
-    local listRows = { type=ui.TYPE.Flex, props={horizontal=false,gap=3,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(620,264)}, content=ui.content(rows) }
-    local scrollbar = itemPicker.verticalScrollbar {
-        totalRows=#items,visibleRows=VISIBLE_ROWS,offset=scrollOffset,maxOffset=maxOffset,width=22,height=264,
-        onOffsetChanged=function(value) scrollOffset=value; selectedTemperKey=nil; rebuild() end,
+    if #items==0 then rows[1]=text(l10n('SmithingTemperNoItems'),rowWidth,false) end
+    local listRows={type=ui.TYPE.Flex,props={horizontal=false,gap=3,arrange=ui.ALIGNMENT.Start,autoSize=false,
+        size=util.vector2(rowWidth,metrics.listHeight)},content=ui.content(rows)}
+    local scrollbar=itemPicker.verticalScrollbar {
+        totalRows=#items,visibleRows=VISIBLE_ROWS,offset=scrollOffset,maxOffset=maxOffset,width=22,height=metrics.listHeight,
+        onPointerFocus=function(focused)if focused and active() then hoveredHammer=nil end end,
+        onOffsetChanged=function(value)if active() then scrollOffset=value;selectedTemperKey=nil;rebuild() end end,
     }
-    local listBlock = itemPicker.area({
-        { type=ui.TYPE.Flex, props={horizontal=true,gap=8,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(650,264)}, content=ui.content({listRows,scrollbar}) },
-    }, 666, 279, { padding={left=8,right=8,top=7,bottom=7} })
+    local listBlock=itemPicker.area({
+        {type=ui.TYPE.Flex,props={horizontal=true,gap=8,arrange=ui.ALIGNMENT.Start,autoSize=false,
+            size=util.vector2(innerWidth,metrics.listHeight)},content=ui.content({listRows,scrollbar})},
+    },width,metrics.listHeight+10,{padding={left=8,right=8,top=5,bottom=5}})
+    listBlock.name='temperItemList'
 
-    local materialsBlock = nil
-    local toolBlock = nil
-    local previewContent = {}
-    local improveRow = nil
-    if selectedRow then
-        local uiStatus = selectedRow.ui or assessTemperDisplay(selectedRow.item)
-        local rule, target, status = uiStatus.rule, uiStatus.target, uiStatus.status
-        local requirements = uiStatus.requirements or {}
-        local canApply = uiStatus.canApply
-
-        local materialRows = {}
-        for _, req in ipairs(requirements or {}) do
-            local rec = itemPicker.recordInfo(req.recordId)
-            local have = inventoryCount(req.recordId)
-            local need = math.max(0, math.floor(tonumber(req.count) or 0))
-            materialRows[#materialRows+1] = itemPicker.itemRow {
-                width=650,height=42,icon=rec and rec.icon or nil,iconSize=34,
-                title=materialName(req),detail=l10n('SmithingCraftIngredientCount',{have=tostring(have),need=tostring(need)}),
-                rightText=have>=need and '✓' or '!',rightWidth=28,selected=false,
-                tooltipKey='temper-material|'..tostring(req.recordId),
-                tooltipSpec=itemPicker.recordTooltipSpec(req.recordId),
-            }
-        end
-        if #materialRows==0 then materialRows[#materialRows+1]=text('-',650,false) end
-        -- Bonemold is the only current tempering family with two resources.
-        -- Reserve both rows so selecting a one-resource item cannot shift the
-        -- rest of the window.
-        local materialHeight=130
-        materialsBlock=itemPicker.area({
-            {type=ui.TYPE.Flex,props={horizontal=false,gap=4,arrange=ui.ALIGNMENT.Start},content=ui.content({
-                text(l10n('SmithingTemperMaterialsHeader'),650,true),
-                {type=ui.TYPE.Flex,props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start},content=ui.content(materialRows)},
-            })},
-        },666,materialHeight,{padding={left=8,right=8,top=5,bottom=5}})
-
-        if not serviceMode then
-        local hammers, tool, toolOk, toolReq = hammerStateForTarget(target)
-        local reqName = target and requiredHammerName(toolReq) or '-'
-        local toolRow
-        if tool then
-            local toolName=tostring((tool.record and tool.record.name) or tool.recordId)
-            local detail
-            if target then
-                detail=l10n('SmithingToolRequired',{tool=reqName})..' • '..(toolOk and l10n('SmithingToolSuitable') or l10n('SmithingToolTooWeak'))
-            else
-                detail=l10n('SmithingToolNoCurrentRequirement')
-            end
-            toolRow=itemPicker.itemRow {
-                width=530,height=48,icon=tool.record and tool.record.icon or nil,iconSize=40,
-                title=toolName,detail=detail,rightText=(tonumber(tool.count) or 1)>1 and ('x'..tostring(tool.count)) or '',rightWidth=34,
-                selected=true,item=tool.item,tooltipKey='temper-hammer|'..tool.recordId,
-            }
-        else
-            toolRow=itemPicker.itemRow {
-                width=530,height=48,title=l10n('SmithingToolNone'),
-                detail=target and l10n('SmithingToolRequired',{tool=reqName}) or l10n('SmithingToolNoCurrentRequirement'),
-                selected=false,
-            }
-        end
-        local toolSelector={type=ui.TYPE.Flex,props={horizontal=true,gap=8,arrange=ui.ALIGNMENT.Center},content=ui.content({
-            button('<',function() cycleTemperHammer(-1) end,48),toolRow,button('>',function() cycleTemperHammer(1) end,48),
-        })}
-        toolBlock=itemPicker.area({
-            {type=ui.TYPE.Flex,props={horizontal=false,gap=4,arrange=ui.ALIGNMENT.Start},content=ui.content({
-                text(l10n('SmithingToolHeader'),650,true),toolSelector,
-            })},
-        },666,92,{padding={left=8,right=8,top=5,bottom=5}})
-        end
-
-        local preview = target and futureTemperPreview(selectedRow.item,rule,target) or nil
-        previewContent[#previewContent+1] = text(l10n('SmithingTemperPreviewHeader'),650,true,20)
-        if preview then
-            local resultSpec=preview.tooltip or {title=preview.name,icon=preview.icon,rows={}}
-            resultSpec.title=preview.name
-            resultSpec.icon=preview.icon or (selectedRow.rec and selectedRow.rec.icon or nil) or resultSpec.icon
-            -- Result cards are self-contained: do not carry the legacy tempering
-            -- subtitle/summary on the left.  Final stats live in rows on the right.
-            resultSpec.subtitle=nil
-            previewContent[#previewContent+1] = itemPicker.resultCard(resultSpec,{
-                width=650,height=58,
-                -- The inline result card already contains the authoritative
-                -- final weapon/armor stats.  Do not also show the old
-                -- aggregate before->after summary next to the icon: for melee
-                -- weapons it is not directly comparable to directional damage
-                -- and only duplicates/confuses the preview.
-                detail=nil,
-            })
-            if serviceMode then
-                local resultValue, serviceCost=temperServiceValues(rule,target)
-                previewContent[#previewContent+1]=text(l10n('NpcServiceResultValue',{value=tostring(resultValue)})..' · '..l10n('NpcServiceCost',{cost=tostring(serviceCost)})..' · '..l10n('NpcServiceGoldHave',{have=tostring(playerGold())}),650,false,24,ui.ALIGNMENT.Center)
-            end
-        else
-            previewContent[#previewContent+1] = text(l10n('SmithingTemperPreviewUnavailable')..' '..tostring(status or ''), 650, false,58,ui.ALIGNMENT.Center)
-        end
-        improveRow = { type=ui.TYPE.Flex, props={horizontal=true,gap=10,arrange=ui.ALIGNMENT.End}, content=ui.content({
-            button(target and canApply and not pendingUpgrade and l10n('SmithingTemperImproveButton') or '-', function()
-                if target and canApply then improve(selectedRow.item) end
-            end, 120),
-        }) }
-    else
-        -- Keep the same vertical slots even when there is no temperable item.
-        -- This prevents the preview/footer from jumping upward and keeps the
-        -- fixed outer shell visually stable.
-        materialsBlock=itemPicker.area({
-            {type=ui.TYPE.Flex,props={horizontal=false,gap=4,arrange=ui.ALIGNMENT.Start},content=ui.content({
-                text(l10n('SmithingTemperMaterialsHeader'),650,true),
-                text('-',650,false),
-            })},
-        },666,130,{padding={left=8,right=8,top=5,bottom=5}})
-        if not serviceMode then
-            toolBlock=itemPicker.area({
-                {type=ui.TYPE.Flex,props={horizontal=false,gap=4,arrange=ui.ALIGNMENT.Start},content=ui.content({
-                    text(l10n('SmithingToolHeader'),650,true),
-                    text('-',650,false),
-                })},
-            },666,92,{padding={left=8,right=8,top=5,bottom=5}})
-        end
-        previewContent[#previewContent+1] = text(l10n('SmithingTemperPreviewHeader'),650,true,20)
-        previewContent[#previewContent+1] = text(l10n('SmithingTemperNoItems'), 650, false,58,ui.ALIGNMENT.Center)
+    local uiStatus=selectedRow and (selectedRow.ui or assessTemperDisplay(selectedRow.item)) or {}
+    local rule,target,status=uiStatus.rule,uiStatus.target,uiStatus.status
+    local canApply=uiStatus.canApply
+    local materialRows={}
+    for _,req in ipairs(uiStatus.requirements or {}) do
+        local rec=itemPicker.recordInfo(req.recordId)
+        local have=inventoryCount(req.recordId)
+        local need=math.max(0,math.floor(tonumber(req.count) or 0))
+        materialRows[#materialRows+1]=itemPicker.itemRow {
+            width=innerWidth,height=44,icon=rec and rec.icon or nil,iconSize=32,
+            title=materialName(req),detail=l10n('SmithingCraftIngredientCount',{have=tostring(have),need=tostring(need)}),
+            available=have>=need,tooltipKey='temper-material|'..tostring(req.recordId),
+            tooltipSpec=function()if active() then hoveredHammer=nil;return itemPicker.recordTooltipSpec(req.recordId,{weaponSummary=true}) end end,
+        }
     end
+    if #materialRows==0 then materialRows[1]=text('-',innerWidth,false) end
+    local materialsBlock=itemPicker.area({
+        {type=ui.TYPE.Flex,props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start},content=ui.content({
+            text(l10n('SmithingTemperMaterialsHeader'),innerWidth,true,20),
+            {type=ui.TYPE.Flex,props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start,
+                autoSize=false,size=util.vector2(innerWidth,90)},content=ui.content(materialRows)},
+        })},
+    },width,122,{padding={left=8,right=8,top=5,bottom=5}})
 
-    -- Container children use absolute placement by default, so the preview and
-    -- action row must never share one plain Container. Keep them as physically
-    -- separate vertical blocks: preview -> Improve button -> pagination/footer.
-    local previewBlock = itemPicker.area({
-        { type=ui.TYPE.Flex, props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start}, content=ui.content(previewContent) },
-    }, 666, serviceMode and 118 or 92, { padding={left=8,right=8,top=6,bottom=6}, alpha=0.30 })
-    local improveBlock = itemPicker.area(improveRow and { improveRow } or {}, 666, 42, {
-        padding={left=8,right=8,top=7,bottom=7}, alpha=0.0,
-    })
-
-    local footer = { type=ui.TYPE.Flex, props={horizontal=true,gap=10,arrange=ui.ALIGNMENT.Center}, content=ui.content({
-        text(#items>0 and (tostring(first)..'–'..tostring(last)..' / '..tostring(#items)) or '0 / 0', 130, false),
-        button(l10n('SmithingTemperClose'), destroyUi, 120),
-    }) }
-
-    local content = {
-        text(serviceMode and l10n('NpcSmithingTitle') or l10n('SmithingTemperTitle'), nil, true),
-        text(serviceMode and l10n('NpcSmithingSubtitle') or l10n('SmithingTemperSubtitle'), nil, false),
-        text(l10n('ItemPickerHoverHint'), nil, false),
-        listBlock,
+    local previewContent={text(l10n('SmithingTemperPreviewHeader'),innerWidth,true,20)}
+    local preview=selectedRow and target and futureTemperPreview(selectedRow.item,rule,target) or nil
+    if preview then
+        local spec=preview.tooltip or {title=preview.name,icon=preview.icon,rows={}}
+        spec.title=preview.name;spec.icon=preview.icon or (selectedRow.rec and selectedRow.rec.icon) or spec.icon
+        local row=itemPicker.resultCard(spec,{
+            width=innerWidth,height=metrics.resultCardHeight,update=function()if element then element:update() end end,
+            available=canApply==true and not pendingUpgrade,
+        })
+        row.name='temperResultPreview';previewContent[#previewContent+1]=row
+        if serviceMode then
+            local resultValue,serviceCost=temperServiceValues(rule,target)
+            previewContent[#previewContent+1]=text(l10n('NpcServiceResultValue',{value=tostring(resultValue)})..' · '..l10n('NpcServiceCost',{cost=tostring(serviceCost)})..' · '..l10n('NpcServiceGoldHave',{have=tostring(playerGold())}),innerWidth,false,26)
+        end
+    else
+        previewContent[#previewContent+1]=text(selectedRow and (l10n('SmithingTemperPreviewUnavailable')..' '..tostring(status or ''))
+            or l10n('SmithingTemperNoItems'),innerWidth,false,44)
+    end
+    local previewBlock=itemPicker.area({
+        {type=ui.TYPE.Flex,props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start},content=ui.content(previewContent)},
+    },width,metrics.resultHeight,{padding={left=8,right=8,top=5,bottom=5},alpha=0.30})
+    local footer={type=ui.TYPE.Flex,props={horizontal=true,gap=8,align=ui.ALIGNMENT.Center,arrange=ui.ALIGNMENT.Center,
+        autoSize=false,size=util.vector2(width,28)},content=ui.content({
+        text(#items>0 and (tostring(first)..'–'..tostring(last)..' / '..tostring(#items)) or '0 / 0',80,false),
+    })}
+    windows.setActions({{id='improve',label=l10n('SmithingTemperImproveButton'),key='E',enabled=not not(target and canApply and not pendingUpgrade),
+        run=function()if active()and selectedRow and target and canApply then improve(selectedRow.item)end end},
+        {id='close',label=l10n('SmithingTemperClose'),key='Escape',run=destroyUi}})
+    local content={
+        text(serviceMode and l10n('NpcSmithingTitle') or l10n('SmithingTemperTitle'),width,true,26,ui.ALIGNMENT.Center),
+        text(serviceMode and l10n('NpcSmithingSubtitle') or l10n('SmithingTemperSubtitle'),width,false,36,ui.ALIGNMENT.Center),
+        listBlock,materialsBlock,previewBlock,footer,
     }
-    if materialsBlock then content[#content+1]=materialsBlock end
-    if toolBlock then content[#content+1]=toolBlock end
-    content[#content+1]=previewBlock
-    content[#content+1]=improveBlock
-    content[#content+1]=footer
-    -- Fixed shell prevents material/tool/preview rows from resizing the whole
-    -- tempering window while the selected item changes.
-    return itemPicker.fixedWindow(content,706,832 + (serviceMode and -66 or 0),{layer=UI_LAYER})
+    local main=windowShell(content,metrics.mainWidth,metrics.height,'temperMainWindow')
+    main.events={mouseMove=async:callback(function()
+        if active() and hoveredHammer then hoveredHammer=nil;itemPicker.hideTooltip() end
+        return false
+    end)}
+    local tools,toolsTitle
+    if not serviceMode then
+        local hammers,_,_,toolReq=hammerStateForTarget(target)
+        local tier=target and (cfg.tiers or {})[target]
+        tools,toolsTitle=hammerList(hammers,tier and tonumber(tier.skill) or 0,target~=nil,toolReq,metrics)
+    end
+    return windows.smithingWindows(main,content[1],tools,toolsTitle,metrics,rebuild,'temperWindows')
 end
 
 local openCraftingProfession
@@ -1117,19 +1124,25 @@ local openTempering
 
 local function buildHubLayout()
     local choices = {}
-    if hubSource == 'anvil' or hubSource == 'portable' or hubSource == 'npc-service' then
+    local allActions = hubSource == 'portable' or hubSource == 'inventory-hammer' or hubSource == 'npc-service'
+    if hubSource == 'anvil' or allActions then
         choices[#choices + 1] = { label=l10n('SmithingHubCraftButton'), onClick=function() openCraftingProfession('Requiem Smithing') end }
     end
-    if hubSource == 'forge' or hubSource == 'portable' or hubSource == 'npc-service' then
-        choices[#choices + 1] = { label=l10n('SmithingHubSmeltButton'), onClick=function() openCraftingProfession('Requiem Smelting') end }
-    end
-    if hubSource == 'anvil' or hubSource == 'portable' or hubSource == 'npc-service' then
+    if hubSource == 'anvil' or allActions then
         choices[#choices + 1] = { label=l10n('SmithingHubTemperButton'), onClick=function() openTempering(hubSource) end }
     end
-    choices[#choices + 1] = { label=l10n('SmithingTemperClose'), onClick=destroyUi }
+    if hubSource == 'forge' or allActions then
+        choices[#choices + 1] = { label=l10n('SmithingHubSmeltButton'), onClick=function() openCraftingProfession('Requiem Smelting') end }
+    end
 
-    local title = serviceMode and l10n('NpcSmithingSubtitle') or l10n(hubSource == 'portable' and 'SmithingHubPortableSubtitle' or 'SmithingHubStationSubtitle')
-    return contextUi.choicePanel(title, choices, { width=310, layer=UI_LAYER, relativePosition=util.vector2(0.5,0.52) })
+    -- choicePanel has a compact single-line heading. The long service/station
+    -- explanations were clipped around their centre in the narrow hub; the
+    -- action rows already describe what can be done here.
+    local title = l10n(serviceMode and 'NpcSmithingTitle' or 'SmithingHubTitle')
+    local screen=logicalViewport()
+    layoutViewportWidth,layoutViewportHeight=screen.x,screen.y
+    local inset=hubHints.update(screen,{{id='close',label=l10n('SmithingTemperClose'),key='Escape',run=destroyUi}})
+    return contextUi.choicePanel(title,choices,{width=310,layer=UI_LAYER,window=hubWindow,screen=screen,resize=rebuild,bottomInset=inset})
 end
 
 local function buildLayout()
@@ -1138,6 +1151,7 @@ local function buildLayout()
 end
 
 rebuild = function()
+    toolUiGeneration=toolUiGeneration+1
     itemPicker.hideTooltip()
     if element then
         -- Match the alchemy window lifecycle: updating the existing root keeps
@@ -1149,6 +1163,7 @@ rebuild = function()
         element = ui.create(buildLayout(), { noWarnUnused = true })
         modeFrames = 2
     end
+    itemPicker.registerKeyboardMenu('smithing-tempering',function() return element~=nil end)
 end
 
 local function canOpenCustomUi()
@@ -1158,7 +1173,12 @@ local function canOpenCustomUi()
 end
 
 local function openHub(source)
-    if not canOpenCustomUi() then return end
+    if source == 'inventory-hammer' then
+        if element or craftingMenuOpen then return end
+        -- ItemUsage arrives with inventory open. Close it now; rebuild acquires
+        -- the empty Interface host through the existing deferred menu lifecycle.
+        if not I.UI or not I.UI.setMode or not pcall(I.UI.setMode, nil) then return end
+    elseif not canOpenCustomUi() then return end
     serviceMode=false
     serviceActor=nil
     currentView = 'hub'
@@ -1189,6 +1209,8 @@ end
 openTempering = function(source)
     if craftingMenuOpen then return end
     if not element and I.UI and I.UI.getMode and I.UI.getMode() ~= nil then return end
+    hubWindow.finish()
+    hubHints.destroy()
     currentView = 'temper'
     hubSource = source or hubSource
     scrollOffset = 0
@@ -1218,7 +1240,7 @@ local function tryOpen()
     end
     local station = activeStation
     if not station then
-        ui.showMessage(l10n('SmithingTemperNeedForge'))
+        ui.showMessage(l10n('SmithingTemperNeedForge'), {showInDialogue=false})
         return
     end
     openHub(station.kind)
@@ -1262,17 +1284,17 @@ local function onProtectedMaterialsResult(data)
         local okValid, valid = pcall(function() return pending.item:isValid() end)
         if okValid and valid then
             selectedTemperKey = nil
-            applyProtectedUpgrade(pending.item, pending.rule, pending.target, pending.tier, pending.mult)
+            applyProtectedUpgrade(pending.item, pending.rule, pending.target, pending.tier, data.multiplier, pending.token, data)
             return
         end
     end
     local reason=tostring(data and data.reason or 'unknown')
     if reason=='not-enough-gold' then
-        ui.showMessage(l10n('NpcServiceNotEnoughGold'))
+        ui.showMessage(l10n('NpcServiceNotEnoughGold'), {showInDialogue=false})
     elseif reason=='missing_tool' or reason=='tool_too_weak' then
-        ui.showMessage(l10n('SmithingToolActionBlocked'))
+        ui.showMessage(l10n('SmithingToolActionBlocked'), {showInDialogue=false})
     else
-        ui.showMessage(l10n('SmithingTemperMaterialTransactionFailed'))
+        ui.showMessage(l10n('SmithingTemperMaterialTransactionFailed'), {showInDialogue=false})
     end
     if DEBUG then
         if requiemDebugEnabled() then print('[Requiem:Tempering] PROTECTED MATERIAL TRANSACTION FAILED | ' .. reason) end
@@ -1286,7 +1308,7 @@ local function onVariantApplied(data)
     local newItem = data and data.newItem
     restoreVariantUse(data or {})
     local quality = data and data.qualityNameKey and l10n(data.qualityNameKey) or tostring(data and data.tier or '?')
-    ui.showMessage(l10n('SmithingTemperImproved', { item = tostring(data and data.displayName or data and data.originalRecordId or '?'), quality = quality })..((tonumber(data and data.serviceCost) or 0)>0 and (' · '..l10n('NpcServicePaid',{cost=tostring(data.serviceCost)})) or ''))
+    ui.showMessage(l10n('SmithingTemperImproved', { item = tostring(data and data.displayName or data and data.originalRecordId or '?'), quality = quality })..((tonumber(data and data.serviceCost) or 0)>0 and (' · '..l10n('NpcServicePaid',{cost=tostring(data.serviceCost)})) or ''), {showInDialogue=false})
     if not (data and data.serviceMode==true) then awardTemperingXp(data and (data.originalRecordId or data.generatedRecordId)) end
     if DEBUG then
         if requiemDebugEnabled() then print(string.format('[Requiem:Tempering] UPGRADE STACK-SAFE | kind=%s | original=%s | generated=%s | object=%s | material=%s | tier=%d | x%.3f',
@@ -1303,13 +1325,13 @@ local function onVariantFailed(data)
     pendingUpgrade = false
     local reason = tostring(data and data.reason or 'unknown')
     if reason == 'not-enough-gold' then
-        ui.showMessage(l10n('NpcServiceNotEnoughGold'))
+        ui.showMessage(l10n('NpcServiceNotEnoughGold'), {showInDialogue=false})
     elseif reason == 'missing_material' then
-        ui.showMessage(l10n('SmithingTemperMaterialTransactionFailed'))
+        ui.showMessage(l10n('SmithingTemperMaterialTransactionFailed'), {showInDialogue=false})
     elseif reason == 'missing_tool' or reason == 'tool_too_weak' then
-        ui.showMessage(l10n('SmithingToolActionBlocked'))
+        ui.showMessage(l10n('SmithingToolActionBlocked'), {showInDialogue=false})
     else
-        ui.showMessage(l10n('SmithingTemperVariantFailed'))
+        ui.showMessage(l10n('SmithingTemperVariantFailed'), {showInDialogue=false})
     end
     if DEBUG then if requiemDebugEnabled() then print('[Requiem:Tempering] STACK-SAFE UPGRADE FAILED | ' .. tostring(data and data.reason or 'unknown')) end end
     if element then rebuild() end
@@ -1357,7 +1379,15 @@ local function onUpdate(dt)
 end
 
 local function onFrame()
-    local pressed = input.getBooleanActionValue(common.smithingActionKey) == true
+    hubHints.onFrame()
+    windows.onFrame()
+    if craftingUi.onFrame then craftingUi.onFrame() end
+    if element and ownsInterfaceMode and I.UI and I.UI.getMode and I.UI.getMode()~='Interface' then destroyUi() end
+    if element then
+        local viewport=logicalViewport()
+        if viewport.x~=layoutViewportWidth or viewport.y~=layoutViewportHeight then rebuild() end
+    end
+    local pressed = gameplayInput.booleanAction(common.smithingActionKey)
     if portableModeEnabled() and pressed and not portablePressedLastFrame then
         openHub('portable')
     end
@@ -1369,7 +1399,9 @@ local function onMouseWheel(vertical, horizontal)
         craftingUi.onMouseWheel(vertical,horizontal)
         return
     end
-    if not element then return end
+    if not element or currentView~='temper' or pendingUpgrade or not ownsInterfaceMode then return end
+    if not (I.UI and I.UI.getMode) or I.UI.getMode()~='Interface' then return end
+    if hoveredHammer then return end
     local items=inventoryItems()
     local maxOffset=math.max(0,#items-VISIBLE_ROWS)
     local nextOffset=itemPicker.wheelOffset(scrollOffset,maxOffset,vertical)
@@ -1380,9 +1412,36 @@ local function onMouseWheel(vertical, horizontal)
     end
 end
 
-local function onKeyPress(_key)
-    -- v0.52c used a hard-coded U key for tempering. v0.53 deliberately leaves
-    -- physical key choice to OpenMW settings; world stations use Ready Weapon.
+local function onKeyPress(key)
+    if hubHints.onKeyPress(key)then return true end
+    if windows.onKeyPress and windows.onKeyPress(key)then return true end
+    if craftingUi.isOpen and craftingUi.isOpen() then
+        return craftingUi.onKeyPress(key)
+    end
+    if not element or currentView~='temper' or pendingUpgrade or not ownsInterfaceMode then return end
+    if not (I.UI and I.UI.getMode) or I.UI.getMode()~='Interface' then return end
+    if not itemPicker.keyboardAllowed('smithing-tempering') then return end
+    local direction=itemPicker.navigationDirection(key)
+    if not direction then return end
+    if hoveredHammer then
+        local hammers=smithingTools.inventoryHammers(self)
+        local selectedIndex=1
+        for index,tool in ipairs(hammers) do if tool.recordId==selectedHammerId then selectedIndex=index;break end end
+        local tool=hammers[math.max(1,math.min(#hammers,selectedIndex+direction))]
+        if tool and tool.recordId~=selectedHammerId then selectedHammerId=tool.recordId;rebuild() end
+        return true
+    end
+    local selectedIndex=nil
+    for index,row in ipairs(displayedTemperItems) do
+        if temperKey(row.item)==tostring(selectedTemperKey or '') then selectedIndex=index; break end
+    end
+    local nextIndex,nextOffset=itemPicker.selectionStep(#displayedTemperItems,selectedIndex,direction,scrollOffset,VISIBLE_ROWS)
+    local row=nextIndex and displayedTemperItems[nextIndex] or nil
+    if row and (temperKey(row.item)~=tostring(selectedTemperKey or '') or nextOffset~=scrollOffset) then
+        selectedTemperKey=temperKey(row.item)
+        scrollOffset=nextOffset
+        rebuild()
+    end
 end
 
 local function resetInteractionState()
@@ -1398,6 +1457,9 @@ local function resetInteractionState()
 end
 
 local function onInit()
+    craftingUi.loadState(nil)
+    destroyUi()
+    protectedRequestSerial=0
     ledger = {}; pendingCacheVerify = nil; pendingUpgrade = false; pendingProtectedUpgrade = nil; syncCache(); durabilityTimer = 0
     serviceMode=false; serviceActor=nil
     resetInteractionState()
@@ -1408,8 +1470,22 @@ local function onInit()
 end
 
 local function onLoad(saved)
+    craftingUi.loadState(type(saved)=='table' and saved.crafting or nil)
+    destroyUi()
     ledger = type(saved) == 'table' and type(saved.ledger) == 'table' and copy(saved.ledger) or {}
-    pendingCacheVerify = nil; pendingUpgrade = false; pendingProtectedUpgrade = nil; syncCache(); durabilityTimer = 0
+    protectedRequestSerial=math.max(0,tonumber(saved and saved.protectedRequestSerial) or 0)
+    pendingProtectedUpgrade=nil
+    local pending=type(saved)=='table' and saved.pendingProtectedUpgrade
+    if type(pending)=='table' and pending.item then
+        local ok,valid=pcall(function()return pending.item:isValid() end)
+        local tier=(cfg.tiers or {})[pending.target]
+        if ok and valid and tier then
+            pendingProtectedUpgrade={token=pending.token,item=pending.item,target=pending.target,mult=pending.mult,
+                rule=rules.resolve(pending.item),tier=tier}
+            protectedRequestSerial=math.max(protectedRequestSerial,tonumber(pending.token) or 0)
+        end
+    end
+    pendingCacheVerify=nil;pendingUpgrade=pendingProtectedUpgrade~=nil;syncCache();durabilityTimer=0
     serviceMode=false; serviceActor=nil
     resetInteractionState()
     registerCraftingXpPreview()
@@ -1423,8 +1499,14 @@ local function onLoad(saved)
     end
 end
 
-local function onSave() return { ledger = copy(ledger) } end
-local function onRepairDisabled() ui.showMessage(l10n('SmithingRepairDisabled')) end
+local function onSave()
+    local pending=pendingProtectedUpgrade
+    -- Save identities and plain request values, never native record handles
+    -- from a resolved rule. Re-resolve the unchanged item on current-version load.
+    return {ledger=copy(ledger),protectedRequestSerial=protectedRequestSerial,crafting=craftingUi.saveState(),
+        pendingProtectedUpgrade=pending and {token=pending.token,item=pending.item,target=pending.target,mult=pending.mult} or nil}
+end
+local function onRepairDisabled() ui.showMessage(l10n('SmithingRepairDisabled'), {showInDialogue=false}) end
 
 local function onCraftingWindowClosed()
     craftingMenuOpen = false
@@ -1463,6 +1545,7 @@ return {
         onInactive=onInactive,
     },
     eventHandlers = {
+        RequiemSmithingOpenMenu = function() openHub('inventory-hammer') end,
         RequiemRepairDisabled = onRepairDisabled,
         RequiemSmithingVariantApplied = onVariantApplied,
         RequiemSmithingVariantFailed = onVariantFailed,

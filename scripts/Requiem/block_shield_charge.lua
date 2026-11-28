@@ -1,7 +1,7 @@
 ---@omw-context player
 -- Morrowind Requiem v0.88
 -- Unstoppable Charge: sprint with READY shield Guard and collide with a target.
--- The victim resolves special knockdown through v0.87 Impact Resistance.
+-- Victim uses the shared physical-mass + Impact Resistance charge resolver.
 
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
@@ -12,10 +12,11 @@ local nearby = require('openmw.nearby')
 local types = require('openmw.types')
 local util = require('openmw.util')
 local I = require('openmw.interfaces')
+local chargenProgress = require('scripts.Requiem.chargen_progress')
 local balance = require('scripts.Requiem.balance_config')
+local impactModel = require('scripts.Requiem.impact_model')
 
 local Actor = types.Actor
-local Player = types.Player
 local cfg = (((balance.perks or {}).block or {}).unstoppableCharge or {})
 local TAG = '[Requiem:ShieldCharge]'
 
@@ -48,8 +49,9 @@ local function forwardInput()
 end
 local function canCharge()
     if cfg.enabled==false or core.isWorldPaused() then return false end
-    if not Player.isCharGenFinished(self) or not perkActive() or not guardReady() then return false end
+    if not chargenProgress.isGameplayReady() or not perkActive() or not guardReady() then return false end
     if not Actor.canMove(self) or Actor.isSwimming(self) or not Actor.isOnGround(self) then return false end
+    if not impactModel.chargeMass(self).hasShield then return false end
     return sprinting() and forwardInput()
 end
 local function inFront(target)
@@ -102,7 +104,7 @@ local function onUpdate(dt)
     if lockout>0 or momentum<number(cfg.minimumMomentumSeconds,0.35) then return end
     local target=nearestTarget(); if not target then return end
     if not spendImpactFatigue() then momentum=0; return end
-    target:sendEvent('RequiemShieldChargeImpact',{attacker=self.object,fatigueDamage=math.max(0,number(cfg.targetFatigueDamage,12))})
+    target:sendEvent('RequiemShieldChargeImpact',{attacker=self.object,sourceType='shieldCharge',fatigueDamage=math.max(0,number(cfg.targetFatigueDamage,12))})
     targetCooldowns[tostring(target)]=math.max(0,number(cfg.targetCooldownSeconds,1.0))
     lockout=math.max(0,number(cfg.postImpactLockoutSeconds,0.30)); momentum=0
     if cfg.debugLogging~=false then if requiemDebugEnabled() then print(string.format('%s IMPACT | target=%s',TAG,tostring(target))) end end

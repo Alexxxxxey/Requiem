@@ -1,5 +1,5 @@
--- Morrowind Requiem v0.96z81ax LEGACY/DEBUG ARROW-PAGED CHARACTER PROFILE UI
--- PLAYER-side compatibility controller retained for existing-save migration.
+-- Native chargen bridge and debug-start dispatcher.
+-- Debug startup silently confirms the seeded profile through the shared owner.
 -- New games are owned by chargen_post_editor.lua (native class at Socucius,
 -- then post-chargen Requiem class + Birthsign). The old chargen interception
 -- code remains inert for backwards compatibility with older save/events.
@@ -31,7 +31,8 @@ local CHARGEN_HOST_MODE = 'MainMenu'
 local MIGRATION_HOST_MODE = 'Interface'
 local PROFILE_LAYER = 'RequiemChargen'
 local PREVIEW_LAYER = 'RequiemChargenSummary'
-local SAFE_GAMEPLAY_FRAMES = 90
+local PROFILE_OPEN_DELAY_SECONDS = math.max(0.0,
+    tonumber(balance.chargen.profileOpenDelaySeconds) or 1.0)
 
 local l10n = core.l10n('Requiem')
 
@@ -50,7 +51,7 @@ local initialSkillOrder = {}
 local initialFavored = {}
 local initialSpecialization = nil
 local lockedClassName = nil
-local safeGameplayFrames = 0
+local safeGameplayElapsed = 0.0
 local pendingModeActivationFrames = nil
 local pendingNativeSwitchTimeout = nil
 local nativeModeSwitchPending = false
@@ -109,7 +110,6 @@ local ATTRIBUTES = {
     { id = 'speed',        l10n = 'AttributeSpeed' },
     { id = 'endurance',    l10n = 'AttributeEndurance' },
     { id = 'personality',  l10n = 'AttributePersonality' },
-    { id = 'luck',         l10n = 'AttributeLuck' },
 }
 
 local function levelingInterface()
@@ -543,7 +543,6 @@ local ATTRIBUTE_L10N = {
     speed = 'AttributeSpeed',
     endurance = 'AttributeEndurance',
     personality = 'AttributePersonality',
-    luck = 'AttributeLuck',
 }
 
 local SPECIALIZATION_L10N = {
@@ -920,7 +919,7 @@ local function closeProfileUi()
     nativeInterfaceSwitchIssued = false
     bridgeOpenRequested = false
     nativeOpenPending = false
-    safeGameplayFrames = 0
+    safeGameplayElapsed = 0.0
 
     if wasNative then
         -- The addon is holding CharGenClassNPC at state 11. Release it while
@@ -1723,6 +1722,15 @@ local function onUpdate(_dt)
         or pendingModeActivationFrames ~= nil
         or nativeModeSwitchPending == true
 
+    -- Count safe gameplay time every update, independently of the expensive
+    -- state-snapshot poll below. Counting polls as frames caused a ~45 s delay.
+    -- Observe intervening menus even when they open and close between polls.
+    if not activeUiPath and isCharGenFinished() and modeIsSafeForMigration() then
+        safeGameplayElapsed = safeGameplayElapsed + dt
+    else
+        safeGameplayElapsed = 0.0
+    end
+
     if activeUiPath then
         idleProfilePollElapsed = 0.0
     else
@@ -1884,34 +1892,29 @@ local function onUpdate(_dt)
         return
     end
 
-    -- Existing pre-v0.20 saves: one-time migration after chargen only.
+    -- Finished/bypass startup: confirm its existing seed without a class modal.
     if state.classProfileConfirmed == true or not isCharGenFinished() then
-        safeGameplayFrames = 0
+        safeGameplayElapsed = 0.0
         return
     end
 
-    if modeIsSafeForMigration() then
-        safeGameplayFrames = safeGameplayFrames + 1
-    else
-        safeGameplayFrames = 0
+    if not modeIsSafeForMigration() then
+        safeGameplayElapsed = 0.0
         return
     end
-    if safeGameplayFrames < SAFE_GAMEPLAY_FRAMES then
+    if safeGameplayElapsed < PROFILE_OPEN_DELAY_SECONDS then
         return
     end
 
-    safeGameplayFrames = 0
-    local ok, err = pcall(openProfileUi, state, false)
-    if not ok then
-        fatalUiError = true
-        destroyElement()
-        removeOwnProfileMode()
-        if requiemDebugEnabled() then print(string.format('[Requiem:ChargenUIError] Migration UI disabled after failed open: %s', tostring(err))) end
-    end
+    safeGameplayElapsed = 0.0
+    -- Bypass startup still needs a confirmed profile for XP/level rewards, but
+    -- no interactive class window. Reuse the same validated commit/funding.
+    self:sendEvent('Requiem_OpenCharacterProfile', { profile = chooseSeedProfile(state), silent = true })
+
 end
 
 if DEBUG_LOGGING then
-    if requiemDebugEnabled() then print('[Requiem:ChargenUI] v0.33 legacy existing-save migration armed') end
+    if requiemDebugEnabled() then print('[Requiem:ChargenUI] Silent bypass-start profile confirmation armed') end
 end
 
 return {

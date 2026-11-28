@@ -1,6 +1,6 @@
----@omw-context player npc
+---@omw-context player npc creature
 -- Morrowind Requiem v0.96z81gq ACTOR-SYMMETRIC PERK AUTHORITY
--- Player ownership is delegated to the existing ErnPerkFramework bridge.
+-- Player ownership is delegated to the existing RequiemPerks owner.
 -- NPC ownership is an explicit flat set loaded from scripts/Requiem/npcs.lua,
 -- with optional persistent per-instance runtime overrides.  NPC prerequisite
 -- graph validation is deliberately absent by design.
@@ -12,7 +12,8 @@ local self = require('openmw.self')
 local types = require('openmw.types')
 local I = require('openmw.interfaces')
 local balance = require('scripts.Requiem.balance_config')
-local npcSheets = require('scripts.Requiem.npcs')
+local npcSheets -- Nonhumanoid Creature registrations must not load NPC sheets.
+local wardActors = require('scripts.Requiem.ward_actor_rules')
 
 local Player = types.Player
 local NPC = types.NPC
@@ -59,11 +60,12 @@ local function copySet(src)
 end
 
 local function setFromSheet()
-    if self.type == Player then
+    if self.type == Player or not wardActors.isEligible(self) then
         npcSet = {}
         initialized = true
         return
     end
+    npcSheets = npcSheets or require('scripts.Requiem.npcs')
     local recordId = lower(self.recordId)
     local sheet = ((npcSheets or {}).byRecordId or {})[recordId]
     npcSet = sanitizeList(sheet and sheet.perks or {})
@@ -173,7 +175,7 @@ local function conjurationSummonLimit()
 end
 
 local function mutate(data)
-    if self.type == Player or type(data) ~= 'table' then return end
+    if self.type == Player or not wardActors.isEligible(self) or type(data) ~= 'table' then return end
     ensureInitialized()
 
     if data.clear == true then
@@ -204,7 +206,8 @@ local function onLoad(data)
     initialized = false
     runtimeOverride = nil
     setFromSheet()
-    if self.type ~= Player and type(data) == 'table' and type(data.requiemNpcPerks) == 'table' then
+    if self.type ~= Player and wardActors.isEligible(self)
+        and type(data) == 'table' and type(data.requiemNpcPerks) == 'table' then
         npcSet = sanitizeList(data.requiemNpcPerks)
         runtimeOverride = copySet(npcSet)
     end

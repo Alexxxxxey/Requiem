@@ -1,0 +1,82 @@
+diff --git a/apps/openmw/mwgui/charactercreation.hpp b/apps/openmw/mwgui/charactercreation.hpp
+--- a/apps/openmw/mwgui/charactercreation.hpp
++++ b/apps/openmw/mwgui/charactercreation.hpp
+@@ -43,8 +43,12 @@
+         virtual ~CharacterCreation();
+ 
+         // Show a dialog
+         void spawnDialog(const GuiMode id);
++
++        // Hide the native race/class-choice modal when its owning GUI mode is removed.
++        // This does not accept pending choices or advance character creation.
++        void onGuiModeRemoved(GuiMode mode);
+ 
+         void setAttribute(ESM::RefId id, const MWMechanics::AttributeValue& value) override;
+         void setValue(std::string_view id, const MWMechanics::DynamicStat<float>& value) override;
+         void setValue(ESM::RefId id, const MWMechanics::SkillValue& value) override;
+diff --git a/apps/openmw/mwgui/charactercreation.cpp b/apps/openmw/mwgui/charactercreation.cpp
+--- a/apps/openmw/mwgui/charactercreation.cpp
++++ b/apps/openmw/mwgui/charactercreation.cpp
+@@ -148,8 +148,25 @@
+     void CharacterCreation::onFrame(float duration)
+     {
+         if (mReviewDialog)
+             mReviewDialog->onFrame(duration);
++    }
++
++    void CharacterCreation::onGuiModeRemoved(GuiMode mode)
++    {
++        switch (mode)
++        {
++            case GM_Race:
++                if (mRaceDialog)
++                    mRaceDialog->setVisible(false);
++                break;
++            case GM_Class:
++                if (mClassChoiceDialog)
++                    mClassChoiceDialog->setVisible(false);
++                break;
++            default:
++                break;
++        }
+     }
+ 
+     void CharacterCreation::spawnDialog(const GuiMode id)
+     {
+diff --git a/apps/openmw/mwgui/windowmanagerimp.cpp b/apps/openmw/mwgui/windowmanagerimp.cpp
+--- a/apps/openmw/mwgui/windowmanagerimp.cpp
++++ b/apps/openmw/mwgui/windowmanagerimp.cpp
+@@ -1488,8 +1488,10 @@
+             if (containsMode(mode))
+             {
+                 mGuiModes.pop_back();
+                 mGuiModeStates[mode].update(false);
++                if (mCharGen)
++                    mCharGen->onGuiModeRemoved(mode);
+                 MWBase::Environment::get().getLuaManager()->uiModeChanged(MWWorld::Ptr());
+             }
+         }
+ 
+@@ -1526,16 +1528,22 @@
+             popGuiMode();
+             return;
+         }
+ 
++        bool removed = false;
+         std::vector<GuiMode>::iterator it = mGuiModes.begin();
+         while (it != mGuiModes.end())
+         {
+             if (*it == mode)
++            {
+                 it = mGuiModes.erase(it);
++                removed = true;
++            }
+             else
+                 ++it;
+         }
++        if (removed && mCharGen)
++            mCharGen->onGuiModeRemoved(mode);
+ 
+         updateVisible();
+         MWBase::Environment::get().getLuaManager()->uiModeChanged(MWWorld::Ptr());
+     }

@@ -13,6 +13,7 @@ local I = require('openmw.interfaces')
 local Actor = types.Actor
 local Item = types.Item
 local catalog = require('scripts.Requiem.spell_catalog')
+local equipCfg = require('scripts.Requiem.balance_config').magic.conjuration.boundWeaponEquip
 
 local TAG = '[Requiem:BoundWeapons]'
 local SLOT = Actor.EQUIPMENT_SLOT
@@ -49,6 +50,8 @@ end
 
 local function metaFor(id)
     local raw = tostring(id or '')
+    local itemProfile = require('scripts.Requiem.staff_profiles').byBoundMarker(raw)
+    if itemProfile then return catalog.get(itemProfile.spellId), itemProfile end
     local base = raw:gsub('_mystic_binding_%d+$', '')
     base = base:gsub('_mystic_binding$', '') -- old debug-save compatibility
     local m = catalog.get(base)
@@ -87,14 +90,37 @@ end
 local function requestCleanup(reason, removeMarker)
     if not current then return end
     if removeMarker then removeActiveMarker(current.activeSpellId) end
+    if current.restoreEquipment and not current.equipmentDisplaced
+        and reason ~= 'switched' and reason ~= 'equipment-displaced' then
+        local eq = Actor.getEquipment(self)
+        local owned = {[SLOT.CarriedRight]=current.item, [SLOT.Ammunition]=current.ammo}
+        local changed = false
+        for slot, previous in pairs(current.restoreEquipment) do
+            local temporary = owned[slot]
+            -- Restore only slots still owned by this summon, never a later
+            -- manual equipment choice or an original item no longer carried.
+            if temporary and (eq[slot] == temporary
+                or (not temporary:isValid() and eq[slot] == nil)) then
+                if previous == false then
+                    eq[slot] = nil; changed = true
+                elseif previous:isValid()
+                    and (previous.parentContainer == self
+                        or (self.object and previous.parentContainer == self.object)) then
+                    eq[slot] = previous; changed = true
+                end
+            end
+        end
+        if changed then Actor.setEquipment(self, eq) end
+    end
     core.sendGlobalEvent('RequiemBoundWeaponCleanup', {
         actor=self, token=current.token, item=current.item, ammo=current.ammo,
     })
     if requiemDebugEnabled() then print(string.format('%s END | spell=%s reason=%s', TAG, tostring(current.spellId), tostring(reason))) end
     current = nil
+    weaponStanceGuard = 0
 end
 
-local function requestCreate(meta, activeSpell)
+local function requestCreate(meta, activeSpell, itemProfile)
     if current then requestCleanup('switched', true) end
     serial = serial + 1
     local token = string.format('rqbw:%s:%d', tostring(self.id), serial)
@@ -108,14 +134,24 @@ local function requestCreate(meta, activeSpell)
         pending=true, item=nil, ammo=nil,
         traits=traits,
     }
+    if itemProfile then
+        local eq = Actor.getEquipment(self)
+        local original = eq[SLOT.CarriedRight]
+        if require('scripts.Requiem.staff_profiles').forItem(original) == itemProfile then
+            current.restoreEquipment = {
+                [SLOT.CarriedRight]=original, [SLOT.Ammunition]=eq[SLOT.Ammunition] or false,
+            }
+        end
+    end
+    local itemId=itemProfile and itemProfile.boundItemId or meta.boundItemId
     core.sendGlobalEvent('RequiemBoundWeaponCreate', {
         actor=self, token=token, spellId=meta.id, activeSpellId=current.activeSpellId,
-        itemId=meta.boundItemId, ammoId=meta.boundAmmoId, ammoCount=meta.boundAmmoCount,
+        itemId=itemId, ammoId=meta.boundAmmoId, ammoCount=meta.boundAmmoCount,
         mysticMaelstrom=traits.mysticMaelstrom,
         mysticBanishment=traits.mysticBanishment,
         mysticDisruption=traits.mysticDisruption,
     })
-    if requiemDebugEnabled() then print(string.format('%s CAST | spell=%s rank=%s item=%s activeSpellId=%s', TAG, meta.id, tostring(meta.rank), tostring(meta.boundItemId), current.activeSpellId)) end
+    if requiemDebugEnabled() then print(string.format('%s CAST | spell=%s rank=%s item=%s activeSpellId=%s', TAG, meta.id, tostring(meta.rank), tostring(itemId), current.activeSpellId)) end
 end
 
 local function onCreated(data)
@@ -147,12 +183,14 @@ local function onCreated(data)
     eq[SLOT.CarriedRight] = data.item
     if data.ammo then eq[SLOT.Ammunition] = data.ammo end
     local ok, err = pcall(Actor.setEquipment, self, eq)
-    local stanceOk, stanceErr = false, nil
-    if ok then
-        stanceOk, stanceErr = pcall(Actor.setStance, self, Actor.STANCE.Weapon)
-        weaponStanceGuard = 0.35
-    end
-    if requiemDebugEnabled() then print(string.format('%s EQUIP | spell=%s item=%s ammo=%s ok=%s%s | weaponStance=%s%s', TAG, tostring(current.spellId), tostring(data.item and data.item.recordId), tostring(data.ammo and data.ammo.recordId or '-'), tostring(ok), ok and '' or (' err='..tostring(err)), tostring(stanceOk), stanceOk and '' or (' err='..tostring(stanceErr)))) end
+    -- setEquipment is applied through the engine; do not draw the old slot
+    -- in the same callback. Confirm the concrete instance on a later update.
+    current.equipRemaining = equipCfg.confirmationTimeoutSeconds
+    current.equipRetry = equipCfg.retrySeconds
+    weaponStanceGuard = 0
+    if requiemDebugEnabled() then print(string.format('%s EQUIP REQUEST | spell=%s item=%s ok=%s error=%s',
+        TAG,current.spellId,tostring(data.item and data.item.id),tostring(ok),tostring(err))) end
+
 end
 
 local function scan()
@@ -160,12 +198,12 @@ local function scan()
     local foundCurrent = false
     for _, a in pairs(active) do
         local aid = tostring(a.activeSpellId or '')
-        local meta = metaFor(a.id)
+        local meta, itemProfile = metaFor(a.id)
         if meta and aid ~= '' then
             if current and aid == current.activeSpellId then foundCurrent = true end
             if not seen[aid] then
                 seen[aid] = true
-                requestCreate(meta, a)
+                requestCreate(meta, a, itemProfile)
                 foundCurrent = true
             end
         end
@@ -193,9 +231,49 @@ local function onPurged()
     scan()
 end
 
+local function onSave()
+    return {
+        seen=seen, current=current, serial=serial, initialized=initialized,
+        weaponStanceGuard=weaponStanceGuard, scanElapsed=scanElapsed,
+        lifecycleElapsed=lifecycleElapsed,
+    }
+end
+
+local function onLoad(data)
+    if type(data) ~= 'table' then return end
+    seen = data.seen or {}
+    current = data.current
+    serial = data.serial or 0
+    initialized = data.initialized == true
+    weaponStanceGuard = data.weaponStanceGuard or 0.0
+    scanElapsed = data.scanElapsed or 0.0
+    lifecycleElapsed = data.lifecycleElapsed or 0.0
+    -- ActiveSpells retains the original remaining duration. OpenMW also saves
+    -- queued Create/Created/Purged events, so keep a pending token intact and
+    -- let its existing reply finish; replaying Create would duplicate items.
+end
+
 local function onUpdate(dt)
     if not initialized then return end
     local step = math.max(0.0, tonumber(dt) or 0.0)
+
+    if current and current.equipmentDisplaced then
+        local equipment = Actor.getEquipment(self)
+        local equipped = equipment[SLOT.CarriedRight]
+        if not equipped or equipped.id ~= current.item.id then
+            requestCleanup('equipment-displaced', true)
+            return
+        end
+        local left = equipment[SLOT.CarriedLeft]
+        local read, shield = pcall(function() return left and types.Armor.objectIsInstance(left) end)
+        -- Keep the ammunition projection until native removal confirms,
+        -- without a guard re-equip, including after current load.
+        if read and shield then return end
+        -- Removing the shield before native application cancels the pending
+        -- displacement. Resume the existing marker/stance lifecycle instead
+        -- of keeping a bound weapon permanently outside its normal cleanup.
+        current.equipmentDisplaced = nil
+    end
 
     scanElapsed = scanElapsed + step
     local scanInterval = self.type == types.Player and PLAYER_SCAN_INTERVAL or NPC_SCAN_INTERVAL
@@ -208,17 +286,35 @@ local function onUpdate(dt)
     -- made per-frame itemData writes unnecessary, so do not even read itemData
     -- here; that old no-op was still allocating/crossing the engine boundary.
 
-    if weaponStanceGuard > 0.0 then
-        weaponStanceGuard = math.max(0.0, weaponStanceGuard - step)
-        if current and current.item then
-            local okEq, equipped = pcall(Actor.getEquipment, self, SLOT.CarriedRight)
-            if okEq and equipped and tostring(equipped.id or equipped.recordId or '') == tostring(current.item.id or current.item.recordId or '') then
-                local okStance, stance = pcall(Actor.getStance, self)
-                if (not okStance) or stance ~= Actor.STANCE.Weapon then
-                    local okSet, errSet = pcall(Actor.setStance, self, Actor.STANCE.Weapon)
-                    if requiemDebugEnabled() then print(string.format('%s STANCE REASSERT | spell=%s ok=%s%s', TAG, tostring(current.spellId), tostring(okSet), okSet and '' or (' err='..tostring(errSet)))) end
-                end
+    if current and current.item and (current.equipRemaining or weaponStanceGuard > 0) then
+        if not activeById(current.activeSpellId) then requestCleanup('duration-expired',false);return end
+        if not current.item:isValid() then requestCleanup('item-invalid',true);return end
+        local equipped = Actor.getEquipment(self, SLOT.CarriedRight)
+        local confirmed = equipped and equipped.id == current.item.id
+        if current.equipRemaining then
+            current.equipRemaining = current.equipRemaining - step
+            if confirmed then
+                current.equipRemaining = nil
+                weaponStanceGuard = equipCfg.stanceGuardSeconds
+                pcall(Actor.setStance,self,Actor.STANCE.Weapon)
+                if requiemDebugEnabled() then print(TAG..' EQUIP CONFIRMED | spell='..current.spellId..' | item='..tostring(current.item.id)) end
+            elseif current.equipRemaining <= 0 then
+                requestCleanup('equip-timeout',true);return
             end
+        else
+            weaponStanceGuard = math.max(0,weaponStanceGuard-step)
+            if confirmed and Actor.getStance(self) ~= Actor.STANCE.Weapon then
+                pcall(Actor.setStance,self,Actor.STANCE.Weapon)
+            end
+        end
+        current.equipRetry = (current.equipRetry or 0)-step
+        if not confirmed and current.equipRetry <= 0 then
+            local eq = Actor.getEquipment(self)
+            eq[SLOT.CarriedRight] = current.item
+            if current.ammo and current.ammo:isValid() then eq[SLOT.Ammunition] = current.ammo end
+            pcall(Actor.setEquipment,self,eq)
+            current.equipRetry = equipCfg.retrySeconds
+            if requiemDebugEnabled() then print(TAG..' EQUIP RETRY | spell='..current.spellId..' | previous='..tostring(equipped and equipped.id)) end
         end
         return
     end
@@ -243,6 +339,35 @@ local function isCurrentBoundWeapon(item)
     return a ~= '' and a == b
 end
 
+local function prepareEquipmentDisplacement(item, equipment)
+    if not isCurrentBoundWeapon(item) or type(equipment) ~= 'table'
+        or isCurrentBoundWeapon(equipment[SLOT.CarriedRight]) then return nil end
+    local displaced = current
+    -- Compose owned ammunition cleanup/restoration into the compatibility
+    -- owner's pending map. A second full-map write would still read the old
+    -- native weapon and could restore it over the newly selected shield.
+    if displaced.ammo and equipment[SLOT.Ammunition] == displaced.ammo then
+        local previous = displaced.restoreEquipment and displaced.restoreEquipment[SLOT.Ammunition]
+        local restore = false
+        if previous and previous ~= false then
+            local ok, carried = pcall(function()
+                return previous:isValid() and (previous.parentContainer == self
+                    or (self.object and previous.parentContainer == self.object))
+            end)
+            restore = ok and carried == true
+        end
+        equipment[SLOT.Ammunition] = restore and previous or nil
+    end
+    -- Preparation changes no lifecycle state. A rejected equipment request
+    -- must retain its marker, guard and normal deferred-equip retry behavior.
+    return function()
+        if current == displaced then
+            current.equipmentDisplaced = true
+            weaponStanceGuard = 0
+        end
+    end
+end
+
 local function getTraitsForItem(item)
     if not isCurrentBoundWeapon(item) then return nil end
     local t = current.traits or {}
@@ -257,9 +382,14 @@ return {
     interfaceName = 'RequiemBoundWeapons',
     interface = {
         isBoundWeapon = isCurrentBoundWeapon,
+        prepareEquipmentDisplacement = prepareEquipmentDisplacement,
+        isEnchantmentReplacement = function(item, source)
+            return isCurrentBoundWeapon(item) and current.restoreEquipment ~= nil
+                and current.restoreEquipment[SLOT.CarriedRight] == source
+        end,
         getTraitsForItem = getTraitsForItem,
     },
-    engineHandlers = { onInit=onInit, onUpdate=onUpdate },
+    engineHandlers = { onInit=onInit, onUpdate=onUpdate, onSave=onSave, onLoad=onLoad },
     eventHandlers = {
         RequiemBoundWeaponPurged = onPurged,
         RequiemBoundWeaponCreated = onCreated,

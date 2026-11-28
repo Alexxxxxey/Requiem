@@ -1,6 +1,6 @@
 ---@omw-context player
 -- Morrowind Requiem v0.96z81fq
--- Screen-space Detect Life point-marker prototype.
+-- Shared screen-space actor detection markers (Life/Undead/Daedra/Constructs/Presence).
 --
 -- Detect Life intentionally performs NO line-of-sight test. Living actors inside
 -- the effect radius receive a small fixed-size HUD point just above their head,
@@ -101,38 +101,24 @@ local function effectMagnitudeFeet(id)
     return math.max(0.0, number(effect.magnitude, 0.0))
 end
 
+local actorClassifier=require('scripts.Requiem.detection_actor')
+local categoryRanges={}
 local function currentMagnitudeFeet()
-    -- Separate source ids prevent a permanent/toggle ability from doubling the
-    -- maintained spell range when both happen to be active.
-    return math.max(effectMagnitudeFeet(effectId), effectMagnitudeFeet(channelEffectId))
+    local defs=balance.detection.spells
+    local universal=math.max(effectMagnitudeFeet(defs.presence.effectId),effectMagnitudeFeet(defs.presence.channelEffectId))
+    categoryRanges.living=math.max(universal,effectMagnitudeFeet(effectId),effectMagnitudeFeet(channelEffectId))
+    local maximum=categoryRanges.living
+    for _,category in ipairs({'undead','daedra','construct'})do
+        local d=defs[category]
+        categoryRanges[category]=math.max(universal,effectMagnitudeFeet(d.effectId),effectMagnitudeFeet(d.channelEffectId))
+        maximum=math.max(maximum,categoryRanges[category])
+    end
+    return maximum
 end
-
 local function actorValid(actor)
     if not actor then return false end
-    local ok, valid = pcall(function() return actor:isValid() end)
-    return ok and valid == true
-end
-
-local function isLiving(actor)
-    if not actorValid(actor) then return false, nil end
-    if actor.id == self.id then return false, nil end
-    local okDead, dead = pcall(Actor.isDead, actor)
-    if okDead and dead then return false, nil end
-
-    if NPC.objectIsInstance(actor) then
-        return true, 'humanoid'
-    end
-
-    if Creature.objectIsInstance(actor) then
-        local okRecord, record = pcall(Creature.record, actor)
-        if not okRecord or not record then return false, nil end
-        if record.type == Creature.TYPE.Undead or record.type == Creature.TYPE.Daedra then
-            return false, nil
-        end
-        if record.type == Creature.TYPE.Humanoid then return true, 'humanoid' end
-        return true, 'creature'
-    end
-    return false, nil
+    local ok,valid=pcall(function()return actor:isValid()end)
+    return ok and valid==true
 end
 
 -- Sample the actor's top once, then keep that local Z offset stable. The point
@@ -172,11 +158,12 @@ local function scanTargets(magnitudeFeet)
 
     local found = {}
     for _, actor in ipairs(nearby.actors) do
-        local living, kind = isLiving(actor)
-        if living then
+        local category,kind
+        if actor.id~=self.id then category,kind=actorClassifier.classify(actor) end
+        if category and categoryRanges[category]>0 then
             local okDistance, distance = pcall(function() return (actor.position - self.position):length() end)
-            if okDistance and distance <= rangeUnits then
-                found[#found + 1] = { actor = actor, kind = kind, distance = distance }
+            if okDistance and distance <= categoryRanges[category]*unitsPerFoot then
+                found[#found + 1] = { actor = actor, kind = kind, distance = distance, category=category }
             end
         end
     end
@@ -207,11 +194,7 @@ local function getOrCreateMarker(id, kind)
         type = ui.TYPE.Image,
         props = {
             resource = pointTexture,
-            color = util.color.rgb(
-                clamp(number(cfg.colorR, 0.82), 0.0, 1.0),
-                clamp(number(cfg.colorG, 0.28), 0.0, 1.0),
-                clamp(number(cfg.colorB, 1.00), 0.0, 1.0)
-            ),
+            color = util.color.rgb(unpack(balance.detection.actorColors.living)),
             alpha = 0.0,
             visible = false,
             anchor = util.vector2(0.5, 0.5),
@@ -317,6 +300,8 @@ local function updateTargetMarker(target, magnitudeFeet)
     props.resource = pointTexture
     props.position = util.vector2(0, 0)
     props.size = util.vector2(0, 0)
+    local c=balance.detection.actorColors[target.category]
+    props.color=util.color.rgb(c[1],c[2],c[3])
     props.relativePosition = util.vector2(view.x, view.y)
     props.relativeSize = util.vector2(widthRel, heightRel)
     props.alpha = alpha
@@ -336,7 +321,9 @@ local function onFrame(dt)
         return
     end
 
+    local oldRanges=table.concat({categoryRanges.living or 0,categoryRanges.undead or 0,categoryRanges.daedra or 0,categoryRanges.construct or 0},':')
     local magnitudeFeet = currentMagnitudeFeet()
+    local rangesChanged=oldRanges~=table.concat({categoryRanges.living,categoryRanges.undead,categoryRanges.daedra,categoryRanges.construct},':')
     if magnitudeFeet <= 0.001 then
         if lastMagnitude > 0.001 then clearMarkers() end
         targets = {}
@@ -345,7 +332,7 @@ local function onFrame(dt)
     end
 
     scanElapsed = scanElapsed + math.max(0.0, number(dt, 0.0))
-    if scanElapsed >= scanInterval or math.abs(magnitudeFeet - lastMagnitude) > 0.001 then
+    if rangesChanged or scanElapsed >= scanInterval or math.abs(magnitudeFeet - lastMagnitude) > 0.001 then
         scanElapsed = 0.0
         scanTargets(magnitudeFeet)
         lastMagnitude = magnitudeFeet
@@ -378,7 +365,7 @@ local function onInit()
     lastDebugMagnitude = -1.0
     lastDebugTargetCount = -1
     if cfg.debugLogging == true then
-        if requiemDebugEnabled() then print(string.format('%s v0.96z81e armed | effect=%s | screenMarker=head-point-fixed-size | directCameraTracking=true | throughWalls=true | undead=false | daedra=false', TAG, effectId)) end
+        if requiemDebugEnabled() then print(string.format('%s v0.96z81e armed | effect=%s | screenMarker=head-point-fixed-size | directCameraTracking=true | throughWalls=true | canonicalCategories=living,undead,daedra,construct', TAG, effectId)) end
     end
 end
 

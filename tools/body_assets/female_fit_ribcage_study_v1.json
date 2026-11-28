@@ -1,0 +1,108 @@
+{
+  "z": [
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116
+  ],
+  "width": [
+    9.157,
+    8.822,
+    8.867,
+    8.795,
+    8.868,
+    9.618,
+    11.088,
+    12.902,
+    13.824,
+    13.983,
+    13.924,
+    13.56,
+    12.674,
+    3.737
+  ],
+  "sideY": [
+    2.1,
+    2.2,
+    2.3,
+    2.2,
+    1.8,
+    1.2,
+    1.1,
+    1.8,
+    3.2,
+    4.3,
+    4.5,
+    4.0,
+    2.8,
+    1.1
+  ],
+  "frontY": [
+    9.89,
+    9.91,
+    9.78,
+    9.65,
+    9.55,
+    9.44,
+    9.3,
+    9.08,
+    8.75,
+    8.3,
+    7.8,
+    6.35,
+    4.65,
+    4.22
+  ],
+  "verticalBlend": [
+    92,
+    96,
+    110.5,
+    114
+  ],
+  "frontBlendOffset": [
+    -0.5,
+    1.8
+  ],
+  "method": "symmetric anterior ellipse fit with angular vertex redistribution; ChestContour and Rounding disabled",
+  "notFinalBreast": true,
+  "installed": false,
+  "id": "requiem_female_fit_ribcage_study_v1",
+  "revision": 1,
+  "status": "STUDY / zero breast volume; visual acceptance pending",
+  "baseOverrides": {
+    "chestContour": {
+      "projectionScale": 1,
+      "lowering": 0,
+      "midlineSetback": 0
+    },
+    "chestRounding": {
+      "enabled": false
+    }
+  },
+  "lateralRatioFade": [
+    1.0,
+    1.18
+  ],
+  "normalEstimation": {
+    "positionWeldTolerance": 0.0001,
+    "hardSplitDegrees": 45,
+    "derivativeEpsilon": 0.001
+  },
+  "validation": {
+    "changedTolerance": 1e-08,
+    "geometricEpsilon": 1e-10,
+    "mirrorMatchTolerance": 0.0001,
+    "seamSpreadTolerance": 0.0001,
+    "triangleAreaTolerance": 1e-10
+  }
+}

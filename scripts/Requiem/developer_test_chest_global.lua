@@ -20,7 +20,6 @@ local Potion = types.Potion
 local cfg = balance.developerTestChest or {}
 local TAG = '[Requiem:TestChest] '
 local player = nil
-local wasInTarget = false
 local activeFill = nil
 
 local function lower(v) return string.lower(tostring(v or '')) end
@@ -196,24 +195,18 @@ end
 
 local function onPlayerAdded(actor)
     player = actor
-    wasInTarget = false
     activeFill = nil
-    if cfg.enabled == true then
-        if requiemDebugEnabled() then print(string.format('%sARMED | v0.96z81df | cell=%s | one equipment each | consumables x%d | auto-refill-on-entry',
-            TAG, tostring(cfg.cellName or 'Character Stuff Wonderland'), math.max(1, math.floor(tonumber(cfg.consumableCount) or 5)))) end
-    end
 end
 
 local function onUpdate()
     if cfg.enabled ~= true or not player then return end
     local inside = isTargetCell(player)
-    if inside and not wasInTarget then
-        ensureChest(player)
-    elseif not inside and wasInTarget then
-        activeFill = nil
-    end
-    wasInTarget = inside
+    if not inside then activeFill = nil end
     if inside then processFill() end
 end
 
-return { engineHandlers = { onPlayerAdded = onPlayerAdded, onUpdate = onUpdate } }
+return { engineHandlers = { onPlayerAdded = onPlayerAdded, onUpdate = onUpdate },
+    eventHandlers={RequiemDeveloperTestGrant=function(data)
+        local actor=type(data)=='table' and data.actor
+        if cfg.enabled==true and actor==player and isTargetCell(actor) then ensureChest(actor)end
+    end} }

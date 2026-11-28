@@ -1,0 +1,43 @@
+{
+  "id": "requiem_body3_native_surface_v1",
+  "revision": 9,
+  "sourceBody": {
+    "path": "docs/assets/bodies/female_fit_v1/form_study_v7/body.json",
+    "sha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7"
+  },
+  "garments": {
+    "path": "docs/assets/bodies/female_fit_v1/surface_study_v8/garments.json",
+    "sha256": "91844103ba2bf8617d1129b8d41f04e2647f37a3b9baf2b2394a060cd000190d"
+  },
+  "authoringProfile": {
+    "path": "tools/body_assets/body3_surface_v1.json",
+    "sha256": "84203760a926ca5b4d40e72ff0275cfcbfe1440adf24f9cf23fab4bb5d80fc37"
+  },
+  "sourceNifSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "nativeModel": "meshes/Requiem/bodies/female_fit_v1.nif",
+  "textures": {
+    "skin": {
+      "sourcePath": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_basecolor.png",
+      "sourceSha256": "e2c619a2bab0c67172f536d3ed3ad756da78e5625aae93005b4ff529f9084bbd",
+      "nativePath": "textures/Requiem/bodies/female_fit_surface_skin.png",
+      "orientation": "flipY"
+    },
+    "cloth": {
+      "sourcePath": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/linen_albedo_tile.png",
+      "sourceSha256": "d0ae8fcdf393939332a6d5a0ccd2a3fdd52cff80340e84e208be2e4a120b019f",
+      "nativePath": "textures/Requiem/bodies/female_fit_linen.png",
+      "orientation": "flipY"
+    }
+  },
+  "textureConvention": "Frozen Blender PNG row0 corresponds to UV V1. OpenMW ImageManager normalizes images to TOP_LEFT and passes NIF UV unchanged, so native pixels flip vertically while source UVs remain exact.",
+  "nativeMaterialScope": "Classic NIF basecolor; no conversion of Blender roughness, subsurface or microheight. Source material properties retained. No global shader settings changed.",
+  "scope": {
+    "frozenAuthoringInputs": true,
+    "preserveAllSparseWeights": true,
+    "preserveSourceSkeletonAndBind": true,
+    "globalNpcReplacement": false,
+    "testRace": "req_visual_fit",
+    "testNpc": "req_visual_fit_npc",
+    "gameplayBalanceChanges": false
+  }
+}

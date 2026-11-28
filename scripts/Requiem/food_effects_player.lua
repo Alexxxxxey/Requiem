@@ -427,7 +427,11 @@ if requiemDebugEnabled() then print(TAG .. 'v0.96z81bn PLAYER armed | native onC
 
 return {
     interfaceName = 'RequiemFoodEffects',
-    interface = { version = 2, getState = stateSnapshot },
+    interface = { version = 3, getState = stateSnapshot,
+        getSourceId = function(spellId, activeId)
+            local state = managed[categoryFromSpellId(spellId)]
+            if state and state.activeSpellId == activeId then return state.sourceId end
+        end },
     engineHandlers = {
         onInit = onInit,
         onLoad = onLoad,

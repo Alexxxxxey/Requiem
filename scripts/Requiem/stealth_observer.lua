@@ -18,6 +18,7 @@ local util = require('openmw.util')
 local I = require('openmw.interfaces')
 local balance = require('scripts.Requiem.balance_config')
 local stealthNoise = require('scripts.Requiem.stealth_noise')
+local questDuels = require('scripts.Requiem.quest_duel_rules')
 
 local Actor = types.Actor
 local NPC = types.NPC
@@ -25,6 +26,8 @@ local Creature = types.Creature
 local Player = types.Player
 local AI = I.AI
 local cfg = balance.stealthPrototype or {}
+local greeting = NPC.objectIsInstance(self)
+    and require('scripts.Requiem.npc_greeting').new(self, Actor, core, cfg.nativeGreeting, AI)
 
 local EVENT_PULSE = 'Requiem_ThreatPulse'
 local EVENT_DEBUG_HOSTILE = 'Requiem_ThreatDebugHostile'
@@ -77,6 +80,9 @@ local hearingCombat = { active = false, silentElapsed = 0.0 }
 local lastThreatStanceState = nil
 local debugOriginalFight = nil
 local responseProfileOverride = nil
+local predator = nil -- Optional tactic inside this observer; shares its control ownership.
+local nativeContact
+local smallAnimal = nil -- Exact animal response; shares perception and the ground/flight runner.
 local requiemSummonOwnerId = nil -- Requiem-owned summons never treat their summoner as a stealth/threat target.
 local warningElapsed = 0.0
 local warningEntryDistance = nil
@@ -86,6 +92,8 @@ local warningManualControlActive = false
 local postWarningSheatheControlActive = false
 local postWarningSheatheRemaining = 0.0
 local provokedByPlayer = false
+local illusionResponseSuppressed = false
+local calmProvocationPersistent = false
 local warningRetreatedLatch = false
 local warningRetreatLatchLastDistance = nil
 local warningFirstLineSent = false
@@ -106,6 +114,8 @@ local debugFixtureLockActive = false
 local searchLookElapsed = 0.0
 local searchLookLastOffset = 0.0
 local visualContactLastPoll = false
+-- Civilian perception is independent from combat/sneak-attack contact.
+local awarenessVisualContactLastPoll = false
 local lastVisualConfidence = 0.0
 
 -- v0.96z24 sound/group reaction: SUSPICIOUS is a short visible investigation
@@ -128,6 +138,7 @@ local soundMemoryAge = math.huge
 local soundMemoryHoldSeconds = 0.0
 local soundMemoryFloor = 0.0
 local soundMemoryLastDistance = math.huge
+local playerStealthProfileReady = false
 local playerStealthProfile = {
     version = 1,
     sneaking = false,
@@ -151,6 +162,12 @@ end
 local function onPlayerStealthProfile(data)
     if type(data) ~= 'table' or tonumber(data.version) ~= 1 then return end
     playerStealthProfile = data
+    playerStealthProfileReady = true
+    if predator and data.invisibilityActive==true then predator.release() end
+    if smallAnimal and data.invisibilityActive==true then
+        local response=smallAnimal.state()
+        if response.target and response.target.type==Player then smallAnimal.release('invisibility') end
+    end
 end
 
 
@@ -163,6 +180,13 @@ local function number(value, fallback)
     value = tonumber(value)
     if value == nil then return fallback or 0.0 end
     return value
+end
+
+local function isControlSuppressed()
+    local control = I.RequiemIllusionControl
+    if control and control.isBedSleeping and control.isBedSleeping() then return true end
+    if control and type(control.isControlled) == 'function' then return control.isControlled() == true end
+    return illusionResponseSuppressed
 end
 
 local function clamp(value, low, high)
@@ -240,6 +264,38 @@ local function normalizeResponseProfile(value)
     return nil
 end
 
+local function creatureProfile()
+    if not Creature.objectIsInstance(self) then return nil end
+    return ((balance.creatures or {}).byRecordId or {})[string.lower(tostring(self.recordId or ''))]
+end
+
+local function smallAnimalProfile()
+    if not Creature.objectIsInstance(self) then return nil end
+    local creatures=balance.creatures or {}
+    for _,settings in ipairs({creatures.smallAnimals,creatures.cliffRacers}) do
+        if settings and settings.enabled==true then
+            local name=settings.profilesByRecordId[string.lower(tostring(self.recordId or ''))]
+            if name and (not settings.profiles[name].nativeAI or settings.profiles[name].behavior) then
+                return settings.profiles[name],settings
+            end
+        end
+    end
+end
+
+local function cliffRacerVision()
+    if not Creature.objectIsInstance(self) then return nil end
+    local settings=(balance.creatures or {}).cliffRacers
+    if settings and settings.enabled==true
+        and (settings.profilesByRecordId or {})[string.lower(tostring(self.recordId or ''))] then
+        return settings.vision
+    end
+end
+
+local function isTerritorialPredator()
+    local profile=creatureProfile()
+    return profile and profile.territorialHostile==true and profile.tacticsProfile=='pack_predator'
+end
+
 local function resolveResponseProfile()
     local explicit = normalizeResponseProfile(responseProfileOverride)
     if explicit then return explicit end
@@ -249,6 +305,13 @@ local function resolveResponseProfile()
             or RESPONSE_PROFILE.ATTACK_ON_CONFIRM
     end
     if Creature.objectIsInstance(self) then
+        local small=smallAnimalProfile()
+        if small then
+            return small.behavior=='aggressive' and RESPONSE_PROFILE.ATTACK_ON_CONFIRM or small.behavior
+        end
+        local profile = creatureProfile()
+        local configured = profile and normalizeResponseProfile(profile.responseProfile)
+        if configured then return configured end
         return normalizeResponseProfile(cfg.defaultHostileCreatureResponseProfile)
             or RESPONSE_PROFILE.TERRITORIAL
     end
@@ -258,6 +321,7 @@ end
 
 local function forceLocalTestFight()
     if not debugForceHostile then return end
+    if greeting then greeting.release(); greeting.clearDialogue() end
     local ok, err = pcall(function()
         local stat = Actor.stats.ai.fight(self)
         if debugOriginalFight == nil then
@@ -267,7 +331,7 @@ local function forceLocalTestFight()
 
         -- The disposable test actor must not fire a normal Morrowind greeting
         -- before Requiem has demonstrated WARNING/COMBAT.  Keep this confined
-        -- to debugForceHostile; world NPC Hello values are untouched.
+        -- to debugForceHostile; world NPC base Hello values are untouched.
         local hello = Actor.stats.ai.hello(self)
         hello.base = 0
     end)
@@ -322,12 +386,75 @@ local function distanceTo(player)
     return (player.position - self.position):length()
 end
 
+local function observerVisualRangeFactor()
+    local blind = (balance.illusion or {}).blindPenalty or {}
+    if type(blind.effectId) ~= 'string' then return 1.0, 0.0 end
+    local ok, magnitude = pcall(function()
+        local effects = Actor.activeEffects(self)
+        local effect = effects and effects:getEffect(blind.effectId)
+        return effect and tonumber(effect.magnitude)
+    end)
+    if not ok or not magnitude or magnitude ~= magnitude
+        or magnitude == math.huge or magnitude == -math.huge then return 1.0, 0.0 end
+    local maximum = tonumber(blind.maxPower) or 0.0
+    local reduction = tonumber(blind.visualDistanceReductionPerPower) or 0.0
+    if maximum ~= maximum or maximum == math.huge or maximum == -math.huge
+        or reduction ~= reduction or reduction == math.huge or reduction == -math.huge then return 1.0, 0.0 end
+    local power = clamp(magnitude, 0.0, math.max(0.0, maximum))
+    return clamp(1.0 - power * math.max(0.0, reduction), 0.0, 1.0), power
+end
+
+local function visualAutoConfirmReason(distance,visualContact,invisibilityActive,visibility)
+    if not playerStealthProfileReady or visualContact~=true or invisibilityActive then return nil end
+    local rangeFactor=observerVisualRangeFactor()
+    if rangeFactor<=0 then return nil end
+    local close=math.max(0,number(cfg.proximityAutoConfirmDistance,160.0))*rangeFactor
+    if close>0 and distance<=close then return 'point-blank' end
+    local exposed=math.max(0,number(cfg.exposedAutoConfirmDistance,0))*rangeFactor
+    local vision=cliffRacerVision()
+    if vision then
+        exposed=math.max(exposed,number(vision.exposedAutoConfirmDistance,0)*rangeFactor)
+        if number(visibility,0)<number(vision.exposedMinimumVisibility,0) then exposed=0 end
+    end
+    if isTerritorialPredator() then
+        exposed=math.max(exposed,balance.creatures.predatorTactics.exposedAutoConfirmDistance*rangeFactor)
+    end
+    if exposed>0 and distance<=exposed then
+        if playerStealthProfile.sneaking~=true then return 'exposed' end
+        -- Explicit current mastery only: incomplete/initial profiles retain the
+        -- ordinary acquisition path, never infer a missing perk from no data.
+        if cfg.untrainedVisualAutoConfirmEnabled~=false and playerStealthProfile.sneakMastery==false then
+            return 'untrained-sneak'
+        end
+    end
+end
+
+local function confirmVisualScore(score,reason,distance)
+    if not reason then return score end
+    local confirmed=number(cfg.warningThreshold,number(cfg.detectedThreshold,75.0))+1.0
+    if score<confirmed and cfg.debugLogging==true and requiemDebugEnabled() then
+        print(string.format('[Requiem:ThreatObserver] %s [%s] VISUAL CONFIRM | reason=%s | dist=%.0f | sneak=%s',
+            actorName(),tostring(self.recordId or ''),reason,distance,tostring(playerStealthProfile.sneaking==true)))
+    end
+    return math.max(score,confirmed)
+end
+
 local function playerFovFactor(player)
-    local arcDegrees = number(cfg.visualArcDegrees, 150.0)
+    local vision=cliffRacerVision()
+    local arcDegrees = number(vision and vision.visualArcDegrees,number(cfg.visualArcDegrees, 150.0))
     local edgeMultiplier = number(cfg.visualEdgeMultiplier, 0.60)
     local centerMultiplier = number(cfg.visualCenterMultiplier, 1.70)
 
     local ok, relative = pcall(function()
+        if vision then
+            -- A flyer can look down without pitching its whole body at the
+            -- observer. Use its horizontal heading for the species' wide eye
+            -- cone, including a target directly below or above the body.
+            local delta=player.position-self.position
+            local yaw=self.rotation:getYaw()
+            return {x=delta.x*math.cos(yaw)-delta.y*math.sin(yaw),
+                y=delta.x*math.sin(yaw)+delta.y*math.cos(yaw)}
+        end
         return self.rotation:inverse() * (player.position - self.position)
     end)
     if not ok or not relative then
@@ -342,7 +469,7 @@ local function playerFovFactor(player)
     local horizontal = math.sqrt(horizontalSq)
     local forwardCos = relative.y / horizontal
     if arcDegrees < 360.0 then
-        if relative.y <= 0.0 then return false, 0.0 end
+        if not vision and relative.y <= 0.0 then return false, 0.0 end
         local half = math.rad(clamp(arcDegrees, 1.0, 360.0) * 0.5)
         local cosHalf = math.cos(half)
         if forwardCos < cosHalf then return false, 0.0 end
@@ -1023,7 +1150,7 @@ local function updatePostWarningSheatheControl(dt)
 end
 
 local function acquireWarningManualControl()
-    if warningManualControlActive or not debugForceHostile then return end
+    if warningManualControlActive or (not debugForceHostile and not isTerritorialPredator()) then return end
     releasePostWarningSheatheControl()
     releaseSearchManualControl()
     removeSearchTravel()
@@ -1061,7 +1188,8 @@ local function updateWarningFacing(player, dt)
     self.controls.jump = false
 
     local ok, relative = pcall(function()
-        return self.rotation:inverse() * (player.position - self.position)
+        local point=isTerritorialPredator() and lastKnownPosition or player.position
+        return self.rotation:inverse() * (point - self.position)
     end)
     if not ok or not relative then
         self.controls.yawChange = 0.0
@@ -1097,6 +1225,10 @@ end
 
 startRequiemCombat = function(player, reason)
     if not player or not objectValid(player) then return false end
+    if questDuels.managesPair(self,player) then return false end
+    if isControlSuppressed() then return false end
+    local poisonFixture = I.RequiemWeaponPoisonTestActor
+    if poisonFixture and poisonFixture.isPassive() then return false end
     if requiemCombatStarted then
         if combatTargetsPlayer(player) then return true end
         -- A previous scripted package can disappear without our flag being
@@ -1196,6 +1328,36 @@ local function resetWarningState()
     releaseWarningManualControl()
 end
 
+local function setControlSuppressed(value)
+    value = value == true
+    if illusionResponseSuppressed == value then return end
+    illusionResponseSuppressed = value
+    if value then
+        if predator then predator.release() end
+        if smallAnimal then smallAnimal.release('illusion-control') end
+        if nativeContact then nativeContact.inactive() end
+        if provokedByPlayer then calmProvocationPersistent = true end
+        -- Release only controls owned by this observer. resetSearchState also
+        -- removes legacy debug Travel/Pursue packages and is not a Calm API.
+        resetSuspiciousInvestigation()
+        releaseSearchManualControl()
+        searchingActive = false
+        searchPhase = 'none'
+        searchElapsed = 0.0
+        searchPhaseElapsed = 0.0
+        resetWarningState()
+        releasePostWarningSheatheControl()
+        releaseDebugFixtureLock('calmed')
+        requiemCombatStarted = false
+        hearingCombat.active = false
+        hearingCombat.silentElapsed = 0.0
+        currentState = math.min(currentState, STATE.WARNING)
+    else
+        -- Resume ordinary evidence/hostility policy on the next frame.
+        pollElapsed = math.max(pollElapsed, number(cfg.pollSeconds, 0.20))
+    end
+end
+
 local function warningGraceSeconds()
     local base = number(cfg.warningGraceSeconds, 6.0)
     local fight = number(debugOriginalFight, fightValue())
@@ -1208,7 +1370,7 @@ local function enterWarningPose(player)
     if warningPoseActive then return end
     warningPoseActive = true
 
-    if debugForceHostile then
+    if debugForceHostile or isTerritorialPredator() then
         acquireWarningManualControl()
         pcall(Actor.setStance, self, Actor.STANCE.Weapon)
     end
@@ -1253,7 +1415,8 @@ local function updateWarning(player, distance, los, dt)
         return 'warning-lost-sight', radialSpeed, false
     end
 
-    local attackDistance = number(cfg.warningAttackDistance, 450.0)
+    local attackDistance = isTerritorialPredator()
+        and balance.creatures.predatorTactics.warningAttackDistance or number(cfg.warningAttackDistance, 450.0)
     if distance <= attackDistance then
         startRequiemCombat(player, 'too-close')
         return 'warning-too-close', radialSpeed, false
@@ -1405,7 +1568,13 @@ local function sendPulse(player, details, force)
         sneakEffectiveSkill = details.sneakEffectiveSkill or 0.0,
         sneakDetectionMultiplier = details.sneakDetectionMultiplier or 1.0,
         visualRate = details.visualRate or 0.0,
+        blindnessPower = details.blindnessPower or 0.0,
+        visualRangeMultiplier = details.visualRangeMultiplier or 1.0,
         noiseRate = details.noiseRate or 0.0,
+        -- A sound cue never grants vision. Coordinates are sampled only by the
+        -- existing audible-evidence channel, not by movement/AI consumers.
+        heardX = details.heardX, heardY = details.heardY, heardZ = details.heardZ,
+        propertyAttention = details.propertyAttention, -- HUD-only resident reaction/search metadata.
         topFactor = details.topFactor or 'none',
         ttl = number(cfg.pulseTtlSeconds, 0.90),
     })
@@ -1415,7 +1584,7 @@ local function logState(details)
     if cfg.debugLogging ~= true or lastLoggedState == currentState then return end
     lastLoggedState = currentState
     if requiemDebugEnabled() then print(string.format(
-        '[Requiem:ThreatObserver] %s [%s] -> %s | score=%.1f dist=%.0f LoS=%s front=%s visualContact=%s invis=%s(%.1f/%s safe=%s) hearingCombat=%s fov=%.2f vis=%.2f move=%.2f speed=%.0f noiseMode=%s x%.2f spell=%.2f(%s/%s) weapon=%.2f(%s/%s) occ=%.2f armor=%.1f x%.2f muffle=%.2f sneak=%s skill=%.0f eff=%.0f detectx=%.2f visual=%.1f/s prox=%.1f/s noise=%.1f/s mem=%.1f/%.1fs floor=%.1f Fight=%.1f origFight=%.1f response=%s warn=%.1f/%.1fs search=%s %.1fs lkp=%s:%.0f engineCombat=%s debugHostile=%s',
+        '[Requiem:ThreatObserver] %s [%s] -> %s | score=%.1f dist=%.0f LoS=%s front=%s visualContact=%s invis=%s(%.1f/%s safe=%s) hearingCombat=%s fov=%.2f vis=%.2f move=%.2f speed=%.0f noiseMode=%s x%.2f spell=%.2f(%s/%s) weapon=%.2f(%s/%s) occ=%.2f armor=%.1f x%.2f muffle=%.2f sneak=%s skill=%.0f eff=%.0f detectx=%.2f visual=%.1f/s prox=%.1f/s noise=%.1f/s mem=%.1f/%.1fs floor=%.1f Fight=%.1f origFight=%.1f response=%s warn=%.1f/%.1fs search=%s %.1fs lkp=%s:%.0f engineCombat=%s debugHostile=%s blind=%.1f visualRangex=%.2f',
         actorName(), tostring(self.recordId or ''), STATE_NAME[currentState], detectionScore,
         number(details.distance, -1.0), tostring(details.lineOfSight == true), tostring(details.inFront == true),
         tostring(details.visualContact == true), tostring(details.invisibilityActive == true), number(details.invisibilityMagnitude, 0.0), tostring(details.invisibilitySource or 'none'), tostring(details.invisibilityCombatCompatible == true),
@@ -1432,7 +1601,8 @@ local function logState(details)
         number(details.originalFight, details.fight or 0.0), tostring(details.responseProfile or details.behavior or 'default'),
         number(details.warningElapsed, 0.0), number(details.warningGrace, 0.0),
         tostring(details.searchPhase or 'none'), number(details.searchElapsed, 0.0), tostring(details.lastKnownSource or 'none'), number(details.lastKnownDistance, -1.0),
-        tostring(details.engineCombat == true), tostring(debugForceHostile == true)
+        tostring(details.engineCombat == true), tostring(debugForceHostile == true),
+        number(details.blindnessPower, 0.0), number(details.visualRangeMultiplier, 1.0)
     )) end
 end
 
@@ -1514,8 +1684,56 @@ end
 -- observer update naturally touches many static helpers/modules after the
 -- hearing + lighting + Sneak Attack Authority passes, so keep those immutable
 -- dependencies behind one table. Mutable observer state remains as locals.
+-- Shared read-only visual calculation. The ordinary observer and action-time
+-- witnesses use the same geometry/rates; this does not advance confidence or AI.
+local function visualPerception(deps, player, distance, visibility, move, sneakVisualMultiplier, invisibilityActive, openAction)
+    local front, los, visualRate, proximityVisualRate, fovFactor = false, false, 0.0, 0.0, 0.0
+    local rangeFactor, blindnessPower = deps.observerVisualRangeFactor()
+    local vision=deps.cliffRacerVision()
+    local maxVisualDistance = math.max(1.0,deps.number(vision and vision.maxVisualDistance,
+        deps.number(deps.cfg.maxVisualDistance,2500.0)))*rangeFactor
+    -- Do not clamp the reduced range back to one unit: complete blindness has
+    -- no visual contact, including open actions and the point-blank floor.
+    if maxVisualDistance > 0.0 and distance <= maxVisualDistance then
+        front, fovFactor = deps.playerFovFactor(player)
+        los = deps.hasLineOfSight(player)
+        -- Open actions are witnessed around the actor, like an ordinary assault.
+        -- Only the action-time API requests this override; the observer's cone,
+        -- confidence and combat/sneak-attack evidence keep their existing rules.
+        if openAction == true and not front then
+            front = true
+            fovFactor = deps.number(deps.cfg.visualEdgeMultiplier, 0.60)
+        end
+        if front and los and not invisibilityActive and (openAction ~= true or visibility > 0.0) then
+            local distanceFactor = deps.clamp(1.0 - distance / maxVisualDistance, 0.0, 1.0)
+            local stationaryVisual = deps.number(deps.cfg.stationaryVisualMultiplier, 0.78)
+            local movementVisual = stationaryVisual + (1.0 - stationaryVisual) * move
+            visualRate = deps.number(deps.cfg.visualGainPerSecond, 42.0)
+                * distanceFactor * visibility * movementVisual * fovFactor * sneakVisualMultiplier
+                * deps.number(vision and vision.visualGainMultiplier,1)
+
+            -- Ordinary Sneak cannot erase close vision. This retains the existing
+            -- floor, including facing, LoS, darkness and true Invisibility gates.
+            if deps.cfg.proximityVisualFloorEnabled ~= false then
+                local floorDistance = math.max(1.0, deps.number(deps.cfg.proximityVisualFloorDistance, 300.0))*rangeFactor
+                if floorDistance > 0.0 and distance <= floorDistance then
+                    local t = deps.clamp(1.0 - distance / floorDistance, 0.0, 1.0)
+                    local exponent = math.max(0.1, deps.number(deps.cfg.proximityVisualFloorExponent, 1.5))
+                    local floorVisibility = math.max(visibility, deps.number(deps.cfg.proximityVisualFloorVisibilityMinimum, 0.35))
+                    proximityVisualRate = deps.number(deps.cfg.proximityVisualFloorRatePointBlank, 140.0)
+                        * (t ^ exponent) * floorVisibility * fovFactor
+                    visualRate = math.max(visualRate, proximityVisualRate)
+                end
+            end
+        end
+    end
+    return front, los, visualRate, proximityVisualRate, fovFactor,
+        front and los and visualRate > 0.0, maxVisualDistance, rangeFactor, blindnessPower
+end
+
 local UPDATE = {
     Actor = Actor,
+    questDuels = questDuels,
     NPC = NPC,
     AI = AI,
     STATE = STATE,
@@ -1532,10 +1750,15 @@ local UPDATE = {
     findPlayer = findPlayer,
     sameSpace = sameSpace,
     distanceTo = distanceTo,
+    observerVisualRangeFactor = observerVisualRangeFactor,
+    cliffRacerVision = cliffRacerVision,
+    visualAutoConfirmReason = visualAutoConfirmReason,
+    confirmVisualScore = confirmVisualScore,
     playerFovFactor = playerFovFactor,
     hasLineOfSight = hasLineOfSight,
     playerLightingVisibilityFactor = playerLightingVisibilityFactor,
     movementNoiseProfile = movementNoiseProfile,
+    visualPerception = visualPerception,
     playerNoiseProfile = playerNoiseProfile,
     soundOcclusionFactor = soundOcclusionFactor,
     fightValue = fightValue,
@@ -1563,18 +1786,35 @@ local UPDATE = {
     startRequiemCombat = startRequiemCombat,
     applyPendingGroupAlert = applyPendingGroupAlert,
     maybeBroadcastGroupAlert = maybeBroadcastGroupAlert,
+    isControlSuppressed = isControlSuppressed,
+    isTerritorialPredator = isTerritorialPredator,
 }
 
 local function updateObserver(dt)
     local player = UPDATE.findPlayer()
+    local managedPair = UPDATE.questDuels.managesPair(self,player)
+    if managedPair then
+        -- Sanctioned punches are not an ordinary assault. Also discard a
+        -- provocation that existed before enrollment rather than retry Combat
+        -- every poll against the duel owner's saved ceasefire.
+        provokedByPlayer = false
+        calmProvocationPersistent = false
+        pendingGroupAlert = nil
+        UPDATE.hearingCombat.active = false
+        UPDATE.hearingCombat.silentElapsed = 0.0
+    end
+    local calmed = UPDATE.isControlSuppressed()
 
     -- Dead actors can keep an engine Combat package/target for part of the
     -- death process. They must never keep Requiem Threat active. Clear this
     -- observer explicitly once health reaches zero, then ignore it.
     if UPDATE.Actor.isDead(self) then
+        if predator then predator.observe(nil) end
+        if smallAnimal then smallAnimal.release('dead') end
         if not deadClearSent then
             detectionScore = 0.0
             awarenessScore = 0.0
+            awarenessVisualContactLastPoll = false
             UPDATE.clearSoundMemory()
             currentState = UPDATE.STATE.UNAWARE
             requiemCombatStarted = false
@@ -1603,12 +1843,16 @@ local function updateObserver(dt)
 
     deadClearSent = false
     if not player or not UPDATE.sameSpace(player) then
+        if predator then predator.observe(nil) end
+        if smallAnimal then smallAnimal.observe(nil,dt) end
+        if UPDATE.isTerritorialPredator() then UPDATE.resetWarningState() end
         if UPDATE.hearingCombat.active and UPDATE.AI and UPDATE.AI.removePackages then pcall(UPDATE.AI.removePackages, 'Combat') end
         UPDATE.hearingCombat.active = false
         UPDATE.hearingCombat.silentElapsed = 0.0
         requiemCombatStarted = false
-        UPDATE.resetSearchState(true)
+        if not calmed then UPDATE.resetSearchState(true) end
         UPDATE.clearSoundMemory()
+        awarenessVisualContactLastPoll = false
         visualContactLastPoll = false
         lastVisualConfidence = 0.0
         detectionScore = math.max(0.0, detectionScore - UPDATE.number(UPDATE.cfg.decayPerSecond, 10.0) * dt)
@@ -1623,7 +1867,7 @@ local function updateObserver(dt)
     local invisibilitySource = tostring(playerStealthProfile.invisibilitySource or 'none')
     local invisibilityCombatCompatible = playerStealthProfile.invisibilityCombatCompatible == true
 
-    local engineCombat = UPDATE.combatTargetsPlayer(player)
+    local engineCombat = not calmed and UPDATE.combatTargetsPlayer(player)
     -- v0.96z9: never let a failed/expired hearing package poison later visible
     -- detection. When invisibility ends, clear hearing authority immediately;
     -- if no real Combat package exists, also release the optimistic package flag.
@@ -1635,11 +1879,13 @@ local function updateObserver(dt)
         requiemCombatStarted = false
     end
     local fight = UPDATE.fightValue()
-    local hostileCandidate = engineCombat
-        or debugForceHostile
-        or fight >= UPDATE.number(UPDATE.cfg.minimumHostileFight, 80.0)
+    local hostileCandidate = engineCombat or (not managedPair and (
+        debugForceHostile
+        or UPDATE.isTerritorialPredator()
+        or (smallAnimal and smallAnimalProfile().attacksEnabled==true)
+        or fight >= UPDATE.number(UPDATE.cfg.minimumHostileFight, 80.0)))
 
-    UPDATE.applyPendingGroupAlert(hostileCandidate)
+    if not managedPair and not calmed and not smallAnimal then UPDATE.applyPendingGroupAlert(hostileCandidate) end
 
     local distance = UPDATE.distanceTo(player)
     local los = false
@@ -1674,47 +1920,20 @@ local function updateObserver(dt)
     local searchTop = nil
     local lastKnownDistance = math.huge
 
-    -- v0.96v Awareness is evaluated for every nearby UPDATE.NPC/creature using the
-    -- same visual formula as hostile detection. This lets the Sneak Eye answer
-    -- "does somebody see me?" without making neutral witnesses hostile.
-    local maxVisualDistance = math.max(1.0, UPDATE.number(UPDATE.cfg.maxVisualDistance, 2500.0))
-    if distance <= maxVisualDistance then
-        front, fovFactor = UPDATE.playerFovFactor(player)
-        los = UPDATE.hasLineOfSight(player)
-        if front and los and not invisibilityActive then
-            local distanceFactor = UPDATE.clamp(1.0 - distance / maxVisualDistance, 0.0, 1.0)
-            local stationaryVisual = UPDATE.number(UPDATE.cfg.stationaryVisualMultiplier, 0.78)
-            local movementVisual = stationaryVisual + (1.0 - stationaryVisual) * move
-            visualRate = UPDATE.number(UPDATE.cfg.visualGainPerSecond, 42.0)
-                * distanceFactor * visibility * movementVisual * fovFactor * sneakVisualMultiplier
+    -- The same perception formula serves neutral awareness and hostile detection.
+    local maxVisualDistance, visualRangeMultiplier, blindnessPower
+    front, los, visualRate, proximityVisualRate, fovFactor, visualContact, maxVisualDistance, visualRangeMultiplier, blindnessPower =
+        UPDATE.visualPerception(UPDATE, player, distance, visibility, move, sneakVisualMultiplier, invisibilityActive)
 
-            -- v0.96z13: at close range ordinary Sneak cannot erase vision just
-            -- by standing still. This floor intentionally ignores Sneak skill,
-            -- but still respects facing, LoS and darkness. True Requiem
-            -- Invisibility never enters this branch.
-            if UPDATE.cfg.proximityVisualFloorEnabled ~= false then
-                local floorDistance = math.max(1.0, UPDATE.number(UPDATE.cfg.proximityVisualFloorDistance, 300.0))
-                if distance <= floorDistance then
-                    local t = UPDATE.clamp(1.0 - distance / floorDistance, 0.0, 1.0)
-                    local exponent = math.max(0.1, UPDATE.number(UPDATE.cfg.proximityVisualFloorExponent, 1.5))
-                    local floorVisibility = math.max(visibility, UPDATE.number(UPDATE.cfg.proximityVisualFloorVisibilityMinimum, 0.35))
-                    proximityVisualRate = UPDATE.number(UPDATE.cfg.proximityVisualFloorRatePointBlank, 140.0)
-                        * (t ^ exponent) * floorVisibility * fovFactor
-                    visualRate = math.max(visualRate, proximityVisualRate)
-                end
-            end
-        end
-    end
-    visualContact = front and los and visualRate > 0.0
-
-    -- Hearing must remain live even during Combat so an invisible target is
-    -- tracked only while it keeps producing audible cues.
+    -- Hearing stays live for hostile tracking and emits perception-only cues for
+    -- neutral NPCs. Only the scoped property-watch consumer reacts to civilian cues.
     local maxNoiseDistance = math.max(1.0, UPDATE.number(UPDATE.cfg.maxNoiseDistance, 1800.0))
-    if hostileCandidate and distance <= maxNoiseDistance and (noiseModeMultiplier > 0.0 or spellNoiseMultiplier > 0.0 or weaponNoiseMultiplier > 0.0) then
+    if (hostileCandidate or smallAnimal or (playerStealthProfileReady and UPDATE.NPC.objectIsInstance(self))) and distance <= maxNoiseDistance
+        and (noiseModeMultiplier > 0.0 or spellNoiseMultiplier > 0.0 or weaponNoiseMultiplier > 0.0) then
         local proximity = UPDATE.clamp(1.0 - distance / maxNoiseDistance, 0.0, 1.0)
         noiseOcclusion, noiseBlocked = UPDATE.soundOcclusionFactor(player)
         local hearingBase = UPDATE.number(UPDATE.cfg.hearingGainPerSecond, UPDATE.number(UPDATE.cfg.movementNoiseGainPerSecond, 24.0))
-        local movementNoiseRate = hearingBase * proximity * noiseModeMultiplier * noiseBaseMultiplier * noiseOcclusion
+        local movementNoiseRate = stealthNoise.movementRate(hearingBase,proximity,noiseModeMultiplier,noiseBaseMultiplier,noiseOcclusion)
         -- Spell pronunciation is deliberately independent of movement Muffle,
         -- Sneak stance, worn armor and movement mode. It shares only distance
         -- attenuation and world occlusion with footsteps.
@@ -1740,7 +1959,58 @@ local function updateObserver(dt)
         and UPDATE.hearingCombat.active == true
         and requiemCombatStarted == true
 
-    if engineCombat or hearingCombatAuthority then
+    if calmed then
+        -- Perception remains live; Mental control suspends responses, not awareness.
+        local gain = visualRate + noiseRate
+        if gain > 0.0 then
+            detectionScore = UPDATE.clamp(detectionScore + gain * dt, 0.0, 100.0)
+            detectionScore = UPDATE.confirmVisualScore(detectionScore,
+                UPDATE.visualAutoConfirmReason(distance, visualContact, invisibilityActive, visibility), distance)
+        else
+            detectionScore = UPDATE.clamp(detectionScore - UPDATE.number(UPDATE.cfg.decayPerSecond, 10.0) * dt, 0.0, 100.0)
+        end
+        currentState = UPDATE.stateFromEvidence(detectionScore, visualContact)
+        visualContactLastPoll = visualContact
+        lastVisualConfidence = visualContact and detectionScore or 0.0
+        awarenessScore = detectionScore
+        topFactor = 'illusion/control'
+    elseif smallAnimal then
+        -- Reuse the ordinary sight/hearing evidence. Species response changes
+        -- neither stealth nor native physical contact/disease resolution.
+        local gain=visualRate+noiseRate
+        detectionScore=UPDATE.clamp(detectionScore+(gain>0 and gain
+            or -UPDATE.number(UPDATE.cfg.decayPerSecond,10))*dt,0,100)
+        detectionScore=UPDATE.confirmVisualScore(detectionScore,
+            UPDATE.visualAutoConfirmReason(distance,visualContact,invisibilityActive,visibility),distance)
+        local point,facing
+        if visualContact or noiseRate>0 then
+            local perceived=player.position
+            point=util.vector3(perceived.x,perceived.y,perceived.z)
+        end
+        if visualContact then
+            local forward=player.rotation*util.vector3(0,1,0)
+            facing=atan2(-forward.x,forward.y)
+        end
+        local response=smallAnimal.observe({target=player,point=point,facing=facing,
+            visualContact=playerStealthProfileReady and visualContact,
+            confirmed=playerStealthProfileReady and detectionScore>=UPDATE.number(UPDATE.cfg.warningThreshold,75),
+            heard=playerStealthProfileReady and noiseRate>0
+                and detectionScore>=UPDATE.number(UPDATE.cfg.suspiciousThreshold,15),
+            engineCombat=engineCombat,calmed=false},dt)
+        engineCombat=UPDATE.combatTargetsPlayer(player)
+        requiemCombatStarted=engineCombat
+        hostileCandidate=smallAnimalProfile().attacksEnabled==true
+        currentState=response.target==player and response.mode=='combat' and UPDATE.STATE.COMBAT
+            or response.target==player and (response.mode=='flee' or response.mode=='aware'
+                or response.mode=='yield' or response.mode=='settle') and UPDATE.STATE.WARNING
+            or UPDATE.stateFromEvidence(detectionScore,visualContact)
+        awarenessScore=detectionScore
+        visualContactLastPoll=visualContact
+        lastVisualConfidence=visualContact and detectionScore or 0
+        topFactor='small-animal/'..response.mode..'/'..tostring(response.reason or '')
+        UPDATE.hearingCombat.active=false
+        UPDATE.hearingCombat.silentElapsed=0
+    elseif engineCombat or hearingCombatAuthority then
         if engineCombat then requiemCombatStarted = true end
         detectionScore = 100.0
         currentState = UPDATE.STATE.COMBAT
@@ -1841,7 +2111,9 @@ local function updateObserver(dt)
             local latchRadialSpeed = 0.0
 
             if UPDATE.resolveResponseProfile() == UPDATE.RESPONSE_PROFILE.TERRITORIAL then
-                if distance <= UPDATE.number(UPDATE.cfg.warningRearmDistance, 1250.0) then
+                local rearm=UPDATE.isTerritorialPredator() and balance.creatures.predatorTactics.warningRearmDistance
+                    or UPDATE.number(UPDATE.cfg.warningRearmDistance, 1250.0)
+                if distance <= rearm then
                     releaseLatch = true
                     latchReason = 'territorial-radius'
                 end
@@ -1935,21 +2207,9 @@ local function updateObserver(dt)
         -- a hostile observer's nose. A clean front-facing LoS inside this range
         -- is an immediate visual confirmation. Requiem Invisibility never has
         -- visualContact and therefore remains exempt.
-        local pointBlankConfirmDistance = math.max(0.0, UPDATE.number(UPDATE.cfg.proximityAutoConfirmDistance, 160.0))
-        if not retreatReleased and visualContact and not invisibilityActive
-            and pointBlankConfirmDistance > 0.0 and distance <= pointBlankConfirmDistance
-        then
-            local confirmScore = UPDATE.number(UPDATE.cfg.warningThreshold, UPDATE.number(UPDATE.cfg.detectedThreshold, 75.0)) + 1.0
-            if detectionScore < confirmScore then
-                detectionScore = confirmScore
-                if UPDATE.cfg.debugLogging == true then
-                    if requiemDebugEnabled() then print(string.format(
-                        '[Requiem:ThreatObserver] %s [%s] POINT-BLANK VISUAL CONFIRM | dist=%.0f <= %.0f | sneak=%s move=%.2f',
-                        UPDATE.actorName(), tostring(self.recordId or ''), distance, pointBlankConfirmDistance,
-                        tostring(playerStealthProfile.sneaking == true), move
-                    )) end
-                end
-            end
+        if not retreatReleased then
+            detectionScore=UPDATE.confirmVisualScore(detectionScore,
+                UPDATE.visualAutoConfirmReason(distance,visualContact,invisibilityActive,visibility),distance)
         end
 
         local searchReacquiredVisual = false
@@ -2142,6 +2402,10 @@ local function updateObserver(dt)
         -- Creatures that are not hostile are ignored as civilian witnesses.
         if UPDATE.NPC.objectIsInstance(self) and visualRate > 0.0 then
             awarenessScore = UPDATE.clamp(awarenessScore + visualRate * dt, 0.0, 100.0)
+            -- The same visible-target confirmation applies to civilian witnesses;
+            -- it changes awareness only and never makes them hostile.
+            awarenessScore=UPDATE.confirmVisualScore(awarenessScore,
+                UPDATE.visualAutoConfirmReason(distance,visualContact,invisibilityActive,visibility),distance)
             topFactor = 'neutral/visual-awareness'
         else
             awarenessScore = UPDATE.clamp(awarenessScore - UPDATE.number(UPDATE.cfg.decayPerSecond, 10.0) * dt, 0.0, 100.0)
@@ -2154,11 +2418,39 @@ local function updateObserver(dt)
     if hostileCandidate or provokedByPlayer then
         awarenessScore = detectionScore
     end
+    awarenessVisualContactLastPoll = visualContact
+    if nativeContact and nativeContact.observe then
+        if playerStealthProfileReady and visualContact and currentState==UPDATE.STATE.COMBAT and not calmed then
+            local point=player.position
+            nativeContact.observe({target=player,point=util.vector3(point.x,point.y,point.z)})
+        elseif playerStealthProfileReady and not front and los and visibility>0
+            and not invisibilityActive and visualRangeMultiplier>0
+            and distance<=UPDATE.cfg.maxVisualDistance*visualRangeMultiplier
+            and currentState==UPDATE.STATE.COMBAT and not calmed and nativeContact.keepTurnLeg() then
+            -- Finish only the frozen short arc when our own turn loses FOV.
+        else nativeContact.observe(nil) end
+    end
+    if predator then
+        if playerStealthProfileReady and visualContact and currentState==UPDATE.STATE.COMBAT and not calmed then
+            local point=player.position
+            local facing=player.rotation*util.vector3(0,1,0)
+            predator.observe({target=player,point=util.vector3(point.x,point.y,point.z),
+                facing=atan2(-facing.x,facing.y)})
+        elseif playerStealthProfileReady and not front and los and visibility>0
+            and not invisibilityActive and visualRangeMultiplier>0
+            and distance<=UPDATE.cfg.maxVisualDistance*visualRangeMultiplier
+            and currentState==UPDATE.STATE.COMBAT and not calmed and predator.keepTurnLeg() then
+            -- FOV-only loss during our own turn retains only the frozen leg.
+            -- Perception/Threat still report no visual confirmation.
+        else predator.observe(nil) end
+    end
     local awarenessDetected = visualContact
         and awarenessScore >= UPDATE.number(UPDATE.cfg.warningThreshold, UPDATE.number(UPDATE.cfg.detectedThreshold, 75.0))
 
-    UPDATE.syncThreatStance(engineCombat)
-    if hostileCandidate and not engineCombat then UPDATE.maybeBroadcastGroupAlert() end
+    if not calmed then
+        UPDATE.syncThreatStance(engineCombat)
+        if hostileCandidate and not engineCombat and not smallAnimal then UPDATE.maybeBroadcastGroupAlert() end
+    end
 
     local details = {
         dt = dt,
@@ -2180,6 +2472,8 @@ local function updateObserver(dt)
         lineOfSight = los,
         inFront = front,
         visualContact = visualContact,
+        blindnessPower = blindnessPower,
+        visualRangeMultiplier = visualRangeMultiplier,
         invisibilityActive = invisibilityActive,
         invisibilityMagnitude = invisibilityMagnitude,
         invisibilitySource = invisibilitySource,
@@ -2227,18 +2521,36 @@ local function updateObserver(dt)
     }
 
     local changed = currentState ~= lastSentState
+    if noiseRate>0 then
+        local heard=player.position
+        details.heardX,details.heardY,details.heardZ=heard.x,heard.y,heard.z
+    end
+    -- Read only the watch adapter's current reaction. This field changes eye
+    -- presentation, never detection, hostility, perception or AI controls.
+    local watch = I.RequiemPropertyWatch
+    if watch and type(watch.getAttentionSnapshot)=='function' then
+        local ok,attention=pcall(watch.getAttentionSnapshot)
+        if ok and type(attention)=='table' and attention.version==1 and attention.player==player
+            and (attention.mode=='heard' or attention.mode=='searching') then
+            details.propertyAttention=attention.mode
+        end
+    end
     UPDATE.sendPulse(player, details, changed)
     if changed then lastSentState = currentState end
     UPDATE.logState(details)
 end
 
 local function onConjurationBindOwner(data)
+    if predator then predator.release() end
+    if smallAnimal then smallAnimal.release('summon-owner') end
     data = type(data) == 'table' and data or {}
     local owner = data.owner
     if owner and owner.isValid and owner:isValid() then
+        if greeting then greeting.release(); greeting.clearDialogue() end
         requiemSummonOwnerId = owner.id
         detectionScore = 0.0
         awarenessScore = 0.0
+        awarenessVisualContactLastPoll = false
         currentState = STATE.UNAWARE
         requiemCombatStarted = false
         hearingCombat.active = false
@@ -2259,32 +2571,91 @@ local function onConjurationBindOwner(data)
     end
 end
 
+local theftCrimeRuntime
 local function onUpdate(dt)
+    if theftCrimeRuntime then theftCrimeRuntime.update() end
+    if dt<=0 or (core.isWorldPaused and core.isWorldPaused()) then return end
+    local sleeper=I.RequiemIllusionControl
+    if sleeper and sleeper.isUsingBed and sleeper.isUsingBed() then
+        if greeting then greeting.silence() end
+        setControlSuppressed(true)
+        pollElapsed=pollElapsed+dt
+        if pollElapsed>=cfg.pollSeconds then
+            pollElapsed=0
+            if not playerStealthProfileReady then requestPlayerStealthProfile()
+            elseif cfg.enabled and sleeper.hearsSleepingFootsteps() then
+                local player=findPlayer()
+                if player and sameSpace(player) then
+                    local distance=distanceTo(player)
+                    if distance<=balance.nightRest.wakeHearingDistance then
+                        local proximity=clamp(1-distance/cfg.maxNoiseDistance,0,1)
+                        local rate=stealthNoise.movementRate(cfg.hearingGainPerSecond,proximity,
+                            movementNoiseProfile(player).modeMultiplier,playerNoiseProfile(player).baseMultiplier,
+                            soundOcclusionFactor(player))
+                        if rate>=math.max(cfg.noiseMinimumEffectiveRate,balance.nightRest.wakeNoiseRate) then
+                            sleeper.onSleepingFootsteps()
+                        end
+                    end
+                end
+            end
+        end
+        return
+    end
     -- Dedicated Requiem summons are followers, never observers/hostiles toward
     -- the player who owns them. Their separate summon AI guard still allows
     -- normal combat against enemies.
-    if requiemSummonOwnerId ~= nil then return end
-    if cfg.enabled == false then return end
-    if not Actor.isInActorsProcessingRange(self) then return end
-
-    updatePostWarningSheatheControl(dt)
-    if warningManualControlActive and warningPoseActive then
-        updateWarningFacing(findPlayer(), dt)
+    if requiemSummonOwnerId ~= nil or cfg.enabled == false
+        or not Actor.isInActorsProcessingRange(self) then
+        if greeting then greeting.release(); greeting.clearDialogue() end
+        if predator then
+            predator.release()
+            resetWarningState();resetSearchState(true);resetSuspiciousInvestigation()
+        end
+        if smallAnimal then smallAnimal.release('observer-inactive') end
+        if nativeContact then nativeContact.inactive() end
+        return
     end
-    if searchManualControlActive and searchPhase == 'inspect' then
-        updateSearchLook(dt)
+    -- Every simulation frame, before the slower perception poll. Native Hello
+    -- polls at 0.25s; waiting for a stance/profile pulse lets rear greetings start.
+    if greeting then
+        if debugForceHostile then greeting.release() else greeting.update(findPlayer()) end
     end
-    if suspiciousInvestigateActive then
-        updateSuspiciousTurn(dt)
+    local calmed = isControlSuppressed()
+    setControlSuppressed(calmed)
+    if not calmed then
+        updatePostWarningSheatheControl(dt)
+        if warningManualControlActive and warningPoseActive then
+            updateWarningFacing(findPlayer(), dt)
+        end
+        if searchManualControlActive and searchPhase == 'inspect' then
+            updateSearchLook(dt)
+        end
+        if suspiciousInvestigateActive then
+            updateSuspiciousTurn(dt)
+        end
     end
 
     pollElapsed = pollElapsed + number(dt, 0.0)
     local interval = math.max(0.05, number(cfg.pollSeconds, 0.20))
-    if pollElapsed < interval then return end
-
-    local elapsed = pollElapsed
-    pollElapsed = 0.0
-    updateObserver(elapsed)
+    if smallAnimal and cliffRacerVision() and smallAnimal.state().mode=='combat' then
+        interval=math.max(0.05,number(balance.creatures.cliffRacers.combatPollSeconds,interval))
+    end
+    if pollElapsed >= interval then
+        local elapsed = pollElapsed
+        pollElapsed = 0.0
+        -- Profiles are broadcast on changes. An actor returning to the active
+        -- area must also request the unchanged current profile before auto-confirm.
+        if not playerStealthProfileReady then requestPlayerStealthProfile() end
+        updateObserver(elapsed)
+    end
+    if nativeContact and nativeContact.update then nativeContact.update(dt) end
+    if predator then predator.update(dt) end
+    if smallAnimal and not calmed then smallAnimal.update(dt) end
+    if greeting then
+        greeting.faceDialogue(dt, calmed or debugForceHostile or searchManualControlActive
+            or suspiciousManualControlActive or warningManualControlActive or postWarningSheatheControlActive
+            or debugFixtureLockActive)
+    end
 end
 
 local function onDebugHostile(value)
@@ -2326,8 +2697,16 @@ end
 if I.Combat and I.Combat.addOnHitHandler then
     I.Combat.addOnHitHandler(function(attack)
         local attacker = attack and attack.attacker or nil
+        if questDuels.managesPair(self,attacker) then return end
+        if smallAnimal and attacker and objectValid(attacker)
+            and (attacker.type==Player or attacker.type==NPC or attacker.type==Creature) then
+            local point=attacker.position
+            smallAnimal.provoke(attacker,util.vector3(point.x,point.y,point.z))
+            return
+        end
         if attacker and objectValid(attacker) and attacker.type == Player then
             provokedByPlayer = true
+            if isControlSuppressed() then calmProvocationPersistent = true end
             if cfg.debugLogging == true then
                 if requiemDebugEnabled() then print(string.format(
                     '[Requiem:ThreatObserver] %s [%s] PROVOKED BY PLAYER HIT',
@@ -2342,12 +2721,18 @@ end
 -- the hit reaches the victim, so sneak attacks are resolved against the actual
 -- target rather than against the player's aggregate eye state.
 local function getAwarenessSnapshot()
+    local visualRangeMultiplier, blindnessPower = observerVisualRangeFactor()
     return {
         version = 1,
         stateLevel = currentState,
         state = STATE_NAME[currentState] or 'UNAWARE',
         detectionScore = detectionScore,
         awarenessScore = awarenessScore,
+        awarenessVisualContact = awarenessVisualContactLastPoll == true,
+        sampleAgeSeconds = pollElapsed,
+        playerProfileReady = playerStealthProfileReady,
+        blindnessPower = blindnessPower,
+        visualRangeMultiplier = visualRangeMultiplier,
         visualContact = visualContactLastPoll == true,
         invisibilityActive = playerStealthProfile.invisibilityActive == true,
         hearingCombat = hearingCombat.active == true,
@@ -2356,26 +2741,171 @@ local function getAwarenessSnapshot()
         searchPhase = searchPhase,
         searching = searchingActive == true,
         provokedByPlayer = provokedByPlayer == true,
+        controlled = isControlSuppressed(),
+        calmed = I.RequiemIllusionControl and I.RequiemIllusionControl.isCalmed() == true or false,
         playerProfile = playerStealthProfile,
     }
+end
+
+-- Action-time evidence must not wait for the next regular observer poll. Read
+-- current geometry/profile without changing scores, timers, pulses or packages.
+local function getWitnessVisualEvidence(player)
+    local control = I.RequiemIllusionControl
+    if control and control.isBedSleeping and control.isBedSleeping() then return nil,true end
+    if UPDATE.cfg.enabled == false or not playerStealthProfileReady then return nil,false end
+    if not player or not Player.objectIsInstance(player) or UPDATE.findPlayer() ~= player
+        or not UPDATE.sameSpace(player) or UPDATE.Actor.isDead(self)
+        or not UPDATE.Actor.isInActorsProcessingRange(self) or self.enabled == false
+        or requiemSummonOwnerId ~= nil then return nil,true end
+    local distance = UPDATE.distanceTo(player)
+    local invisibilityActive = playerStealthProfile.invisibilityActive == true
+        and UPDATE.cfg.invisibilityBlocksVisualDetection ~= false
+    local visibility = UPDATE.playerLightingVisibilityFactor(player)
+    local movement = UPDATE.movementNoiseProfile(player)
+    local sneakVisualMultiplier = math.max(0.0, UPDATE.number(playerStealthProfile.visualDetectionMultiplier, 1.0))
+    local front, los, visualRate, _, _, visualContact, _, visualRangeMultiplier, blindnessPower = UPDATE.visualPerception(UPDATE, player,
+        distance, visibility, movement.visualMove, sneakVisualMultiplier, invisibilityActive)
+    local openActionVisualRate, openActionVisualContact = 0.0, false
+    if playerStealthProfile.sneaking == false then
+        local _, _, rate, _, _, contact = UPDATE.visualPerception(UPDATE, player,
+            distance, visibility, movement.visualMove, sneakVisualMultiplier, invisibilityActive, true)
+        openActionVisualRate, openActionVisualContact = rate, contact
+    end
+    return {
+        distance = distance,
+        lineOfSight = los,
+        inFront = front,
+        visualRate = visualRate,
+        blindnessPower = blindnessPower,
+        visualRangeMultiplier = visualRangeMultiplier,
+        openActionVisualRate = openActionVisualRate,
+        openActionVisualContact = openActionVisualContact,
+        awarenessVisualContact = visualContact,
+        awarenessScore = awarenessScore,
+        sampleAgeSeconds = 0,
+        awarenessSampleAgeSeconds = pollElapsed,
+        cachedAwarenessVisualContact = awarenessVisualContactLastPoll == true,
+        visualContact = visualContactLastPoll == true,
+        fresh = true,
+        playerProfileReady = playerStealthProfileReady,
+        sneaking = playerStealthProfile.sneaking == true,
+        invisibilityActive = playerStealthProfile.invisibilityActive == true,
+        visualAutoConfirmReason = UPDATE.visualAutoConfirmReason(distance, visualContact, invisibilityActive, visibility),
+    }
+end
+
+-- Read-only ownership bridge; observation adapters must yield before writing
+-- controls when a search/warning/debug/conversation owner has taken the actor.
+local function getControlOwnershipSnapshot()
+    return {
+        version = 1,
+        ownsControls = searchManualControlActive or suspiciousManualControlActive
+            or warningManualControlActive or postWarningSheatheControlActive or debugFixtureLockActive
+            or (nativeContact and nativeContact.isOwned and nativeContact.isOwned())
+            or (predator and predator.isOwned()) or (smallAnimal and smallAnimal.isOwned())
+            or (greeting and greeting.ownsDialogueControls()) or false,
+    }
+end
+
+if isTerritorialPredator() then
+    predator=require('scripts.Requiem.predator_tactics').new(self,nearby,types,util,I,core,
+        balance.creatures.predatorTactics,function()
+            return searchManualControlActive or suspiciousManualControlActive or warningManualControlActive
+                or postWarningSheatheControlActive or debugFixtureLockActive
+        end,function(message)
+            if balance.creatures.predatorTactics.debugLogging and requiemDebugEnabled() then
+                print('[Requiem:Predator] '..tostring(self.recordId)..' ['..tostring(self.id)..'] '..message)
+            end
+        end)
+end
+
+if smallAnimalProfile() then
+    local animalProfile,animalSettings=smallAnimalProfile()
+    smallAnimal=require('scripts.Requiem.small_animal_behavior').new(self,nearby,types,util,I,core,
+        animalSettings,animalProfile,function()
+            return searchManualControlActive or suspiciousManualControlActive or warningManualControlActive
+                or postWarningSheatheControlActive or debugFixtureLockActive
+        end,function(message)
+            if animalSettings.debugLogging and requiemDebugEnabled() then
+                print('[Requiem:SmallAnimal] '..tostring(self.recordId)..' ['..tostring(self.id)..'] '..message)
+            end
+        end)
+elseif Creature.objectIsInstance(self) then
+    local settings=(balance.creatures or {}).smallAnimals
+    local name=settings and settings.enabled and settings.profilesByRecordId[self.recordId:lower()]
+    if name and settings.profiles[name].nativeAI then
+        local profile=require('scripts.Requiem.creature_attack_profiles').resolve(self.recordId)
+        local runner
+        local function controlsOccupied()
+            return searchManualControlActive or suspiciousManualControlActive or warningManualControlActive
+                or postWarningSheatheControlActive or debugFixtureLockActive
+        end
+        local function occupied()
+            return controlsOccupied() or isControlSuppressed()
+        end
+        if profile and (profile.nativeApproachGap or profile.nativeFlightApproach) then
+            local nav={}
+            for key,value in pairs(settings.navigation) do nav[key]=value end
+            for key,value in pairs(settings.bites.navigation) do nav[key]=value end
+            for key,value in pairs(profile.navigation or {}) do nav[key]=value end
+            runner=require('scripts.Requiem.property_watch_run').new(self,nearby,types,util,I,nav,function(message)
+                if settings.debugLogging and requiemDebugEnabled() then print('[Requiem:ScribApproach] '..message) end
+            end,nil,controlsOccupied)
+        end
+        nativeContact=require('scripts.Requiem.predator_attacks').new(self,nearby,types,util,I,core,profile,runner,occupied,function(message)
+            if settings.debugLogging and requiemDebugEnabled() then
+                print('[Requiem:CreatureContact] '..tostring(self.recordId)..' '..message)
+            end
+        end)
+    end
 end
 
 return {
     interfaceName = 'RequiemStealthObserver',
     interface = {
+        beginNativeRecovery=function(group,target,power,remaining)
+            if nativeContact and nativeContact.beginRecovery then
+                nativeContact.beginRecovery(group,target,power,remaining)
+            end
+        end,
         version = 1,
         STATE = STATE,
         getAwarenessSnapshot = getAwarenessSnapshot,
+        getWitnessVisualEvidence = getWitnessVisualEvidence,
+        getControlOwnershipSnapshot = getControlOwnershipSnapshot,
         getPlayerStealthProfile = function() return playerStealthProfile end,
+        admitNativeAttack = function(group,options)
+            if smallAnimal and smallAnimal.admitNativeAttack then return smallAnimal.admitNativeAttack(group,options) end
+            return not nativeContact or not nativeContact.admitNativeAttack
+                or nativeContact.admitNativeAttack(group,options)
+        end,
+        setControlSuppressed = setControlSuppressed,
     },
     engineHandlers = {
         onUpdate = onUpdate,
         onInit = function()
             requestPlayerStealthProfile()
         end,
-        onLoad = function()
+        onSave = function()
+            return {provokedByPlayer = calmProvocationPersistent and provokedByPlayer,
+                calmProvocationPersistent = calmProvocationPersistent,
+                greeting = greeting and greeting.save(),
+                predator = predator and predator.save(),
+                nativeContact = nativeContact and nativeContact.save(),
+                theftCrime = theftCrimeRuntime and theftCrimeRuntime.save(),
+                smallAnimal = smallAnimal and smallAnimal.save()}
+        end,
+        onLoad = function(data)
+            if theftCrimeRuntime or type(data)=='table' and data.theftCrime then
+                theftCrimeRuntime=require('scripts.Requiem.theft_crime_actor')
+                theftCrimeRuntime.load(type(data)=='table' and data.theftCrime or nil)
+            end
+            if greeting then greeting.recover(type(data) == 'table' and data.greeting) end
+            playerStealthProfileReady = false
             requestPlayerStealthProfile()
             detectionScore = 0.0
+            awarenessScore = 0.0
+            awarenessVisualContactLastPoll = false
             clearSoundMemory()
             currentState = STATE.UNAWARE
             pollElapsed = 0.0
@@ -2386,19 +2916,29 @@ return {
             requiemCombatStarted = false
             hearingCombat.active = false
             hearingCombat.silentElapsed = 0.0
-            provokedByPlayer = false
+            calmProvocationPersistent = type(data) == 'table' and data.calmProvocationPersistent == true
+            provokedByPlayer = calmProvocationPersistent and data.provokedByPlayer == true
+            illusionResponseSuppressed = false
             warningRetreatedLatch = false
             warningRetreatLatchLastDistance = nil
             releasePostWarningSheatheControl()
             resetWarningState()
             resetSearchState(true)
+            if nativeContact then nativeContact.recover(type(data)=='table' and data.nativeContact) end
+            if predator then predator.recover(type(data)=='table' and data.predator) end
+            if smallAnimal then smallAnimal.recover(type(data)=='table' and data.smallAnimal) end
             visualContactLastPoll = false
             lastVisualConfidence = 0.0
             pendingGroupAlert = nil
             lastGroupAlertBroadcastTime = -1000000.0
         end,
         onInactive = function()
+            if nativeContact then nativeContact.inactive() end
+            if greeting then greeting.release(); greeting.clearDialogue() end
+            playerStealthProfileReady = false
             detectionScore = 0.0
+            awarenessScore = 0.0
+            awarenessVisualContactLastPoll = false
             clearSoundMemory()
             currentState = STATE.UNAWARE
             pollElapsed = 0.0
@@ -2409,12 +2949,14 @@ return {
             requiemCombatStarted = false
             hearingCombat.active = false
             hearingCombat.silentElapsed = 0.0
-            provokedByPlayer = false
+            if not calmProvocationPersistent then provokedByPlayer = false end
             warningRetreatedLatch = false
             warningRetreatLatchLastDistance = nil
             releasePostWarningSheatheControl()
             resetWarningState()
             resetSearchState(true)
+            if predator then predator.release() end
+            if smallAnimal then smallAnimal.release('inactive') end
             visualContactLastPoll = false
             lastVisualConfidence = 0.0
             pendingGroupAlert = nil
@@ -2422,7 +2964,25 @@ return {
         end,
     },
     eventHandlers = {
+        RequiemTheftWitnessCheck=function(d)
+            -- Same fresh profile as the requested action, before reading this
+            -- observer's shared geometry/recognition. No awareness is advanced.
+            if type(d)=='table' and d.profile then onPlayerStealthProfile(d.profile) end
+            require('scripts.Requiem.theft_crime_actor').witness(d)
+        end,
+        RequiemTheftReact=function(d)
+            theftCrimeRuntime=require('scripts.Requiem.theft_crime_actor')
+            theftCrimeRuntime.react(d)
+        end,
+        RequiemRangedCrimeGuardCheck=function(d) require('scripts.Requiem.ranged_crime_guard').check(d) end,
+        RequiemRangedCrimeGuardReact=function(d) require('scripts.Requiem.ranged_crime_guard').react(d) end,
+        RequiemDialogueFacing = function(data)
+            if greeting and type(data) == 'table' and data.player and Player.objectIsInstance(data.player) then
+                greeting.dialogue(data)
+            end
+        end,
         [EVENT_DEBUG_HOSTILE] = onDebugHostile,
+        Requiem_PredatorSlot = function(data) if predator then predator.slot(data) end end,
         RequiemPlayerStealthProfileSnapshot = onPlayerStealthProfile,
         [EVENT_GROUP_ALERT] = queueGroupAlert,
         RequiemConjurationBindOwner = onConjurationBindOwner,

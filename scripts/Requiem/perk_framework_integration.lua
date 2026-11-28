@@ -1,17 +1,9 @@
 ---@omw-context player
 -- Morrowind Requiem v0.96z75a
--- Ern Perk Framework integration + Requiem-owned perk-point currency.
+-- Requiem-owned perk registry, currency, effects and current-state persistence.
+-- The script path stays stable for its existing OpenMW registration. No external
+-- Perk Framework interface, source module or saved ownership is consulted.
 --
--- Framework responsibilities: perk UI, ownership, requirements, persistence of
--- perk ownership, respec callbacks.
--- Requiem responsibilities: Requiem perk points and gameplay effects.
---
--- IMPORTANT: Requiem perks are registered with a static Framework cost of 0.
--- v0.50a tried a dynamic Framework cost function that returned 0 while starter
--- credits remained, but the Framework can evaluate/cache cost independently of
--- our later chargen grant. That allowed only the Framework's own point budget to
--- gate purchases. v0.50b removes that coupling completely.
-
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
@@ -25,6 +17,7 @@ local smithingCommon = require('scripts.Requiem.smithing_perk_common')
 local smithingGate = require('scripts.Requiem.smithing_recipe_gate')
 local smithingKnowledgeDefs = require('scripts.Requiem.crafting_knowledge').definitions
 local perkTreeUi = require('scripts.Requiem.perk_tree_ui')
+local perkRegistry = require('scripts.Requiem.perk_registry')
 local armorWeightModel = require('scripts.Requiem.armor_weight')
 
 local Actor = types.Actor
@@ -65,9 +58,18 @@ local active = {
         oblivionKnowledge = false, oblivionDominion = false,
         necromancy = false, ritualism = false, darkInfusion = false, mysticBinding = false, mysticMaelstrom = false, mysticBanishment = false, mysticDisruption = false,
     },
+    destruction = {novice=false,apprentice=false,adept=false,expert=false,master=false,empoweredCasting=false,
+        pyromancy=false,cremation=false,fire_mastery=false,
+        cryomancy=false,deep_freeze=false,frost_mastery=false,
+        electromancy=false,electrostatic_discharge=false,lightning_mastery=false},
+    mysticism = { magic_resistance_1=false,magic_resistance_2=false,magic_resistance_3=false,metamagical_thesis=false,magical_absorption=false,improved_wards=false, spatial_mastery=false, empowered_teleportation=false, mystic_dodge=false, novice=false, apprentice=false, adept=false, expert=false, master=false, empoweredCasting=false },
+    restoration = { novice=false, apprentice=false, adept=false, expert=false, master=false,
+        empoweredCasting=false,focusedMind=false,improvedHealing=false,respite=false,exorcism=false },
+    illusion = { novice=false, apprentice=false, adept=false, expert=false, visual_manipulation=false, acoustic_manipulation=false,
+        emotional_manipulation=false, mind_manipulation=false, pain_and_suffering=false },
     alteration = {
         novice = false, apprentice = false, adept = false, expert = false, master = false,
-        improvedMageArmor = false,
+        improvedMageArmor = false, empoweredCasting = false, stability = false, spellArmor = false,
     },
     evasion = { agility = false, dodge = false, finesse = false, agileSpellcasting = false, dexterity = false, vexingFlanker = false, windWalker = false, meteoricReflexes = false },
     armor = {
@@ -86,7 +88,7 @@ local active = {
     sneak = { stealth1=false, stealth2=false, muffledMovement=false, acrobatics=false, shadowrunner=false, deftStrike=false, anatomicalLore=false, advancedAnatomicalLore=false },
     security = { cheapTricks=false, locksmithingLore=false, masterlyLockpicking=false },
     pickpocket = { nimbleFingers=false, skilledPickpocket=false, masterPickpocket=false },
-    marksman = { rangedCombatTraining=false, ranger=false, eagleEye=false, marksmanFocus=false, preciseAim=false, piercingShot=false, penetratingShot=false, quickShot=false, rapidReload=false, powerShot=false, stunningPrecision=false },
+    marksman = { rangedCombatTraining=false, ranger=false, eagleEye=false, marksmanFocus=false, preciseAim=false, piercingShot=false, penetratingShot=false, quickShot=false, rapidReload=false, powerShot=false, stunningPrecision=false, staggeringThrow=false },
     speechcraft = { haggling = false, silverTongue = false, merchant = false, fencing = false },
     alchemy = {
         fundamentals = false,
@@ -101,10 +103,10 @@ for _, group in ipairs(smithingCommon.groups) do active.smithing[group.key] = fa
 
 -- v0.79 static weapon-focus metadata. Numeric balance lives in balance_config.lua.
 local FOCUS_TIER1_DEFS = {
-    { key='dagger', id='requiem.onehanded.dagger_focus_1', skill='onehanded', subtype='shortblade_1h', cfgGroup='onehanded', nameKey='PerkOneHandedDaggerFocus1Name', descKey='PerkOneHandedDaggerFocus1Description', kind='ap', parent='requiem.onehanded.penetrating_strikes', parentNameKey='PerkOneHandedPenetratingStrikesName', x=0.08, y=0.34 },
-    { key='sword', id='requiem.onehanded.sword_focus_1', skill='onehanded', subtype='sword_1h', cfgGroup='onehanded', nameKey='PerkOneHandedSwordFocus1Name', descKey='PerkOneHandedSwordFocus1Description', kind='speed', parent='requiem.onehanded.penetrating_strikes', parentNameKey='PerkOneHandedPenetratingStrikesName', x=0.30, y=0.34 },
-    { key='warAxe', id='requiem.onehanded.war_axe_focus_1', skill='onehanded', subtype='waraxe_1h', cfgGroup='onehanded', nameKey='PerkOneHandedWarAxeFocus1Name', descKey='PerkOneHandedWarAxeFocus1Description', kind='damage', parent='requiem.onehanded.penetrating_strikes', parentNameKey='PerkOneHandedPenetratingStrikesName', x=0.70, y=0.34 },
-    { key='mace', id='requiem.onehanded.mace_focus_1', skill='onehanded', subtype='mace_1h', cfgGroup='onehanded', nameKey='PerkOneHandedMaceFocus1Name', descKey='PerkOneHandedMaceFocus1Description', kind='power', parent='requiem.onehanded.penetrating_strikes', parentNameKey='PerkOneHandedPenetratingStrikesName', x=0.92, y=0.34 },
+    { key='dagger', id='requiem.onehanded.dagger_focus_1', skill='onehanded', subtype='shortblade_1h', cfgGroup='onehanded', nameKey='PerkOneHandedDaggerFocus1Name', descKey='PerkOneHandedDaggerFocus1Description', kind='ap', parent='requiem.onehanded.penetrating_strikes', parentNameKey='PerkOneHandedPenetratingStrikesName', x=0.3, y=0.64 },
+    { key='sword', id='requiem.onehanded.sword_focus_1', skill='onehanded', subtype='sword_1h', cfgGroup='onehanded', nameKey='PerkOneHandedSwordFocus1Name', descKey='PerkOneHandedSwordFocus1Description', kind='speed', parent='requiem.onehanded.penetrating_strikes', parentNameKey='PerkOneHandedPenetratingStrikesName', x=0.44, y=0.54 },
+    { key='warAxe', id='requiem.onehanded.war_axe_focus_1', skill='onehanded', subtype='waraxe_1h', cfgGroup='onehanded', nameKey='PerkOneHandedWarAxeFocus1Name', descKey='PerkOneHandedWarAxeFocus1Description', kind='damage', parent='requiem.onehanded.penetrating_strikes', parentNameKey='PerkOneHandedPenetratingStrikesName', x=0.8, y=0.64 },
+    { key='mace', id='requiem.onehanded.mace_focus_1', skill='onehanded', subtype='mace_1h', cfgGroup='onehanded', nameKey='PerkOneHandedMaceFocus1Name', descKey='PerkOneHandedMaceFocus1Description', kind='power', parent='requiem.onehanded.penetrating_strikes', parentNameKey='PerkOneHandedPenetratingStrikesName', x=0.94, y=0.74 },
     { key='greatsword', id='requiem.twohanded.greatsword_focus_1', skill='twohanded', subtype='greatsword_2h', cfgGroup='twohanded', nameKey='PerkTwoHandedGreatswordFocus1Name', descKey='PerkTwoHandedGreatswordFocus1Description', kind='speed', parent='requiem.twohanded.barbaric_might', parentNameKey='PerkTwoHandedBarbaricMightName', x=0.08, y=0.34 },
     { key='battleaxe', id='requiem.twohanded.battleaxe_focus_1', skill='twohanded', subtype='battleaxe_2h', cfgGroup='twohanded', nameKey='PerkTwoHandedBattleaxeFocus1Name', descKey='PerkTwoHandedBattleaxeFocus1Description', kind='damage', parent='requiem.twohanded.barbaric_might', parentNameKey='PerkTwoHandedBarbaricMightName', x=0.30, y=0.34 },
     { key='warhammer', id='requiem.twohanded.warhammer_focus_1', skill='twohanded', subtype='warhammer_2h', cfgGroup='twohanded', nameKey='PerkTwoHandedWarhammerFocus1Name', descKey='PerkTwoHandedWarhammerFocus1Description', kind='power', parent='requiem.twohanded.barbaric_might', parentNameKey='PerkTwoHandedBarbaricMightName', x=0.70, y=0.34 },
@@ -113,10 +115,10 @@ local FOCUS_TIER1_DEFS = {
 for _, def in ipairs(FOCUS_TIER1_DEFS) do active.weaponFocusTier1[def.key] = false end
 
 local FOCUS_TIER2_DEFS = {
-    { key='dagger', id='requiem.onehanded.dagger_focus_2', skill='onehanded', subtype='shortblade_1h', cfgGroup='onehanded', nameKey='PerkOneHandedDaggerFocus2Name', descKey='PerkOneHandedDaggerFocus2Description', kind='ap', parent='requiem.onehanded.dagger_focus_1', parentNameKey='PerkOneHandedDaggerFocus1Name', x=0.08, y=0.19 },
-    { key='sword', id='requiem.onehanded.sword_focus_2', skill='onehanded', subtype='sword_1h', cfgGroup='onehanded', nameKey='PerkOneHandedSwordFocus2Name', descKey='PerkOneHandedSwordFocus2Description', kind='speed', parent='requiem.onehanded.sword_focus_1', parentNameKey='PerkOneHandedSwordFocus1Name', x=0.30, y=0.19 },
-    { key='warAxe', id='requiem.onehanded.war_axe_focus_2', skill='onehanded', subtype='waraxe_1h', cfgGroup='onehanded', nameKey='PerkOneHandedWarAxeFocus2Name', descKey='PerkOneHandedWarAxeFocus2Description', kind='damage', parent='requiem.onehanded.war_axe_focus_1', parentNameKey='PerkOneHandedWarAxeFocus1Name', x=0.70, y=0.19 },
-    { key='mace', id='requiem.onehanded.mace_focus_2', skill='onehanded', subtype='mace_1h', cfgGroup='onehanded', nameKey='PerkOneHandedMaceFocus2Name', descKey='PerkOneHandedMaceFocus2Description', kind='power', parent='requiem.onehanded.mace_focus_1', parentNameKey='PerkOneHandedMaceFocus1Name', x=0.92, y=0.19 },
+    { key='dagger', id='requiem.onehanded.dagger_focus_2', skill='onehanded', subtype='shortblade_1h', cfgGroup='onehanded', nameKey='PerkOneHandedDaggerFocus2Name', descKey='PerkOneHandedDaggerFocus2Description', kind='ap', parent='requiem.onehanded.dagger_focus_1', parentNameKey='PerkOneHandedDaggerFocus1Name', x=0.3, y=0.44 },
+    { key='sword', id='requiem.onehanded.sword_focus_2', skill='onehanded', subtype='sword_1h', cfgGroup='onehanded', nameKey='PerkOneHandedSwordFocus2Name', descKey='PerkOneHandedSwordFocus2Description', kind='speed', parent='requiem.onehanded.sword_focus_1', parentNameKey='PerkOneHandedSwordFocus1Name', x=0.44, y=0.34 },
+    { key='warAxe', id='requiem.onehanded.war_axe_focus_2', skill='onehanded', subtype='waraxe_1h', cfgGroup='onehanded', nameKey='PerkOneHandedWarAxeFocus2Name', descKey='PerkOneHandedWarAxeFocus2Description', kind='damage', parent='requiem.onehanded.war_axe_focus_1', parentNameKey='PerkOneHandedWarAxeFocus1Name', x=0.8, y=0.44 },
+    { key='mace', id='requiem.onehanded.mace_focus_2', skill='onehanded', subtype='mace_1h', cfgGroup='onehanded', nameKey='PerkOneHandedMaceFocus2Name', descKey='PerkOneHandedMaceFocus2Description', kind='power', parent='requiem.onehanded.mace_focus_1', parentNameKey='PerkOneHandedMaceFocus1Name', x=0.94, y=0.54 },
     { key='greatsword', id='requiem.twohanded.greatsword_focus_2', skill='twohanded', subtype='greatsword_2h', cfgGroup='twohanded', nameKey='PerkTwoHandedGreatswordFocus2Name', descKey='PerkTwoHandedGreatswordFocus2Description', kind='speed', parent='requiem.twohanded.greatsword_focus_1', parentNameKey='PerkTwoHandedGreatswordFocus1Name', x=0.08, y=0.19 },
     { key='battleaxe', id='requiem.twohanded.battleaxe_focus_2', skill='twohanded', subtype='battleaxe_2h', cfgGroup='twohanded', nameKey='PerkTwoHandedBattleaxeFocus2Name', descKey='PerkTwoHandedBattleaxeFocus2Description', kind='damage', parent='requiem.twohanded.battleaxe_focus_1', parentNameKey='PerkTwoHandedBattleaxeFocus1Name', x=0.30, y=0.19 },
     { key='warhammer', id='requiem.twohanded.warhammer_focus_2', skill='twohanded', subtype='warhammer_2h', cfgGroup='twohanded', nameKey='PerkTwoHandedWarhammerFocus2Name', descKey='PerkTwoHandedWarhammerFocus2Description', kind='power', parent='requiem.twohanded.warhammer_focus_1', parentNameKey='PerkTwoHandedWarhammerFocus1Name', x=0.70, y=0.19 },
@@ -125,10 +127,10 @@ local FOCUS_TIER2_DEFS = {
 for _, def in ipairs(FOCUS_TIER2_DEFS) do active.weaponFocusTier2[def.key] = false end
 
 local FOCUS_TIER3_DEFS = {
-    { key='dagger', id='requiem.onehanded.dagger_focus_3', skill='onehanded', subtype='shortblade_1h', cfgGroup='onehanded', nameKey='PerkOneHandedDaggerFocus3Name', descKey='PerkOneHandedDaggerFocus3Description', kind='ap', parent='requiem.onehanded.dagger_focus_2', parentNameKey='PerkOneHandedDaggerFocus2Name', x=0.08, y=0.05 },
-    { key='sword', id='requiem.onehanded.sword_focus_3', skill='onehanded', subtype='sword_1h', cfgGroup='onehanded', nameKey='PerkOneHandedSwordFocus3Name', descKey='PerkOneHandedSwordFocus3Description', kind='speed', parent='requiem.onehanded.sword_focus_2', parentNameKey='PerkOneHandedSwordFocus2Name', x=0.30, y=0.05 },
-    { key='warAxe', id='requiem.onehanded.war_axe_focus_3', skill='onehanded', subtype='waraxe_1h', cfgGroup='onehanded', nameKey='PerkOneHandedWarAxeFocus3Name', descKey='PerkOneHandedWarAxeFocus3Description', kind='damage', parent='requiem.onehanded.war_axe_focus_2', parentNameKey='PerkOneHandedWarAxeFocus2Name', x=0.70, y=0.05 },
-    { key='mace', id='requiem.onehanded.mace_focus_3', skill='onehanded', subtype='mace_1h', cfgGroup='onehanded', nameKey='PerkOneHandedMaceFocus3Name', descKey='PerkOneHandedMaceFocus3Description', kind='power', parent='requiem.onehanded.mace_focus_2', parentNameKey='PerkOneHandedMaceFocus2Name', x=0.92, y=0.05 },
+    { key='dagger', id='requiem.onehanded.dagger_focus_3', skill='onehanded', subtype='shortblade_1h', cfgGroup='onehanded', nameKey='PerkOneHandedDaggerFocus3Name', descKey='PerkOneHandedDaggerFocus3Description', kind='ap', parent='requiem.onehanded.dagger_focus_2', parentNameKey='PerkOneHandedDaggerFocus2Name', x=0.3, y=0.24 },
+    { key='sword', id='requiem.onehanded.sword_focus_3', skill='onehanded', subtype='sword_1h', cfgGroup='onehanded', nameKey='PerkOneHandedSwordFocus3Name', descKey='PerkOneHandedSwordFocus3Description', kind='speed', parent='requiem.onehanded.sword_focus_2', parentNameKey='PerkOneHandedSwordFocus2Name', x=0.44, y=0.14 },
+    { key='warAxe', id='requiem.onehanded.war_axe_focus_3', skill='onehanded', subtype='waraxe_1h', cfgGroup='onehanded', nameKey='PerkOneHandedWarAxeFocus3Name', descKey='PerkOneHandedWarAxeFocus3Description', kind='damage', parent='requiem.onehanded.war_axe_focus_2', parentNameKey='PerkOneHandedWarAxeFocus2Name', x=0.8, y=0.24 },
+    { key='mace', id='requiem.onehanded.mace_focus_3', skill='onehanded', subtype='mace_1h', cfgGroup='onehanded', nameKey='PerkOneHandedMaceFocus3Name', descKey='PerkOneHandedMaceFocus3Description', kind='power', parent='requiem.onehanded.mace_focus_2', parentNameKey='PerkOneHandedMaceFocus2Name', x=0.94, y=0.34 },
     { key='greatsword', id='requiem.twohanded.greatsword_focus_3', skill='twohanded', subtype='greatsword_2h', cfgGroup='twohanded', nameKey='PerkTwoHandedGreatswordFocus3Name', descKey='PerkTwoHandedGreatswordFocus3Description', kind='speed', parent='requiem.twohanded.greatsword_focus_2', parentNameKey='PerkTwoHandedGreatswordFocus2Name', x=0.08, y=0.05 },
     { key='battleaxe', id='requiem.twohanded.battleaxe_focus_3', skill='twohanded', subtype='battleaxe_2h', cfgGroup='twohanded', nameKey='PerkTwoHandedBattleaxeFocus3Name', descKey='PerkTwoHandedBattleaxeFocus3Description', kind='damage', parent='requiem.twohanded.battleaxe_focus_2', parentNameKey='PerkTwoHandedBattleaxeFocus2Name', x=0.30, y=0.05 },
     { key='warhammer', id='requiem.twohanded.warhammer_focus_3', skill='twohanded', subtype='warhammer_2h', cfgGroup='twohanded', nameKey='PerkTwoHandedWarhammerFocus3Name', descKey='PerkTwoHandedWarhammerFocus3Description', kind='power', parent='requiem.twohanded.warhammer_focus_2', parentNameKey='PerkTwoHandedWarhammerFocus2Name', x=0.70, y=0.05 },
@@ -136,15 +138,14 @@ local FOCUS_TIER3_DEFS = {
 }
 for _, def in ipairs(FOCUS_TIER3_DEFS) do active.weaponFocusTier3[def.key] = false end
 
-local frameworkAvailable = false
+local registryAvailable = false
 local registered = false
 
--- Save-specific character state. Perk ownership itself is kept by the
--- Framework; this table stores only Requiem currency/provenance.
+-- Sole save-specific ownership/currency authority. funding records both the
+-- permanently learned set and its original paid/free-test provenance.
 local stateData = {
     starterUnlocked = false,
     starterPoints = 0,
-    migrationGrantApplied = false,
     funding = {},
     smithingKnowledge = {},
 }
@@ -170,62 +171,8 @@ local function normalizeState()
     if type(stateData) ~= 'table' then stateData = {} end
     stateData.starterUnlocked = stateData.starterUnlocked == true
     stateData.starterPoints = int(stateData.starterPoints, 0)
-    stateData.migrationGrantApplied = stateData.migrationGrantApplied == true
     if type(stateData.funding) ~= 'table' then stateData.funding = {} end
     if type(stateData.smithingKnowledge) ~= 'table' then stateData.smithingKnowledge = {} end
-
-    -- v0.95h: the dedicated Adamantium Smithing perk was retired. Existing
-    -- test saves must not permanently lose the Requiem point spent on it.
-    if stateData.adamantiumPerkRetiredRefunded ~= true then
-        local oldSource = stateData.funding['requiem.smithing.adamantium']
-        stateData.funding['requiem.smithing.adamantium'] = nil
-        if oldSource == 'requiem' then
-            stateData.starterPoints = stateData.starterPoints + 1
-        end
-        stateData.adamantiumPerkRetiredRefunded = true
-        if oldSource ~= nil and DEBUG then
-            if requiemDebugEnabled() then print(string.format(
-                '[Requiem:SmithingPerks] RETIRED PERK MIGRATION | adamantium | oldFunding=%s | refunded=%s | points=%d',
-                tostring(oldSource), tostring(oldSource == 'requiem'), stateData.starterPoints
-            )) end
-        end
-    end
-
-    -- v0.96z81cq: the standalone Orcish Smithing node was merged into
-    -- the old Dwemer node, which now represents Complex Metals. Preserve old
-    -- characters by refunding a Requiem-funded orphan Orcish perk once.
-    if stateData.orcishPerkMergedRefunded ~= true then
-        local oldSource = stateData.funding['requiem.smithing.orcish']
-        stateData.funding['requiem.smithing.orcish'] = nil
-        if oldSource == 'requiem' then
-            stateData.starterPoints = stateData.starterPoints + 1
-        end
-        stateData.orcishPerkMergedRefunded = true
-        if oldSource ~= nil and DEBUG then
-            if requiemDebugEnabled() then print(string.format(
-                '[Requiem:SmithingPerks] MERGED PERK MIGRATION | orcish -> complex_metals | oldFunding=%s | refunded=%s | points=%d',
-                tostring(oldSource), tostring(oldSource == 'requiem'), stateData.starterPoints
-            )) end
-        end
-    end
-
-    -- v0.96z19: Light Steps was removed from the Sneak tree in z17 because
-    -- pressure-plate authority is not implemented. Refund the spent point on
-    -- existing test saves and erase the orphan funding entry permanently.
-    if stateData.lightStepsPerkRetiredRefunded ~= true then
-        local oldSource = stateData.funding['requiem.sneak.light_steps']
-        stateData.funding['requiem.sneak.light_steps'] = nil
-        if oldSource == 'requiem' then
-            stateData.starterPoints = stateData.starterPoints + 1
-        end
-        stateData.lightStepsPerkRetiredRefunded = true
-        if oldSource ~= nil and DEBUG then
-            if requiemDebugEnabled() then print(string.format(
-                '[Requiem:SneakPerks] RETIRED PERK MIGRATION | light_steps | oldFunding=%s | refunded=%s | points=%d',
-                tostring(oldSource), tostring(oldSource == 'requiem'), stateData.starterPoints
-            )) end
-        end
-    end
 end
 
 local function getBaseSkill(skillId)
@@ -249,6 +196,9 @@ end
 local function ownedPerkRequirement(perkId, labelKey)
     return {
         id = 'requiem.requirement.parent_perk.' .. tostring(perkId),
+        -- Both UI links and refund cascades read canonical requirement.graph;
+        -- tree.parent is presentation metadata only.
+        graph = { kind = 'perk', mode = 'any', perkIds = { perkId } },
         check = function()
             normalizeState()
             if stateData.funding[perkId] ~= nil then return true end
@@ -316,40 +266,7 @@ local function grantStartingPerkPoints()
     if stateData.starterUnlocked then
         return 0, stateData.starterPoints
     end
-    return grantPoints(int(cfg.startingPerkPoints, 5), 'after Requiem chargen')
-end
-
-local function applyExistingSaveMigration()
-    normalizeState()
-    if cfg.grantStartingPerkPointsToExistingSave ~= true then return end
-    if stateData.starterUnlocked or stateData.migrationGrantApplied then return end
-
-    -- Existing v0.50a ownership was recorded in funding even though the old
-    -- character had no Requiem starter pool. Treat those already-owned test
-    -- perks as having consumed starter points, then top the character up to the
-    -- configured starting total. This avoids turning 1 old perk + 5 new points
-    -- into an accidental six-point start. Converting provenance to `requiem`
-    -- also makes respec refund those migrated choices back into the same pool.
-    local alreadyOwned = 0
-    for id, _source in pairs(stateData.funding) do
-        alreadyOwned = alreadyOwned + 1
-        stateData.funding[id] = 'requiem'
-    end
-
-    local configuredTotal = int(cfg.startingPerkPoints, 5)
-    local targetAvailable = math.max(0, configuredTotal - alreadyOwned)
-    local granted = math.max(0, targetAvailable - stateData.starterPoints)
-
-    stateData.migrationGrantApplied = true
-    stateData.starterUnlocked = true
-    stateData.starterPoints = stateData.starterPoints + granted
-
-    if DEBUG then
-        if requiemDebugEnabled() then print(string.format(
-            '[Requiem:Perks] DEV MIGRATION GRANT | +%d | existingOwned %d | available %d / startTotal %d | existing v0.50/v0.50a save',
-            granted, alreadyOwned, stateData.starterPoints, configuredTotal
-        )) end
-    end
+    return grantPoints(int(cfg.startingPerkPoints, 5), 'Requiem tutorial starting points')
 end
 
 local function markFundingOnAdd(id)
@@ -373,18 +290,9 @@ local function markFundingOnAdd(id)
         return
     end
 
-    -- There are only three test perks in v0.50b and the configured starter
-    -- pool is five, so a normal test cannot reach this branch. Keep the state
-    -- explicit in case a developer intentionally sets the pool below the
-    -- number of available test perks. Before full perk trees ship, acquisition
-    -- gating will be moved to the final Requiem currency adapter/UI contract.
-    stateData.funding[id] = 'unfunded'
-    if DEBUG then
-        if requiemDebugEnabled() then print(string.format(
-            '[Requiem:Perks:WARN] %s acquired with 0 Requiem perk points; test slice has no hard zero-point gate yet',
-            tostring(id)
-        )) end
-    end
+    -- Acquisition is admitted by the owned registry before this callback.
+    -- A direct/internal call without funds is a contract violation.
+    error('Requiem perk acquired without sufficient points: '..tostring(id))
 end
 
 local function markFundingOnRemove(id)
@@ -412,11 +320,12 @@ end
 local function pointRequirement(perkId)
     return {
         id = 'requiem.requirement.perk_point.' .. tostring(perkId),
+        hideInUi = true,
         check = function()
             normalizeState()
             -- Owned perks must continue satisfying this requirement even when
-            -- the remaining pool reaches zero, otherwise the Framework would
-            -- immediately remove them during its requirement synchronisation.
+            -- the remaining pool reaches zero. Acquisition requirements never
+            -- erase previously purchased ownership.
             if stateData.funding[perkId] ~= nil then return true end
             if cfg.freeTestPerks == true then return true end
             return stateData.starterPoints > 0
@@ -428,10 +337,7 @@ local function pointRequirement(perkId)
 end
 
 local function descriptionWithPoints(description)
-    return l10n('PerkDescriptionWithPoints', {
-        points = currentPoints(),
-        description = tostring(description or ''),
-    })
+    return tostring(description or '')
 end
 
 local function descriptionWithVisibleRequirements(description, requirementLines)
@@ -454,10 +360,10 @@ local function setActive(key, value, id)
     active[key] = value == true
     if DEBUG then
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:Perks] %s | %s | funding=%s | RequiemPoints=%d | Framework=%s',
+            '[Requiem:Perks] %s | %s | funding=%s | RequiemPoints=%d | Registry=%s',
             value and 'ADD' or 'REMOVE', tostring(id),
             tostring(stateData.funding[id] or 'none'), stateData.starterPoints,
-            tostring(frameworkAvailable)
+            tostring(registryAvailable)
         )) end
     end
 end
@@ -529,6 +435,28 @@ local function setAlterationActive(key, value, id)
             value and 'ADD' or 'REMOVE', tostring(id), tostring(key), currentPoints()
         )) end
     end
+end
+
+local function setDestructionActive(key,value,id)
+    if value == true then markFundingOnAdd(id) else markFundingOnRemove(id) end
+    active.destruction[key]=value==true
+end
+
+local function setMysticismActive(key, value, id)
+    if value == true then markFundingOnAdd(id) else markFundingOnRemove(id) end
+    active.mysticism[key] = value == true
+end
+
+local function setRestorationActive(key,value,id)
+    if value == true then markFundingOnAdd(id) else markFundingOnRemove(id) end
+    active.restoration[key]=value==true
+end
+local restorationPerkSuffix={empoweredCasting='empowered_casting',
+    focusedMind='focused_mind',improvedHealing='improved_healing'}
+
+local function setIllusionActive(key,value,id)
+    if value == true then markFundingOnAdd(id) else markFundingOnRemove(id) end
+    active.illusion[key]=value==true
 end
 
 local function setArmorCastingActive(branch, key, value, id)
@@ -663,6 +591,7 @@ local function publishAlchemyPerkCap()
         actor = self, canBrew = status.canBrew, rank = status.rank, tierKey = status.tierCapKey,
         potionRank = status.potionRank, poisonRank = status.poisonRank,
         potionTierKey = status.potionTierCapKey, poisonTierKey = status.poisonTierCapKey,
+        poisonPractical = status.poisonPractical,
     })
 end
 
@@ -851,6 +780,21 @@ local function treeName(key)
     return l10n(key)
 end
 
+local registry = perkRegistry.new {
+    isOwned = function(id)
+        normalizeState()
+        return stateData.funding[id] ~= nil
+    end,
+    capture = function() return { state=copyTable(stateData), active=copyTable(active) } end,
+    restore = function(saved)
+        stateData=copyTable(saved.state)
+        active=copyTable(saved.active)
+        syncMysticBanishmentMarker(active.conjuration.mysticBanishment == true)
+        publishAlchemyPerkCap()
+        installSmithingRecipeGate()
+    end,
+}
+
 local function frameworkRequirements(framework)
     if framework and type(framework.requirements) == 'function' then
         local ok, result = pcall(framework.requirements)
@@ -986,20 +930,13 @@ local function logFrameworkUiCapabilities(framework)
         if type(value) == 'function' then keys[#keys + 1] = tostring(key) end
     end
     table.sort(keys)
-    if requiemDebugEnabled() then print('[Requiem:PerkTreeUI] Framework callable API: ' .. table.concat(keys, ', ')) end
+    if requiemDebugEnabled() then print('[Requiem:PerkTreeUI] Requiem registry API: ' .. table.concat(keys, ', ')) end
 end
 
 local function registerPerks()
     if registered or cfg.enabled == false then return end
-    local framework = I.ErnPerkFramework
-    if not framework or type(framework.registerPerk) ~= 'function' then
-        if DEBUG then
-            if requiemDebugEnabled() then print('[Requiem:Perks] ErnPerkFramework interface not found; perk integration disabled, Requiem core remains active') end
-        end
-        return
-    end
-
-    frameworkAvailable = true
+    local framework = registry
+    registryAvailable = true
     logFrameworkUiCapabilities(framework)
 
     local oneMasterCfg = cfg.oneHandedMastery or {}
@@ -1098,6 +1035,7 @@ local function registerPerks()
     local marksmanEagleEyeReq = int((marksmanCfg.eagleEye or {}).minimumBaseSkill, 25)
     local marksmanFocusReq = int((marksmanCfg.marksmanFocus or {}).minimumBaseSkill, 50)
     local marksmanPreciseReq = int((marksmanCfg.preciseAim or {}).minimumBaseSkill, 20)
+    local marksmanStaggeringThrowReq = int((marksmanCfg.staggeringThrow or {}).minimumBaseSkill, 20)
     local marksmanPiercingReq = int((marksmanCfg.piercingShot or {}).minimumBaseSkill, 45)
     local marksmanPenetratingReq = int((marksmanCfg.penetratingShot or {}).minimumBaseSkill, 80)
     local marksmanQuickShotReq = int((marksmanCfg.quickShot or {}).minimumBaseSkill, 60)
@@ -1156,6 +1094,7 @@ local function registerPerks()
         expert = int((altCfg.expert or {}).minimumBaseSkill, 75),
         master = int((altCfg.master or {}).minimumBaseSkill, 100),
         improvedMageArmor = int((altCfg.improvedMageArmor or {}).minimumBaseSkill, 25),
+        empoweredCasting = int((altCfg.empoweredCasting or {}).minimumBaseSkill, 25),
     }
 
     -- Static zero Framework cost is intentional. Requiem owns currency.
@@ -1208,7 +1147,7 @@ local function registerPerks()
         art = 'textures\\levelup\\warrior',
         onAdd = function() setActive('oneHandedMastery2', true, 'requiem.onehanded.mastery_2') end,
         onRemove = function() setActive('oneHandedMastery2', false, 'requiem.onehanded.mastery_2') end,
-    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 11, x = 0.30, y = 0.86, parent = 'requiem.longblade.measured_technique' })
+    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 11, x = 0.88, y = 0.86, parent = 'requiem.longblade.measured_technique' })
 
     registerTreePerk(framework, {
         id = 'requiem.onehanded.penetrating_strikes',
@@ -1234,7 +1173,7 @@ local function registerPerks()
         onRemove = function()
             setActive('oneHandedPenetratingStrikes', false, 'requiem.onehanded.penetrating_strikes')
         end,
-    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 20, x = 0.5, y = 0.78 })
+    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 20, x = 0.58, y = 0.78 })
 
     registerTreePerk(framework, {
         id = 'requiem.axe.crushing_swing',
@@ -1328,7 +1267,7 @@ local function registerPerks()
         art = 'textures\\levelup\\warrior',
         onAdd = function() setActive('oneHandedPowerfulStrike', true, 'requiem.onehanded.powerful_strike') end,
         onRemove = function() setActive('oneHandedPowerfulStrike', false, 'requiem.onehanded.powerful_strike') end,
-    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 40, x = 0.42, y = 0.60, parent = 'requiem.onehanded.penetrating_strikes' })
+    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 40, x = 0.55, y = 0.64, parent = 'requiem.onehanded.penetrating_strikes' })
 
     registerTreePerk(framework, {
         id = 'requiem.twohanded.devastating_strike',
@@ -1371,7 +1310,7 @@ local function registerPerks()
         art = 'textures\\levelup\\warrior',
         onAdd = function() setActive('oneHandedPowerfulCharge', true, 'requiem.onehanded.powerful_charge') end,
         onRemove = function() setActive('oneHandedPowerfulCharge', false, 'requiem.onehanded.powerful_charge') end,
-    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 41, x = 0.58, y = 0.60, parent = 'requiem.onehanded.penetrating_strikes' })
+    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 41, x = 0.68, y = 0.54, parent = 'requiem.onehanded.penetrating_strikes' })
 
     registerTreePerk(framework, {
         id = 'requiem.twohanded.devastating_charge',
@@ -1412,7 +1351,7 @@ local function registerPerks()
         art = 'textures\\levelup\\warrior',
         onAdd = function() setActive('oneHandedFlurry1', true, 'requiem.onehanded.flurry_1') end,
         onRemove = function() setActive('oneHandedFlurry1', false, 'requiem.onehanded.flurry_1') end,
-    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 25, x = 0.18, y = 0.68, parent = 'requiem.longblade.measured_technique' })
+    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 25, x = 0.12, y = 0.78, parent = 'requiem.longblade.measured_technique' })
 
     registerTreePerk(framework, {
         id = 'requiem.onehanded.flurry_2',
@@ -1430,7 +1369,7 @@ local function registerPerks()
         art = 'textures\\levelup\\warrior',
         onAdd = function() setActive('oneHandedFlurry2', true, 'requiem.onehanded.flurry_2') end,
         onRemove = function() setActive('oneHandedFlurry2', false, 'requiem.onehanded.flurry_2') end,
-    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 45, x = 0.18, y = 0.52, parent = 'requiem.onehanded.flurry_1' })
+    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 45, x = 0.06, y = 0.6, parent = 'requiem.onehanded.flurry_1' })
 
     registerTreePerk(framework, {
         id = 'requiem.onehanded.storm_of_steel',
@@ -1450,7 +1389,7 @@ local function registerPerks()
         art = 'textures\\levelup\\warrior',
         onAdd = function() setActive('oneHandedStormOfSteel', true, 'requiem.onehanded.storm_of_steel') end,
         onRemove = function() setActive('oneHandedStormOfSteel', false, 'requiem.onehanded.storm_of_steel') end,
-    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 75, x = 0.18, y = 0.38, parent = 'requiem.onehanded.flurry_1' })
+    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 75, x = 0.2, y = 0.34, parent = 'requiem.onehanded.flurry_1' })
 
     registerTreePerk(framework, {
         id = 'requiem.onehanded.stunning_charge',
@@ -1468,7 +1407,7 @@ local function registerPerks()
         art = 'textures\\levelup\\warrior',
         onAdd = function() setActive('oneHandedStunningCharge', true, 'requiem.onehanded.stunning_charge') end,
         onRemove = function() setActive('oneHandedStunningCharge', false, 'requiem.onehanded.stunning_charge') end,
-    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 100, x = 0.50, y = 0.43, parent = 'requiem.onehanded.powerful_charge' })
+    }, { id = 'onehanded', type = skillsSection, group = treeName('PerkTreeOneHandedName'), order = 100, x = 0.615, y = 0.04, parent = 'requiem.onehanded.powerful_charge' })
 
     -- Two-Handed capstone branch.
     registerTreePerk(framework, {
@@ -1716,6 +1655,7 @@ local function registerPerks()
         local rapidReloadId = 'requiem.marksman.rapid_reload'
         local powerShotId = 'requiem.marksman.power_shot'
         local stunningPrecisionId = 'requiem.marksman.stunning_precision'
+        local staggeringThrowId = 'requiem.marksman.staggering_throw'
 
         local function marksmanReqLines(skill, parentKey)
             local out = { l10n('PerkRequirementMarksman', { value = skill }) }
@@ -1767,6 +1707,27 @@ local function registerPerks()
             onAdd = function() setMarksmanActive('ranger', true, rangerId) end,
             onRemove = function() setMarksmanActive('ranger', false, rangerId) end,
         }, { id='marksman', type=skillsSection, group=treeName('PerkTreeMarksmanName'), order=15, x=0.24, y=0.66, parent=trainingId })
+
+        registerTreePerk(framework, {
+            id = staggeringThrowId,
+            requirements = {
+                minimumBaseSkillRequirement('marksman', marksmanStaggeringThrowReq, 'PerkRequirementMarksman'),
+                ownedPerkRequirement(trainingId, 'PerkMarksmanRangedCombatTrainingName'),
+                pointRequirement(staggeringThrowId),
+            },
+            cost = 0,
+            localizedName = function() return l10n('PerkMarksmanStaggeringThrowName') end,
+            localizedDescription = function()
+                local multiplier = math.max(0.0, number((marksmanCfg.staggeringThrow or {}).staggerForceMultiplier, 1.0))
+                return descriptionWithVisibleRequirements(
+                    l10n('PerkMarksmanStaggeringThrowDescription', { multiplier = multiplier }),
+                    marksmanReqLines(marksmanStaggeringThrowReq, 'PerkMarksmanRangedCombatTrainingName')
+                )
+            end,
+            art = 'textures\\levelup\\thief',
+            onAdd = function() setMarksmanActive('staggeringThrow', true, staggeringThrowId) end,
+            onRemove = function() setMarksmanActive('staggeringThrow', false, staggeringThrowId) end,
+        }, { id='marksman', type=skillsSection, group=treeName('PerkTreeMarksmanName'), order=25, x=0.08, y=0.66, parent=trainingId })
 
 
         registerTreePerk(framework, {
@@ -1865,9 +1826,9 @@ local function registerPerks()
             cost = 0,
             localizedName = function() return l10n('PerkMarksmanPowerShotName') end,
             localizedDescription = function()
-                local chance = math.max(0.0, number((marksmanCfg.powerShot or {}).staggerChancePercent, 70.0))
+                local forceBonus = (math.max(0.0, number((marksmanCfg.powerShot or {}).impactForceMultiplier, 2.0)) - 1.0) * 100.0
                 return descriptionWithVisibleRequirements(
-                    l10n('PerkMarksmanPowerShotDescription', { chance = chance }),
+                    l10n('PerkMarksmanPowerShotDescription', { forceBonus = forceBonus }),
                     marksmanReqLines(marksmanPowerShotReq, 'PerkMarksmanFocusName')
                 )
             end,
@@ -1979,9 +1940,10 @@ local function registerPerks()
                     [powerShotId]={0.36,0.12},
                     [preciseId]={0.78,0.69}, [piercingId]={0.78,0.46}, [penetratingId]={0.78,0.20},
                     [stunningPrecisionId]={0.61,0.03},
+                    [staggeringThrowId]={0.08,0.66},
                 },
             })
-            if DEBUG then if requiemDebugEnabled() then print('[Requiem:PerkTreeUI] Registered constellation | Marksman | nodes=11 | training + Ranger + Eagle Eye/Focus -> Quick Shot|Rapid Reload|Power Shot + damage/AP branch -> Stunning Precision') end end
+            if DEBUG then if requiemDebugEnabled() then print('[Requiem:PerkTreeUI] Registered constellation | Marksman | nodes=12 | training + Ranger + Staggering Throw + Eagle Eye/Focus -> Quick Shot|Rapid Reload|Power Shot + damage/AP branch -> Stunning Precision') end end
         end
     end
 
@@ -2088,7 +2050,7 @@ local function registerPerks()
                 return descriptionWithVisibleRequirements(
                     l10n('PerkSneakAcrobaticsDescription', {
                         bonus = math.floor(number((sneakCfg.acrobatics or {}).effectiveSkillBonus, 10.0) + 0.5),
-                        knockdown = math.floor((1.0 - number((sneakCfg.acrobatics or {}).specialKnockdownChanceMultiplier, 0.50)) * 100.0 + 0.5),
+                        knockdown = math.floor((1.0 - number((sneakCfg.acrobatics or {}).specialKnockdownForceMultiplier, 0.50)) * 100.0 + 0.5),
                     }), reqLines(sneakAcrobaticsReq, 'PerkSneakMuffledMovementName')
                 )
             end,
@@ -2369,8 +2331,9 @@ local function registerPerks()
     end
 
     -- v0.96z80zu: shared Alchemy root with independent potion / poison branches.
-    -- Fundamentals is a hard brewing prerequisite. Branch nodes only raise the
+    -- Fundamentals is a hard brewing prerequisite. Branch nodes raise the
     -- quality ceiling of their own family; apparatus/ingredient caps still win.
+    -- Poisoncraft also scales charges per weapon application with base Alchemy.
     if alchemyCfg.enabled ~= false then
         local potionCfg = alchemyCfg.potions or {}
         local poisonCfg = alchemyCfg.poisons or {}
@@ -2402,8 +2365,19 @@ local function registerPerks()
                 localizedDescription = function()
                     local tierNameKey = alchemyTierNameKeys[cap]
                     local qualityName = tierNameKey and l10n(tierNameKey) or cap
+                    local params = { quality = qualityName }
+                    if perkKey == 'poisonPractical' then
+                        local chargeCfg = balance.alchemyPoison
+                        local practical = chargeCfg.poisonPractical
+                        local poisonRules = require('scripts.Requiem.weapon_poison_rules')
+                        params.skillStep = practical.skillStep
+                        params.chargesPerStep = practical.chargesPerStep
+                        params.minimumCharges = poisonRules.applicationCharges(0, false, chargeCfg)
+                        params.exampleSkill = 100
+                        params.exampleCharges = poisonRules.applicationCharges(params.exampleSkill, true, chargeCfg)
+                    end
                     return descriptionWithVisibleRequirements(
-                        l10n(descKey, { quality = qualityName }),
+                        l10n(descKey, params),
                         { l10n('PerkRequirementAlchemy', { value = req }) }
                     )
                 end,
@@ -2539,6 +2513,8 @@ local function registerPerks()
                         buy = buyPct,
                         sell = sellPct,
                         dialogue = math.floor(number((speechcraftCfg.silverTongue or {}).dialogueCheckBonus, 15.0) + 0.5),
+                        oppositeDialogue = math.floor(number((speechcraftCfg.silverTongue or {}).dialogueCheckBonus, 15.0)
+                            + math.max(0.0, number((speechcraftCfg.silverTongue or {}).oppositeSexDialogueExtraBonus, 0.0)) + 0.5),
                     }),
                     {
                         l10n('PerkRequirementSpeechcraft', { value = speechcraftSilverTongueReq }),
@@ -2669,7 +2645,6 @@ local function registerPerks()
                 return descriptionWithVisibleRequirements(
                     l10n('PerkArmorRelentlessOnslaughtDescription', {
                         percent = relentlessReduction,
-                        momentum = number(rushCfg.minimumMomentumSeconds, 2.0),
                     }),
                     {
                         l10n('PerkRequirementArmor', { value = armorRelentlessReq }),
@@ -2778,7 +2753,7 @@ local function registerPerks()
         local juggernautCfg = armorCfg.juggernaut or {}
         local juggernautReduction = math.floor(number(juggernautCfg.armorWeightReduction, 0.10) * 100 + 0.5)
         local juggernautArmor = math.floor((number(juggernautCfg.armorRatingMultiplier, 1.10) - 1.0) * 100 + 0.5)
-        local juggernautStagger = math.floor((1.0 - number(juggernautCfg.incomingStaggerChanceMultiplier, 0.10)) * 100 + 0.5)
+        local juggernautStagger = math.floor((1.0 - number(juggernautCfg.incomingStaggerForceMultiplier, 0.10)) * 100 + 0.5)
         local juggernautRequired = int(juggernautCfg.requiredArmoredBodyPieces, 7)
         local juggernautTotal = int(juggernautCfg.totalArmoredBodySlots, 8)
         registerTreePerk(framework, {
@@ -3046,14 +3021,14 @@ local function registerPerks()
                 mod = 'Morrowind Requiem', type = skillsSection, group = treeName('PerkTreeEvasionName'),
                 shapeSize = { 520, 700 },
                 positions = {
-                    [agilityId] = { 0.50, 0.91 },
-                    [dodgeId] = { 0.22, 0.73 },
-                    [finesseId] = { 0.48, 0.70 },
-                    [agileId] = { 0.78, 0.70 },
-                    [dexterityId] = { 0.40, 0.46 },
-                    [vexingId] = { 0.65, 0.46 },
-                    [windId] = { 0.35, 0.28 },
-                    [meteoricId] = { 0.50, 0.08 },
+                    [agilityId] = {0.5,0.91},
+                    [dodgeId] = {0.14,0.73},
+                    [finesseId] = {0.55,0.72},
+                    [agileId] = {0.9,0.72},
+                    [dexterityId] = {0.55,0.5},
+                    [vexingId] = {0.8,0.5},
+                    [windId] = {0.55,0.3},
+                    [meteoricId] = {0.55,0.08},
                 },
             })
             if DEBUG then
@@ -3171,7 +3146,10 @@ local function registerPerks()
                 cost = 0,
                 localizedName = function() return l10n(perkName) end,
                 localizedDescription = function()
-                    return descriptionWithPoints(l10n(perkDesc, { percent = masteryDiscount }))
+                    return descriptionWithPoints(l10n(perkDesc, {
+                        percent = masteryDiscount,
+                        durationPercent = (altCfg.durationPercentPerSkillByRank or {})[perkKey] or 0,
+                    }))
                 end,
                 art = 'textures\\levelup\\mage',
                 onAdd = function() setAlterationActive(perkKey, true, perkId) end,
@@ -3210,6 +3188,57 @@ local function registerPerks()
             order = 25, parent = 'requiem.alteration.novice',
         })
 
+        registerTreePerk(framework, {
+            id = 'requiem.alteration.empowered_casting',
+            requirements = {
+                minimumBaseSkillRequirement('alteration', altReq.empoweredCasting, 'PerkRequirementAlteration'),
+                ownedPerkRequirement('requiem.alteration.apprentice', 'PerkAlterationApprenticeName'),
+                pointRequirement('requiem.alteration.empowered_casting'),
+            },
+            cost = 0,
+            localizedName = function() return l10n('PerkAlterationEmpoweredCastingName') end,
+            localizedDescription = function()
+                local def = (((balance.magicCasting or {}).spells or {}).requiem_alt_mage_armor_1 or {}).empowered or {}
+                return descriptionWithPoints(l10n('PerkAlterationEmpoweredCastingDescription', {
+                    duration = def.durationMultiplier or 1, cost = def.magickaMultiplier or 1,
+                }))
+            end,
+            art = 'textures\\levelup\\mage',
+            onAdd = function() setAlterationActive('empoweredCasting', true, 'requiem.alteration.empowered_casting') end,
+            onRemove = function() setAlterationActive('empoweredCasting', false, 'requiem.alteration.empowered_casting') end,
+        }, {
+            id = altTree.id, type = altTree.type, group = altTree.group,
+            order = 24, parent = 'requiem.alteration.apprentice',
+        })
+
+        for _, def in ipairs({
+            {key='stability', suffix='stability', name='Stability', order=35,
+                parent='requiem.alteration.adept', parentName='PerkAlterationAdeptName'},
+            {key='spellArmor', suffix='spell_armor', name='SpellArmor', order=45,
+                parent='requiem.alteration.improved_mage_armor', parentName='PerkAlterationImprovedMageArmorName'},
+        }) do
+            local key, id, name = def.key, 'requiem.alteration.' .. def.suffix, def.name
+            local pcfg = altCfg[key]
+            local reqs = {minimumBaseSkillRequirement('alteration', pcfg.minimumBaseSkill, 'PerkRequirementAlteration')}
+            if def.parent then reqs[#reqs+1]=ownedPerkRequirement(def.parent, def.parentName) end
+            reqs[#reqs+1]=pointRequirement(id)
+            registerTreePerk(framework, {
+                id=id, requirements=reqs, cost=0,
+                localizedName=function()return l10n('PerkAlteration'..name..'Name')end,
+                localizedDescription=function()
+                    return descriptionWithPoints(l10n('PerkAlteration'..name..'Description', {
+                        duration=math.floor(((altCfg.stability.durationMultiplier)-1)*100+.5),
+                        upkeep=math.floor((1-altCfg.stability.channelUpkeepMultiplier)*100+.5),
+                        armored=math.floor(altCfg.spellArmor.armoredElementalSpecialProtection*100+.5),
+                        unarmored=math.floor(altCfg.spellArmor.unarmoredElementalSpecialProtection*100+.5),
+                    }))
+                end,
+                art='textures\\levelup\\mage',
+                onAdd=function()setAlterationActive(key,true,id)end,
+                onRemove=function()setAlterationActive(key,false,id)end,
+            }, {id=altTree.id,type=altTree.type,group=altTree.group,order=def.order,parent=def.parent})
+        end
+
         if type(framework.registerConstellation) == 'function' then
             framework.registerConstellation({
                 mod = 'Morrowind Requiem', type = skillsSection, group = altTree.group,
@@ -3218,16 +3247,337 @@ local function registerPerks()
                     ['requiem.alteration.novice'] = { 0.50, 0.92 },
                     ['requiem.alteration.apprentice'] = { 0.50, 0.72 },
                     ['requiem.alteration.improved_mage_armor'] = { 0.18, 0.65 },
+                    ['requiem.alteration.spell_armor'] = { 0.18, 0.32 },
+                    ['requiem.alteration.stability'] = { 0.82, 0.42 },
+                    ['requiem.alteration.empowered_casting'] = { 0.82, 0.65 },
                     ['requiem.alteration.adept'] = { 0.50, 0.52 },
                     ['requiem.alteration.expert'] = { 0.50, 0.32 },
                     ['requiem.alteration.master'] = { 0.50, 0.12 },
                 },
             })
             if DEBUG and requiemDebugEnabled() then
-                print('[Requiem:PerkTreeUI] Registered constellation | Morrowind Requiem -> ' .. skillsSection .. ' -> ' .. altTree.group .. ' | nodes=6 | mastery + Improved Mage Armor')
+                print('[Requiem:PerkTreeUI] Registered constellation | Morrowind Requiem -> ' .. skillsSection .. ' -> ' .. altTree.group .. ' | nodes=9 | mastery + Improved Mage Armor + Empowered Alteration + Stability + Spell Armor')
             end
         end
     end
+
+    -- Destruction base tree: graph requirements are authoritative for edges.
+    do
+        local destCfg = cfg.destruction or {}
+        if destCfg.enabled ~= false then
+            local tree = { id='destruction', type=skillsSection, group=treeName('PerkTreeDestructionName') }
+            local positions = {}
+            local previousId, previousName
+            for index, def in ipairs({
+                {key='novice', name='Novice',pos={0.5,0.94}}, {key='apprentice', name='Apprentice',pos={0.5,0.76}},
+                {key='adept', name='Adept',pos={0.5,0.55}}, {key='expert', name='Expert',pos={0.5,0.33}},
+                {key='master', name='Master',pos={0.5,0.11}}, {key='empoweredCasting', name='EmpoweredCasting',pos={0.74,0.48}},
+            }) do
+                local key = def.key
+                local id = 'requiem.destruction.' .. (key == 'empoweredCasting' and 'empowered_casting' or key)
+                local name = 'PerkDestruction' .. def.name .. 'Name'
+                local desc = 'PerkDestruction' .. def.name .. 'Description'
+                local parent, parentName = previousId, previousName
+                if key == 'empoweredCasting' then
+                    parent,parentName='requiem.destruction.apprentice','PerkDestructionApprenticeName'
+                end
+                local requirements = {
+                    minimumBaseSkillRequirement('destruction', (destCfg[key] or {}).minimumBaseSkill, 'PerkRequirementDestruction'),
+                }
+                if parent then requirements[#requirements+1] = ownedPerkRequirement(parent, parentName) end
+                requirements[#requirements+1] = pointRequirement(id)
+                registerTreePerk(framework, {
+                    id=id, requirements=requirements, cost=0,
+                    localizedName=function() return l10n(name) end,
+                    localizedDescription=function()
+                        return descriptionWithPoints(l10n(desc, {
+                            percent=math.floor((1-number(destCfg.masteryCostMultiplier, 0.45))*100+0.5),
+                        }))
+                    end,
+                    art='textures\\levelup\\mage',
+                    onAdd=function() setDestructionActive(key, true, id) end,
+                    onRemove=function() setDestructionActive(key, false, id) end,
+                }, {id=tree.id, type=tree.type, group=tree.group, order=index*10, parent=parent})
+                positions[id] = def.pos
+                previousId, previousName = id, name
+            end
+            -- Each branch perk has one graph prerequisite: Apprentice for the
+            -- first tier, then the preceding perk in its own elemental branch.
+            for _,branch in ipairs({
+                {x=0.02, names={'Pyromancy','Cremation','FireMastery'},
+                    keys={'pyromancy','cremation','fire_mastery'}},
+                {x=0.26, names={'Cryomancy','DeepFreeze','FrostMastery'},
+                    keys={'cryomancy','deep_freeze','frost_mastery'}},
+                {x=0.98, names={'Electromancy','ElectrostaticDischarge','LightningMastery'},
+                    keys={'electromancy','electrostatic_discharge','lightning_mastery'}},
+            }) do
+                for tier,key in ipairs(branch.keys) do
+                    local id='requiem.destruction.'..key
+                    local parent=tier==1 and 'requiem.destruction.apprentice'
+                        or 'requiem.destruction.'..branch.keys[tier-1]
+                    local requirements={minimumBaseSkillRequirement('destruction',
+                        (destCfg[key] or {}).minimumBaseSkill,'PerkRequirementDestruction'),
+                        ownedPerkRequirement(parent,tier==1 and 'PerkDestructionApprenticeName'
+                            or 'PerkDestruction'..branch.names[tier-1]..'Name')}
+                    requirements[#requirements+1]=pointRequirement(id)
+                    local name='PerkDestruction'..branch.names[tier]..'Name'
+                    local desc='PerkDestruction'..branch.names[tier]..'Description'
+                    registerTreePerk(framework,{
+                        id=id,requirements=requirements,cost=0,
+                        localizedName=function() return l10n(name) end,
+                        localizedDescription=function()
+                            local balanceCfg=balance.destructionPerks
+                            return descriptionWithPoints(l10n(desc,{
+                                perSkill=balanceCfg.elementalPowerPerBaseSkillPercent,
+                                extra=balanceCfg.mastery.extraPowerPercent,
+                                cost=balanceCfg.mastery.costReductionPercent,
+                                resistance=balanceCfg.mastery.resistanceBonusPercent,
+                                freezeDuration=balanceCfg.freeze.durationSeconds,
+                                freezeCooldown=balanceCfg.freeze.cooldownSeconds,
+                                shockCooldown=balanceCfg.shock.cooldownSeconds,
+                            }))
+                        end,
+                        art='textures\\levelup\\mage',
+                        onAdd=function() setDestructionActive(key,true,id) end,
+                        onRemove=function() setDestructionActive(key,false,id) end,
+                    },{id=tree.id,type=tree.type,group=tree.group,order=60+tier*10,parent=parent})
+                    positions[id]={branch.x,({0.55,0.33,0.11})[tier]}
+                end
+            end
+            if type(framework.registerConstellation) == 'function' then
+                framework.registerConstellation({mod='Morrowind Requiem', type=tree.type,
+                    group=tree.group, shapeSize={960,760}, positions=positions})
+            end
+        end
+    end
+    -- End Destruction base tree.
+
+    -- Mysticism base tree: graph requirements are authoritative for edges.
+    do
+        local mystCfg = cfg.mysticism or {}
+        if mystCfg.enabled ~= false then
+            local tree = { id='mysticism', type=skillsSection, group=treeName('PerkTreeMysticismName') }
+            local positions = {}
+            local previousId, previousName
+            for index, def in ipairs({
+                {key='novice', name='Novice',pos={0.5,0.94}}, {key='apprentice', name='Apprentice',pos={0.5,0.76}},
+                {key='adept', name='Adept',pos={0.5,0.58}}, {key='expert', name='Expert',pos={0.5,0.38}},
+                {key='master', name='Master',pos={0.5,0.16}}, {key='empoweredCasting', name='EmpoweredCasting',pos={0.74,0.64}},
+                {key='empowered_teleportation', name='EmpoweredTeleportation',pos={0.74,0.22}},
+                {key='spatial_mastery', name='SpatialMastery',pos={0.74,0.04}},
+                {key='improved_wards',name='ImprovedWards',pos={0.02,0.82}},
+                {key='magic_resistance_1',name='MagicResistanceI',parent='apprentice',parentName='Apprentice',pos={0.02,0.6}},
+                {key='magic_resistance_2',name='MagicResistanceII',parent='magic_resistance_1',parentName='MagicResistanceI',pos={0.02,0.4}},
+                {key='magic_resistance_3',name='MagicResistanceIII',parent='magic_resistance_2',parentName='MagicResistanceII',pos={0.02,0.2}},
+                {key='metamagical_thesis',name='MetamagicalThesis',parent='expert',parentName='Expert',pos={0.98,0.28}},
+                {key='magical_absorption',name='MagicalAbsorption',parent='metamagical_thesis',parentName='MetamagicalThesis',pos={0.98,0.08}},
+            }) do
+                local key = def.key
+                local id = 'requiem.mysticism.' .. (key == 'empoweredCasting' and 'empowered_casting' or key)
+                local name = 'PerkMysticism' .. def.name .. 'Name'
+                local desc = 'PerkMysticism' .. def.name .. 'Description'
+                local parent, parentName = previousId, previousName
+                if def.independent then
+                    parent,parentName=nil,nil
+                elseif def.parent then
+                    parent,parentName='requiem.mysticism.'..def.parent,'PerkMysticism'..def.parentName..'Name'
+                elseif key == 'improved_wards' then
+                    parent,parentName='requiem.mysticism.novice','PerkMysticismNoviceName'
+                elseif key == 'empoweredCasting' then
+                    parent, parentName = 'requiem.mysticism.apprentice', 'PerkMysticismApprenticeName'
+                elseif key == 'empowered_teleportation' then
+                    parent, parentName = 'requiem.mysticism.expert', 'PerkMysticismExpertName'
+                elseif key == 'spatial_mastery' then
+                    parent, parentName = 'requiem.mysticism.empowered_teleportation', 'PerkMysticismEmpoweredTeleportationName'
+                end
+                local requirements = {
+                    minimumBaseSkillRequirement('mysticism', (mystCfg[key] or {}).minimumBaseSkill, 'PerkRequirementMysticism'),
+                }
+                if parent then requirements[#requirements+1] = ownedPerkRequirement(parent, parentName) end
+                requirements[#requirements+1] = pointRequirement(id)
+                registerTreePerk(framework, {
+                    id=id, requirements=requirements, cost=0,
+                    localizedName=function() return l10n(name) end,
+                    localizedDescription=function()
+                        if (mystCfg[key] or {}).bonusPercent then
+                            return descriptionWithPoints(l10n(desc,{percent=mystCfg[key].bonusPercent}))
+                        end
+                        if key == 'spatial_mastery' then
+                            return descriptionWithPoints(l10n(desc, {
+                                baseCooldown=balance.spatialTeleport.cooldownSeconds,
+                                cooldown=balance.spatialTeleport.masteryCooldownSeconds,
+                                multiplier=balance.spatialTeleport.masteryDodgeDistanceMultiplier,
+                            }))
+                        end
+                        return descriptionWithPoints(l10n(desc, {
+                            percent=math.floor((1-number(mystCfg.masteryCostMultiplier, 0.45))*100+0.5),
+                        }))
+                    end,
+                    art='textures\\levelup\\mage',
+                    onAdd=function() setMysticismActive(key, true, id) end,
+                    onRemove=function() setMysticismActive(key, false, id) end,
+                }, {id=tree.id, type=tree.type, group=tree.group, order=index*10, parent=parent})
+                positions[id] = def.pos
+                previousId, previousName = id, name
+            end
+            local dodgeId = 'requiem.mysticism.mystic_dodge'
+            registerTreePerk(framework, {
+                id=dodgeId, cost=0,
+                requirements={minimumBaseSkillRequirement('mysticism', mystCfg.mystic_dodge.minimumBaseSkill,
+                    'PerkRequirementMysticism'), ownedPerkRequirement('requiem.mysticism.adept', 'PerkMysticismAdeptName'), pointRequirement(dodgeId)},
+                localizedName=function() return l10n('MysticDodgeName') end,
+                localizedDescription=function() return descriptionWithPoints(l10n('MysticDodgePerkDescription')) end,
+                art='textures\\levelup\\mage',
+                onAdd=function() setMysticismActive('mystic_dodge', true, dodgeId) end,
+                onRemove=function() setMysticismActive('mystic_dodge', false, dodgeId) end,
+            }, {id=tree.id,type=tree.type,group=tree.group,order=70,parent='requiem.mysticism.adept'})
+            positions[dodgeId] = {0.26,0.40}
+            if type(framework.registerConstellation) == 'function' then
+                framework.registerConstellation({mod='Morrowind Requiem', type=tree.type,
+                    group=tree.group, shapeSize={500,560}, positions=positions})
+            end
+        end
+    end
+    -- End Mysticism base tree.
+
+    -- Illusion base tree: only implemented spell families and prerequisites.
+    do
+        local illusionCfg=cfg.illusion or {}
+        if illusionCfg.enabled~=false then
+            local tree={id='illusion',type=skillsSection,group=treeName('PerkTreeIllusionName')}
+            local positions={}
+            for index,def in ipairs({
+                {key='novice',name='Novice',x=0.5,y=0.94},
+                {key='apprentice',name='Apprentice',parent='novice',parentName='Novice',x=0.5,y=0.76},
+                {key='adept',name='Adept',parent='apprentice',parentName='Apprentice',x=0.5,y=0.55},
+                {key='expert',name='Expert',parent='adept',parentName='Adept',x=0.5,y=0.31},
+                {key='visual_manipulation',name='VisualManipulation',parent='apprentice',parentName='Apprentice',x=0.26,y=0.55},
+                {key='acoustic_manipulation',name='AcousticManipulation',parent='apprentice',parentName='Apprentice',x=0.02,y=0.55},
+                {key='emotional_manipulation',name='EmotionalManipulation',parent='apprentice',parentName='Apprentice',x=0.98,y=0.55},
+                {key='mind_manipulation',name='MindManipulation',parent='emotional_manipulation',parentName='EmotionalManipulation',x=0.98,y=0.31},
+                {key='pain_and_suffering',name='PainAndSuffering',parent='mind_manipulation',parentName='MindManipulation',x=0.98,y=0.07},
+            }) do
+                local key=def.key
+                local id='requiem.illusion.'..key
+                local name='PerkIllusion'..def.name..'Name'
+                local description='PerkIllusion'..def.name..'Description'
+                local parent=def.parent and 'requiem.illusion.'..def.parent or nil
+                local requirements={minimumBaseSkillRequirement('illusion',
+                    (illusionCfg[key] or {}).minimumBaseSkill,'PerkRequirementIllusion')}
+                if parent then
+                    requirements[#requirements+1]=ownedPerkRequirement(parent,'PerkIllusion'..def.parentName..'Name')
+                end
+                requirements[#requirements+1]=pointRequirement(id)
+                registerTreePerk(framework,{
+                    id=id,requirements=requirements,cost=0,
+                    localizedName=function()return l10n(name)end,
+                    localizedDescription=function()
+                        if key=='emotional_manipulation' or key=='mind_manipulation' or key=='pain_and_suffering' then
+                            local family=illusionCfg[key] or {}
+                            return descriptionWithPoints(l10n(description,{
+                                percent=number(family.powerBonusAtSkill100,0)*100,
+                                skill=number(family.scalingSkillCap,100),
+                            }))
+                        end
+                        if key=='visual_manipulation' or key=='acoustic_manipulation' then
+                            local family=illusionCfg[key] or {}
+                            return descriptionWithPoints(l10n(description,{
+                                percent=number(family.upkeepReductionAtSkill100,0)*100,
+                                skill=number(family.scalingSkillCap,100),
+                            }))
+                        end
+                        return descriptionWithPoints(l10n(description,{
+                            percent=math.floor((1-number(illusionCfg.masteryCostMultiplier,.45))*100+.5),
+                        }))
+                    end,
+                    art='textures\\levelup\\mage',
+                    onAdd=function()setIllusionActive(key,true,id)end,
+                    onRemove=function()setIllusionActive(key,false,id)end,
+                },{id=tree.id,type=tree.type,group=tree.group,order=index*10,parent=parent})
+                positions[id]={def.x,def.y}
+            end
+            if type(framework.registerConstellation)=='function' then
+                framework.registerConstellation({mod='Morrowind Requiem',type=tree.type,
+                    group=tree.group,shapeSize={500,440},positions=positions})
+            end
+        end
+    end
+    -- End Illusion base tree.
+
+    -- Restoration rank mastery; prerequisites also create the visible graph.
+    do
+        local restCfg=cfg.restoration or {}
+        if restCfg.enabled~=false then
+            local tree={id='restoration',type=skillsSection,group=treeName('PerkTreeRestorationName')}
+            local positions={}
+            local previousId,previousName
+            for index,def in ipairs({
+                {key='novice',name='Novice',pos={0.5,0.94}}, {key='apprentice',name='Apprentice',pos={0.5,0.76}},
+                {key='adept',name='Adept',pos={0.5,0.55}}, {key='expert',name='Expert',pos={0.5,0.33}},
+                {key='master',name='Master',pos={0.5,0.11}}, {key='empoweredCasting',name='EmpoweredCasting',pos={0.74,0.55}},
+            }) do
+                local id='requiem.restoration.'..(def.key=='empoweredCasting' and 'empowered_casting' or def.key)
+                local name='PerkRestoration'..def.name..'Name'
+                local description='PerkRestoration'..def.name..'Description'
+                local parent,parentName=previousId,previousName
+                if def.key=='empoweredCasting' then
+                    parent,parentName='requiem.restoration.apprentice','PerkRestorationApprenticeName'
+                end
+                local requirements={minimumBaseSkillRequirement('restoration',
+                    (restCfg[def.key] or {}).minimumBaseSkill,'PerkRequirementRestoration')}
+                if parent then requirements[#requirements+1]=ownedPerkRequirement(parent,parentName) end
+                requirements[#requirements+1]=pointRequirement(id)
+                local key=def.key
+                registerTreePerk(framework,{
+                    id=id,requirements=requirements,cost=0,
+                    localizedName=function() return l10n(name) end,
+                    localizedDescription=function() return descriptionWithPoints(l10n(description,{
+                        percent=math.floor((1-number(restCfg.masteryCostMultiplier,0.45))*100+0.5),
+                    })) end,
+                    art='textures\\levelup\\mage',
+                    onAdd=function() setRestorationActive(key,true,id) end,
+                    onRemove=function() setRestorationActive(key,false,id) end,
+                },{id=tree.id,type=tree.type,group=tree.group,order=index*10,parent=parent})
+                positions[id]=def.pos
+                previousId,previousName=id,name
+            end
+            for index,def in ipairs({
+                {key='focusedMind',suffix='focused_mind',name='FocusedMind',
+                    parent='requiem.restoration.apprentice',parentName='PerkRestorationApprenticeName',x=0.02,y=0.55},
+                {key='improvedHealing',suffix='improved_healing',name='ImprovedHealing',
+                    parent='requiem.restoration.apprentice',parentName='PerkRestorationApprenticeName',x=0.26,y=0.55},
+                {key='respite',suffix='respite',name='Respite',
+                    parent='requiem.restoration.improved_healing',parentName='PerkRestorationImprovedHealingName',x=0.26,y=0.29},
+                {key='exorcism',suffix='exorcism',name='Exorcism',
+                    parent='requiem.restoration.apprentice',parentName='PerkRestorationApprenticeName',x=0.98,y=0.55},
+            }) do
+                local id='requiem.restoration.'..def.suffix
+                local requirements={}
+                if restCfg[def.key].minimumBaseSkill~=nil then
+                    requirements[#requirements+1]=minimumBaseSkillRequirement('restoration',
+                        restCfg[def.key].minimumBaseSkill,'PerkRequirementRestoration')
+                end
+                requirements[#requirements+1]=ownedPerkRequirement(def.parent,def.parentName)
+                requirements[#requirements+1]=pointRequirement(id)
+                local key=def.key
+                registerTreePerk(framework,{
+                    id=id,requirements=requirements,cost=0,
+                    localizedName=function()return l10n('PerkRestoration'..def.name..'Name')end,
+                    localizedDescription=function()return descriptionWithPoints(l10n('PerkRestoration'..def.name..'Description'))end,
+                    art='textures\\levelup\\mage',
+                    onAdd=function()setRestorationActive(key,true,id)end,
+                    onRemove=function()setRestorationActive(key,false,id)end,
+                },{id=tree.id,type=tree.type,group=tree.group,order=60+index*10,parent=def.parent,
+                    x=def.x,y=def.y})
+                positions[id]={def.x,def.y}
+            end
+            if type(framework.registerConstellation)=='function' then
+                framework.registerConstellation({mod='Morrowind Requiem',type=tree.type,
+                    group=tree.group,shapeSize={500,560},positions=positions})
+            end
+        end
+    end
+    -- End Restoration base tree.
 
     if conjCfg.enabled ~= false then
         local conjTree = { id = 'conjuration', type = skillsSection, group = treeName('PerkTreeConjurationName') }
@@ -3578,29 +3928,29 @@ local function registerPerks()
             framework.registerConstellation({
                 mod = 'Morrowind Requiem', type = skillsSection, group = conjTree.group,
                 shapeSize = { 700, 560 },
-                -- Bottom-up: mastery spine in the centre, casting/limit branch
-                -- left, Daedric binding right, Necromancy far right.
+                -- Strictly rising branches: mystic weapons far left, casting/limit
+                -- left, mastery centre, binding/Oblivion right, Necromancy far right.
                 positions = {
-                    ['requiem.conjuration.novice'] = { 0.50, 0.92 },
-                    ['requiem.conjuration.apprentice'] = { 0.50, 0.72 },
-                    ['requiem.conjuration.empowered_casting'] = { 0.18, 0.70 },
-                    ['requiem.conjuration.cognitive_flexibility_1'] = { 0.18, 0.46 },
-                    ['requiem.conjuration.cognitive_flexibility_2'] = { 0.18, 0.12 },
-                    ['requiem.conjuration.stabilized_binding'] = { 0.68, 0.70 },
-                    ['requiem.conjuration.extended_binding'] = { 0.68, 0.46 },
-                    ['requiem.conjuration.elemental_binding'] = { 0.82, 0.46 },
-                    ['requiem.conjuration.oblivion_knowledge'] = { 0.82, 0.27 },
-                    ['requiem.conjuration.oblivion_dominion'] = { 0.82, 0.08 },
-                    ['requiem.conjuration.necromancy'] = { 0.96, 0.70 },
-                    ['requiem.conjuration.ritualism'] = { 0.96, 0.46 },
-                    ['requiem.conjuration.dark_infusion'] = { 0.96, 0.22 },
-                    ['requiem.conjuration.adept'] = { 0.50, 0.52 },
-                    ['requiem.conjuration.expert'] = { 0.50, 0.32 },
-                    ['requiem.conjuration.mystic_binding'] = { 0.32, 0.46 },
-                    ['requiem.conjuration.mystic_maelstrom'] = { 0.32, 0.34 },
-                    ['requiem.conjuration.mystic_banishment'] = { 0.32, 0.22 },
-                    ['requiem.conjuration.mystic_disruption'] = { 0.32, 0.10 },
-                    ['requiem.conjuration.master'] = { 0.50, 0.12 },
+                    ['requiem.conjuration.novice'] = {0.48,0.94},
+                    ['requiem.conjuration.apprentice'] = {0.48,0.8},
+                    ['requiem.conjuration.empowered_casting'] = {0.24,0.66},
+                    ['requiem.conjuration.cognitive_flexibility_1'] = {0.24,0.5},
+                    ['requiem.conjuration.cognitive_flexibility_2'] = {0.24,0.06},
+                    ['requiem.conjuration.stabilized_binding'] = {0.72,0.7},
+                    ['requiem.conjuration.extended_binding'] = {0.72,0.6},
+                    ['requiem.conjuration.elemental_binding'] = {0.72,0.5},
+                    ['requiem.conjuration.oblivion_knowledge'] = {0.72,0.3},
+                    ['requiem.conjuration.oblivion_dominion'] = {0.72,0.06},
+                    ['requiem.conjuration.necromancy'] = {0.96,0.7},
+                    ['requiem.conjuration.ritualism'] = {0.96,0.46},
+                    ['requiem.conjuration.dark_infusion'] = {0.96,0.22},
+                    ['requiem.conjuration.adept'] = {0.48,0.66},
+                    ['requiem.conjuration.expert'] = {0.48,0.5},
+                    ['requiem.conjuration.mystic_binding'] = {0.01,0.72},
+                    ['requiem.conjuration.mystic_maelstrom'] = {0.01,0.52},
+                    ['requiem.conjuration.mystic_banishment'] = {0.01,0.32},
+                    ['requiem.conjuration.mystic_disruption'] = {0.01,0.12},
+                    ['requiem.conjuration.master'] = {0.48,0.3},
                 },
             })
             if DEBUG then
@@ -3723,7 +4073,7 @@ local function registerPerks()
                     ['requiem.smithing.ebony']      = { 0.79, 0.34 },
                     ['requiem.smithing.daedric']    = { 0.84, 0.12 },
 
-                    ['requiem.smithing.legendary']  = { 0.95, 0.94 },
+                    ['requiem.smithing.legendary']  = {0.95,0.7},
                 },
             })
             if DEBUG then
@@ -3735,15 +4085,15 @@ local function registerPerks()
     registered = true
     if DEBUG then
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:Perks] Registered 17 melee progression perks + 24 weapon focus rank-I/II/III perks + 7 Block perks + 5 Armor physical perks + 8 Evasion perks + 4 Armor casting perks + 8 Conjuration perks + 9 Smithing perks + 8 Sneak perks + 3 Security perks + 3 Pickpocket perks + 11 Marksman perks + 4 active Speechcraft perks + 12 Alchemy perks (shared root + Potion/Mutation/Poison branches) + 4 Enchanting perks | Framework cost=0 + Requiem currency | starter=%d | legacyGrant=%s | 1H Mastery %d -> Penetrating %d | 2H Mastery %d -> Barbaric %d | Block Improved %d / Parry %d / Experienced %d / Elemental %d / Defensive %d / Charge %d',
-            int(cfg.startingPerkPoints, 5), tostring(cfg.grantStartingPerkPointsToExistingSave == true),
+            '[Requiem:Perks] Registered 17 melee progression perks + 24 weapon focus rank-I/II/III perks + 7 Block perks + 5 Armor physical perks + 8 Evasion perks + 4 Armor casting perks + 8 Conjuration perks + 9 Smithing perks + 8 Sneak perks + 3 Security perks + 3 Pickpocket perks + 11 Marksman perks + 4 active Speechcraft perks + 12 Alchemy perks (shared root + Potion/Mutation/Poison branches) + 4 Enchanting perks | Requiem registry + currency | starter=%d | 1H Mastery %d -> Penetrating %d | 2H Mastery %d -> Barbaric %d | Block Improved %d / Parry %d / Experienced %d / Elemental %d / Defensive %d / Charge %d',
+            int(cfg.startingPerkPoints, 5),
             oneMasterReq, onePenReq, twoMasterReq, twoBarbaricReq,
             blockImprovedReq, blockParryReq, blockExperiencedReq, blockElementalReq, blockDefensiveReq, blockChargeReq
         )) end
     end
 end
 
--- Framework README requires registration from the body of a PLAYER script.
+-- Register the existing canonical definitions in this player-owned registry.
 registerPerks()
 installSmithingRecipeGate()
 
@@ -3935,9 +4285,9 @@ local function sneakHeavyArmorWorn()
     return false
 end
 
-local function sneakAcrobaticsKnockdownChanceMultiplier()
+local function sneakAcrobaticsKnockdownForceMultiplier()
     if not active.sneak.acrobatics or sneakHeavyArmorWorn() then return 1.0 end
-    return math.max(0.0, number((((cfg.sneak or {}).acrobatics or {}).specialKnockdownChanceMultiplier), 0.50))
+    return math.max(0.0, number((((cfg.sneak or {}).acrobatics or {}).specialKnockdownForceMultiplier), 0.50))
 end
 
 local function sneakFallDamageMultiplier()
@@ -3980,10 +4330,10 @@ local function armorRatingMultiplier(skillId)
     return math.max(0.0, number((((cfg.armor or {}).juggernaut or {}).armorRatingMultiplier), 1.10))
 end
 
-local function incomingStaggerChanceMultiplier()
+local function incomingStaggerForceMultiplier()
     local _, _, _, qualified = juggernautSetStatus()
     if not qualified then return 1.0 end
-    return math.max(0.0, number((((cfg.armor or {}).juggernaut or {}).incomingStaggerChanceMultiplier), 0.10))
+    return math.max(0.0, number((((cfg.armor or {}).juggernaut or {}).incomingStaggerForceMultiplier), 0.10))
 end
 local function athleticsFatigueMultiplier() return 1.0 end
 local function guardAbsorptionMultiplier(toolKind)
@@ -4111,6 +4461,7 @@ local function marksmanStatus()
         rapidReload = active.marksman.rapidReload == true,
         powerShot = active.marksman.powerShot == true,
         stunningPrecision = active.marksman.stunningPrecision == true,
+        staggeringThrow = active.marksman.staggeringThrow == true,
     }
 end
 
@@ -4261,6 +4612,10 @@ local function hasMagicMastery(school, rank)
     school, rank = tostring(school), tostring(rank)
     if school == 'conjuration' then return active.conjuration[rank] == true end
     if school == 'alteration' then return active.alteration[rank] == true end
+    if school == 'destruction' then return active.destruction[rank] == true end
+    if school == 'mysticism' then return active.mysticism[rank] == true end
+    if school == 'restoration' then return active.restoration[rank] == true end
+    if school == 'illusion' then return active.illusion[rank] == true end
     return false
 end
 
@@ -4353,6 +4708,21 @@ local function restoreActiveFromFunding()
     end
     for key, id in pairs({ improvedBlocking='requiem.block.improved_blocking', strongGrip='requiem.block.strong_grip', masterfulParry='requiem.block.masterful_parry', experiencedBlocking='requiem.block.experienced_blocking', elementalProtection='requiem.block.elemental_protection', defensiveStance='requiem.block.defensive_stance', unstoppableCharge='requiem.block.unstoppable_charge' }) do active.block[key] = stateData.funding[id] ~= nil end
     active.legendarySmith = stateData.funding['requiem.smithing.legendary'] ~= nil
+    for key in pairs(active.destruction) do
+        local suffix = key == 'empoweredCasting' and 'empowered_casting' or key
+        active.destruction[key] = stateData.funding['requiem.destruction.' .. suffix] ~= nil
+    end
+    for key in pairs(active.mysticism) do
+        local suffix = key == 'empoweredCasting' and 'empowered_casting' or key
+        active.mysticism[key] = stateData.funding['requiem.mysticism.' .. suffix] ~= nil
+    end
+    for key in pairs(active.restoration) do
+        local suffix=restorationPerkSuffix[key] or key
+        active.restoration[key]=stateData.funding['requiem.restoration.'..suffix]~=nil
+    end
+    for key in pairs(active.illusion) do
+        active.illusion[key]=stateData.funding['requiem.illusion.'..key]~=nil
+    end
     active.conjuration.novice = stateData.funding['requiem.conjuration.novice'] ~= nil
     active.conjuration.apprentice = stateData.funding['requiem.conjuration.apprentice'] ~= nil
     active.conjuration.adept = stateData.funding['requiem.conjuration.adept'] ~= nil
@@ -4379,7 +4749,10 @@ local function restoreActiveFromFunding()
     active.alteration.adept = stateData.funding['requiem.alteration.adept'] ~= nil
     active.alteration.expert = stateData.funding['requiem.alteration.expert'] ~= nil
     active.alteration.master = stateData.funding['requiem.alteration.master'] ~= nil
+    active.alteration.stability = stateData.funding['requiem.alteration.stability'] ~= nil
+    active.alteration.spellArmor = stateData.funding['requiem.alteration.spell_armor'] ~= nil
     active.alteration.improvedMageArmor = stateData.funding['requiem.alteration.improved_mage_armor'] ~= nil
+    active.alteration.empoweredCasting = stateData.funding['requiem.alteration.empowered_casting'] ~= nil
     active.evasion.agility = stateData.funding['requiem.evasion.agility'] ~= nil
     active.evasion.dodge = stateData.funding['requiem.evasion.dodge'] ~= nil
     active.evasion.finesse = stateData.funding['requiem.evasion.finesse'] ~= nil
@@ -4421,14 +4794,17 @@ local function restoreActiveFromFunding()
     active.marksman.penetratingShot = stateData.funding['requiem.marksman.penetrating_shot'] ~= nil
     active.marksman.quickShot = stateData.funding['requiem.marksman.quick_shot'] ~= nil
     active.marksman.rapidReload = stateData.funding['requiem.marksman.rapid_reload'] ~= nil
+    active.marksman.powerShot = stateData.funding['requiem.marksman.power_shot'] ~= nil
+    active.marksman.stunningPrecision = stateData.funding['requiem.marksman.stunning_precision'] ~= nil
+    active.marksman.staggeringThrow = stateData.funding['requiem.marksman.staggering_throw'] ~= nil
     active.speechcraft.haggling = stateData.funding['requiem.speechcraft.haggling'] ~= nil
     active.speechcraft.silverTongue = stateData.funding['requiem.speechcraft.silver_tongue'] ~= nil
     active.speechcraft.merchant = stateData.funding['requiem.speechcraft.merchant'] ~= nil
     active.speechcraft.fencing = stateData.funding['requiem.speechcraft.fencing'] ~= nil
     active.alchemy.fundamentals = stateData.funding['requiem.alchemy.fundamentals'] ~= nil
-    active.alchemy.potionPractical = stateData.funding['requiem.alchemy.potion_practical'] ~= nil or stateData.funding['requiem.alchemy.practical'] ~= nil
-    active.alchemy.potionAdvanced = stateData.funding['requiem.alchemy.potion_advanced'] ~= nil or stateData.funding['requiem.alchemy.advanced'] ~= nil
-    active.alchemy.potionMaster = stateData.funding['requiem.alchemy.potion_master'] ~= nil or stateData.funding['requiem.alchemy.master'] ~= nil
+    active.alchemy.potionPractical = stateData.funding['requiem.alchemy.potion_practical'] ~= nil
+    active.alchemy.potionAdvanced = stateData.funding['requiem.alchemy.potion_advanced'] ~= nil
+    active.alchemy.potionMaster = stateData.funding['requiem.alchemy.potion_master'] ~= nil
     active.alchemy.poisonPractical = stateData.funding['requiem.alchemy.poison_practical'] ~= nil
     active.alchemy.poisonAdvanced = stateData.funding['requiem.alchemy.poison_advanced'] ~= nil
     active.alchemy.poisonMaster = stateData.funding['requiem.alchemy.poison_master'] ~= nil
@@ -4451,10 +4827,10 @@ local function onInit()
     stateData = {
         starterUnlocked = false,
         starterPoints = 0,
-        migrationGrantApplied = false,
         funding = {},
         smithingKnowledge = {},
     }
+    for key in pairs(active.illusion) do active.illusion[key]=false end
     active.oneHandedMastery = false
     active.sneak.stealth1 = false
     active.sneak.stealth2 = false
@@ -4499,6 +4875,7 @@ local function onInit()
     active.conjuration.expert = false
     active.conjuration.master = false
     active.conjuration.empoweredCasting = false
+    active.alteration.empoweredCasting = false
     active.conjuration.cognitiveFlexibility1 = false
     active.conjuration.cognitiveFlexibility2 = false
     active.conjuration.stabilizedBinding = false
@@ -4548,6 +4925,7 @@ local function onInit()
 end
 
 local function onLoad(savedData)
+    for key in pairs(active.illusion) do active.illusion[key]=false end
     active.oneHandedMastery = false
     active.oneHandedMastery2 = false
     active.oneHandedPenetratingStrikes = false
@@ -4576,6 +4954,7 @@ local function onLoad(savedData)
     active.conjuration.expert = false
     active.conjuration.master = false
     active.conjuration.empoweredCasting = false
+    active.alteration.empoweredCasting = false
     active.conjuration.cognitiveFlexibility1 = false
     active.conjuration.cognitiveFlexibility2 = false
     active.conjuration.stabilizedBinding = false
@@ -4619,14 +4998,12 @@ local function onLoad(savedData)
     if type(savedData) == 'table' and type(savedData.requiemPerkState) == 'table' then
         stateData = copyTable(savedData.requiemPerkState)
         normalizeState()
-        applyExistingSaveMigration()
         restoreActiveFromFunding()
         publishAlchemyPerkCap()
         if DEBUG then
             if requiemDebugEnabled() then print(string.format(
-                '[Requiem:Perks] Loaded save-specific perk state | starterUnlocked=%s | points=%d | migration=%s',
-                tostring(stateData.starterUnlocked), stateData.starterPoints,
-                tostring(stateData.migrationGrantApplied)
+                '[Requiem:Perks] Loaded save-specific perk state | starterUnlocked=%s | points=%d',
+                tostring(stateData.starterUnlocked), stateData.starterPoints
             )) end
         end
         return
@@ -4635,17 +5012,15 @@ local function onLoad(savedData)
     stateData = {
         starterUnlocked = false,
         starterPoints = 0,
-        migrationGrantApplied = false,
         funding = {},
         smithingKnowledge = {},
     }
-    applyExistingSaveMigration()
     restoreActiveFromFunding()
     publishAlchemyPerkCap()
     if DEBUG then
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:Perks] legacy save initialized | points=%d | migration=%s',
-            stateData.starterPoints, tostring(stateData.migrationGrantApplied)
+            '[Requiem:Perks] Fresh perk state initialized | points=%d',
+            stateData.starterPoints
         )) end
     end
 end
@@ -4667,130 +5042,26 @@ local function onSave()
     return { requiemPerkState = copyTable(stateData) }
 end
 
+-- Learned perks are permanent. Keep explicit rejection at the public owner
+-- boundary so other callers cannot remove them by bypassing the window.
+local function rejectPerkRemoval()
+    return false, 'permanent-perks'
+end
+
 return {
     interfaceName = 'RequiemPerks',
     interface = {
-        frameworkAvailable = function() return frameworkAvailable end,
-        isActive = function(id)
-            if id == 'requiem.longblade.measured_technique' then return active.oneHandedMastery end
-            if id == 'requiem.onehanded.mastery_2' then return active.oneHandedMastery2 end
-            if id == 'requiem.onehanded.penetrating_strikes' then return active.oneHandedPenetratingStrikes end
-            if id == 'requiem.onehanded.flurry_1' then return active.oneHandedFlurry1 end
-            if id == 'requiem.onehanded.flurry_2' then return active.oneHandedFlurry2 end
-            if id == 'requiem.onehanded.storm_of_steel' then return active.oneHandedStormOfSteel end
-            if id == 'requiem.onehanded.powerful_strike' then return active.oneHandedPowerfulStrike end
-            if id == 'requiem.onehanded.powerful_charge' then return active.oneHandedPowerfulCharge end
-            if id == 'requiem.onehanded.stunning_charge' then return active.oneHandedStunningCharge end
-            if id == 'requiem.axe.crushing_swing' then return active.twoHandedMastery end
-            if id == 'requiem.twohanded.mastery_2' then return active.twoHandedMastery2 end
-            if id == 'requiem.twohanded.barbaric_might' then return active.twoHandedBarbaricMight end
-            if id == 'requiem.twohanded.devastating_strike' then return active.twoHandedDevastatingStrike end
-            if id == 'requiem.twohanded.devastating_charge' then return active.twoHandedDevastatingCharge end
-            if id == 'requiem.twohanded.cleave' then return active.twoHandedCleave end
-            if id == 'requiem.twohanded.devastating_cleave' then return active.twoHandedDevastatingCleave end
-            if id == 'requiem.twohanded.mighty_strike' then return active.twoHandedMightyStrike end
-            for _, def in ipairs(FOCUS_TIER1_DEFS) do
-                if id == def.id then return active.weaponFocusTier1[def.key] == true end
-            end
-            for _, def in ipairs(FOCUS_TIER2_DEFS) do
-                if id == def.id then return active.weaponFocusTier2[def.key] == true end
-            end
-            for _, def in ipairs(FOCUS_TIER3_DEFS) do
-                if id == def.id then return active.weaponFocusTier3[def.key] == true end
-            end
-            local blockIds = { ['requiem.block.improved_blocking']='improvedBlocking', ['requiem.block.strong_grip']='strongGrip', ['requiem.block.masterful_parry']='masterfulParry', ['requiem.block.experienced_blocking']='experiencedBlocking', ['requiem.block.elemental_protection']='elementalProtection', ['requiem.block.defensive_stance']='defensiveStance', ['requiem.block.unstoppable_charge']='unstoppableCharge' }; if blockIds[id] then return active.block[blockIds[id]] == true end
-            if id == 'requiem.conjuration.novice' then return active.conjuration.novice end
-            if id == 'requiem.conjuration.apprentice' then return active.conjuration.apprentice end
-            if id == 'requiem.conjuration.adept' then return active.conjuration.adept end
-            if id == 'requiem.conjuration.expert' then return active.conjuration.expert end
-            if id == 'requiem.conjuration.master' then return active.conjuration.master end
-            if id == 'requiem.conjuration.empowered_casting' then return active.conjuration.empoweredCasting end
-            if id == 'requiem.conjuration.cognitive_flexibility_1' then return active.conjuration.cognitiveFlexibility1 end
-            if id == 'requiem.conjuration.cognitive_flexibility_2' then return active.conjuration.cognitiveFlexibility2 end
-            if id == 'requiem.conjuration.stabilized_binding' then return active.conjuration.stabilizedBinding end
-            if id == 'requiem.conjuration.extended_binding' then return active.conjuration.extendedBinding end
-            if id == 'requiem.conjuration.elemental_binding' then return active.conjuration.elementalBinding end
-            if id == 'requiem.conjuration.oblivion_knowledge' then return active.conjuration.oblivionKnowledge end
-            if id == 'requiem.conjuration.oblivion_dominion' then return active.conjuration.oblivionDominion end
-            if id == 'requiem.conjuration.necromancy' then return active.conjuration.necromancy end
-            if id == 'requiem.conjuration.ritualism' then return active.conjuration.ritualism end
-            if id == 'requiem.conjuration.dark_infusion' then return active.conjuration.darkInfusion end
-            if id == 'requiem.conjuration.mystic_binding' then return active.conjuration.mysticBinding end
-            if id == 'requiem.conjuration.mystic_maelstrom' then return active.conjuration.mysticMaelstrom end
-            if id == 'requiem.conjuration.mystic_banishment' then return active.conjuration.mysticBanishment end
-            if id == 'requiem.conjuration.mystic_disruption' then return active.conjuration.mysticDisruption end
-            if id == 'requiem.alteration.novice' then return active.alteration.novice end
-            if id == 'requiem.alteration.apprentice' then return active.alteration.apprentice end
-            if id == 'requiem.alteration.adept' then return active.alteration.adept end
-            if id == 'requiem.alteration.expert' then return active.alteration.expert end
-            if id == 'requiem.alteration.master' then return active.alteration.master end
-            if id == 'requiem.alteration.improved_mage_armor' then return active.alteration.improvedMageArmor end
-            if id == 'requiem.evasion.agility' then return active.evasion.agility end
-            if id == 'requiem.evasion.dodge' then return active.evasion.dodge end
-            if id == 'requiem.evasion.finesse' then return active.evasion.finesse end
-            if id == 'requiem.evasion.agile_spellcasting' then return active.evasion.agileSpellcasting end
-            if id == 'requiem.evasion.dexterity' then return active.evasion.dexterity end
-            if id == 'requiem.evasion.vexing_flanker' then return active.evasion.vexingFlanker end
-            if id == 'requiem.evasion.wind_walker' then return active.evasion.windWalker end
-            if id == 'requiem.evasion.meteoric_reflexes' then return active.evasion.meteoricReflexes end
-            if id == 'requiem.armor.conditioning' then return active.armor.conditioning end
-            if id == 'requiem.armor.relentless_onslaught' then return active.armor.relentlessOnslaught end
-            if id == 'requiem.armor.combat_training' then return active.armor.combatTraining end
-            if id == 'requiem.armor.fortitude' then return active.armor.fortitude end
-            if id == 'requiem.armor.power_of_the_combatant' then return active.armor.powerOfTheCombatant end
-            if id == 'requiem.armor.juggernaut' then return active.armor.juggernaut end
-            if id == 'requiem.armor.combat_casting' then return active.armor.combatCasting end
-            if id == 'requiem.armor.combat_trance' then return active.armor.combatTrance end
-            if id == 'requiem.armor.combat_meditation' then return active.armor.combatMeditation end
-            if id == 'requiem.armor.battle_mage' then return active.armor.battleMage end
-            if id == 'requiem.sneak.stealth_1' then return active.sneak.stealth1 end
-            if id == 'requiem.sneak.stealth_2' then return active.sneak.stealth2 end
-            if id == 'requiem.sneak.muffled_movement' then return active.sneak.muffledMovement end
-            if id == 'requiem.sneak.acrobatics' then return active.sneak.acrobatics end
-            if id == 'requiem.sneak.shadowrunner' then return active.sneak.shadowrunner end
-            if id == 'requiem.sneak.deft_strike' then return active.sneak.deftStrike end
-            if id == 'requiem.sneak.anatomical_lore' then return active.sneak.anatomicalLore end
-            if id == 'requiem.sneak.advanced_anatomical_lore' then return active.sneak.advancedAnatomicalLore end
-            if id == 'requiem.security.cheap_tricks' then return active.security.cheapTricks end
-            if id == 'requiem.security.locksmithing_lore' then return active.security.locksmithingLore end
-            if id == 'requiem.security.masterly_lockpicking' then return active.security.masterlyLockpicking end
-            if id == 'requiem.pickpocket.nimble_fingers' then return active.pickpocket.nimbleFingers end
-            if id == 'requiem.pickpocket.skilled_pickpocket' then return active.pickpocket.skilledPickpocket end
-            if id == 'requiem.pickpocket.master_pickpocket' then return active.pickpocket.masterPickpocket end
-            if id == 'requiem.marksman.ranged_combat_training' then return active.marksman.rangedCombatTraining end
-            if id == 'requiem.marksman.ranger' then return active.marksman.ranger end
-            if id == 'requiem.marksman.eagle_eye' then return active.marksman.eagleEye end
-            if id == 'requiem.marksman.marksman_focus' then return active.marksman.marksmanFocus end
-            if id == 'requiem.marksman.precise_aim' then return active.marksman.preciseAim end
-            if id == 'requiem.marksman.piercing_shot' then return active.marksman.piercingShot end
-            if id == 'requiem.marksman.penetrating_shot' then return active.marksman.penetratingShot end
-            if id == 'requiem.marksman.quick_shot' then return active.marksman.quickShot end
-            if id == 'requiem.marksman.rapid_reload' then return active.marksman.rapidReload end
-            if id == 'requiem.speechcraft.haggling' then return active.speechcraft.haggling end
-            if id == 'requiem.speechcraft.silver_tongue' then return active.speechcraft.silverTongue end
-            if id == 'requiem.speechcraft.merchant' then return active.speechcraft.merchant end
-            if id == 'requiem.speechcraft.fencing' then return active.speechcraft.fencing end
-            if id == 'requiem.alchemy.fundamentals' then return active.alchemy.fundamentals end
-            if id == 'requiem.alchemy.potion_practical' then return active.alchemy.potionPractical end
-            if id == 'requiem.alchemy.potion_advanced' then return active.alchemy.potionAdvanced end
-            if id == 'requiem.alchemy.potion_master' then return active.alchemy.potionMaster end
-            if id == 'requiem.alchemy.poison_practical' then return active.alchemy.poisonPractical end
-            if id == 'requiem.alchemy.poison_advanced' then return active.alchemy.poisonAdvanced end
-            if id == 'requiem.alchemy.poison_master' then return active.alchemy.poisonMaster end
-            if id == 'requiem.alchemy.night_vision' then return active.alchemy.nightVision end
-            if id == 'requiem.alchemy.regeneration' then return active.alchemy.regeneration end
-            if id == 'requiem.alchemy.immunization' then return active.alchemy.immunization end
-            if id == 'requiem.alchemy.fortified_muscles' then return active.alchemy.fortifiedMuscles end
-            if id == 'requiem.alchemy.alchemical_intellect' then return active.alchemy.alchemicalIntellect end
-            if id == 'requiem.enchanting.fundamentals' then return active.enchanting.fundamentals end
-            if id == 'requiem.enchanting.experienced' then return active.enchanting.experienced end
-            if id == 'requiem.enchanting.expert' then return active.enchanting.expert end
-            if id == 'requiem.enchanting.master' then return active.enchanting.master end
-            if id == 'requiem.smithing.legendary' then return active.legendarySmith end
-            local group = smithingCommon.byPerkId[id]
-            if group then return active.smithing[group.key] == true end
-            return false
-        end,
+        isAvailable = function() return registryAvailable end,
+        getPerkIDs = registry.getPerkIDs,
+        getPerk = registry.getPerk,
+        getPerkTrees = registry.getPerkTrees,
+        getConstellation = registry.getConstellation,
+        canAffordPerk = registry.canAffordPerk,
+        purchasePerk = registry.purchasePerk,
+        refundPerk = rejectPerkRemoval,
+        respecPerks = rejectPerkRemoval,
+        getPlayerPerks = registry.getPlayerPerks,
+        isActive = registry.isOwned,
         hasSmithingKnowledge = hasSmithingKnowledge,
         getSmithingKnowledge = function()
             normalizeState()
@@ -4826,7 +5097,7 @@ return {
         armorWeightMultiplier = armorWeightMultiplier,
         canDodge = function() return active.evasion.dodge == true end,
         fallDamageMultiplier = combinedFallDamageMultiplier,
-        sneakAcrobaticsKnockdownChanceMultiplier = sneakAcrobaticsKnockdownChanceMultiplier,
+        sneakAcrobaticsKnockdownForceMultiplier = sneakAcrobaticsKnockdownForceMultiplier,
         powerAttackDamageMultiplier = combinedPowerAttackDamageMultiplier,
         weaponAttackSpeedMultiplier = weaponAttackSpeedMultiplier,
         canSprintPowerAttack = canSprintPowerAttack,
@@ -4872,7 +5143,7 @@ return {
                 anatomicalLore = active.sneak.anatomicalLore == true,
                 advancedAnatomicalLore = active.sneak.advancedAnatomicalLore == true,
                 heavyArmorWorn = sneakHeavyArmorWorn(),
-                acrobaticsKnockdownChanceMultiplier = sneakAcrobaticsKnockdownChanceMultiplier(),
+                acrobaticsKnockdownForceMultiplier = sneakAcrobaticsKnockdownForceMultiplier(),
                 sneakAttackAuthorityActive = true,
             }
         end,
@@ -4921,7 +5192,7 @@ return {
         enchantingWeaponChargeCostReduction = function() return enchantingStatus().weaponChargeCostReduction end,
         getArmorPassiveBonuses = armorPassiveBonuses,
         armorRatingMultiplier = armorRatingMultiplier,
-        incomingStaggerChanceMultiplier = incomingStaggerChanceMultiplier,
+        incomingStaggerForceMultiplier = incomingStaggerForceMultiplier,
         getJuggernautSetStatus = function()
             local pieces, required, total, qualified, owned = juggernautSetStatus()
             return { pieces = pieces, required = required, total = total, qualified = qualified, owned = owned }

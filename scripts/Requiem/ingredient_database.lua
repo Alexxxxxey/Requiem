@@ -85,6 +85,15 @@ function M.isMiscRouted(value)
         or category == 'craftingResource'
 end
 
+function M.resourceCategory(value)
+    return require('scripts.Requiem.resource_categories')[recordId(value)]
+end
+
+-- Same curated matrix used by the alchemy UI, not engine INGR alone.
+function M.isAlchemyIngredient(value)
+    return not M.isNonAlchemy(value) and require('scripts.Requiem.alchemy_mvp_data').get(recordId(value)) ~= nil
+end
+
 M.catalog = catalog
 M.classificationCatalog = classification
 

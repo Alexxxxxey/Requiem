@@ -12,7 +12,7 @@ Knowledge base охватывает все основные подсистемы
 
 На момент исходного аудита в Git были доступны исходный импорт `d44d5fc` и четыре последующих документационных коммита, без версионных tags. Последовательность импортированных частей (`25fc1fd`, `6d330be`, `762b63c`) сама по себе не доказывает, что каждое описанное в позднем файле решение новее игрового решения из раннего файла. Комментарии с номерами версий в коде также не переопределяют канонический дизайн.
 
-После ручного review D1, I1, I2, I3, I4 и I7 закрыты на уровне документации / design status. I6 также `RESOLVED` после отдельной проверки путей и явного принятия реализации пользователем: `DECIDED` + `IMPLEMENTED`, runtime `UNTESTED`. I5 остаётся `needs review`; I8 — подтверждённый дизайн с `POSSIBLE REGRESSION` в implementation. Статусы I9–I11 и остальных открытых вопросов не изменены. Закрытие устаревшей формулировки не означает `TESTED` или исправление игрового бага.
+После ручного review D1 и I1–I7 закрыты на уровне документации / design status. I5 закрыт по явному принятию пользователем текущей общей Medium/Heavy crafting branch; I6 — после отдельной проверки путей и принятия gate Complex Metals. Для I5/I6: `DECIDED` + `IMPLEMENTED`, без нового runtime test result. I8–I11 остаются открытыми как `TODO / NEEDS COMPLETION`: их нужно доделать и проверить. I8 включает проверку всей системы начисления XP; smelting path исправлен 2026-10-11, native gameplay ещё UNTESTED. Остальные открытые вопросы не пересматриваются. Закрытие соглашения не означает `TESTED` или исправление игрового бага.
 
 В исходной документации проверены 19 относительных Markdown-ссылок: битых ссылок нет; все 15 subsystem docs перечислены в [Project Overview](PROJECT_OVERVIEW.md). Добавлен краткий [documentation index](README.md). Упоминание архивного ZIP в описании lockpicking — историческая ссылка в тексте, а не доступный в репозитории тестовый артефакт.
 
@@ -34,7 +34,7 @@ Knowledge base охватывает все основные подсистемы
 - Stealth / NPC AI: согласованы локальный поиск и отсутствие бесконечного relay, но не описаны контракт Awareness API, текущие переходы состояний и границы владения NPC movement между adapter и search behavior.
 - Pickpocket / Lockpicking / Traps: есть рабочий checkpoint и основные правила, но не полный interaction flow и не матрица проверок сохранения состояния, UI и анимаций.
 - Economy: v0.95b обозначен стабильным, однако мало сведений о текущих pricing / haggling / restock / ownership системах; skill pricing и восстановление денег остаются `OPEN`.
-- Crafting / Items: I5 по дереву остаётся открытым; Adamantium gate Complex Metals принят после статического прослеживания путей (I6 закрыт), а для smelting XP сохраняется возможная регрессия (I8). Разделение perk acquisition и recipe knowledge подтверждено (I7). Отсутствуют перенесённый перечень неизвестных materials и проверенная привязка всех policy flags к данным.
+- Crafting / Items: общая Medium/Heavy branch принята как правильная (I5 закрыт); Adamantium gate Complex Metals принят после статического прослеживания путей (I6 закрыт). I8 — `TODO / NEEDS COMPLETION`: проверить все начисления XP, после scoped исправления smelting. Разделение perk acquisition и recipe knowledge подтверждено (I7). Отсутствуют перенесённый перечень неизвестных materials и проверенная привязка всех policy flags к данным.
 - UI / Compatibility: flow, hotkey и extenders описаны; отсутствуют утверждённая таблица рас, полный перечень версий внешних API и результаты проверок macOS / Interface Reimagined.
 
 ## Needs migration / clarification
@@ -77,7 +77,7 @@ Knowledge base охватывает все основные подсистемы
 
 ## Design / implementation discrepancies
 
-Все ссылки на код относятся к статическому просмотру `762b63c`. Ниже отдельно указаны актуальный дизайн после ручного review и прежние implementation observations. `RESOLVED` означает закрытие вопроса документации / design status по явному решению пользователя. `needs review`, `expected unfinished`, `NEEDS IMPLEMENTATION-PATH VERIFICATION` и `POSSIBLE REGRESSION` не означают воспроизведённый игровой баг. Никакой статус в этом разделе автоматически не означает `TESTED`.
+Основные ссылки на код относятся к статическому просмотру `762b63c`; отдельная проверка I6 выполнена для `a448627`. Ниже отдельно указаны актуальный дизайн после ручного review и implementation observations. `RESOLVED` означает закрытие вопроса документации / design status по явному решению пользователя. `TODO / NEEDS COMPLETION` — согласованная незавершённая работа, которую нужно доделать и проверить; этот статус сам по себе не подтверждает игровой баг. `POSSIBLE REGRESSION` сохраняет неопределённость до проверки. Никакой статус в этом разделе автоматически не означает `TESTED`.
 
 ### I1 — Out-of-combat Magicka / Stamina regeneration
 
@@ -113,11 +113,11 @@ Knowledge base охватывает все основные подсистемы
 
 ### I5 — Medium / Heavy crafting branches
 
-**Design:** [Crafting](DESIGN/CRAFTING.md) требует отдельных Medium и Heavy branches и говорит, что их объединение было отменено.
+**Design:** `DECIDED` — пользователь явно принял текущую реализацию как правильную: общая Medium/Heavy crafting branch, отдельная Light branch. В [Crafting](DESIGN/CRAFTING.md#perk-tree-structure--current-decision) прежнее требование разделения Medium/Heavy заменено этим решением.
 
 **Current implementation:** [smithing_perk_common.lua](../scripts/Requiem/smithing_perk_common.lua#L48) задаёт общий путь Bone → Complex Metals → Ebony → Daedric с `branch='heavy'` для Medium/Heavy; [perk_framework_integration.lua](../scripts/Requiem/perk_framework_integration.lua#L3617) регистрирует эти группы. Отдельно идёт Light branch.
 
-**Status:** `needs review` — текущая структура расходится с зафиксированным разделением. Новое решение об объединении из комментариев к коду не выводится.
+**Status:** `RESOLVED` — соглашение приведено к явно принятой пользователем структуре кода. `DECIDED` + `IMPLEMENTED`; runtime `UNTESTED` в рамках review. Игровой код не менялся, нового теста нет.
 
 ### I6 — Adamantium capability gate
 
@@ -145,25 +145,32 @@ Knowledge base охватывает все основные подсистемы
 
 **Design:** `FINAL`, подтверждено ручным review: [Crafting](DESIGN/CRAFTING.md) запрещает Smithing XP от smelting. Темп роста Smithing будет балансироваться отдельно позже.
 
-**Current implementation:** [crafting_recipe_catalog.lua](../scripts/Requiem/crafting_recipe_catalog.lua#L40) включает smelting recipes в native UI. Успешный `onCraftResult` вызывает `awardXp` для любого не-service craft без проверки profession в [smithing_crafting_ui.lua](../scripts/Requiem/smithing_crafting_ui.lua#L621). `awardXp` передаёт action `crafting` в [smithing_xp.lua](../scripts/Requiem/smithing_xp.lua#L93), где рассчитывается положительный XP. Runtime-проверка не проводилась.
+**Current implementation:** 2026-10-11: native processing bypasses Armorer and
+`awardXp` for smelting. Optional CF preview/finalize returns zero XP. Focused
+actual-module models cover processing/ordinary crafting gates and XP; native
+OpenMW behavior is still `UNTESTED`. See [Gem powder handoff](CHAT_HANDOFF_GEM_POWDERS.md).
 
-**Status:** `POSSIBLE REGRESSION / needs runtime or code-path fix` — дизайн подтверждён, возможная implementation regression остаётся открытой. Статически найденный путь `awardXp` требует отдельной runtime-проверки или исправления code path. В этой documentation task код не исправлялся.
+**Status:** `TODO / NEEDS COMPLETION` for the broader all-skills XP audit.
+The specific smelting code path is fixed; no blanket correctness claim is made.
+
+**Remaining work:** verify processing in-game and audit other skills/XP sources;
+fix confirmed issues. This does not set new growth formulas or XP balance.
 
 ### I9 — Continuous / quick casting: частичная реализация
 
-**Design:** [Magic](DESIGN/MAGIC.md), [NPC AI](DESIGN/NPC_AI.md) и [Current Work](CURRENT_WORK.md) оставляют поддержку как план / future work.
+**Design / work scope:** [Magic](DESIGN/MAGIC.md), [NPC AI](DESIGN/NPC_AI.md) и [Development changelog](CHANGELOG_DEV.md) фиксируют частичную реализацию и дальнейшую доработку. Пользователь подтвердил, что continuous / quick casting, включая NPC support и compatibility, ещё нужно доделать и проверить.
 
 **Current implementation:** player-side [casting_controller_player.lua](../scripts/Requiem/casting_controller_player.lua), [channel_animation_player.lua](../scripts/Requiem/channel_animation_player.lua) и [reflect_channel_player.lua](../scripts/Requiem/reflect_channel_player.lua) подключены. NPC [casting_controller_npc.lua](../scripts/Requiem/casting_controller_npc.lua#L310) поддерживает quick/ready/empowered для доступных release profiles, но `requestCast` отклоняет profiles другого типа. Это не подтверждает полноценные NPC maintained spells или полную интеграцию выбора заклинаний AI.
 
-**Status:** `expected unfinished` — частичная implementation уже есть; future work нельзя читать как полное отсутствие кода или как завершённую поддержку NPC continuous casting.
+**Status:** `TODO / NEEDS COMPLETION` — частичная implementation уже есть; полноценные player/NPC paths и compatibility требуют доработки и проверки. Полная поддержка NPC continuous casting не подтверждена. I9 остаётся открытым; runtime `UNTESTED` в рамках review, нового кода или теста нет.
 
 ### I10 — Alchemy mutations и apparatus caps
 
-**Design:** [Alchemy](DESIGN/ALCHEMY.md) оставляет transformations `PLANNED`, а специальные роли Calcinator / Retort / Alembic — частично отложенными.
+**Design / work scope:** [Alchemy](DESIGN/ALCHEMY.md) фиксирует частично реализованные transformations / mutations и незавершённые роли Calcinator / Retort / Alembic. Пользователь подтвердил необходимость дальнейшей доработки мутаций, progression / ingredient gates и аппаратов; окончательные роли аппаратов этим решением не утверждаются.
 
 **Current implementation:** [alchemy_mutations_player.lua](../scripts/Requiem/alchemy_mutations_player.lua), [ability_catalog.lua](../scripts/Requiem/ability_catalog.lua#L137) и [attribute_effects.lua](../scripts/Requiem/attribute_effects.lua#L112) содержат mutation runtime, Night Vision toggle и применение STR/INT bonuses; mutations включены в config и manifest. [alchemy_mvp_global.lua](../scripts/Requiem/alchemy_mvp_global.lua#L303) уже ограничивает tier всеми четырьмя apparatus caps. Само это gating не подтверждает отдельные magnitude/duration/purity роли аппаратов.
 
-**Status:** `expected unfinished` — документам не хватает разделения планов и существующей реализации; требования ингредиентов, прохождение progression и эффекты требуют подтверждённых тестов. Никакие роли аппаратов не переведены в `FINAL`.
+**Status:** `TODO / NEEDS COMPLETION` — доделать и проверить mutations, ingredient requirements, progression, эффекты и apparatus roles. Частичная implementation не означает завершение системы; runtime `UNTESTED` в рамках review. I10 остаётся открытым; никакие роли аппаратов не переведены в `FINAL`, нового кода или теста нет.
 
 ### I11 — Bound weapon charges / Mystic Disruption
 
@@ -171,7 +178,7 @@ Knowledge base охватывает все основные подсистемы
 
 **Current implementation:** [bound_weapons_global.lua](../scripts/Requiem/bound_weapons_global.lua#L55) задаёт большой, но конечный заряд 100000 и cost 1 для CastOnStrike enchantments. Это mitigation, не доказательство невозможности истощения. [combat.lua](../scripts/Requiem/combat.lua#L3553) читает Mystic Disruption как bound trait и добавляет AP из config; найденный путь не делает Restoration окончательно выбранной школой MagicEffect. Duration вынесена в [conjuration_duration.lua](../scripts/Requiem/conjuration_duration.lua), классификация bound equipment — в [bound_equipment.lua](../scripts/Requiem/bound_equipment.lua).
 
-**Status:** `needs review` — issue не помечен `RESOLVED`; существующие AP/stats/duration не перенесены как новый `FINAL`-дизайн. Формулировка «последние тесты» в Conjuration не содержит версии результата.
+**Status:** `TODO / NEEDS COMPLETION` — пользователь подтвердил, что bound weapon charges / Mystic Disruption ещё нужно доделать и проверить. `KNOWN ISSUE` по charge depletion и вопросы description / school / base stats / duration остаются открытыми. Существующие AP/stats/duration не перенесены как новый `FINAL`-дизайн. Runtime `UNTESTED` в рамках review; формулировка «последние тесты» в Conjuration не содержит версии результата. Нового кода или теста нет.
 
 ### Выборочно подтверждённые implementation paths без нового design decision
 
@@ -193,27 +200,27 @@ Knowledge base охватывает все основные подсистемы
 | Potion non-stacking | [potion_effect_priority_player.lua](../scripts/Requiem/potion_effect_priority_player.lua) | `UNTESTED` прямо сохранён в Alchemy / Known Issues. |
 | Hearing-memory / slow-creep / group search | [stealth_observer.lua](../scripts/Requiem/stealth_observer.lua), [relay](../scripts/Requiem/stealth_group_alert_global.lua) | Старые параметры явно `UNTESTED`; новый test result не найден в канонической документации. |
 | Mage Armor III и scaling perk | Config, `mageArmorRuntime`, активный Alteration test starter | Реализация видна; тестовый fixture не является подтверждением теста. |
-| Alchemy mutations / Night Vision | I10 | `IMPLEMENTED` по статическим признакам, runtime `UNTESTED` в текущей knowledge base. |
-| Player channels / NPC quick release | I9 | Частично реализовано; full NPC continuous support не подтверждён. |
-| Bound enchantment mitigation / Mystic Disruption | I11 | `KNOWN ISSUE` сохраняется; закрывающего теста нет. |
+| Alchemy mutations / Night Vision | I10 | Частично `IMPLEMENTED`; `TODO / NEEDS COMPLETION`, runtime `UNTESTED`. |
+| Player channels / NPC quick release | I9 | Частично реализовано; `TODO / NEEDS COMPLETION`, full NPC continuous support не подтверждён. |
+| Bound enchantment mitigation / Mystic Disruption | I11 | `TODO / NEEDS COMPLETION`; `KNOWN ISSUE` сохраняется, закрывающего теста нет. |
 | Perk hotkey / Stats / Inventory / class / dialogue UI | UI integration files | Текущие сценарии macOS / Interface Reimagined не подтверждены; прежний тест 1 Major имеет только узкую историческую область. |
-| Crafting branches / Adamantium / smelting | I5, I6, I8 | I5 остаётся открытым; I6 закрыт после статического прослеживания и принятия реализации пользователем, runtime `UNTESTED`; I8 остаётся possible regression. Runtime tests не выполнялись. |
+| Crafting branches / Adamantium / XP | I5, I6, I8 | I5/I6 закрыты на уровне соглашений; runtime `UNTESTED` в рамках review. I8 — `TODO / NEEDS COMPLETION`: все начисления XP требуют проверки; smelting остаётся possible regression. |
 | Smithing perk / recipe gates | I7 | Разделение gates подтверждено, вопрос документации закрыт; нового runtime test result нет. |
 | OOC regen / WIL MR / raw armor skill | I1–I3 | Design acceptance подтверждён ручным review; I2 — `FINAL` + `IMPLEMENTED`. Закрытие статусов не даёт `TESTED`. |
 
 ## Open design questions
 
-Только сохраняющиеся вопросы из канонической документации. D1 и дизайн I1–I4/I7 уточнены ручным review; I6 закрыт после проверки implementation paths и явного принятия пользователем gate Complex Metals.
+Только сохраняющиеся вопросы из канонической документации. D1 и соглашения I1–I7 закрыты; I5/I6 согласованы с явно принятой пользователем реализацией. I8–I11 остаются задачами на доработку и проверку (`TODO / NEEDS COMPLETION`), с сохранением незавершённых design questions.
 
 - [Attributes](DESIGN/ATTRIBUTES.md): Personality → trade/speechcraft и Luck → thieving остаются `DEFERRED`.
 - [Magic](DESIGN/MAGIC.md): формула spell amplification, взаимодействие со стоимостью, школами, perks, NPC и channelled spells; окончательная формула Mage Armor scaling не дополняется догадками.
 - [Conjuration](DESIGN/CONJURATION.md): смысл/tooltip/школа Mystic Disruption, обычные или изменённые bound base stats, duration review, дальнейший perk/spell/summon pass.
-- [Alchemy](DESIGN/ALCHEMY.md): специальные apparatus roles, непрерывная сила зелий и вклад ингредиентов в magnitude/duration, planned transformations и их data-defined ingredient costs.
+- [Alchemy](DESIGN/ALCHEMY.md): специальные apparatus roles, непрерывная сила зелий и вклад ингредиентов в magnitude/duration, доработка частично реализованных transformations и их data-defined ingredient costs (I10).
 - [Economy](DESIGN/ECONOMY.md): skill influence на buy/sell prices и автоматическое восстановление денег торговцев. Имеющиеся [haggling](../scripts/Requiem/economy_haggling.lua) / [restock](../scripts/Requiem/economy_restock_global.lua) реализации не закрывают эти вопросы.
 - [UI](DESIGN/UI.md): predefined classes, birthsign descriptions/icons, дальнейшее расширение Stats и review disposition bar / Interface Reimagined.
 - [Pickpocket / Lockpicking / Traps](DESIGN/PICKPOCKET_AND_LOCKPICKING.md): requested tool-use animation при совместимости с OpenMW.
 - [NPC AI](DESIGN/NPC_AI.md): полноценное использование maintained/quick casting. [Stealth](DESIGN/STEALTH.md): дальнейшие lighting/surface passes. Ни один старый prototype threshold не утверждён этим аудитом.
-- [Crafting](DESIGN/CRAFTING.md): world placement книг остаётся отложенным; knowledge gate для рецептов подтверждён. I5 по разделению Medium/Heavy branches остаётся открытым без изменения решения.
+- [Crafting](DESIGN/CRAFTING.md): world placement книг остаётся отложенным; knowledge gate для рецептов и общая Medium/Heavy branch подтверждены. I8 требует проверки всех начислений XP; новые правила баланса progression здесь не задаются.
 
 ## Documentation coverage
 
@@ -231,7 +238,7 @@ Knowledge base охватывает все основные подсистемы
 | [Stealth](DESIGN/STEALTH.md) | PARTIAL | Направление ясно; state/API details и tests неполны. |
 | [Pickpocket/Lockpicking/Traps](DESIGN/PICKPOCKET_AND_LOCKPICKING.md) | PARTIAL | Есть checkpoint и правила; не полный flow/test record. |
 | [Economy](DESIGN/ECONOMY.md) | PARTIAL | Stable checkpoint указан; pricing/restock design требует переноса и уточнения. |
-| [Crafting](DESIGN/CRAFTING.md) | NEEDS REVIEW | I5 открыт; I6 и I7 закрыты на уровне соглашений; I8 — possible regression. Runtime test evidence неполон; special hammer identity не привязана к record ID. |
+| [Crafting](DESIGN/CRAFTING.md) | NEEDS REVIEW | I5–I7 закрыты на уровне соглашений; I8 — TODO по всем начислениям XP; smelting исправлен, native UNTESTED. Runtime test evidence неполон; special hammer identity не привязана к record ID. |
 | [Items](DESIGN/ITEMS.md) | PARTIAL | Sources/material policy ясны; unresolved material list и актуальный audit snapshot отсутствуют. |
 | [UI](DESIGN/UI.md) | PARTIAL | Configurable class baseline подтверждён (I4); не хватает race table и compatibility results. |
 | [NPC AI](DESIGN/NPC_AI.md) | PARTIAL | Общие ограничения есть; частичный casting runtime и awareness API не описаны полно. |

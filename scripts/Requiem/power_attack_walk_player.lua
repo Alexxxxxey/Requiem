@@ -39,6 +39,11 @@ local function enforceCommitment()
             controls.sideMovement = 0.0
             controls.run = false
             controls.yawChange = 0.0
+        elseif state.runBurstActive == true then
+            controls.movement = 1.0
+            controls.sideMovement = 0.0
+            controls.run = true
+            if cfg.lockYawDuringMovingCommitment ~= false then controls.yawChange = 0.0 end
         elseif kind == 'STANDING' then
             controls.movement = 0.0
             controls.sideMovement = 0.0

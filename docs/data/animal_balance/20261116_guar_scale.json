@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED; scoped native size/movement and builder checks TESTED",
+  "scope": [
+    "guar",
+    "guar_feral",
+    "guar_pack"
+  ],
+  "native_scale": 0.85,
+  "land_speed_multipliers_unchanged": {
+    "wild": 0.82,
+    "pack": 0.9
+  },
+  "addon_audit": {
+    "Requiem.omwaddon": [
+      "guar",
+      "guar_feral",
+      "guar_pack"
+    ],
+    "Requiem_RU.omwaddon": [
+      "guar",
+      "guar_feral",
+      "guar_pack"
+    ],
+    "Requiem_EN.omwaddon": [
+      "guar",
+      "guar_feral",
+      "guar_pack"
+    ]
+  },
+  "tests": {
+    "python_builder_tests": 25,
+    "lua_syntax": 1,
+    "lua_movement_suite": 1,
+    "idempotence": "PASS",
+    "addon_changes": "Only XSCL on three Guar records per addon"
+  },
+  "native": {
+    "guar_feral": {
+      "net_xy_running_speed": 338.06,
+      "animated_render_height": 115.220703125,
+      "samples": 11
+    },
+    "guar_pack": {
+      "net_xy_running_speed": 331.49,
+      "animated_render_height": 119.32275390625,
+      "samples": 11
+    }
+  },
+  "native_log_sha256": "ed0103dc48aae97142c1dd706a0249b5a34a7b70a09fb0cccab288704fd6e432",
+  "native_log_path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-guar-scale-512xd90a/run.log",
+  "limitations": [
+    "Bounding-box heights are animated pose measurements, not standing anatomical heights.",
+    "Probe forces straight walk/run in the real movement owner; it does not revalidate the full peaceful encounter after scale change.",
+    "Native current-save load, cramped routes, visual preference and quest follow remain acceptance checks.",
+    "Pre-existing content mesh-path and Lua Physics initialization errors remain in the disposable profile."
+  ],
+  "save_policy": "Current save logic unchanged; no old-save migration."
+}

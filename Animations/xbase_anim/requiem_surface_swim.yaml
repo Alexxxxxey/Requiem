@@ -1,0 +1,33 @@
+blending_rules:
+  - from: "*"
+    to: "requiemsurface*"
+    easing: sineInOut
+    duration: 0.18
+  - from: "requiemsurface*"
+    to: "swim*"
+    easing: sineInOut
+    duration: 0.18
+  - from: "requiemsurface*"
+    to: "idleswim*"
+    easing: sineInOut
+    duration: 0.18
+  - from: "*"
+    to: "requiemdeep*"
+    easing: sineInOut
+    duration: 0.18
+  - from: "requiemdeep*"
+    to: "swim*"
+    easing: sineInOut
+    duration: 0.18
+  - from: "requiemdeep*"
+    to: "idleswim*"
+    easing: sineInOut
+    duration: 0.18
+  - from: "*"
+    to: "requiemswimcarry"
+    easing: sineInOut
+    duration: 0.18
+  - from: "requiemswimcarry"
+    to: "*"
+    easing: sineInOut
+    duration: 0.18

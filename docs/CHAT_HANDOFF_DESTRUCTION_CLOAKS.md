@@ -1,0 +1,27 @@
+# CHAT HANDOFF — Adept Destruction Cloaks
+
+## 2026-10-04 MWE school-filter follow-up — IMPLEMENTED / live UI UNTESTED
+
+Magic Window Extender 1.3.3 filters by any effect school, so the Cloaks' intentional native Resist effect caused them to appear under Restoration despite their Destruction selector and effective-school correction. Requiem's magic_window_extender_integration.lua now calls MWE's public Spells.registerSpell API for only the three Cloak IDs, presenting solely the Destruction selector to MWE while leaving each real two-effect spell untouched. Their MWE tooltip retains Requiem's Destruction label and drops the duplicate stock school line. tools/test_mwe_cloak_school.lua and existing presentation/Cloak regressions pass; restart OpenMW and check all three under Destruction, absent under Restoration. No third-party mod file was edited; no commit or save migration.
+
+## Original Cloak implementation
+
+- Commit: no new commit; base HEAD `3c597cd`, working tree contains substantial earlier uncommitted work.
+- Goal: add Fire Cloak, Frost Cloak and Lightning Cloak as Adept timed Self buffs.
+- Design: 60s, 12ft, 0.25s fixed offensive cadence, 60 base Magicka; all TEST / NOT FINAL. One mutually exclusive player Cloak, successful recast replaces old even if weaker. Quick/Prepared Normal/Prepared Empowered use existing release controller; empowerment doubles only offense, costs ×1.5 final, never duration/radius/+10 Resistance.
+- Implementation: `spell_catalog.lua`/`content.lua` register three public spells with a Destruction selector plus ordinary native Resist source; `elemental_cloak_player.lua` owns the aura and current-version saved state, checks player `RequiemThreat` observer SEARCHING/COMBAT or engine Combat and sends one unique owned elemental hit per target/tick. The shared actor resolver and Ward/Mirror owner recognize Cloak tokens; Fire refreshes canonical Burning. Existing tagged `Combat.onHit` retains no-stagger, hostility and kill attribution path. No per-tick XP/noise. Vanilla Fire/Frost/Lightning Shield hit statics supply VFX through `animation.addVfx`; native Shield gameplay is never applied.
+- Important files: `scripts/Requiem/{balance_config,spell_catalog,content,casting_controller_player,elemental_cloak_player,elemental_stream_actor,reflect_channel_global,magic_window_extender_integration,threat_state}.lua`, `Requiem.omwscripts`, `l10n/Requiem/{ru,en}.yaml`, `tools/test_destruction_cloaks.lua`, relevant tests and docs.
+- Balance: Fire 8 Health DPS plus canonical Burning and +10 Frost Resistance; Frost 8 Health+8 Fatigue DPS and +10 Fire Resistance; Lightning 8 Health+4 Magicka DPS and +10 Shock Resistance. Empowered offense ×2. All costs use current general Destruction mastery/Intelligence/modifier path.
+- Migration/save: no legacy migration. Native active spell persists ordinary Resist source; player script saves element, empowered profile, remaining duration and tick identity, restores VFX/scanning on load. Source removal stops aura; expiry/death removes source and visual.
+- Test status: IMPLEMENTED / gameplay UNTESTED. LuaJIT models pass hostile/radius filter, 30/60/144 FPS ticks, values, replacement, VFX model selection, save/load, Dispel-like source loss and expiry. Existing Destruction receiver, Ward, casting, MWE and catalog regression suites pass. Local Morrowind.esm was read-only inspected to verify Shield hit statics.
+- Known issues: OpenMW must confirm VFX placement/lifetime, exact live cost and resistance, native source timing, hostile actor recognition, damage/defense parity, actual Dispel, aggression/kill credit and save/load.
+- Open questions: NPC-owned Cloak casting is outside this player-spell implementation; decide separately if NPC spells are later requested.
+- Recommended next step: test all three Cloaks in OpenMW with one hostile and one neutral actor, then switch/recast during combat and save/load once.
+
+## 2026-10-04 audio follow-up — IMPLEMENTED / gameplay UNTESTED
+
+Per-spell windup/release audio maps now assign Fire `requiem_fire_cast`/`requiem_fire_hit`, Frost `frost_cast`/`frost_hit`, and Lightning `shock cast`/`shock hit` to the three Cloaks. The two Fire SOUND aliases are registered by Requiem `content.lua` and point at the installed vanilla `sound/fx/magic/fireC.wav`/`fireH.wav`; Frost/Shock SOUND records already exist in Morrowind.esm. No loop during aura, no tick audio, no external-mod edit. Relevant files: `scripts/Requiem/balance_config.lua`, `scripts/Requiem/content.lua`, `docs/DESIGN/DESTRUCTION.md`, `docs/CURRENT_WORK.md`, `docs/CHANGELOG_DEV.md`, this handoff. Base HEAD remains `3c597cd` without a new commit. Automated regression passes; live listening remains open.
+
+## 2026-10-04 Lightning visual correction — IMPLEMENTED / gameplay UNTESTED
+
+The 03:14–03:15 OpenMW log confirms Lightning Cloak starts but `shockshield` has no effect record or hit static, producing repeated `VFX_UNAVAILABLE` lines. Changed only `destructionCloaks.spells.requiem_lightning_cloak.effect` in `balance_config.lua` to the canonical `lightningshield`; the intended `VFX_LightningShield` actor visual is now reachable. `tools/test_destruction_cloaks.lua` mocks only the valid ID and asserts the resulting VFX model. Cloak, prepared-casting and spell-presentation LuaJIT suites pass. No balance, save format or third-party files changed; confirm the actual visual in OpenMW. No new commit; base HEAD `3c597cd`.

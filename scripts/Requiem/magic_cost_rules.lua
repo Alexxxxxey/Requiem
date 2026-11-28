@@ -87,6 +87,14 @@ local function masteryMultiplier(meta)
     if hasMastery(meta) then
         if meta.school == 'conjuration' then
             return math.max(0.0, number(conjPerkCfg.masteryCostMultiplier, 0.45)), true
+        elseif meta.school == 'destruction' then
+            return balance.perks.destruction.masteryCostMultiplier, true
+        elseif meta.school == 'mysticism' then
+            return math.max(0.0, number(((balance.perks or {}).mysticism or {}).masteryCostMultiplier, 0.45)), true
+        elseif meta.school == 'restoration' then
+            return math.max(0.0, number(((balance.perks or {}).restoration or {}).masteryCostMultiplier, 0.45)), true
+        elseif meta.school == 'illusion' then
+            return math.max(0.0, number(((balance.perks or {}).illusion or {}).masteryCostMultiplier, 0.45)), true
         elseif meta.school == 'alteration' then
             return math.max(0.0, number(alterationPerkCfg.masteryCostMultiplier, 0.45)), true
         end
@@ -273,10 +281,23 @@ local function armorCastingProfile(meta)
     return result
 end
 
-local function spellCostReductionEffectPercent()
+local SCHOOL_COST_REDUCTION_EFFECTS = {
+    alteration = 'spellCostReductionAlteration',
+    restoration = 'spellCostReductionRestoration',
+    destruction = 'spellCostReductionDestruction',
+    illusion = 'spellCostReductionIllusion',
+    conjuration = 'spellCostReductionConjuration',
+    mysticism = 'spellCostReductionMysticism',
+}
+
+local function spellCostReductionEffectPercent(meta)
     local raw = 0.0
     if pure and type(pure.effectMagnitude) == 'function' then
         raw = math.max(0.0, number(pure.effectMagnitude(self, 'spellCostReduction'), 0.0))
+        local schoolKey = meta and SCHOOL_COST_REDUCTION_EFFECTS[meta.school]
+        if schoolKey then
+            raw = raw + math.max(0.0, number(pure.effectMagnitude(self, schoolKey), 0.0))
+        end
     end
     -- Alchemical Intellect now increases the Intelligence characteristic
     -- itself, so its spell-cost benefit is already included by the ordinary
@@ -299,8 +320,12 @@ local function otherExplicitMultiplier(meta)
     -- focused modifiers. Alchemical Intellect is handled as real Intelligence.
     -- Extended Binding is summon-only and therefore belongs here rather than
     -- in the generic Conjuration mastery multiplier.
-    local reduction = math.max(0.0, 1.0 - spellCostReductionEffectPercent() / 100.0)
+    local reduction = math.max(0.0, 1.0 - spellCostReductionEffectPercent(meta) / 100.0)
+    local rules=require('scripts.Requiem.destruction_perk_rules')
+    local elementalMastery=rules.costMultiplier(rules.profile(
+        meta and meta.tags and meta.tags.element,0,perkActive))
     return reduction * intoxicationSpellCostMultiplier() * summonBindingCostMultiplier(meta)
+        * elementalMastery
 end
 
 local function roundFinal(value)
@@ -376,10 +401,36 @@ function M.getCostBreakdown(spellOrId, nativeBaseCost)
         battleMageRequiredPieces = armor.battleMageRequiredPieces,
         battleMageMultiplier = battleMageMult,
         racialArmorPenaltyReductionPercent = armor.racialArmorPenaltyReductionPercent,
-        spellCostReductionEffectPercent = spellCostReductionEffectPercent(),
+        spellCostReductionEffectPercent = spellCostReductionEffectPercent(meta),
         otherMultiplier = otherMult,
         netMultiplier = baseCost > EPSILON and (finalCost / baseCost) or 0.0,
     }
+end
+
+-- Continuous upkeep uses the same modifiers without per-frame integer rounding
+-- or the minimum one-shot charge. nativeBaseCost here is a rate, not an upfront cost.
+local stabilityUpkeepLog = {}
+function M.getChannelCost(spellOrId, baseRate)
+    local meta = metaFrom(spellOrId)
+    if not meta then return nil end
+    local telekinesis = balance.telekinesis
+    if telekinesis and meta.id == telekinesis.spellId then
+        baseRate = tonumber(telekinesis.magickaPerSecond)
+        if telekinesis.enabled == false or not baseRate or baseRate ~= baseRate
+            or baseRate < 0 or baseRate == math.huge then return nil end
+    end
+    local b = M.getCostBreakdown(spellOrId, baseRate)
+    local mult = require('scripts.Requiem.alteration_perks').multiplier(meta and meta.id, 'channelled', perkActive)
+    if b and meta then
+        local signature = meta.id..':'..tostring(b.finalCostRaw)..':'..tostring(mult)
+        if not stabilityUpkeepLog[signature] then
+            stabilityUpkeepLog[signature] = true
+            if mult ~= 1 then require('scripts.Requiem.debug_log').print(string.format(
+                '[Requiem:Alteration:Stability] UPKEEP | spell=%s | base=%.2f/s | x%.2f | final=%.2f/s',
+                meta.id, b.finalCostRaw, mult, b.finalCostRaw*mult)) end
+        end
+    end
+    return b and b.finalCostRaw * mult or nil
 end
 
 function M.metaFrom(value)

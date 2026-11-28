@@ -1,62 +1,25 @@
 ---@omw-context player
--- Morrowind Requiem v0.96z81fp
--- Aimed Teleport:
---   camera-center visual ray -> visible hit -> slight backoff -> nearest WALK
---   navmesh point -> GLOBAL teleport.
---
--- castRenderingRay is intentionally executed from onFrame, where OpenMW permits
--- the synchronous rendering-ray API.
+-- Existing normal resolver plus explicit empowered spatial mode.
+-- Input, preparation and payment remain owned by the common casting controller.
 
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
 local camera = require('openmw.camera')
-local core = require('openmw.core')
 local nearby = require('openmw.nearby')
 local self = require('openmw.self')
 local types = require('openmw.types')
-local ui = require('openmw.ui')
 local util = require('openmw.util')
 
 local balance = require('scripts.Requiem.balance_config')
 local cfg = balance.aimedTeleport or {}
 local Actor = types.Actor
 local TAG = '[Requiem:AimedTeleport]'
-local L = core.l10n('Requiem')
 
-local effectWasActive = false
-
-local function number(v, fallback)
-    v = tonumber(v)
-    if v == nil then return fallback or 0.0 end
-    return v
-end
-
-local function activeTrigger()
-    local effectId = tostring(cfg.effectId or 'requiem_aimed_teleport_effect')
-    local okEffects, effects = pcall(Actor.activeEffects, self)
-    if not okEffects or not effects then return false end
-    local okEffect, effect = pcall(function() return effects:getEffect(effectId) end)
-    if not okEffect or not effect then return false end
-    return number(effect.magnitude, 0.0) > 0.0
-end
-
-local function clearTriggerSpell()
-    local spellId = string.lower(tostring(cfg.spellId or 'requiem_aimed_teleport'))
-    local okSpells, spells = pcall(Actor.activeSpells, self)
-    if not okSpells or not spells then return end
-
-    local ids = {}
-    for _, active in pairs(spells) do
-        if string.lower(tostring(active.id or '')) == spellId then
-            local activeId = tostring(active.activeSpellId or '')
-            if activeId ~= '' then ids[#ids + 1] = activeId end
-        end
-    end
-    for _, activeId in ipairs(ids) do
-        pcall(spells.remove, spells, activeId)
-    end
-end
+local safety=require('scripts.Requiem.teleport_safety')
+local spatialRules=require('scripts.Requiem.spatial_teleport_rules')
+local phase=require('scripts.Requiem.teleport_phase')
+local function number(v,f)return tonumber(v) or f end
 
 local function navOptions()
     local options = {}
@@ -87,11 +50,17 @@ local function cameraRay()
     return from, direction
 end
 
-local function resolveDestination()
-    local from, direction = cameraRay()
+local function resolveDestination(empowered,aim)
+    local from,direction=aim and aim.from,aim and aim.direction
+    if empowered and direction then
+        local point,reason,blocked,details=phase.resolve(self,direction)
+        if point then return point,reason,details end
+        if blocked then return nil,reason end
+        if cfg.debugLogging and requiemDebugEnabled() then print(TAG..' PHASE REJECT | reason='..tostring(reason)) end
+    end
     if not from then return nil, 'camera-unavailable', nil, nil end
 
-    local maxDistance = math.max(100.0, number(cfg.maxDistance, 20000.0))
+    local maxDistance = spatialRules.aimedRange()
     local rayEnd = from + direction * maxDistance
 
     local okRay, hit = pcall(nearby.castRenderingRay, from, rayEnd, { ignore = self.object })
@@ -126,7 +95,7 @@ local function resolveDestination()
     if playerDistance < minDistance then
         return nil, 'landing-too-close', hitPos, desired
     end
-    if playerDistance > maxDistance * 1.15 then
+    if playerDistance > maxDistance then
         return nil, 'landing-too-far', hitPos, desired
     end
 
@@ -138,65 +107,11 @@ local function resolveDestination()
         return nil, 'behind-hit-surface', hitPos, desired
     end
 
-    return navPos, 'visible-navmesh', hitPos, desired
+    local safe,reason,details=safety.directed(self,navPos,{requirePath=false})
+    if safe and (safe-self.position):length()>maxDistance then return nil,'landing-too-far' end
+    return safe,reason,details
 end
 
-local function triggerTeleport()
-    local destination, method, hitPos, desired = resolveDestination()
-    clearTriggerSpell()
-
-    if not destination then
-        ui.showMessage(L('AimedTeleportFailedMessage'))
-        if cfg.debugLogging == true then
-            if requiemDebugEnabled() then print(string.format(
-                '%s FAILED | reason=%s | maxDistance=%.0f | hit=%s | desired=%s',
-                TAG, tostring(method), math.max(100.0, number(cfg.maxDistance, 20000.0)),
-                hitPos and string.format('(%.1f,%.1f,%.1f)', hitPos.x, hitPos.y, hitPos.z) or 'nil',
-                desired and string.format('(%.1f,%.1f,%.1f)', desired.x, desired.y, desired.z) or 'nil'
-            )) end
-        end
-        return
-    end
-
-    local distance = (destination - self.position):length()
-    core.sendGlobalEvent('RequiemAimedTeleportRequest', {
-        player = self,
-        destination = destination,
-        distance = distance,
-        method = method,
-        hitPosition = hitPos,
-    })
-
-    if cfg.debugLogging == true then
-        if requiemDebugEnabled() then print(string.format(
-            '%s REQUEST | method=%s | distance=%.1f | hit=(%.1f,%.1f,%.1f) | landing=(%.1f,%.1f,%.1f)',
-            TAG, tostring(method), distance,
-            hitPos.x, hitPos.y, hitPos.z,
-            destination.x, destination.y, destination.z
-        )) end
-    end
-end
-
-local function onFrame()
-    if cfg.enabled == false or core.isWorldPaused() then return end
-
-    local active = activeTrigger()
-    if active and not effectWasActive then
-        effectWasActive = true
-        triggerTeleport()
-        return
-    end
-    if not active then effectWasActive = false end
-end
-
-local function reset()
-    effectWasActive = activeTrigger()
-end
-
-return {
-    engineHandlers = {
-        onInit = reset,
-        onLoad = reset,
-        onFrame = onFrame,
-    },
-}
+return require('scripts.Requiem.teleport_local_cast')(cfg,'RequiemAimedTeleport','RequiemAimedTeleportRequest',resolveDestination,function()
+    local from,direction=cameraRay();return {from=from,direction=direction}
+end)

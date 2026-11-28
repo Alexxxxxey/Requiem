@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "bedTokens": ["bed", "bedroll"],
+  "furnitureTokens": ["chair", "table", "bench", "stool", "shelf", "shelves"],
+  "kindRules": [
+    {"tokens": ["private quarters", "bedrooms", "bedroom"], "kind": "RESIDENCE", "access": "PRIVATE"},
+    {"tokens": ["guard quarters", "barracks"], "kind": "SERVICE", "access": "FACTION"},
+    {"tokens": ["manor", "palace"], "kind": "MANOR", "access": "UNKNOWN"},
+    {"tokens": ["house", "hut"], "kind": "RESIDENCE", "access": "PRIVATE"},
+    {"tokens": ["guild", "temple", "shrine"], "kind": "FACTION_HALL", "access": "UNKNOWN"},
+    {"tokens": ["tradehouse", "cornerclub", "tavern", "inn", "eight plates", "lucky lockup", "rat in the pot"], "kind": "TAVERN", "access": "PUBLIC"},
+    {"tokens": ["pawnbroker", "outfitter", "alchemist", "smith", "trader", "bookseller", "clothier", "enchanter", "armorer"], "kind": "SHOP", "access": "PUBLIC"}
+  ],
+  "businessServices": ["Spells", "Spellmaking", "Enchanting", "Repair", "Barter", "Travel"],
+  "ignoredNameTokens": ["the", "of", "guard", "service", "s"],
+  "minimumNameTokenCharacters": 3
+}

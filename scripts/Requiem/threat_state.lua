@@ -63,6 +63,7 @@ local awarenessAggregate = {
 local debugElement = nil
 local debugElapsed = 0.0
 local lastLoggedState = nil
+local lastLoggedEyeReason,lastLoggedEyeSource=nil,nil
 
 local function number(value, fallback)
     value = tonumber(value)
@@ -231,6 +232,11 @@ local function clearAwarenessAggregate()
     }
 end
 
+local function hasAudibleEvidence(pulse)
+    local rate=number(pulse.noiseRate,0.0)
+    return rate>0.0 and rate>=number(cfg.noiseMinimumEffectiveRate)
+end
+
 local function eyeOpennessForPulse(pulse)
     local stateLevel = number(pulse.stateLevel, STATE.UNAWARE)
     local score = clamp(number(pulse.awarenessScore, pulse.score or 0.0), 0.0, 100.0)
@@ -257,14 +263,32 @@ local function eyeOpennessForPulse(pulse)
         return visual and 1.0 or 0.78, visual and 'combat-visible' or 'combat-lost-visual'
     end
 
+    -- Audible evidence and the PRIVATE resident's current investigation are
+    -- display-only. Never promote either to visual confidence or Threat State.
+    local attentionReason
+    if pulse.propertyAttention=='searching' then attentionReason='property-searching'
+    elseif pulse.propertyAttention=='heard' or hasAudibleEvidence(pulse) then
+        attentionReason='heard'
+    end
+    local attentionOpen=0.0
+    if attentionReason then
+        attentionOpen=number(cfg.sneakEyeAttentionOpenness)
+        -- Keep configuration within the existing partial-eye band.
+        if attentionOpen<=cfg.sneakEyeClosedThreshold or attentionOpen>=cfg.sneakEyeOpenThreshold then
+            attentionOpen=(cfg.sneakEyeClosedThreshold+cfg.sneakEyeOpenThreshold)/2
+        end
+    end
+
     -- Neutral or pre-warning suspicion is represented by a small gradual opening.
     if score >= suspicious then
         local denom = math.max(1.0, warning - suspicious)
         local progress = clamp((score - suspicious) / denom, 0.0, 1.0)
-        return 0.14 + 0.58 * progress, visual and 'noticing' or 'suspicious'
+        local confidenceOpen=0.14 + 0.58 * progress
+        if attentionOpen>confidenceOpen then return attentionOpen,attentionReason end
+        return confidenceOpen, visual and 'noticing' or 'suspicious'
     end
 
-    return 0.0, 'hidden'
+    return attentionOpen, attentionReason or 'hidden'
 end
 
 local function recomputeAggregate()
@@ -323,6 +347,14 @@ local function recomputeAggregate()
         clearAwarenessAggregate()
     end
 
+    if cfg.debugLogging==true and (awarenessAggregate.reason~=lastLoggedEyeReason
+        or awarenessAggregate.sourceId~=lastLoggedEyeSource) then
+        lastLoggedEyeReason=awarenessAggregate.reason;lastLoggedEyeSource=awarenessAggregate.sourceId
+        if requiemDebugEnabled() then print(string.format(
+            '[Requiem:SneakEye] AWARENESS | reason=%s | openness=%.2f | source=%s',
+            awarenessAggregate.reason,awarenessAggregate.openness,tostring(awarenessAggregate.sourceId or '-'))) end
+    end
+
     if cfg.debugLogging == true and aggregate.stateLevel ~= lastLoggedState then
         lastLoggedState = aggregate.stateLevel
         if requiemDebugEnabled() then print(string.format(
@@ -338,13 +370,17 @@ local function onThreatPulse(data)
     if type(data) ~= 'table' then return end
     local sourceId = tostring(data.sourceId or '')
     if sourceId == '' then return end
+    if number(data.ttl,cfg.pulseTtlSeconds)<=0 then pulses[sourceId]=nil;return end
 
     local stateLevel = math.floor(number(data.stateLevel, STATE.UNAWARE))
     -- v0.96v: neutral observers may remain Threat-UNAWARE while still carrying
     -- perception confidence for the Sneak Eye. Keep those pulses until their
-    -- Awareness also decays to zero. The debug observer is retained as before.
+    -- Awareness also decays to zero. Audible/active resident-search cues are kept
+    -- for eye presentation only. The debug observer is retained as before.
     local hasAwareness = number(data.awarenessScore, 0.0) > 0.01
         or data.awarenessVisualContact == true
+        or hasAudibleEvidence(data)
+        or data.propertyAttention=='heard' or data.propertyAttention=='searching'
     if stateLevel <= STATE.UNAWARE
         and not hasAwareness
         and not (cfg.debugHud == true and data.debugObserver == true)
@@ -423,6 +459,7 @@ local function getObserverState(source)
         sourceName = pulse.sourceName,
         state = pulse.state,
         stateLevel = number(pulse.stateLevel, STATE.UNAWARE),
+        engineCombat = pulse.engineCombat == true,
         awarenessScore = number(pulse.awarenessScore, pulse.score or 0.0),
         visualContact = pulse.awarenessVisualContact == true or pulse.visualContact == true,
         detected = pulse.awarenessDetected == true,
@@ -477,6 +514,7 @@ local function reset()
     clearAwarenessAggregate()
     debugElapsed = 0.0
     lastLoggedState = nil
+    lastLoggedEyeReason=nil;lastLoggedEyeSource=nil
 end
 
 return {

@@ -23,6 +23,9 @@ local TEXTURE = ui.texture({ path = 'textures/Requiem/white.png' })
 local meterElement = nil
 local segmentLayouts = {}
 local segmentCountCached = nil
+local styleKeyCached = nil
+local activeStyle = nil
+local textures = {}
 local lastVisible = nil
 local lastLit = nil
 local lastNormalized = nil
@@ -90,17 +93,42 @@ local function destroyMeter()
     end
     segmentLayouts = {}
     segmentCountCached = nil
+    styleKeyCached = nil
+    activeStyle = nil
     lastVisible = nil
     lastLit = nil
     lastNormalized = nil
 end
 
-local function buildMeter()
+local function centerStyle()
+    local hud = I.RequiemHUD
+    if not hud or type(hud.getCenterStyle) ~= 'function' then return nil end
+    local ok, style = pcall(hud.getCenterStyle)
+    if ok and type(style) == 'table' and type(style.ward) == 'table' then return style.ward end
+end
+
+local function styleKey(style)
+    if not style then return 'core' end
+    local values = {}
+    for _, key in ipairs({'width', 'height', 'segmentCount', 'track', 'segmentPrefix', 'color',
+        'trackAlpha', 'fillAlpha'}) do
+        values[#values + 1] = tostring(style[key])
+    end
+    return table.concat(values, '|')
+end
+
+local function texture(path)
+    if not textures[path] then textures[path] = ui.texture({path=path}) end
+    return textures[path]
+end
+
+local function buildMeter(style, key)
     destroyMeter()
 
-    local width = math.max(64, math.floor(number(cfg.width, 124.0) + 0.5))
-    local height = math.max(36, math.floor(number(cfg.height, 72.0) + 0.5))
-    local segmentCount = math.max(5, math.floor(number(cfg.segmentCount, 17.0) + 0.5))
+    local dimensions = style or cfg
+    local width = math.max(64, math.floor(number(dimensions.width, 124.0) + 0.5))
+    local height = math.max(36, math.floor(number(dimensions.height, 72.0) + 0.5))
+    local segmentCount = math.max(5, math.floor(number(dimensions.segmentCount, 17.0) + 0.5))
     local segmentSize = math.max(2, math.floor(number(cfg.segmentSize, 6.0) + 0.5))
     local radius = number(cfg.radius, 34.0)
     local centerX = number(cfg.centerX, width * 0.5)
@@ -110,26 +138,41 @@ local function buildMeter()
     local inactiveAlpha = clamp(number(cfg.inactiveAlpha, 0.22), 0.0, 1.0)
 
     local children = {}
+    if style then
+        children[#children + 1] = {
+            name = 'wardTrack', type = ui.TYPE.Image,
+            props = {size=util.vector2(width, height), resource=texture(style.track),
+                color=parseColor(style.color, ACTIVE_COLOR()), alpha=number(style.trackAlpha, 0.25),
+                propagateEvents=false},
+        }
+    end
     for index = 1, segmentCount do
         local t = (segmentCount <= 1) and 0.0 or ((index - 1) / (segmentCount - 1))
         local angle = startAngle + (endAngle - startAngle) * t
         local radians = math.rad(angle)
         local x = centerX + math.cos(radians) * radius - segmentSize * 0.5
         local y = centerY - math.sin(radians) * radius - segmentSize * 0.5
+        local props
+        if style then
+            props = {
+                size=util.vector2(width, height),
+                resource=texture(style.segmentPrefix .. string.format('%02d.png', index)),
+                color=parseColor(style.color, ACTIVE_COLOR()), alpha=0,
+                propagateEvents=false,
+            }
+        else
+            props = {
+                position=util.vector2(x, y), size=util.vector2(segmentSize, segmentSize),
+                resource=TEXTURE, color=INACTIVE_COLOR(), alpha=inactiveAlpha,
+                propagateEvents=false,
+            }
+        end
         children[#children + 1] = {
             name = 'segment' .. tostring(index),
             type = ui.TYPE.Image,
-            props = {
-                position = util.vector2(x, y),
-                size = util.vector2(segmentSize, segmentSize),
-                resource = TEXTURE,
-                color = INACTIVE_COLOR(),
-                alpha = inactiveAlpha,
-                propagateEvents = false,
-            },
+            props = props,
         }
     end
-
     meterElement = ui.create({
         layer = 'HUD',
         type = ui.TYPE.Container,
@@ -144,6 +187,8 @@ local function buildMeter()
     })
 
     segmentCountCached = segmentCount
+    styleKeyCached = key
+    activeStyle = style
     local found = 0
     for index = 1, segmentCount do
         segmentLayouts[index] = findNamedLayout(meterElement.layout, 'segment' .. tostring(index))
@@ -156,8 +201,10 @@ local function buildMeter()
 end
 
 local function ensureMeter()
-    local wantedCount = math.max(5, math.floor(number(cfg.segmentCount, 17.0) + 0.5))
-    if not meterElement or segmentCountCached ~= wantedCount then buildMeter() end
+    local style = centerStyle()
+    local wantedCount = math.max(5, math.floor(number((style or cfg).segmentCount, 17.0) + 0.5))
+    local key = styleKey(style)
+    if not meterElement or segmentCountCached ~= wantedCount or styleKeyCached ~= key then buildMeter(style, key) end
 end
 
 local function wardState()
@@ -214,6 +261,10 @@ local function updateSegments(normalized)
     local inactiveColor = INACTIVE_COLOR()
     local activeAlpha = clamp(number(cfg.activeAlpha, 0.95), 0.0, 1.0)
     local inactiveAlpha = clamp(number(cfg.inactiveAlpha, 0.22), 0.0, 1.0)
+    if activeStyle then
+        activeColor = parseColor(activeStyle.color, activeColor)
+        activeAlpha = clamp(number(activeStyle.fillAlpha, 0.95), 0.0, 1.0)
+    end
 
     for index = 1, segmentCount do
         local node = segmentLayouts[index]
@@ -221,6 +272,10 @@ local function updateSegments(normalized)
             local litNow = index <= lit
             local wantedAlpha = litNow and activeAlpha or inactiveAlpha
             local wantedColor = litNow and activeColor or inactiveColor
+            if activeStyle then
+                wantedAlpha = activeAlpha * clamp(normalized * segmentCount - index + 1, 0, 1)
+                wantedColor = activeColor
+            end
             node.props.alpha = wantedAlpha
             node.props.color = wantedColor
             changed = true
@@ -252,7 +307,8 @@ local function onFrame()
     end
     normalized = clamp(number(normalized, 0.0), 0.0, 1.0)
 
-    if updateSegments(normalized) or changed then meterElement:update() end
+    local segmentsChanged = updateSegments(normalized)
+    if segmentsChanged or changed then meterElement:update() end
 end
 
 local function reset()

@@ -1,0 +1,91 @@
+Robert-derived female body resources / Производная модель женского тела Robert
+===========================================================================
+
+RU
+
+Рабочее тело Requiem Visuals Robert Frame является производной версией женского тела
+Robert's Bodies 0.3, а не моделью, полностью созданной с нуля.
+
+Основа женской модели:
+- Robert — исходные модели и текстуры Robert's Bodies;
+- Moranar — адаптация женской модели и текстур для Morrowind.
+
+Полный список авторов исходного пакета также включает Bahamut (адаптация
+мужского тела) и Razorpony (модель лап каджитов). Сохраняем авторство исходного
+пакета; эти роли не означают, что лапы/мужская модель используются в Female Fit.
+
+Сохраняются исходные топология, UV и веса привязки к костям. Изменения Requiem:
+небольшое расширение плечевого пояса и таза, инструменты воспроизводимой
+сборки и собственные пути ресурсов. Расовые текстуры Robert/Moranar включены
+с локальной доработкой деталей кистей/стоп внутри Requiem Visuals; остальная
+кожа сохраняется. Исходные две детали белья заменены собственными компактными
+льняными обмотками Requiem с отдельной тканевой текстурой. Нижняя закрытая
+повязка V4 использует поверхность, UV-развёртку и веса таза Robert/Moranar,
+с новым поясным срезом, небольшим отступом, собственной доработкой привязки
+ткани и совпадающими лицевыми/обратными гранями без внутренней оболочки. V5
+добавляет собственную непрерывную развёртку ткани, свободную заднюю посадку
+и объёмные складки обмотки; V6 усиливает два широких диагональных витка.
+V7 смягчает витки и кромки, направляет плетение вдоль намотки и исправляет
+движение верхней повязки по исходным весам кожи на спине.
+V8 добавляет три настоящие полосы с толщиной и краями нахлёста поверх
+сохранённой закрытой основы V7; они используют её полные веса привязки.
+V9 смягчает объёмные кромки полос, сближает слои и слегка меняет их наклоны.
+V14 добавляет два льняных полотнища собственной выкройки Requiem. Их веса
+привязки частично перенесены с оригинальной «Простой юбки» Morrowind
+(common_skirt_01, Bethesda Softworks) и подогнаны к короткому подолу.
+Диагональная драпировка, тканевый узел и концы V15 созданы в Requiem.
+UV и геометрия кожи остаются прежними. Верхняя
+обмотка создана отдельно внутри Requiem. Доработка кожи использует imagegen и
+общую упаковку в исходную UV-развёртку; она не является полностью новой
+текстурой тела. Черновая броня Б4
+создана отдельно внутри Requiem. Модель/текстуры брони из Oblivion или Fullrest
+не использованы. Установленные файлы Robert не изменяются.
+
+Разрешение из установленного ReadMeEng.txt версии 0.3:
+"All meshes, textures and esp-files from the mod can be used anywhere without asking, but don't forget about credits."
+
+Источник: Robert's bodies, https://www.nexusmods.com/morrowind/mods/43138
+ReadMe исходного установленного пакета является сохранённым основанием этих
+credits. При распространении производной модели сохранять этот notice и
+указывать Robert/Moranar в описании мода. Наличие производных ресурсов не
+требует установки исходного ESP, если все используемые ресурсы включены.
+
+EN
+
+Requiem Visuals Robert Frame is derived from the female mesh in Robert's Bodies 0.3;
+it is not a body modeled entirely from scratch.
+
+Female body foundation: Robert (original models/textures), Moranar (female
+Morrowind adaptation). The original package additionally credits Bahamut for
+the male adaptation and Razorpony for Khajiit paws. Retaining the package's
+credits does not imply those male/paw meshes are used in Female Fit.
+
+Source topology, UVs and skin weights are retained. Requiem changes comprise
+the small shoulder/pelvis width correction, reproducible build/export tools
+and owned resource paths. Robert/Moranar racial textures are included with
+local hand/foot detail refinement in Requiem Visuals; unrelated skin is retained.
+The two source underwear parts are replaced by Requiem-owned compact linen
+wrap meshes, UVs and a separate fabric texture. The full-coverage V4 lower
+garment derives its pelvic surface topology, UV layout and weights from
+Robert/Moranar, with a new waist cut, outward fit, own cloth binding correction
+and coincident front/back faces without an offset inner shell. V5 adds an own
+continuous cloth UV chart, taut rear drape and raised winding folds. V6
+strengthens two broad diagonal windings. V7 softens the windings/edges,
+aligns cloth UVs with them and restores posterior source-skin follow on the
+upper band. V8 adds three actual closed-thickness overlap strips over the
+unchanged V7 opaque base, sharing its full barycentric binding. V9 softens the solid
+rims, reduces layer spacing and subtly varies the winding paths. V14 adds
+two linen panels cut in Requiem. Their skinning weights draw on the original
+Morrowind common_skirt_01 garment by Bethesda Softworks and are fitted to
+the short hem. The V15 diagonal drape, fabric knot and tie ends are authored
+in Requiem. Source skin geometry and UVs remain unchanged;
+the upper wrap is separately authored in Requiem. The skin refinement uses imagegen and shared packing
+into the original UV layout; it is not an entirely original body texture.
+The separate Б4 armor blockout is authored in
+Requiem. No Oblivion/Fullrest armor mesh or texture is used. Installed external
+Robert resources remain unchanged.
+
+Permission is quoted above verbatim from the installed 0.3 ReadMeEng.txt.
+Retain this notice and credit Robert/Moranar in the mod description when
+distributing derived resources. The original ESP is not a runtime requirement
+when all resources actually used by the derivative are included.

@@ -13,6 +13,7 @@ local balance = require('scripts.Requiem.balance_config')
 local equipmentDatabase = require('scripts.Requiem.equipment_database')
 local ingredientDatabase = require('scripts.Requiem.ingredient_database')
 local equipmentStats = require('scripts.Requiem.equipment_stats')
+local guildFences = require('scripts.Requiem.guild_fence_rules')
 
 local Activation = I.Activation
 local Actor = types.Actor
@@ -76,7 +77,8 @@ local function isMerchantActor(actor)
         if actor.type == NPC then return NPC.record(actor) end
         return Creature.record(actor)
     end)
-    return ok and record and record.servicesOffered ~= nil and record.servicesOffered.Barter == true
+    return guildFences.profile(actor)~=nil
+        or (ok and record and record.servicesOffered ~= nil and record.servicesOffered.Barter == true)
 end
 
 local entryFor
@@ -301,7 +303,7 @@ local function classifyRecord(recordId, record, cls)
     if not record then record, cls = recordById(recordId) end
     cls = cls or 'other'
     local value = record and number(record.value, 0) or 0
-    if cls == 'weapon' or cls == 'armor' then
+    if cls == 'weapon' or cls == 'armor' or cls == 'clothing' then
         local okRq, rqValue = pcall(equipmentStats.getRequiemValue, recordId)
         if okRq and rqValue ~= nil then value = math.max(0, number(rqValue, value)) end
     end
@@ -471,7 +473,8 @@ local function baseBarterGold(actor)
     if not goldManaged(actor) then return 0 end
     local ok, record = pcall(NPC.record, actor)
     if not ok or not record then return 0 end
-    return math.max(0, math.floor(number(record.baseGold, 0)))
+    local fence=guildFences.profile(actor)
+    return math.max(0, math.floor(number(fence and fence.gold or record.baseGold, 0)))
 end
 
 local function readBarterGold(actor)
@@ -504,7 +507,8 @@ local function ensureGoldState(actor, entry)
             baseGold = base,
             investmentBonus = 0,
             currentGold = actual,
-            nextResetAt = (actual ~= base and goldResetSeconds() > 0) and (currentTime + goldResetSeconds()) or nil,
+            nextResetAt = (not guildFences.profile(actor) and actual ~= base and goldResetSeconds() > 0)
+                and (currentTime + goldResetSeconds()) or nil,
         }
         if cfg.debugLogging ~= false then
             if requiemDebugEnabled() then print(TAG .. 'GOLD_CAPTURE|merchant=' .. tostring(actor.recordId)

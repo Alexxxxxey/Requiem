@@ -12,6 +12,8 @@ return {
     items = {
 
         -- WEAPONS
+        ['centurion_projectile_dart'] = { kind = 'weapon', material = 'dwemer', materialState = 'known', materialEvidence = 'manual-centurion-projectile' },
+        ['centurion_projectile_dart_shock'] = { kind = 'weapon', material = 'dwemer', materialState = 'known', materialEvidence = 'manual-centurion-projectile' },
         ['arrow of wasting flame'] = { kind = 'weapon', material = 'steel', materialState = 'known', materialEvidence = 'exact_model+native_stats', model = 'meshes/w/w_steel_arrow.nif', modelMatchBase = 'steel arrow' },
         ['arrow of wasting shard'] = { kind = 'weapon', material = 'steel', materialState = 'known', materialEvidence = 'exact_model+native_stats', model = 'meshes/w/w_steel_arrow.nif', modelMatchBase = 'steel arrow' },
         ['arrow of wasting spark'] = { kind = 'weapon', material = 'steel', materialState = 'known', materialEvidence = 'exact_model+native_stats', model = 'meshes/w/w_steel_arrow.nif', modelMatchBase = 'steel arrow' },
@@ -137,7 +139,7 @@ return {
         ['wooden staff of shaming'] = { kind = 'weapon', material = 'wood', materialState = 'known', materialEvidence = 'manual-family', note = 'wooden construction' },
         ['wooden staff of chastening'] = { kind = 'weapon', material = 'wood', materialState = 'known', materialEvidence = 'manual-family', note = 'wooden construction' },
         ['wooden staff of divine'] = { kind = 'weapon', material = 'wood', materialState = 'known', materialEvidence = 'manual-family', note = 'wooden construction' },
-        ['shortbow of sanguine sureflight'] = { kind = 'weapon', material = 'wood', materialState = 'known', materialEvidence = 'manual-family', note = 'wooden construction' },
+        ['shortbow of sanguine sureflight'] = { kind = 'weapon', material = 'steel', materialState = 'known', materialEvidence = 'requiem-rework', note = 'steel longbow construction' },
         ['staff_of_llevule'] = { kind = 'weapon', material = 'wood', materialState = 'known', materialEvidence = 'manual-family', note = 'wooden construction' },
         ['6th bell hammer'] = { kind = 'weapon', material = 'steel', materialState = 'known', materialEvidence = 'manual-visual-family', note = 'large forged metal hammer' },
         ['corkbulb arrow'] = { kind = 'weapon', material = 'corkbulb', materialState = 'known', materialEvidence = 'manual-family', note = 'corkbulb ammunition' },

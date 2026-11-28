@@ -13,14 +13,17 @@ local Actor = types.Actor
 local Weapon = types.Weapon
 local Item = types.Item
 local balance = require('scripts.Requiem.balance_config')
+local boundEquipment = require('scripts.Requiem.bound_equipment')
 local L = core.l10n('Requiem', 'en')
 
 local TAG = '[Requiem:BoundWeaponsGlobal]'
 
 local defs = {
     requiem_bound_dagger         = { template='daedric dagger',            nameKey='SpellBoundDaggerName' },
+    requiem_bound_tanto          = { template='daedric tanto',             nameKey='BoundTantoName' },
     requiem_bound_shortsword     = { template='daedric shortsword',        nameKey='SpellBoundShortswordName' },
     requiem_bound_longsword      = { template='daedric longsword',         nameKey='SpellBoundLongswordName' },
+    requiem_bound_katana         = { template='daedric katana',            nameKey='BoundKatanaName' },
     requiem_bound_greatsword     = { template='daedric claymore',          nameKey='SpellBoundGreatswordName' },
     requiem_bound_waraxe         = { template='daedric war axe',           nameKey='SpellBoundWarAxeName' },
     requiem_bound_battleaxe      = { template='daedric battle axe',        nameKey='SpellBoundBattleaxeName' },
@@ -29,13 +32,30 @@ local defs = {
     requiem_bound_staff          = { template='daedric staff',             nameKey='SpellBoundStaffName' },
     requiem_bound_spear          = { template='daedric spear',             nameKey='SpellBoundSpearName' },
     requiem_bound_heavy_bow      = { template='daedric long bow',          nameKey='SpellBoundHeavyBowName' },
-    requiem_bound_heavy_crossbow = { template='t_dae_regular_crossbow_01', fallback='crossbow_steel', nameKey='SpellBoundHeavyCrossbowName' },
+    requiem_bound_heavy_crossbow = { template='t_dae_regular_crossbow_01', fallback='steel crossbow', nameKey='SpellBoundHeavyCrossbowName' },
     requiem_bound_arrow          = { template='daedric arrow',             nameKey='BoundArrowName' },
-    requiem_bound_bolt           = { template='t_dae_regular_bolt_01',     fallback='bolt_steel', nameKey='BoundBoltName' },
+    requiem_bound_bolt           = { template='t_dae_regular_bolt_01',     fallback='steel bolt', nameKey='BoundBoltName' },
 }
 
 local generated = {} -- variant key -> generated runtime record id
-local generatedEnchantments = {} -- trait signature -> enchantment id
+local generatedEnchantments = {} -- transport/trait signature -> held/payload IDs
+local recordSection=require('openmw.storage').globalSection('RequiemBoundWeaponRecords')
+local function publishRecords()
+    local records={}
+    for key,id in pairs(generated)do
+        local logical=key:match('^([^|]+)')
+        local def=defs[logical]
+        local record=def and Weapon.records[id]
+        if record then
+            local melee=boundEquipment.weaponHandlingProfile(def.nameKey)~=nil
+            local signature=key:match('|(.+)$')
+            local enchant=signature and generatedEnchantments[(melee and 'melee:' or 'ranged:')..signature]
+            records[string.lower(id)]={logicalId=logical,enchantmentId=tostring(record.enchant or ''),
+                payloadEnchantmentId=enchant and enchant.payloadEnchantmentId,melee=melee}
+        end
+    end
+    recordSection:set('records',records)
+end
 
 local function validActor(actor)
     return actor ~= nil and actor.isValid and actor:isValid()
@@ -51,12 +71,17 @@ local function traitSignature(traits)
     return string.format('m%d-b%d', traits.mysticMaelstrom == true and 1 or 0, traits.mysticBanishment == true and 1 or 0)
 end
 
-local function ensureEnchantment(traits)
+local function ensureEnchantment(traits,melee)
     traits = type(traits) == 'table' and traits or {}
     if traits.mysticMaelstrom ~= true and traits.mysticBanishment ~= true then return nil end
-    local sig = traitSignature(traits)
+    -- The same perk signature can occur on a sword and a bow. Their transport
+    -- differs: melee is owned on contact; ranged keeps the native strike path.
+    local sig = (melee and 'melee:' or 'ranged:')..traitSignature(traits)
     local existing = generatedEnchantments[sig]
-    if existing and core.magic.enchantments.records[existing] then return existing end
+    if existing and core.magic.enchantments.records[existing.enchantmentId]
+        and (not melee or core.magic.enchantments.records[existing.payloadEnchantmentId]) then
+        return existing.enchantmentId
+    end
     local effects = {}
     local conj = ((balance.perks or {}).conjuration or {})
     if traits.mysticMaelstrom == true then
@@ -68,17 +93,26 @@ local function ensureEnchantment(traits)
         effects[#effects+1] = { id='requiem_banish_daedra_weapon', range=core.magic.RANGE.Touch, area=0, duration=1, magnitudeMin=tonumber(b.banishDaedraPower) or 30, magnitudeMax=tonumber(b.banishDaedraPower) or 30 }
     end
     local draft = core.magic.enchantments.createRecordDraft({
-        type=core.magic.ENCHANTMENT_TYPE.CastOnStrike,
-        -- OpenMW 0.51 still consumes CastOnStrike charge for runtime bound
-        -- weapons. Give the temporary weapon an effectively inexhaustible pool
-        -- rather than fighting the engine's item-charge state every frame.
+        type=melee and core.magic.ENCHANTMENT_TYPE.CastOnUse or core.magic.ENCHANTMENT_TYPE.CastOnStrike,
+        -- Ranged native contacts retain their existing reserve. Melee uses the
+        -- same display reserve, but the shared free Bound descriptor never pays.
         charge=100000, cost=1, isAutocalc=false, effects=effects,
     })
     local ok, rec = pcall(world.createRecord, draft)
     if not ok or not rec then return nil, 'enchant-create-failed:'..tostring(rec) end
-    generatedEnchantments[sig] = tostring(rec.id)
+    local payloadEnchantmentId
+    if melee then
+        payloadEnchantmentId=tostring(rec.id)
+        local held=core.magic.enchantments.createRecordDraft({
+            type=core.magic.ENCHANTMENT_TYPE.CastOnUse,charge=100000,cost=1,isAutocalc=false,
+            effects=require('scripts.Requiem.equipment_display_effects').contactEffects(effects),
+        })
+        ok,rec=pcall(world.createRecord,held)
+        if not ok or not rec then return nil,'enchant-selector-create-failed:'..tostring(rec)end
+    end
+    generatedEnchantments[sig]={enchantmentId=tostring(rec.id),payloadEnchantmentId=payloadEnchantmentId}
     if requiemDebugEnabled() then print(string.format('%s ENCHANT | sig=%s id=%s effects=%d charge=100000 cost=1', TAG, sig, tostring(rec.id), #effects)) end
-    return generatedEnchantments[sig]
+    return generatedEnchantments[sig].enchantmentId
 end
 
 local function ensureRecord(logicalId, traits)
@@ -97,9 +131,14 @@ local function ensureRecord(logicalId, traits)
     if not template then return nil, 'missing-template:' .. tostring(def.template) end
 
     local enchantId, enchantErr = nil, nil
-    if not isAmmo then enchantId, enchantErr = ensureEnchantment(traits) end
+    if not isAmmo then
+        enchantId,enchantErr=ensureEnchantment(traits,boundEquipment.weaponHandlingProfile(def.nameKey)~=nil)
+    end
     if enchantErr then return nil, enchantErr end
     local draftData = { template=template, name=L(def.nameKey), value=0, isMagical=true }
+    local handlingId=boundEquipment.weaponHandlingProfile(def.nameKey)
+    local handling=handlingId and require('scripts.Requiem.melee_handling_rules').get(handlingId)
+    if handling then draftData.speed=handling.nativeSpeed;draftData.reach=handling.reach end
     if enchantId then draftData.enchant = enchantId end
     local okDraft, draft = pcall(Weapon.createRecordDraft, draftData)
     if not okDraft or not draft then return nil, 'draft-failed:' .. tostring(draft) end
@@ -107,6 +146,7 @@ local function ensureRecord(logicalId, traits)
     local okRecord, record = pcall(world.createRecord, draft)
     if not okRecord or not record then return nil, 'create-record-failed:' .. tostring(record) end
     generated[variantKey] = tostring(record.id)
+    publishRecords()
     if requiemDebugEnabled() then print(string.format('%s RECORD | logical=%s variant=%s generated=%s template=%s enchant=%s', TAG, logicalId, sig, tostring(record.id), tostring(template.id), tostring(enchantId or '-'))) end
     return generated[variantKey]
 end
@@ -183,7 +223,19 @@ local function create(data)
         if actualAmmoId then
             local okAmmo, createdAmmo = pcall(world.createObject, actualAmmoId, ammoCount)
             if okAmmo and createdAmmo then
-                if pcall(function() createdAmmo:moveInto(inv) end) then ammo = createdAmmo
+                if pcall(function()
+                    -- Recovered projectiles can outlive the tracked stack.
+                    -- Native moveInto would merge the new grant into them and
+                    -- leave createdAmmo empty, losing equip/cleanup ownership.
+                    -- Retire only this actor's earlier matching Bound ammo;
+                    -- the new summon owns a fresh stack with the same record.
+                    for _, carried in ipairs(inv:getAll()) do
+                        if carried.recordId == actualAmmoId and carried.count > 0 then
+                            carried:remove(carried.count)
+                        end
+                    end
+                    createdAmmo:moveInto(inv)
+                end) then ammo = createdAmmo
                 else pcall(function() createdAmmo:remove(ammoCount) end) end
             end
         else
@@ -215,17 +267,23 @@ local function onLoad(data)
     generated = {}
     generatedEnchantments = {}
     if type(data) == 'table' and type(data.generatedEnchantments) == 'table' then
-        for sig, recordId in pairs(data.generatedEnchantments) do generatedEnchantments[tostring(sig)] = tostring(recordId) end
+        for sig,entry in pairs(data.generatedEnchantments)do
+            if type(entry)=='table' and type(entry.enchantmentId)=='string' then
+                generatedEnchantments[tostring(sig)]={enchantmentId=entry.enchantmentId,
+                    payloadEnchantmentId=entry.payloadEnchantmentId}
+            end
+        end
     end
     if type(data) == 'table' and type(data.generated) == 'table' then
         for logicalId, recordId in pairs(data.generated) do
             generated[tostring(logicalId)] = tostring(recordId)
         end
     end
+    publishRecords()
 end
 
 return {
-    engineHandlers = { onSave=onSave, onLoad=onLoad },
+    engineHandlers = { onSave=onSave, onLoad=onLoad, onNewGame=function()onLoad(nil)end },
     eventHandlers = {
         RequiemBoundWeaponCreate = create,
         RequiemBoundWeaponCleanup = cleanup,

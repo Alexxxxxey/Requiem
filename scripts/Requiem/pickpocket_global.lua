@@ -1,6 +1,6 @@
 ---@omw-context global
--- Morrowind Requiem v0.96z80c deterministic Pickpocket authority with victim detection.
--- TES-style entry: Sneak+Activate intercepts the NPC and opens Requiem Pickpocket.
+-- Requiem deterministic Pickpocket authority with shared rear/reach validation.
+-- Sneak+Activate is blocked; contextual entry is owned by the PLAYER interface.
 -- Normal activation is untouched and opens the ordinary dialogue only.
 
 print = require('scripts.Requiem.debug_log').print
@@ -11,7 +11,6 @@ local I = require('openmw.interfaces')
 local types = require('openmw.types')
 local world = require('openmw.world')
 local rules = require('scripts.Requiem.pickpocket_rules')
-local equipmentStats = require('scripts.Requiem.equipment_stats')
 local pure = require('scripts.Requiem.pure_bonuses')
 local balance = require('scripts.Requiem.balance_config')
 
@@ -70,7 +69,7 @@ local function activationHandler(object, actor)
     if not valid(actor) or actor.type ~= Player or not valid(object) or object.type ~= NPC or Actor.isDead(object) then return end
 
     if playerStealth and playerStealth.sneaking == true then
-        reply(actor, 'RequiemPickpocketActivation', { target = object, source = 'sneak' })
+        reply(actor, 'RequiemPickpocketUseContext', {})
         if cfg.debugLogging == true then if requiemDebugEnabled() then print(TAG .. 'ACTIVATION_INTERCEPT|target=' .. tostring(object.recordId)) end end
         return false
     end
@@ -112,15 +111,8 @@ local function findStealableStack(target, recordId, requestedTier)
     return equippedFallback, equippedClass
 end
 
-local function markStolenForInventoryExtender(player, target, recordId, count)
-    if not valid(player) or not valid(target) then return end
-    local victimId = string.lower(tostring(target.recordId or ''))
-    if victimId == '' or string.lower(tostring(recordId or '')) == 'gold_001' then return end
-    pcall(player.sendEvent, player, 'IE_StoleItem', {
-        recordId = tostring(recordId or ''),
-        count = math.max(1, math.floor(number(count, 1))),
-        victim = { recordId = victimId },
-    })
+local function markStolen(player, target, recordId, count)
+    I.RequiemTheft.record(player, recordId, target.recordId, count)
 end
 
 local function exactRequestedItem(target, item, requestedTier)
@@ -132,105 +124,75 @@ local function exactRequestedItem(target, item, requestedTier)
     return nil, nil
 end
 
-local function itemCrimeValue(class, takeCount)
-    local rec = class and class.record or nil
-    local value = rec and number(rec.value, 0) or 0
-    if rec then
-        local okRq, rqValue = pcall(equipmentStats.getRequiemValue, rec)
-        if okRq and rqValue ~= nil and number(rqValue, 0) > 0 then value = number(rqValue, value) end
-    end
-    if class and class.category == 'gold' then value = 1 end
-    return math.max(1, math.floor(value * math.max(1, number(takeCount, 1))))
-end
-
-local function targetName(target)
-    local ok, rec = pcall(NPC.record, target)
-    return ok and rec and tostring(rec.name or target.recordId or '?') or tostring(target.recordId or '?')
-end
-
-local function commitCaughtPickpocket(player, target, value)
-    if not I.Crimes or type(I.Crimes.commitCrime) ~= 'function' then
-        return false, false, 'crime-interface-unavailable'
-    end
-    local offense = Player.OFFENSE_TYPE and Player.OFFENSE_TYPE.Theft
-    if offense == nil then return false, false, 'theft-offense-unavailable' end
-    local ok, result = pcall(I.Crimes.commitCrime, player, {
-        type = offense,
-        arg = math.max(1, math.floor(number(value, 1))),
-        victim = target,
-        victimAware = true,
-    })
-    return ok, ok and result and result.wasCrimeSeen == true or false, ok and '' or tostring(result)
-end
-
 local function onStealRequest(data)
     if type(data) ~= 'table' then return end
     local player, target = data.player, data.target
     if not valid(player) or player.type ~= Player or not valid(target) or target.type ~= NPC or Actor.isDead(target) then return end
+    local function respond(payload)
+        payload.target = target
+        payload.session = data.session
+        reply(player, 'RequiemPickpocketStealResult', payload)
+    end
+    local access = rules.accessReason(player, target, false, data.reach)
+    if access then respond({ok=false, reason='access', accessReason=access}); return end
     local recordId = string.lower(tostring(data.recordId or ''))
     local requestedTier = math.max(1, math.min(3, math.floor(number(data.tier, 1))))
     local skill = math.max(0, math.min(100, number(data.skill, 0)))
     local perkTier = math.max(0, math.min(3, math.floor(number(data.perkTier, 0))))
+    perkTier = rules.effectivePerkTier(perkTier,
+        require('scripts.Requiem.pure_bonuses').effectMagnitude(player, 'pickpocketPerkBonus'))
     local level = targetLevel(target)
     local required = rules.requiredSkill(requestedTier, level, pickpocketExpertise(player))
 
     if perkTier < requestedTier then
-        reply(player, 'RequiemPickpocketStealResult', { ok=false, reason='perk', target=target })
+        respond({ ok=false, reason='perk', target=target })
         return
     end
     if skill < required then
-        reply(player, 'RequiemPickpocketStealResult', { ok=false, reason='skill', requiredSkill=required, target=target })
+        respond({ ok=false, reason='skill', requiredSkill=required, target=target })
         return
     end
 
     local item, class = exactRequestedItem(target, data.item, requestedTier)
-    if not item then item, class = findStealableStack(target, recordId, requestedTier) end
-    if not item or not class then
-        reply(player, 'RequiemPickpocketStealResult', { ok=false, reason='missing', target=target })
+    -- A delayed click on a particular stack may not take its remaining twin.
+    if not item and data.item == nil and data.session == nil then
+        item, class = findStealableStack(target, recordId, requestedTier)
+    end
+    if not item or not class or item.count < 1 or string.lower(item.recordId) ~= recordId then
+        respond({ ok=false, reason='missing', target=target })
         return
     end
 
     local rec = class.record or recordInfo(item)
     if rec and not class.record then class.record = rec end
-    local stackCount = math.max(1, math.floor(number(item.count, 1)))
-    local takeCount = class.takeWholeStack == true and stackCount or 1
-
-    if data.detectedByTarget == true then
-        local value = itemCrimeValue(class, takeCount)
-        local crimeOk, crimeSeen, crimeErr = commitCaughtPickpocket(player, target, value)
-        reply(player, 'RequiemPickpocketStealResult', {
-            ok = false,
-            reason = 'caught',
-            target = target,
-            targetName = targetName(target),
-            recordId = recordId,
-            tier = requestedTier,
-            crimeValue = value,
-            crimeSeen = crimeSeen,
-        })
-        if cfg.debugLogging == true then
-            if requiemDebugEnabled() then print(string.format('%sCAUGHT|target=%s|record=%s|tier=%d|skill=%.0f|required=%d|awareness=%.1f|visual=%s|crimeValue=%d|crimeCommitted=%s|crimeSeen=%s|error=%s',
-                TAG, tostring(target.recordId or ''), recordId, requestedTier, skill, required,
-                number(data.detectionScore, 0.0), tostring(data.detectionVisualContact == true), value,
-                tostring(crimeOk), tostring(crimeSeen), tostring(crimeErr or ''))) end
-        end
+    local expected, takeCount = data.expected, data.count
+    -- Record-only callers have no displayed stack. Keep their existing
+    -- category default; table requests always carry the selected quantity.
+    if not data.item and not data.session and takeCount == nil then
+        expected = item.count
+        takeCount = class.takeWholeStack and item.count or 1
+    end
+    if expected ~= item.count or type(takeCount) ~= 'number' or takeCount % 1 ~= 0
+        or takeCount < 1 or takeCount > item.count then
+        respond({ok=false, reason='missing'})
         return
     end
 
     local moved = item
     local okSplit = true
-    if takeCount < stackCount then
+    if takeCount < item.count then
         okSplit, moved = pcall(item.split, item, takeCount)
     end
     if not okSplit or not valid(moved) then
-        reply(player, 'RequiemPickpocketStealResult', { ok=false, reason='split', target=target })
+        respond({ ok=false, reason='split', target=target })
         return
     end
 
     local victimId = string.lower(tostring(target.recordId or ''))
     local okMove, moveErr = pcall(moved.moveInto, moved, Actor.inventory(player))
     if not okMove then
-        reply(player, 'RequiemPickpocketStealResult', { ok=false, reason='move', detail=tostring(moveErr), target=target })
+        if moved ~= item and valid(moved) then moved:moveInto(Actor.inventory(target)) end
+        respond({ ok=false, reason='move', detail=tostring(moveErr), target=target })
         return
     end
 
@@ -242,13 +204,13 @@ local function onStealRequest(data)
 
     -- Deterministic Pickpocket means an accepted Requiem gate is a successful
     -- unnoticed theft. Do not call OpenMW's probabilistic crime witness check
-    -- after the deterministic gate; entry itself is restricted to Sneak+Activate.
+    -- after the deterministic gate. Shared orientation/reach is rechecked above.
     -- The item still remains stolen: owner provenance is restored above and
-    -- Inventory Extender's stolen-item ledger is updated explicitly.
-    markStolenForInventoryExtender(player, target, recordId, takeCount)
+    -- the Requiem ownership ledger records the completed transfer.
+    markStolen(player, target, recordId, takeCount)
     local seen = false
     local xp = rules.successXp(requestedTier, level)
-    reply(player, 'RequiemPickpocketStealResult', {
+    respond({
         ok = true,
         target = target,
         recordId = recordId,
@@ -260,7 +222,7 @@ local function onStealRequest(data)
         source = tostring(data.source or 'unknown'),
     })
     if cfg.debugLogging == true then
-        if requiemDebugEnabled() then print(string.format('%sSTEAL_OK|target=%s|record=%s|count=%d|tier=%d|skill=%.0f|required=%d|seen=false|crime=none|stolenLedger=IE|equipped=%s|xp=%.2f',
+        if requiemDebugEnabled() then print(string.format('%sSTEAL_OK|target=%s|record=%s|count=%d|tier=%d|skill=%.0f|required=%d|seen=false|crime=none|stolenLedger=Requiem|equipped=%s|xp=%.2f',
             TAG, victimId, recordId, takeCount, requestedTier, skill, required, tostring(class.equipped == true), xp)) end
     end
 end
@@ -334,6 +296,7 @@ end
 installActivationHook()
 
 return {
+    engineHandlers = { onLoad=function() playerStealth=nil end },
     eventHandlers = {
         RequiemPlayerStealthProfileUpdate = function(data)
             if type(data) == 'table' then playerStealth = data end

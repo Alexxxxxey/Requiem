@@ -1,0 +1,1644 @@
+{
+  "id": "requiem_visuals_robert_frame_v1",
+  "status": "IMPLEMENTED / parser and static checks separate from game acceptance",
+  "profile": "tools/body_assets/robert_frame_delivery_v1.json",
+  "profileSha256": "fd8a4259598f5d865824988df18e99cb901b283f8927eac94347187842425ab2",
+  "approvedBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "addon": "RequiemVisuals.omwaddon",
+  "bodyRecordOverrides": 96,
+  "models": [
+    {
+      "raceCode": "br",
+      "sourceSha256": "b76f1df2acfddec0adc8c9aee09c02fec83fb7f4b2883109667d8d86c836750f",
+      "model": "meshes/Requiem/bodies/robert_frame/br_f.nif",
+      "sha256": "49df677944b0e4bf7d5db2c42015302b189ac880cbcf9419abbe73450363ba89",
+      "firstPersonModel": "meshes/Requiem/bodies/robert_frame/br_f.1st.nif",
+      "firstPersonSha256": "5d05fb637b48394bd231031f2b94944e4bedd4a0c6a9baa1a439e6e05f5a304d",
+      "textures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\br_f.dds"
+      },
+      "firstPersonTextures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\br_f_hands.dds"
+      },
+      "underwrapSha256": "722876837974978fdc13cb3dcc56de21cc45eb249baa0b8f21a8017daf9669d3"
+    },
+    {
+      "raceCode": "de",
+      "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+      "model": "meshes/Requiem/bodies/robert_frame/de_f.nif",
+      "sha256": "0a088c8d7ec7718d3d11fd8a7049f578469f13444b3d58cf46f91c1adbbc977d",
+      "firstPersonModel": "meshes/Requiem/bodies/robert_frame/de_f.1st.nif",
+      "firstPersonSha256": "181feb84e883d04ec1122e73d595cf4bd130f0e9e41e5d1f797d077759751495",
+      "textures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\de_f.dds"
+      },
+      "firstPersonTextures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\de_f_hands.dds"
+      },
+      "underwrapSha256": "e8a8152bc7c311c7e0f771121c3acd17a78ecb3dfc92099517ef8492fcad2af5"
+    },
+    {
+      "raceCode": "he",
+      "sourceSha256": "551dfd1187293f390d356835588c53bb8e2bfc354a08ea83ca1f518ebe0baa50",
+      "model": "meshes/Requiem/bodies/robert_frame/he_f.nif",
+      "sha256": "f8b7f99dc24a701439e78a882fc69ea2d922489c3b7b59fb7c61ad8a3b149e74",
+      "firstPersonModel": "meshes/Requiem/bodies/robert_frame/he_f.1st.nif",
+      "firstPersonSha256": "221d2aee824200235adfaca2a6aa76700ba0cb54815fbd574322f46b1f33f4e7",
+      "textures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\he_f.dds"
+      },
+      "firstPersonTextures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\he_f_hands.dds"
+      },
+      "underwrapSha256": "baa856d5f9cd4f42e029e69bc7350c34d30df25a46d53dc42e13b8f1285de6c1"
+    },
+    {
+      "raceCode": "im",
+      "sourceSha256": "1063cae32ab231c520ee4aa2e45a5bd0af4f2cdcc816ca0aeac67acfbb821f25",
+      "model": "meshes/Requiem/bodies/robert_frame/im_f.nif",
+      "sha256": "85b366fbdb937b54c145dd55b01ff28b85d4c0b4c42b00eec6927350f0c13e85",
+      "firstPersonModel": "meshes/Requiem/bodies/robert_frame/im_f.1st.nif",
+      "firstPersonSha256": "19101cdc6ec5cb8694cd826b56add29b7f4e2a54852980351682ff16b85e0095",
+      "textures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\im_f.dds"
+      },
+      "firstPersonTextures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\im_f_hands.dds"
+      },
+      "underwrapSha256": "48f63ed36c714436c9f9c73c9fa94d0ea4b3fc1e285ca845e4185efd230ccc5c"
+    },
+    {
+      "raceCode": "no",
+      "sourceSha256": "9f0cd0b490ba61c2a1c61e73e101e7e17bb61516ed74ea263ebc1ad63b56cb26",
+      "model": "meshes/Requiem/bodies/robert_frame/no_f.nif",
+      "sha256": "1914b6656e80c61d77beaa80541327131256ecabca04cc74043a3e693da25b7d",
+      "firstPersonModel": "meshes/Requiem/bodies/robert_frame/no_f.1st.nif",
+      "firstPersonSha256": "d49f1e6b3e59446d643fab3e7e9c95d33078c2181baf8114d507e73b074a870e",
+      "textures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\no_f.dds"
+      },
+      "firstPersonTextures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\no_f_hands.dds"
+      },
+      "underwrapSha256": "98e4f998a716c20d3934210a97432fd72d44f6086b45be44ad3f8d4054ff4e25"
+    },
+    {
+      "raceCode": "or",
+      "sourceSha256": "8dfcb7983408b7c76325c0c519ccdf2a21fb566ef001497d68c3c623f88bf060",
+      "model": "meshes/Requiem/bodies/robert_frame/or_f.nif",
+      "sha256": "4b4ed09b054c8728de97b9f04bef178b78ff14245e17c7d1c499f9985a696264",
+      "firstPersonModel": "meshes/Requiem/bodies/robert_frame/or_f.1st.nif",
+      "firstPersonSha256": "b5bb0a9f3ebb22d6f0288487f329bd0e2fdd466881ca784263de08c574176992",
+      "textures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\or_f.dds"
+      },
+      "firstPersonTextures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\or_f_hands.dds"
+      },
+      "underwrapSha256": "74108385e4bbace606b3d74e2323b2e2ef91c3bde62e57e26d4df57d0d472fad"
+    },
+    {
+      "raceCode": "rg",
+      "sourceSha256": "36c53097b36fa77fdbe2bcf053f76ff241bc1b1f644b37f07d761a4e9ebf3a5d",
+      "model": "meshes/Requiem/bodies/robert_frame/rg_f.nif",
+      "sha256": "78c692f19523fd7708a9ebfbaa7d4ae2d405aa7e03b7864dd47f5b8d0ccd9aa4",
+      "firstPersonModel": "meshes/Requiem/bodies/robert_frame/rg_f.1st.nif",
+      "firstPersonSha256": "ed2ae3718388057b4bc99dee03cb7e1bf1969afe73e3489060fd16ad6c24646a",
+      "textures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\rg_f.dds"
+      },
+      "firstPersonTextures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\rg_f_hands.dds"
+      },
+      "underwrapSha256": "439d86008741beb9b3fe4f99c3a470ce19307fc583fd035cde5137286c948dbb"
+    },
+    {
+      "raceCode": "we",
+      "sourceSha256": "786ef856bb01b94dd40439876c57891bbe186c3779ccfed9e557339562a83353",
+      "model": "meshes/Requiem/bodies/robert_frame/we_f.nif",
+      "sha256": "0b1abce46c4f2646df49273228fc379174499a6ac0c974a94c5dda432fc38404",
+      "firstPersonModel": "meshes/Requiem/bodies/robert_frame/we_f.1st.nif",
+      "firstPersonSha256": "7f3074d7bfef8e6d7f8d94b1ef544f93f4f3f7b1e4d484282ae9245ace100bf6",
+      "textures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\we_f.dds"
+      },
+      "firstPersonTextures": {
+        "cloth": "textures\\Requiem\\bodies\\robert_frame\\linen_wraps.dds",
+        "skin": "textures\\Requiem\\bodies\\robert_frame\\we_f_hands.dds"
+      },
+      "underwrapSha256": "a093d9123468c133d6c321e83bf35312df2d3743456c84006eb6f4e89304dc16"
+    }
+  ],
+  "files": {
+    "meshes/Requiem/bodies/robert_frame/br_f.nif": {
+      "sha256": "49df677944b0e4bf7d5db2c42015302b189ac880cbcf9419abbe73450363ba89",
+      "bytes": 5802627
+    },
+    "meshes/Requiem/bodies/robert_frame/br_f.1st.nif": {
+      "sha256": "5d05fb637b48394bd231031f2b94944e4bedd4a0c6a9baa1a439e6e05f5a304d",
+      "bytes": 119608
+    },
+    "meshes/Requiem/bodies/robert_frame/de_f.nif": {
+      "sha256": "0a088c8d7ec7718d3d11fd8a7049f578469f13444b3d58cf46f91c1adbbc977d",
+      "bytes": 5802627
+    },
+    "meshes/Requiem/bodies/robert_frame/de_f.1st.nif": {
+      "sha256": "181feb84e883d04ec1122e73d595cf4bd130f0e9e41e5d1f797d077759751495",
+      "bytes": 119608
+    },
+    "meshes/Requiem/bodies/robert_frame/he_f.nif": {
+      "sha256": "f8b7f99dc24a701439e78a882fc69ea2d922489c3b7b59fb7c61ad8a3b149e74",
+      "bytes": 5802627
+    },
+    "meshes/Requiem/bodies/robert_frame/he_f.1st.nif": {
+      "sha256": "221d2aee824200235adfaca2a6aa76700ba0cb54815fbd574322f46b1f33f4e7",
+      "bytes": 119608
+    },
+    "meshes/Requiem/bodies/robert_frame/im_f.nif": {
+      "sha256": "85b366fbdb937b54c145dd55b01ff28b85d4c0b4c42b00eec6927350f0c13e85",
+      "bytes": 5802627
+    },
+    "meshes/Requiem/bodies/robert_frame/im_f.1st.nif": {
+      "sha256": "19101cdc6ec5cb8694cd826b56add29b7f4e2a54852980351682ff16b85e0095",
+      "bytes": 119608
+    },
+    "meshes/Requiem/bodies/robert_frame/no_f.nif": {
+      "sha256": "1914b6656e80c61d77beaa80541327131256ecabca04cc74043a3e693da25b7d",
+      "bytes": 5802627
+    },
+    "meshes/Requiem/bodies/robert_frame/no_f.1st.nif": {
+      "sha256": "d49f1e6b3e59446d643fab3e7e9c95d33078c2181baf8114d507e73b074a870e",
+      "bytes": 119608
+    },
+    "meshes/Requiem/bodies/robert_frame/or_f.nif": {
+      "sha256": "4b4ed09b054c8728de97b9f04bef178b78ff14245e17c7d1c499f9985a696264",
+      "bytes": 5802627
+    },
+    "meshes/Requiem/bodies/robert_frame/or_f.1st.nif": {
+      "sha256": "b5bb0a9f3ebb22d6f0288487f329bd0e2fdd466881ca784263de08c574176992",
+      "bytes": 119608
+    },
+    "meshes/Requiem/bodies/robert_frame/rg_f.nif": {
+      "sha256": "78c692f19523fd7708a9ebfbaa7d4ae2d405aa7e03b7864dd47f5b8d0ccd9aa4",
+      "bytes": 5802627
+    },
+    "meshes/Requiem/bodies/robert_frame/rg_f.1st.nif": {
+      "sha256": "ed2ae3718388057b4bc99dee03cb7e1bf1969afe73e3489060fd16ad6c24646a",
+      "bytes": 119608
+    },
+    "meshes/Requiem/bodies/robert_frame/we_f.nif": {
+      "sha256": "0b1abce46c4f2646df49273228fc379174499a6ac0c974a94c5dda432fc38404",
+      "bytes": 5802627
+    },
+    "meshes/Requiem/bodies/robert_frame/we_f.1st.nif": {
+      "sha256": "7f3074d7bfef8e6d7f8d94b1ef544f93f4f3f7b1e4d484282ae9245ace100bf6",
+      "bytes": 119608
+    },
+    "textures/Requiem/bodies/robert_frame/RTloinclothF3.dds": {
+      "sha256": "85c79d4b15941518703aa2641323e1dfb2dc05a15e1fda34c5d8f6459316688c",
+      "bytes": 174904
+    },
+    "textures/Requiem/bodies/robert_frame/br_f.dds": {
+      "sha256": "f1b641256fd5c0732d4ba9462d853f2785bd47767d00e7be879fbd09798c5779",
+      "bytes": 2796344
+    },
+    "textures/Requiem/bodies/robert_frame/RTloinclothF1.dds": {
+      "sha256": "975fa7a24a815c7dd261d8a18b240dd7ac6fd9816b56b633bf8863168b321659",
+      "bytes": 174904
+    },
+    "textures/Requiem/bodies/robert_frame/de_f.dds": {
+      "sha256": "eb8329e4a4b39ea7e798f2bcb37d0316ebe82b37b7c967aea5b0d16e8547bb99",
+      "bytes": 2796344
+    },
+    "textures/Requiem/bodies/robert_frame/RTloinclothF1a.dds": {
+      "sha256": "9f09081e2e886d433e32ad0cc3f50af73a3dc3c3dd531f43c9f94fb37360b537",
+      "bytes": 174904
+    },
+    "textures/Requiem/bodies/robert_frame/he_f.dds": {
+      "sha256": "73163aaf35707a1d25f3db2b41a263fc91a737e93b73e25115a23d1baaae7627",
+      "bytes": 2796344
+    },
+    "textures/Requiem/bodies/robert_frame/RTloinclothF2.dds": {
+      "sha256": "f1b686eda465410703dadb30acf40841fb10aaf5a53472986eebeab0e79c316d",
+      "bytes": 174904
+    },
+    "textures/Requiem/bodies/robert_frame/im_f.dds": {
+      "sha256": "516b20609e1ba7ddd6990f1960d793b86915c8deb5322ca06e41dbabfc35abf8",
+      "bytes": 2796344
+    },
+    "textures/Requiem/bodies/robert_frame/no_f.dds": {
+      "sha256": "3eae639ff841368023e468fd02aa699c6de58ec9923fc6888509689883b95701",
+      "bytes": 2796344
+    },
+    "textures/Requiem/bodies/robert_frame/or_f.dds": {
+      "sha256": "6f755a7d77e8755de151f874ee6682ceee78b1954ae0372efb7c813c23e35e82",
+      "bytes": 2796344
+    },
+    "textures/Requiem/bodies/robert_frame/rg_f.dds": {
+      "sha256": "bb49d82a2faefb6903723347642d11836a0c22f6b9ec88f3bbee0cf3de7886ba",
+      "bytes": 2796344
+    },
+    "textures/Requiem/bodies/robert_frame/we_f.dds": {
+      "sha256": "5db4e3c79169ceca69c2d6bbfdd98174279b99549b19b037a9fe87ca11c555f8",
+      "bytes": 2796344
+    },
+    "textures/Requiem/bodies/robert_frame/br_f_hands.dds": {
+      "sha256": "9b9de595756556a466f3ad6490235e9d8be0a440d716ddc4bec28c400ff32229",
+      "bytes": 11184952
+    },
+    "textures/Requiem/bodies/robert_frame/de_f_hands.dds": {
+      "sha256": "628ee10432c3ec284cd44038e89c750754faa9712b56642c4c89080dc6295edd",
+      "bytes": 11184952
+    },
+    "textures/Requiem/bodies/robert_frame/he_f_hands.dds": {
+      "sha256": "ff387acfd085a9d86847bf907a6829f0d2fe4e76f0ea194a362b8d0cf56a0be1",
+      "bytes": 11184952
+    },
+    "textures/Requiem/bodies/robert_frame/im_f_hands.dds": {
+      "sha256": "af4488446b55ec3b33c808a1dfc6ba04a9b7d7f8b199308a249e84626c8f2910",
+      "bytes": 11184952
+    },
+    "textures/Requiem/bodies/robert_frame/no_f_hands.dds": {
+      "sha256": "f197d73d4f10ab22f818fb9d41f911b077a16a63e8efa364059e49cdd6223c46",
+      "bytes": 11184952
+    },
+    "textures/Requiem/bodies/robert_frame/or_f_hands.dds": {
+      "sha256": "225301741e4d35fa8ff9740c01ef624e90b7ef33f32dd7e1158934f56252a460",
+      "bytes": 11184952
+    },
+    "textures/Requiem/bodies/robert_frame/rg_f_hands.dds": {
+      "sha256": "a06f0dd42442544a1f552281e8265c1493a2e39cf091d964ed2e470288220b50",
+      "bytes": 11184952
+    },
+    "textures/Requiem/bodies/robert_frame/we_f_hands.dds": {
+      "sha256": "843cb6b43dabbfbaa72d2dc71d9565b534fce55447a30534e9726bc75db7aabd",
+      "bytes": 11184952
+    },
+    "textures/Requiem/bodies/robert_frame/linen_wraps.dds": {
+      "sha256": "8b6bc77ab36d5620201f083df905fc2c869306da0d74d9f6fb6b10ecbca8ace3",
+      "bytes": 2796344
+    },
+    "RequiemVisuals.omwaddon": {
+      "sha256": "9b4611c7684082956280f636daa07735b4bb40f4c0c2ccf8bbd73bc3dd8f7733",
+      "bytes": 11640
+    },
+    "THIRD_PARTY_LICENSES/RobertBodyDerived.txt": {
+      "sha256": "5a157f97bf5cd17fba691ee61f7a463f7c20ceb00c001cad370eda759b1eb18a",
+      "bytes": 7567
+    }
+  },
+  "readOnlySources": {
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Robert's Bodies.ESP": "4da67fbf69a213825db905fe851012c3b8481ac823812fdd6e6d5bd94d0d8308",
+    "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/robert_frame_study_v1.json": "6bb07921a857504914e05ad9256f47c43af9f00609a969607b749a09b3a43e72",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_compact_linen_v9/garments.json": "8ed523b03c812ea9676423963488b6b3381cc1febe3fb8b6365f59210e88b517",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_compact_linen_v2/textures/linen_albedo_tile.png": "44026e197498b7de02f5f39cca13b4652ede1533cde44bacbeccc98e04783847",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/robert_short_wrap_v18.json": "f1e41b31ff0ebf23102820e39915c86042bba17b1fb1f5f7e628e47705825e16",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/robert_short_wrap_v17.json": "21001ed920481f216caccbc8a52ee66b5ac01e4800a794e849714225b50ae26b",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/br_f.nif": "b76f1df2acfddec0adc8c9aee09c02fec83fb7f4b2883109667d8d86c836750f",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/br_f.1st.nif": "8b41cad2050bc603e52a50eb38dd7499bf8d8035d45811aaa8bd06521fc36f7b",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/de_f.nif": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/de_f.1st.nif": "927644eb853c5fb033eab9cd3de81b4e422d30b03b0621d633be24cd12c724e4",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/he_f.nif": "551dfd1187293f390d356835588c53bb8e2bfc354a08ea83ca1f518ebe0baa50",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/he_f.1st.nif": "8a8abaad075b15144bc628a844956ede9021de1d0f6d86d1f99fdd2a3f68cccb",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/im_f.nif": "1063cae32ab231c520ee4aa2e45a5bd0af4f2cdcc816ca0aeac67acfbb821f25",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/im_f.1st.nif": "4bca64ceeef2a0d7b02a3f8e28d2ca6b1ad1c2ec26e8d919fce737f394908c82",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/no_f.nif": "9f0cd0b490ba61c2a1c61e73e101e7e17bb61516ed74ea263ebc1ad63b56cb26",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/no_f.1st.nif": "0e9f03b1ed40ea3d168d8ac70e75a1cce4de386386a6314460f41d0bc4047a56",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/or_f.nif": "8dfcb7983408b7c76325c0c519ccdf2a21fb566ef001497d68c3c623f88bf060",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/or_f.1st.nif": "4ccb4dbe363b24052f141746396656455714d94f84f85c41b43ba7e8bcb86999",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/rg_f.nif": "36c53097b36fa77fdbe2bcf053f76ff241bc1b1f644b37f07d761a4e9ebf3a5d",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/rg_f.1st.nif": "f60e76346741a5283f1891ddb16ef393cd916cb77764c4d2a26401c0db217c74",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/we_f.nif": "786ef856bb01b94dd40439876c57891bbe186c3779ccfed9e557339562a83353",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Meshes/bbr/we_f.1st.nif": "0fcd77b94e9f5aaf16ee52418688acb5621c041c2f71cc3e012dd744931fa935",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/RTloinclothF3.dds": "85c79d4b15941518703aa2641323e1dfb2dc05a15e1fda34c5d8f6459316688c",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/br_f.dds": "d876d81498c0543145e4476c20b14b3f67dd053a46c3ddc854aeb82791fb4760",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/RTloinclothF1.dds": "975fa7a24a815c7dd261d8a18b240dd7ac6fd9816b56b633bf8863168b321659",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/de_f.dds": "749daedfd172706ef3b70925655056fc5a61faa1eb100bb13f1c18819a9c3fcf",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/RTloinclothF1a.dds": "9f09081e2e886d433e32ad0cc3f50af73a3dc3c3dd531f43c9f94fb37360b537",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/he_f.dds": "f7596449b1a32588818cd5fab75b3cce3bb573829420bd48e65551c9bca7abd6",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/RTloinclothF2.dds": "f1b686eda465410703dadb30acf40841fb10aaf5a53472986eebeab0e79c316d",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/im_f.dds": "85e20cec6782dd23f3606d949df532f39376394406053da4673f79ce3b8c8004",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/no_f.dds": "a8993e97771acce05c0346229bcc4d4f59f12ec315915493d4433e3645f55f07",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/or_f.dds": "40072fb79f3ad5847bc468ea9cf86b1218d882e61f304061c427e67b069433e5",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/rg_f.dds": "75fdf6ab3015b26e2cac0528580881584db3bae7d44d308634e3cc481dc30f15",
+    "/Users/aleksey/Downloads/Robert's bodies-43138-0-3/Data Files/Textures/bbr/we_f.dds": "95e4b992569ad21b41a5969b123c71fef8aef16aa42943750e36104488521af1"
+  },
+  "sourceFilesModified": false,
+  "masters": [
+    "Morrowind.esm"
+  ],
+  "requiresRobertEsp": false,
+  "scope": {
+    "sex": "female",
+    "races": [
+      "Breton",
+      "Dark Elf",
+      "High Elf",
+      "Imperial",
+      "Nord",
+      "Orc",
+      "Redguard",
+      "Wood Elf"
+    ],
+    "headHair": "unchanged",
+    "maleBeasts": "unchanged",
+    "clothingArmor": "existing meshes unchanged",
+    "scripts": false,
+    "gameplay": false
+  },
+  "textureDetail": {
+    "id": "requiem_robert_female_hands_feet_v1",
+    "profile": "tools/body_assets/robert_hands_feet_v1.json",
+    "profileSha256": "ec154dc4fa75d1cabf7f8dc079363879b9d6e2b4e0edafd0dc16b58e20ab797d",
+    "guideSha256": "8f2a6ad151128db000995c79b384848eb2f52786659472096dbf5b782c3873ce",
+    "parts": [
+      "Tri Left hand",
+      "Tri Right Hand",
+      "Tri Right Foot"
+    ],
+    "textures": [
+      {
+        "file": "br_f.dds",
+        "sourceSha256": "d876d81498c0543145e4476c20b14b3f67dd053a46c3ddc854aeb82791fb4760",
+        "sha256": "f1b641256fd5c0732d4ba9462d853f2785bd47767d00e7be879fbd09798c5779",
+        "meanAbsoluteRgbChange": 0.33721105257670086,
+        "mips": [
+          {
+            "level": 0,
+            "size": [
+              2048,
+              2048
+            ],
+            "changedBlocks": 30550,
+            "allowedBlocks": 31775,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 1,
+            "size": [
+              1024,
+              1024
+            ],
+            "changedBlocks": 9226,
+            "allowedBlocks": 9246,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 2,
+            "size": [
+              512,
+              512
+            ],
+            "changedBlocks": 2641,
+            "allowedBlocks": 2643,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 3,
+            "size": [
+              256,
+              256
+            ],
+            "changedBlocks": 804,
+            "allowedBlocks": 805,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 4,
+            "size": [
+              128,
+              128
+            ],
+            "changedBlocks": 237,
+            "allowedBlocks": 238,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 5,
+            "size": [
+              64,
+              64
+            ],
+            "changedBlocks": 88,
+            "allowedBlocks": 88,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 6,
+            "size": [
+              32,
+              32
+            ],
+            "changedBlocks": 30,
+            "allowedBlocks": 30,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 7,
+            "size": [
+              16,
+              16
+            ],
+            "changedBlocks": 12,
+            "allowedBlocks": 12,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 8,
+            "size": [
+              8,
+              8
+            ],
+            "changedBlocks": 4,
+            "allowedBlocks": 4,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 9,
+            "size": [
+              4,
+              4
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 10,
+            "size": [
+              2,
+              2
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 11,
+            "size": [
+              1,
+              1
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          }
+        ]
+      },
+      {
+        "file": "de_f.dds",
+        "sourceSha256": "749daedfd172706ef3b70925655056fc5a61faa1eb100bb13f1c18819a9c3fcf",
+        "sha256": "eb8329e4a4b39ea7e798f2bcb37d0316ebe82b37b7c967aea5b0d16e8547bb99",
+        "meanAbsoluteRgbChange": 0.2203226089477539,
+        "mips": [
+          {
+            "level": 0,
+            "size": [
+              2048,
+              2048
+            ],
+            "changedBlocks": 28989,
+            "allowedBlocks": 31775,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 1,
+            "size": [
+              1024,
+              1024
+            ],
+            "changedBlocks": 9181,
+            "allowedBlocks": 9246,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 2,
+            "size": [
+              512,
+              512
+            ],
+            "changedBlocks": 2633,
+            "allowedBlocks": 2643,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 3,
+            "size": [
+              256,
+              256
+            ],
+            "changedBlocks": 795,
+            "allowedBlocks": 805,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 4,
+            "size": [
+              128,
+              128
+            ],
+            "changedBlocks": 235,
+            "allowedBlocks": 238,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 5,
+            "size": [
+              64,
+              64
+            ],
+            "changedBlocks": 88,
+            "allowedBlocks": 88,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 6,
+            "size": [
+              32,
+              32
+            ],
+            "changedBlocks": 30,
+            "allowedBlocks": 30,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 7,
+            "size": [
+              16,
+              16
+            ],
+            "changedBlocks": 12,
+            "allowedBlocks": 12,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 8,
+            "size": [
+              8,
+              8
+            ],
+            "changedBlocks": 4,
+            "allowedBlocks": 4,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 9,
+            "size": [
+              4,
+              4
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 10,
+            "size": [
+              2,
+              2
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 11,
+            "size": [
+              1,
+              1
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          }
+        ]
+      },
+      {
+        "file": "he_f.dds",
+        "sourceSha256": "f7596449b1a32588818cd5fab75b3cce3bb573829420bd48e65551c9bca7abd6",
+        "sha256": "73163aaf35707a1d25f3db2b41a263fc91a737e93b73e25115a23d1baaae7627",
+        "meanAbsoluteRgbChange": 0.3315103054046631,
+        "mips": [
+          {
+            "level": 0,
+            "size": [
+              2048,
+              2048
+            ],
+            "changedBlocks": 30224,
+            "allowedBlocks": 31775,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 1,
+            "size": [
+              1024,
+              1024
+            ],
+            "changedBlocks": 9231,
+            "allowedBlocks": 9246,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 2,
+            "size": [
+              512,
+              512
+            ],
+            "changedBlocks": 2641,
+            "allowedBlocks": 2643,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 3,
+            "size": [
+              256,
+              256
+            ],
+            "changedBlocks": 805,
+            "allowedBlocks": 805,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 4,
+            "size": [
+              128,
+              128
+            ],
+            "changedBlocks": 237,
+            "allowedBlocks": 238,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 5,
+            "size": [
+              64,
+              64
+            ],
+            "changedBlocks": 87,
+            "allowedBlocks": 88,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 6,
+            "size": [
+              32,
+              32
+            ],
+            "changedBlocks": 30,
+            "allowedBlocks": 30,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 7,
+            "size": [
+              16,
+              16
+            ],
+            "changedBlocks": 12,
+            "allowedBlocks": 12,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 8,
+            "size": [
+              8,
+              8
+            ],
+            "changedBlocks": 4,
+            "allowedBlocks": 4,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 9,
+            "size": [
+              4,
+              4
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 10,
+            "size": [
+              2,
+              2
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 11,
+            "size": [
+              1,
+              1
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          }
+        ]
+      },
+      {
+        "file": "im_f.dds",
+        "sourceSha256": "85e20cec6782dd23f3606d949df532f39376394406053da4673f79ce3b8c8004",
+        "sha256": "516b20609e1ba7ddd6990f1960d793b86915c8deb5322ca06e41dbabfc35abf8",
+        "meanAbsoluteRgbChange": 0.33325616518656415,
+        "mips": [
+          {
+            "level": 0,
+            "size": [
+              2048,
+              2048
+            ],
+            "changedBlocks": 30417,
+            "allowedBlocks": 31775,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 1,
+            "size": [
+              1024,
+              1024
+            ],
+            "changedBlocks": 9223,
+            "allowedBlocks": 9246,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 2,
+            "size": [
+              512,
+              512
+            ],
+            "changedBlocks": 2643,
+            "allowedBlocks": 2643,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 3,
+            "size": [
+              256,
+              256
+            ],
+            "changedBlocks": 805,
+            "allowedBlocks": 805,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 4,
+            "size": [
+              128,
+              128
+            ],
+            "changedBlocks": 238,
+            "allowedBlocks": 238,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 5,
+            "size": [
+              64,
+              64
+            ],
+            "changedBlocks": 88,
+            "allowedBlocks": 88,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 6,
+            "size": [
+              32,
+              32
+            ],
+            "changedBlocks": 30,
+            "allowedBlocks": 30,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 7,
+            "size": [
+              16,
+              16
+            ],
+            "changedBlocks": 12,
+            "allowedBlocks": 12,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 8,
+            "size": [
+              8,
+              8
+            ],
+            "changedBlocks": 4,
+            "allowedBlocks": 4,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 9,
+            "size": [
+              4,
+              4
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 10,
+            "size": [
+              2,
+              2
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 11,
+            "size": [
+              1,
+              1
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          }
+        ]
+      },
+      {
+        "file": "no_f.dds",
+        "sourceSha256": "a8993e97771acce05c0346229bcc4d4f59f12ec315915493d4433e3645f55f07",
+        "sha256": "3eae639ff841368023e468fd02aa699c6de58ec9923fc6888509689883b95701",
+        "meanAbsoluteRgbChange": 0.36871735254923504,
+        "mips": [
+          {
+            "level": 0,
+            "size": [
+              2048,
+              2048
+            ],
+            "changedBlocks": 30640,
+            "allowedBlocks": 31775,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 1,
+            "size": [
+              1024,
+              1024
+            ],
+            "changedBlocks": 9235,
+            "allowedBlocks": 9246,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 2,
+            "size": [
+              512,
+              512
+            ],
+            "changedBlocks": 2643,
+            "allowedBlocks": 2643,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 3,
+            "size": [
+              256,
+              256
+            ],
+            "changedBlocks": 805,
+            "allowedBlocks": 805,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 4,
+            "size": [
+              128,
+              128
+            ],
+            "changedBlocks": 237,
+            "allowedBlocks": 238,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 5,
+            "size": [
+              64,
+              64
+            ],
+            "changedBlocks": 88,
+            "allowedBlocks": 88,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 6,
+            "size": [
+              32,
+              32
+            ],
+            "changedBlocks": 30,
+            "allowedBlocks": 30,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 7,
+            "size": [
+              16,
+              16
+            ],
+            "changedBlocks": 12,
+            "allowedBlocks": 12,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 8,
+            "size": [
+              8,
+              8
+            ],
+            "changedBlocks": 4,
+            "allowedBlocks": 4,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 9,
+            "size": [
+              4,
+              4
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 10,
+            "size": [
+              2,
+              2
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 11,
+            "size": [
+              1,
+              1
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          }
+        ]
+      },
+      {
+        "file": "or_f.dds",
+        "sourceSha256": "40072fb79f3ad5847bc468ea9cf86b1218d882e61f304061c427e67b069433e5",
+        "sha256": "6f755a7d77e8755de151f874ee6682ceee78b1954ae0372efb7c813c23e35e82",
+        "meanAbsoluteRgbChange": 0.2354253133138021,
+        "mips": [
+          {
+            "level": 0,
+            "size": [
+              2048,
+              2048
+            ],
+            "changedBlocks": 29364,
+            "allowedBlocks": 31775,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 1,
+            "size": [
+              1024,
+              1024
+            ],
+            "changedBlocks": 9068,
+            "allowedBlocks": 9246,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 2,
+            "size": [
+              512,
+              512
+            ],
+            "changedBlocks": 2636,
+            "allowedBlocks": 2643,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 3,
+            "size": [
+              256,
+              256
+            ],
+            "changedBlocks": 803,
+            "allowedBlocks": 805,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 4,
+            "size": [
+              128,
+              128
+            ],
+            "changedBlocks": 238,
+            "allowedBlocks": 238,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 5,
+            "size": [
+              64,
+              64
+            ],
+            "changedBlocks": 88,
+            "allowedBlocks": 88,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 6,
+            "size": [
+              32,
+              32
+            ],
+            "changedBlocks": 30,
+            "allowedBlocks": 30,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 7,
+            "size": [
+              16,
+              16
+            ],
+            "changedBlocks": 12,
+            "allowedBlocks": 12,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 8,
+            "size": [
+              8,
+              8
+            ],
+            "changedBlocks": 4,
+            "allowedBlocks": 4,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 9,
+            "size": [
+              4,
+              4
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 10,
+            "size": [
+              2,
+              2
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 11,
+            "size": [
+              1,
+              1
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          }
+        ]
+      },
+      {
+        "file": "rg_f.dds",
+        "sourceSha256": "75fdf6ab3015b26e2cac0528580881584db3bae7d44d308634e3cc481dc30f15",
+        "sha256": "bb49d82a2faefb6903723347642d11836a0c22f6b9ec88f3bbee0cf3de7886ba",
+        "meanAbsoluteRgbChange": 0.1604921817779541,
+        "mips": [
+          {
+            "level": 0,
+            "size": [
+              2048,
+              2048
+            ],
+            "changedBlocks": 26570,
+            "allowedBlocks": 31775,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 1,
+            "size": [
+              1024,
+              1024
+            ],
+            "changedBlocks": 9214,
+            "allowedBlocks": 9246,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 2,
+            "size": [
+              512,
+              512
+            ],
+            "changedBlocks": 2637,
+            "allowedBlocks": 2643,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 3,
+            "size": [
+              256,
+              256
+            ],
+            "changedBlocks": 803,
+            "allowedBlocks": 805,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 4,
+            "size": [
+              128,
+              128
+            ],
+            "changedBlocks": 237,
+            "allowedBlocks": 238,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 5,
+            "size": [
+              64,
+              64
+            ],
+            "changedBlocks": 88,
+            "allowedBlocks": 88,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 6,
+            "size": [
+              32,
+              32
+            ],
+            "changedBlocks": 30,
+            "allowedBlocks": 30,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 7,
+            "size": [
+              16,
+              16
+            ],
+            "changedBlocks": 12,
+            "allowedBlocks": 12,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 8,
+            "size": [
+              8,
+              8
+            ],
+            "changedBlocks": 4,
+            "allowedBlocks": 4,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 9,
+            "size": [
+              4,
+              4
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 10,
+            "size": [
+              2,
+              2
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 11,
+            "size": [
+              1,
+              1
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          }
+        ]
+      },
+      {
+        "file": "we_f.dds",
+        "sourceSha256": "95e4b992569ad21b41a5969b123c71fef8aef16aa42943750e36104488521af1",
+        "sha256": "5db4e3c79169ceca69c2d6bbfdd98174279b99549b19b037a9fe87ca11c555f8",
+        "meanAbsoluteRgbChange": 0.3066060543060303,
+        "mips": [
+          {
+            "level": 0,
+            "size": [
+              2048,
+              2048
+            ],
+            "changedBlocks": 30183,
+            "allowedBlocks": 31775,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 1,
+            "size": [
+              1024,
+              1024
+            ],
+            "changedBlocks": 9229,
+            "allowedBlocks": 9246,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 2,
+            "size": [
+              512,
+              512
+            ],
+            "changedBlocks": 2641,
+            "allowedBlocks": 2643,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 3,
+            "size": [
+              256,
+              256
+            ],
+            "changedBlocks": 804,
+            "allowedBlocks": 805,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 4,
+            "size": [
+              128,
+              128
+            ],
+            "changedBlocks": 238,
+            "allowedBlocks": 238,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 5,
+            "size": [
+              64,
+              64
+            ],
+            "changedBlocks": 88,
+            "allowedBlocks": 88,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 6,
+            "size": [
+              32,
+              32
+            ],
+            "changedBlocks": 30,
+            "allowedBlocks": 30,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 7,
+            "size": [
+              16,
+              16
+            ],
+            "changedBlocks": 12,
+            "allowedBlocks": 12,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 8,
+            "size": [
+              8,
+              8
+            ],
+            "changedBlocks": 4,
+            "allowedBlocks": 4,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 9,
+            "size": [
+              4,
+              4
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 10,
+            "size": [
+              2,
+              2
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          },
+          {
+            "level": 11,
+            "size": [
+              1,
+              1
+            ],
+            "changedBlocks": 1,
+            "allowedBlocks": 1,
+            "outsideAllowedBlocksIdentical": true
+          }
+        ]
+      }
+    ],
+    "sourceFilesModified": false,
+    "nativeVisualAcceptance": "UNTESTED"
+  },
+  "firstPersonTextureDetail": {
+    "id": "requiem_robert_first_person_hands_v2",
+    "profile": "tools/body_assets/robert_fp_hands_v2.json",
+    "profileSha256": "8f57c187cdd4876986cea5dd85db853a70fc5077ff9f97065b0974eb9133fc1b",
+    "guideSha256": "217eef77ac5ef136e9435961991e65f62c810662a29a999fc8b13667de7972ea",
+    "nailGuideSha256": "0f463d040b30cdd5dd31036eac5ce095cdcfeac4f2ba209b8b608a6824cff3c6",
+    "nailIslands": [
+      {
+        "uv": [
+          1701,
+          1151,
+          1858,
+          1255
+        ],
+        "guide": [
+          27,
+          40,
+          542,
+          397
+        ]
+      },
+      {
+        "uv": [
+          1720,
+          1261,
+          1863,
+          1333
+        ],
+        "guide": [
+          59,
+          388,
+          538,
+          647
+        ]
+      },
+      {
+        "uv": [
+          1723,
+          1343,
+          1857,
+          1420
+        ],
+        "guide": [
+          70,
+          637,
+          537,
+          899
+        ]
+      },
+      {
+        "uv": [
+          1720,
+          1429,
+          1846,
+          1499
+        ],
+        "guide": [
+          80,
+          894,
+          533,
+          1149
+        ]
+      },
+      {
+        "uv": [
+          1730,
+          1505,
+          1836,
+          1571
+        ],
+        "guide": [
+          92,
+          1140,
+          529,
+          1392
+        ]
+      },
+      {
+        "uv": [
+          1901,
+          1154,
+          2008,
+          1219
+        ],
+        "guide": [
+          621,
+          57,
+          997,
+          303
+        ]
+      },
+      {
+        "uv": [
+          1891,
+          1225,
+          2019,
+          1294
+        ],
+        "guide": [
+          597,
+          294,
+          1014,
+          558
+        ]
+      },
+      {
+        "uv": [
+          1894,
+          1303,
+          2029,
+          1379
+        ],
+        "guide": [
+          585,
+          551,
+          1023,
+          813
+        ]
+      },
+      {
+        "uv": [
+          1890,
+          1389,
+          2036,
+          1460
+        ],
+        "guide": [
+          565,
+          802,
+          1037,
+          1063
+        ]
+      },
+      {
+        "uv": [
+          1871,
+          1466,
+          2030,
+          1569
+        ],
+        "guide": [
+          551,
+          1052,
+          1061,
+          1394
+        ]
+      }
+    ],
+    "textures": [
+      {
+        "file": "textures/Requiem/bodies/robert_frame/br_f_hands.dds",
+        "sha256": "9b9de595756556a466f3ad6490235e9d8be0a440d716ddc4bec28c400ff32229",
+        "bodyTextureSha256": "f1b641256fd5c0732d4ba9462d853f2785bd47767d00e7be879fbd09798c5779",
+        "resolution": 4096,
+        "mips": 13
+      },
+      {
+        "file": "textures/Requiem/bodies/robert_frame/de_f_hands.dds",
+        "sha256": "628ee10432c3ec284cd44038e89c750754faa9712b56642c4c89080dc6295edd",
+        "bodyTextureSha256": "eb8329e4a4b39ea7e798f2bcb37d0316ebe82b37b7c967aea5b0d16e8547bb99",
+        "resolution": 4096,
+        "mips": 13
+      },
+      {
+        "file": "textures/Requiem/bodies/robert_frame/he_f_hands.dds",
+        "sha256": "ff387acfd085a9d86847bf907a6829f0d2fe4e76f0ea194a362b8d0cf56a0be1",
+        "bodyTextureSha256": "73163aaf35707a1d25f3db2b41a263fc91a737e93b73e25115a23d1baaae7627",
+        "resolution": 4096,
+        "mips": 13
+      },
+      {
+        "file": "textures/Requiem/bodies/robert_frame/im_f_hands.dds",
+        "sha256": "af4488446b55ec3b33c808a1dfc6ba04a9b7d7f8b199308a249e84626c8f2910",
+        "bodyTextureSha256": "516b20609e1ba7ddd6990f1960d793b86915c8deb5322ca06e41dbabfc35abf8",
+        "resolution": 4096,
+        "mips": 13
+      },
+      {
+        "file": "textures/Requiem/bodies/robert_frame/no_f_hands.dds",
+        "sha256": "f197d73d4f10ab22f818fb9d41f911b077a16a63e8efa364059e49cdd6223c46",
+        "bodyTextureSha256": "3eae639ff841368023e468fd02aa699c6de58ec9923fc6888509689883b95701",
+        "resolution": 4096,
+        "mips": 13
+      },
+      {
+        "file": "textures/Requiem/bodies/robert_frame/or_f_hands.dds",
+        "sha256": "225301741e4d35fa8ff9740c01ef624e90b7ef33f32dd7e1158934f56252a460",
+        "bodyTextureSha256": "6f755a7d77e8755de151f874ee6682ceee78b1954ae0372efb7c813c23e35e82",
+        "resolution": 4096,
+        "mips": 13
+      },
+      {
+        "file": "textures/Requiem/bodies/robert_frame/rg_f_hands.dds",
+        "sha256": "a06f0dd42442544a1f552281e8265c1493a2e39cf091d964ed2e470288220b50",
+        "bodyTextureSha256": "bb49d82a2faefb6903723347642d11836a0c22f6b9ec88f3bbee0cf3de7886ba",
+        "resolution": 4096,
+        "mips": 13
+      },
+      {
+        "file": "textures/Requiem/bodies/robert_frame/we_f_hands.dds",
+        "sha256": "843cb6b43dabbfbaa72d2dc71d9565b534fce55447a30534e9726bc75db7aabd",
+        "bodyTextureSha256": "5db4e3c79169ceca69c2d6bbfdd98174279b99549b19b037a9fe87ca11c555f8",
+        "resolution": 4096,
+        "mips": 13
+      }
+    ],
+    "nativeVisualAcceptance": "UNTESTED"
+  },
+  "underwear": {
+    "id": "requiem_robert_compact_linen_v9",
+    "profile": "tools/body_assets/robert_compact_linen_v9.json",
+    "profileSha256": "b2c5334d91abcd893c39f2aaa25815482554ec6a94a708fbb8dab817eece1d14",
+    "garmentsSha256": "8ed523b03c812ea9676423963488b6b3381cc1febe3fb8b6365f59210e88b517",
+    "nativeTexture": "textures/Requiem/bodies/robert_frame/linen_wraps.dds",
+    "skinGeometryUVWeightsAndRig": "UNCHANGED",
+    "nativeArtAcceptance": "UNTESTED"
+  },
+  "nativeMotionEquipmentAndFinalArtAcceptance": "UNTESTED",
+  "outerWrap": {
+    "id": "requiem_robert_short_wrap_v18",
+    "profile": "tools/body_assets/robert_short_wrap_v18.json",
+    "profileSha256": "f1e41b31ff0ebf23102820e39915c86042bba17b1fb1f5f7e628e47705825e16",
+    "geometryProfile": "tools/body_assets/robert_short_wrap_v17.json",
+    "geometrySha256": "21001ed920481f216caccbc8a52ee66b5ac01e4800a794e849714225b50ae26b",
+    "baseProfile": "tools/body_assets/robert_compact_linen_v9.json",
+    "baseGarmentsSha256": "8ed523b03c812ea9676423963488b6b3381cc1febe3fb8b6365f59210e88b517",
+    "donorArchive": "Morrowind.bsa",
+    "donorPath": "meshes\\c\\c_f_skirt_g_common01.nif",
+    "donorSha256": "c43618a61ce83510a23185d6197a490b60254433decde5974857d6eda996698c",
+    "nativeParts": [
+      "Tri Groin 1 Requiem Linen Left",
+      "Tri Groin 1 Requiem Linen Right",
+      "Tri Groin 1 Requiem Bias Drape",
+      "Tri Groin 1 Requiem Tie Turn",
+      "Tri Groin 1 Requiem Tie Cross",
+      "Tri Groin 1 Requiem Tie Long",
+      "Tri Groin 1 Requiem Tie Short"
+    ]
+  }
+}

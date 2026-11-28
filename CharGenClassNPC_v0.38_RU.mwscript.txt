@@ -1,7 +1,7 @@
 begin CharGenClassNPC
 
 ; Morrowind Requiem v0.38
-; Standard native class hub + post-chargen Requiem mechanics editor.
+; Native class name, staged Requiem class choices and original-step birthsign.
 
 short state
 Short NoLore
@@ -31,6 +31,11 @@ endif
 
 ; GLOBAL/PLAYER bridge owns the standard ChargenClass UI while held here.
 if ( State == 11 )
+    return
+endif
+
+; GLOBAL/PLAYER owns the Requiem sign picker at the original birthsign step.
+if ( State == 13 )
     return
 endif
 
@@ -90,7 +95,7 @@ if ( State == 0 )
 
 elseif ( State == 10 )
     if ( SayDone == 1 )
-        MessageBox "Morrowind Requiem использует стандартное меню класса для совместимости с игрой и диалогами. Вы можете выбрать готовый класс, создать свой или ответить на вопросы. Готовый класс станет стартовым шаблоном для редактора Requiem. В стандартном окне используются обычные 5+5 навыков, но позже редактор Morrowind Requiem использует настроенное количество основных и второстепенных навыков. Если создаёте свой класс, окончательно важнее всего его название: специализацию, основные характеристики и навыки можно будет изменить позже." "Продолжить"
+        MessageBox "Введите название вашего класса. Специализацию, избранные характеристики и навыки вы выберете позже в редакторе Requiem." "Продолжить"
         set rwbutton to -1
         set State to 9
     endif
@@ -98,8 +103,8 @@ elseif ( State == 10 )
 elseif ( State == 12 )
     if ( SayDone == 1 )
         set timer to timer + GetSecondsPassed
-        if ( timer > 0.25 )
-            ; Native Birthsign is intentionally skipped; Requiem applies it later.
+        if ( timer > 1 )
+            Say "vo\Misc\CharGen Birth.wav", "Очень хорошо. В письме, которое мы получили ранее, упоминалось о том, что вы родились под определенным знаком. Под каким?"
             set State to 14
             set timer to 0
         endif
@@ -107,10 +112,26 @@ elseif ( State == 12 )
 
 elseif ( State == 14 )
     if ( SayDone == 1 )
-        set State to 15
+        set State to 13
     endif
 
 elseif ( State == 15 )
+    if ( SayDone == 1 )
+        set timer to timer + GetSecondsPassed
+        if ( timer > 1 )
+            Say "vo\Misc\CharGen Class2.wav", "Интересно. Теперь, перед тем, как я поставлю печать на эти бумаги, подтвердите правильность информации."
+            set State to 16
+            set timer to 0
+        endif
+    endif
+
+elseif ( State == 16 )
+    if ( SayDone == 1 )
+        ; Continue after the original seal speech without a review window.
+        set State to 17
+    endif
+
+elseif ( State == 17 )
     if ( SayDone == 1 )
         set timer to timer + GetSecondsPassed
         if ( timer > 1 )
@@ -125,9 +146,9 @@ elseif ( State == 15 )
 
 elseif ( State == 18 )
     if ( Xbox == 1 )
-        MessageBox "Press B to use your menus. When you are done with them, press B again to close them." "Продолжить"
+        MessageBox "Нажмите ^ActionMenuMode, чтобы открыть меню. Выберите нужный раздел. Закончив, закройте меню той же клавишей." "Продолжить"
     else
-        MessageBox "Щелкните правой кнопкой, чтобы воспользоваться вашими меню. Когда закончите, нажмите ее еще раз, чтобы убрать меню." "Продолжить"
+        MessageBox "Нажмите ^ActionMenuMode, чтобы открыть меню. Выберите нужный раздел. Закончив, закройте меню той же клавишей." "Продолжить"
     endif
     set state to 20
 

@@ -69,18 +69,7 @@ local function resolveRecord(itemOrRecordId)
     return record
 end
 
-local function getSkillIdFromRecord(recordOrRecordId)
-    local explicitSkill = equipmentStats.getArmorSkillOverride(recordOrRecordId)
-    if explicitSkill then return explicitSkill end
-
-    local record = resolveRecord(recordOrRecordId)
-    if not record then return nil end
-
-    local gmstId = BASE_WEIGHT_GMST_BY_TYPE[record.type]
-    if not gmstId then return nil end
-
-    local baseWeight = gmst(gmstId)
-    local weight = math.max(0.0, number(record.weight, 0.0))
+local function weightClass(weight, baseWeight)
     local lightMax = baseWeight * gmst('fLightMaxMod')
     local mediumMax = baseWeight * gmst('fMedMaxMod')
 
@@ -90,6 +79,24 @@ local function getSkillIdFromRecord(recordOrRecordId)
         return 'mediumarmor'
     end
     return 'heavyarmor'
+end
+
+local function getSkillIdFromRecord(recordOrRecordId)
+    local explicitSkill = equipmentStats.getArmorSkillOverride(recordOrRecordId)
+    if explicitSkill then return explicitSkill end
+
+    local record = resolveRecord(recordOrRecordId)
+    local gmstId = record and BASE_WEIGHT_GMST_BY_TYPE[record.type]
+    if not gmstId then return nil end
+    return weightClass(math.max(0.0, number(record.weight, 0.0)), gmst(gmstId))
+end
+
+-- OpenMW's inventory sounds use the native piece weight, including the
+-- engine's rounding tolerance, independently of Requiem's gameplay class.
+local function nativeSoundClass(record)
+    local gmstId = BASE_WEIGHT_GMST_BY_TYPE[record.type]
+    if not gmstId then return 'heavyarmor' end
+    return weightClass(record.weight - 0.0005, math.floor(gmst(gmstId)))
 end
 
 local function getSkillId(itemOrRecordId)
@@ -110,6 +117,7 @@ local function getSkillId(itemOrRecordId)
 end
 
 return {
+    nativeSoundClass = nativeSoundClass,
     resolveRecord = resolveRecord,
     getSkillId = getSkillId,
     getSkillIdFromRecord = getSkillIdFromRecord,

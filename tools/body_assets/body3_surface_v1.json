@@ -1,0 +1,81 @@
+{
+  "id": "requiem_body3_surface_v1",
+  "revision": 1,
+  "status": "AUTHORING / linen wraps and own skin/fabric textures; native delivery separate",
+  "bodyJson": "docs/assets/bodies/female_fit_v1/form_study_v7/body.json",
+  "bodyJsonSha256": "1b0853cd58cb06425decf66e16a3547309a4deef82a754ca0a753eb1266994f7",
+  "garmentsJson": "docs/assets/bodies/female_fit_v1/surface_study_v8/garments.json",
+  "garmentProfile": "tools/body_assets/body3_linen_wraps_v1.json",
+  "textures": {
+    "skinBaseColor": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_basecolor.png",
+    "skinRoughness": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_roughness.png",
+    "skinMicroHeight": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_microheight.png",
+    "skinSourceTile": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_albedo_tile.png",
+    "linenBaseColor": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/linen_albedo_tile.png"
+  },
+  "materials": {
+    "skin": {
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.58,
+      "specularIORLevel": 0.26,
+      "subsurfaceWeight": 0.035,
+      "microBumpStrength": 0.09,
+      "microBumpDistanceNative": 0.004
+    },
+    "linen": {
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.86,
+      "specularIORLevel": 0.16,
+      "bumpStrength": 0.16,
+      "bumpDistanceNative": 0.008
+    },
+    "proxyHead": {
+      "baseColorSRGB": [
+        0.62,
+        0.57,
+        0.62
+      ],
+      "roughness": 0.64
+    }
+  },
+  "skinBake": {
+    "resolution": 4096,
+    "targetMeanSRGB": [
+      0.6196078431372549,
+      0.5686274509803921,
+      0.6196078431372549
+    ],
+    "tileExtentNative": 10,
+    "macroVariationAmplitude": 0.012,
+    "auditResolution": 512,
+    "templateResolution": 2048,
+    "paddingPixels": 24,
+    "tileDetailGain": 0.7,
+    "tileFiltering": "trilinear mip level from conservative sourceUV-to-body texel footprint",
+    "heightDetailGain": 0.7,
+    "roughnessVariationAmplitude": 0.025,
+    "palmSoleToneSRGB": [0.012, 0.004, -0.006],
+    "jointToneSRGB": [0.008, -0.002, 0.003],
+    "nailToneSRGB": [0.045, 0.035, 0.038],
+    "nailRoughness": 0.43,
+    "jointRadiusNative": 4,
+    "solePlaneNativeZ": 1.2,
+    "sourceTile": "docs/assets/bodies/female_fit_v1/surface_study_v8/textures/skin_albedo_tile.png",
+    "scope": "Own generated organic tile baked through body-space coordinates onto existing source UV; regional tones/nails separate masks, no third-party texture pixels"
+  },
+  "scope": {
+    "headShape": "unchanged proxy",
+    "bodyGeometryUVWeightsAndSkeleton": "unchanged frozen7",
+    "oldSourceUnderwear": "retained in source; hidden in new surface viewer only",
+    "runtimeGameChanges": false,
+    "gameplayBalanceChanges": false
+  }
+}

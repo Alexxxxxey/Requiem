@@ -1,5 +1,5 @@
 -- Morrowind Requiem v0.96z75b
--- Requiem-like Magicka regeneration for Player and NPC actors.
+-- Requiem-like Magicka regeneration for Player/NPC/biped actors.
 --
 -- External regeneration bonuses are represented by a real custom OpenMW 0.51
 -- magic effect. The effect magnitude is interpreted directly as an additive
@@ -7,6 +7,8 @@
 -- v0.96z75b: the out-of-combat multiplier is applied only to this percentage-
 -- based regeneration pipeline. Flat Restore Magicka effects (points/second or
 -- one-shot restores) are owned by their own mechanics and are never doubled.
+-- Natural percentage regeneration pauses during accepted preparation/READY/
+-- release and active channels. Flat restoration remains with its source owner.
 
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
@@ -16,6 +18,9 @@ local types = require('openmw.types')
 local I = require('openmw.interfaces')
 local balance = require('scripts.Requiem.balance_config')
 local derived = require('scripts.Requiem.derived_attributes')
+local restorationPerks=require('scripts.Requiem.restoration_perks')
+local actorRules = require('scripts.Requiem.ward_actor_rules')
+if not actorRules.isEligible(self) then return {} end
 
 local Actor = types.Actor
 local cfg = balance.magickaRegen
@@ -59,30 +64,63 @@ local function resourceRegenMultiplier()
     return 1.0
 end
 
-local function getBreakdown()
+local function castingSuppressed()
+    local owner,key
+    if self.type==types.Player then owner,key=I.RequiemCastingController,'blocksMagickaRegeneration'
+    else owner,key=I.RequiemNpcCasting,'isCasting' end
+    local query=owner and owner[key]
+    if type(query)~='function' then return false end
+    local ok,blocked=pcall(query)
+    return ok and blocked==true
+end
+
+local function getBreakdown(expired, modeMultiplier, context)
+    local effects = Actor.activeEffects(self)
+    local stuntedEffect = effects and effects:getEffect('stuntedmagicka')
+    local stuntedMagnitude = stuntedEffect and tonumber(stuntedEffect.magnitude) or 0
+    local stunted = stuntedMagnitude > (expired and expired.stuntedmagicka or 0)
     local willpower = tonumber(
         Actor.stats.attributes.willpower(self).modified
     ) or 0.0
 
-    local willpowerBonus = willpowerDerivedBonusPercent(willpower)
     local externalBonus = externalRegenBonusPercent()
+    if expired then
+        willpower = math.max(0, willpower - (expired.willpower or 0))
+        externalBonus = math.max(0, externalBonus - (expired.magickaRegeneration or 0))
+    end
+    local willpowerBonus = willpowerDerivedBonusPercent(willpower)
     local totalBonus = willpowerBonus + externalBonus
     local combatRate = BASE_REGEN_PERCENT * (1.0 + totalBonus / 100.0)
-    local resourceMultiplier = resourceRegenMultiplier()
+    local resourceMultiplier = modeMultiplier or resourceRegenMultiplier()
+    local perkApi=I.RequiemActorPerks or I.RequiemPerks
+    local focusedMultiplier=restorationPerks.focusedMindMultiplier(function(id)
+        return perkApi and perkApi.isActive and perkApi.isActive(id)==true
+    end)
     -- Order is deliberate: first resolve every percentage bonus, then apply
     -- the out-of-combat multiplier to that final percentage rate. Flat-point
     -- restoration is not part of this pipeline and therefore stays separate.
-    local finalRate = combatRate * resourceMultiplier
+    local finalRate = combatRate * resourceMultiplier * focusedMultiplier
+    local drugPenalty=types.Player and self.type==types.Player
+        and require('scripts.Requiem.skooma_rules').resourcePenalty(I.RequiemPotionPriority,context) or 0
+    finalRate=finalRate*math.max(0,1-drugPenalty/100)
+    -- Rest snapshots can precede the PLAYER frame that cancels the cast.
+    -- Skipped rest time has no active preparation/channel, even in that order.
+    local casting=not(context and context.resting) and castingSuppressed()
+    if stunted or casting then finalRate = 0 end
 
     return {
         basePercentPerSecond = BASE_REGEN_PERCENT,
         combatPercentPerSecond = combatRate,
         resourceMultiplier = resourceMultiplier,
+        focusedMindMultiplier = focusedMultiplier,
         willpower = willpower,
         willpowerBonusPercent = willpowerBonus,
         externalBonusPercent = externalBonus,
         totalBonusPercent = totalBonus,
+        skoomaPenaltyPercent=drugPenalty,
         finalPercentPerSecond = finalRate,
+        stuntedMagicka = stunted,
+        castingSuppressed = casting,
         externalEffectId = EXTERNAL_EFFECT_ID,
     }
 end
@@ -184,6 +222,9 @@ end
 local function onUpdate(dt)
     ensureDebugSpell()
 
+    -- Sample every simulation update, before batching the ordinary regen tick.
+    -- Cast time must never be accumulated and paid back after release/cancel.
+    if castingSuppressed() then accumulatedDt=0;return end
     accumulatedDt = accumulatedDt + math.max(0.0, tonumber(dt) or 0.0)
     if accumulatedDt < UPDATE_INTERVAL then
         return

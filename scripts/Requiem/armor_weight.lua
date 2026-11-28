@@ -8,8 +8,6 @@
 local I = require('openmw.interfaces')
 local types = require('openmw.types')
 local balance = require('scripts.Requiem.balance_config')
-local armorClass = require('scripts.Requiem.armor_class')
-local equipmentStats = require('scripts.Requiem.equipment_stats')
 local skillModel = require('scripts.Requiem.skill_model')
 
 local Actor = types.Actor
@@ -63,9 +61,10 @@ local function curve(points, x)
 end
 
 local function getArmorSkillId(itemOrRecordId)
+    if not itemOrRecordId then return nil end
     -- armorClass prefers the live Combat interface for real items, but also
     -- supports record-only previews on OpenMW 0.51/API 129.
-    return armorClass.getSkillId(itemOrRecordId)
+    return require('scripts.Requiem.armor_class').getSkillId(itemOrRecordId)
 end
 
 local function getArmorSkillValue(actor, item)
@@ -138,7 +137,7 @@ end
 
 local function getRawWeight(itemOrRecordId)
     if not itemOrRecordId then return 0.0 end
-    return math.max(0.0, number(equipmentStats.getLogicalWeight(itemOrRecordId), 0.0))
+    return math.max(0.0, number(require('scripts.Requiem.equipment_stats').getLogicalWeight(itemOrRecordId), 0.0))
 end
 
 local function getItemBreakdown(actor, item, requireEquipped)

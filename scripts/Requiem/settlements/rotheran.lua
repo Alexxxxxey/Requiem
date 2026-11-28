@@ -1,0 +1,32 @@
+-- Generated from Morrowind.esm by tools/build_settlement_schedules.py.
+return {grids={{6,18}},places={
+    ["rotheran, arena"]={cell="rotheran, arena"},
+    ["rotheran, communal hut"]={cell="rotheran, communal hut"},
+    ["rotheran, propylon chamber"]={cell="rotheran, propylon chamber"},
+},edges={
+    {"street","rotheran, propylon chamber",127475,127966},
+    {"street","rotheran, communal hut",127482,127973},
+    {"street","rotheran, arena",127484,128093},
+},residents={
+    [0x01f1fe]={id="tirasie andalen", day="street", point={53514,153063,1780}, role="protected"},
+    [0x01f1ff]={id="dolvasie veloren", day="street", point={54144,154112,1792}, role="protected"},
+    [0x01f434]={id="rols ienith", day="rotheran, communal hut", point={267,1317,-495}, role="protected"},
+    [0x01f462]={id="idhassi", day="rotheran, arena", point={1108,115,-684}, role="protected"},
+    [0x01f463]={id="kisisa", day="rotheran, arena", point={1099,-4,-673}, role="protected"},
+    [0x01f464]={id="m'shan", day="rotheran, arena", point={938,84,-680}, role="protected"},
+    [0x01f465]={id="ma'khar", day="rotheran, arena", point={923,11,-673}, role="protected"},
+    [0x01f466]={id="j'raksa", day="rotheran, arena", point={1055,280,-696}, role="protected"},
+    [0x01f467]={id="chiwish", day="rotheran, arena", point={1067,1704,-672}, role="protected"},
+    [0x01f468]={id="tanan", day="rotheran, arena", point={1408,1700,-668}, role="protected"},
+    [0x01f469]={id="nam-la", day="rotheran, arena", point={1304,1758,-668}, role="protected"},
+    [0x01f46a]={id="nakuma", day="rotheran, arena", point={1234,1616,-694}, role="protected"},
+    [0x01f46b]={id="asum", day="rotheran, arena", point={868,917,-696}, role="protected"},
+    [0x01f470]={id="llaren terano", day="rotheran, arena", point={336,1532,-496}, role="protected"},
+    [0x01f471]={id="irvsie othran", day="rotheran, arena", point={1081,143,-315}, role="protected"},
+    [0x01f472]={id="daynil farandas", day="rotheran, arena", point={1049,1380,-315}, role="protected"},
+    [0x01f473]={id="wih-eius", day="rotheran, arena", point={1086,1103,-681}, role="protected"},
+    [0x01f474]={id="maralie ares", day="rotheran, arena", point={969,154,-315}, role="protected"},
+    [0x01f475]={id="fevus aryon", day="rotheran, arena", point={1641,803,-315}, role="protected"},
+    [0x01f476]={id="ereven velas", day="rotheran, arena", point={1817,279,-307}, role="protected"},
+    [0x052a5c]={id="adusamsi assurnarairan", day="rotheran, arena", point={1029,34,-681}, role="protected"},
+}}

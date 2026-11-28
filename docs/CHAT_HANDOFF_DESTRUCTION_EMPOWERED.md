@@ -1,0 +1,13 @@
+# CHAT HANDOFF — Destruction mastery and empowered streams
+
+- Commit: base3c597cd, changes uncommitted; preserve extensive prior dirty work.
+- Goal: basic Destruction perk tree plus two-handed empowered versions of three novice streams.
+- Design decisions: user selected40DPS/20base Magicka/s. Quick normal; Ready+empowerment perk two-handed concentration after preparation. Overrides previous no-empowerment restriction for these spells only. Mastery chain0/25/50/75/100; empowerment25 requires Apprentice, all edges visible. Matching mastery cost×.45 like other schools.
+- Implementation: existing controller already selects channel empowerment and native preparation. Maintained provider now accepts options, verifies perk, adopts channelEmpowered held animation and doubles base upkeep. Shared stream sends mode to SFP backend, selecting internal4damage payload at.1s. No extra input/cost/XP owner. Perk ownership/funding/save restoration/query and canonical mastery resolver extended for Destruction. RU/EN/MWE shows both modes; starter remains74spells.
+- Important files: scripts/Requiem/perk_framework_integration.lua; balance_config.lua; magic_cost_rules.lua; detect_channel_player.lua; stream_channel.lua; destruction_stream_global.lua; content.lua; magic_window_extender_integration.lua; l10n/Requiem/{ru,en}.yaml; tools/test_destruction_perks.lua; test_destruction_streams.lua; test_spell_presentation.lua; docs/DESIGN/{DESTRUCTION,CASTING_ANIMATIONS}.md; docs/CURRENT_WORK.md; docs/CHANGELOG_DEV.md; this handoff.
+- Balance/config: empoweredDamageMultiplier=2; empoweredUpkeepMultiplier=2. Perks.destruction thresholds0/25/50/75/100 and empowerment25; masteryCostMultiplier=.45. Existing20DPS/10upkeep normal remains. All stream balance TEST.
+- Migration/save compatibility: no legacy migration; current perk funding save/load supported; channels terminate on load as before.
+- Test status: IMPLEMENTED, gameplay UNTESTED. Perk graph/ownership/mastery tests, actual controller preparation route tests, stream provider perk/upkeep/payload/adopted-animation tests, LOAD normal/empowered payloads, existing piercing/timing/cleanup checks PASS. Prior levitation/detection/prepared-animation/presentation/Ward regressions PASS.
+- Known issues: live two-hand pose and40DPS/20upkeep not measured in game. Existing hand spawn is approximate, not bone-attached; one stream carries full mode damage.
+- Open questions: none blocking; balance remains provisional.
+- Recommended next step: buy Novice→Apprentice→Empowered Destruction; compare Quick vs Ready on all3streams in FP/TP. Check animation after preparation, release/zero cleanup, damage and discounted upkeep; save/reload perk ownership. Do not mark TESTED before gameplay confirmation.

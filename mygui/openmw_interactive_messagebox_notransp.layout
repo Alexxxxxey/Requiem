@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout">
+    <!-- Native MessageBox dereferences the skin's Client during autosizing.
+         Keep that native contract, hide its inherited chrome with Alpha=0,
+         and give our content independent opacity. This is not an empty skin. -->
+    <Widget type="Window" skin="MW_Dialog" layer="Modal" position="0 0 500 400" align="Center" name="_Main">
+        <Property key="Alpha" value="0"/>
+        <Widget type="ImageBox" skin="ImageBox" position="0 0 492 392" align="Stretch" name="RequiemMessageBackdrop">
+            <Property key="InheritsAlpha" value="false"/>
+            <Property key="ImageTexture" value="textures\Requiem\white.png"/>
+            <Property key="Colour" value="0 0 0"/>
+            <Property key="Alpha" value="0.60"/>
+            <Property key="NeedMouse" value="false"/>
+            <Property key="NeedKey" value="false"/>
+        </Widget>
+        <Widget type="EditBox" skin="MW_TextEditClient" position="10 10 490 20" align="Left Top Stretch" name="message">
+            <Property key="InheritsAlpha" value="false"/>
+            <Property key="Alpha" value="1"/>
+            <Property key="FontName" value="Default"/>
+            <Property key="TextAlign" value="Center"/>
+            <Property key="Static" value="true"/>
+            <Property key="WordWrap" value="true"/>
+            <Property key="MultiLine" value="true"/>
+            <Property key="VisibleVScroll" value="true"/>
+            <Property key="NeedKey" value="false"/>
+        </Widget>
+        <Widget type="Widget" skin="" position="0 0 500 400" align="Stretch" name="buttons">
+            <Property key="InheritsAlpha" value="false"/>
+            <Property key="Alpha" value="1"/>
+        </Widget>
+    </Widget>
+</MyGUI>

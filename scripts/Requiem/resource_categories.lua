@@ -1,0 +1,28 @@
+-- Canonical mining-resource subtype; does not change alchemy or smithing routing.
+-- Coal/stalhrim included as extractable mineral resources; scrap/hides excluded.
+return {
+    ['ingred_adamantium_ore_01']='ore',
+    ['ingred_raw_ebony_01']='ore',
+    ['ingred_raw_glass_01']='ore',
+    ['ingred_dae_cursed_raw_ebony_01']='ore',
+    ['ingred_raw_glass_tinos']='ore',
+    ['ingred_raw_stalhrim_01']='ore',
+    ['t_ingmine_coal_01']='ore',
+    ['t_ingmine_antimony_01']='ore',
+    ['t_ingmine_orebitterstone_01']='ore',
+    ['t_ingmine_orebrass_01']='ore',
+    ['t_ingmine_orecobalt_01']='ore',
+    ['t_ingmine_orecopper_01']='ore',
+    ['t_ingmine_oregold_01']='ore',
+    ['t_ingmine_oregolddae_01']='ore',
+    ['t_ingmine_oreiron_01']='ore',
+    ['t_ingmine_orelead_01']='ore',
+    ['t_ingmine_oremercury_01']='ore',
+    ['t_ingmine_oreorichalcum_01']='ore',
+    ['t_ingmine_oreorichalcum_02']='ore',
+    ['t_ingmine_oreplatinum_01']='ore',
+    ['t_ingmine_orequicksilver_01']='ore',
+    ['t_ingmine_oresilver_01']='ore',
+    ['t_ingmine_oretin_01']='ore',
+    ['t_ingmine_orezinc_01']='ore',
+}

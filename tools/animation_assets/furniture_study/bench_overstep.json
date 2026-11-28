@@ -1,0 +1,312 @@
+{
+  "status": "OFFLINE CONSTRAINT STUDY / NOT INSTALLED",
+  "kind": "bench",
+  "seatHeight": 35,
+  "frames": 150,
+  "prompt": "A person carefully steps over a low bench one leg at a time, then sits down on the bench facing forward.",
+  "poses": {
+    "stand": [
+      [
+        0,
+        -62,
+        41
+      ],
+      0,
+      0,
+      null,
+      null,
+      0
+    ],
+    "liftLead": [
+      [
+        -2,
+        -52,
+        43
+      ],
+      0,
+      -8,
+      [
+        [
+          -10,
+          -60,
+          -28
+        ],
+        [
+          14,
+          -20,
+          20
+        ]
+      ],
+      null,
+      0.1
+    ],
+    "plantLead": [
+      [
+        -3,
+        -22,
+        25
+      ],
+      0,
+      -10,
+      [
+        [
+          -10,
+          -48,
+          -28
+        ],
+        [
+          13,
+          10,
+          -28
+        ]
+      ],
+      null,
+      0.2
+    ],
+    "liftTrail": [
+      [
+        2,
+        -17,
+        32
+      ],
+      0,
+      -12,
+      [
+        [
+          -14,
+          -20,
+          20
+        ],
+        [
+          13,
+          10,
+          -28
+        ]
+      ],
+      null,
+      0.2
+    ],
+    "lower": [
+      [
+        0,
+        -11,
+        30
+      ],
+      0,
+      -12,
+      [
+        [
+          -10,
+          8,
+          -28
+        ],
+        [
+          12,
+          10,
+          -28
+        ]
+      ],
+      [
+        [
+          -20,
+          -20,
+          10
+        ],
+        [
+          20,
+          -20,
+          10
+        ]
+      ],
+      0.7
+    ],
+    "rest": [
+      [
+        0,
+        -14,
+        10
+      ],
+      0,
+      2,
+      [
+        [
+          -9,
+          10,
+          -28
+        ],
+        [
+          10,
+          16,
+          -28
+        ]
+      ],
+      [
+        [
+          -10,
+          -11,
+          18
+        ],
+        [
+          11,
+          -9,
+          18
+        ]
+      ],
+      1
+    ],
+    "preplantLead": [
+      [
+        -3,
+        -30,
+        35
+      ],
+      15,
+      -8,
+      [
+        [
+          -10,
+          -48,
+          -28
+        ],
+        [
+          13,
+          10,
+          20
+        ]
+      ],
+      null,
+      0.2
+    ],
+    "preliftTrail": [
+      [
+        2,
+        -17,
+        32
+      ],
+      -15,
+      -10,
+      [
+        [
+          -14,
+          -38,
+          20
+        ],
+        [
+          13,
+          10,
+          -28
+        ]
+      ],
+      null,
+      0.2
+    ],
+    "postcrossTrail": [
+      [
+        0,
+        -14,
+        31
+      ],
+      -10,
+      -10,
+      [
+        [
+          -10,
+          8,
+          20
+        ],
+        [
+          12,
+          10,
+          -28
+        ]
+      ],
+      [
+        [
+          -20,
+          -20,
+          10
+        ],
+        [
+          20,
+          -20,
+          10
+        ]
+      ],
+      0.6
+    ]
+  },
+  "keys": [
+    {
+      "frame": 0,
+      "pose": "stand"
+    },
+    {
+      "frame": 30,
+      "pose": "liftLead"
+    },
+    {
+      "frame": 43,
+      "pose": "preplantLead"
+    },
+    {
+      "frame": 55,
+      "pose": "plantLead"
+    },
+    {
+      "frame": 70,
+      "pose": "preliftTrail"
+    },
+    {
+      "frame": 85,
+      "pose": "liftTrail"
+    },
+    {
+      "frame": 98,
+      "pose": "postcrossTrail"
+    },
+    {
+      "frame": 115,
+      "pose": "lower"
+    },
+    {
+      "frame": 137,
+      "pose": "rest"
+    },
+    {
+      "frame": 149,
+      "pose": "rest"
+    }
+  ],
+  "scene": {
+    "benchWidth": 150,
+    "benchDepth": 18,
+    "tableInnerEdge": 44,
+    "tableHeight": 67
+  },
+  "contactBake": {
+    "right": {
+      "anchorFrame": 115,
+      "blendFrames": [
+        43,
+        55
+      ],
+      "liftFrames": [
+        8,
+        40
+      ],
+      "liftUnits": 24
+    },
+    "left": {
+      "anchorFrame": 137,
+      "blendFrames": [
+        98,
+        115
+      ],
+      "liftFrames": [
+        54,
+        91
+      ],
+      "liftUnits": 24
+    }
+  }
+}

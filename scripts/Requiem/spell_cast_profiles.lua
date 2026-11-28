@@ -27,13 +27,22 @@ function M.has(id)
     return M.get(id) ~= nil
 end
 
+function M.hasRequiredHands(profile,actor)
+    return not profile or not profile.requireFreeHands
+        or require('scripts.Requiem.casting_hands').free(actor)
+end
+
 function M.prepareTime(profile, empowered)
     if type(profile) ~= 'table' then return 0.0 end
     if empowered == true and type(profile.empowered) == 'table' then
         local override = tonumber(profile.empowered.prepareTime)
         if override ~= nil then return math.max(0.0, override) end
     end
-    return math.max(0.0, tonumber(profile.prepareTime) or 0.0)
+    local duration = profile.prepareTime
+    if duration == nil and profile.prepareWithChannelWindup then
+        duration = (cfg.channelAnimation or {}).windupSeconds
+    end
+    return math.max(0.0, tonumber(duration) or 0.0)
 end
 
 function M.quickCastEnabled(profile)
@@ -52,9 +61,20 @@ end
 
 function M.empoweredDefinition(profile)
     if type(profile) ~= 'table' then return nil end
+    -- Prepared-only release spells commit to the native two-hand animation,
+    -- but never acquire empowered gameplay merely from using that animation.
+    if profile.type ~= 'channel' and not M.quickCastEnabled(profile) then return nil end
     local empowered = profile.empowered
     if type(empowered) ~= 'table' or empowered.enabled ~= true then return nil end
     return empowered
+end
+
+-- Every inert targeted carrier has one real gameplay defense owner. Unknown
+-- future target effects fail closed in delivery instead of bypassing a Ward.
+function M.projectileWardRoute(profile)
+    if type(profile)~='table' or profile.delivery~='projectile' then return end
+    if profile.targetEffect=='mental-control' then return 'mental' end
+    if profile.targetEffect=='native' or profile.targetEffect=='mobility' or profile.targetEffect=='surface-light' then return 'targeted' end
 end
 
 return M

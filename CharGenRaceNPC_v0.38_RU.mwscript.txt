@@ -1,0 +1,85 @@
+begin CharGenRaceNPC
+
+;this is the guard on the dock who asks race
+
+short state
+float timer
+
+if ( menumode == 1)
+	return
+endif
+
+if ( GetDisabled == 1 )
+	return
+endif
+
+
+if ( OnActivate == 1 )
+	return
+endif
+
+;done, standing
+if  ( state == -1 )
+	if  ( GetDistance, Player < 150 )				
+			set timer to timer + GetSecondsPassed
+			if ( timer > 6 )
+				set timer to 0
+					say, "vo\Misc\CharGenDock3.wav", "Вперед."
+			endif
+	endif
+endif
+
+if ( state == 0 )
+		;walk him out to dock
+		;AITravel -8593, -73295,  227		;up on boat
+		AITravel -8914, -73093, 126			;before plank
+		set state to 10
+
+elseif ( state == 10 )
+
+	if ( GetDistance, Player < 108 )
+		set state to 20
+		AiWander 0 0 0 90 0 0 0 0 0 0 0 0
+	endif
+
+;PC has reached him, start talking
+elseif ( State == 20 )
+
+		DisablePlayerControls
+		Say "Vo\Misc\CharGenDock1.wav", "Наконец-то вы прибыли, но в наших записях не указано, откуда."
+		set State to 30			
+
+elseif ( state == 30 )
+
+	if ( saydone == 1 )
+		; Requiem opens the full-body review before native appearance editing.
+		set state to 40
+	endif
+
+elseif ( state == 40 )
+
+		set timer to ( timer + Getsecondspassed )
+
+		;let then look around delay
+		if  ( timer >= 1.5 )
+
+			Say "Vo\Misc\CharGenDock2.wav", "Замечательно. Без сомнения, здесь для вас самое место. Следуйте за мной в канцелярию, чтобы закончить формальности с вашим освобождением."
+			set State to 50			
+			set timer to 0
+
+		endif
+
+elseif ( state == 50 )
+		
+		if ( SayDone == 1 )
+			EnablePlayerControls
+			;AITravel -9879, -72443, 208		;goes up to office door
+			AITravel -9944, -72481, 126			;next to door
+			;AIEscort Player, 12, -9944, -72481, 126		;next to door
+			set state to -1
+		endif
+
+endif
+
+
+end CharGenRaceNPC

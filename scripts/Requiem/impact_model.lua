@@ -152,8 +152,8 @@ end
 local function sneakAcrobaticsKnockdownMultiplier(actor)
     if not actor or not Player.objectIsInstance(actor) then return 1.0 end
     local perks = I.RequiemPerks
-    if not perks or type(perks.sneakAcrobaticsKnockdownChanceMultiplier) ~= 'function' then return 1.0 end
-    local ok, value = pcall(perks.sneakAcrobaticsKnockdownChanceMultiplier)
+    if not perks or type(perks.sneakAcrobaticsKnockdownForceMultiplier) ~= 'function' then return 1.0 end
+    local ok, value = pcall(perks.sneakAcrobaticsKnockdownForceMultiplier)
     if not ok then return 1.0 end
     return clamp(number(value, 1.0), 0.0, 1.0)
 end
@@ -216,7 +216,7 @@ function M.calculateImpactResistance(actor)
     local juggernaut = juggernautQualified(actor)
     return {
         resistance = total,
-        chanceMultiplier = math.max(0.0, 1.0 - total),
+        forceMultiplier = math.max(0.0, 1.0 - total),
         coverageResistance = coverageResistance,
         massResistance = massResistance,
         trainingResistance = trainingResistance,
@@ -262,6 +262,12 @@ local function weaponKey(attack, info)
 
     local ok, record = pcall(Weapon.record, attack.weapon)
     if not ok or not record then return 'unknown' end
+    -- Reconstructed/custom hits may not carry normalization metadata. Reuse
+    -- the canonical melee profiles rather than guessing from a class label.
+    if record.type ~= nil then
+        local spec = require('scripts.Requiem.weapon_specializations').forWeaponType(record.type)
+        if spec then return spec.id end
+    end
     if record.type == Weapon.TYPE.MarksmanBow then return 'bow' end
     if record.type == Weapon.TYPE.MarksmanCrossbow then return 'crossbow' end
     if record.type == Weapon.TYPE.MarksmanThrown then return 'thrown' end
@@ -283,11 +289,38 @@ local function attackMode(attack, info)
     return 'NORMAL', math.max(0.0, number(cfg.staggerNormalAttackMultiplier, 0.65))
 end
 
+-- Intrinsic artifact properties follow the exact native source, including
+-- registered temper/poison derivatives. A shared model/name or museum copy
+-- does not make another weapon the artifact. UI uses the same item lookup.
+function M.artifactItemProfile(item)
+    if not item or not Weapon.objectIsInstance or not Weapon.objectIsInstance(item)
+        or not item:isValid() then return end
+    local ok, record = pcall(Weapon.record, item)
+    if not ok or not record then return end
+    local profiles = cfg.artifactWeapons or {}
+    for key, profile in pairs(profiles) do
+        if record.id == profile.recordId then return profile, key end
+    end
+    if next(profiles) == nil then return end
+    local original = require('scripts.Requiem.smithing_upgrade_cache').originalRecordId(item)
+    for key, profile in pairs(profiles) do
+        if original == profile.recordId then return profile, key end
+    end
+end
+
+function M.artifactWeaponProfile(attack)
+    if type(attack) ~= 'table' or attack.successful ~= true
+        or attack.sourceType ~= I.Combat.ATTACK_SOURCE_TYPES.Melee then return end
+    return M.artifactItemProfile(attack.weapon)
+end
+
 function M.calculateOrdinaryStagger(victim, attack, info, finalHealthDamage, maxHealth)
     finalHealthDamage = math.max(0.0, number(finalHealthDamage, 0.0))
     maxHealth = math.max(0.0, number(maxHealth, 0.0))
+    local threshold = math.max(0.0, number(cfg.staggerThreshold))
     if finalHealthDamage <= 0.0 or maxHealth <= 0.0 then
-        return { chance = 0.0, impactPercent = 0.0, weaponKey = 'none', weaponRating = 0.0,
+        return { rawForce = 0.0, force = 0.0, threshold = threshold, succeeds = false,
+            impactPercent = 0.0, weaponKey = 'none', weaponRating = 0.0,
             mode = 'NONE', modeMultiplier = 0.0, impactMultiplier = 0.0,
             fatigueMultiplier = 1.0, fatigueRatio = 1.0, sizeMultiplier = 1.0, sizeFactor = 1.0 }
     end
@@ -298,22 +331,39 @@ function M.calculateOrdinaryStagger(victim, attack, info, finalHealthDamage, max
     local mode, modeMultiplier = attackMode(attack, info)
     local impactPercent = finalHealthDamage / maxHealth * 100.0
     local referenceImpact = math.max(0.01, number(cfg.staggerReferenceImpactPercent, 10.0))
-    local impactMultiplier = clamp(
-        impactPercent / referenceImpact,
-        number(cfg.staggerImpactMultiplierMin, 0.50),
-        number(cfg.staggerImpactMultiplierMax, 1.50)
-    )
+    local impactMultiplier
+    if key == 'thrown' and attack and attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged then
+        -- Thrown disruption follows actual surviving damage, independently
+        -- from maximum Health. Chip damage gets no minimum impact floor.
+        local referenceDamage = math.max(0.01, number(cfg.thrownReferenceImpactDamage))
+        impactMultiplier = clamp(
+            finalHealthDamage / referenceDamage,
+            number(cfg.thrownImpactMultiplierMin, 0.0),
+            number(cfg.thrownImpactMultiplierMax, 1.0)
+        )
+    else
+        impactMultiplier = clamp(
+            impactPercent / referenceImpact,
+            number(cfg.staggerImpactMultiplierMin, 0.50),
+            number(cfg.staggerImpactMultiplierMax, 1.50)
+        )
+    end
     local fatigueMultiplier, fatigueRatio = fatigueData(victim)
     local sizeMultiplier, sizeFactor = targetSizeMultiplier(victim)
     local resistance = M.calculateImpactResistance(victim)
-
-    local chance = number(cfg.staggerBaseChancePercent, 30.0)
-        * rating * modeMultiplier * impactMultiplier * fatigueMultiplier * sizeMultiplier
-        * resistance.chanceMultiplier
-    chance = clamp(chance, 0.0, number(cfg.staggerChanceMaxPercent, 90.0))
+    local artifact, artifactKey = M.artifactWeaponProfile(attack)
+    local artifactMultiplier = artifact and math.max(0.0, number(artifact.staggerForceMultiplier, 1.0)) or 1.0
+    local incomingMultiplier = resistance.juggernaut
+        and math.max(0.0, number(balance.perks.armor.juggernaut.incomingStaggerForceMultiplier, 1.0)) or 1.0
+    local rawForce = rating * modeMultiplier * impactMultiplier * fatigueMultiplier * sizeMultiplier
+        * artifactMultiplier
+    local force = rawForce * resistance.forceMultiplier * incomingMultiplier
 
     return {
-        chance = chance,
+        rawForce = rawForce,
+        force = force,
+        threshold = threshold,
+        succeeds = force >= threshold,
         impactPercent = impactPercent,
         weaponKey = key,
         weaponRating = rating,
@@ -325,23 +375,35 @@ function M.calculateOrdinaryStagger(victim, attack, info, finalHealthDamage, max
         sizeMultiplier = sizeMultiplier,
         sizeFactor = sizeFactor,
         impactResistance = resistance.resistance,
-        impactResistanceMultiplier = resistance.chanceMultiplier,
+        impactResistanceMultiplier = resistance.forceMultiplier,
         impactResistanceData = resistance,
+        incomingStaggerForceMultiplier = incomingMultiplier,
+        artifactStaggerMultiplier = artifactMultiplier,
+        artifactWeaponKey = artifactKey,
     }
 end
 
-function M.calculateSpecialKnockdown(victim, attacker)
+function M.calculateSpecialKnockdown(victim, attacker, rawImpactForce, sourceForceMultiplier)
     local victimSize, victimVolume = bodySizeFactor(victim)
     local attackerSize, attackerVolume = bodySizeFactor(attacker)
     local ratio = victimSize / math.max(0.001, attackerSize)
     local maximum = math.max(1.0, number(cfg.specialKnockdownMaxTargetBodySizeRatio, 2.50))
     local rcfg = cfg.impactResistance or {}
     local resistance = M.calculateImpactResistance(victim)
+    local threshold = math.max(0.0, number(cfg.knockdownThreshold))
+    local impactForce = math.max(0.0, number(rawImpactForce))
+    local sourceMultiplier = math.max(0.0, number(sourceForceMultiplier, cfg.specialKnockdownForceMultiplier))
 
     if ratio > maximum then
         return {
             allowed = false,
-            chance = 0.0,
+            rawForce = 0.0,
+            force = 0.0,
+            forceBeforeAcrobatics = 0.0,
+            threshold = threshold,
+            succeeds = false,
+            rawImpactForce = impactForce,
+            sourceForceMultiplier = sourceMultiplier,
             targetSizeFactor = victimSize,
             attackerSizeFactor = attackerSize,
             sizeRatio = ratio,
@@ -367,16 +429,20 @@ function M.calculateSpecialKnockdown(victim, attacker)
         knockRes = knockRes + math.max(0.0, number(rcfg.juggernautSpecialKnockdownResistanceBonus, 0.20))
     end
     knockRes = clamp(knockRes, 0.0, number(rcfg.specialKnockdownResistanceCap, 0.90))
-    local baseChance = math.max(0.0, number(rcfg.specialKnockdownBaseChancePercent, 100.0))
-    local minChance = math.max(0.0, number(rcfg.specialKnockdownChanceMinimumPercent, 10.0))
-    local chanceBeforeAcrobatics = clamp(baseChance * (1.0 - knockRes) * sizeMultiplier, minChance, 100.0)
+    local rawForce = impactForce * sourceMultiplier * sizeMultiplier
+    local forceBeforeAcrobatics = rawForce * (1.0 - knockRes)
     local acrobaticsMultiplier = sneakAcrobaticsKnockdownMultiplier(victim)
-    local chance = clamp(chanceBeforeAcrobatics * acrobaticsMultiplier, 0.0, 100.0)
+    local force = forceBeforeAcrobatics * acrobaticsMultiplier
 
     return {
         allowed = true,
-        chance = chance,
-        chanceBeforeAcrobatics = chanceBeforeAcrobatics,
+        rawForce = rawForce,
+        force = force,
+        forceBeforeAcrobatics = forceBeforeAcrobatics,
+        threshold = threshold,
+        succeeds = force >= threshold,
+        rawImpactForce = impactForce,
+        sourceForceMultiplier = sourceMultiplier,
         acrobaticsKnockdownMultiplier = acrobaticsMultiplier,
         targetSizeFactor = victimSize,
         attackerSizeFactor = attackerSize,
@@ -390,6 +456,93 @@ function M.calculateSpecialKnockdown(victim, attacker)
         juggernaut = resistance.juggernaut,
         resistanceData = resistance,
     }
+end
+
+function M.calculateArtifactKnockdown(victim, attack, info, rawImpactForce)
+    local profile, key = M.artifactWeaponProfile(attack)
+    if not profile or attackMode(attack, info) ~= 'POWER' then return end
+    -- Keep the shared hard size gate, Impact Resistance, Juggernaut and
+    -- Acrobatics. The caller supplies the already predicted raw stagger force,
+    -- including this weapon's stagger bonus, without repeating that bonus.
+    local multiplier = math.max(0.0, number(profile.knockdownForceMultiplier, 1.0))
+    local result = M.calculateSpecialKnockdown(victim, attack.attacker, rawImpactForce, multiplier)
+    result.profile = profile
+    result.artifactWeaponKey = key
+    result.artifactForceMultiplier = multiplier
+    return result
+end
+
+-- Both sprint charges share this physical model. Keep the established Armor
+-- curve/config as the authority; EAW and inventory load never enter this mass.
+local chargeCfg = balance.perks.armor.relentlessOnslaught.bullRush
+function M.chargeMass(actor)
+    local reference = math.max(1, chargeCfg.referenceBodyBoundsVolume)
+    local volume = reference
+    local ok, bounds = pcall(Actor.getPathfindingAgentBounds, actor)
+    if ok and type(bounds)=='table' and bounds.halfExtents then
+        local h=bounds.halfExtents
+        local candidate=math.abs(number(h.x,0)*number(h.y,0)*number(h.z,0))
+        if candidate>0.001 then volume=candidate end
+    end
+    local body=chargeCfg.baseHumanoidMass*clamp(volume/reference,
+        chargeCfg.minimumBodySizeFactor,chargeCfg.maximumBodySizeFactor)
+    local armor,shield,hasShield=0,0,false
+    local seen={}
+    local equippedOK,equipment=pcall(Actor.getEquipment,actor)
+    if equippedOK and type(equipment)=='table' then
+        for slot,item in pairs(equipment) do
+            if item and not seen[item] and Armor.objectIsInstance(item) then
+                local record=Armor.record(item)
+                local raw=armorWeightModel.getRawWeight(item)
+                if record.type==Armor.TYPE.Shield then
+                    if slot==Actor.EQUIPMENT_SLOT.CarriedLeft then shield=raw;hasShield=true;seen[item]=true end
+                else armor=armor+raw;seen[item]=true end
+            end
+        end
+    end
+    return {mass=body+armor,bodyMass=body,rawArmorWeight=armor,
+        rawShieldWeight=shield,hasShield=hasShield}
+end
+
+function M.calculateChargeKnockdown(victim, attacker, sourceType)
+    local a,t=M.chargeMass(attacker),M.chargeMass(victim)
+    local shield=sourceType=='shieldCharge'
+    local multiplier=shield and balance.perks.block.unstoppableCharge.shieldChargeMassMultiplier or 1
+    local baseMass=a.mass+(shield and a.rawShieldWeight or 0)
+    local effective=baseMass*multiplier
+    local ratio=effective/math.max(1,t.mass)
+    local rawForce=chargeCfg.impactForce*ratio^chargeCfg.knockdownMassExponent
+    local resistance=clamp(M.calculateImpactResistance(victim).resistance,0,1)
+    -- Preserve Shield Charge's pre-existing hard body-size exclusion. It bars
+    -- knockdown, not a qualifying stagger. Armor rush had no such exclusion.
+    local allowed=true
+    if shield then
+        local targetSize=bodySizeFactor(victim)
+        local attackerSize=bodySizeFactor(attacker)
+        allowed=a.hasShield and targetSize/math.max(.001,attackerSize)<=
+            math.max(1,number(cfg.specialKnockdownMaxTargetBodySizeRatio,2.5))
+    end
+    local force=rawForce*(1-resistance)
+    local staggerThreshold=cfg.staggerThreshold
+    local knockdownThreshold=cfg.knockdownThreshold
+    local outcome=allowed and force>=knockdownThreshold and 'KNOCKDOWN'
+        or force>=staggerThreshold and 'STAGGER' or 'NONE'
+    return {sourceType=sourceType,allowed=allowed,hasShield=a.hasShield,
+        attackerBaseMass=baseMass,chargeMassMultiplier=multiplier,
+        attackerMass=effective,attackerBodyMass=a.bodyMass,attackerArmorMass=a.rawArmorWeight,
+        attackerShieldMass=shield and a.rawShieldWeight or 0,
+        targetMass=t.mass,targetBodyMass=t.bodyMass,targetArmorMass=t.rawArmorWeight,
+        ratio=ratio,massRatio=ratio,rawForce=rawForce,force=force,impactResistance=resistance,
+        staggerThreshold=staggerThreshold,knockdownThreshold=knockdownThreshold,
+        thresholds={stagger=staggerThreshold,knockdown=knockdownThreshold},outcome=outcome}
+end
+
+function M.formatChargeBreakdown(r)
+    return string.format('baseMass=%.1f (body %.1f + rawArmor %.1f + shield %.1f) | chargeMass=x%.2f | attackerMass=%.1f | targetMass=%.1f (body %.1f + rawArmor %.1f) | ratio=%.3f | rawForce=%.3f | impactRes=%.2f%% | force=%.3f | thresholds=%.3f/%.3f | outcome=%s | allowed=%s',
+        r.attackerBaseMass,r.attackerBodyMass,r.attackerArmorMass,r.attackerShieldMass,
+        r.chargeMassMultiplier,r.attackerMass,r.targetMass,r.targetBodyMass,r.targetArmorMass,
+        r.ratio,r.rawForce,r.impactResistance*100,r.force,r.staggerThreshold,r.knockdownThreshold,
+        r.outcome,tostring(r.allowed))
 end
 
 return M

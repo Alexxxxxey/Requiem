@@ -11,6 +11,14 @@ local self = require('openmw.self')
 local types = require('openmw.types')
 local I = require('openmw.interfaces')
 local racial = require('scripts.Requiem.racial_traits')
+local traitRuntime = require('scripts.Requiem.actor_traits').new({
+    self=self,Actor=types.Actor,core=core,interfaces=I,
+    kind=function()
+        if self.type==types.Player then return 'player' end
+        if types.NPC.objectIsInstance(self) then return 'npc' end
+        return 'creature'
+    end,
+})
 
 local Actor = types.Actor
 local NPC = types.NPC
@@ -20,6 +28,7 @@ local TAG = '[Requiem:Races]'
 
 local elapsed = 0.0
 local lastRace = nil
+local priorTraitRevision = nil
 
 local function actorRace()
     if not NPC.objectIsInstance(self) then return '' end
@@ -96,12 +105,24 @@ end
 local function reset()
     elapsed = 999.0
     lastRace = nil
+    priorTraitRevision = nil
+    traitRuntime.onInit()
 end
 
 local function onUpdate(dt)
-    -- NPC race never changes at runtime, so one reconciliation per init/load is
-    -- sufficient. The player keeps the short interval because chargen can swap
-    -- the race record several times before the final choice is confirmed.
+    traitRuntime.update()
+    if not NPC.objectIsInstance(self) then return end
+    local traitRevision = traitRuntime.getRevision()
+    if traitRevision ~= priorTraitRevision then
+        -- A departing general category can restore a native racial spell that
+        -- its removal package owned. Clear replaced race spells in this same
+        -- update, before returning to the otherwise stable NPC race package.
+        lastRace = nil
+        elapsed = 999.0
+        priorTraitRevision = traitRevision
+    end
+    -- NPC races need reconciliation only after init/load or a trait-profile
+    -- change. Player chargen retains the periodic race check.
     if self.type ~= Player and lastRace ~= nil then return end
     elapsed = elapsed + math.max(0.0, tonumber(dt) or 0.0)
     local interval = math.max(0.1, tonumber(cfg.reconcileIntervalSeconds) or 0.5)
@@ -111,5 +132,15 @@ local function onUpdate(dt)
 end
 
 return {
-    engineHandlers = { onInit = reset, onLoad = reset, onUpdate = onUpdate },
+    interfaceName='RequiemActorTraits',
+    interface={version=1,getProfile=traitRuntime.getProfile,getRevision=traitRuntime.getRevision},
+    engineHandlers = {
+        onInit=reset,onUpdate=onUpdate,
+        onLoad=function(data)
+            elapsed=999.0;lastRace=nil;priorTraitRevision=nil
+            traitRuntime.onLoad(type(data)=='table' and data.actorTraits or nil)
+        end,
+        onSave=function() return {actorTraits=traitRuntime.onSave()} end,
+    },
+    eventHandlers={RequiemActorTagsSet=traitRuntime.invalidate},
 }

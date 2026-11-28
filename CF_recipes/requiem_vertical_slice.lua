@@ -46,7 +46,7 @@ local function smelt(resultId, ingredients, order, count, craftingTime)
     }
 end
 
--- Smelting has no knowledge requirement. Requiem core awards Smithing XP after a successful craft.
+-- Resource processing has no knowledge/perk requirement and grants no Smithing XP.
 smelt(M.ironIngot,       {{ id = M.ironOre,       count = 2 }}, 1)
 smelt(M.silverIngot,     {{ id = M.silverOre,     count = 2 }}, 2)
 smelt(M.goldIngot,       {{ id = M.goldOre,       count = 2 }}, 3)
@@ -60,6 +60,16 @@ smelt(M.steelIngot, {
 smelt(M.dwarvenIngot, {{ id = M.dwemerScrap, count = 1 }}, 8)
 smelt(M.dwarvenIngot, {{ id = M.dwemerCog,   count = 1 }}, 8, 5, 8)
 -- Raw Glass is intentionally a direct crafting material and is not smelted.
+-- Share the native catalog's enabled gem recipes and configured batch yield.
+for index, recipe in ipairs(require('scripts.Requiem.crafting_recipe_catalog').smelting) do
+    if recipe.operation == 'gemGrinding' then
+        local ingredients = {}
+        for _, ingredient in ipairs(recipe.ingredients) do
+            ingredients[#ingredients+1] = { id=ingredient.recordId, count=ingredient.count }
+        end
+        smelt(recipe.resultId, ingredients, index, recipe.resultCount, recipe.craftingTime)
+    end
+end
 
 local function smith(meta)
     local base = assert(balance.armorer.materialBase[meta.material], 'Missing material base: ' .. tostring(meta.material))

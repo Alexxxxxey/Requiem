@@ -23,7 +23,13 @@ local armorClass = require('scripts.Requiem.armor_class')
 local Actor = types.Actor
 local Armor = types.Armor
 local Light = types.Light
+local spellLightId = balance.magic.alteration.spells.requiem_alt_light.orb.recordId
 local NPC = types.NPC
+local nativeGate = require('scripts.Requiem.native_sneak_gate').new(function()
+    local getter = NPC.stats and NPC.stats.skills and NPC.stats.skills.sneak
+    return getter and getter(self) or nil
+end)
+local lastNativeSignature = nil
 local cfg = balance.stealthPrototype or {}
 local perkCfg = ((balance.perks or {}).sneak or {})
 
@@ -89,6 +95,11 @@ end
 -- Chameleon 74%, below OpenMW's >=75% magical-hidden threshold, so Combat AI
 -- can still engage it after Requiem hearing confirmation.
 local function requiemInvisibilityActive()
+    local maintained = I.RequiemMaintainedSelfBuff
+    if maintained and type(maintained.isConcealed) == 'function' then
+        local ok, concealed = pcall(maintained.isConcealed)
+        if ok and concealed == true then return true end
+    end
     local testCfg = cfg.stealthSkillTestBootstrap or {}
     local spellId = tostring(testCfg.invisibilityTestSpellId or '')
     if spellId == '' then return false end
@@ -241,7 +252,9 @@ local function localLightContribution(targetPos)
             local okValid, valid = pcall(item.isValid, item)
             if okValid and valid == true then
                 local okRec, rec = pcall(Light.record, item)
-                if okRec and rec and not (rec.isOffByDefault == true and cfg.lightingCountOffByDefaultLights ~= true)
+                -- The spell used to illuminate the actor outside this placed-light sampler.
+                if okRec and rec and rec.id ~= spellLightId
+                    and not (rec.isOffByDefault == true and cfg.lightingCountOffByDefaultLights ~= true)
                     and (cfg.lightingRequireDynamicLocalLight == false or rec.isDynamic == true)
                 then
                     local radius = math.max(0.0, number(rec.radius, 0.0)) * radiusScale
@@ -458,6 +471,13 @@ local function buildProfile(assumeSneaking)
         detectionMultiplier = detectionMultiplier * math.max(0.0, number((perkCfg.shadowrunner or {}).visualDetectionMultiplier, 0.90))
     end
 
+    -- Worn visual concealment shares this one observer profile. It neither
+    -- mutates Sneak/mastery/armor gates nor changes hearing or native hidden AI.
+    local visualDef=balance.pureBonuses.effects.visualDetectionReduction
+    local visualReduction=math.min(100.0,customEffectMagnitude(visualDef.id))
+    local itemVisualMultiplier=1.0-visualReduction/100.0
+    detectionMultiplier=detectionMultiplier*itemVisualMultiplier
+
     local emittedNoiseMultiplier = 1.0
     local displayNoiseModifier = 1.0
     local muffleCfg = cfg.muffle or {}
@@ -530,10 +550,10 @@ local function buildProfile(assumeSneaking)
         end
     end
 
-    local acrobaticsKnockdownMultiplier = 1.0
+    local acrobaticsKnockdownForceMultiplier = 1.0
     if acrobatics and not heavy then
-        acrobaticsKnockdownMultiplier = math.max(0.0, math.min(1.0,
-            number((perkCfg.acrobatics or {}).specialKnockdownChanceMultiplier, 0.50)))
+        acrobaticsKnockdownForceMultiplier = math.max(0.0, math.min(1.0,
+            number((perkCfg.acrobatics or {}).specialKnockdownForceMultiplier, 0.50)))
     end
 
     local weaponNoiseMultiplier = 0.0
@@ -555,6 +575,7 @@ local function buildProfile(assumeSneaking)
     return {
         version = 1,
         sneaking = sneaking == true,
+        sneakMastery = stealth1 or stealth2,
         baseSkill = skill,
         effectiveSkill = effective,
         rankBonus = rankBonus,
@@ -562,6 +583,8 @@ local function buildProfile(assumeSneaking)
         skillDetectionMultiplier = skillMultiplier,
         unperkedPenaltyMultiplier = unperkedPenalty,
         visualDetectionMultiplier = detectionMultiplier,
+        visualDetectionReductionPercent = visualReduction,
+        itemVisualDetectionMultiplier = itemVisualMultiplier,
         invisibilityActive = invisible == true,
         invisibilityMagnitude = invisibilityMagnitude,
         invisibilitySource = invisibilitySource,
@@ -587,7 +610,7 @@ local function buildProfile(assumeSneaking)
         weaponNoiseMultiplier = weaponNoiseMultiplier,
         weaponNoiseClass = weaponNoiseClass,
         weaponNoiseRecordId = weaponNoiseRecordId,
-        acrobaticsKnockdownMultiplier = acrobaticsKnockdownMultiplier,
+        acrobaticsKnockdownForceMultiplier = acrobaticsKnockdownForceMultiplier,
         skillReductionPerPoint = skillReductionPerPoint,
         skillScalingBlockedByHeavyArmor = skillScalingBlockedByHeavyArmor == true,
         -- Resolved from player-local controls. Numeric actor speed is diagnostic only.
@@ -612,12 +635,12 @@ end
 local function signature(p)
     local lighting = p.lighting or {}
     return string.format(
-        'sneak=%s invis=%s(%.1f/%s safe=%s) skill=%.0f eff=%.0f bonus=%.0f det=%.3f stance=%.3f skillx=%.3f skillPer=%.3f%% skillGate=%s penalty=%.2f emit=%.3f sneakNoise=%.2f displayNoise=%.3f muffleMagic=%.0f%%(active=%.0f%%) spellNoise=%.2f(%s/%s) weaponNoise=%.2f(%s/%s) acroKD=%.2f moveMode=%s heavy=%s/%d light=%.3f(%s amb=%.2f local=%.2f/%d carried=%s) perks=%s%s%s%s%s%s%s%s',
+        'sneak=%s invis=%s(%.1f/%s safe=%s) skill=%.0f eff=%.0f bonus=%.0f det=%.3f stance=%.3f skillx=%.3f skillPer=%.3f%% skillGate=%s penalty=%.2f emit=%.3f sneakNoise=%.2f displayNoise=%.3f muffleMagic=%.0f%%(active=%.0f%%) spellNoise=%.2f(%s/%s) weaponNoise=%.2f(%s/%s) acroKDForce=%.2f moveMode=%s heavy=%s/%d light=%.3f(%s amb=%.2f local=%.2f/%d carried=%s) perks=%s%s%s%s%s%s%s%s',
         tostring(p.sneaking), tostring(p.invisibilityActive == true), number(p.invisibilityMagnitude, 0.0),
         tostring(p.invisibilitySource or 'none'), tostring(p.invisibilityCombatCompatible == true),
         p.baseSkill, p.effectiveSkill, p.rankBonus,
         p.visualDetectionMultiplier, p.stanceDetectionMultiplier, p.skillDetectionMultiplier, number(p.skillReductionPerPoint, 0.0) * 100.0, p.skillScalingBlockedByHeavyArmor and 'heavy' or 'active', p.unperkedPenaltyMultiplier,
-        p.emittedNoiseMultiplier, number(p.sneakNoiseMultiplier, 1.0), number(p.displayNoiseModifier, 1.0), number(p.muffleMagicPercent, 0.0), number(p.muffleMagicActivePercent, 0.0), number(p.spellNoiseMultiplier, 0.0), tostring(p.spellNoiseSpellId or '-'), tostring(p.spellNoiseSchool or '-'), number(p.weaponNoiseMultiplier, 0.0), tostring(p.weaponNoiseClass or '-'), tostring(p.weaponNoiseRecordId or '-'), number(p.acrobaticsKnockdownMultiplier, 1.0), tostring(p.movementNoiseMode or 'still'), tostring(p.heavyArmorWorn), p.heavyArmorPieces,
+        p.emittedNoiseMultiplier, number(p.sneakNoiseMultiplier, 1.0), number(p.displayNoiseModifier, 1.0), number(p.muffleMagicPercent, 0.0), number(p.muffleMagicActivePercent, 0.0), number(p.spellNoiseMultiplier, 0.0), tostring(p.spellNoiseSpellId or '-'), tostring(p.spellNoiseSchool or '-'), number(p.weaponNoiseMultiplier, 0.0), tostring(p.weaponNoiseClass or '-'), tostring(p.weaponNoiseRecordId or '-'), number(p.acrobaticsKnockdownForceMultiplier, 1.0), tostring(p.movementNoiseMode or 'still'), tostring(p.heavyArmorWorn), p.heavyArmorPieces,
         number(p.lightingVisibilityMultiplier, 1.0), tostring(lighting.source or '?'),
         number(lighting.ambient, 0.0), number(lighting.localLightContribution, 0.0),
         math.floor(number(lighting.localLightCount, 0.0)), tostring(lighting.carriedLight == true),
@@ -629,6 +652,19 @@ end
 
 local function publish(force)
     cachedProfile = buildProfile(nil)
+    local gate = nativeGate.sync(cfg.nativeSneakPerkGateEnabled ~= false
+        and (not cachedProfile.sneakMastery or cachedProfile.skillScalingBlockedByHeavyArmor))
+    if gate then
+        cachedProfile.nativeSneakSkill = gate.native
+        local nativeSig = string.format('blocked=%s|base=%.1f|source=%.1f|native=%.1f|owned=%.1f',
+            tostring(gate.blocked), cachedProfile.baseSkill, gate.source, gate.native, gate.owned)
+        if nativeSig ~= lastNativeSignature then
+            lastNativeSignature = nativeSig
+            if cfg.debugLogging == true and requiemDebugEnabled() then
+                print('[Requiem:StealthProfile] NATIVE_SNEAK_GATE | ' .. nativeSig)
+            end
+        end
+    end
     local sig = signature(cachedProfile)
     if force ~= true and sig == lastSignature then return end
     lastSignature = sig
@@ -662,7 +698,8 @@ end
 return {
     interfaceName = 'RequiemStealth',
     interface = {
-        version = 2,
+        version = 3,
+        getSourceSneak = nativeGate.source,
         getProfile = function()
             cachedProfile = buildProfile(nil)
             return cachedProfile
@@ -674,10 +711,14 @@ return {
             refreshLighting(false)
             return cachedLighting
         end,
+        -- Source changes publish before attacks/activation, independent of the
+        -- ordinary perception cadence. No extra concealment state is cached.
+        refresh = function() publish(true) end,
     },
     engineHandlers = {
         onInit = function() reset(); publish(true) end,
-        onLoad = function() reset(); publish(true) end,
+        onSave = nativeGate.save,
+        onLoad = function(data) nativeGate.load(data); lastNativeSignature=nil; reset(); publish(true) end,
         onUpdate = onUpdate,
     },
 }

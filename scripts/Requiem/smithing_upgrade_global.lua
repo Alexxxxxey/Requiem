@@ -14,6 +14,8 @@ local types = require('openmw.types')
 local world = require('openmw.world')
 
 local balance = require('scripts.Requiem.balance_config')
+local equipmentStats = require('scripts.Requiem.equipment_stats')
+local upgradeRules = require('scripts.Requiem.smithing_upgrade_rules')
 local smithingTools = require('scripts.Requiem.smithing_tools')
 local servicePricing = require('scripts.Requiem.service_pricing')
 local smithingCfg = (((balance.perks or {}).smithing or {}).tempering or {})
@@ -27,6 +29,51 @@ local section = storage.globalSection('RequiemSmithingUpgradeCache')
 local objectEntries = {}
 local variants = {}
 local variantByKey = {}
+local pendingToolUses,toolUseSerial = {},0
+
+local function preparedToolUse(data,action,required)
+    if data.serviceMode==true or not required then return {cost=0} end
+    return smithingTools.prepareUse(data.actor,data.toolRecordId,data.requiredToolQuality,data.toolItem,action)
+end
+
+local function processToolUses()
+    for id,request in pairs(pendingToolUses) do
+        if request.committed then
+            local ok,reason=smithingTools.consumeUse(request.use)
+            if ok then
+                pendingToolUses[id]=nil
+                if request.successEvent then request.actor:sendEvent(request.successEvent,request.successData) end
+            elseif reason=='tool_handle_invalid' then
+                -- A destroyed native handle cannot distinguish deletion from
+                -- inventory restacking. Never charge a different copy or claim
+                -- successful payment for this exceptional post-commit failure.
+                pendingToolUses[id]=nil
+                print('[Requiem:SmithingTools] TERMINAL WEAR FAILURE | '..tostring(request.use.recordId)..' | '..reason)
+                if request.failureEvent then
+                    request.actor:sendEvent(request.failureEvent,{token=request.successData and request.successData.token,
+                        ok=false,reason='missing_tool'})
+                end
+            elseif request.lastError~=reason then
+                request.lastError=reason
+                print('[Requiem:SmithingTools] WEAR RETRY | '..tostring(request.use.recordId)..' | '..tostring(reason))
+            end
+        elseif request.replayMaterials then
+            request.replayMaterials=nil
+            request.actor:sendEvent('RequiemSmithingProtectedMaterialsResult',request.protected.materialsResult)
+        end
+    end
+end
+
+local function finishToolAction(actor,use,event,data,failureEvent,protected)
+    if (tonumber(use.cost) or 0)<=0 and protected==nil then
+        if event then actor:sendEvent(event,data) end
+        return
+    end
+    toolUseSerial=toolUseSerial+1
+    pendingToolUses[toolUseSerial]={actor=actor,use=use,successEvent=event,successData=data,failureEvent=failureEvent,
+        committed=protected==nil,protected=protected}
+    processToolUses()
+end
 
 local function copy(v)
     if type(v) ~= 'table' then return v end
@@ -58,6 +105,18 @@ end
 local function onLedgerSync(data)
     objectEntries = type(data and data.entries) == 'table' and copy(data.entries) or {}
     flushCache()
+    for _,request in pairs(pendingToolUses) do
+        local expected=request.protected
+        local entry=expected and objectEntries[expected.objectKey]
+        if expected and not request.committed and data and request.actor==data.actor and entry
+            and (expected.token==tonumber(data.protectedToolToken) or expected.token==tonumber(entry.protectedToolToken)) then
+            if entry.tier==expected.tier and entry.recordId==expected.recordId
+                and math.abs((tonumber(entry.multiplier) or 0)-expected.multiplier)<0.000000001 then
+                request.committed=true
+            end
+        end
+    end
+    processToolUses()
     if requiemDebugEnabled() then print(string.format('[Requiem:Tempering] GLOBAL CACHE SYNC | objectEntries=%d | variants=%d',
         countEntries(objectEntries), countEntries(variants))) end
 end
@@ -265,6 +324,17 @@ local function fail(actor, reason)
     if actor then actor:sendEvent('RequiemSmithingVariantFailed', { reason = tostring(reason or 'unknown') }) end
 end
 
+local function validatedImprovement(data)
+    local rule = upgradeRules.resolve(data.item)
+    local target = tonumber(data.tier)
+    local tier = target and target == math.floor(target) and (smithingCfg.tiers or {})[target]
+    if not rule.upgradeable or not tier or rule.maxTier and target > rule.maxTier then return nil end
+    local multiplier = upgradeRules.improvementMultiplier(data.actor, rule, tier, data.serviceMode == true)
+    local requested = tonumber(data.multiplier)
+    if not requested or math.abs(requested - multiplier) > 0.000000001 then return nil end
+    return multiplier
+end
+
 local function onConsumeProtectedMaterials(data)
     local actor = data and data.actor
     local item = data and data.item
@@ -278,15 +348,24 @@ local function onConsumeProtectedMaterials(data)
         actor:sendEvent('RequiemSmithingProtectedMaterialsResult', { token = token, ok = false, reason = 'source_item_invalid' })
         return
     end
+    if Weapon.objectIsInstance(item) and equipmentStats.isTemperingExcludedWeapon(item) then
+        actor:sendEvent('RequiemSmithingProtectedMaterialsResult', { token = token, ok = false, reason = 'ammo' })
+        return
+    end
     local inv = Actor.inventory(actor)
     if not inv then
         actor:sendEvent('RequiemSmithingProtectedMaterialsResult', { token = token, ok = false, reason = 'actor_inventory_missing' })
         return
     end
     local serviceMode = data and data.serviceMode == true
-    local requiredToolQuality = math.max(0, tonumber(data and data.requiredToolQuality) or 0)
-    if not serviceMode and requiredToolQuality > 0 and not smithingTools.hasSelectedHammer(actor, data and data.toolRecordId, requiredToolQuality) then
+    local toolUse=preparedToolUse(data,'temper',not serviceMode)
+    if not toolUse then
         actor:sendEvent('RequiemSmithingProtectedMaterialsResult', { token = token, ok = false, reason = 'missing_tool' })
+        return
+    end
+    local multiplier = validatedImprovement(data)
+    if not multiplier then
+        actor:sendEvent('RequiemSmithingProtectedMaterialsResult', { token = token, ok = false, reason = 'improvement_changed' })
         return
     end
     local serviceCost = 0
@@ -294,7 +373,7 @@ local function onConsumeProtectedMaterials(data)
         local rec = nil
         if Weapon.objectIsInstance(item) then local ok; ok,rec=pcall(Weapon.record,item); if not ok then rec=nil end
         elseif Armor.objectIsInstance(item) then local ok; ok,rec=pcall(Armor.record,item); if not ok then rec=nil end end
-        local resultValue=servicePricing.smithingTemperValue(rec or item.recordId, tonumber(data and data.multiplier) or 1.0)
+        local resultValue=servicePricing.smithingTemperValue(rec or item.recordId, multiplier)
         serviceCost=servicePricing.serviceCost(resultValue,'smithing')
         if not removeGold(actor,serviceCost) then
             actor:sendEvent('RequiemSmithingProtectedMaterialsResult',{token=token,ok=false,reason='not-enough-gold'})
@@ -309,7 +388,10 @@ local function onConsumeProtectedMaterials(data)
         return
     end
     if requiemDebugEnabled() then print(string.format('[Requiem:Tempering] MATERIALS CONSUMED | protected=true | item=%s | ingredients=%d', tostring(item.recordId), #ingredients)) end
-    actor:sendEvent('RequiemSmithingProtectedMaterialsResult', { token = token, ok = true, serviceMode=serviceMode, serviceCost=serviceCost })
+    local result={token=token,ok=true,serviceMode=serviceMode,serviceCost=serviceCost,multiplier=multiplier}
+    finishToolAction(actor,toolUse,nil,nil,nil,{token=token,objectKey=tostring(item.id),recordId=tostring(item.recordId),
+        tier=tonumber(data.tier),multiplier=multiplier,materialsResult=result})
+    actor:sendEvent('RequiemSmithingProtectedMaterialsResult',result)
 end
 
 local function onApplyVariant(data)
@@ -323,10 +405,11 @@ local function onApplyVariant(data)
     local isWeapon = Weapon.objectIsInstance(item)
     local isArmor = Armor.objectIsInstance(item)
     if not isWeapon and not isArmor then return fail(actor, 'source_not_equipment') end
+    if isWeapon and equipmentStats.isTemperingExcludedWeapon(item) then return fail(actor, 'ammo') end
 
     local serviceMode = data and data.serviceMode == true
-    local requiredToolQuality = math.max(0, tonumber(data and data.requiredToolQuality) or 0)
-    if not serviceMode and requiredToolQuality > 0 and not smithingTools.hasSelectedHammer(actor, data and data.toolRecordId, requiredToolQuality) then
+    local toolUse=preparedToolUse(data,'temper',not serviceMode)
+    if not toolUse then
         return fail(actor, 'missing_tool')
     end
 
@@ -334,12 +417,17 @@ local function onApplyVariant(data)
     local base
     if isWeapon then local ok; ok,base=pcall(Weapon.record,originalRecordId); if not ok then base=nil end
     else local ok; ok,base=pcall(Armor.record,originalRecordId); if not ok then base=nil end end
-    local resultValue = servicePricing.smithingTemperValue(base or originalRecordId, tonumber(data and data.multiplier) or 1.0)
+    if isWeapon and equipmentStats.isTemperingExcludedWeapon(base or originalRecordId) then
+        return fail(actor, 'ammo')
+    end
+    local multiplier = validatedImprovement(data)
+    if not multiplier then return fail(actor, 'improvement_changed') end
+    local resultValue = servicePricing.smithingTemperValue(base or originalRecordId, multiplier)
     local serviceCost = serviceMode and servicePricing.serviceCost(resultValue,'smithing') or 0
     local entry = {
         originalRecordId = originalRecordId,
         tier = tonumber(data and data.tier) or 0,
-        multiplier = tonumber(data and data.multiplier) or 1.0,
+        multiplier = multiplier,
         material = data and data.material or nil,
         artifact = data and data.artifact == true or false,
         equipmentType = isWeapon and 'weapon' or 'armor',
@@ -405,7 +493,7 @@ local function onApplyVariant(data)
     if requiemDebugEnabled() then print(string.format('[Requiem:Tempering] STACK-SAFE REPLACE | kind=%s | original=%s | sourceObject=%s | countBefore=%d | generated=%s | targetObject=%s | targetCount=%d | tier=%d | x%.3f',
         entry.equipmentType, originalRecordId, sourceObjectKey, sourceCount, tostring(generatedId), tostring(targetItem.id), tonumber(targetItem.count) or 1, entry.tier, entry.multiplier)) end
 
-    actor:sendEvent('RequiemSmithingVariantApplied', {
+    finishToolAction(actor,toolUse,'RequiemSmithingVariantApplied', {
         newItem = targetItem,
         oldObjectKey = tostring(data and data.oldObjectKey or sourceObjectKey),
         originalRecordId = originalRecordId,
@@ -420,7 +508,7 @@ local function onApplyVariant(data)
         qualityNameKey = data and data.qualityNameKey or nil,
         displayName = data and data.displayName or originalRecordId,
         serviceMode = serviceMode, serviceCost = serviceCost, resultValue = resultValue,
-    })
+    },'RequiemSmithingVariantFailed')
 end
 
 local function actorRuntimeKey(actor)
@@ -524,8 +612,8 @@ local function onCraftRequest(data)
 
     local inv = Actor.inventory(actor)
     local serviceMode = data and data.serviceMode == true
-    local requiredToolQuality = math.max(0, tonumber(data and data.requiredToolQuality) or 0)
-    if not serviceMode and requiredToolQuality > 0 and not smithingTools.hasSelectedHammer(actor, data and data.toolRecordId, requiredToolQuality) then
+    local toolUse=preparedToolUse(data,'craft',data.profession=='smithing' and not serviceMode)
+    if not toolUse then
         actor:sendEvent('RequiemSmithingCraftResult', { token=token, ok=false, reason='missing_tool' })
         return
     end
@@ -562,10 +650,11 @@ local function onCraftRequest(data)
 
     if requiemDebugEnabled() then print(string.format('[Requiem:NativeCrafting] CRAFT | profession=%s | result=%s x%d | ingredients=%d',
         tostring(data and data.profession or '?'), resultId, resultCount, #ingredients)) end
-    actor:sendEvent('RequiemSmithingCraftResult', { token=token, ok=true, resultId=resultId, resultCount=resultCount, serviceMode=serviceMode, serviceCost=serviceCost, resultValue=resultValue })
+    finishToolAction(actor,toolUse,'RequiemSmithingCraftResult', { token=token, ok=true, resultId=resultId, resultCount=resultCount, serviceMode=serviceMode, serviceCost=serviceCost, resultValue=resultValue },'RequiemSmithingCraftResult')
 end
 
 local function onUpdate(dt)
+    processToolUses()
     if smithingCfg.disableDurability == false then return end
     durabilityTimer = durabilityTimer - math.max(0.0, tonumber(dt) or 0.0)
     if durabilityTimer > 0.0 then return end
@@ -597,6 +686,7 @@ local function onUpdate(dt)
 end
 
 local function onNewGame()
+    pendingToolUses,toolUseSerial = {},0
     durabilityTimer = 0.0
     durabilityEquipmentSnapshots = {}
     objectEntries = {}
@@ -606,6 +696,13 @@ local function onNewGame()
 end
 
 local function onLoad(saved)
+    pendingToolUses=type(saved)=='table' and type(saved.pendingToolUses)=='table' and saved.pendingToolUses or {}
+    toolUseSerial=type(saved)=='table' and tonumber(saved.toolUseSerial) or 0
+    -- Resume only the completed material acknowledgement, never the spending
+    -- request. PLAYER keeps its matching pending transaction in current saves.
+    for _,request in pairs(pendingToolUses) do
+        if request.protected and not request.committed then request.replayMaterials=true end
+    end
     durabilityTimer = 0.0
     durabilityEquipmentSnapshots = {}
     objectEntries = type(saved) == 'table' and type(saved.objectEntries) == 'table' and copy(saved.objectEntries) or {}
@@ -617,12 +714,18 @@ local function onLoad(saved)
 end
 
 local function onSave()
-    return { objectEntries = copy(objectEntries), variants = copy(variants) }
+    return { objectEntries = copy(objectEntries), variants = copy(variants),pendingToolUses=pendingToolUses,toolUseSerial=toolUseSerial }
 end
 
 if I.ItemUsage and type(I.ItemUsage.addHandlerForType) == 'function' and types.Repair then
-    I.ItemUsage.addHandlerForType(types.Repair, function(_tool, actor)
-        if actor then actor:sendEvent('RequiemRepairDisabled') end
+    I.ItemUsage.addHandlerForType(types.Repair, function(tool, actor)
+        if actor and types.Player.objectIsInstance(actor) then
+            if smithingTools.isHammer(tool.recordId) then
+                actor:sendEvent('RequiemSmithingOpenMenu')
+            else
+                actor:sendEvent('RequiemRepairDisabled')
+            end
+        end
         return false
     end)
 end

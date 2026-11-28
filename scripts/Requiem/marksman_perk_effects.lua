@@ -2,7 +2,7 @@
 -- Morrowind Requiem v0.96z43
 -- Actor-local Marksman perk resolver and Ranger movement gate.
 --
--- Player: perk ownership comes from ErnPerkFramework through I.RequiemPerks.
+-- Player: perk ownership comes from the owned I.RequiemPerks registry.
 -- NPC: no perks are granted here. The default state is intentionally empty;
 --      a future NPC-profile system may send RequiemMarksmanSetActorPerks with
 --      boolean perk flags. All numeric effects are still resolved here from
@@ -76,6 +76,7 @@ local PERK_KEYS = {
     'quickShot',
     'rapidReload',
     'powerShot',
+    'staggeringThrow',
     'stunningPrecision',
 }
 
@@ -93,6 +94,12 @@ local function rawPlayerStatus()
     local ok, value = pcall(perks.getMarksmanStatus)
     if not ok or type(value) ~= 'table' then return nil end
     return value
+end
+
+local function thrownStaggerMultiplier(enabled)
+    if not enabled then return 1.0 end
+    local cfg = (((balance.perks or {}).marksman or {}).staggeringThrow or {})
+    return math.max(0.0, number(cfg.staggerForceMultiplier, 1.0))
 end
 
 local function resolveFromFlags(flags, skill, source)
@@ -148,6 +155,8 @@ local function resolveFromFlags(flags, skill, source)
         quickShot = flags.quickShot == true,
         rapidReload = flags.rapidReload == true,
         powerShot = flags.powerShot == true,
+        staggeringThrow = flags.staggeringThrow == true,
+        thrownStaggerForceMultiplier = thrownStaggerMultiplier(flags.staggeringThrow == true),
         stunningPrecision = flags.stunningPrecision == true,
     }
 end
@@ -157,7 +166,7 @@ local function status()
     if self.type == Player then
         local raw = rawPlayerStatus()
         if raw then
-            -- Keep ErnPerkFramework as ownership authority for the player, but
+            -- Keep RequiemPerks as ownership authority for the player, but
             -- expose the same actor-local contract consumed by NPC-capable code.
             return {
                 version = 2,
@@ -177,6 +186,8 @@ local function status()
                 quickShot = raw.quickShot == true,
                 rapidReload = raw.rapidReload == true,
                 powerShot = raw.powerShot == true,
+                staggeringThrow = raw.staggeringThrow == true,
+                thrownStaggerForceMultiplier = thrownStaggerMultiplier(raw.staggeringThrow == true),
                 stunningPrecision = raw.stunningPrecision == true,
             }
         end
@@ -221,17 +232,20 @@ local function buildSnapshot()
         quickShot = s.quickShot == true,
         rapidReload = s.rapidReload == true,
         powerShot = s.powerShot == true,
+        staggeringThrow = s.staggeringThrow == true,
+        thrownStaggerForceMultiplier = math.max(0.0, number(s.thrownStaggerForceMultiplier, 1.0)),
         stunningPrecision = s.stunningPrecision == true,
         equippedClass = class,
         equippedRecordId = recordId,
         equippedClassReason = classReason,
     }
     local signature = string.format(
-        '%s skill=%.0f dmg=%.4f fatigue=x%.3f apx=%.2f RCT=%s Ranger=%s Quick=%s Reload=%s Power=%s Precise=%s Pierce=%s Pen=%s Stun=%s class=%s/%s',
+        '%s skill=%.0f dmg=%.4f fatigue=x%.3f apx=%.2f RCT=%s Ranger=%s Quick=%s Reload=%s Power=%s Throw=%s/x%.3f Precise=%s Pierce=%s Pen=%s Stun=%s class=%s/%s',
         tostring(snapshot.source), snapshot.skill, snapshot.damageMultiplier, snapshot.rangedFatigueMultiplier,
         snapshot.ammoArmorPenetrationMultiplier,
         tostring(snapshot.rangedCombatTraining), tostring(snapshot.ranger),
         tostring(snapshot.quickShot), tostring(snapshot.rapidReload), tostring(snapshot.powerShot),
+        tostring(snapshot.staggeringThrow), snapshot.thrownStaggerForceMultiplier,
         tostring(snapshot.preciseAim), tostring(snapshot.piercingShot), tostring(snapshot.penetratingShot),
         tostring(snapshot.stunningPrecision), tostring(snapshot.equippedClass or '-'), tostring(snapshot.equippedRecordId or '-'))
     return snapshot, signature
@@ -249,7 +263,7 @@ local function publish(force)
     if self.type == Player then
         if requiemDebugEnabled() then print('[Requiem:MarksmanBridge] PUBLISH | actor=PLAYER | ' .. signature) end
     elseif force == true or snapshot.rangedCombatTraining or snapshot.ranger or snapshot.quickShot
-        or snapshot.rapidReload or snapshot.powerShot or snapshot.preciseAim
+        or snapshot.rapidReload or snapshot.powerShot or snapshot.staggeringThrow or snapshot.preciseAim
         or snapshot.piercingShot or snapshot.penetratingShot or snapshot.stunningPrecision
     then
         if requiemDebugEnabled() then print('[Requiem:MarksmanBridgeNPC] PUBLISH | actor=' .. actorLabel() .. ' | ' .. signature) end
@@ -316,10 +330,11 @@ local function onUpdate(dt)
         elapsed = 0.0
         local s = status()
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:Marksman] STATE | skill=%.0f damage=x%.3f fatigue=x%.3f (-%.1f%%) ammoAP=x%.2f | RCT=%s Ranger=%s Eagle=%s Focus=%s Quick=%s Reload=%s Power=%s Precise=%s Piercing=%s Penetrating=%s Stunning=%s',
+            '[Requiem:Marksman] STATE | skill=%.0f damage=x%.3f fatigue=x%.3f (-%.1f%%) ammoAP=x%.2f | RCT=%s Ranger=%s Eagle=%s Focus=%s Quick=%s Reload=%s Power=%s Throw=%s/x%.3f Precise=%s Piercing=%s Penetrating=%s Stunning=%s',
             number(s.skill, 0.0), number(s.damageMultiplier, 1.0), number(s.rangedFatigueMultiplier, 1.0),
             number(s.rangedFatigueReduction, 0.0) * 100.0, number(s.ammoArmorPenetrationMultiplier, 0.0), tostring(s.rangedCombatTraining == true),
             tostring(s.ranger == true), tostring(s.eagleEye == true), tostring(s.marksmanFocus == true), tostring(s.quickShot == true), tostring(s.rapidReload == true), tostring(s.powerShot == true),
+            tostring(s.staggeringThrow == true), number(s.thrownStaggerForceMultiplier, 1.0),
             tostring(s.preciseAim == true), tostring(s.piercingShot == true), tostring(s.penetratingShot == true), tostring(s.stunningPrecision == true))) end
     end
 end
@@ -334,7 +349,7 @@ end
 
 local function setActorPerks(data)
     if self.type == Player then
-        -- Player ownership remains exclusively under ErnPerkFramework.
+        -- Player ownership remains exclusively under RequiemPerks.
         return
     end
     if type(data) == 'table' and data.clear == true then
@@ -346,6 +361,11 @@ local function setActorPerks(data)
     publish(true)
 end
 
+local function onLoad(data)
+    npcPerks = self.type ~= Player and sanitizeNpcPerks(type(data) == 'table' and data.npcPerks) or {}
+    reset()
+end
+
 return {
     interfaceName = 'RequiemMarksmanActor',
     interface = {
@@ -353,7 +373,8 @@ return {
     },
     engineHandlers = {
         onUpdate = onUpdate,
-        onLoad = reset,
+        onSave = function() return { npcPerks = sanitizeNpcPerks(npcPerks) } end,
+        onLoad = onLoad,
         onActive = function() publish(true) end,
     },
     eventHandlers = {

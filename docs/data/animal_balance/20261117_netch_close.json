@@ -1,0 +1,345 @@
+{
+  "date": "2026-11-17",
+  "status": {
+    "implementation": "IMPLEMENTED",
+    "tuning": "TEST / NOT FINAL",
+    "scopedModels": "TESTED",
+    "nativeSixSourceSmoke": "TESTED",
+    "fullGameplayAcceptance": "UNTESTED"
+  },
+  "goal": "Smaller ordinary Netches, especially Bulls, with low close tentacle contacts instead of distant overhead hits.",
+  "sources": [
+    "netch_bull",
+    "netch_betty",
+    "netch_bull_ranched",
+    "netch_betty_ranched",
+    "netch_bull_ilgn",
+    "netch_betty_ilgn"
+  ],
+  "excluded": [
+    "netch_giant_unique",
+    "corpse records",
+    "third-party or similarly prefixed records"
+  ],
+  "configuration": {
+    "owner": "scripts/Requiem/balance_config.lua: creatures.smallAnimals.profiles",
+    "netchBull": {
+      "nativeScale": 0.65,
+      "startRay": 110,
+      "hitRay": 130,
+      "contactHeight": 70,
+      "contactForward": 100,
+      "baseScaledAnchor": {
+        "forward": 65,
+        "height": 45.5
+      },
+      "maxRootHeight": 96,
+      "closeOffset": 90
+    },
+    "netchBetty": {
+      "nativeScale": 0.85,
+      "startRay": 90,
+      "hitRay": 110,
+      "contactHeight": 70,
+      "contactForward": 0,
+      "baseScaledAnchor": {
+        "forward": 0,
+        "height": 59.5
+      },
+      "maxRootHeight": 64,
+      "closeOffset": 75
+    },
+    "shared": {
+      "geometry": "flightRay",
+      "horizontalContact": true,
+      "rayAnglesDegrees": [
+        0,
+        -12,
+        12
+      ],
+      "correctionSeconds": 1.2,
+      "goalRootHeight": 16,
+      "sightTargetHeight": 65,
+      "turnDegreesPerSecond": 110,
+      "pitchDegreesPerSecond": 90,
+      "moveAngleDegrees": 60,
+      "arrivalDistance": 8,
+      "clearanceRadius": 20,
+      "lookAheadDistance": 120,
+      "lookAheadSeconds": 0.35,
+      "maxPitchDegrees": 65
+    },
+    "scaleContract": "CREA XSCL is separate from self.scale. Resolver applies nativeScale to anchor once; runtime multiplies by reference self.scale. Reach is ray length, not body-root separation or surface gap."
+  },
+  "preserved": {
+    "nativeOwner": [
+      "Fight/Flee",
+      "combat and animation selection",
+      "normal locomotion and cadence",
+      "quest scripts"
+    ],
+    "bull": {
+      "health": 1500,
+      "fatigue": 800,
+      "armor": 40,
+      "damage": 90
+    },
+    "betty": {
+      "health": 2000,
+      "fatigue": 1000,
+      "armor": 40,
+      "damage": 110
+    },
+    "poison": {
+      "damagePerSecond": 10,
+      "seconds": 5,
+      "independentDoses": true
+    },
+    "resistances": {
+      "poison": 80,
+      "shock": 85
+    },
+    "fightFlee": {
+      "wild": [
+        80,
+        30
+      ],
+      "ranched": [
+        30,
+        30
+      ],
+      "breeding": [
+        85,
+        30
+      ]
+    }
+  },
+  "contactContract": [
+    "At native START require a short physical ray and bounded root height; reject an unreachable swing.",
+    "A rejected swing may borrow the existing flight runner toward a copied visible target point for at most 1.2 seconds; no target-transform reads while following that leg.",
+    "At the actual native Hit text key, check current horizontal low-tentacle rays, height and the root-to-forward-anchor prefix for obstructions.",
+    "One serial and contact per native attack; retain actual normal1/2/3 variant and use existing Combat/poison receivers.",
+    "Existing accuracy owner suppresses native success; physical retreat, rear movement and obstructions can still miss."
+  ],
+  "checks": {
+    "luaSyntaxFiles": 6,
+    "luaModelSuites": [
+      "test_small_animal_attacks",
+      "test_creature_bite_gate",
+      "test_creature_attack_contact",
+      "test_cliff_racer_attacks",
+      "test_predator_attacks",
+      "test_property_watch_flight",
+      "test_animal_combat",
+      "test_small_animal_observer",
+      "test_small_animal_movement_tempo",
+      "test_animal_poison",
+      "test_actor_traits",
+      "test_fork_challenge"
+    ],
+    "modelCoverage": [
+      "six identities and all three attack groups",
+      "distant/high admission and copied correction goal",
+      "late retreat/height/wall/rear miss",
+      "once-only Hit dispatch and native variant",
+      "reference scales 0.5 and 2; horizontal contact under body pitch",
+      "physics errors, foreign owner, reactions, package changes, timeout and inactive/load interruption",
+      "giant/corpse/third-party exclusion"
+    ],
+    "pythonBuilderTests": 25,
+    "builderCheck": "PASS",
+    "nativeAddonPreservation": "PASS: all three addons retain record order/count; only six selected CREA XSCL fields differ from task-start snapshots. All other fields/records, including names, stats, AIDT, scripts and Giant Netch, are byte-identical."
+  },
+  "nativeSmoke": {
+    "status": "TESTED",
+    "fixture": "Separate temporary OpenMW profile and fresh game; explicit exterior placement near Seyda Neen/Pelagiad; each source provoked by one real synthetic damage contact; 12 seconds per case. Uses built CREA scale with reference scale 1.",
+    "temporaryEvidenceDirectory": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-netch-close-xbljyzed",
+    "finalLog": "close-final.log",
+    "baselineLog": "baseline.log",
+    "completed": true,
+    "ownedContacts": 47,
+    "assertions": [
+      "all six cases completed",
+      "every receipt serial unique within actor",
+      "owned contact count matches receipts",
+      "damage is original 90 or 110",
+      "all contact ray lengths within 130 or 110",
+      "all contact root heights within 96 or 64"
+    ],
+    "measurements": {
+      "netch_bull": {
+        "contacts": 3,
+        "damage": [
+          90.0
+        ],
+        "horizontalRootDistance": {
+          "min": 193.143,
+          "max": 193.143
+        },
+        "rootHeightDifference": {
+          "min": 76.708,
+          "max": 76.708
+        },
+        "rayLengths": {
+          "min": 98.866,
+          "max": 98.866
+        },
+        "variants": [
+          "normal2",
+          "normal3"
+        ]
+      },
+      "netch_betty": {
+        "contacts": 13,
+        "damage": [
+          110.0
+        ],
+        "horizontalRootDistance": {
+          "min": 79.976,
+          "max": 81.126
+        },
+        "rootHeightDifference": {
+          "min": 21.591,
+          "max": 21.979
+        },
+        "rayLengths": {
+          "min": 50.711,
+          "max": 51.852
+        },
+        "variants": [
+          "normal1",
+          "normal2",
+          "normal3"
+        ]
+      },
+      "netch_bull_ranched": {
+        "contacts": 4,
+        "damage": [
+          90.0
+        ],
+        "horizontalRootDistance": {
+          "min": 193.101,
+          "max": 193.101
+        },
+        "rootHeightDifference": {
+          "min": 76.557,
+          "max": 76.557
+        },
+        "rayLengths": {
+          "min": 98.827,
+          "max": 98.827
+        },
+        "variants": [
+          "normal2",
+          "normal3"
+        ]
+      },
+      "netch_betty_ranched": {
+        "contacts": 11,
+        "damage": [
+          110.0
+        ],
+        "horizontalRootDistance": {
+          "min": 80.522,
+          "max": 80.522
+        },
+        "rootHeightDifference": {
+          "min": 21.464,
+          "max": 21.464
+        },
+        "rayLengths": {
+          "min": 51.268,
+          "max": 51.346
+        },
+        "variants": [
+          "normal1",
+          "normal2",
+          "normal3"
+        ]
+      },
+      "netch_bull_ilgn": {
+        "contacts": 4,
+        "damage": [
+          90.0
+        ],
+        "horizontalRootDistance": {
+          "min": 193.23,
+          "max": 193.23
+        },
+        "rootHeightDifference": {
+          "min": 76.764,
+          "max": 76.764
+        },
+        "rayLengths": {
+          "min": 98.955,
+          "max": 98.955
+        },
+        "variants": [
+          "normal2",
+          "normal3"
+        ]
+      },
+      "netch_betty_ilgn": {
+        "contacts": 12,
+        "damage": [
+          110.0
+        ],
+        "horizontalRootDistance": {
+          "min": 80.209,
+          "max": 81.124
+        },
+        "rootHeightDifference": {
+          "min": 21.669,
+          "max": 22.0
+        },
+        "rayLengths": {
+          "min": 50.941,
+          "max": 51.848
+        },
+        "variants": [
+          "normal1",
+          "normal2",
+          "normal3"
+        ]
+      }
+    },
+    "sameTerrainBullComparison": {
+      "originalScale": 1,
+      "originalHorizontalRootDistance": 220.63,
+      "originalRootHeightDifference": 133.113,
+      "finalScale": 0.65,
+      "finalHorizontalRootDistance": 193.143,
+      "finalRootHeightDifference": 76.708,
+      "note": "Body-root geometry in this fixture; these values are not universal stop distances or ray reach."
+    },
+    "visualInspection": "Brief native screen inspection showed tentacles close to the camera; not a complete silhouette/animation acceptance.",
+    "newRequiemErrors": 0,
+    "preExistingEnvironmentErrors": [
+      "content mesh-path prefix error",
+      "external LuaPhysics onInit createRecord error"
+    ]
+  },
+  "saveCompatibility": {
+    "currentState": "Serials preserved; transient attack and flight leg canceled on load with shared runner ownership recovery. Model-tested.",
+    "legacyMigration": "Not implemented per project policy.",
+    "nativeMidCorrectionLoad": "UNTESTED"
+  },
+  "limitations": [
+    "Final native sample includes normal2/3 for Bulls and all three groups for Bettys; Bull normal1 is covered by models only.",
+    "Late-contact obstruction/retreat and interruption cases are model coverage, not all repeated in the final native smoke.",
+    "Full terrain/obstacle routes, replacement models, native mid-correction save/load and final visual acceptance remain untested.",
+    "Giant Netch Fork-only ground access remains a separate known issue; this ordinary cohort change does not fix it."
+  ],
+  "externalDependenciesChanged": false,
+  "commitCreated": false,
+  "zipCreated": false,
+  "sourceSha256": {
+    "scripts/Requiem/balance_config.lua": "73deb9c24f418cbb7451a6168f9e9a514976d141fbee1689fe2df583eb6dcfaf",
+    "scripts/Requiem/creature_attack_profiles.lua": "d8a524d752da94b06ce2e4b8cfb9c68f695d29b6999ec7a7acb2dc0d97e29bcf",
+    "scripts/Requiem/predator_attacks.lua": "eaa214dd9054cedb48516b03ca7e190c6d0601939da8ea1a8f47389b95a638f2",
+    "scripts/Requiem/stealth_observer.lua": "607d7dc8960779510fbe106ca8b1a74fb100b41efda5d72a85868a0248e301c7",
+    "Requiem.omwaddon": "03bfffaeb063fb9c2b338da55310f18caaece371087b2c01ffafd64786d13bb9",
+    "Requiem_RU.omwaddon": "4841f5795cfc17f677e4a166d548e4ff788e0b7b4d1b920857a7a157d22d8eec",
+    "Requiem_EN.omwaddon": "7b059c82558f30311abf3d8901212ec226d86ce90d11249619f44550d9dc5aad"
+  }
+}

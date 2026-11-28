@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-28",
+  "status": "IMPLEMENTED; focused models PASS; native moving-target repair UNTESTED",
+  "regression": "User reports rats wait while the Player runs, then approach when the Player stops. Contact rays to sampled sight points could miss the moving live body, calling hold and clearing the chase route.",
+  "before": {
+    "executorFrames": 20,
+    "copiedPointLag": 60,
+    "routeRequests": 0,
+    "liveTargetPositionReads": 0
+  },
+  "repair": "Missing contact witness continues the existing obstacle-checked navigator toward copied confirmed perception. A valid witness retains precise stand-off24/36. Start and actual Hit still require physical surface reach32/48. No live-target transform is read for pursuit.",
+  "afterModel": {
+    "frames": 40,
+    "dt": 0.05,
+    "perceptionInterval": 0.2,
+    "copiedPointLag": 60,
+    "targetSpeed": 312,
+    "simulatedPursuerSpeed": 200,
+    "actualRunner": true,
+    "navigationConfig": "retarget100, refresh0.8, point/destination4, progress5, stuck0.7, retry1, turn360/25",
+    "forwardControls": "positive on every moving-target frame",
+    "actorAdvancement": "more than300 world units",
+    "liveTargetPositionReadsDuringPursuit": 0,
+    "prematureAttacksOrContacts": 0,
+    "afterTargetStops": "fresh sight permits close approach and one strict32 physical Hit",
+    "wall": "actual runner rejects blocked route; NoAttack remains; no bite"
+  },
+  "mutation": "Restoring the previous missing-witness hold causes the actual moving-target regression to fail.",
+  "checks": {
+    "syntax": 2,
+    "focusedModels": 7,
+    "registrations": 202,
+    "models": [
+      "tools/test_small_animal_attacks.lua",
+      "tools/test_predator_attacks.lua",
+      "tools/test_small_animal_behavior.lua",
+      "tools/test_small_animal_observer.lua",
+      "tools/test_predator_tactics.lua",
+      "tools/test_predator_evasion.lua",
+      "tools/test_property_watch_partial_run.lua"
+    ]
+  },
+  "unchanged": [
+    "balance values",
+    "32/48 physical bite limits",
+    "foreign-control guards",
+    "save format",
+    "registrations",
+    "third-party dependencies"
+  ],
+  "sourceSha256": {
+    "scripts/Requiem/predator_attacks.lua": "b92fe6baff867c14a6de5c7c0bafeee0a824f376d546b8ffd76834995198a787",
+    "tools/test_small_animal_attacks.lua": "e2b5423101a659eb3b132fbbfbb8429f2804a81fb24b5cd4e54487341a50a870"
+  }
+}

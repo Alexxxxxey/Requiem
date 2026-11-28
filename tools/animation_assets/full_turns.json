@@ -1,0 +1,233 @@
+{
+  "status": "INSTALLED TRIAL / NOT FINAL",
+  "sourceDirectory": "docs/assets/movement_transitions_20261121/turn_source_review",
+  "sampleFps": 30,
+  "supportFps": 240,
+  "soleClearance": 0.02,
+  "standing": {
+    "source": "right",
+    "prefix": "requiemstandturn",
+    "nativeGroup": "idle",
+    "entryBlendSeconds": 0.12,
+    "exitBlendSeconds": 0.18,
+    "contacts": {
+      "R": [
+        [
+          0,
+          0.48
+        ],
+        [
+          0.7,
+          1
+        ]
+      ],
+      "L": [
+        [
+          0.32,
+          0.63
+        ],
+        [
+          0.97,
+          1
+        ]
+      ]
+    }
+  },
+  "walking": {
+    "source": "walking",
+    "prefix": "requiemwalkturn",
+    "nativeGroup": "walkforward",
+    "planarTravelScale": 0,
+    "entryBlendSeconds": 0.1,
+    "exitBlendSeconds": 0.16,
+    "soleFit": {
+      "heelYPercentile": 20,
+      "forefootYMinPercentile": 65,
+      "forefootYMaxPercentile": 90,
+      "soleZPercentile": 15,
+      "calibrationSide": "R",
+      "calibrationPhase": 0,
+      "maxCorrectionDegrees": 70,
+      "maxSupportPitchDegrees": 12,
+      "fullSupportBandUnits": 1,
+      "blendSupportBandUnits": 3
+    },
+    "contacts": {
+      "R": [
+        [
+          0.78,
+          1
+        ]
+      ],
+      "L": [
+        [
+          0.22,
+          0.35
+        ]
+      ]
+    }
+  },
+  "running": {
+    "source": "sprintPivot",
+    "prefix": "requiemjogturn",
+    "nativeGroup": "runforward",
+    "durationSeconds": 0.85,
+    "planarTravelScale": 0,
+    "strideScale": 0.78,
+    "footLiftScale": 0.78,
+    "armMotionScale": 0.78,
+    "forwardLeanDegrees": 16,
+    "contacts": {}
+  },
+  "sneakWalking": {
+    "prefix": "requiemsneakwalkturn",
+    "nativeGroup": "sneakforward",
+    "referenceGroup": "requiemcrouchforward",
+    "durationSeconds": 1.15,
+    "rootHeight": 64,
+    "footForward": 10,
+    "footWidth": 8,
+    "ankleHeight": 7,
+    "footLift": 3.5,
+    "pelvisShift": 2,
+    "pelvisLift": 0.8,
+    "chestLeadDegrees": 6,
+    "headingMotion": {
+      "startPhase": 0,
+      "endPhase": 1
+    },
+    "steps": {
+      "R": [
+        [
+          0.1,
+          0.36,
+          90
+        ],
+        [
+          0.62,
+          0.84,
+          180
+        ]
+      ],
+      "L": [
+        [
+          0.3,
+          0.66,
+          180
+        ]
+      ]
+    },
+    "entryPhases": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "entrySeconds": 0.16,
+    "exitSeconds": 0.18,
+    "gaitBobScale": 0.35,
+    "sampleFps": 60,
+    "headingCurve": "sine",
+    "reachBlendUnits": 0.7,
+    "travelSampleFps": 120
+  },
+  "sneakRunning": {
+    "prefix": "requiemsneakrunturn",
+    "nativeGroup": "sneakforward",
+    "referenceGroup": "requiemcrouchrunforward",
+    "durationSeconds": 0.8,
+    "rootHeight": 64,
+    "footForward": 12,
+    "footWidth": 9,
+    "ankleHeight": 7,
+    "footLift": 6,
+    "pelvisShift": 3,
+    "pelvisLift": 1.2,
+    "chestLeadDegrees": 8,
+    "headingMotion": {
+      "startPhase": 0,
+      "endPhase": 1
+    },
+    "steps": {
+      "R": [
+        [
+          0.1,
+          0.36,
+          90
+        ],
+        [
+          0.62,
+          0.84,
+          180
+        ]
+      ],
+      "L": [
+        [
+          0.3,
+          0.66,
+          180
+        ]
+      ]
+    },
+    "entryPhases": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "entrySeconds": 0.12,
+    "exitSeconds": 0.14,
+    "gaitBobScale": 0.35,
+    "sampleFps": 60,
+    "headingCurve": "sine",
+    "reachBlendUnits": 0.7,
+    "travelSampleFps": 120
+  },
+  "kneeling": {
+    "prefix": "requiemkneelturn",
+    "nativeGroup": "idlesneak",
+    "durationSeconds": 1.5,
+    "pelvisLift": 17,
+    "pelvisShift": 3,
+    "footLift": 7,
+    "chestLeadDegrees": 9,
+    "contacts": {},
+    "headingMotion": {
+      "startPhase": 0.1,
+      "endPhase": 0.96
+    },
+    "steps": {
+      "R": [
+        [
+          0.12,
+          0.38,
+          90
+        ],
+        [
+          0.65,
+          0.88,
+          180
+        ]
+      ],
+      "L": [
+        [
+          0.38,
+          0.65,
+          130
+        ],
+        [
+          0.88,
+          0.97,
+          180
+        ]
+      ]
+    }
+  },
+  "sneakWalkingBent": {
+    "deriveFrom": "walking",
+    "prefix": "requiemlowwalkturn",
+    "referenceGroup": "requiemcrouchforward",
+    "spineShape": "referenceMeanSagittalCurve",
+    "sampleFps": 60
+  }
+}

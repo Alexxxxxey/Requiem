@@ -14,6 +14,9 @@ local util = require('openmw.util')
 
 local catalog = require('scripts.Requiem.spell_catalog')
 local balance = require('scripts.Requiem.balance_config')
+local daedraLoadouts = require('scripts.Requiem.daedra_loadouts')
+local creatureBalance = require('scripts.Requiem.creature_balance_rules')
+local conjurationStatus = require('scripts.Requiem.conjuration_status')
 
 local Actor = types.Actor
 local Creature = types.Creature
@@ -27,6 +30,8 @@ local baseSummonRecordCache = {} -- spellId|sourceRecord -> dedicated generated 
 local variantRecordCache = {} -- spellId|sourceRecord|tier -> generated creature record id
 local updateAccum = 0.0
 local daedraCommands = {} -- targetId -> temporary Command Daedra state
+local generatedDaedraProfiles = {} -- generated record id -> central family/tier
+local statusRecordCache = {} -- canonical status key -> engine-generated inert timer
 
 local function number(value, fallback)
     value = tonumber(value)
@@ -52,6 +57,46 @@ local function ownerFromData(data)
     return nil
 end
 
+local function statusForInstance(instanceId, owner)
+    local entry=summons[tostring(instanceId or '')]
+    -- A UI timer must belong to an existing player-owned summon. A separate
+    -- request cannot choose a spell, payload, lifetime or another actor's pet.
+    if not entry or not validActor(owner) or owner~=entry.owner or owner~=playerObject()
+        or not validActor(entry.actor) then return end
+    local remaining=number(entry.statusDuration,0)-number(entry.statusElapsed,0)
+    if remaining<=0 or remaining~=remaining or remaining==math.huge then return end
+    local meta=catalog.get(entry.spellId)
+    if not meta or not meta.markerEffectId or not catalog.hasTag(meta,'summon') then return end
+    local seconds=conjurationStatus.durationSeconds(remaining)
+    local key=conjurationStatus.recordId(meta.id,seconds)
+    local record=core.magic.spells.records[key]
+    if not record then
+        local cached=statusRecordCache[key]
+        record=cached and core.magic.spells.records[cached] or nil
+        if not record then
+            local source=core.magic.spells.records[meta.id]
+            local ok,created=pcall(function()
+                return world.createRecord(core.magic.spells.createRecordDraft({
+                    name=source and source.name or L(meta.nameKey),
+                    type=core.magic.SPELL_TYPE.Spell,cost=0,starterSpellFlag=false,
+                    isAutocalc=false,alwaysSucceedFlag=true,
+                    effects={{id=meta.markerEffectId,range=core.magic.RANGE.Self,
+                        area=0,duration=seconds,magnitudeMin=1,magnitudeMax=1}},
+                }))
+            end)
+            if not ok or not created then return end
+            record=created;statusRecordCache[key]=record.id
+        end
+    end
+    owner:sendEvent('RequiemConjurationStatusReady',{instanceId=tostring(instanceId),
+        spellId=entry.spellId,recordId=record.id,duration=seconds})
+end
+
+local function requestStatus(data)
+    if type(data)~='table' then return end
+    statusForInstance(data.instanceId,data.caster)
+end
+
 local function notifyGone(owner, instanceId, reason)
     if validActor(owner) then
         owner:sendEvent('RequiemConjurationSummonGone', {
@@ -69,8 +114,9 @@ local function removeInstance(instanceId, reason, notify)
 
     local actor = entry.actor
     local owner = entry.owner
-    if actor and actor:isValid() then
+    if validActor(actor) then
         local ok, err = pcall(function() actor:remove() end)
+        if ok then daedraLoadouts.forget(actor) end
         if DEBUG then
             if requiemDebugEnabled() then print(string.format(
                 '[Requiem:ConjurationGlobal] DESPAWN | instance=%s | spell=%s | creature=%s | reason=%s | ok=%s%s',
@@ -78,11 +124,14 @@ local function removeInstance(instanceId, reason, notify)
                 tostring(ok), ok and '' or (' | error=' .. tostring(err))
             )) end
         end
-    elseif DEBUG then
-        if requiemDebugEnabled() then print(string.format(
-            '[Requiem:ConjurationGlobal] DESPAWN | instance=%s | spell=%s | creature=%s | reason=%s | actor already gone',
-            instanceId, tostring(entry.spellId), tostring(entry.creatureId), tostring(reason)
-        )) end
+    else
+        daedraLoadouts.forget(actor)
+        if DEBUG then
+            if requiemDebugEnabled() then print(string.format(
+                '[Requiem:ConjurationGlobal] DESPAWN | instance=%s | spell=%s | creature=%s | reason=%s | actor already gone',
+                instanceId, tostring(entry.spellId), tostring(entry.creatureId), tostring(reason)
+            )) end
+        end
     end
 
     if notify ~= false then notifyGone(owner, instanceId, reason) end
@@ -206,6 +255,24 @@ local function baseSummonDisplayName(meta, sourceRecord)
     return tostring(meta and meta.id or 'Requiem Summon')
 end
 
+local function daedraProfile(meta,tier)
+    local config=(balance.creatures or {}).daedraBalance
+    if not config or config.enabled~=true then return end
+    local family=config.summonProfiles and config.summonProfiles[meta and meta.id]
+    local definition=family and config.families[family]
+    tier=tostring(tier or '')
+    if tier=='' then tier='base'end
+    return definition and definition[tier],family,tier
+end
+
+local function rememberDaedraRecord(meta,tier,recordId)
+    local profile,family,rank=daedraProfile(meta,tier)
+    if profile then
+        generatedDaedraProfiles[lower(recordId)]={family=family,tier=rank}
+        creatureBalance.publishGenerated(generatedDaedraProfiles)
+    end
+end
+
 local function getOrCreateBaseSummonRecord(meta, sourceCreatureId)
     local sourceRecord = creatureRecordById(sourceCreatureId)
     if not sourceRecord then return nil, 'missing-source-record' end
@@ -231,6 +298,7 @@ local function getOrCreateBaseSummonRecord(meta, sourceCreatureId)
     end
 
     baseSummonRecordCache[key] = created.id
+    rememberDaedraRecord(meta,'base',created.id)
     if DEBUG then
         if requiemDebugEnabled() then print(string.format(
             '[Requiem:ConjurationGlobal] BASE SUMMON RECORD | spell=%s | source=%s | generated=%s | name=%s',
@@ -317,6 +385,7 @@ local function getOrCreateVariantRecord(meta, ordinaryCreatureId, tier)
     end
 
     variantRecordCache[key] = created.id
+    rememberDaedraRecord(meta,tier,created.id)
     if DEBUG then
         if requiemDebugEnabled() then print(string.format(
             '[Requiem:ConjurationGlobal] VARIANT RECORD | tier=%s | spell=%s | ordinary=%s | source=%s | generated=%s | sourceKind=%s | combat=%s->%s | magic=%s->%s',
@@ -350,48 +419,19 @@ local function addMarkerAbility(actor, abilityId)
     return okAdd, okAdd and nil or err
 end
 
-local function applyDynamicMultiplier(stat, multiplier)
-    multiplier = math.max(1.0, number(multiplier, 1.0))
-    if not stat or multiplier <= 1.0001 then return 0.0, true end
-    local oldModifier = number(stat.modifier, 0.0)
-    local oldMax = math.max(1.0, number(stat.base, 0.0) + oldModifier)
-    local bonus = oldMax * (multiplier - 1.0)
-    local oldCurrent = number(stat.current, oldMax)
-    local okSet = pcall(function()
-        stat.modifier = oldModifier + bonus
-        stat.current = oldCurrent + bonus
-    end)
-    return bonus, okSet
-end
-
-local function actorDynamicStat(actor, key)
-    local stats = Actor.stats and Actor.stats.dynamic
-    local fn = stats and stats[key]
-    if type(fn) ~= 'function' then return nil end
-    local ok, stat = pcall(fn, actor)
-    if ok then return stat end
-    return nil
-end
-
-local function applyVariantProfile(actor, meta, data, sourceCreatureId, finalCreatureId)
+local function applyVariantMarker(actor, meta, data, sourceCreatureId, finalCreatureId)
     local tier = tostring(data.variantTier or '')
     if tier == '' then return end
     local profile = variantProfile(tier)
     if not profile then return end
 
-    local healthBonus, healthOk = applyDynamicMultiplier(actorDynamicStat(actor, 'health'), profile.healthMultiplier)
-    local magickaBonus, magickaOk = applyDynamicMultiplier(actorDynamicStat(actor, 'magicka'), profile.magickaMultiplier)
-    local fatigueBonus, fatigueOk = applyDynamicMultiplier(actorDynamicStat(actor, 'fatigue'), profile.fatigueMultiplier)
     local abilityId = tostring(profile.markerAbilityId or '')
     local abilityOk, abilityErr = addMarkerAbility(actor, abilityId)
 
     if DEBUG then
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:ConjurationGlobal] SUMMON VARIANT | actor=%s | spell=%s | tier=%s | source=%s | record=%s | health=x%.2f bonus=%.1f ok=%s | magicka=x%.2f bonus=%.1f ok=%s | fatigue=x%.2f bonus=%.1f ok=%s | damage=x%.2f | marker=%s ok=%s%s',
+            '[Requiem:ConjurationGlobal] SUMMON VARIANT | actor=%s | spell=%s | tier=%s | source=%s | record=%s | stats=local-init | damage=x%.2f | marker=%s ok=%s%s',
             tostring(actor.id), tostring(meta and meta.id), tier, tostring(sourceCreatureId), tostring(finalCreatureId),
-            number(profile.healthMultiplier, 1.0), healthBonus, tostring(healthOk),
-            number(profile.magickaMultiplier, 1.0), magickaBonus, tostring(magickaOk),
-            number(profile.fatigueMultiplier, 1.0), fatigueBonus, tostring(fatigueOk),
             number(profile.damageMultiplier, 1.0), abilityId, tostring(abilityOk), abilityErr and (' | ' .. tostring(abilityErr)) or ''
         )) end
     end
@@ -400,19 +440,18 @@ end
 local function applyLegacyUndeadBuff(actor, meta, data)
     if data.darkInfusion ~= true or not catalog.hasTag(meta, 'undead') then return end
     local pcfg = perkCfg.darkInfusion or {}
-    local healthBonus, healthOk = applyDynamicMultiplier(actorDynamicStat(actor, 'health'), pcfg.healthMultiplier)
     local abilityId = pcfg.markerAbilityId or 'requiem_summon_dark_infusion_ability'
     local abilityOk, abilityErr = addMarkerAbility(actor, abilityId)
     if DEBUG then
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:ConjurationGlobal] SUMMON BUFF LEGACY | actor=%s | spell=%s | perk=dark-infusion | health=x%.2f bonus=%.1f ok=%s | damage=x%.2f | marker=%s ok=%s%s',
-            tostring(actor.id), tostring(data.spellId), number(pcfg.healthMultiplier, 1.30), healthBonus, tostring(healthOk),
+            '[Requiem:ConjurationGlobal] SUMMON BUFF LEGACY | actor=%s | spell=%s | perk=dark-infusion | health=local-init | damage=x%.2f | marker=%s ok=%s%s',
+            tostring(actor.id), tostring(data.spellId),
             number(pcfg.damageMultiplier, 1.20), tostring(abilityId), tostring(abilityOk), abilityErr and (' | ' .. tostring(abilityErr)) or ''
         )) end
     end
 end
 
-local function forceSummonFriendly(actor, owner, instanceId)
+local function forceSummonFriendly(actor, owner, instanceId, initialStats)
     if not actor or not actor:isValid() then return false end
 
     -- Mark the actor as a Requiem-owned summon in its local scripts before any
@@ -422,6 +461,7 @@ local function forceSummonFriendly(actor, owner, instanceId)
         actor:sendEvent('RequiemConjurationBindOwner', {
             owner = owner,
             instanceId = tostring(instanceId or ''),
+            initialStats = initialStats,
         })
     end)
 
@@ -431,22 +471,6 @@ local function forceSummonFriendly(actor, owner, instanceId)
     local okTag, tagErr = pcall(function()
         actor:sendEvent('RequiemActorTagsSet', { add = { 'summoned' } })
     end)
-
-    local statResults = {}
-    for _, key in ipairs({ 'fight', 'alarm', 'flee', 'hello' }) do
-        local fn = Actor.stats and Actor.stats.ai and Actor.stats.ai[key]
-        local ok = false
-        if type(fn) == 'function' then
-            ok = pcall(function()
-                local stat = fn(actor)
-                if stat then
-                    stat.base = 0
-                    stat.modifier = 0
-                end
-            end)
-        end
-        statResults[#statResults + 1] = key .. '=' .. tostring(ok)
-    end
 
     -- Cancel any package inherited/started from an aggressive template before
     -- installing Follow. The built-in StartAIPackage actor event is equivalent
@@ -464,10 +488,10 @@ local function forceSummonFriendly(actor, owner, instanceId)
 
     if DEBUG then
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:ConjurationGlobal] FRIENDLY BIND | instance=%s | actor=%s | ownerEvent=%s%s | %s | follow=%s%s',
+            '[Requiem:ConjurationGlobal] FRIENDLY BIND | instance=%s | actor=%s | ownerEvent=%s%s | stats=local-init | follow=%s%s',
             tostring(instanceId), tostring(actor.id), tostring(okBind),
             okBind and '' or ('(' .. tostring(bindErr) .. ')'),
-            table.concat(statResults, ','), tostring(okFollow),
+            tostring(okFollow),
             okFollow and '' or (' | error=' .. tostring(followErr))
         )) end
     end
@@ -490,6 +514,12 @@ local function spawn(data)
             if requiemDebugEnabled() then print(string.format('[Requiem:ConjurationGlobal] SPAWN FAILED | instance=%s | spell=%s | reason=not-curated-summon', instanceId, spellId)) end
         end
         notifyGone(owner, instanceId, 'spawn-failed')
+        return
+    end
+
+    local approvedProfile,approvedFamily=daedraProfile(meta,data.variantTier)
+    if approvedFamily and not approvedProfile then
+        notifyGone(owner,instanceId,'spawn-failed')
         return
     end
 
@@ -531,23 +561,25 @@ local function spawn(data)
         return
     end
 
+    -- Replace source random weapon/shield inventories before activation; the
+    -- shared exact-source owner also equips ordinary world warriors.
+    daedraLoadouts.summon(actor,spellId,data.variantTier,variantSourceId or sourceCreatureId,sourceCreatureId)
+
     local destination, aimedPlacement = spawnPosition(owner, instanceId, data)
     local okTeleport, teleportErr = pcall(function()
         actor:teleport(owner.cell, destination, { onGround = true })
     end)
     if not okTeleport then
-        pcall(function() actor:remove() end)
+        local actorId=tostring(actor.id)
+        local removed=pcall(function() actor:remove() end)
+        if removed then daedraLoadouts.forget(actorId) end
         if requiemDebugEnabled() then print(string.format('[Requiem:ConjurationGlobal] SPAWN FAILED | instance=%s | spell=%s | creature=%s | teleport=%s',
             instanceId, spellId, creatureId, tostring(teleportErr))) end
         notifyGone(owner, instanceId, 'spawn-failed')
         return
     end
 
-    forceSummonFriendly(actor, owner, instanceId)
-    applyVariantProfile(actor, meta, data, variantSourceId or ordinaryCreatureId, creatureId)
-    applyLegacyUndeadBuff(actor, meta, data)
-
-    summons[instanceId] = {
+    local entry = {
         actor = actor,
         owner = owner,
         spellId = spellId,
@@ -557,7 +589,19 @@ local function spawn(data)
         variantTier = data.variantTier,
         followPending = true,
         followDelay = 0.08,
+        initialStats={spellId=spellId,variantTier=data.variantTier,darkInfusion=data.darkInfusion==true},
+        -- Read-only UI snapshot of the actor owner's committed lifetime. It
+        -- never despawns or resets a summon; the existing local timer owns that.
+        statusDuration=data.needsDynamicStatus==true and tonumber(data.statusDuration) or nil,
+        statusElapsed=0,
     }
+    summons[instanceId]=entry
+    -- Actor stat setters are permitted only in the creature's local self
+    -- context. This first bind initializes them once before local Follow.
+    forceSummonFriendly(actor, owner, instanceId, entry.initialStats)
+    applyVariantMarker(actor, meta, data, variantSourceId or ordinaryCreatureId, creatureId)
+    applyLegacyUndeadBuff(actor, meta, data)
+    if data.needsDynamicStatus==true then statusForInstance(instanceId,owner) end
 
     if DEBUG then
         if requiemDebugEnabled() then print(string.format(
@@ -569,6 +613,15 @@ local function spawn(data)
     end
 end
 
+local function statsFailed(data)
+    if type(data)~='table' then return end
+    local id=tostring(data.instanceId or '')
+    local entry=summons[id]
+    if not entry or not validActor(data.actor) or not validActor(entry.actor)
+        or entry.actor.id~=data.actor.id then return end
+    removeInstance(id,'spawn-failed',true)
+end
+
 local function despawn(data)
     if type(data) ~= 'table' then return end
     removeInstance(data.instanceId, data.reason or 'requested', false)
@@ -577,15 +630,38 @@ end
 local function banishSummonedActor(data)
     if type(data) ~= 'table' or not validActor(data.actor) then return end
     local target = data.actor
+    local includeWorld=data.allowWorldDaedra==true
+    if includeWorld then
+        -- The victim's canonical tag owner admits Daedra (including runtime
+        -- tags). GLOBAL has no equivalent foreign-actor tag interface; only
+        -- recheck the native level and central spell ceiling here.
+        local power=math.min(number(data.power,0),number((perkCfg.daedraControl or {}).banishPower,0))
+        local ok,level=pcall(Actor.stats.level,target)
+        if not ok or not level or number(level.current,math.huge)>power then return end
+    end
+    local actorId=tostring(target.id)
     for instanceId, entry in pairs(summons) do
         if entry and validActor(entry.actor) and entry.actor.id == target.id then
             removeInstance(instanceId, 'banished', true)
+            if includeWorld then daedraCommands[actorId]=nil end
             if DEBUG then
                 if requiemDebugEnabled() then print(string.format('[Requiem:ConjurationGlobal] BANISHED | instance=%s | actor=%s | power=%.1f', tostring(instanceId), tostring(target.id), number(data.power,0))) end
             end
             return
         end
     end
+    -- Existing weapon requests omit this flag and retain summon-only rules.
+    -- World/unregistered Daedra disappear with their inventory, without a
+    -- synthetic death or summon-owner notification.
+    if not includeWorld then return end
+    local ok,err=pcall(function()target:remove()end)
+    if ok then
+        daedraCommands[actorId]=nil
+        daedraLoadouts.forget(actorId)
+    end
+    if DEBUG and requiemDebugEnabled() then print(string.format(
+        '[Requiem:ConjurationGlobal] BANISHED WORLD | actor=%s | power=%.1f | ok=%s%s',
+        actorId,number(data.power,0),tostring(ok),ok and '' or ' error='..tostring(err)))end
 end
 
 local function snapshotAi(actor)
@@ -668,8 +744,10 @@ local function updateDaedraCommands(dt)
 end
 
 local function updateEntry(instanceId, entry, dt)
+    if entry.statusDuration then entry.statusElapsed=number(entry.statusElapsed,0)+dt end
     local actor = entry.actor
-    if not actor or not actor:isValid() then
+    if not validActor(actor) then
+        daedraLoadouts.forget(actor)
         summons[instanceId] = nil
         notifyGone(entry.owner, instanceId, 'invalid')
         return
@@ -680,12 +758,21 @@ local function updateEntry(instanceId, entry, dt)
         return
     end
 
+    if entry.rebindPending then
+        entry.rebindPending=nil
+        -- Recover a save made before the first queued local bind arrived.
+        -- Do not clear Combat/Pursue or issue a native Follow reset on load.
+        actor:sendEvent('RequiemConjurationBindOwner',{
+            owner=entry.owner,instanceId=instanceId,initialStats=entry.initialStats,
+        })
+    end
+
     if entry.followPending then
         entry.followDelay = number(entry.followDelay, 0.0) - dt
         if entry.followDelay <= 0 and actor.cell then
             local owner = entry.owner
             if validActor(owner) then
-                local ok = forceSummonFriendly(actor, owner, instanceId)
+                local ok = forceSummonFriendly(actor, owner, instanceId, entry.initialStats)
                 entry.followPending = false
                 if DEBUG then
                     if requiemDebugEnabled() then print(string.format(
@@ -726,18 +813,60 @@ local function onInit()
     variantRecordCache = {}
     updateAccum = 0.0
     daedraCommands = {}
+    daedraLoadouts.reset()
+    generatedDaedraProfiles={}
+    statusRecordCache={}
+    creatureBalance.publishGenerated(generatedDaedraProfiles)
     if DEBUG then
         if requiemDebugEnabled() then print('[Requiem:ConjurationGlobal] v0.96z81gq armed | actor-symmetric owners | dedicated summon records | owner-hostility guard + stealth exclusion | same-species stacking ON') end
     end
+end
+
+local function onSave()
+    return {
+        summons = summons,
+        baseSummonRecordCache = baseSummonRecordCache,
+        variantRecordCache = variantRecordCache,
+        updateAccum = updateAccum,
+        daedraCommands = daedraCommands,
+        daedraEquipment = daedraLoadouts.save(),
+        generatedDaedraProfiles = generatedDaedraProfiles,
+        statusRecordCache = statusRecordCache,
+    }
+end
+
+local function onLoad(data)
+    data = type(data) == 'table' and data or {}
+    summons = type(data.summons) == 'table' and data.summons or {}
+    baseSummonRecordCache = type(data.baseSummonRecordCache) == 'table' and data.baseSummonRecordCache or {}
+    variantRecordCache = type(data.variantRecordCache) == 'table' and data.variantRecordCache or {}
+    updateAccum = math.max(0.0, number(data.updateAccum, 0.0))
+    daedraCommands = type(data.daedraCommands) == 'table' and data.daedraCommands or {}
+    daedraLoadouts.load(data.daedraEquipment)
+    generatedDaedraProfiles=type(data.generatedDaedraProfiles)=='table' and data.generatedDaedraProfiles or {}
+    statusRecordCache=type(data.statusRecordCache)=='table' and data.statusRecordCache or {}
+    creatureBalance.publishGenerated(generatedDaedraProfiles)
+    for _,entry in pairs(summons)do
+        if type(entry.initialStats)=='table' then entry.rebindPending=true end
+    end
+    -- The engine restores the original objects and generated records. Retain
+    -- their references without creating, rebuffing or following them here.
+    -- The normal update validates owners/actors before resuming authority;
+    -- actor-local saved timers remain responsible for eventual expiration.
 end
 
 return {
     engineHandlers = {
         onInit = onInit,
         onUpdate = onUpdate,
+        onSave = onSave,
+        onLoad = onLoad,
+        onObjectActive = daedraLoadouts.world,
     },
     eventHandlers = {
         RequiemConjurationSpawn = spawn,
+        RequiemConjurationStatusRequest = requestStatus,
+        RequiemConjurationStatsFailed = statsFailed,
         RequiemConjurationDespawn = despawn,
         RequiemBanishSummonedActor = banishSummonedActor,
         RequiemCommandDaedra = commandDaedra,

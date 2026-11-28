@@ -36,13 +36,13 @@ local function physicsObject()
     return api.physicsObject
 end
 
-local function reportMissing(culprit)
+local function reportMissing(culprit, token)
     if missingReported then return end
     missingReported = true
     if requiemDebugEnabled() then print(TAG .. ' LuaPhysics interface unavailable | record=' .. tostring(self.recordId or '?')) end
     if culprit then
         pcall(culprit.sendEvent, culprit, 'RequiemTelekinesisPhysicsMissing', {
-            target = self,
+            target = self, token = token,
         })
     end
 end
@@ -51,7 +51,7 @@ local function onPull(data)
     if type(data) ~= 'table' or not data.targetPosition then return end
     local phys = physicsObject()
     if not phys or type(phys.applyImpulse) ~= 'function' then
-        reportMissing(data.culprit)
+        reportMissing(data.culprit, data.token)
         return
     end
     missingReported = false
@@ -104,6 +104,7 @@ local function onPull(data)
 end
 
 local function onRelease(data)
+    missingReported = false
     -- No state needs to be reset: once impulses stop, LuaPhysics immediately
     -- resumes ordinary gravity/collision simulation with the existing velocity.
     pullDebugSeen = false

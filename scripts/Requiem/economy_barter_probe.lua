@@ -32,13 +32,18 @@ local async = require('openmw.async')
 local balance = require('scripts.Requiem.balance_config')
 local haggleMath = require('scripts.Requiem.economy_haggling')
 local pureBonuses = require('scripts.Requiem.pure_bonuses')
+local socialActors = require('scripts.Requiem.social_actor_rules')
 local equipmentStats = require('scripts.Requiem.equipment_stats')
+local spellBuyingRules = require('scripts.Requiem.spell_buying_rules')
+local daedraEquipment = require('scripts.Requiem.daedra_equipment_rules')
+local guildFences = require('scripts.Requiem.guild_fence_rules')
 
 local Actor = types.Actor
 local NPC = types.NPC
 local Creature = types.Creature
 local Weapon = types.Weapon
 local Armor = types.Armor
+local Clothing = types.Clothing
 local cfg = balance.economy or {}
 local tradeCfg = cfg.trade or {}
 local restockCfg = cfg.restock or {}
@@ -50,7 +55,7 @@ local PREFIX = '[Requiem:EconomyTrade] '
 local HAGGLE_PREFIX = '[Requiem:EconomyHaggle] '
 local BACKEND_PREFIX = '[Requiem:EconomyBackend] '
 
-local ieL10n = core.l10n('InventoryExtender')
+local function ieL10n(...) return core.l10n('InventoryExtender')(...) end
 local rqL10n = core.l10n('Requiem')
 local STR_OFFER = core.getGMST('sBarterDialog8')
 
@@ -69,6 +74,7 @@ local goldTouchSessionKey = nil
 local merchantGoldStatus = {}
 local investmentPerkBridgeState = nil
 local investmentTopicKnown = false
+local ownedContext, ownedReceipt, ownedAwaitingFunds
 
 local function number(value, fallback)
     value = tonumber(value)
@@ -144,12 +150,7 @@ local function hasHaggling()
 end
 
 local function oppositeSexMerchant(merchant)
-    if not merchant or not NPC.objectIsInstance(merchant) then return false end
-    local okPlayer, playerRecord = pcall(NPC.record, self)
-    local okMerchant, merchantRecord = pcall(NPC.record, merchant)
-    if not okPlayer or not okMerchant or not playerRecord or not merchantRecord then return false end
-    if playerRecord.isMale == nil or merchantRecord.isMale == nil then return false end
-    return playerRecord.isMale ~= merchantRecord.isMale
+    return socialActors.oppositeSex(NPC, self, merchant)
 end
 
 local function dispositionTo(merchant)
@@ -208,7 +209,8 @@ local function baseValue(item, count)
     if not ok or not record then return 0 end
     -- Deliberately no condition/health/uses multiplier in Requiem trade.
     local unitValue = math.max(0, number(record.value, 0.0))
-    if (Weapon and Weapon.objectIsInstance(item)) or (Armor and Armor.objectIsInstance(item)) then
+    if (Weapon and Weapon.objectIsInstance(item)) or (Armor and Armor.objectIsInstance(item))
+        or (Clothing and Clothing.objectIsInstance(item)) then
         unitValue = math.max(0, number(equipmentStats.getRequiemValue(item), unitValue))
     end
     return unitValue * count
@@ -252,6 +254,15 @@ local function priceFor(base, factor, buying, perks, oppositeSex, barterMagic)
     end
 
     return math.max(minimum, math.floor(raw + 1e-7))
+end
+
+local function quoteSpellPurchase(merchant, spellId)
+    local meta=spellBuyingRules.publicSpell(spellId)
+    local record=meta and core.magic.spells.records[spellId]
+    if not meta or not record then return nil end
+    local base=spellBuyingRules.basePrice(meta)
+    local factor,_,_,_,perks,oppositeSex,barterMagic=tradeFactor(merchant)
+    return priceFor(base,factor,true,perks,oppositeSex,barterMagic)
 end
 
 local function entrySignature(prefix, data)
@@ -396,6 +407,7 @@ local function finalizeTradeXp()
 end
 
 local function getContext()
+    if ownedContext then return ownedContext end
     local ie = I.InventoryExtender
     if not ie or type(ie.getContext) ~= 'function' then return nil end
     local ok, ctx = pcall(ie.getContext)
@@ -416,9 +428,11 @@ end
 
 local function queueFencedStolenCleanup(state, merchant)
     pendingFencedStolen = nil
+    -- The owned GLOBAL transaction consumes the live stolen count on commit.
+    if ownedContext then return end
     if not merchant or not NPC.objectIsInstance(merchant) then return end
     local perks = speechcraftPerks()
-    if perks.fencing ~= true then return end
+    if perks.fencing ~= true and not guildFences.authorized(self,merchant) then return end
     local ctx = getContext()
     if not ctx or type(ctx.stolenItems) ~= 'table' or type(state) ~= 'table' then return end
 
@@ -589,6 +603,7 @@ local function syncBaseOffer(state, merchant)
 end
 
 local function syncBackendFallback()
+    if ownedReceipt or ownedContext then return end
     local ctx = getContext()
     if not ctx or not isBarterActive(ctx) then
         lastBackendSignature = nil
@@ -1205,6 +1220,7 @@ local function refreshCurrentTradeWindow()
 end
 
 local function neutralizeIEFailDisposition(merchant, reason)
+    if ownedContext then return end
     if not merchant or not NPC.objectIsInstance(merchant) then return end
     local failDelta = number(core.getGMST('iBarterFailDisposition'), 0)
     if failDelta == 0 then return end
@@ -1337,6 +1353,24 @@ local function rejectOwnPropertySale(state, merchant, entry)
     return true, false, 0
 end
 
+local function cursedSaleEntry(state)
+    for _, entry in pairs(type(state.selling) == 'table' and state.selling or {}) do
+        if type(entry) == 'table' and number(entry.count, 0) > 0
+            and daedraEquipment.isCursed(entry.item) then
+            return entry
+        end
+    end
+    return nil
+end
+
+local function rejectCursedSale(state, merchant)
+    state._requiemFinalCounter = nil
+    pendingTradeXp, pendingFencedStolen, pendingMerchantInventory = nil, nil, nil
+    neutralizeIEFailDisposition(merchant, 'cursed_no_sale')
+    message('EconomyCursedEquipmentNoSale', nil, 'Cursed Daedric equipment cannot be sold.')
+    return true, false, 0
+end
+
 local function resolveIEHaggle(merchant, playerOfferArg, merchantOfferArg)
     local ctx = getContext()
     local state = ctx and ctx.barterState
@@ -1344,6 +1378,14 @@ local function resolveIEHaggle(merchant, playerOfferArg, merchantOfferArg)
         or (not hasEntries(state.buying) and not hasEntries(state.selling)) then
         return false, nil, nil
     end
+    if guildFences.profile(merchant) and not guildFences.authorized(self,merchant) then
+        ui.showMessage(core.l10n('RequiemTrade')('GuildReferralRequired'))
+        return true,false,0
+    end
+
+    -- Revalidate the actual basket before every acceptance route, including
+    -- cached final counters and creature merchants. UI filters are advisory.
+    if cursedSaleEntry(state) then return rejectCursedSale(state, merchant) end
 
     local ownProperty = merchantOwnedSaleEntry(state, merchant)
     if ownProperty then
@@ -1456,6 +1498,11 @@ local function handleNegotiation(tradeWindow, offerLayout, originalMouseRelease,
     -- negotiation decision when the basket exists.
     if not hasEntries(state.buying) and not hasEntries(state.selling) then
         return originalMouseRelease(e)
+    end
+
+    if cursedSaleEntry(state) then
+        rejectCursedSale(state)
+        return true
     end
 
     local merchantOffer, details = syncBaseOffer(state, merchant)
@@ -1664,14 +1711,97 @@ local function testSetup(data)
     end
 end
 
+local function beginOwned(merchant)
+    if ownedReceipt or not merchant then return false end
+    ownedContext = {windowArgs={Trade=merchant},barterState={buying={},selling={}}}
+    touchMerchantGold(merchant, 'owned-trade')
+    return true
+end
+
+local function canHaggleOwned()
+    local merchant = ownedContext and ownedContext.windowArgs.Trade
+    if not merchant or not merchant:isValid() or not NPC.objectIsInstance(merchant) or not hasHaggling() then
+        return false
+    end
+    local _, locked = merchantMemoryStatus(merchant)
+    return not locked
+end
+
+-- Keep the editable basket and final counter inside this script: values
+-- crossing OpenMW interfaces are read-only to the receiving caller.
+local function quoteOwned(buying, selling, adjust)
+    if not ownedContext or ownedReceipt then return nil end
+    local state = ownedContext.barterState
+    state.buying, state.selling = buying, selling
+    local baseline = syncBaseOffer(state, ownedContext.windowArgs.Trade)
+    if adjust and canHaggleOwned() then
+        state.currentBalance = state.currentBalance + adjust
+    end
+    return state.currentBalance, baseline
+end
+
+local function submitOwned(token)
+    if not ownedContext or ownedReceipt then return nil end
+    local state, merchant = ownedContext.barterState, ownedContext.windowArgs.Trade
+    -- The buyback timer keeps running while a live menu is open. Snapshot
+    -- the current allowance for the GLOBAL recheck before dispatch.
+    local buying={}
+    for key,entry in pairs(state.buying) do
+        if not entry.item:isValid() then return nil end
+        buying[key]={item=entry.item,count=entry.count,buyback=merchantAcquiredCount(merchant,entry.item.recordId)}
+    end
+    local theft=I.RequiemTheft and I.RequiemTheft.getStolenItems()
+    local confiscateOnly=false
+    for _,entry in pairs(state.selling) do
+        if not entry.item:isValid() then return nil end
+        local victims=theft and theft[entry.item.recordId]
+        if victims and (victims[merchant.recordId] or 0)>0 then confiscateOnly=true end
+    end
+    if not confiscateOnly then
+        local handled, accepted = resolveIEHaggle(merchant, state.currentBalance, state.currentMerchantOffer)
+        if not handled or not accepted then return nil end
+    end
+    ownedReceipt = token
+    ownedAwaitingFunds = not confiscateOnly and state.currentBalance > Actor.getBarterGold(merchant)
+    return {token=token, player=self.object, merchant=merchant, buying=buying,
+        selling=state.selling, balance=state.currentBalance, perks=speechcraftPerks(), confiscateOnly=confiscateOnly,
+        needsFundsConsent=ownedAwaitingFunds}
+end
+
+local function resolveOwnedFunds(token,accepted)
+    if ownedReceipt~=token or not ownedAwaitingFunds then return false end
+    ownedAwaitingFunds=nil
+    if not accepted then
+        ownedReceipt,pendingTradeXp,pendingFencedStolen,pendingMerchantInventory=nil,nil,nil,nil
+    end
+    return true
+end
+
+local function finishOwned(result)
+    if not ownedReceipt or ownedAwaitingFunds or result.token ~= ownedReceipt then return end
+    if result.ok then
+        finalizeTradeXp()
+        finalizeMerchantInventoryUpdate()
+    end
+    ownedReceipt, ownedContext, pendingTradeXp, pendingMerchantInventory, ownedAwaitingFunds = nil, nil, nil, nil, nil
+end
+
 local function onSave()
-    return { merchantMemory = merchantMemory }
+    -- A question that has not dispatched a transaction is transient. Loading
+    -- must never accept it or recover it as an already submitted exchange.
+    local receipt=ownedReceipt
+    if ownedAwaitingFunds then receipt=nil end
+    return { merchantMemory=merchantMemory, ownedReceipt=receipt,
+        tradeXp=receipt and pendingTradeXp, stock=receipt and pendingMerchantInventory }
 end
 
 local function onLoad(data)
-    pendingTradeXp = nil
+    ownedAwaitingFunds=nil
+    ownedContext = nil
+    ownedReceipt = data and data.ownedReceipt
+    pendingTradeXp = ownedReceipt and data.tradeXp
     pendingFencedStolen = nil
-    pendingMerchantInventory = nil
+    pendingMerchantInventory = ownedReceipt and data.stock
     investmentRequestKey = nil
     goldTouchSessionKey = nil
     merchantGoldStatus = {}
@@ -1686,6 +1816,7 @@ local function onLoad(data)
 end
 
 local function onInit()
+    ownedContext, ownedReceipt, ownedAwaitingFunds = nil, nil, nil
     pendingTradeXp = nil
     pendingFencedStolen = nil
     pendingMerchantInventory = nil
@@ -1700,9 +1831,24 @@ end
 return {
     interfaceName = 'RequiemEconomyTrade',
     interface = {
-        version = 7,
+        version = 10,
+        beginOwned = beginOwned,
+        canHaggleOwned = canHaggleOwned,
+        quoteOwned = quoteOwned,
+        submitOwned = submitOwned,
+        resolveOwnedFunds = resolveOwnedFunds,
+        quoteItem = function(merchant,item,count,buying)
+            local factor,_,_,_,perks,opposite,barter = tradeFactor(merchant)
+            return priceFor(baseValue(item,count),factor,buying,perks,opposite,barter)
+        end,
+        getOwnedPerks = speechcraftPerks,
+        closeOwned = function()
+            if ownedAwaitingFunds then resolveOwnedFunds(ownedReceipt,false) end
+            if not ownedReceipt then ownedContext=nil end
+        end,
         resolveHaggle = resolveIEHaggle,
         getMerchantAcquiredCount = merchantAcquiredCount,
+        quoteSpellPurchase = quoteSpellPurchase,
     },
     engineHandlers = {
         onInit = onInit,
@@ -1718,6 +1864,7 @@ return {
         end,
     },
     eventHandlers = {
+        RequiemTradeResult = finishOwned,
         RequiemEconomyTradeTestSetup = testSetup,
         RequiemMerchantGold_Status = onMerchantGoldStatus,
         DialogueResponse = onDialogueResponseForInvestment,

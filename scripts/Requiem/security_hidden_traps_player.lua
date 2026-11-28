@@ -14,7 +14,6 @@ print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
 local animation = require('openmw.animation')
-local async = require('openmw.async')
 local camera = require('openmw.camera')
 local core = require('openmw.core')
 local input = require('openmw.input')
@@ -26,6 +25,7 @@ local ui = require('openmw.ui')
 local util = require('openmw.util')
 local balance = require('scripts.Requiem.balance_config')
 local rules = require('scripts.Requiem.security_rules')
+local inspectionView = require('scripts.Requiem.probe_inspection_view')
 
 local Actor = types.Actor
 local Item = types.Item
@@ -149,11 +149,11 @@ local function consumeInspectionUse(probe)
         return false
     end
 
-    -- OpenMW 0.51 lets this PLAYER script read condition but the actual equipped
-    -- tool write is owned by global authority. z50 therefore supports fractional
-    -- condition wear safely without relying on ModifyItemCondition.
+    -- GLOBAL owns condition writes on the exact carried tool. The independent
+    -- selected probe need not occupy a native hand slot.
     core.sendGlobalEvent('RequiemHiddenTrapConsumeProbeUseFallback', {
         player = self.object,
+        probe = probe,
         recordId = probe.recordId,
         amount = wear,
     })
@@ -222,23 +222,6 @@ local function cancelInspectionAnimation(reason)
     return false
 end
 
-local function finishContextInspection(temporary, reason, delay)
-    if temporary ~= true then return end
-    local function fire()
-        -- Finish the visual attack before the contextual equipment controller
-        -- attempts to unequip/restore the right hand. OpenMW 0.51 can otherwise
-        -- keep the probe/weapon state latched until the attack group ends.
-        cancelInspectionAnimation('context-inspection-finished')
-        self:sendEvent('RequiemSecurityContextInspectFinished', { reason=tostring(reason or 'done') })
-    end
-    delay = math.max(0.0, number(delay, 0.0) or 0.0)
-    if delay <= 0.0001 then
-        fire()
-    else
-        async:newUnsavableSimulationTimer(delay, fire)
-    end
-end
-
 local function playInspectionAnimation(object)
     -- Do NOT use playQueued here. Queued animations are exclusive and can take
     -- ownership of the character animation queue, which interferes with movement
@@ -299,29 +282,15 @@ end
 local function aimedLockable()
     if not self:isActive() then return nil end
 
-    local okFrom, from = pcall(camera.getPosition)
-    if not okFrom or not from then return nil end
-    local okDir, direction = pcall(function()
-        return camera.viewportToWorldVector(util.vector2(0.5, 0.5)):normalize()
-    end)
-    if not okDir or not direction then return nil end
-
-    local activateDist = number(core.getGMST('iMaxActivateDist'), 192.0)
-    local cameraExtra = 0.0
-    local okMode, mode = pcall(camera.getMode)
-    if okMode and mode ~= camera.MODE.FirstPerson then
-        local okDist, thirdDist = pcall(camera.getThirdPersonDistance)
-        if okDist then cameraExtra = math.max(0.0, number(thirdDist, 0.0)) end
-    end
-
-    local to = from + direction * math.max(1.0, activateDist + cameraExtra)
+    local from,to=require('scripts.Requiem.world_focus').rayEndpoints()
     local okRay, result = pcall(nearby.castRenderingRay, from, to, { ignore = self.object })
-    if not okRay or not result or not result.hitObject then return nil end
+    if not okRay or not result or not result.hitObject
+        or not require('scripts.Requiem.world_focus').withinReach(result.hitPos) then return nil end
 
     local object = result.hitObject
     local okLockable, lockable = pcall(LOCKABLE.objectIsInstance, object)
     if not okLockable or lockable ~= true then return nil end
-    return object
+    return object, result.hitPos-object.position
 end
 
 local function trapSpellCost(id)
@@ -355,7 +324,7 @@ local function requestLockpickDisarm(object, id)
     })
 end
 
-local function inspect(object, probe, temporaryContextProbe)
+local function inspect(object, probe, hitOffset)
     local _, _, uses, probeName = probeInfo(probe)
     if uses <= 0 then
         show('SecurityProbeDepleted', 'The probe has no uses left.')
@@ -363,19 +332,17 @@ local function inspect(object, probe, temporaryContextProbe)
             if requiemDebugEnabled() then print(string.format('%sINSPECT BLOCKED | object=%s | probe=%s | reason=depleted',
                 TAG, tostring(object.recordId or '?'), tostring(probe.recordId or '?'))) end
         end
-        finishContextInspection(temporaryContextProbe, 'depleted', 0.0)
         return
     end
 
     if not consumeInspectionUse(probe) then
         show('SecurityProbeDepleted', 'The probe has no uses left.')
-        finishContextInspection(temporaryContextProbe, 'depleted', 0.0)
         return
     end
 
-    -- Visual feedback only. The mechanical use remains blocked until the
-    -- physical button is released.
-    playInspectionAnimation(object)
+    -- Selection stays virtual; only actual use borrows the right hand for the
+    -- probe model/gesture. Snapshot before GLOBAL wear can consume the last copy.
+    inspectionView.start(probe, object, playInspectionAnimation)
 
     local oid = objectId(object)
     local hiddenId = lower(hiddenTrapIds[oid])
@@ -407,7 +374,6 @@ local function inspect(object, probe, temporaryContextProbe)
                     probeName, probeTier, trapTier, perkTier, requiredPerk,
                     number(record and record.quality, 0.0), uses, reason)) end
             end
-            finishContextInspection(temporaryContextProbe, 'inspection-finished', number(cfg.contextProbeRestoreDelaySeconds, 0.72))
             return
         end
 
@@ -429,11 +395,16 @@ local function inspect(object, probe, temporaryContextProbe)
                 probeName, probeTier, number(record and record.quality, 0.0), uses)) end
         end
 
-        -- A sufficient probe both discovers the trap and immediately requests
-        -- the ordinary lockpick minigame. No second probe press is required.
-        cancelInspectionAnimation('trap-detected-lockpick-disarm')
-        finishContextInspection(temporaryContextProbe, 'trap-detected', 0.0)
-        requestLockpickDisarm(object, id)
+        -- Finish the visible probe gesture before automatically handing the
+        -- opening weapon to the ordinary lockpick minigame. No second press.
+        if not inspectionView.after(function()
+            if not object:isValid() or not require('scripts.Requiem.world_focus').withinReach(
+                object.position+(hitOffset or util.vector3(0,0,0))) then return false end
+            requestLockpickDisarm(object, id)
+        end) then
+            cancelInspectionAnimation('trap-detected-lockpick-disarm')
+            requestLockpickDisarm(object, id)
+        end
     else
         clearDetected(object)
         show('SecurityNoTrapDetected', 'No trap detected.')
@@ -445,7 +416,6 @@ local function inspect(object, probe, temporaryContextProbe)
                 probeName,
                 uses)) end
         end
-        finishContextInspection(temporaryContextProbe, 'inspection-finished', number(cfg.contextProbeRestoreDelaySeconds, 0.72))
     end
 end
 
@@ -505,6 +475,7 @@ end
 
 local function contextInspect(data)
     if cfg.enabled ~= true then return end
+    if inspectionView.busy() then return end
     local object = data and data.object
     if not object then return end
     local okValid, valid = pcall(function() return object:isValid() end)
@@ -513,13 +484,12 @@ local function contextInspect(data)
     if not okLockable or isLockable ~= true then return end
 
     -- The contextual chooser can remain open for a moment while the cursor is
-    -- used. Reject stale remote targets before consuming/equipping any tool.
-    local okDistance, distance = pcall(function() return (object.position - self.position):length() end)
-    local maxDistance = math.max(1.0, number(core.getGMST('iMaxActivateDist'), 192.0) + 48.0)
-    if not okDistance or distance > maxDistance then return end
+    -- used. Reject stale remote targets before consuming any tool.
+    local point=object.position+(data.hitOffset or util.vector3(0,0,0))
+    if not require('scripts.Requiem.world_focus').withinReach(point) then return end
 
-    local probe = equippedProbe()
-    if not probe then return end
+    local probe = data.probe
+    if not require('scripts.Requiem.security_tools').carried(self.object, probe, 'probe') then return end
     if not hasSecurityRootPerk() then
         show('SecurityProbeNeedsTraining', 'The Cheap Tricks perk is required to use probes.')
         if cfg.debugLogging ~= false then if requiemDebugEnabled() then print(TAG .. 'CONTEXT BLOCK | reason=missing-Cheap-Tricks') end end
@@ -532,6 +502,7 @@ local function contextInspect(data)
     local nativeId = trapId(nativeTrap)
     if nativeId ~= '' and isDetected(object, nativeId) then
         cancelInspectionAnimation('context-known-trap-lockpick-disarm')
+        inspectionView.finish()
         if cfg.debugLogging ~= false then
             local _, _, uses, probeName = probeInfo(probe)
             if requiemDebugEnabled() then print(string.format('%sCONTEXT LOCKPICK DISARM REQUEST | object=%s | objectId=%s | trap=%s | probe=%s | uses=%.3f',
@@ -544,17 +515,20 @@ local function contextInspect(data)
     if cfg.debugLogging ~= false then
         if requiemDebugEnabled() then print(string.format('%sCONTEXT INSPECT | object=%s | probe=%s', TAG, tostring(object.recordId or '?'), tostring(probe.recordId or '?'))) end
     end
-    inspect(object, probe, data and data.temporaryProbe == true)
+    inspect(object, probe, data.hitOffset)
 end
 
 local function contextDisarm(data)
     if cfg.enabled ~= true then return end
     local object = data and data.object
     if not object or not object:isValid() then return end
+    local point=object.position+(data.hitOffset or util.vector3(0,0,0))
+    if not require('scripts.Requiem.world_focus').withinReach(point) then return end
     local nativeTrap = getTrap(object)
     local nativeId = trapId(nativeTrap)
     if nativeId == '' or not isDetected(object, nativeId) then return end
     cancelInspectionAnimation('context-known-trap-disarm')
+    inspectionView.finish()
     if cfg.debugLogging ~= false then
         if requiemDebugEnabled() then print(string.format('%sCONTEXT DIRECT DISARM | object=%s | objectId=%s | trap=%s',
             TAG, tostring(object.recordId or '?'), objectId(object), nativeId)) end
@@ -563,9 +537,13 @@ local function contextDisarm(data)
 end
 
 local function onFrame()
+    if inspectionView.update() then
+        self.controls.use = self.ATTACK_TYPE.NoAttack
+        return
+    end
     if cfg.enabled ~= true then return end
 
-    local object = aimedLockable()
+    local object, hitOffset = aimedLockable()
     if object then requestHideIfNativeUnknown(object) end
 
     local held = physicalUseHeld()
@@ -626,6 +604,7 @@ local function onFrame()
             awaitReleaseAfterInspection = true
             local _, _, uses, probeName = probeInfo(probe)
             cancelInspectionAnimation('known-trap-lockpick-disarm')
+            inspectionView.finish()
             if cfg.debugLogging ~= false then
                 if requiemDebugEnabled() then print(string.format('%sLOCKPICK DISARM REQUEST | object=%s | objectId=%s | trap=%s | probe=%s | uses=%.3f | source=known-probe-press',
                     TAG, tostring(object.recordId or '?'), oid, nativeId, probeName, uses)) end
@@ -645,7 +624,7 @@ local function onFrame()
     if cfg.debugLogging ~= false then
         if requiemDebugEnabled() then print(TAG .. 'INSPECT GATE | ARMED | waitingForUseRelease=true') end
     end
-    inspect(object, probe)
+    inspect(object, probe, hitOffset)
 end
 
 local function onSave()
@@ -657,7 +636,7 @@ local function onSave()
             rows[#rows + 1] = { objectId = oid, trapId = id }
         end
     end
-    return { version = STATE_VERSION, detected = rows }
+    return { version = STATE_VERSION, detected = rows, inspectionView = inspectionView.save() }
 end
 
 local function onLoad(data)
@@ -671,6 +650,7 @@ local function onLoad(data)
     trainingBlockedLoggedThisPress = false
     awaitReleaseAfterInspection = false
     cancelInspectionAnimation('load-cleanup')
+    inspectionView.load(data and data.inspectionView)
     if type(data) == 'table' and type(data.detected) == 'table' then
         for _, row in ipairs(data.detected) do
             local oid = tostring(row and row.objectId or '')
@@ -685,8 +665,9 @@ local function onInit()
     awaitReleaseAfterInspection = false
     trainingBlockedLoggedThisPress = false
     cancelInspectionAnimation('init-cleanup')
+    inspectionView.load(nil)
     core.sendGlobalEvent('RequiemHiddenTrapRequestSync', { player = self.object })
-    if cfg.debugLogging ~= false then if requiemDebugEnabled() then print(TAG .. 'PLAYER READY | v0.96z80x | probe=PERK_AND_QUALITY_GATED_DETECTION | tiers=1-2 CheapTricks / 3-4 LocksmithingLore / 5 MasterlyLockpicking | sufficientDetection=IMMEDIATE_LOCKPICK_DISARM | detectedActivation=NATIVE_OPEN_TRIGGERS_TRAP') end end
+    if cfg.debugLogging ~= false then if requiemDebugEnabled() then print(TAG .. 'PLAYER READY | v0.96z80x | probe=PERK_AND_QUALITY_GATED_DETECTION | tiers=1-2 CheapTricks / 3-4 LocksmithingLore / 5 MasterlyLockpicking | sufficientDetection=LOCKPICK_AFTER_PROBE_GESTURE | detectedActivation=NATIVE_OPEN_TRIGGERS_TRAP') end end
 end
 
 return {
@@ -695,6 +676,7 @@ return {
         onFrame = onFrame,
         onSave = onSave,
         onLoad = onLoad,
+        onInactive = function() inspectionView.finish(false, true) end,
     },
     eventHandlers = {
         RequiemHiddenTrapStateSync = syncTrapState,
@@ -703,6 +685,8 @@ return {
     },
     interfaceName = 'RequiemHiddenTraps',
     interface = {
+        prepareLockpickPresentation = inspectionView.handoff,
+        isProbePresentationPending = inspectionView.busy,
         isDetected = function(object)
             if not object or not object:isValid() then return false end
             local id = trapId(getTrap(object))

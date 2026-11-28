@@ -8,7 +8,7 @@ local I = require('openmw.interfaces')
 local types = require('openmw.types')
 local world = require('openmw.world')
 local balance = require('scripts.Requiem.balance_config')
-local knowledge = require('scripts.Requiem.crafting_knowledge')
+local knowledge = require('scripts.Requiem.crafting_book_index')
 local records = require('scripts.Requiem.crafting_records')
 
 local currentPlayer = nil
@@ -53,7 +53,10 @@ return {
     engineHandlers = {
         onPlayerAdded = function(player)
             currentPlayer = player
-            grantTestingBooks(player)
         end,
     },
+    eventHandlers={RequiemDeveloperTestGrant=function(data)
+        local actor=type(data)=='table' and data.actor
+        if actor==currentPlayer then grantTestingBooks(actor)end
+    end},
 }

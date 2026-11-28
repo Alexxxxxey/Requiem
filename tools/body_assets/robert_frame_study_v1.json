@@ -1,0 +1,150 @@
+{
+  "id": "requiem_robert_frame_study_v1",
+  "status": "UNINSTALLED FIRST TRIAL / small symmetric X-only shoulder/pelvis widening; not an anatomical conclusion",
+  "revision": 1,
+  "frameOnly": true,
+  "selectedBuild": "Raw Robert baseline with a small frame-width trial",
+  "sourceSha256": "d8245a982758795baf710f299f6a4e7fe6986d15a825604c65433efdd3887bcd",
+  "description": "Start from the read-only Robert0.3 female source, retain all original clothing/shape/weights/UV/bones. Change only a shared shoulder and pelvis X field. No form7/surface8/native9 input, no new anatomy or underwear.",
+  "frame": {
+    "shoulders": {
+      "spreadPerSide": 0.8,
+      "verticalFade": [
+        99.0,
+        106.0,
+        116.0,
+        122.0
+      ],
+      "medialFade": [
+        6.0,
+        12.0
+      ],
+      "armEndFade": [
+        18.0,
+        29.5
+      ]
+    },
+    "pelvis": {
+      "widthGain": 0.07,
+      "depthGain": 0.0,
+      "axisY": 0.0,
+      "verticalFade": [
+        51.0,
+        65.0,
+        78.0,
+        90.0
+      ],
+      "medialFade": [
+        3.0,
+        9.0
+      ]
+    }
+  },
+  "preview": {
+    "clothClearance": 0.45,
+    "legAdductionDegrees": 6.0,
+    "skinRGBA": [
+      160,
+      150,
+      160,
+      255
+    ],
+    "clothRGBA": [
+      50,
+      50,
+      55,
+      255
+    ]
+  },
+  "measurements": {
+    "shoulderParts": [
+      "Tri Chest 0"
+    ],
+    "shoulderSectionZ": [
+      108.0,
+      112.0,
+      116.0
+    ],
+    "pelvisParts": [
+      "Tri Groin 0",
+      "Tri Right Upper Leg"
+    ],
+    "pelvisSectionZ": [
+      65.0,
+      70.0,
+      74.0,
+      78.0,
+      82.0
+    ]
+  },
+  "scope": {
+    "YandZ": "unchanged",
+    "sourceUnderwear": "original cut/topology/UV/weights retained; same X field as skin",
+    "normalPolicy": "actual inverse-Jacobian transform at moved vertices; exact raw source normals elsewhere",
+    "sourceTextures": "not read, copied, sampled or redistributed; own flat preview colours only",
+    "installedGame": "not modified",
+    "native9": "not modified",
+    "nativeDelivery": "derived NIF only inside this uninstalled study",
+    "sourceBodyKind": "raw Robert NIF, not any previous morph study"
+  },
+  "nativePreviewPins": [
+    "optional/requiem_visuals/meshes/Requiem/bodies/female_fit_v1.nif",
+    "optional/requiem_visuals/Requiem_Visuals_Test_RU.omwaddon",
+    "optional/requiem_visuals/Requiem_Visuals_Test_EN.omwaddon",
+    "optional/requiem_visuals/metadata/female_fit_v1.json"
+  ],
+  "comparison": {
+    "skinBaseColorLinear": [
+      0.3,
+      0.3,
+      0.3
+    ],
+    "underwearBaseColorLinear": [
+      0.055,
+      0.055,
+      0.055
+    ],
+    "poseCameras": {
+      "t": {
+        "targetNative": [
+          0,
+          1,
+          70
+        ],
+        "orthographicScaleNative": 160
+      },
+      "a": {
+        "targetNative": [
+          0,
+          1,
+          70
+        ],
+        "orthographicScaleNative": 160
+      },
+      "raised": {
+        "targetNative": [
+          0,
+          1,
+          70
+        ],
+        "orthographicScaleNative": 200
+      },
+      "stride": {
+        "targetNative": [
+          0,
+          1,
+          70
+        ],
+        "orthographicScaleNative": 160
+      },
+      "sit": {
+        "targetNative": [
+          0,
+          1,
+          70
+        ],
+        "orthographicScaleNative": 160
+      }
+    }
+  }
+}

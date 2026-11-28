@@ -27,6 +27,7 @@ local lastLoggedCombat = nil
 local lastThreatState = 'UNAWARE'
 local lastThreatCombat = false
 local lastEngineCombat = false
+local restSession
 
 local function number(value, fallback)
     value = tonumber(value)
@@ -109,6 +110,7 @@ local function getBreakdown()
 end
 
 local function reset()
+    restSession = nil
     combatHoldRemaining = 0.0
     activeCombat = false
     activeMultiplier = OUT_OF_COMBAT_MULTIPLIER
@@ -116,6 +118,34 @@ local function reset()
     lastThreatState = 'UNAWARE'
     lastThreatCombat = false
     lastEngineCombat = false
+end
+
+local function advanceRest()
+    if restSession then
+        local elapsed = require('scripts.Requiem.rest_regeneration').advance(restSession)
+        if elapsed then updateState(elapsed) end
+    end
+end
+
+local function uiModeChanged(data)
+    local mode = I.UI.MODE.Rest
+    if data.newMode == mode then
+        if I.UI.getMode()~=mode then return end -- consumed entry or a cancelled/stale callback
+        -- Property admission can close/reopen Rest within one native update.
+        -- Rest -> Rest still needs its first admitted snapshot; repeated
+        -- callbacks during an active session must not replace that snapshot.
+        if I.RequiemPropertyRest.check(data.arg) then
+            if not restSession then
+                restSession = require('scripts.Requiem.rest_regeneration').begin(data.arg)
+            end
+        else
+            advanceRest()
+            restSession = nil
+        end
+    elseif data.oldMode == mode then
+        advanceRest() -- the last native hour can also close the dialog
+        restSession = nil
+    end
 end
 
 return {
@@ -127,6 +157,8 @@ return {
     },
     engineHandlers = {
         onUpdate = updateState,
+        onFrame = advanceRest,
         onLoad = reset,
     },
+    eventHandlers = {UiModeChanged=uiModeChanged},
 }

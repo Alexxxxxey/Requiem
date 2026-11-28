@@ -122,7 +122,6 @@ local ATTRIBUTE_IDS = {
     'speed',
     'endurance',
     'personality',
-    'luck',
 }
 
 local RACIAL_RESOURCE_MODIFIERS = balance.resources.racialModifiers
@@ -301,7 +300,7 @@ local function getDefaultClassProfile()
         majorSkills = {},
         minorSkills = {},
         favoredAttributes = {},
-        specialization = classRecord and classRecord.specialization or nil,
+        specialization = classRecord and classRecord.specialization or 'combat',
         className = classRecord and classRecord.name or nil,
         source = 'engine-first-configured',
     }
@@ -316,14 +315,28 @@ local function getDefaultClassProfile()
                 classRecord.minorSkills[i]
         end
         for i = 1, math.min(CLASS_FAVORED_COUNT, #classRecord.attributes) do
-            profile.favoredAttributes[#profile.favoredAttributes + 1] =
-                classRecord.attributes[i]
+            local id=classRecord.attributes[i]
+            for _,activeId in ipairs(ATTRIBUTE_IDS)do
+                if id==activeId then profile.favoredAttributes[#profile.favoredAttributes + 1]=id;break end
+            end
         end
     end
 
     profile.majorSkills, profile.minorSkills = normalizeProfileSkillLists(
         profile.majorSkills, profile.minorSkills
     )
+    -- Bypass starts confirm this profile without a picker. Keep native favored
+    -- attributes where active; fill a retired Luck/missing choice in the same
+    -- canonical attribute order instead of leaving an incomplete profile.
+    local favored = {}
+    for _, id in ipairs(profile.favoredAttributes) do favored[id] = true end
+    for _, id in ipairs(ATTRIBUTE_IDS) do
+        if #profile.favoredAttributes >= CLASS_FAVORED_COUNT then break end
+        if not favored[id] then
+            profile.favoredAttributes[#profile.favoredAttributes + 1] = id
+            favored[id] = true
+        end
+    end
     return profile
 end
 
@@ -749,10 +762,43 @@ local function isCharGenFinished()
     return ok and finished == true
 end
 
+local function isGameplayReady()
+    -- The saved starting-stat commit is the gameplay boundary inside the
+    -- tutorial. Reading readiness must never initialize state or write stats:
+    -- input consumers also call this while simulation is paused.
+    return state:get('startingStatsApplied') == true or isCharGenFinished()
+end
+
+-- Paid native lessons have an explicit Trainer source. Keep their allowance in
+-- the existing character save, not playerSection (shared across characters).
+-- Reading a status is inert; XP readiness is not an actual level transition.
+local function getTrainingStatus()
+    if not isGameplayReady() then return nil end
+    local level = getCharacterLevel()
+    local limit = math.max(0, math.floor(tonumber(balance.leveling.maxTrainingLessonsPerLevel) or 0))
+    local ledger = state:getCopy('trainingLessons')
+    local used = 0
+    if type(ledger) == 'table' and (tonumber(ledger.level) or 0) >= level then
+        used = math.max(0, math.floor(tonumber(ledger.used) or 0))
+    end
+    return { level = level, used = used, limit = limit, remaining = math.max(0, limit - used) }
+end
+
+local function consumeTrainingLesson()
+    local status = getTrainingStatus()
+    if not status or status.remaining <= 0 then return false end
+    local ledger = state:getCopy('trainingLessons')
+    state:set('trainingLessons', {
+        level = math.max(status.level, type(ledger) == 'table' and tonumber(ledger.level) or status.level),
+        used = status.used + 1,
+    })
+    return true
+end
+
 local function onSkillUsed(skillId, params)
-    -- Character creation directly rewrites race/class skill bases and the player
-    -- can also run around between chargen stages. None of that is gameplay XP.
-    if not isCharGenFinished() then
+    -- Race/class editing and movement before the paper-stage commit must not
+    -- count as gameplay XP. The following tutorial room uses ordinary XP.
+    if not isGameplayReady() then
         return false
     end
 
@@ -968,6 +1014,18 @@ local function onSkillUsed(skillId, params)
 end
 
 local function onSkillLevelUp(skillId, source, options)
+    -- Native Training emits this source only after its purchase checks pass.
+    -- It charges the lesson even when Requiem later suppresses a legacy/capped
+    -- skill gain, so count the transaction rather than successful stat writes.
+    -- The UI gate closes exhausted Training on Lua's next admission check.
+    -- It cannot cancel payment already queued in the same native input batch;
+    -- this is a progression backstop, not a purchase-cancellation/refund hook.
+    if source == I.SkillProgression.SKILL_INCREASE_SOURCES.Trainer
+        and isGameplayReady() and not consumeTrainingLesson()
+    then
+        suppressVanillaLevelUpContributions(options)
+        return false
+    end
     if skillModel.isDisabledNative(skillId) then
         suppressVanillaLevelUpContributions(options)
         local canonical = nil
@@ -983,7 +1041,7 @@ local function onSkillLevelUp(skillId, source, options)
         else
             canonical = skillModel.canonical(skillId)
         end
-        if canonical and skillModel.isActive(canonical) and isCharGenFinished() then
+        if canonical and skillModel.isActive(canonical) and isGameplayReady() then
             if source == I.SkillProgression.SKILL_INCREASE_SOURCES.Book then
                 applyFixedSkillXp(canonical, BOOK_SKILL_XP, 'legacy-book-' .. tostring(skillId))
             elseif source == I.SkillProgression.SKILL_INCREASE_SOURCES.Trainer then
@@ -995,7 +1053,7 @@ local function onSkillLevelUp(skillId, source, options)
         end
         return false
     end
-    if not isCharGenFinished() then
+    if not isGameplayReady() then
         if options then
             suppressVanillaLevelUpContributions(options)
         end
@@ -1502,19 +1560,18 @@ local function ensureSkillModelMigration()
     end
 end
 
-local function initializeState()
+local function initializeState(allowStagedProfile)
+    -- An explicitly confirmed Requiem draft may be read by the tutorial perk
+    -- menu. Native skill/stat rewrites and XP stay gated until papers commit
+    -- that same profile; native tutorial completion adds no second reset.
+    if not isGameplayReady() then
+        return allowStagedProfile == true
+            and state:get('schemaVersion') == STATE_SCHEMA_VERSION
+            and state:get('classProfileConfirmed') == true
+            and state:get('startingStatsApplied') ~= true
+    end
     if initializedThisContext then
         return true
-    end
-
-    -- New-game chargen temporarily exposes the engine's default class before
-    -- Socucius commits the player's real generated ClassRecord. Never seed
-    -- Requiem progression from that transient class. Existing saves are
-    -- already past chargen, so their migration path is unchanged.
-    if state:get('schemaVersion') ~= STATE_SCHEMA_VERSION
-        and not isCharGenFinished()
-    then
-        return false
     end
 
     initializedThisContext = true
@@ -1644,81 +1701,120 @@ local function getRaceRecord()
     return NPC.races.records[npcRecord.race], npcRecord
 end
 
+-- One read-only calculation serves both the draft preview and the eventual
+-- starting-stat commit. It ignores the engine's transient native class bonuses.
+local function calculateStartingClassStats(majorSkills, minorSkills, favoredAttributes, specialization, raceId, isMale)
+    local raceRecord, npcRecord
+    if raceId ~= nil then
+        raceRecord = NPC.races.records[raceId]
+        npcRecord = {race=raceId,isMale=isMale~=false}
+    else
+        raceRecord, npcRecord = getRaceRecord()
+    end
+    if not raceRecord or not npcRecord then
+        return nil, 'player race is unavailable'
+    end
+
+    local major = arrayToSet(majorSkills)
+    local minor = arrayToSet(minorSkills)
+    local favored = arrayToSet(favoredAttributes)
+    local values = { attributes = {}, skills = {}, appliesStartingStats = true }
+    local racialSkills = raceRecord.skills or {}
+
+    for _, attributeId in ipairs(ATTRIBUTE_IDS) do
+        local racial = raceRecord.attributes and raceRecord.attributes[attributeId]
+        if racial then
+            local raceBase = tonumber(racial[npcRecord.isMale == false and 'female' or 'male'])
+            if raceBase then
+                values.attributes[attributeId] = raceBase
+                    + (favored[attributeId] and STARTING_FAVORED_ATTRIBUTE_BONUS or 0)
+            end
+        end
+    end
+
+    local function skillValue(skillId, definition, raceBonus)
+        local value = STARTING_SKILL_BASE + raceBonus
+        if major[skillId] then
+            value = value + STARTING_MAJOR_BONUS
+        elseif minor[skillId] then
+            value = value + STARTING_MINOR_BONUS
+        end
+        if specialization ~= nil and definition.specialization == specialization then
+            value = value + STARTING_SPECIALIZATION_BONUS
+        end
+        return math.max(0, math.min(SKILL_CAP, math.floor(value)))
+    end
+
+    for _, skillId in ipairs(allSkillIds()) do
+        if not skillModel.isVirtual(skillId) and core.stats.Skill.records[skillId] then
+            values.skills[skillId] = skillValue(skillId, skillModel.getDefinition(skillId),
+                tonumber(racialSkills[skillId]) or 0)
+        end
+    end
+    for id, def in pairs(skillModel.virtual) do
+        local raceBonus = 0
+        for _, sourceId in ipairs(def.migrationSources or {}) do
+            raceBonus = math.max(raceBonus, tonumber(racialSkills[sourceId]) or 0)
+        end
+        values.skills[id] = skillValue(id, def, raceBonus)
+    end
+    return values
+end
+
+-- Race selection happens before class choices. Reuse the exact same racial
+-- baseline/virtual-source rules without initializing progression or writing NPC.
+local function previewRaceProfile(raceId, isMale)
+    if type(raceId) ~= 'string' or raceId == '' then
+        return nil, 'race id is required'
+    end
+    return calculateStartingClassStats({}, {}, {}, nil, raceId, isMale)
+end
+
+local function previewClassProfile(majorSkills, minorSkills, specialization, favoredAttributes, applyStartingStats)
+    if applyStartingStats ~= false then
+        return calculateStartingClassStats(majorSkills, minorSkills, favoredAttributes, specialization)
+    end
+    -- A debug/profile-only edit changes learning categories, not current stats.
+    -- Do not initialize progression just to read these values.
+    local values = { attributes = {}, skills = {}, appliesStartingStats = false }
+    for _, attributeId in ipairs(ATTRIBUTE_IDS) do
+        local getter = Actor.stats.attributes[attributeId]
+        if getter then values.attributes[attributeId] = tonumber(getter(self).base) end
+    end
+    for _, skillId in ipairs(allSkillIds()) do
+        values.skills[skillId] = getBaseSkill(skillId)
+    end
+    return values
+end
+
 local function applyStartingClassStats(
     majorSkills,
     minorSkills,
     favoredAttributes,
     specialization
 )
-    local raceRecord, npcRecord = getRaceRecord()
-    if not raceRecord or not npcRecord then
-        return false, 'player race is unavailable'
-    end
+    local values, err = calculateStartingClassStats(majorSkills, minorSkills, favoredAttributes, specialization)
+    if not values then return false, err end
+    local _, npcRecord = getRaceRecord()
 
-    local major = arrayToSet(majorSkills)
-    local minor = arrayToSet(minorSkills)
-    local favored = arrayToSet(favoredAttributes)
-
-    for _, attributeId in ipairs(ATTRIBUTE_IDS) do
+    for attributeId, value in pairs(values.attributes) do
         local getter = Actor.stats.attributes[attributeId]
-        local racial = raceRecord.attributes
-            and raceRecord.attributes[attributeId]
-        if getter and racial then
-            local raceBase
-            if npcRecord.isMale == false then
-                raceBase = tonumber(racial.female)
-            else
-                raceBase = tonumber(racial.male)
-            end
-            if raceBase then
-                getter(self).base = raceBase
-                    + (favored[attributeId]
-                        and STARTING_FAVORED_ATTRIBUTE_BONUS
-                        or 0)
-            end
-        end
+        if getter then getter(self).base = value end
     end
 
     local highest = {}
     for _, skillId in ipairs(allSkillIds()) do
-        local stat = getSkillStat(skillId)
-        local skillRecord = core.stats.Skill.records[skillId]
-        if stat and skillRecord then
-            local value = STARTING_SKILL_BASE
-                + (tonumber(raceRecord.skills[skillId]) or 0)
-
-            if major[skillId] then
-                value = value + STARTING_MAJOR_BONUS
-            elseif minor[skillId] then
-                value = value + STARTING_MINOR_BONUS
+        if not skillModel.isVirtual(skillId) then
+            local stat, value = getSkillStat(skillId), values.skills[skillId]
+            if stat and value ~= nil then
+                stat.base = value
+                stat.progress = 0.0
+                highest[skillId] = value
             end
-
-            if skillRecord.specialization == specialization then
-                value = value + STARTING_SPECIALIZATION_BONUS
-            end
-
-            value = math.max(0, math.min(SKILL_CAP, math.floor(value)))
-            stat.base = value
-            stat.progress = 0.0
-            highest[skillId] = value
         end
     end
-
-    for id, def in pairs(skillModel.virtual) do
-        local raceBonus = 0
-        for _, sourceId in ipairs(def.migrationSources or {}) do
-            raceBonus = math.max(raceBonus, tonumber(raceRecord.skills[sourceId]) or 0)
-        end
-        local value = STARTING_SKILL_BASE + raceBonus
-        if major[id] then
-            value = value + STARTING_MAJOR_BONUS
-        elseif minor[id] then
-            value = value + STARTING_MINOR_BONUS
-        end
-        if def.specialization == specialization then
-            value = value + STARTING_SPECIALIZATION_BONUS
-        end
-        value = math.max(0, math.min(SKILL_CAP, math.floor(value)))
+    for id in pairs(skillModel.virtual) do
+        local value = values.skills[id]
         setVirtualSkillData(id, value, 0.0)
         highest[id] = value
     end
@@ -1732,7 +1828,6 @@ local function applyStartingClassStats(
     state:set('healthInvestments', 0)
     state:set('magickaInvestments', 0)
     state:set('fatigueInvestments', 0)
-    state:set('startingStatsApplied', true)
 
     local startingResources = startingResourceBasesFromAttributes(currentBaseAttributes())
     state:set(STARTING_RESOURCE_STATE_KEYS.health, startingResources.health)
@@ -1760,10 +1855,13 @@ local function applyStartingClassStats(
         )) end
     end
 
+    -- Publish gameplay readiness only after all native stats and resources
+    -- succeeded. A failed paper-stage application remains gated and retryable.
+    state:set('startingStatsApplied', true)
     return true
 end
 
-local function setClassProfile(majorSkills, minorSkills, specialization, favoredAttributes, applyStartingStats, className)
+local function validateClassProfile(majorSkills, minorSkills, specialization, favoredAttributes, className)
     local okMajor, errMajor = validateSkillList(majorSkills, CLASS_MAJOR_COUNT)
     if not okMajor then
         return false, errMajor
@@ -1806,6 +1904,13 @@ local function setClassProfile(majorSkills, minorSkills, specialization, favored
         end
     end
 
+    return true
+end
+
+local function setClassProfile(majorSkills, minorSkills, specialization, favoredAttributes, applyStartingStats, className)
+    local valid, validationError = validateClassProfile(majorSkills, minorSkills, specialization, favoredAttributes, className)
+    if not valid then return false, validationError end
+
     if applyStartingStats == true then
         local okStart, errStart = applyStartingClassStats(
             majorSkills,
@@ -1838,6 +1943,84 @@ local function setClassProfile(majorSkills, minorSkills, specialization, favored
     end
 
     return true
+end
+
+local function stageClassProfile(majorSkills, minorSkills, specialization, favoredAttributes, className)
+    if isCharGenFinished() or state:get('startingStatsApplied') == true then
+        return false, 'class staging is only available during native chargen'
+    end
+    local valid, validationError = validateClassProfile(majorSkills, minorSkills, specialization, favoredAttributes, className)
+    if not valid then return false, validationError end
+    local values, calculationError = calculateStartingClassStats(majorSkills, minorSkills, favoredAttributes, specialization)
+    if not values then return false, calculationError end
+
+    -- Seed the ordinary save-specific owner from the real draft, never from
+    -- the native placeholder class. The independent perk owner retains its
+    -- single funding/currency ledger when this draft is confirmed again.
+    if state:get('schemaVersion') ~= STATE_SCHEMA_VERSION then
+        state:reset({schemaVersion=STATE_SCHEMA_VERSION, characterLevel=1, levelXp=0,
+            pendingAttributePoints=0, pendingResourceChoices=0,
+            healthInvestments=0, magickaInvestments=0, fatigueInvestments=0,
+            highestEverSkills={}, startingStatsApplied=false})
+    end
+    local resources = startingResourceBasesFromAttributes(values.attributes)
+    for resourceId, key in pairs(STARTING_RESOURCE_STATE_KEYS) do
+        state:set(key, resources[resourceId])
+    end
+    state:set('highestEverSkills', values.skills)
+    return setClassProfile(majorSkills, minorSkills, specialization, favoredAttributes, false, className)
+end
+
+local function finalizeStartingProfileAtPapers()
+    -- This uses the existing save-specific progression owner, not an editor
+    -- completion flag. Papers may later be removed without closing gameplay.
+    if state:get('startingStatsApplied') == true then return true end
+    if isCharGenFinished() then
+        return false, 'paper-stage starting stats require unfinished native chargen'
+    end
+    if state:get('schemaVersion') ~= STATE_SCHEMA_VERSION
+        or state:get('classProfileConfirmed') ~= true then
+        return false, 'confirm the Requiem character profile first'
+    end
+
+    -- OnActivate enables Inventory before the papers have been taken. Require
+    -- the actual BOOK in the player inventory as well as its native permission.
+    local native = I.UI
+    if not native or not native.getWindowsForMode or not native.WINDOW then return false end
+    local windows = native.getWindowsForMode('Interface') or {}
+    if not windows[native.WINDOW.Inventory] then return false end
+    local okPaper, count = pcall(function()
+        return Actor.inventory(self):countOf('chargen statssheet')
+    end)
+    if not okPaper or (tonumber(count) or 0) <= 0 then return false end
+
+    local profile = {
+        majorSkills = state:getCopy('majorSkills'),
+        minorSkills = state:getCopy('minorSkills'),
+        specialization = state:get('specialization'),
+        favoredAttributes = state:getCopy('favoredAttributes'),
+        className = state:get('className'),
+    }
+    if type(profile.className) ~= 'string' or profile.className == '' then
+        return false, 'confirmed class name is missing'
+    end
+    local valid, validationError = validateClassProfile(profile.majorSkills,
+        profile.minorSkills, profile.specialization, profile.favoredAttributes, profile.className)
+    if not valid then return false, validationError end
+    -- Native stat setters can fail. The commit marker is written at the end
+    -- of the shared application, so a partial attempt cannot enable XP/input.
+    local ok, applied, err = pcall(applyStartingClassStats, profile.majorSkills,
+        profile.minorSkills, profile.favoredAttributes, profile.specialization)
+    if not ok then return false, applied end
+    return applied, err
+end
+
+local function stagedClassSkill(skillId)
+    if isGameplayReady() or not initializeState(true) then return nil end
+    local profile = getClassProfile()
+    local values = calculateStartingClassStats(profile.majorSkills, profile.minorSkills,
+        profile.favoredAttributes, profile.specialization)
+    return values and values.skills[skillModel.canonical(skillId)] or nil
 end
 
 local function setTemporaryChargenClassProfile(majorSkills, minorSkills, specialization, favoredAttributes)
@@ -1995,7 +2178,46 @@ local function spendResourceChoices(resourceId, amount)
     return spendable
 end
 
-local function commitReadyCharacterLevel()
+local commitReadyCharacterLevel
+
+local function applyLevelRewards(attributes, resources, expectedLevel)
+    if not initializeState() or state:get('classProfileConfirmed') ~= true then return false end
+    if expectedLevel ~= getCharacterLevel() then return false end
+    if type(attributes) ~= 'table' or type(resources) ~= 'table' then return false end
+    local pendingAttributes = math.max(0, tonumber(state:get('pendingAttributePoints')) or 0)
+    local pendingResources = math.max(0, tonumber(state:get('pendingResourceChoices')) or 0)
+    -- Exactly one level per dialog; never accept an accumulated multi-level draft.
+    if pendingAttributes ~= ATTRIBUTE_POINTS_PER_LEVEL or pendingResources ~= RESOURCE_CHOICES_PER_LEVEL then return false end
+    local limit = balance.leveling.maxAttributeIncreasePerLevel
+    local allowed = {}; for _, id in ipairs(ATTRIBUTE_IDS) do allowed[id] = true end
+    local function validate(values, keys, maximum)
+        local total = 0
+        for id, amount in pairs(values) do
+            if not keys[id] or type(amount) ~= 'number' or amount ~= amount
+                or amount < 0 or amount > maximum or amount ~= math.floor(amount) then return nil end
+            total = total + amount
+        end
+        return total
+    end
+    if validate(attributes, allowed, limit) ~= pendingAttributes
+        or validate(resources, {health=true,magicka=true,fatigue=true}, pendingResources) ~= pendingResources then
+        return false
+    end
+    -- Validate the entire draft before any spend; stale/incomplete drafts do
+    -- not partly consume a reward. All permanent writes remain in this owner.
+    for id, amount in pairs(attributes) do
+        if amount > 0 and (not Actor.stats.attributes[id] or not Actor.stats.attributes[id](self)) then return false end
+    end
+    for id, amount in pairs(attributes) do spendAttributePoints(id, amount) end
+    for id, amount in pairs(resources) do spendResourceChoices(id, amount) end
+    -- A pending reward already came through sleep (or explicit debug commit).
+    -- Continue that sequence one level at a time; XP readiness alone never
+    -- enters here. Current save/load preserves its pending transaction.
+    commitReadyCharacterLevel()
+    return true
+end
+
+commitReadyCharacterLevel = function()
     initializeState()
 
     local level = getCharacterLevel()
@@ -2015,7 +2237,7 @@ local function commitReadyCharacterLevel()
     end
 
     -- Never stack a second unspent reward transaction on top of the current
-    -- one. This also guarantees one Character Level per sleep trigger.
+    -- one. Confirming it may commit the next ready level in the same sequence.
     local pendingAttributes = math.max(
         0,
         math.floor(
@@ -2037,6 +2259,15 @@ local function commitReadyCharacterLevel()
             )) end
         end
         return false
+    end
+
+    local perkPoints = math.max(0, math.floor(balance.leveling.perkPointsPerLevel))
+    if perkPoints > 0 then
+        local owner = I.RequiemPerks
+        if not owner or type(owner.grantPerkPoints) ~= 'function' then return false end
+        -- One synchronous commit, using the existing currency owner. Reloading,
+        -- opening the window and allocating the reward never grant points again.
+        owner.grantPerkPoints(perkPoints, 'character level ' .. tostring(level + 1))
     end
 
     local oldLevel = level
@@ -2099,7 +2330,7 @@ local function commitReadyCharacterLevel()
 end
 
 local function getStateSnapshot()
-    if not initializeState() then
+    if not initializeState(true) then
         return nil
     end
 
@@ -2146,8 +2377,10 @@ local function getSkillProgress(skillId)
     skillId = skillModel.canonical(skillId)
     if not skillId or not skillModel.isActive(skillId) then return nil end
 
-    local base, normalized
-    if skillModel.isVirtual(skillId) then
+    local base, normalized = stagedClassSkill(skillId), 0
+    if base ~= nil then
+        -- A staged class has no earned progression until its native commit.
+    elseif skillModel.isVirtual(skillId) then
         local data = getVirtualSkillData(skillId)
         if not data then return nil end
         base = tonumber(data.base) or 0
@@ -2357,9 +2590,33 @@ local function debugSetSkillBase(skillId, targetBase)
     return true, target
 end
 
-local interface = {
-    version = 8,
+local function debugAddLevelXp(amount)
+    -- Explicit console helper, independent of the historical-skill DEBUG flag.
+    -- No argument fills the current level bar; it never commits a level itself.
+    if not initializeState() then return false, 'chargen is not finished' end
+    if state:get('classProfileConfirmed') ~= true then
+        return false, 'confirm the Requiem character profile first'
+    end
 
+    local current = tonumber(state:get('levelXp')) or 0
+    local required = levelXpRequirement(getCharacterLevel())
+    if amount == nil then amount = math.max(0, required - current) end
+    amount = tonumber(amount)
+    if not amount or amount ~= amount or amount < 0 or amount == math.huge
+        or current + amount == math.huge then
+        return false, 'XP must be a finite non-negative number'
+    end
+
+    awardLevelXp(amount, 'debug-console')
+    syncDisplayedLevelProgress(true)
+    return true, amount, tonumber(state:get('levelXp')) or 0, required
+end
+
+local interface = {
+    version = 13,
+
+    isGameplayReady = isGameplayReady,
+    getTrainingStatus = getTrainingStatus,
     getState = getStateSnapshot,
     getResourceBreakdown = function()
         if not initializeState() then return nil end
@@ -2380,7 +2637,9 @@ local interface = {
     end,
 
     getSkillBase = function(skillId)
-        if not initializeState() then return nil end
+        if not initializeState(true) then return nil end
+        local staged = stagedClassSkill(skillId)
+        if staged ~= nil then return staged end
         return getBaseSkill(skillId)
     end,
     getAvailableSkills = function()
@@ -2418,6 +2677,8 @@ local interface = {
     end,
 
     debugSetSkillBase = debugSetSkillBase,
+    debugAddLevelXp = debugAddLevelXp,
+    applyLevelRewards = applyLevelRewards,
 
     spendAttributePoints = function(attributeId, amount)
         if not initializeState() then return 0 end
@@ -2428,6 +2689,15 @@ local interface = {
         if not initializeState() then return 0 end
         return spendResourceChoices(resourceId, amount)
     end,
+
+    -- Read-only and available during unfinished native chargen; drafts may be partial.
+    previewClassProfile = previewClassProfile,
+    previewRaceProfile = previewRaceProfile,
+
+    -- Confirm the native-stage draft for tutorial menus without changing the
+    -- actor, then commit it exactly once when the player actually takes papers.
+    stageClassProfile = stageClassProfile,
+    finalizeStartingProfileAtPapers = finalizeStartingProfileAtPapers,
 
     setClassProfile = function(majorSkills, minorSkills, specialization, favoredAttributes, applyStartingStats, className)
         if not initializeState() then return false, 'chargen is not finished' end

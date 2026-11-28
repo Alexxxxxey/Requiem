@@ -1,0 +1,31 @@
+-- Generated from Morrowind.esm by tools/build_settlement_schedules.py.
+return {grids={{-9,5}},places={
+    ["andasreth, lower level"]={cell="andasreth, lower level"},
+    ["andasreth, propylon chamber"]={cell="andasreth, propylon chamber"},
+    ["andasreth, upper level"]={cell="andasreth, upper level"},
+},edges={
+    {"street","andasreth, upper level",98066,111560},
+    {"street","andasreth, lower level",98068,111489},
+    {"street","andasreth, propylon chamber",111164,127802},
+    {"andasreth, lower level","andasreth, upper level",111257,111555},
+},residents={
+    [0x017f2e]={id="aloie indaram", day="street", point={-68281,46281,2440}, role="protected"},
+    [0x017f2f]={id="giryn nirith", day="street", point={-68905,45262,2425}, role="protected"},
+    [0x017f30]={id="sulis rendas", day="street", point={-70314,46448,2415}, role="protected"},
+    [0x01b377]={id="andril othran", day="andasreth, lower level", point={397,3631,-2291}, role="protected"},
+    [0x01b378]={id="ildos rothren", day="andasreth, lower level", point={1553,2618,-2270}, role="protected"},
+    [0x01b379]={id="nalsie radas", day="andasreth, lower level", point={1786,2641,-2291}, role="protected"},
+    [0x01b37a]={id="dareru omalas", day="andasreth, lower level", point={-908,4429,-2276}, role="protected"},
+    [0x01b37b]={id="dinor thilandas", day="andasreth, lower level", point={902,5059,-2297}, role="protected"},
+    [0x01b4b5]={id="brelar andas", day="andasreth, upper level", point={-716,3873,-1391}, role="protected"},
+    [0x01b4b6]={id="athesie andas", day="andasreth, upper level", point={-654,4064,-1389}, role="protected"},
+    [0x01b4b7]={id="folvalie omalor", day="andasreth, upper level", point={1632,3200,-1408}, role="protected"},
+    [0x01b4b8]={id="gilas llervu", day="andasreth, upper level", point={1929,1722,-1392}, role="protected"},
+    [0x01b4b9]={id="raynilie andromo", day="andasreth, upper level", point={-1763,3078,-1396}, role="protected"},
+    [0x01b4ba]={id="lleran andoril", day="andasreth, upper level", point={653,3944,-1393}, role="protected"},
+    [0x01b4bb]={id="beleru hledri", day="andasreth, upper level", point={380,1706,-1386}, role="protected"},
+    [0x05f201]={id="redoran guard_andasreth", day="andasreth, lower level", point={1740,3824,-2270}, role="protected"},
+    [0x05f202]={id="redoran guard_andasreth", day="andasreth, lower level", point={1573,3472,-2270}, role="protected"},
+    [0x05f203]={id="redoran guard_andasreth", day="andasreth, lower level", point={1558,3725,-2270}, role="protected"},
+    [0x05f204]={id="redoran guard_andasreth", day="andasreth, lower level", point={1731,3486,-2270}, role="protected"},
+}}

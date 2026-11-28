@@ -1,0 +1,2878 @@
+{
+  "auditDate": "2026-10-25",
+  "status": "AUDITED; proposals NOT IMPLEMENTED; native gameplay UNTESTED",
+  "scope": "324 implemented/reviewed official apparel and jewelry IDs; excludes five unused source records, three museum ring proxies, OAAB/TD and ARMO",
+  "count": 324,
+  "categoryCounts": {
+    "amulet": 81,
+    "belt": 51,
+    "left_glove": 8,
+    "pants": 3,
+    "right_glove": 9,
+    "ring": 131,
+    "robe": 29,
+    "shirt": 5,
+    "shoes": 6,
+    "skirt": 1
+  },
+  "modeCounts": {
+    "worn": 299,
+    "selectedCharged": 14,
+    "unenchanted": 10,
+    "scriptedOnlyWithoutEnchantment": 1
+  },
+  "profileFamilyCounts": {
+    "amuletPassives": 71,
+    "beltPassives": 41,
+    "channelItems": 14,
+    "glovePassives": 14,
+    "ringPassives": 113,
+    "robePassives": 29,
+    "sanguineArtifacts": 27,
+    "shoePassives": 3,
+    "unenchantedApparel": 11
+  },
+  "outsideProfileFamilies": [
+    "moon_and_star"
+  ],
+  "priceStatistics": {
+    "minimum": 2,
+    "maximum": 32000,
+    "median": 75.0,
+    "atMost10": 58,
+    "from11Through100": 125,
+    "atMost100": 183
+  },
+  "nativePriceComparison": {
+    "sourceToCurrentChanges": 0,
+    "sourceToEachAddonChanges": {
+      "Requiem.omwaddon": 0,
+      "Requiem_RU.omwaddon": 0,
+      "Requiem_EN.omwaddon": 0
+    },
+    "independentlyCheckedCurrentValues": 972
+  },
+  "valueAuthority": "Native CLOT CTDT.value (uint16), not merchant quotes; current CLOT has no logical equipment price override or automatic enchantment surcharge.",
+  "sourcesSha256": {
+    "Morrowind.esm": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+    "Tribunal.esm": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630",
+    "Bloodmoon.esm": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997"
+  },
+  "repoInputsSha256": {
+    "Requiem.omwaddon": "f3e4aa9bfb6e6b6770bccfc08192e190b32ee4fbffb215883078fb2b937a54e4",
+    "Requiem_RU.omwaddon": "d6ebaa79933c9004b8572605f5576e8a33711dad43c083ff9003788edc443d32",
+    "Requiem_EN.omwaddon": "0efa619d90753e51dbef485a90b5e7be3a27087b4a466a8b5535e1a486601e98",
+    "scripts/Requiem/balance_config.lua": "bae6d8966d758536139390201f5d6429864967eb8618e2855b08e592289b08fe",
+    "docs/data/morrowind_enchanted_items/amulet_review_20261020.csv": "cf23a5e0bea7396575ab126fe3f5d81ca839c1276e39f1bd8ad0c9a8117c3dbb",
+    "docs/data/morrowind_enchanted_items/clothing_review_20261019.csv": "ce4636a728c37eccb0edc3f622776dd7c3b1afc6fa456e28c8a9fb34bf5a12ac",
+    "docs/data/morrowind_enchanted_items/ring_review_20261022.csv": "d0f04ff9015dcf2433017fb7c85dd1c227769f398ff0ccce3b7bcb7483ba215f",
+    "docs/data/morrowind_enchanted_items/robe_review_20261020.csv": "9aa3f0a0911e782f1a1583d4c8beafdc216e009d17c90e7b0e85c1b2c7631767",
+    "tools/morrowind_enchanted_item_reviews.json": "1f384c558a273374106559be673706b223f378824f8d1bb6c2447c187632c6c5"
+  },
+  "csv": "apparel_economy_audit_20261025.csv",
+  "csvSha256": "05e8d45f0c72d5d83675dd6b4be7dfba96789b4f44d01b1f26a595014287a3ad",
+  "notes": [
+    "This is a dated factual snapshot, not runtime pricing data or approved balance.",
+    "All values are base gold values; merchant factors and remaining charge are not applied.",
+    "Unknown curated rarity stays unknown. Names, native flags, price and observed individual holders do not establish rarity.",
+    "Observed source references are evidence, not a full merged encounter-frequency or world-reference census.",
+    "Native source enchantment capacity/flags/script are historical source metadata, not currently granted magic.",
+    "current_effects_json uses canonical config magnitude units; healthRegeneration100 means 0.2 percent maximum Health/s, not100 HP/s.",
+    "Moon-and-Star is Speech30 plus retained native Personality5; original native Speechcraft5 is replaced, not an extra effect.",
+    "Barilzar has no ENAM yet retains its scripted teleport. Warlock blocking Mirror and Vampiric draining cloak are in special_mechanics_json.",
+    "Same-slot equal effects can differ in material/base quality, creation capacity, teaching, scripts or access; no rarity/price conclusion is automated."
+  ],
+  "staticValidation": {
+    "status": "PASS",
+    "uniqueImplementedIds": 324,
+    "exactFourCsvSetMatch": true,
+    "implementedByCsv": {
+      "clothing_review_20261019.csv": 83,
+      "robe_review_20261020.csv": 29,
+      "amulet_review_20261020.csv": 81,
+      "ring_review_20261022.csv": 131
+    },
+    "canonicalProfilesMatched": 323,
+    "currentNativeLinksMatchedCanonicalConfig": 324,
+    "originalENCHPayloadsMatchedNativeSource": 324,
+    "specialOnlyMoonAndStarMatched": true,
+    "selectedChargedSourcesMatched": 14,
+    "specialOwnersMatched": [
+      "mazed_band_end",
+      "moon_and_star",
+      "ring_vampiric_unique",
+      "ring_warlock_unique"
+    ],
+    "missingSourceRecords": 0,
+    "missingConfigOrSpecialOwner": 0,
+    "wornConstantSources": 299,
+    "chargedSources": 14,
+    "unenchantedSources": 11,
+    "barilzarScriptedOnly": true,
+    "moonAndStarCurrentEffects": "Personality5 + owned Speech30; original native Speechcraft skill5 is not active"
+  },
+  "comparisonMethod": "Same slot, operational effect IDs/magnitudes/negative effects/conditions, all nonidentity profile settings, learning/teaching, selected charge/cost/skill/spell/ceiling, special owner settings, and attached native script ID/SCTX. Physical-inclusive additionally requires equal native weight and enchant capacity. Display/source IDs, UI text keys and denial-reason labels are not mechanics. No rarity or price correctness judgment is inferred.",
+  "sameMechanicsComparisons": {
+    "operationalSignature": {
+      "signatureCountIncludingSingletons": 284,
+      "duplicateSignatureGroups": 33,
+      "duplicateSignatureItems": 73,
+      "differentPriceGroups": 21,
+      "equalPriceGroups": 12,
+      "groups": [
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "shirt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "unenchanted",
+            "profileMechanics": [
+              {}
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "caius_shirt",
+              "nameRu": "Черная рубашка Кая",
+              "price": 4,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            },
+            {
+              "id": "restoration_shirt",
+              "nameRu": "Рубашка восстановления",
+              "price": 4,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            },
+            {
+              "id": "expensive_shirt_hair",
+              "nameRu": "Власяница Святого Аралора",
+              "price": 100,
+              "weight": 2.0,
+              "enchantCapacity": 75
+            },
+            {
+              "id": "zenithar_frock",
+              "nameRu": "Ряса Зенитара",
+              "price": 150,
+              "weight": 2.0,
+              "enchantCapacity": 75
+            },
+            {
+              "id": "maras_blouse",
+              "nameRu": "Блуза Мары",
+              "price": 400,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            }
+          ],
+          "count": 5,
+          "priceMin": 4,
+          "priceMax": 400,
+          "priceRatio": 100.0,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "speechChecks",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of verbosity",
+              "nameRu": "Амулет многословия",
+              "price": 120,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            },
+            {
+              "id": "sanguineamuletglibspeech",
+              "nameRu": "Амулет Легкой речи Сангвина",
+              "price": 1500,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            },
+            {
+              "id": "zenithar_whispers",
+              "nameRu": "Шепот Зенитара",
+              "price": 2400,
+              "weight": 1.0,
+              "enchantCapacity": 1200
+            }
+          ],
+          "count": 3,
+          "priceMin": 120,
+          "priceMax": 2400,
+          "priceRatio": 20.0,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "magickaRegeneration",
+                    "magnitude": 25
+                  },
+                  {
+                    "key": "maxMagicka",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "mage_ring",
+              "nameRu": "Кольцо Мага",
+              "price": 10,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "spiritstrike ring",
+              "nameRu": "Кольцо духовного удара",
+              "price": 162,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 600
+            }
+          ],
+          "count": 2,
+          "priceMin": 10,
+          "priceMax": 162,
+          "priceRatio": 16.2,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "pants",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "unenchanted",
+            "profileMechanics": [
+              {}
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "caius_pants",
+              "nameRu": "Черные штаны Кая",
+              "price": 4,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            },
+            {
+              "id": "peakstar_pants_unique",
+              "nameRu": "Запятнанные штаны",
+              "price": 40,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            },
+            {
+              "id": "tailored_trousers",
+              "nameRu": "Заказные брюки",
+              "price": 40,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            }
+          ],
+          "count": 3,
+          "priceMin": 4,
+          "priceMax": 40,
+          "priceRatio": 10.0,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "allMeleeDamage",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "belt of orc's strength",
+              "nameRu": "Пояс силы Орков",
+              "price": 6,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "bugharz's belt",
+              "nameRu": "Пояс Буггарца",
+              "price": 54,
+              "weight": 1.0,
+              "enchantCapacity": 200
+            }
+          ],
+          "count": 2,
+          "priceMin": 6,
+          "priceMax": 54,
+          "priceRatio": 9.0,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": true,
+              "teachesArchetypes": [
+                "shield"
+              ],
+              "trigger": [
+                "constant"
+              ]
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "shield",
+                    "magnitude": 5
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "brawlers_belt",
+              "nameRu": "Пояс забияки",
+              "price": 2,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "first barrier belt",
+              "nameRu": "Пояс первой преграды",
+              "price": 15,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "herder's belt",
+              "nameRu": "Пастуший пояс",
+              "price": 15,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 3,
+          "priceMin": 2,
+          "priceMax": 15,
+          "priceRatio": 7.5,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "undeadSummonDuration",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "expensive_ring_01_hrdt",
+              "nameRu": "Кольцо предков Нервиона",
+              "price": 30,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "ancestor's ring",
+              "nameRu": "Кольцо предков",
+              "price": 203,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 30,
+          "priceMax": 203,
+          "priceRatio": 6.766666666666667,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "fatigueRegeneration",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "doze charm",
+              "nameRu": "Талисман сонливости",
+              "price": 8,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "amulet of rest",
+              "nameRu": "Амулет отдыха",
+              "price": 51,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 8,
+          "priceMax": 51,
+          "priceRatio": 6.375,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "visualDetectionReduction",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "chameleon ring",
+              "nameRu": "Кольцо хамелеона",
+              "price": 15,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "caliginy ring",
+              "nameRu": "Кольцо Калгини",
+              "price": 63,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 15,
+          "priceMax": 63,
+          "priceRatio": 4.2,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "resistmagicka",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "belt of iron will",
+              "nameRu": "Пояс железной воли",
+              "price": 6,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "peakstar_belt_unique",
+              "nameRu": "Пояс с вышивкой",
+              "price": 20,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 6,
+          "priceMax": 20,
+          "priceRatio": 3.3333333333333335,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "fireSpellDamage",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "ring of fireball",
+              "nameRu": "Кольцо огненных шаров",
+              "price": 59,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "ring of fireballs",
+              "nameRu": "Кольцо огненных шаров",
+              "price": 171,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 600
+            }
+          ],
+          "count": 2,
+          "priceMin": 59,
+          "priceMax": 171,
+          "priceRatio": 2.8983050847457625,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "resistfrost",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of frost",
+              "nameRu": "Амулет холода",
+              "price": 46,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            },
+            {
+              "id": "amulet_usheeja",
+              "nameRu": "Амулет Ушиижи",
+              "price": 120,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            }
+          ],
+          "count": 2,
+          "priceMin": 46,
+          "priceMax": 120,
+          "priceRatio": 2.608695652173913,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "maxFatigue",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "gripes charm",
+              "nameRu": "Талисман захвата",
+              "price": 2,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "amulet of stamina",
+              "nameRu": "Амулет выносливости",
+              "price": 5,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 2,
+          "priceMax": 5,
+          "priceRatio": 2.5,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "visualDetectionReduction",
+                    "magnitude": 15
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "wild sty ring",
+              "nameRu": "Кольцо дикого свинарника",
+              "price": 32,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "eye-maze ring",
+              "nameRu": "Кольцо лабиринта восприятия",
+              "price": 69,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 32,
+          "priceMax": 69,
+          "priceRatio": 2.15625,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "spellCostReductionIllusion",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "ring of night-eye",
+              "nameRu": "Кольцо ночного глаза",
+              "price": 53,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "witch charm",
+              "nameRu": "Талисман ведьмы",
+              "price": 113,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 53,
+          "priceMax": 113,
+          "priceRatio": 2.1320754716981134,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": true,
+              "teachesArchetypes": [
+                "shield"
+              ],
+              "trigger": [
+                "constant"
+              ]
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "shield",
+                    "magnitude": 15
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "champion belt",
+              "nameRu": "Пояс шевалье",
+              "price": 50,
+              "weight": 1.0,
+              "enchantCapacity": 50
+            },
+            {
+              "id": "third barrier belt",
+              "nameRu": "Пояс третьей преграды",
+              "price": 88,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 50,
+          "priceMax": 88,
+          "priceRatio": 1.76,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "visualDetectionReduction",
+                    "magnitude": 5
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "blind ring",
+              "nameRu": "Кольцо ослепления",
+              "price": 6,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "ring of shadow form",
+              "nameRu": "Кольцо теневого облика",
+              "price": 10,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 6,
+          "priceMax": 10,
+          "priceRatio": 1.6666666666666667,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "healthRegeneration",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "ring of vampire's kiss",
+              "nameRu": "Кольцо поцелуя вампира",
+              "price": 8,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 600
+            },
+            {
+              "id": "mother's ring",
+              "nameRu": "Кольцо матери",
+              "price": 12,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 8,
+          "priceMax": 12,
+          "priceRatio": 1.5,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "resistmagicka",
+                    "magnitude": 15
+                  },
+                  {
+                    "key": "magickaRegeneration",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "crimson despair amulet",
+              "nameRu": "Амулет пурпурного отчаяния",
+              "price": 50,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            },
+            {
+              "id": "blood despair amulet",
+              "nameRu": "Амулет кровавого отчаяния",
+              "price": 60,
+              "weight": 1.0,
+              "enchantCapacity": 1200
+            }
+          ],
+          "count": 2,
+          "priceMin": 50,
+          "priceMax": 60,
+          "priceRatio": 1.2,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "maxHealth",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of health",
+              "nameRu": "Амулет здоровья",
+              "price": 44,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "spirit charm",
+              "nameRu": "Талисман духа",
+              "price": 48,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 44,
+          "priceMax": 48,
+          "priceRatio": 1.0909090909090908,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "undeadSummonDuration",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "graveward amulet",
+              "nameRu": "Амулет могильной ограды",
+              "price": 240,
+              "weight": 1.0,
+              "enchantCapacity": 1200
+            },
+            {
+              "id": "bone charm",
+              "nameRu": "Костяной талисман",
+              "price": 255,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 240,
+          "priceMax": 255,
+          "priceRatio": 1.0625,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "healthRegeneration",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of balyna's soothing bal",
+              "nameRu": "Амулет смягчающего бальзама",
+              "price": 8,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "balm amulet",
+              "nameRu": "Амулет бальзама",
+              "price": 8,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 8,
+          "priceMax": 8,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "light",
+                    "magnitude": 20
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of light",
+              "nameRu": "Амулет света",
+              "price": 14,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "light amulet",
+              "nameRu": "Амулет легкости",
+              "price": 14,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 14,
+          "priceMax": 14,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "lockpickingPrecision",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of locking",
+              "nameRu": "Амулет запирания",
+              "price": 4,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "hlervu_locket_unique",
+              "nameRu": "Медальон Хлерву",
+              "price": 4,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 4,
+          "priceMax": 4,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "spellCostReductionIllusion",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of silence",
+              "nameRu": "Амулет безмолвия",
+              "price": 75,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            },
+            {
+              "id": "silence charm",
+              "nameRu": "Талисман безмолвия",
+              "price": 75,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 75,
+          "priceMax": 75,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "spellCostReductionConjuration",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "ghost charm",
+              "nameRu": "Призрачный талисман",
+              "price": 203,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "summon ancestor amulet",
+              "nameRu": "Амулет предков",
+              "price": 203,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 203,
+          "priceMax": 203,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "speechChecks",
+                    "magnitude": 5
+                  },
+                  {
+                    "key": "spellCostReductionConjuration",
+                    "magnitude": 5
+                  },
+                  {
+                    "key": "spellCostReductionMysticism",
+                    "magnitude": 5
+                  },
+                  {
+                    "key": "spellCostReductionRestoration",
+                    "magnitude": 5
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "linus_iulus_maran amulet",
+              "nameRu": "Амулет Линуса Иулуса Маран",
+              "price": 300,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "maran amulet",
+              "nameRu": "Амулет Маран",
+              "price": 300,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 300,
+          "priceMax": 300,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "resistfire",
+                    "magnitude": 20
+                  },
+                  {
+                    "id": "resistpoison",
+                    "magnitude": 20
+                  },
+                  {
+                    "key": "maxFatigue",
+                    "magnitude": 25
+                  },
+                  {
+                    "key": "maxHealth",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "artifact_belt_of_heartfire",
+              "nameRu": "Пояс сердечного пламени",
+              "price": 20000,
+              "weight": 1.0,
+              "enchantCapacity": 100
+            },
+            {
+              "id": "belt of heartfire",
+              "nameRu": "Пояс Сердечного пламени",
+              "price": 20000,
+              "weight": 4.0,
+              "enchantCapacity": 200
+            },
+            {
+              "id": "extravagant_belt_hf",
+              "nameRu": "Пояс сердечного пламени",
+              "price": 20000,
+              "weight": 4.0,
+              "enchantCapacity": 200
+            }
+          ],
+          "count": 3,
+          "priceMin": 20000,
+          "priceMax": 20000,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": true,
+              "teachesArchetypes": [
+                "shield"
+              ],
+              "trigger": [
+                "constant"
+              ]
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "shield",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "hunter's belt",
+              "nameRu": "Пояс охотника",
+              "price": 38,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "second barrier belt",
+              "nameRu": "Пояс второй преграды",
+              "price": 38,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 38,
+          "priceMax": 38,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "bluntDamage",
+                    "magnitude": 10
+                  },
+                  {
+                    "key": "unarmoredArmor",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "linus_iulus_stendarran_belt",
+              "nameRu": "Пояс Линуса Иулуса Стендарран",
+              "price": 300,
+              "weight": 1.0,
+              "enchantCapacity": 50
+            },
+            {
+              "id": "stendarran belt",
+              "nameRu": "Пояс Стендарран",
+              "price": 300,
+              "weight": 1.0,
+              "enchantCapacity": 50
+            }
+          ],
+          "count": 2,
+          "priceMin": 300,
+          "priceMax": 300,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "left_glove",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "barter",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "left_hand_of_zenithar",
+              "nameRu": "Левая Рука Зенитара",
+              "price": 100,
+              "weight": 1.0,
+              "enchantCapacity": 50
+            },
+            {
+              "id": "left_hand_of_zenithar_en",
+              "nameRu": "Левая Рука Зенитара",
+              "price": 100,
+              "weight": 1.0,
+              "enchantCapacity": 50
+            }
+          ],
+          "count": 2,
+          "priceMin": 100,
+          "priceMax": 100,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "right_glove",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "fireSpellDamage",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "ember hand",
+              "nameRu": "Рука Углей",
+              "price": 2,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "ember_hand",
+              "nameRu": "Рука углей",
+              "price": 2,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 2,
+          "priceMax": 2,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "spellCostReductionIllusion",
+                    "magnitude": 5
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "crying ring",
+              "nameRu": "Плачущее кольцо",
+              "price": 8,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "ring of tears",
+              "nameRu": "Кольцо слез",
+              "price": 8,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 8,
+          "priceMax": 8,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        }
+      ]
+    },
+    "physicalInclusiveSignature": {
+      "signatureCountIncludingSingletons": 296,
+      "duplicateSignatureGroups": 25,
+      "duplicateSignatureItems": 53,
+      "differentPriceGroups": 15,
+      "equalPriceGroups": 10,
+      "groups": [
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "shirt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "unenchanted",
+            "nativePhysical": {
+              "clothingType": 2,
+              "enchantCapacity": 20,
+              "weight": 2.0
+            },
+            "profileMechanics": [
+              {}
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "caius_shirt",
+              "nameRu": "Черная рубашка Кая",
+              "price": 4,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            },
+            {
+              "id": "restoration_shirt",
+              "nameRu": "Рубашка восстановления",
+              "price": 4,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            },
+            {
+              "id": "maras_blouse",
+              "nameRu": "Блуза Мары",
+              "price": 400,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            }
+          ],
+          "count": 3,
+          "priceMin": 4,
+          "priceMax": 400,
+          "priceRatio": 100.0,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 600,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "speechChecks",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of verbosity",
+              "nameRu": "Амулет многословия",
+              "price": 120,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            },
+            {
+              "id": "sanguineamuletglibspeech",
+              "nameRu": "Амулет Легкой речи Сангвина",
+              "price": 1500,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            }
+          ],
+          "count": 2,
+          "priceMin": 120,
+          "priceMax": 1500,
+          "priceRatio": 12.5,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "pants",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "unenchanted",
+            "nativePhysical": {
+              "clothingType": 0,
+              "enchantCapacity": 20,
+              "weight": 2.0
+            },
+            "profileMechanics": [
+              {}
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "caius_pants",
+              "nameRu": "Черные штаны Кая",
+              "price": 4,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            },
+            {
+              "id": "peakstar_pants_unique",
+              "nameRu": "Запятнанные штаны",
+              "price": 40,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            },
+            {
+              "id": "tailored_trousers",
+              "nameRu": "Заказные брюки",
+              "price": 40,
+              "weight": 2.0,
+              "enchantCapacity": 20
+            }
+          ],
+          "count": 3,
+          "priceMin": 4,
+          "priceMax": 40,
+          "priceRatio": 10.0,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": true,
+              "teachesArchetypes": [
+                "shield"
+              ],
+              "trigger": [
+                "constant"
+              ]
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 3,
+              "enchantCapacity": 10,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "shield",
+                    "magnitude": 5
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "brawlers_belt",
+              "nameRu": "Пояс забияки",
+              "price": 2,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "first barrier belt",
+              "nameRu": "Пояс первой преграды",
+              "price": 15,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "herder's belt",
+              "nameRu": "Пастуший пояс",
+              "price": 15,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 3,
+          "priceMin": 2,
+          "priceMax": 15,
+          "priceRatio": 7.5,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 8,
+              "enchantCapacity": 150,
+              "weight": 0.10000000149011612
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "undeadSummonDuration",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "expensive_ring_01_hrdt",
+              "nameRu": "Кольцо предков Нервиона",
+              "price": 30,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "ancestor's ring",
+              "nameRu": "Кольцо предков",
+              "price": 203,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 30,
+          "priceMax": 203,
+          "priceRatio": 6.766666666666667,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 150,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "fatigueRegeneration",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "doze charm",
+              "nameRu": "Талисман сонливости",
+              "price": 8,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "amulet of rest",
+              "nameRu": "Амулет отдыха",
+              "price": 51,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 8,
+          "priceMax": 51,
+          "priceRatio": 6.375,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 8,
+              "enchantCapacity": 10,
+              "weight": 0.10000000149011612
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "visualDetectionReduction",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "chameleon ring",
+              "nameRu": "Кольцо хамелеона",
+              "price": 15,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "caliginy ring",
+              "nameRu": "Кольцо Калгини",
+              "price": 63,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 15,
+          "priceMax": 63,
+          "priceRatio": 4.2,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 3,
+              "enchantCapacity": 10,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "resistmagicka",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "belt of iron will",
+              "nameRu": "Пояс железной воли",
+              "price": 6,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "peakstar_belt_unique",
+              "nameRu": "Пояс с вышивкой",
+              "price": 20,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 6,
+          "priceMax": 20,
+          "priceRatio": 3.3333333333333335,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 600,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "resistfrost",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of frost",
+              "nameRu": "Амулет холода",
+              "price": 46,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            },
+            {
+              "id": "amulet_usheeja",
+              "nameRu": "Амулет Ушиижи",
+              "price": 120,
+              "weight": 1.0,
+              "enchantCapacity": 600
+            }
+          ],
+          "count": 2,
+          "priceMin": 46,
+          "priceMax": 120,
+          "priceRatio": 2.608695652173913,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 10,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "maxFatigue",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "gripes charm",
+              "nameRu": "Талисман захвата",
+              "price": 2,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "amulet of stamina",
+              "nameRu": "Амулет выносливости",
+              "price": 5,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 2,
+          "priceMax": 5,
+          "priceRatio": 2.5,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 8,
+              "enchantCapacity": 10,
+              "weight": 0.10000000149011612
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "visualDetectionReduction",
+                    "magnitude": 15
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "wild sty ring",
+              "nameRu": "Кольцо дикого свинарника",
+              "price": 32,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "eye-maze ring",
+              "nameRu": "Кольцо лабиринта восприятия",
+              "price": 69,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 32,
+          "priceMax": 69,
+          "priceRatio": 2.15625,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 8,
+              "enchantCapacity": 150,
+              "weight": 0.10000000149011612
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "spellCostReductionIllusion",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "ring of night-eye",
+              "nameRu": "Кольцо ночного глаза",
+              "price": 53,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "witch charm",
+              "nameRu": "Талисман ведьмы",
+              "price": 113,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 53,
+          "priceMax": 113,
+          "priceRatio": 2.1320754716981134,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "ring",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 8,
+              "enchantCapacity": 10,
+              "weight": 0.10000000149011612
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "visualDetectionReduction",
+                    "magnitude": 5
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "blind ring",
+              "nameRu": "Кольцо ослепления",
+              "price": 6,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "ring of shadow form",
+              "nameRu": "Кольцо теневого облика",
+              "price": 10,
+              "weight": 0.10000000149011612,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 6,
+          "priceMax": 10,
+          "priceRatio": 1.6666666666666667,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "shirt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "unenchanted",
+            "nativePhysical": {
+              "clothingType": 2,
+              "enchantCapacity": 75,
+              "weight": 2.0
+            },
+            "profileMechanics": [
+              {}
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "expensive_shirt_hair",
+              "nameRu": "Власяница Святого Аралора",
+              "price": 100,
+              "weight": 2.0,
+              "enchantCapacity": 75
+            },
+            {
+              "id": "zenithar_frock",
+              "nameRu": "Ряса Зенитара",
+              "price": 150,
+              "weight": 2.0,
+              "enchantCapacity": 75
+            }
+          ],
+          "count": 2,
+          "priceMin": 100,
+          "priceMax": 150,
+          "priceRatio": 1.5,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 150,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "maxHealth",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of health",
+              "nameRu": "Амулет здоровья",
+              "price": 44,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "spirit charm",
+              "nameRu": "Талисман духа",
+              "price": 48,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 44,
+          "priceMax": 48,
+          "priceRatio": 1.0909090909090908,
+          "differentPrices": true
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 10,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "healthRegeneration",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of balyna's soothing bal",
+              "nameRu": "Амулет смягчающего бальзама",
+              "price": 8,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "balm amulet",
+              "nameRu": "Амулет бальзама",
+              "price": 8,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 8,
+          "priceMax": 8,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 10,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "light",
+                    "magnitude": 20
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of light",
+              "nameRu": "Амулет света",
+              "price": 14,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "light amulet",
+              "nameRu": "Амулет легкости",
+              "price": 14,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 14,
+          "priceMax": 14,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 10,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "lockpickingPrecision",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "amulet of locking",
+              "nameRu": "Амулет запирания",
+              "price": 4,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "hlervu_locket_unique",
+              "nameRu": "Медальон Хлерву",
+              "price": 4,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 4,
+          "priceMax": 4,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 150,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "spellCostReductionConjuration",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "ghost charm",
+              "nameRu": "Призрачный талисман",
+              "price": 203,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "summon ancestor amulet",
+              "nameRu": "Амулет предков",
+              "price": 203,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 203,
+          "priceMax": 203,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "amulet",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 9,
+              "enchantCapacity": 150,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "speechChecks",
+                    "magnitude": 5
+                  },
+                  {
+                    "key": "spellCostReductionConjuration",
+                    "magnitude": 5
+                  },
+                  {
+                    "key": "spellCostReductionMysticism",
+                    "magnitude": 5
+                  },
+                  {
+                    "key": "spellCostReductionRestoration",
+                    "magnitude": 5
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "linus_iulus_maran amulet",
+              "nameRu": "Амулет Линуса Иулуса Маран",
+              "price": 300,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            },
+            {
+              "id": "maran amulet",
+              "nameRu": "Амулет Маран",
+              "price": 300,
+              "weight": 1.0,
+              "enchantCapacity": 150
+            }
+          ],
+          "count": 2,
+          "priceMin": 300,
+          "priceMax": 300,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 3,
+              "enchantCapacity": 200,
+              "weight": 4.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "resistfire",
+                    "magnitude": 20
+                  },
+                  {
+                    "id": "resistpoison",
+                    "magnitude": 20
+                  },
+                  {
+                    "key": "maxFatigue",
+                    "magnitude": 25
+                  },
+                  {
+                    "key": "maxHealth",
+                    "magnitude": 25
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "belt of heartfire",
+              "nameRu": "Пояс Сердечного пламени",
+              "price": 20000,
+              "weight": 4.0,
+              "enchantCapacity": 200
+            },
+            {
+              "id": "extravagant_belt_hf",
+              "nameRu": "Пояс сердечного пламени",
+              "price": 20000,
+              "weight": 4.0,
+              "enchantCapacity": 200
+            }
+          ],
+          "count": 2,
+          "priceMin": 20000,
+          "priceMax": 20000,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": true,
+              "teachesArchetypes": [
+                "shield"
+              ],
+              "trigger": [
+                "constant"
+              ]
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 3,
+              "enchantCapacity": 10,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "id": "shield",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "hunter's belt",
+              "nameRu": "Пояс охотника",
+              "price": 38,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "second barrier belt",
+              "nameRu": "Пояс второй преграды",
+              "price": 38,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 38,
+          "priceMax": 38,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "belt",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 3,
+              "enchantCapacity": 50,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "bluntDamage",
+                    "magnitude": 10
+                  },
+                  {
+                    "key": "unarmoredArmor",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "linus_iulus_stendarran_belt",
+              "nameRu": "Пояс Линуса Иулуса Стендарран",
+              "price": 300,
+              "weight": 1.0,
+              "enchantCapacity": 50
+            },
+            {
+              "id": "stendarran belt",
+              "nameRu": "Пояс Стендарран",
+              "price": 300,
+              "weight": 1.0,
+              "enchantCapacity": 50
+            }
+          ],
+          "count": 2,
+          "priceMin": 300,
+          "priceMax": 300,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "left_glove",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 6,
+              "enchantCapacity": 50,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "barter",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "left_hand_of_zenithar",
+              "nameRu": "Левая Рука Зенитара",
+              "price": 100,
+              "weight": 1.0,
+              "enchantCapacity": 50
+            },
+            {
+              "id": "left_hand_of_zenithar_en",
+              "nameRu": "Левая Рука Зенитара",
+              "price": 100,
+              "weight": 1.0,
+              "enchantCapacity": 50
+            }
+          ],
+          "count": 2,
+          "priceMin": 100,
+          "priceMax": 100,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        },
+        {
+          "signature": {
+            "attachedNativeScript": null,
+            "category": "right_glove",
+            "learning": {
+              "disenchantable": false,
+              "teachesArchetypes": []
+            },
+            "mode": "constant-while-worn",
+            "nativePhysical": {
+              "clothingType": 5,
+              "enchantCapacity": 10,
+              "weight": 1.0
+            },
+            "profileMechanics": [
+              {
+                "effects": [
+                  {
+                    "key": "fireSpellDamage",
+                    "magnitude": 10
+                  }
+                ]
+              }
+            ],
+            "specialMechanics": []
+          },
+          "items": [
+            {
+              "id": "ember hand",
+              "nameRu": "Рука Углей",
+              "price": 2,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            },
+            {
+              "id": "ember_hand",
+              "nameRu": "Рука углей",
+              "price": 2,
+              "weight": 1.0,
+              "enchantCapacity": 10
+            }
+          ],
+          "count": 2,
+          "priceMin": 2,
+          "priceMax": 2,
+          "priceRatio": 1.0,
+          "differentPrices": false
+        }
+      ]
+    }
+  }
+}

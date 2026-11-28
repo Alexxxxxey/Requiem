@@ -1,0 +1,382 @@
+{
+  "date": "2026-10-27",
+  "engine": "installed OpenMW 0.51.0",
+  "status": "IMPLEMENTED; basic native reactions and loot-carry repair TESTED; broader gameplay scenarios remain UNTESTED",
+  "method": "Disposable fresh games using the configured mod list; temporary global probe placed the player 180 units in front of each startup actor after a five-second warmup, then sampled seven seconds without forcing AI, attacks, damage or actor resources. No user save loaded/saved. Probe/registration removed from release.",
+  "primaryFailure": "Own native Combat created an AiInternalTravel return package exposed as Unknown; the next observer frame incorrectly treated it as foreign work and cancelled Combat.",
+  "beforeFixDecisions": [
+    "release:actor-cannot-move | mode=combat | target=@0x1",
+    "combat-requested | mode=combat | target=@0x1",
+    "release:foreign-package:Unknown | mode=combat | target=@0x1",
+    "combat-requested | mode=combat | target=@0x1",
+    "release:foreign-package:Unknown | mode=combat | target=@0x1",
+    "combat-requested | mode=combat | target=@0x1",
+    "release:foreign-package:Unknown | mode=combat | target=@0x1",
+    "combat-requested | mode=combat | target=@0x1",
+    "release:foreign-package:Unknown | mode=combat | target=@0x1",
+    "combat-requested | mode=combat | target=@0x1",
+    "release:foreign-package:Unknown | mode=combat | target=@0x1",
+    "combat-requested | mode=combat | target=@0x1"
+  ],
+  "fix": "Remember only new Unknown nil-target package identities introduced by our synchronous Combat start; preserve foreign routines and the native return-home package.",
+  "escapeFix": {
+    "minimumPartialEscapeGain": 80,
+    "escapeRetrySeconds": 2,
+    "partialPaths": "opt-in only; a copied threat point must be farther away at the reachable endpoint",
+    "groundArrival": "small-animal opt-in physical surface check for navmesh/actor-root height mismatch"
+  },
+  "secondNativeProbe": {
+    "rat_blighted": {
+      "actor": "@0x5b1",
+      "startPosition": [
+        4096.0,
+        -51448.0,
+        1013.840576171875
+      ],
+      "firstSample": {
+        "seconds": 0.511218875,
+        "position": [
+          4096.0,
+          -51448.0,
+          1013.840576171875
+        ],
+        "playerPosition": [
+          4155.173828125,
+          -51279.5,
+          940.1947631835938
+        ],
+        "playerHealth": 10035.0,
+        "actorHealth": 35.0,
+        "fatigue": 66.0,
+        "canMove": false
+      },
+      "lastSample": {
+        "seconds": 6.605914958,
+        "position": [
+          4097.25048828125,
+          -51446.3359375,
+          1013.137451171875
+        ],
+        "playerPosition": [
+          4155.173828125,
+          -51279.5,
+          940.1947631835938
+        ],
+        "playerHealth": 10035.0,
+        "actorHealth": 35.0,
+        "fatigue": 66.0,
+        "canMove": false
+      },
+      "sampleCount": 13,
+      "playerHealthLostBetweenSamples": 0.0,
+      "netHorizontalDisplacement": 2.08,
+      "result": "Historical confirmed zero-capacity overload; fixed in following nativeStrengthFix probe"
+    },
+    "kwama forager": {
+      "actor": "@0x5b2",
+      "startPosition": [
+        5306.40576171875,
+        -51438.6875,
+        1171.711181640625
+      ],
+      "firstSample": {
+        "seconds": 0.510243792,
+        "position": [
+          5306.40576171875,
+          -51497.56640625,
+          1191.13330078125
+        ],
+        "playerPosition": [
+          5306.40576171875,
+          -51618.6875,
+          1232.034423828125
+        ],
+        "playerHealth": 10035.0,
+        "actorHealth": 40.0,
+        "fatigue": 80.0,
+        "canMove": true
+      },
+      "lastSample": {
+        "seconds": 6.646485792,
+        "position": [
+          5306.40576171875,
+          -51547.953125,
+          1210.0284423828125
+        ],
+        "playerPosition": [
+          5306.40576171875,
+          -51618.6875,
+          1232.034423828125
+        ],
+        "playerHealth": 9975.0,
+        "actorHealth": 40.0,
+        "fatigue": 80.0,
+        "canMove": true
+      },
+      "sampleCount": 13,
+      "playerHealthLostBetweenSamples": 60.0,
+      "netHorizontalDisplacement": 109.27,
+      "result": "TESTED chase and native contact"
+    },
+    "kwama forager blighted": {
+      "actor": "@0x5b3",
+      "startPosition": [
+        6307.9951171875,
+        -51592.140625,
+        1694.9849853515625
+      ],
+      "firstSample": {
+        "seconds": 0.513432208,
+        "position": [
+          6282.3369140625,
+          -51611.84375,
+          1694.61376953125
+        ],
+        "playerPosition": [
+          6165.37158203125,
+          -51701.72265625,
+          1698.6422119140625
+        ],
+        "playerHealth": 9975.0,
+        "actorHealth": 56.0,
+        "fatigue": 80.0,
+        "canMove": true
+      },
+      "lastSample": {
+        "seconds": 6.656189666,
+        "position": [
+          6222.421875,
+          -51657.87890625,
+          1693.471435546875
+        ],
+        "playerPosition": [
+          6165.37158203125,
+          -51701.72265625,
+          1698.6422119140625
+        ],
+        "playerHealth": 9865.0,
+        "actorHealth": 56.0,
+        "fatigue": 78.636444091797,
+        "canMove": true
+      },
+      "sampleCount": 13,
+      "playerHealthLostBetweenSamples": 110.0,
+      "netHorizontalDisplacement": 107.91,
+      "result": "TESTED chase and native contact"
+    },
+    "rat": {
+      "actor": "@0x5af",
+      "startPosition": [
+        1667.412109375,
+        -51452.59375,
+        692.4080810546875
+      ],
+      "firstSample": {
+        "seconds": 0.519365583,
+        "position": [
+          1670.2890625,
+          -51451.97265625,
+          694.4666748046875
+        ],
+        "playerPosition": [
+          1667.412109375,
+          -51632.59375,
+          642.4132690429688
+        ],
+        "playerHealth": 9865.0,
+        "actorHealth": 19.490045547485,
+        "fatigue": 50.0,
+        "canMove": true
+      },
+      "lastSample": {
+        "seconds": 6.691652417,
+        "position": [
+          1839.25048828125,
+          -50863.66796875,
+          673.15771484375
+        ],
+        "playerPosition": [
+          1667.412109375,
+          -51632.59375,
+          642.4132690429688
+        ],
+        "playerHealth": 9865.0,
+        "actorHealth": 19.490045547485,
+        "fatigue": 50.0,
+        "canMove": true
+      },
+      "sampleCount": 13,
+      "playerHealthLostBetweenSamples": 0.0,
+      "netHorizontalDisplacement": 613.48,
+      "result": "TESTED flee"
+    },
+    "rat_diseased": {
+      "actor": "@0x5b0",
+      "startPosition": [
+        2844.809814453125,
+        -51236.67578125,
+        576.5577392578125
+      ],
+      "firstSample": {
+        "seconds": 0.504075583,
+        "position": [
+          2791.060302734375,
+          -51197.7890625,
+          557.3305053710938
+        ],
+        "playerPosition": [
+          2698.985595703125,
+          -51131.15625,
+          523.066162109375
+        ],
+        "playerHealth": 9865.0,
+        "actorHealth": 25.0,
+        "fatigue": 103.0,
+        "canMove": true
+      },
+      "lastSample": {
+        "seconds": 6.639816,
+        "position": [
+          2771.4404296875,
+          -51183.59765625,
+          550.3123779296875
+        ],
+        "playerPosition": [
+          2698.985595703125,
+          -51131.15625,
+          523.066162109375
+        ],
+        "playerHealth": 9825.0,
+        "actorHealth": 25.0,
+        "fatigue": 103.0,
+        "canMove": true
+      },
+      "sampleCount": 13,
+      "playerHealthLostBetweenSamples": 40.0,
+      "netHorizontalDisplacement": 90.56,
+      "result": "TESTED chase and native contact"
+    }
+  },
+  "thirdNativeProbe": {
+    "result": "Blighted Rat chased and delivered five native15-damage contacts without an inventory roll. STR25 - own Black-Heart drain32 =0. Zero-capacity plus random meat explains the previous immobile run; source minimum41 fixes this without bypassing canMove.",
+    "selectedReceipts": [
+      "[23:37:46.969 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] ATTRIBUTE\tstrength\t25\t32\t0\t0",
+      "[23:37:46.969 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] ATTRIBUTE\tspeed\t8\t0\t5.6119427680969\t13.61194229126",
+      "[23:37:46.969 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] ATTRIBUTE\tagility\t30\t0\t0\t30",
+      "[23:37:46.969 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] ATTRIBUTE\tendurance\t70\t28\t0\t42",
+      "[23:37:46.969 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] EFFECT\tdrainattribute\t28",
+      "[23:37:46.969 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] EFFECT\tdrainattribute\t32",
+      "[23:37:46.969 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] EFFECT\tfortifyattack\t10000",
+      "[23:37:46.969 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] SPEEDS\t45.15523147583\t45.15523147583",
+      "[23:37:47.477 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] SAMPLE\trat_blighted\t0.505754\t(4096.10205078125, -51459.39453125, 1016.6983642578125)\t(4095.628662109375, -51630.01953125, 1064.5308837890625)\t10035\t35\t72\ttrue\t72",
+      "[23:37:53.535 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] SAMPLE\trat_blighted\t6.564818375\t(4096.10205078125, -51530.27734375, 1042.8992919921875)\t(4095.628662109375, -51630.01953125, 1064.5308837890625)\t9960\t35\t72\ttrue\t72"
+    ]
+  },
+  "sourceReferences": [
+    "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwlua/localscripts.cpp",
+    "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwmechanics/aisequence.cpp",
+    "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwlua/types/actor.cpp",
+    "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwclass/creature.cpp",
+    "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwworld/class.cpp",
+    "https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwmechanics/activespells.cpp"
+  ],
+  "notTested": [
+    "full speed comparison",
+    "cadence guarantee",
+    "all13source IDs",
+    "interiors and blocked escape",
+    "save/load while running",
+    "foreign quest packages in actual gameplay"
+  ],
+  "nativeStrengthFix": {
+    "scope": {
+      "rat_blighted": 41,
+      "rat_cave_hhte2": 41
+    },
+    "purpose": "Retain minimum1 native Strength after Black-Heart DrainStrength max40, avoiding overencumbrance from corpse loot",
+    "checks": {
+      "pythonFixtures": 21,
+      "configSyntax": "PASS",
+      "newNativeStrengthGameplay": "TESTED fresh Blighted Rat carrying4weight, own native disease drain28, STR41->13, capacity65; five native15damage bites"
+    },
+    "addons": {
+      "Requiem.omwaddon": {
+        "beforeSha256": "ba4e2c4f6e9590126575970bfe57a81fe1b287de702e3cb2f97be63c97184c14",
+        "afterSha256": "77acd832135aaa6493e98f63d974381e2c2b32c0b47a23d15d2b61add0ce3ec4",
+        "changedRecords": [
+          {
+            "recordId": "rat_blighted",
+            "strengthBefore": 25,
+            "strengthAfter": 41
+          },
+          {
+            "recordId": "rat_cave_hhte2",
+            "strengthBefore": 25,
+            "strengthAfter": 41
+          }
+        ],
+        "otherFieldsByteIdentical": true
+      },
+      "Requiem_RU.omwaddon": {
+        "beforeSha256": "c559526011386dc162b696de9ed4ba0b1b2fef3e999c79eac352bb969f15c563",
+        "afterSha256": "cee2f1a5407892c2994a3859ce93b15baad0a57b942abd1c196aef342964f447",
+        "changedRecords": [
+          {
+            "recordId": "rat_blighted",
+            "strengthBefore": 25,
+            "strengthAfter": 41
+          },
+          {
+            "recordId": "rat_cave_hhte2",
+            "strengthBefore": 25,
+            "strengthAfter": 41
+          }
+        ],
+        "otherFieldsByteIdentical": true
+      },
+      "Requiem_EN.omwaddon": {
+        "beforeSha256": "1ea593904a4ea93cf7410fb488bbd74b3b068171a3999be4ef3adb808bfeaebd",
+        "afterSha256": "9dacb4582c09bb3294c1f90bb850da8adca6dc73afff356dd47f077eaf2791ca",
+        "changedRecords": [
+          {
+            "recordId": "rat_blighted",
+            "strengthBefore": 25,
+            "strengthAfter": 41
+          },
+          {
+            "recordId": "rat_cave_hhte2",
+            "strengthBefore": 25,
+            "strengthAfter": 41
+          }
+        ],
+        "otherFieldsByteIdentical": true
+      }
+    },
+    "selectedNativeReceipts": [
+      "[23:40:52.859 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] ATTRIBUTE\tstrength\t41\t28\t0\t13",
+      "[23:40:52.859 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] ATTRIBUTE\tspeed\t8\t0\t5.6119427680969\t13.61194229126",
+      "[23:40:52.859 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] ATTRIBUTE\tagility\t30\t0\t0\t30",
+      "[23:40:52.859 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] ATTRIBUTE\tendurance\t70\t23\t0\t47",
+      "[23:40:52.859 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] ITEM\tingred_rat_meat_01\t2\t1",
+      "[23:40:52.859 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] CARRY\t2\t65",
+      "[23:40:53.407 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] SAMPLE\trat_blighted\t0.500632208\t(4096.67822265625, -51464.19921875, 1018.4993896484375)\t(4096.01123046875, -51634.01171875, 1065.7784423828125)\t10035\t35\t90\ttrue\t90\t4\t65",
+      "[23:40:59.480 I] Global[scripts/requiem/small_animal_native_probe.lua]:\t[SmallAnimalProbe] SAMPLE\trat_blighted\t6.62715325\t(4096.67822265625, -51475.859375, 1022.8724365234375)\t(4096.01123046875, -51634.01171875, 1065.7784423828125)\t9960\t35\t89.26082611084\ttrue\t90\t4\t65"
+    ],
+    "worstSourceCase": {
+      "maximumOwnDrainStrength": 40,
+      "remainingStrength": 1,
+      "minimumCapacity": 5,
+      "actualProbeWeight": 4
+    }
+  },
+  "temporaryProbeRemoved": true,
+  "checks": {
+    "luaSyntax": 5,
+    "luaModels": 11,
+    "registeredPaths": 202,
+    "pythonNativeBuilderTests": 21,
+    "nativeBuilderCheck": "PASS",
+    "temporaryProbeRemoved": true,
+    "manifestRestoredExactly": true
+  }
+}

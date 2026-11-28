@@ -4,6 +4,7 @@
 -- frozen equipment catalog and can be curated when new content dependencies are added.
 
 local M = {}
+local upgradeCache = require('scripts.Requiem.smithing_upgrade_cache')
 
 local HALBERDS = {
     ['ab_w_chitinhalberd'] = true,
@@ -54,11 +55,7 @@ local HALBERDS = {
 }
 
 function M.isHalberd(value)
-    local id = value
-    if type(value) ~= 'string' then
-        local ok, v = pcall(function() return value and (value.recordId or value.id) end)
-        if ok then id = v end
-    end
+    local id = upgradeCache.originalRecordId(value)
     id = tostring(id or ''):lower()
     return HALBERDS[id] == true
 end

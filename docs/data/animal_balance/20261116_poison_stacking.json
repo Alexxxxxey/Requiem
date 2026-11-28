@@ -1,0 +1,245 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED; scoped Lua models and native dose-delivery/expiry smoke TESTED",
+  "contract": "Every damaging animal/weapon poison application adds an independent native dose; same caster/proc does not replace or refresh prior doses. Scrib paralysis retains its episode and repeat protection.",
+  "checks": {
+    "lua_syntax": 4,
+    "lua_suites": [
+      "test_animal_poison",
+      "test_weapon_poison",
+      "test_animal_combat",
+      "test_alchemy_poison",
+      "test_poison_knockout",
+      "test_poison_property_loading"
+    ],
+    "old_implementation_regression": "Timed same-caster animal doses fail before production change (modeled Health991 versus expected985)."
+  },
+  "native_method": "Disposable fresh OpenMW game, seven fresh Guars as victims, same player caster. Two identical doses queued together, third about1s later. Actual RequiemAlchemyPoison interface or actual RequiemWeaponPoisonPayload event; weapon proc built from the current bargain lingering-poison bottle through the existing bottle/witness helpers. Mixed target additionally receives one weapon dose. No physical strike or coating transaction is simulated in this native probe.",
+  "native_cases": {
+    "alit": {
+      "expected_full_dose_damage": 45,
+      "observed_health_loss": 44.9911,
+      "peak": {
+        "label": "sample",
+        "time_seconds": 2.018,
+        "health": 993.86651611328,
+        "active_doses": 3,
+        "sources": [
+          "Generated:0x3e:3.986",
+          "Generated:0x3f:3.986",
+          "Generated:0x4d:4.983"
+        ]
+      },
+      "older_doses_expired": {
+        "label": "first-expired",
+        "time_seconds": 6.313,
+        "health": 957.07464599609,
+        "active_doses": 1,
+        "sources": [
+          "Generated:0x4d:0.689"
+        ]
+      },
+      "all_doses_expired": {
+        "label": "all-expired",
+        "time_seconds": 8.516,
+        "health": 955.00891113281,
+        "active_doses": 0,
+        "sources": []
+      }
+    },
+    "kwama": {
+      "expected_full_dose_damage": 75,
+      "observed_health_loss": 74.8374,
+      "peak": {
+        "label": "sample",
+        "time_seconds": 2.018,
+        "health": 989.80834960938,
+        "active_doses": 3,
+        "sources": [
+          "Generated:0x40:3.986",
+          "Generated:0x41:3.986",
+          "Generated:0x4e:4.983"
+        ]
+      },
+      "older_doses_expired": {
+        "label": "first-expired",
+        "time_seconds": 6.313,
+        "health": 928.60552978516,
+        "active_doses": 1,
+        "sources": [
+          "Generated:0x4e:0.689"
+        ]
+      },
+      "all_doses_expired": {
+        "label": "all-expired",
+        "time_seconds": 8.516,
+        "health": 925.16259765625,
+        "active_doses": 0,
+        "sources": []
+      }
+    },
+    "netch": {
+      "expected_full_dose_damage": 150,
+      "observed_health_loss": 149.7615,
+      "peak": {
+        "label": "sample",
+        "time_seconds": 2.018,
+        "health": 979.56378173828,
+        "active_doses": 3,
+        "sources": [
+          "Generated:0x42:3.986",
+          "Generated:0x43:3.986",
+          "Generated:0x4f:4.983"
+        ]
+      },
+      "older_doses_expired": {
+        "label": "first-expired",
+        "time_seconds": 6.313,
+        "health": 857.09906005859,
+        "active_doses": 1,
+        "sources": [
+          "Generated:0x4f:0.689"
+        ]
+      },
+      "all_doses_expired": {
+        "label": "all-expired",
+        "time_seconds": 8.516,
+        "health": 850.23846435547,
+        "active_doses": 0,
+        "sources": []
+      }
+    },
+    "weapon": {
+      "expected_full_dose_damage": 15,
+      "observed_health_loss": 14.9068,
+      "peak": {
+        "label": "sample",
+        "time_seconds": 2.519,
+        "health": 996.52825927734,
+        "active_doses": 3,
+        "sources": [
+          "Generated:0x4a:3.505",
+          "Generated:0x4b:3.505",
+          "Generated:0x53:4.500"
+        ]
+      },
+      "older_doses_expired": {
+        "label": "first-expired",
+        "time_seconds": 6.313,
+        "health": 985.79321289062,
+        "active_doses": 1,
+        "sources": [
+          "Generated:0x53:0.705"
+        ]
+      },
+      "all_doses_expired": {
+        "label": "all-expired",
+        "time_seconds": 8.516,
+        "health": 985.09320068359,
+        "active_doses": 0,
+        "sources": []
+      }
+    },
+    "resist50": {
+      "expected_full_dose_damage": 37.5,
+      "observed_health_loss": 37.5136,
+      "peak": {
+        "label": "sample",
+        "time_seconds": 2.018,
+        "health": 994.88836669922,
+        "active_doses": 3,
+        "sources": [
+          "Generated:0x44:3.986",
+          "Generated:0x45:3.986",
+          "Generated:0x50:4.983"
+        ]
+      },
+      "older_doses_expired": {
+        "label": "first-expired",
+        "time_seconds": 6.313,
+        "health": 964.20904541016,
+        "active_doses": 1,
+        "sources": [
+          "Generated:0x50:0.689"
+        ]
+      },
+      "all_doses_expired": {
+        "label": "all-expired",
+        "time_seconds": 8.516,
+        "health": 962.48638916016,
+        "active_doses": 0,
+        "sources": []
+      }
+    },
+    "resist100": {
+      "expected_full_dose_damage": 0,
+      "observed_health_loss": 0.0,
+      "peak": {
+        "label": "baseline",
+        "time_seconds": 1.004,
+        "health": 1000.0,
+        "active_doses": 0,
+        "sources": []
+      },
+      "older_doses_expired": {
+        "label": "first-expired",
+        "time_seconds": 6.313,
+        "health": 1000.0,
+        "active_doses": 0,
+        "sources": []
+      },
+      "all_doses_expired": {
+        "label": "all-expired",
+        "time_seconds": 8.516,
+        "health": 1000.0,
+        "active_doses": 0,
+        "sources": []
+      }
+    },
+    "mixed": {
+      "expected_full_dose_damage": 80,
+      "observed_health_loss": 79.7622,
+      "peak": {
+        "label": "sample",
+        "time_seconds": 2.018,
+        "health": 988.82928466797,
+        "active_doses": 4,
+        "sources": [
+          "Generated:0x48:3.986",
+          "Generated:0x49:3.986",
+          "Generated:0x4c:4.005",
+          "Generated:0x52:4.983"
+        ]
+      },
+      "older_doses_expired": {
+        "label": "first-expired",
+        "time_seconds": 6.313,
+        "health": 923.68072509766,
+        "active_doses": 1,
+        "sources": [
+          "Generated:0x52:0.689"
+        ]
+      },
+      "all_doses_expired": {
+        "label": "all-expired",
+        "time_seconds": 8.516,
+        "health": 920.23779296875,
+        "active_doses": 0,
+        "sources": []
+      }
+    }
+  },
+  "health_comparison_tolerance": 0.5,
+  "limits": [
+    "Native Health deltas are measured with active game simulation and frame quantization; results differ from theoretical totals by less than0.25 Health.",
+    "No real weapon/bite input, native Cure Poison, native save/load, NPC/Player victim or overall combat-balance acceptance in this probe; scoped models cover delivery/charges, Cure, local save/load, actor routes and unchanged Scrib paralysis.",
+    "Inherited content mesh-path LOAD error and Lua Physics early-initialization error remain in the profile; all seven probe cases completed. External dependencies remain untouched."
+  ],
+  "log_path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-poison-stack-ahiotjya/run.log",
+  "log_sha256": "ed7b9373c95a367f7fbe375e33ccc988de31ce98281fe3bf5798997fb323a79a",
+  "source_sha256": {
+    "scripts/Requiem/alchemy_poison_actor.lua": "faa958f1549a1dd7fc779c3840cd8ac5dd3afa51ccb9656f3de49814a018a15a",
+    "scripts/Requiem/weapon_poison_actor.lua": "bb2c41f72d490a98fb2a220dc8a43e805dd1252f92b77ae6beba634802833ac9",
+    "scripts/Requiem/balance_config.lua": "896062d6b2528098a385b86f7e631a8780f57fd994cf2427ac2ca4a823498d74"
+  }
+}

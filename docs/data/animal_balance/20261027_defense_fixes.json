@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-27",
+  "status": "IMPLEMENTED; 13 focused models and 5 changed Lua syntax checks TESTED; native gameplay UNTESTED",
+  "decisions": {
+    "creaturesUseExistingMagicToElementBridge": true,
+    "ordinaryResistanceCapsUnchanged": true,
+    "positiveRawMagicSourceBeforeOwnedCapAndPostCorrections": true,
+    "exactLivingSpiritBearId": "bm_bear_spr_unique",
+    "nativeUndeadExplicitAndRuntimeTagPrecedencePreserved": true
+  },
+  "productionFiles": [
+    "scripts/Requiem/attribute_effects.lua",
+    "scripts/Requiem/actor_tag_rules.lua"
+  ],
+  "tests": {
+    "passed": [
+      "test_creature_resistance_cap.lua",
+      "test_daedra_normal_weapons.lua",
+      "test_spirit_bear_tags.lua",
+      "test_detection.lua",
+      "test_weapon_supernatural_effects.lua",
+      "test_belt_passives_content.lua",
+      "test_amulet_passives_content.lua",
+      "test_damage_reduction_scan.lua",
+      "test_actor_metadata_loading.lua",
+      "test_chrysamere_passive.lua",
+      "test_illusion_control_rules.lua",
+      "test_elemental_hit_delivery.lua",
+      "test_animal_armor.lua"
+    ],
+    "luaModels": 13,
+    "luaSyntax": 5,
+    "registeredPaths": 202,
+    "broaderFixtureFailures": [
+      {
+        "file": "tools/test_ring_passives_content.lua",
+        "reason": "Stops at line20 on unchanged balance.channelItems.profiles hardcoded count14, before modified defense code. Config hash is unchanged."
+      },
+      {
+        "file": "tools/test_restoration_sun.lua",
+        "reason": "Extracted preexisting emitBolt fixture lacks casterProfile dependency; nil before relevant damage/tag checks. Projectile production code unchanged in this task."
+      }
+    ],
+    "relatedFixtureUpdated": "Chrysamere/Symmachus now expects existing MR bridge for Creature as well as Player/NPC."
+  },
+  "scopeProof": {
+    "protectedFiles": 15,
+    "allProtectedHashesUnchanged": true,
+    "nativeAddonsConfigManifestActorSaveOwnerAndSupernaturalConsumerUnchanged": true,
+    "sha256": {
+      "/Users/aleksey/Code/Requiem/Requiem/Requiem.omwaddon": "e8952f870e52a095fefbf0cf2a9868a68e44537fdc628b266ba87b77f999b3dc",
+      "/Users/aleksey/Code/Requiem/Requiem/Requiem_RU.omwaddon": "c5c2c2c3c908d37aa6df11aa1b9e16735e9651547131cc6aa8c7bd25d8ff3502",
+      "/Users/aleksey/Code/Requiem/Requiem/Requiem_EN.omwaddon": "65c58de53a9759f1b041024f5e1d0d0b7e683d7efdc049e3affef10f644ca83b",
+      "/Users/aleksey/Code/Requiem/Requiem/scripts/Requiem/balance_config.lua": "dfa45d275211836a57c0dd1ce62ad4f48931f0598298c5ea1e55bed4122ab068",
+      "/Users/aleksey/Code/Requiem/Requiem/scripts/Requiem/actor_tags.lua": "a1355666883529e2f1763c703e4b33eece1926b4373a77bb1e0f4ac435c690c4",
+      "/Users/aleksey/Code/Requiem/Requiem/Requiem.omwscripts": "f179ddced1e8e74678d79d7fa6def216299807f1fdedf6c5b879bec1d929dd89",
+      "/Users/aleksey/Code/Requiem/Requiem/scripts/Requiem/creature_balance_rules.lua": "9d6a197d17970d37870083be8229b84a1e636126fda0c81a7ba4f5da6691ce23",
+      "/Users/aleksey/Code/Requiem/Requiem/scripts/Requiem/weapon_supernatural_effects.lua": "1885d91df9bffec04ae4fb3c158a830d529b41469a3d826f4b4cf2528abc3a8a",
+      "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Morrowind.esm": "af8e53db703a439a832e8e63fecea3a4848ee0befd80edb3fb66486ae59295ad",
+      "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Tribunal.esm": "9565d4ccc37ff290d92aa1a3d6dc471259426653b311a2a35292a18c06e16630",
+      "/Users/aleksey/Games/The Elder Scrolls III Morrowind GOTY/Data Files/Bloodmoon.esm": "a9420b7f4e8ae0e81f7169c99808a942623bbcca18ad504902b7840006070997",
+      "/Users/aleksey/Games/mods/Tamriel Data (SD) 44537 26.08 2026-08-23T18-34Z 9AnoA0Zl/00 Data Files/Tamriel_Data.esm": "e94ca3a5c62e0228ac3782e813cae58c4e10da2e9e8b7611e0a8f5ff9a98d06f",
+      "/Users/aleksey/Games/mods/OAAB_Data-49042-2-6-2-1780155954/00 Core/OAAB_Data.esm": "b7e87201c2683415cafc3a23462acd32dd6c9b276b91da2813a6f17ef0412e5f",
+      "/Users/aleksey/Downloads/ui/UiModes.omwscripts.esp": "4f29d185367afb6645ce1fd0bfcb5072d6fcfc639bbacd8fe7fc25254fbb695a",
+      "/Users/aleksey/Code/Requiem/Requiem/generated/Reqtificator/Requiem_Reqtificator.omwaddon": "fd291f9a3992d5fb7d439f373f466e589daee35e1e72c0318b08cedaf3997694"
+    }
+  },
+  "tagCensus": {
+    "status": "PASS; native gameplay UNTESTED",
+    "checkedDescriptors": 84,
+    "unchangedDescriptors": 83,
+    "changedDescriptors": [
+      {
+        "addon": "Requiem_EN.omwaddon",
+        "id": "bm_bear_spr_unique",
+        "before": {
+          "tags": [
+            "actor",
+            "animal",
+            "creature",
+            "ghost",
+            "spirit",
+            "undead"
+          ],
+          "detection": "living"
+        },
+        "after": {
+          "tags": [
+            "actor",
+            "animal",
+            "creature"
+          ],
+          "detection": "living"
+        }
+      }
+    ],
+    "allDetectionCategoriesRemainLiving": true,
+    "baseline": "/tmp/requiem-special-abilities-20261027.json",
+    "ruleSha256": "a833da54bddba3d62fab426d9ac9d0a42eb72541a1ab063c1a321e7fcbbdda2b"
+  },
+  "saveNotes": "Reuses existing applied.magicFire/magicFrost/magicShock fields and existing canonical tag rebuild/runtime override state. No old-save migration.",
+  "reqtificatorCheck": {
+    "passed": true,
+    "records": 1302,
+    "imports": 0,
+    "unknownMaterials": 0,
+    "existingUnreviewedEnchantments": 16,
+    "regenerationRequired": false
+  },
+  "nativeGameplay": "UNTESTED"
+}

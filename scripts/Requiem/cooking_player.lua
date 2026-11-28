@@ -12,9 +12,9 @@
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
+local magicIcons=require('scripts.Requiem.magic_icons')
 local async = require('openmw.async')
 local core = require('openmw.core')
-local input = require('openmw.input')
 local I = require('openmw.interfaces')
 local self = require('openmw.self')
 local types = require('openmw.types')
@@ -22,6 +22,7 @@ local ui = require('openmw.ui')
 local util = require('openmw.util')
 
 local common = require('scripts.Requiem.guard_common')
+local gameplayInput = require('scripts.Requiem.gameplay_input')
 local data = require('scripts.Requiem.cooking_data')
 local foodEffectsData = require('scripts.Requiem.food_effects_data')
 local balance = require('scripts.Requiem.balance_config')
@@ -31,7 +32,7 @@ local racial = require('scripts.Requiem.racial_traits')
 local Actor = types.Actor
 local L = core.l10n('Requiem')
 local TAG = '[Requiem:Cooking] '
-local VISIBLE_ROWS = 5
+local visibleRows = 5
 local foodCfg = balance.cooking or {}
 
 local element = nil
@@ -42,9 +43,12 @@ local source = 'hotkey'
 local worldActivator = nil
 local scrollOffset = 0
 local selectedKey = nil
+local displayedEntries = {}
 local requestSerial = 0
 local pendingRecipe = nil
 local rebuild
+local window = require('scripts.Requiem.service_window').new('RequiemCooking', function() return element end,
+    function() return ownsMode and itemPicker.keyboardAllowed('cooking') end, function() rebuild() end)
 
 local function lower(v) return string.lower(tostring(v or '')) end
 
@@ -125,7 +129,7 @@ end
 
 local function effectIcon(effectId)
     local ok, rec = pcall(function() return core.magic.effects.records[effectId] end)
-    if ok and rec and type(rec.icon) == 'string' and rec.icon ~= '' then return rec.icon end
+    if ok then return magicIcons.effect(rec) end
     return nil
 end
 
@@ -268,6 +272,8 @@ local function requestCraft(recipe)
 end
 
 local function destroyUi()
+    window.finish()
+    itemPicker.unregisterKeyboardMenu('cooking')
     itemPicker.hideTooltip()
     if element then element:destroy(); element=nil end
     if ownsMode and I.UI and I.UI.removeMode then pcall(I.UI.removeMode,'Interface') end
@@ -278,11 +284,22 @@ local function destroyUi()
 end
 
 local function buildLayout()
+    window.setActions({{id='cook',label=L('CookingCook'),key='E',enabled=false},
+        {id='close',label=L('CookingClose'),key='Escape',run=destroyUi}})
+    local width,height=window.measure(706,944,490,548)
+    local panelW=width-40
+    local innerW=panelW-16
+    local rowW=innerW-30
+    local listH=264+(height-760)
+    local resultCardHeight=itemPicker.readingHeight(listH+76,53,76)
+    listH=listH-(resultCardHeight-76)
+    visibleRows=math.max(1,math.floor((listH+3)/53))
     local entries=availableEntries()
-    local maxOffset=math.max(0,#entries-VISIBLE_ROWS)
+    displayedEntries=entries
+    local maxOffset=math.max(0,#entries-visibleRows)
     scrollOffset=math.max(0,math.min(scrollOffset,maxOffset))
     local first=scrollOffset+1
-    local last=math.min(#entries,first+VISIBLE_ROWS-1)
+    local last=math.min(#entries,first+visibleRows-1)
     local selected=selectFirst(entries,first)
 
     local rows={}
@@ -290,39 +307,37 @@ local function buildLayout()
         local entry=entries[index]
         local recipe=entry.recipe
         local rec=recordInfo(recipe.resultId)
-        local disabledColor=entry.canCraft and nil or itemPicker.disabledTextColor
         local missing=0
         for _,req in ipairs(recipe.ingredients or {}) do
             if inventoryCount(req.recordId) < math.max(0,math.floor(tonumber(req.count) or 0)) then missing=missing+1 end
         end
         local detail=entry.canCraft and L('CookingReady') or L('CookingMissingIngredientsCount',{count=tostring(missing)})
-        local listTooltip=itemPicker.recordTooltipSpec(recipe.resultId,{subtitle=L('CookingResultEffects')})
-        listTooltip.rows=effectRowsFor(recipe.resultId)
+        local listTooltip=itemPicker.recordTooltipSpec(recipe.resultId,{rows=effectRowsFor(recipe.resultId)})
         rows[#rows+1]=itemPicker.itemRow {
-            width=620,height=50,icon=rec and rec.icon or nil,iconSize=42,
+            width=rowW,height=50,icon=rec and rec.icon or nil,iconSize=42,
             title=recipeName(recipe),detail=detail,
             rightText=(recipe.resultCount or 1)>1 and ('x'..tostring(recipe.resultCount)) or '',rightWidth=44,
-            titleColor=disabledColor,detailColor=disabledColor,rightTextColor=disabledColor,
+            available=entry.canCraft,
             selected=recipe.key==selectedKey,
             tooltipKey='cooking-result-list|'..tostring(recipe.key),
             tooltipSpec=listTooltip,
             onClick=function() selectedKey=recipe.key; rebuild() end,
         }
     end
-    if #entries==0 then rows[#rows+1]=text(L('CookingNoRecipes'),620,false) end
+    if #entries==0 then rows[#rows+1]=text(L('CookingNoRecipes'),rowW,false) end
 
     local listRows={
         type=ui.TYPE.Flex,
-        props={horizontal=false,gap=3,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(620,264)},
+        props={horizontal=false,gap=3,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(rowW,listH)},
         content=ui.content(rows),
     }
     local scrollbar=itemPicker.verticalScrollbar {
-        totalRows=#entries,visibleRows=VISIBLE_ROWS,offset=scrollOffset,maxOffset=maxOffset,width=22,height=264,
+        totalRows=#entries,visibleRows=visibleRows,offset=scrollOffset,maxOffset=maxOffset,width=22,height=listH,
         onOffsetChanged=function(value) scrollOffset=value;selectedKey=nil;rebuild() end,
     }
     local listBlock=itemPicker.area({
-        {type=ui.TYPE.Flex,props={horizontal=true,gap=8,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(650,264)},content=ui.content({listRows,scrollbar})},
-    },666,279,{padding={left=8,right=8,top=7,bottom=7}})
+        {type=ui.TYPE.Flex,props={horizontal=true,gap=8,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(innerW,listH)},content=ui.content({listRows,scrollbar})},
+    },panelW,listH+15,{padding={left=8,right=8,top=7,bottom=7}})
 
     local ingredientRows={}
     if selected then
@@ -335,11 +350,9 @@ local function buildLayout()
             local detail=countText
             if effectText ~= '' then detail = detail .. '  •  ' .. effectText end
             ingredientRows[#ingredientRows+1]=itemPicker.itemRow {
-                width=650,height=50,icon=rec and rec.icon or nil,iconSize=40,
+                width=innerW,height=50,icon=rec and rec.icon or nil,iconSize=40,
                 title=ingredientName(req), detail=detail,
-                selected=false,rightText=have>=need and '✓' or '!',rightWidth=28,
-                titleColor=have>=need and nil or itemPicker.disabledTextColor,
-                detailColor=have>=need and nil or itemPicker.disabledTextColor,
+                selected=false,available=have>=need,
                 detailSize=11,
                 tooltipKey='cooking-ingredient|'..tostring(req.recordId),
                 tooltipSpec=itemPicker.recordTooltipSpec(req.recordId),
@@ -349,68 +362,61 @@ local function buildLayout()
 
     local ingredientBody
     if #ingredientRows==0 then
-        ingredientBody=text('-',650,false)
+        ingredientBody=text('-',innerW,false)
     else
         ingredientBody={
             type=ui.TYPE.Flex,
-            props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(650,104)},
+            props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start,autoSize=false,size=util.vector2(innerW,104)},
             content=ui.content(ingredientRows),
         }
     end
 
     local ingredientsBlock=itemPicker.area({
         {type=ui.TYPE.Flex,props={horizontal=false,gap=4,arrange=ui.ALIGNMENT.Start},content=ui.content({
-            text(L('CookingIngredients'),650,true),ingredientBody,
+            text(L('CookingIngredients'),innerW,true),ingredientBody,
         })},
-    },666,148,{padding={left=8,right=8,top=5,bottom=5}})
+    },panelW,148,{padding={left=8,right=8,top=5,bottom=5}})
 
-    local resultContent={text(L('CookingResult'),650,true)}
-    local craftButton
+    local resultContent={text(L('CookingResult'),innerW,true)}
     if selected then
         local recipe=selected.recipe
         local resultCount=math.max(1,math.floor(tonumber(recipe.resultCount) or 1))
         local title=recipeName(recipe)
         if resultCount>1 then title=title..' ×'..tostring(resultCount) end
-        local resultSpec=itemPicker.recordTooltipSpec(recipe.resultId,{title=title})
-        resultSpec.rows=effectRowsFor(recipe.resultId)
-        resultSpec.subtitle=L('CookingResultEffects')
+        local resultSpec=itemPicker.recordTooltipSpec(recipe.resultId,{title=title,rows=effectRowsFor(recipe.resultId)})
         resultContent[#resultContent+1]=itemPicker.resultCard(
             resultSpec,
-            {width=650,height=76,leftWidth=220,statSize=11}
+            {width=innerW,height=resultCardHeight,update=function()if element then element:update() end end,available=selected.canCraft}
         )
         local canCraft=selected.canCraft and pendingRecipe==nil
-        craftButton=button(canCraft and L('CookingCook') or '-',function() requestCraft(recipe) end,140,not canCraft)
+        window.setActions({{id='cook',label=L('CookingCook'),key='E',enabled=canCraft,run=function()requestCraft(recipe)end},
+            {id='close',label=L('CookingClose'),key='Escape',run=destroyUi}})
     else
-        resultContent[#resultContent+1]=text(L('CookingNoRecipes'),650,false)
-        craftButton=button('-',nil,140,true)
+        resultContent[#resultContent+1]=text(L('CookingNoRecipes'),innerW,false)
     end
     local resultBlock=itemPicker.area({
         {type=ui.TYPE.Flex,props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start},content=ui.content(resultContent)},
-    },666,110,{padding={left=8,right=8,top=6,bottom=6},alpha=0.30})
-
-    local actionBlock=itemPicker.area({
-        {type=ui.TYPE.Flex,props={horizontal=true,arrange=ui.ALIGNMENT.End},content=ui.content({craftButton})},
-    },666,42,{padding={left=8,right=8,top=7,bottom=7},alpha=0.0})
+    },panelW,110+resultCardHeight-76,{padding={left=8,right=8,top=6,bottom=6},alpha=0.30})
 
     local footer={
         type=ui.TYPE.Flex,
         props={horizontal=true,gap=10,arrange=ui.ALIGNMENT.Center},
         content=ui.content({
             text(#entries>0 and (tostring(first)..'–'..tostring(last)..' / '..tostring(#entries)) or '0 / 0',130,false),
-            button(L('CookingClose'),destroyUi,120,false),
         }),
     }
 
-    return itemPicker.fixedWindow({
-        text(L('CookingTitle'),nil,true),
+    local title=text(L('CookingTitle'),panelW,true)
+    title.props.textAlignH=ui.ALIGNMENT.Center
+    return window.build({
+        title,
         text(L('CookingSubtitleFunctional'),nil,false),
         text(L('ItemPickerHoverHint'),nil,false),
         listBlock,
         ingredientsBlock,
         resultBlock,
-        actionBlock,
         footer,
-    },706,760,{layer='Windows'})
+    },{layer='Windows'})
 end
 
 rebuild=function()
@@ -421,6 +427,7 @@ rebuild=function()
     else
         element=ui.create(buildLayout(),{noWarnUnused=true})
     end
+    itemPicker.registerKeyboardMenu('cooking',function()return element~=nil end)
 end
 
 local function openMenu(args)
@@ -464,7 +471,7 @@ end
 local function onMouseWheel(vertical,_horizontal)
     if not element then return false end
     local entries=availableEntries()
-    local maxOffset=math.max(0,#entries-VISIBLE_ROWS)
+    local maxOffset=math.max(0,#entries-visibleRows)
     local nextOffset=itemPicker.wheelOffset(scrollOffset,maxOffset,vertical)
     if nextOffset~=scrollOffset then
         scrollOffset=nextOffset;selectedKey=nil;rebuild()
@@ -472,8 +479,29 @@ local function onMouseWheel(vertical,_horizontal)
     return true
 end
 
+local function onKeyPress(key)
+    if window.onKeyPress and window.onKeyPress(key) then return true end
+    if not element or pendingRecipe or not ownsMode then return false end
+    if not (I.UI and I.UI.getMode) or I.UI.getMode()~='Interface' then return false end
+    if not itemPicker.keyboardAllowed('cooking') then return false end
+    local direction=itemPicker.navigationDirection(key)
+    if not direction then return false end
+    local selectedIndex=nil
+    for index,entry in ipairs(displayedEntries) do
+        if entry.recipe.key==selectedKey then selectedIndex=index;break end
+    end
+    local nextIndex,nextOffset=itemPicker.selectionStep(#displayedEntries,selectedIndex,direction,scrollOffset,visibleRows)
+    local entry=nextIndex and displayedEntries[nextIndex] or nil
+    if entry and (entry.recipe.key~=selectedKey or nextOffset~=scrollOffset) then
+        selectedKey=entry.recipe.key
+        scrollOffset=nextOffset
+        rebuild()
+    end
+    return true
+end
+
 local function onUpdate()
-    local down=input.getBooleanActionValue(common.cookingActionKey)==true
+    local down=gameplayInput.booleanAction(common.cookingActionKey)
     if down and not keyWasDown then
         if element then destroyUi() else openMenu({source='hotkey'}) end
     end
@@ -501,6 +529,6 @@ if requiemDebugEnabled() then print(TAG..'v0.96z81bm PLAYER armed | Crafting-sty
 
 return {
     interfaceName='RequiemCooking',interface=interface,
-    engineHandlers={onUpdate=onUpdate,onMouseWheel=onMouseWheel,onInactive=destroyUi},
+    engineHandlers={onUpdate=onUpdate,onFrame=window.onFrame,onMouseWheel=onMouseWheel,onKeyPress=onKeyPress,onInactive=destroyUi},
     eventHandlers={RequiemCookingOpenMenu=openMenu,RequiemCookingCraftResult=onCraftResult},
 }

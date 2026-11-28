@@ -98,6 +98,9 @@ local function basePhysicalDamage(record, profile, material, base)
     if profile == 'arrow' or profile == 'bolt' or profile == 'thrown' then return nil end
     local p = (meleeCfg.profiles or {})[profile]
     if not p then return nil end
+    local tiers = (meleeCfg.maxByProfileMaterial or {})[profile]
+    local exact = tiers and tonumber(tiers[material])
+    if exact then return math.max(0.0, exact) end
     local mm = tonumber(damageMult[material]) or tonumber(damageMult.basic) or 1.0
     return (tonumber(p.maxBase) or 0.0) * mm
 end
@@ -119,7 +122,7 @@ for id, row in pairs(catalog.items or {}) do
 end
 
 local items = {}
-local counts = { total = 0, artifacts = 0, namedUniques = 0, damageOverrides = 0, skippedTechnical = 0, missingRecord = 0, missingProfile = 0 }
+local counts = { total = 0, artifacts = 0, namedUniques = 0, valueOnly = 0, damageOverrides = 0, skippedTechnical = 0, missingRecord = 0, missingProfile = 0 }
 
 if cfg.enabled ~= false then
     for id, category in pairs(candidates) do
@@ -189,6 +192,21 @@ if cfg.enabled ~= false then
                         if category == 'artifact' then counts.artifacts = counts.artifacts + 1 else counts.namedUniques = counts.namedUniques + 1 end
                     end
                 end
+            end
+        end
+    end
+    -- Explicit price-only overrides for reviewed enchanted ordinary records.
+    -- They keep their native/ordinary physical stats and never become artifacts.
+    for rawId, override in pairs(cfg.overrides or {}) do
+        local id = lower(rawId)
+        if not candidates[id] and tonumber(override.value) then
+            local ok, record = pcall(Weapon.record, id)
+            if ok and record then
+                items[id] = {kind='weapon',
+                    requiemValue=math.max(1,roundStep(override.value,cfg.valueStep or 5)),
+                    uniqueWeaponValueOnly=true}
+                counts.total=counts.total+1
+                counts.valueOnly=counts.valueOnly+1
             end
         end
     end

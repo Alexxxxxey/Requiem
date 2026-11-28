@@ -1,0 +1,53 @@
+id,name,source,scope,kind,material,craftable,upgradeable,physical_base_g,tooltip_base_min,tooltip_base_max,ap_base_override_percent,ap_untrained_percent,ap_training_percent,ap_piercing_percent,ap_penetrating_percent,native_chop_min,native_chop_max,magic_element,magic_magnitude,magic_duration_seconds,notes
+ab_w_chitindart,Chitin Dart,OAAB_Data.esm,crafting_gap_fill,dart,chitin,true,false,19.2,19.2,19.2,,0,8,12,16,1,2,,,,
+ab_w_daedricknife,Daedric Throwing Knife,OAAB_Data.esm,crafting_gap_fill,knife,daedric,true,false,38.4,38.4,38.4,,0,40,60,80,4,14,,,,
+ab_w_daedricstar,Daedric Throwing Star,OAAB_Data.esm,crafting_gap_fill,star,daedric,true,false,38.4,38.4,38.4,,0,40,60,80,4,13,,,,
+ab_w_dwrvknife,Dwarven Throwing Knife,OAAB_Data.esm,crafting_gap_fill,knife,dwemer,true,false,26.4,26.4,26.4,,0,22,33,44,1,5,,,,
+ab_w_dwrvstar,Dwarven Throwing Star,OAAB_Data.esm,crafting_gap_fill,star,dwemer,true,false,26.4,26.4,26.4,,0,22,33,44,2,8,,,,
+ab_w_ebonyknife,Ebony Throwing Knife,OAAB_Data.esm,crafting_gap_fill,knife,ebony,true,false,33.6,33.6,33.6,,0,34,51,68,1,7,,,,
+ab_w_glassdart,Glass Dart,OAAB_Data.esm,crafting_gap_fill,dart,glass,true,false,30,30,30,,0,28,42,56,3,10,,,,
+azura_star_unique,Звезда Азуры,Morrowind.esm,official,technical,basic,false,false,21.6,21.6,21.6,,0,10,15,20,1,5,,,,"Technical cut weapon-form record, not the Azura soul gem; excluded from proposed combat balance."
+black dart,Черный дротик,Tribunal.esm,official,dart,steel,false,false,24,24,24,100,0,80,80,80,2,5,frostdamage,35,1,Nominal AP override 100%; ordinary Marksman perk/quality scaling and final 80% cap apply.
+bleeder dart,Дротик вымогателя,Tribunal.esm,official,dart,steel,false,false,24,24,24,,0,16,24,32,2,5,firedamage,35,1,
+carmine dart,Карминовый дротик,Tribunal.esm,official,dart,steel,false,false,24,24,24,,0,16,24,32,2,5,shockdamage,35,1,
+centurion_projectile_dart,Гномский дротик,Tribunal.esm,official,dart,dwemer,false,false,26.4,26.4,26.4,,0,22,33,44,20,50,,,,Lootable/replenished by Tribunal scripts; Dwemer material explicitly assigned by user decision 2026-10-19.
+centurion_projectile_dart_shock,Гномский короткий дротик,Tribunal.esm,official,dart,dwemer,false,false,26.4,26.4,26.4,,0,22,33,44,20,50,shockdamage,25,1,Lootable/replenished by Tribunal scripts; Dwemer material explicitly assigned by user decision 2026-10-19.
+chitin throwing star,Хитиновая метательная звезда,Morrowind.esm,official,star,chitin,true,false,19.2,19.2,19.2,,0,8,12,16,2,3,,,,
+cruel flamestar,Жестокая огненная звезда,Morrowind.esm,official,star,silver,false,false,22.8,22.8,22.8,,0,18,27,36,2,5,firedamage,15,1,
+cruel shardstar,Жестокая осколочная звезда,Morrowind.esm,official,star,silver,false,false,22.8,22.8,22.8,,0,18,27,36,2,5,frostdamage,15,1,
+cruel sparkstar,Жестокая искрящая звезда,Morrowind.esm,official,star,silver,false,false,22.8,22.8,22.8,,0,18,27,36,2,5,shockdamage,15,1,
+cruel viperstar,Жестокая гадючья звезда,Morrowind.esm,official,star,silver,false,false,22.8,22.8,22.8,,0,18,27,36,2,5,frostdamage,15,1,
+daedric dart,Даэдрический дротик,Morrowind.esm,official,dart,daedric,true,false,38.4,38.4,38.4,,0,40,60,80,2,12,,,,
+dart_uniq_judgement,Стрела правосудия,Morrowind.esm,official,dart,daedric,false,false,38.4,38.4,38.4,,0,40,60,80,1,12,,,,
+ebony dart,Эбонитовый дротик,Morrowind.esm,official,dart,ebony,true,false,33.6,33.6,33.6,,0,34,51,68,2,10,,,,
+ebony dart_db_unique,Резной эбонитовый дротик,Tribunal.esm,official,dart,ebony,false,false,33.6,33.6,33.6,,0,34,51,68,2,10,,,,
+ebony throwing star,Эбонитов метательная звезда,Morrowind.esm,official,star,ebony,true,false,33.6,33.6,33.6,,0,34,51,68,2,10,,,,
+fine black dart,Прекрасный черный дротик,Tribunal.esm,official,dart,steel,false,false,24,24,24,100,0,80,80,80,1,10,frostdamage,35,1,Nominal AP override 100%; ordinary Marksman perk/quality scaling and final 80% cap apply.
+fine bleeder dart,Прекрасный дротик вымогателя,Tribunal.esm,official,dart,steel,false,false,24,24,24,,0,16,24,32,1,13,firedamage,35,1,
+fine carmine dart,Прекрасный карминовый дротик,Tribunal.esm,official,dart,steel,false,false,24,24,24,,0,16,24,32,3,7,shockdamage,35,1,
+fine spring dart,Прекрасный живой дротик,Tribunal.esm,official,dart,steel,false,false,24,24,24,100,0,80,80,80,55,110,,,,High native chop is replaced by the shared steel profile; no physical special override. Nominal AP override 100%; ordinary Marksman perk/quality scaling and final 80% cap apply.
+firebite star,Звезда огненного укуса,Morrowind.esm,official,star,chitin,false,false,19.2,19.2,19.2,,0,8,12,16,2,3,firedamage,10,1,
+flamestar,Пламенная звезда,Morrowind.esm,official,star,steel,false,false,24,24,24,,0,16,24,32,2,5,firedamage,10,1,
+flying viper,Летающая гадюка,Morrowind.esm,official,knife,iron,false,false,21.6,21.6,21.6,,0,12,18,24,1,3,shockdamage,25,1,
+glass throwing knife,Стеклянный метательный нож,Morrowind.esm,official,knife,glass,true,false,30,30,30,,0,28,42,56,1,6,,,,
+glass throwing star,Стеклянная метательная звезда,Morrowind.esm,official,star,glass,true,false,30,30,30,,0,28,42,56,2,9,,,,
+her dart,Ее дротик,Tribunal.esm,official,dart,silver,false,false,22.8,22.8,22.8,,0,18,27,36,2,5,shockdamage,35,1,
+iron throwing knife,Железный метательный нож,Morrowind.esm,official,knife,iron,true,false,21.6,21.6,21.6,,0,12,18,24,1,3,,,,
+shardstar,Звезда осколков,Morrowind.esm,official,star,steel,false,false,24,24,24,,0,16,24,32,2,5,frostdamage,10,1,
+silver dart,Серебряный дротик,Morrowind.esm,official,dart,silver,true,false,22.8,22.8,22.8,,0,18,27,36,2,5,,,,
+silver throwing star,Серебряная метательная звезда,Morrowind.esm,official,star,silver,true,false,22.8,22.8,22.8,,0,18,27,36,2,5,,,,
+sparkstar,Искрящая звезда,Morrowind.esm,official,star,steel,false,false,24,24,24,,0,16,24,32,2,5,shockdamage,10,1,
+spite_dart,Дротик Злобы,Tribunal.esm,official,dart,silver,false,false,22.8,22.8,22.8,,0,18,27,36,2,5,frostdamage,25,1,No exact reference found in the three official masters; not proof unavailable in Requiem. Spite Dart has a current developer starter grant.
+spring dart,Живой дротик,Tribunal.esm,official,dart,steel,false,false,24,24,24,100,0,80,80,80,50,100,,,,High native chop is replaced by the shared steel profile; no physical special override. Nominal AP override 100%; ordinary Marksman perk/quality scaling and final 80% cap apply.
+steel dart,Стальной дротик,Morrowind.esm,official,dart,steel,true,false,24,24,24,,0,16,24,32,2,5,,,,
+steel throwing knife,Стальной метательный нож,Morrowind.esm,official,knife,steel,true,false,24,24,24,,0,16,24,32,1,4,,,,
+steel throwing star,Стальная метательная звезда,Morrowind.esm,official,star,steel,true,false,24,24,24,,0,16,24,32,2,5,,,,
+t_com_adamant_dart,Adamantium Dart,Tamriel_Data.esm,crafting_gap_fill,dart,adamantium,true,false,31.2,31.2,31.2,,0,30,45,60,2,8,,,,
+t_com_adamant_knife,Adamantium Throwing Knife,Tamriel_Data.esm,crafting_gap_fill,knife,adamantium,true,false,31.2,31.2,31.2,,0,30,45,60,1,7,,,,
+t_com_adamant_star,Adamantium Throwing Star,Tamriel_Data.esm,crafting_gap_fill,star,adamantium,true,false,31.2,31.2,31.2,,0,30,45,60,2,8,,,,
+t_de_bonemold_dart_01,Bonemold Dart,Tamriel_Data.esm,crafting_gap_fill,dart,bonemold,true,false,20.4,20.4,20.4,,0,10,15,20,1,6,,,,
+t_de_bonemold_throwstar_01,Bonemold Throwing Star,Tamriel_Data.esm,crafting_gap_fill,star,bonemold,true,false,20.4,20.4,20.4,,0,10,15,20,2,6,,,,
+t_orc_regular_throwingknife_01,Orcish Throwing Knife,Tamriel_Data.esm,crafting_gap_fill,knife,orcish,true,false,27.6,27.6,27.6,,0,24,36,48,1,5,,,,
+t_orc_regular_throwingstar_01,Orcish Throwing Star,Tamriel_Data.esm,crafting_gap_fill,star,orcish,true,false,27.6,27.6,27.6,,0,24,36,48,2,7,,,,
+throwing knife of sureflight,Метательный нож уст. полета,Morrowind.esm,official,knife,steel,false,false,24,24,24,,0,16,24,32,1,4,,,,No exact reference found in the three official masters; not proof unavailable in Requiem.
+viperstar,Гадючья звезда,Morrowind.esm,official,star,steel,false,false,24,24,24,,0,16,24,32,2,5,frostdamage,10,1,

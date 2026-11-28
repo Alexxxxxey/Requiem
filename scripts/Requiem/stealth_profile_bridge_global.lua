@@ -3,6 +3,7 @@
 -- Broadcasts the player's resolved Sneak/perk profile to actor-local observers.
 
 local world = require('openmw.world')
+local theft = require('scripts.Requiem.property_theft_debug')
 local cached = nil
 
 local function sendTo(actor)
@@ -16,7 +17,9 @@ local function broadcast()
 end
 
 return {
+    engineHandlers = {onInit=theft.install,onLoad=function() cached=nil; theft.reset(); theft.install() end,onUpdate=theft.update},
     eventHandlers = {
+        RequiemPropertyPickupConfirm = theft.confirm,
         RequiemPlayerStealthProfileUpdate = function(data)
             if type(data) ~= 'table' or tonumber(data.version) ~= 1 then return end
             cached = data

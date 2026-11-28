@@ -1,6 +1,6 @@
 ---@omw-context player
 -- Morrowind Requiem v0.96z81fq
--- Detect Key + Detect Enchantment through-wall HUD markers.
+-- Shared categorized through-wall object HUD markers.
 --
 -- Native-Morrowind semantics retained:
 --   * loose matching item -> marker over the item
@@ -22,18 +22,8 @@ local util = require('openmw.util')
 local balance = require('scripts.Requiem.balance_config')
 
 local Actor = types.Actor
-local Armor = types.Armor
-local Book = types.Book
-local Clothing = types.Clothing
-local Container = types.Container
-local Item = types.Item
-local Miscellaneous = types.Miscellaneous
-local Weapon = types.Weapon
 
 local cfg = balance.detectObjects or {}
-local keyCfg = cfg.key or {}
-local enchantCfg = cfg.enchantment or {}
-local containerCfg = cfg.container or {}
 local TAG = '[Requiem:DetectObjects]'
 local LAYER = 'RequiemDetectObjects'
 local unitsPerFoot = math.max(0.001, tonumber(cfg.unitsPerFoot) or 22.1)
@@ -41,26 +31,22 @@ local scanInterval = math.max(0.02, tonumber(cfg.scanIntervalSeconds) or 0.18)
 local maxMarkersPerEffect = math.max(1, math.floor(tonumber(cfg.maxMarkersPerEffect) or 48))
 local pointTexture = ui.texture({ path = 'textures/Requiem/detect_life_point.png' })
 
-local detectors = {
-    key = {
-        effectId = tostring(keyCfg.effectId or 'requiem_detect_key'),
-        channelEffectId = tostring(keyCfg.channelEffectId or 'requiem_detect_key_channel'),
-        color = util.color.rgb(tonumber(keyCfg.colorR) or 1.0, tonumber(keyCfg.colorG) or 0.78, tonumber(keyCfg.colorB) or 0.18),
-        screenOffsetXRel = tonumber(keyCfg.screenOffsetXRel) or -0.010,
-    },
-    enchantment = {
-        effectId = tostring(enchantCfg.effectId or 'requiem_detect_enchantment'),
-        channelEffectId = tostring(enchantCfg.channelEffectId or 'requiem_detect_enchantment_channel'),
-        color = util.color.rgb(tonumber(enchantCfg.colorR) or 0.20, tonumber(enchantCfg.colorG) or 0.82, tonumber(enchantCfg.colorB) or 1.0),
-        screenOffsetXRel = tonumber(enchantCfg.screenOffsetXRel) or 0.010,
-    },
-    container = {
-        effectId = tostring(containerCfg.effectId or 'requiem_detect_container'),
-        channelEffectId = tostring(containerCfg.channelEffectId or 'requiem_detect_container_channel'),
-        color = util.color.rgb(tonumber(containerCfg.colorR) or 0.30, tonumber(containerCfg.colorG) or 1.00, tonumber(containerCfg.colorB) or 0.42),
-        screenOffsetXRel = tonumber(containerCfg.screenOffsetXRel) or 0.000,
-    },
-}
+local detectors = {}
+for _,category in ipairs({'key','enchantment','container'})do
+    local def=cfg[category]
+    detectors[category]={effectId=def.effectId,channelEffectId=def.channelEffectId}
+end
+
+local classification=require('scripts.Requiem.detection_classification')
+for _,category in ipairs({'ingredient','ore'})do
+    local def=balance.detection.spells[category]
+    detectors[category]={effectId=def.effectId,channelEffectId=def.channelEffectId}
+end
+for category,detector in pairs(detectors)do
+    local c=balance.detection.objectColors[category]
+    detector.color=util.color.rgb(c[1],c[2],c[3])
+    detector.screenOffsetXRel=balance.detection.objectOffsets[category]
+end
 
 local scanElapsed = 999.0
 local targets = {}
@@ -119,69 +105,14 @@ local function detectorMagnitudeFeet(detector)
 end
 
 local function currentMagnitudes()
-    return {
-        key = detectorMagnitudeFeet(detectors.key),
-        enchantment = detectorMagnitudeFeet(detectors.enchantment),
-        container = detectorMagnitudeFeet(detectors.container),
-    }
+    local universal=detectorMagnitudeFeet(balance.detection.spells.objects)
+    local values={}
+    for category,detector in pairs(detectors)do values[category]=math.max(universal,detectorMagnitudeFeet(detector)) end
+    return values
 end
-
-local function itemIsKey(item)
-    if not validObject(item) or not Miscellaneous.objectIsInstance(item) then return false end
-    local ok, record = pcall(Miscellaneous.record, item)
-    return ok and record ~= nil and record.isKey == true
-end
-
-local enchantedRecordResolvers = {
-    { type = Weapon, resolver = Weapon.record },
-    { type = Armor, resolver = Armor.record },
-    { type = Clothing, resolver = Clothing.record },
-    { type = Book, resolver = Book.record }, -- enchanted scrolls/books
-}
-
-local function itemIsEnchanted(item)
-    if not validObject(item) then return false end
-    for _, entry in ipairs(enchantedRecordResolvers) do
-        if entry.type.objectIsInstance(item) then
-            local ok, record = pcall(entry.resolver, item)
-            if not ok or not record then return false end
-            local enchant = record.enchant
-            return enchant ~= nil and tostring(enchant) ~= ''
-        end
-    end
+local function anyActive(values)
+    for _,v in pairs(values)do if v>0.001 then return true end end
     return false
-end
-
-local function inventoryFlags(inventory, wantKey, wantEnchantment)
-    local hasKey, hasEnchantment = false, false
-    if not inventory then return false, false, false end
-
-    local unresolved = false
-    local okResolved, resolved = pcall(function() return inventory:isResolved() end)
-    if okResolved and resolved == false then unresolved = true end
-
-    if wantKey then
-        local ok, items = pcall(function() return inventory:getAll(Miscellaneous) end)
-        if ok and items then
-            for _, item in ipairs(items) do
-                if itemIsKey(item) then hasKey = true; break end
-            end
-        end
-    end
-
-    if wantEnchantment then
-        for _, entry in ipairs(enchantedRecordResolvers) do
-            local ok, items = pcall(function() return inventory:getAll(entry.type) end)
-            if ok and items then
-                for _, item in ipairs(items) do
-                    if itemIsEnchanted(item) then hasEnchantment = true; break end
-                end
-            end
-            if hasEnchantment then break end
-        end
-    end
-
-    return hasKey, hasEnchantment, unresolved
 end
 
 local function objectDistance(obj)
@@ -189,18 +120,6 @@ local function objectDistance(obj)
     local ok, distance = pcall(function() return (obj.position - self.position):length() end)
     if not ok then return nil end
     return distance
-end
-
-local function addCandidate(list, host, hostKind, hasKey, hasEnchantment, distance, counts)
-    if not distance then return end
-    if hasKey then
-        list.key[#list.key + 1] = { host = host, hostKind = hostKind, distance = distance }
-        counts.key[hostKind] = counts.key[hostKind] + 1
-    end
-    if hasEnchantment then
-        list.enchantment[#list.enchantment + 1] = { host = host, hostKind = hostKind, distance = distance }
-        counts.enchantment[hostKind] = counts.enchantment[hostKind] + 1
-    end
 end
 
 local function markerId(detectorName, host)
@@ -356,110 +275,41 @@ local function updateMarker(target, detectorName, magnitudeFeet)
 end
 
 local function scanTargets(magnitudes)
-    targets = { key = {}, enchantment = {}, container = {} }
-    local wantKey = magnitudes.key > 0.001
-    local wantEnchantment = magnitudes.enchantment > 0.001
-    local wantContainer = magnitudes.container > 0.001
-    if not wantKey and not wantEnchantment and not wantContainer then clearMarkers(); return end
-
-    local ranges = {
-        key = magnitudes.key * unitsPerFoot,
-        enchantment = magnitudes.enchantment * unitsPerFoot,
-        container = magnitudes.container * unitsPerFoot,
-    }
-    local found = { key = {}, enchantment = {}, container = {} }
-    local counts = {
-        key = { world = 0, container = 0, actor = 0 },
-        enchantment = { world = 0, container = 0, actor = 0 },
-        container = { world = 0, container = 0, actor = 0 },
-    }
-    local unresolved = 0
-
-    -- Loose world items.
-    for _, item in ipairs(nearby.items) do
-        local distance = objectDistance(item)
-        if distance then
-            local hasKey = wantKey and distance <= ranges.key and itemIsKey(item)
-            local hasEnchantment = wantEnchantment and distance <= ranges.enchantment and itemIsEnchanted(item)
-            addCandidate(found, item, 'world', hasKey, hasEnchantment, distance, counts)
-        end
-    end
-
-    -- Container contents. One marker per containing object, regardless of how
-    -- many matching items it contains.
-    for _, container in ipairs(nearby.containers) do
-        local distance = objectDistance(container)
-        if distance and wantContainer and distance <= ranges.container then
-            found.container[#found.container + 1] = { host = container, hostKind = 'container', distance = distance }
-            counts.container.container = counts.container.container + 1
-        end
-        if distance and ((wantKey and distance <= ranges.key) or (wantEnchantment and distance <= ranges.enchantment)) then
-            local okInv, inventory = pcall(Container.inventory, container)
-            if okInv and inventory then
-                local hasKey, hasEnchantment, isUnresolved = inventoryFlags(
-                    inventory,
-                    wantKey and distance <= ranges.key,
-                    wantEnchantment and distance <= ranges.enchantment
-                )
-                if isUnresolved then unresolved = unresolved + 1 end
-                addCandidate(found, container, 'container', hasKey, hasEnchantment, distance, counts)
-            end
-        end
-    end
-
-    -- Actor inventories, including equipped items. The player is excluded.
-    for _, actor in ipairs(nearby.actors) do
-        if validObject(actor) and actor.id ~= self.id then
-            local distance = objectDistance(actor)
-            if distance and ((wantKey and distance <= ranges.key) or (wantEnchantment and distance <= ranges.enchantment)) then
-                local okInv, inventory = pcall(Actor.inventory, actor)
-                if okInv and inventory then
-                    local hasKey, hasEnchantment, isUnresolved = inventoryFlags(
-                        inventory,
-                        wantKey and distance <= ranges.key,
-                        wantEnchantment and distance <= ranges.enchantment
-                    )
-                    if isUnresolved then unresolved = unresolved + 1 end
-                    addCandidate(found, actor, 'actor', hasKey, hasEnchantment, distance, counts)
+    targets={}
+    local maxRange=0
+    for category,magnitude in pairs(magnitudes)do targets[category]={};maxRange=math.max(maxRange,magnitude*unitsPerFoot) end
+    local function scan(list,kind)
+        for _,host in ipairs(list)do
+            if host.id~=self.id then
+                local distance=objectDistance(host)
+                if distance and distance<=maxRange then
+                    local tags=classification.object(host,kind)
+                    for category,present in pairs(tags)do
+                        if present and magnitudes[category]>0 and distance<=magnitudes[category]*unitsPerFoot then
+                            local target={host=host,hostKind=kind,distance=distance,category=category}
+                            targets[category][#targets[category]+1]=target
+                        end
+                    end
                 end
             end
         end
     end
-
-    local keep = {}
-    for detectorName, list in pairs(found) do
-        table.sort(list, function(a, b) return a.distance < b.distance end)
-        local limit = math.min(#list, maxMarkersPerEffect)
-        for i = 1, limit do
-            targets[detectorName][i] = list[i]
-            keep[markerId(detectorName, list[i].host)] = true
-        end
+    scan(nearby.items,'world');scan(nearby.containers,'container');scan(nearby.actors,'actor')
+    local keep={}
+    for category,list in pairs(targets)do
+        table.sort(list,function(a,b)return a.distance<b.distance end)
+        for i=#list,maxMarkersPerEffect+1,-1 do list[i]=nil end
+        for _,target in ipairs(list)do keep[markerId(category,target.host)]=true end
     end
-    local remove = {}
-    for id in pairs(markers) do if not keep[id] then remove[#remove + 1] = id end end
-    for _, id in ipairs(remove) do destroyMarker(id) end
-
-    if cfg.debugLogging == true then
-        local signature = string.format('K%.1f:%d/%d/%d|E%.1f:%d/%d/%d|C%.1f:%d|U%d',
-            magnitudes.key, counts.key.world, counts.key.container, counts.key.actor,
-            magnitudes.enchantment, counts.enchantment.world, counts.enchantment.container, counts.enchantment.actor,
-            magnitudes.container, counts.container.container, unresolved)
-        if signature ~= lastDebugSignature then
-            lastDebugSignature = signature
-            if requiemDebugEnabled() then print(string.format('%s SCAN | key=%.1fft world=%d container=%d actor=%d | enchant=%.1fft world=%d container=%d actor=%d | containers=%.1fft count=%d | unresolvedInventories=%d | nearbyItems=%d nearbyContainers=%d nearbyActors=%d',
-                TAG,
-                magnitudes.key, counts.key.world, counts.key.container, counts.key.actor,
-                magnitudes.enchantment, counts.enchantment.world, counts.enchantment.container, counts.enchantment.actor,
-                magnitudes.container, counts.container.container,
-                unresolved, #nearby.items, #nearby.containers, #nearby.actors)) end
-        end
-    end
+    local remove={}
+    for id in pairs(markers)do if not keep[id]then remove[#remove+1]=id end end
+    for _,id in ipairs(remove)do destroyMarker(id)end
 end
 
 local function onFrame(dt)
     if cfg.enabled == false or core.isWorldPaused() then clearMarkers(); return end
     local magnitudes = currentMagnitudes()
-    if magnitudes.key <= 0.001 and magnitudes.enchantment <= 0.001 and magnitudes.container <= 0.001 then
+    if not anyActive(magnitudes) then
         targets = { key = {}, enchantment = {}, container = {} }
         clearMarkers()
         return

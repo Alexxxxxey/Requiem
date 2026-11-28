@@ -36,6 +36,7 @@ local types = require('openmw.types')
 local balance = require('scripts.Requiem.balance_config')
 local pure = require('scripts.Requiem.pure_bonuses')
 local equipmentStats = require('scripts.Requiem.equipment_stats')
+local meleeHandling = require('scripts.Requiem.melee_handling_rules')
 local weaponSpecializations = require('scripts.Requiem.weapon_specializations')
 local cfg = (balance.combat or {}).attackTempo or {}
 local modeCfg = (balance.combat or {}).attackModes or {}
@@ -44,6 +45,10 @@ local movementCfg = balance.movement or {}
 
 local Actor = types.Actor
 local Weapon = types.Weapon
+local swimMelee = require('scripts.Requiem.swim_melee').new()
+local airborne = require('scripts.Requiem.airborne_attack')
+local groundChop, savedChopSide
+local physicalGroup, deniedGroup, airUseLatch
 
 local activeAttack = false
 local attackElapsed = 0.0
@@ -62,19 +67,22 @@ local normalReleaseDelayed = false
 local normalReleaseDelaySerial = -1
 local forcedReleaseMode = nil
 local forcedReleaseModeSerial = -1
-local sprintPowerGateSerial = -1
+local swimmingWindup = false
+local powerStaminaAdmitted = nil
 local powerCommitmentKind = 'NONE'
 local powerFixedMovement = 0.0
 local powerFixedSideMovement = 0.0
 local powerChargeActive = false
 local powerFinalStopRemaining = 0.0
 local powerMovingStepRemaining = 0.0
+local attackStartedRunning = false
 local powerMovementRecoveryRemaining = 0.0
 local powerRecoveryInputLockLoggedSerial = -1
 local powerChargeStrikeRemaining = 0.0
 local powerChargeStrikeDuration = 0.0
 local powerChargeStrikeSerial = -1
 local powerChargeStrikeAttackType = nil
+local meleeStrike = nil
 
 local PROFILE_BY_TYPE = {
     [Weapon.TYPE.ShortBladeOneHand] = 'shortBlade1H',
@@ -131,17 +139,37 @@ local function getWeaponRecord()
     return record, item
 end
 
+-- Managed construction subtypes refine the existing family cadence. Keep
+-- their keys separate from legacy families so an unmanaged external weapon
+-- can never inherit a managed rating merely because the family name matches.
+local handlingProfiles = {}
+local HANDLING_PREFIX = 'handling:'
+local function handlingProfileConfig(id)
+    if not id then return nil end
+    if handlingProfiles[id] then return handlingProfiles[id] end
+    local profile = meleeHandling.tempoProfile(id)
+    if not profile then return nil end
+    handlingProfiles[id] = profile
+    return profile
+end
+
 local function getProfile()
     local record, item = getWeaponRecord()
     if not record then
         return 'handToHand', nil
     end
     local stats = equipmentStats.getWeaponStats(item or record)
+    if stats and handlingProfileConfig(stats.handlingProfile) then
+        return HANDLING_PREFIX .. stats.handlingProfile, record
+    end
     local explicitProfile = stats and stats.speedProfile or nil
     return explicitProfile or PROFILE_BY_TYPE[record.type], record
 end
 
 local function getProfileConfig(profileName)
+    if type(profileName) == 'string' and profileName:sub(1, #HANDLING_PREFIX) == HANDLING_PREFIX then
+        return handlingProfileConfig(profileName:sub(#HANDLING_PREFIX + 1))
+    end
     local profiles = cfg.profiles or {}
     local profile = profiles[profileName]
     if type(profile) ~= 'table' then return nil end
@@ -159,12 +187,20 @@ local function weaponPerkSpeedMultiplier(subtype)
     -- Racial/general Attack Speed is weapon-only. Hand-to-Hand keeps its own
     -- cadence, while every equipped melee weapon receives the same multiplier.
     local record = select(1, getWeaponRecord())
+    local bonuses = pure.get(self, 'attackSpeedPercent', 'attackSlowMultiplier') or {}
     local racialMultiplier = 1.0
     if record then
+        local weaponSpeedPercent = math.max(0.0, number(bonuses.attackSpeedPercent, 0.0))
+        -- The subtype is captured for released Strike/Recovery phases; a
+        -- weapon swap must not reclassify that already-started attack.
+        if subtype == 'shortblade_1h' then
+            weaponSpeedPercent = weaponSpeedPercent
+                + math.max(0.0, number(pure.effectMagnitude(self, 'shortBladeAttackSpeed'), 0.0))
+        end
         racialMultiplier = math.max(0.05,
-            1.0 + math.max(0.0, number((pure.get(self) or {}).attackSpeedPercent, 0.0)) / 100.0)
+            1.0 + weaponSpeedPercent / 100.0)
     end
-    return perkMultiplier * racialMultiplier
+    return math.max(0.05, perkMultiplier * racialMultiplier * (bonuses.attackSlowMultiplier or 1))
 end
 
 local function baseThresholdSeconds(profileName)
@@ -222,14 +258,6 @@ local function physicalUseHeld()
     return false
 end
 
-local function movementMagnitude()
-    local controls = self.controls
-    if not controls then return 0.0 end
-    local forward = number(controls.movement, 0.0)
-    local side = number(controls.sideMovement, 0.0)
-    return math.sqrt(forward * forward + side * side)
-end
-
 local function currentWeaponSubtype()
     local _, record = getProfile()
     if not record then return nil end
@@ -262,14 +290,16 @@ local function sprintRequested()
     -- Compatibility fallback only when RequiemMovement is unavailable/failed.
     -- It still cannot bypass the Fatigue gate above.
     local sprintInput = I.RequiemSprintInput
-    if sprintInput then
+    if sprintInput and self.controls and self.controls.run and
+        require('scripts.Requiem.movement_ramp').allowsForwardSprint(
+            self.controls, movementCfg.movementInputThreshold, input.getRangeActionValue) then
         if type(sprintInput.isCustomPressed) == 'function' then
             local ok, value = pcall(sprintInput.isCustomPressed)
-            if ok and value == true then return movementMagnitude() > number(moveCfg.movementInputThreshold, 0.05) end
+            if ok and value == true then return true end
         end
         if type(sprintInput.isRunPressed) == 'function' then
             local ok, value = pcall(sprintInput.isRunPressed)
-            if ok and value == true then return movementMagnitude() > number(moveCfg.movementInputThreshold, 0.05) end
+            if ok and value == true then return true end
         end
     end
     return false
@@ -341,7 +371,13 @@ local function classifyElapsed(elapsed)
     if forcedReleaseModeSerial == attackSerial and forcedReleaseMode ~= nil then
         return forcedReleaseMode
     end
-    return elapsed >= thresholdSeconds() and 'POWER' or 'NORMAL'
+    if elapsed < thresholdSeconds() or Actor.isSwimming(self) then return 'NORMAL' end
+    if powerStaminaAdmitted == nil then
+        local stamina = I.RequiemAttackStamina
+        powerStaminaAdmitted = stamina and stamina.canAffordPowerAttack
+            and stamina.canAffordPowerAttack() == true or false
+    end
+    return powerStaminaAdmitted and 'POWER' or 'NORMAL'
 end
 
 local function movementLockEnabled()
@@ -375,6 +411,10 @@ local function movementLockState()
         chargeActive = powerChargeActive == true,
         standing = powerCommitmentKind == 'STANDING',
         moving = powerCommitmentKind == 'MOVING' or powerCommitmentKind == 'CHARGE',
+        runBurstActive = powerCommitmentKind == 'MOVING'
+            and powerMovingStepRemaining > 0.0
+            and powerMovementPhase == 'MOVING_STRIKE_TO_RECOVERY'
+            and Actor.canMove(self) and not Actor.isSwimming(self) and Actor.isOnGround(self),
         fixedMovement = powerFixedMovement,
         fixedSideMovement = powerFixedSideMovement,
         heldSeconds = attackElapsed,
@@ -479,6 +519,75 @@ local function currentReleaseContext()
     }
 end
 
+local function captureMeleeStrike(groupName, startKey, context)
+    local direction = tostring(startKey or ''):lower():match('(%a+) max attack$')
+    local directions = { chop = 'Chop', slash = 'Slash', thrust = 'Thrust' }
+    local attackType = directions[direction]
+    local record, weapon = getWeaponRecord()
+    if not attackType or not record or not weapon then return end
+    -- The engine may request Strike before onUpdate observes button-up. Freeze
+    -- the same release context now rather than replacing it on that later tick.
+    if not releaseContext or releaseContext.serial ~= attackSerial then
+        releaseContext = context
+    end
+    if meleeStrike and meleeStrike.serial == attackSerial then return end
+    local power = context.mode == 'POWER'
+    meleeStrike = {
+        active = true, serial = attackSerial, weapon = weapon,
+        weaponId = tostring(record.id or weapon.recordId or ''),
+        attackType = attackType, mode = context.mode,
+        rawCharge = clamp01(power and modeCfg.powerSyntheticStrength or modeCfg.normalSyntheticStrength),
+        group = tostring(groupName or ''):lower(),
+        chargeActive = power and powerChargeActive == true,
+    }
+end
+
+local function getMeleeStrikeState()
+    if not meleeStrike then return nil end
+    -- A physics step can take the actor off the ground immediately before Hit.
+    -- The contact owner reads this state again at the actual marker.
+    if meleeStrike.active and airborne.inJump(Actor,self) then
+        meleeStrike.active,meleeStrike.cancelled=false,true
+    end
+    return {
+        active = meleeStrike.active, serial = meleeStrike.serial,
+        weapon = meleeStrike.weapon, weaponId = meleeStrike.weaponId,
+        attackType = meleeStrike.attackType, mode = meleeStrike.mode,
+        rawCharge = meleeStrike.rawCharge, group = meleeStrike.group,
+        chargeActive = meleeStrike.chargeActive,
+        cancelled = meleeStrike.cancelled == true,
+        chargeWindowActive = meleeStrike.active and meleeStrike.chargeActive
+            and powerChargeStrikeSerial == meleeStrike.serial and powerChargeStrikeRemaining > 0,
+    }
+end
+
+local function ownedVisualStrike(context)
+    if self.type ~= types.Player or not ((balance.combat or {}).meleeContact or {}).enabled then return nil end
+    if not meleeStrike or meleeStrike.cancelled or meleeStrike.serial ~= context.serial then return nil end
+    local _, weapon = getWeaponRecord()
+    if weapon ~= meleeStrike.weapon then return nil end
+    if not require('scripts.Requiem.bow_enchantments').ownsPhysicalContact(weapon) then return nil end
+    return meleeStrike
+end
+
+local function setAnimationOption(options, key, legacyKey, value)
+    options[key] = value
+    if options[legacyKey] ~= nil then options[legacyKey] = value end
+end
+
+local function releasedStrikeStartPoint(groupName, startKey, stopKey, strike)
+    local maximum = animationKeyTime(groupName, startKey)
+    local hit = animationKeyTime(groupName, stopKey)
+    local minimum = animationKeyTime(groupName, tostring(startKey):gsub(' max attack$', ' min hit'))
+    local ratio = 1.0
+    if minimum and maximum and hit and maximum <= minimum and minimum < hit then
+        ratio = (minimum - maximum) / (hit - maximum)
+    end
+    -- Native forced misses erase mAttackStrength. Recover the released visual
+    -- segment without changing the central target duration or native audio.
+    return (1.0 - strike.rawCharge) * ratio
+end
+
 local function debugPhase(phase, groupName, startKey, stopKey, target, nativeDuration, speed, context, startPoint)
     if cfg.debugLogging == false then return end
 
@@ -507,6 +616,10 @@ end
 
 local function modifyAttackAnimation(groupName, options)
     if cfg.enabled == false or type(options) ~= 'table' then return end
+    if options.requiemStaffCast == true then
+        if meleeStrike then meleeStrike.active = false; meleeStrike.cancelled = true end
+        return -- Cosmetic staff cast, not a melee swing.
+    end
 
     -- v0.96z29: ranged SHOOT timing belongs exclusively to ranged_handling.lua.
     -- Do not let a stale melee releaseContext rewrite bow/crossbow follow/reload
@@ -516,18 +629,23 @@ local function modifyAttackAnimation(groupName, options)
         and (currentRecord.type == Weapon.TYPE.MarksmanBow
             or currentRecord.type == Weapon.TYPE.MarksmanCrossbow)
     then
+        if meleeStrike then meleeStrike.active = false; meleeStrike.cancelled = true end
         return
     end
 
     local startKey = optionValue(options, 'startKey', 'startkey', 'start')
     local stopKey = optionValue(options, 'stopKey', 'stopkey', 'stop')
     local startPoint = optionValue(options, 'startPoint', 'startpoint', 0.0)
+    local swimStrike
+    local waterAttack = Actor.isSwimming(self) or (swimmingWindup and endsWith(stopKey, ' hit'))
+    startKey, stopKey, swimStrike = swimMelee.apply(groupName, options, startKey, stopKey, waterAttack)
 
     -- VISUAL WIND-UP: the full "max attack" pose still lands exactly on the
     -- Power threshold. v0.83 additionally prevents an early button release from
     -- leaving this same animation before the profile's minimum Normal wind-up.
     -- Attack Speed scales both Normal/Power timing and the later phases.
     if endsWith(stopKey, ' max attack') then
+        meleeStrike = nil
         local profileName = select(1, getProfile())
         if not profileName or not getProfileConfig(profileName) then return end
 
@@ -548,7 +666,7 @@ local function modifyAttackAnimation(groupName, options)
                 '[Requiem:AttackTempo:WARN] WINDUP text keys unavailable | profile=%s group=%s | %s -> %s',
                 tostring(profileName), tostring(groupName), tostring(startKey), tostring(stopKey))) end
         end
-        return
+        return swimStrike
     end
 
     local context = currentReleaseContext()
@@ -558,6 +676,13 @@ local function modifyAttackAnimation(groupName, options)
     -- can skip part of that section for weaker/native short holds, so calculate
     -- the *remaining* native duration before converting it to our target time.
     if endsWith(startKey, ' max attack') and endsWith(stopKey, ' hit') then
+        if swimStrike then context.mode = 'NORMAL' end
+        captureMeleeStrike(groupName, startKey, context)
+        local owned = ownedVisualStrike(context)
+        if owned then
+            startPoint = releasedStrikeStartPoint(groupName, startKey, stopKey, owned)
+            setAnimationOption(options, 'startPoint', 'startpoint', startPoint)
+        end
         if context.mode == 'POWER' and powerChargeActive == true then
             local lower = tostring(startKey or ''):lower()
             if lower:find('thrust', 1, true) then
@@ -583,13 +708,27 @@ local function modifyAttackAnimation(groupName, options)
                 tostring(context.mode), tostring(context.profile), tostring(groupName),
                 tostring(startKey), tostring(stopKey))) end
         end
-        return
+        return swimStrike
     end
 
-    -- RECOVERY: OpenMW selects small/medium/large follow animations based on
-    -- native attack strength. We keep that visual choice, but normalize the
-    -- section's real duration separately from the strike.
+    -- RECOVERY: native misses always choose small follow. Owned contacts use
+    -- the released Normal/Power visual while keeping the established separate
+    -- visual playback and mechanical recovery durations.
     if contains(startKey, 'follow start') and contains(stopKey, 'follow stop') then
+        local owned = ownedVisualStrike(context)
+        if owned then
+            local follow = owned.mode == 'POWER' and 'large' or 'medium'
+            local prefix = owned.attackType:lower() .. ' ' .. follow .. ' follow '
+            local first, last = prefix .. 'start', prefix .. 'stop'
+            local firstTime, lastTime = animationKeyTime(groupName, first), animationKeyTime(groupName, last)
+            if firstTime and lastTime and lastTime > firstTime then
+                startKey, stopKey = first, last
+                setAnimationOption(options, 'startKey', 'startkey', startKey)
+                setAnimationOption(options, 'stopKey', 'stopkey', stopKey)
+                setAnimationOption(options, 'startPoint', 'startpoint', 0.0)
+            end
+        end
+        if meleeStrike then meleeStrike.active = false end
         -- v0.84l keeps the clean v0.84j STRIKE -> RECOVERY boundary stop.
         -- Unlike v0.84k, that stop is no longer tied to the full mechanical
         -- recovery; it lasts only through the native visual follow animation.
@@ -660,7 +799,35 @@ local function modifyAttackAnimation(groupName, options)
                 tostring(context.mode), tostring(context.profile), tostring(groupName),
                 tostring(startKey), tostring(stopKey))) end
         end
+        return swimStrike
     end
+end
+
+local function blockInJump()
+    return Actor.getStance(self)==Actor.STANCE.Weapon and airborne.inJump(Actor,self)
+end
+
+local function suppressAirInput(held)
+    if not blockInJump() then
+        if not held or Actor.getStance(self)~=Actor.STANCE.Weapon then airUseLatch=false end
+        if not airUseLatch then return false end
+    else
+        airUseLatch=held
+        if physicalGroup then
+            deniedGroup=physicalGroup
+            if animation.isPlaying(self,physicalGroup) then animation.cancel(self,physicalGroup) end
+            physicalGroup=nil
+        end
+        if groundChop then groundChop.stop() end
+        if meleeStrike and meleeStrike.active then meleeStrike.active=false;meleeStrike.cancelled=true end
+        if activeAttack then
+            activeAttack,normalReleaseDelayed,swimmingWindup,powerWindupLocked=false,false,false,false
+            attackElapsed,releaseContext,powerStaminaAdmitted=0,nil,nil
+            if powerPostReleaseRemaining<=0 then resetPowerCommitment();powerMovementPhase='NONE' end
+        end
+    end
+    self.controls.use=self.ATTACK_TYPE.NoAttack
+    return true
 end
 
 local function isMeleeAttackActive()
@@ -674,6 +841,8 @@ local function onUpdate(dt)
     if cfg.enabled == false then return end
 
     local delta = math.max(0.0, number(dt, 0.0))
+
+    powerMovingStepRemaining = math.max(0.0, powerMovingStepRemaining - delta)
 
     if powerChargeStrikeRemaining > 0.0 then
         powerChargeStrikeRemaining = math.max(0.0, powerChargeStrikeRemaining - delta)
@@ -746,10 +915,13 @@ local function onUpdate(dt)
         end
     end
 
-    local attacking = isMeleeAttackActive()
+    local attacking = not suppressAirInput(physicalUseHeld()) and isMeleeAttackActive()
 
     if attacking then
         if not activeAttack then
+            attackStartedRunning = self.controls.run == true and not sprintRequested()
+                and number(self.controls.movement, 0.0) > number(moveCfg.movementInputThreshold, 0.05)
+                and math.abs(number(self.controls.sideMovement, 0.0)) <= number(moveCfg.movementInputThreshold, 0.05)
             activeAttack = true
             attackElapsed = 0.0
             attackSerial = attackSerial + 1
@@ -760,6 +932,8 @@ local function onUpdate(dt)
             normalReleaseDelaySerial = -1
             forcedReleaseMode = nil
             forcedReleaseModeSerial = -1
+            swimmingWindup = false
+            powerStaminaAdmitted = nil
             if self.controls.use ~= self.ATTACK_TYPE.NoAttack then
                 heldAttackType = self.controls.use
             end
@@ -768,16 +942,16 @@ local function onUpdate(dt)
         end
         attackElapsed = attackElapsed + delta
 
-        -- v0.84 Sprint gate. Without the matching Charge perk an attack held
-        -- during Sprint is resolved as NORMAL at the minimum Normal wind-up; it
-        -- never reaches the Power threshold. With Charge, it remains eligible
-        -- for the Power auto-release below.
-        if moveCfg.sprintPowerRequiresCharge ~= false
-            and sprintRequested()
-            and not chargeUnlocked(currentWeaponSubtype())
+        -- A swing that entered water during preparation stays Normal through
+        -- release, including a shoreline crossing before the minimum wind-up.
+        swimmingWindup = swimmingWindup or Actor.isSwimming(self) and Actor.getStance(self) == Actor.STANCE.Weapon
+        if swimmingWindup then
+            forcedReleaseMode, forcedReleaseModeSerial = 'NORMAL', attackSerial
+        end
+        if (swimmingWindup or moveCfg.sprintPowerRequiresCharge ~= false
+            and sprintRequested() and not chargeUnlocked(currentWeaponSubtype()))
             and attackElapsed >= normalWindupSeconds()
-            and sprintPowerGateSerial ~= attackSerial then
-            sprintPowerGateSerial = attackSerial
+            and powerAutoReleaseSerial ~= attackSerial then
             forcedReleaseMode = 'NORMAL'
             forcedReleaseModeSerial = attackSerial
             powerAutoReleaseSerial = attackSerial
@@ -785,13 +959,16 @@ local function onUpdate(dt)
             self.controls.use = self.ATTACK_TYPE.NoAttack
             if cfg.debugLogging ~= false then
                 if requiemDebugEnabled() then print(string.format(
-                    '[Requiem:SprintPowerGate] DENY | serial=%d subtype=%s | sprint=true charge=false | elapsed=%.3fs normalMin=%.3fs -> NORMAL release',
-                    attackSerial, tostring(currentWeaponSubtype() or '-'), attackElapsed, normalWindupSeconds())) end
+                    '[Requiem:NormalRelease] serial=%d reason=%s | elapsed=%.3fs normalMin=%.3fs',
+                    attackSerial, swimmingWindup and 'swim' or 'sprint', attackElapsed, normalWindupSeconds())) end
             end
             return
         end
 
+        -- Resolve stamina admission before commitment/auto-release/payment.
+        local admittedMode = classifyElapsed(attackElapsed)
         if movementLockEnabled()
+            and admittedMode == 'POWER'
             and attackElapsed >= thresholdSeconds()
             and powerCommitmentKind == 'NONE' then
             capturePowerCommitment()
@@ -824,11 +1001,16 @@ local function onUpdate(dt)
         local held = attackElapsed
         local mode = classifyElapsed(held)
         local profileName, record = getProfile()
+        if releaseContext and releaseContext.serial == attackSerial then
+            profileName = releaseContext.profile
+            mode = releaseContext.mode
+            held = releaseContext.held
+        end
         activeAttack = false
         powerWindupLocked = false
 
         if profileName then
-            releaseContext = {
+            releaseContext = releaseContext or {
                 serial = attackSerial,
                 profile = profileName,
                 recordSpeed = record and number(record.speed, 0.0) or nil,
@@ -837,6 +1019,7 @@ local function onUpdate(dt)
                 held = held,
                 provisional = false,
             }
+            releaseContext.provisional = false
 
             local profile = getProfileConfig(profileName) or {}
             local attackSpeed = weaponPerkSpeedMultiplier(releaseContext.subtype)
@@ -863,6 +1046,15 @@ local function onUpdate(dt)
                         -- then releases movement when native visual Recovery completes.
                         powerMovementPhase = 'MOVING_STRIKE_TO_RECOVERY' 
                         powerMovingStepRemaining = 0.0
+                        local burst = moveCfg.runningPowerBurst or {}
+                        if burst.enabled ~= false and attackStartedRunning and not sprintRequested()
+                            and powerFixedMovement > number(moveCfg.movementInputThreshold, 0.05)
+                            and math.abs(powerFixedSideMovement) <= number(moveCfg.movementInputThreshold, 0.05)
+                            and not Actor.isSwimming(self) and Actor.isOnGround(self)
+                            and Actor.canMove(self) then
+                            powerMovingStepRemaining = math.min(number(strike, 0.0),
+                                math.max(0.0, number(burst.durationSeconds, 0.18)))
+                        end
                         if moveCfg.debugLogging ~= false then
                             if requiemDebugEnabled() then print(string.format(
                                 '[Requiem:PowerCommitment] BOUNDARY WINDOW | profile=%s | strike=%.3fs recovery=%.3fs total=%.3fs | locomotion=WALK until Recovery starts',
@@ -915,12 +1107,14 @@ local function onUpdate(dt)
 end
 
 local function onFrame(_dt)
-    if cfg.enabled == false then return end
 
     local held = physicalUseHeld()
     lastPhysicalUseHeld = held
+    if suppressAirInput(held) then return end
+    if groundChop then groundChop.update() end
+    if cfg.enabled == false then return end
 
-    if autoReleaseEnabled() and powerAutoReleaseLatched then
+    if (autoReleaseEnabled() or swimmingWindup) and powerAutoReleaseLatched then
         if held then
             self.controls.use = self.ATTACK_TYPE.NoAttack
         else
@@ -991,14 +1185,14 @@ local function currentMeleeMode()
     -- as combat_stamina. In v0.81 auto-release can set controls.use=NoAttack
     -- before those systems finish their own timers, so they must not reclassify
     -- the attack from a slightly lagging local elapsed value.
-    if activeAttack then
-        return classifyElapsed(attackElapsed)
-    end
     if releaseContext and releaseContext.serial == attackSerial then
         return releaseContext.mode
     end
+    if activeAttack then
+        return classifyElapsed(attackElapsed)
+    end
     if powerAutoReleaseLatched and powerAutoReleaseSerial == attackSerial then
-        return 'POWER'
+        return classifyElapsed(attackElapsed)
     end
     return nil
 end
@@ -1028,8 +1222,16 @@ local function getChargeStrikeState()
     }
 end
 
-local function onLoad()
+local function onLoad(data)
+    savedChopSide=data and data.nextChopSide
+    if groundChop then groundChop.load(savedChopSide) end
+    physicalGroup=nil
+    deniedGroup=data and data.deniedGroup
+    airUseLatch=data and data.airUseLatch==true
+    swimMelee.reset()
+    meleeStrike = nil
     activeAttack = false
+    attackStartedRunning = false
     attackElapsed = 0.0
     attackSerial = 0
     releaseContext = nil
@@ -1047,7 +1249,8 @@ local function onLoad()
     normalReleaseDelaySerial = -1
     forcedReleaseMode = nil
     forcedReleaseModeSerial = -1
-    sprintPowerGateSerial = -1
+    swimmingWindup = false
+    powerStaminaAdmitted = nil
     powerFinalStopRemaining = 0.0
     powerMovingStepRemaining = 0.0
     powerMovementRecoveryRemaining = 0.0
@@ -1055,15 +1258,64 @@ local function onLoad()
 end
 
 if I.AnimationController and I.AnimationController.addPlayBlendedAnimationHandler then
-    I.AnimationController.addPlayBlendedAnimationHandler(modifyAttackAnimation)
+    I.AnimationController.addPlayBlendedAnimationHandler(function(group, options)
+        if options.skip then return end
+        if options.requiemStaffCast then
+            modifyAttackAnimation(group,options)
+            if groundChop then groundChop.stop() end
+            return
+        end
+        if groundChop and (group:match('^hit') or group:match('^knock') or group:match('^death') or group=='block') then
+            groundChop.stop()
+        end
+        local first=options.startKey or options.startkey or ''
+        local direction=first:match('^(%a+) ')
+        if direction=='shoot' or direction=='throw' or direction=='chop' or direction=='slash' or direction=='thrust' then
+            local windup=first==direction..' start'
+            if blockInJump() or airUseLatch or (not windup and deniedGroup==group) then
+                options.skip=true
+                deniedGroup=group
+                return
+            end
+            if windup then deniedGroup=nil; physicalGroup=group end
+            if first:find('follow',1,true) then physicalGroup=nil end
+        end
+        local swim=modifyAttackAnimation(group, options)
+        if options.skip then return end
+        if swim then
+            local movement = I.RequiemMovement
+            if movement and movement.showForwardSwimThrust and movement.showForwardSwimThrust(group, options) then
+                options.blendMask, options.blendmask = 0, 0
+            end
+        elseif group=='weapononehand' and I.AnimationController.playBlendedAnimation then
+            if not groundChop then
+                groundChop=require('scripts.Requiem.ground_chop_animation').new()
+                groundChop.load(savedChopSide)
+            end
+            groundChop.apply(group,options)
+        end
+    end)
+end
+if I.AnimationController and I.AnimationController.addAnimationEndedHandler then
+    I.AnimationController.addAnimationEndedHandler(function(groupName, info)
+        if meleeStrike and tostring(groupName or ''):lower() == meleeStrike.group
+            and type(info) == 'table'
+            and endsWith(info.startKey or info.startkey, ' max attack')
+            and endsWith(info.stopKey or info.stopkey, ' hit') then
+            -- A completed Strike already emitted its Hit key; interruption must
+            -- not leave a later unrelated Hit key able to reuse this release.
+            meleeStrike.active = false
+            meleeStrike.cancelled = number(info.completion, 0) < 1
+        end
+    end)
 end
 
-if requiemDebugEnabled() then print('[Requiem:AttackTempo] v0.87b armed | CHARGE SWEPT-CONTACT STATE + v0.84m SPRINT-ELIGIBILITY GATE | Charge exposes exact Strike window + attack direction for non-blocking contact fallback; zero-Fatigue moving Power stays WALK/non-Charge; v0.84l visual Recovery movement release retained | v0.83 attack timings retained') end
+if requiemDebugEnabled() then print('[Requiem:AttackTempo] v0.87b armed | CHARGE SWEPT-CONTACT STATE + v0.84m SPRINT-ELIGIBILITY GATE | Charge exposes exact Strike window + attack direction for non-blocking contact fallback; full-Fatigue admission required for player Power; v0.84l visual Recovery movement release retained | v0.83 attack timings retained') end
 
 return {
     interfaceName = 'RequiemAttackTempo',
     interface = {
-        version = 10,
+        version = 11,
         isPowerMovementLocked = isPowerMovementLocked,
         getPowerMovementLockState = movementLockState,
         isPowerCommitmentActive = isPowerCommitmentActive,
@@ -1072,8 +1324,13 @@ return {
         getCurrentPowerThresholdSeconds = currentPowerThresholdSeconds,
         getCurrentNormalWindupSeconds = currentNormalWindupSeconds,
         getChargeStrikeState = getChargeStrikeState,
+        getMeleeStrikeState = getMeleeStrikeState,
     },
     engineHandlers = {
+        onSave = function()
+            return {nextChopSide=groundChop and groundChop.save() or savedChopSide,
+                deniedGroup=deniedGroup,airUseLatch=airUseLatch or nil}
+        end,
         onFrame = onFrame,
         onUpdate = onUpdate,
         onLoad = onLoad,

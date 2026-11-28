@@ -18,6 +18,25 @@ local Weapon = types.Weapon
 local cfg = ((balance.perks or {}).pickpocket or {})
 local M = {}
 
+-- Shared entry/lifetime/transfer gate. This is body orientation and reach,
+-- independent of Sneak stance, awareness, lighting, hearing and witnesses.
+function M.accessReason(player, target, ignoreDistance, admittedReach)
+    if cfg.enabled == false then return 'disabled' end
+    if not player or not target or not player:isValid() or not target:isValid()
+        or not types.NPC.objectIsInstance(target) or target.id == player.id then return 'target' end
+    if target.enabled == false or types.Actor.isDead(target) or types.Actor.isDead(player) then return 'target' end
+    if not player.cell or not target.cell or not player.cell:isInSameSpace(target) then return 'space' end
+    local delta = player.position - target.position
+    local access = cfg.access
+    if not ignoreDistance and not require('scripts.Requiem.world_interaction_range').originsInRange(player,target,admittedReach) then return 'distance' end
+    local horizontal = math.sqrt(delta.x * delta.x + delta.y * delta.y)
+    if horizontal == 0 then return 'facing' end
+    local yaw = target.rotation:getYaw()
+    local forward = (delta.x * math.sin(yaw) + delta.y * math.cos(yaw)) / horizontal
+    if forward >= -math.cos(math.rad(access.rearHalfAngleDegrees)) then return 'facing' end
+    return nil
+end
+
 local function number(v, fallback)
     v = tonumber(v)
     if v == nil then return fallback or 0 end
@@ -165,6 +184,11 @@ function M.perkTier(status)
     if status.skilledPickpocket == true then return 2 end
     if status.nimbleFingers == true then return 1 end
     return 0
+end
+
+function M.effectivePerkTier(rawTier, bonus)
+    return math.min(3, math.max(0, math.floor(number(rawTier, 0)))
+        + math.max(0, math.floor(number(bonus, 0))))
 end
 
 function M.successXp(tier, targetLevel)

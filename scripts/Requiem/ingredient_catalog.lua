@@ -2,11 +2,10 @@
 -- Generated canonical ingredient provenance catalog.
 -- Data source: user-provided esmtool INGR dumps for Morrowind, Tribunal, Bloodmoon, Tamriel_Data and OAAB_Data.
 --
--- IMPORTANT: This file is infrastructure only in v0.57f. It is not loaded by gameplay code yet,
--- and therefore does not alter Alchemy, food, crafting, economy, inventory categories or item effects.
+-- Provenance metadata used by ingredient_database; gameplay classification is separate.
 -- record.id (normalized to lowercase) is the authoritative lookup key.
 
-return {
+local M = {
     version = 1,
     provenanceRule = 'first_esm_occurrence',
     counts = {
@@ -954,3 +953,13 @@ return {
         ['t_ingspiceaka_salt_01'] = { source = 'Tamriel Data', sourceGroup = 'td' },
     },
 }
+
+-- Manufactured powders have their own Requiem provenance, independent of the
+-- source mod that supplies the gemstone and its existing resource classification.
+for _, powder in ipairs(require('scripts.Requiem.gem_powder_catalog').powders) do
+    M.items[powder.resultId] = { source = 'Requiem', sourceGroup = 'requiem' }
+    M.counts.requiem = M.counts.requiem + 1
+    M.counts.total = M.counts.total + 1
+end
+
+return M

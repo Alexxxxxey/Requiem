@@ -1,7 +1,6 @@
 ---@omw-context player
--- Morrowind Requiem v0.96z80c deterministic Pickpocket controller with victim detection.
--- TES-style entry: Sneak + Activate NPC only. The pocket view itself uses
--- Inventory Extender's native Container/pickpocket UI.
+-- Requiem deterministic Pickpocket: rear context action + live window lifetime.
+-- The received NPC is the source; no native pickpocket model owns input.
 
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
@@ -14,15 +13,23 @@ local ui = require('openmw.ui')
 local rules = require('scripts.Requiem.pickpocket_rules')
 local balance = require('scripts.Requiem.balance_config')
 local pure = require('scripts.Requiem.pure_bonuses')
+local carriedItem = require('scripts.Requiem.carried_item')
+local catalog = require('scripts.Requiem.inventory_catalog')
 
 local cfg = ((balance.perks or {}).pickpocket or {})
 local l10n = core.l10n('Requiem')
+local loadoutText = core.l10n('RequiemLoadout')
 local TAG = '[Requiem:PickpocketPlayer] '
 
 local currentTarget = nil
+local currentHitOffset
 local currentSource = nil
+local sessionSerial = 0
+local sessionOpened = false
 local pendingSteal = false
-local ieHandlersInstalled = false
+local view
+local picker = require('scripts.Requiem.item_picker_ui')
+local key = 'RequiemPickpocket'
 
 local function number(v, fallback)
     v = tonumber(v)
@@ -59,7 +66,7 @@ local function perkStatus()
 end
 
 local function perkTier(status)
-    return rules.perkTier(status)
+    return rules.effectivePerkTier(rules.perkTier(status), pure.effectMagnitude(self, 'pickpocketPerkBonus'))
 end
 
 local function skillBase()
@@ -85,21 +92,6 @@ local function threatInCombat()
     return false
 end
 
-local function victimDetection(target)
-    local threat = I.RequiemThreat
-    if threat and type(threat.getObserverState) == 'function' then
-        local ok, state = pcall(threat.getObserverState, target)
-        if ok and type(state) == 'table' then
-            return state.detected == true, state
-        end
-    end
-    if threat and type(threat.isDetectedBy) == 'function' then
-        local ok, detected = pcall(threat.isDetectedBy, target)
-        if ok then return detected == true, nil end
-    end
-    return false, nil
-end
-
 local function targetLevel(target)
     if not valid(target) or not types.Actor or not types.Actor.stats or not types.Actor.stats.level then return 1 end
     local ok, stat = pcall(types.Actor.stats.level, target)
@@ -114,94 +106,68 @@ local function isEquipped(target, item)
 end
 
 local function clearSession()
+    if view then view.hide(); view = nil end
+    picker.unregisterKeyboardMenu(key)
     currentTarget = nil
+    currentHitOffset=nil
     currentSource = nil
     pendingSteal = false
+    sessionOpened = false
 end
 
-local function inventoryExtenderReady()
-    local ie = I.InventoryExtender
-    return ie
-        and type(ie.registerRowUseHandler) == 'function'
-        and type(ie.registerRowPickupHandler) == 'function'
-        and I.UI and type(I.UI.setMode) == 'function'
-end
-
-local function begin(target, source)
-    if not valid(target) then return end
-    if threatInCombat() then
-        ui.showMessage(l10n('PickpocketBlockedCombat'))
-        return
-    end
-    local status = perkStatus()
-    if status.nimbleFingers ~= true then
-        ui.showMessage(l10n('PickpocketRequiresFirstPerk', { perk = l10n('PerkPickpocketNimbleFingersName') }))
-        return
-    end
-    if not inventoryExtenderReady() then
-        ui.showMessage(l10n('PickpocketInventoryExtenderRequired'))
-        if requiemDebugEnabled() then print(TAG .. 'OPEN_FAIL|reason=InventoryExtender API unavailable') end
-        return
-    end
-
-    currentTarget = target
-    currentSource = source or 'unknown'
-    pendingSteal = false
-    local ok, err = pcall(I.UI.setMode, 'Container', { target = target })
-    if not ok then
-        if requiemDebugEnabled() then print(TAG .. 'OPEN_FAIL|reason=setMode|error=' .. tostring(err)) end
-        clearSession()
-        return
-    end
-    if cfg.debugLogging == true then
-        if requiemDebugEnabled() then print(string.format('%sOPEN_IE|target=%s|source=%s|skill=%.0f|perkTier=%d',
-            TAG, tostring(target.recordId), tostring(currentSource), skillBase(), perkTier(status))) end
+local function closeSession(reason)
+    local owned = currentTarget ~= nil
+    clearSession()
+    if owned and I.UI.getMode() == 'Interface' then I.UI.removeMode('Interface') end
+    if owned and cfg.debugLogging and requiemDebugEnabled() then
+        print(TAG .. 'CLOSE|reason=' .. tostring(reason))
     end
 end
 
-local function rowTarget(ctx, windowType)
-    if windowType ~= 'Container' then return nil end
-    if not I.UI or type(I.UI.getMode) ~= 'function' or I.UI.getMode() ~= 'Container' then return nil end
-    if type(ctx) ~= 'table' or type(ctx.pickpocket) ~= 'table' or ctx.pickpocket.active ~= true then return nil end
-    local target = ctx.windowArgs and ctx.windowArgs.Container or nil
-    if not valid(target) then return nil end
-    return target
+local function accessReason(target, ignoreDistance, hitPos)
+    local reason = rules.accessReason(self, target, true)
+    if reason then return reason end
+    if not ignoreDistance then
+        local point=hitPos or (target==currentTarget and currentHitOffset and target.position+currentHitOffset) or target.position
+        if not require('scripts.Requiem.world_focus').withinReach(point) then return 'distance' end
+    end
+    if threatInCombat() then return 'combat' end
+    if perkTier(perkStatus()) < 1 then return 'perk' end
 end
 
-local function showRequirementFailure(class, required, status)
+local function canOffer(target,hitPos)
+    return I.UI and I.UI.getWindowsForMode('Interface').Inventory and accessReason(target,false,hitPos) == nil
+end
+
+-- Read-only card eligibility: keep all non-distance gates, never open a session.
+local function canPreview(target)
+    return I.UI and I.UI.getWindowsForMode('Interface').Inventory and accessReason(target, true) == nil
+end
+
+local function requirement(class, required, status)
     local tier = class and class.tier or 0
     local haveTier = perkTier(status)
     if haveTier < tier then
         local key = tier == 1 and 'PerkPickpocketNimbleFingersName'
             or (tier == 2 and 'PerkPickpocketSkilledName' or 'PerkPickpocketMasterName')
-        ui.showMessage(l10n('PickpocketStatusRequiresPerk', { perk = l10n(key) }))
-        return
+        return l10n('PickpocketStatusRequiresPerk', { perk = l10n(key) })
     end
-    ui.showMessage(l10n('PickpocketStatusRequiresSkill', { skill = required }))
+    return l10n('PickpocketStatusRequiresSkill', { skill = required })
 end
 
-local function handleInventoryExtenderRow(row, ctx, windowType)
-    local target = rowTarget(ctx, windowType)
-    if not target then return true end
-    if not valid(currentTarget) then
-        currentTarget = target
-        currentSource = 'inventory-extender'
-    elseif not sameObject(target, currentTarget) then
-        currentTarget = target
-        currentSource = 'inventory-extender'
-    end
+local function focused()
+    return currentTarget and I.UI.getMode() == 'Interface' and picker.keyboardAllowed(key)
+end
 
-    -- Requiem is authoritative for every row in a Requiem-started pickpocket
-    -- session. Returning false prevents IE's random rollTake/normal transfer.
+local function take(row, count)
+    if not row or not focused() or row.session ~= sessionSerial then return end
+    local target = currentTarget
+    local reason = accessReason(target)
+    if reason then closeSession(reason); return false end
     if pendingSteal then return false end
-    if threatInCombat() then
-        ui.showMessage(l10n('PickpocketBlockedCombat'))
-        if I.UI and type(I.UI.removeMode) == 'function' then pcall(I.UI.removeMode, 'Container') end
-        return false
-    end
 
     local item = row and row.item or nil
-    if not valid(item) then
+    if not valid(item) or not sameObject(item.parentContainer, target) then
         ui.showMessage(l10n('PickpocketItemUnavailable'))
         return false
     end
@@ -216,128 +182,176 @@ local function handleInventoryExtenderRow(row, ctx, windowType)
     local skill = skillBase()
     local required = rules.requiredSkill(class.tier, targetLevel(target), pickpocketExpertise())
     if perkTier(status) < class.tier or skill < required then
-        showRequirementFailure(class, required, status)
+        ui.showMessage(requirement(class, required, status))
         if cfg.debugLogging == true then
-            if requiemDebugEnabled() then print(string.format('%sIE_ROW_BLOCKED|target=%s|record=%s|tier=%d|skill=%.0f|required=%d|perkTier=%d',
+            if requiemDebugEnabled() then print(string.format('%sROW_BLOCKED|target=%s|record=%s|tier=%d|skill=%.0f|required=%d|perkTier=%d',
                 TAG, tostring(target.recordId), tostring(item.recordId), class.tier, skill, required, perkTier(status))) end
         end
         return false
     end
 
-    local detected, detection = victimDetection(target)
     pendingSteal = true
     core.sendGlobalEvent('RequiemPickpocketSteal', {
         player = self.object,
         target = target,
+        reach=(self.position-target.position):length(),
         item = item,
+        count = count,
+        expected = row.count,
         recordId = tostring(item.recordId or ''),
         tier = class.tier,
         skill = skill,
         expertise = pickpocketExpertise(),
-        perkTier = perkTier(status),
-        source = currentSource or 'inventory-extender',
-        detectedByTarget = detected,
-        detectionScore = detection and detection.awarenessScore or 0.0,
-        detectionVisualContact = detection and detection.visualContact == true or false,
+        -- Send real ownership; GLOBAL adds the live source exactly once.
+        perkTier = rules.perkTier(status),
+        source = currentSource,
+        session = sessionSerial,
     })
-    if cfg.debugLogging == true then
-        if requiemDebugEnabled() then print(string.format('%sIE_ROW_STEAL_REQUEST|target=%s|record=%s|tier=%d|skill=%.0f|required=%d|victimDetected=%s|awareness=%.1f|visual=%s',
-            TAG, tostring(target.recordId), tostring(item.recordId), class.tier, skill, required,
-            tostring(detected), number(detection and detection.awarenessScore, 0.0), tostring(detection and detection.visualContact == true))) end
+    if cfg.debugLogging == true and requiemDebugEnabled() then
+        print(string.format('%sROW_STEAL_REQUEST|target=%s|record=%s|tier=%d|skill=%.0f|required=%d|session=%d',
+            TAG, tostring(target.recordId), tostring(item.recordId), class.tier, skill, required, sessionSerial))
     end
     return false
 end
 
-local function installInventoryExtenderHandlers()
-    if ieHandlersInstalled or not I.InventoryExtender then return false end
-    local ie = I.InventoryExtender
-    if type(ie.registerRowUseHandler) ~= 'function' or type(ie.registerRowPickupHandler) ~= 'function' then return false end
-
-    ie.registerRowUseHandler('RequiemPickpocket', handleInventoryExtenderRow)
-    ie.registerRowPickupHandler('RequiemPickpocket', handleInventoryExtenderRow)
-    ieHandlersInstalled = true
-    if requiemDebugEnabled() then print(TAG .. 'IE_HANDLERS_INSTALLED|use=true|pickup=true|authority=REQUIEM') end
-    return true
+local function pocketRows(result, target)
+    local status, skill, level = perkStatus(), skillBase(), targetLevel(target)
+    local expertise, tier = pickpocketExpertise(), perkTier(status)
+    for _, item in ipairs(types.Actor.inventory(target):getAll()) do
+        local class = rules.classify(item, isEquipped(target, item))
+        if class and item.count > 0 then
+            local required = rules.requiredSkill(class.tier, level, expertise)
+            local available = tier >= class.tier and skill >= required
+            local condition = available and l10n(class.equipped and 'PickpocketStatusAvailableEquipped'
+                or 'PickpocketStatusAvailable', {skill=required}) or requirement(class, required, status)
+            result[#result + 1] = {id=item.id, count=item.count, item=item, equipped=class.equipped,
+                theftRisk=true, session=sessionSerial,
+                disabled=not available, subtitle=not available and condition or nil, detail=function()
+                    if not valid(item) or not sameObject(item.parentContainer, target) then
+                        return l10n('PickpocketItemUnavailable')
+                    end
+                    return condition..'\n'..catalog.detail(item)
+                end}
+        end
+    end
 end
 
-local function refreshInventoryExtender()
-    local ie = I.InventoryExtender
-    if not ie then return end
-    if type(ie.update) == 'function' then
-        pcall(ie.update)
-    elseif type(ie.refresh) == 'function' then
-        pcall(ie.refresh)
+local function rows(pane)
+    local result = {}
+    if not valid(currentTarget) then return result end
+    if pane == 'pockets' then
+        pocketRows(result, currentTarget)
+    elseif pane == 'player' then
+        for _, item in ipairs(types.Actor.inventory(self):getAll()) do
+            if carriedItem.visible(item) then
+                result[#result + 1] = {id=item.id, count=item.count, item=item}
+            end
+        end
     end
+    return result
+end
+
+local function begin(target,hitPos)
+    if not I.UI or I.UI.getMode() ~= nil or not canOffer(target,hitPos) then return false end
+    currentHitOffset=hitPos and hitPos-target.position or nil
+    sessionSerial = sessionSerial + 1
+    currentTarget, currentSource = target, 'rear-context'
+    sessionOpened, pendingSteal = false, false
+    local ok, err = pcall(function()
+        local name = I.RequiemActorIdentity.name(target)
+        view = require('scripts.Requiem.loadout_window_view').new({name='RequiemPickpocket',
+            title=l10n('SkillPickpocketName'), initialPane='pockets',
+            panes={{id='player',label=loadoutText('PlayerInventory')}, {id='pockets',label=name}},
+            rows=rows, actions=function(row,pane)
+                if pane ~= 'pockets' or not row or row.session ~= sessionSerial then return {} end
+                return {{label=l10n('PickpocketTake'), enabled=not pendingSteal,
+                    quantity=not row.disabled and row.count or nil, run=function(count) take(row,count) end}}
+            end, close=function() closeSession('close') end})
+        view.setActiveCheck(focused)
+        I.UI.addMode('Interface', {windows={}})
+        view.show()
+        picker.registerKeyboardMenu(key, view.isOpen, 'Interface')
+    end)
+    if not ok then
+        closeSession('open-error')
+        if requiemDebugEnabled() then print(TAG .. 'OPEN_FAIL|' .. tostring(err)) end
+        return false
+    end
+    return true
 end
 
 local function onStealResult(data)
     if type(data) ~= 'table' then return end
-    pendingSteal = false
-
+    local current = data.session == sessionSerial and sameObject(data.target, currentTarget)
+    if current then pendingSteal = false end
+    -- A completed transfer still earns XP if its reply arrives after closing.
     if data.ok == true then
         local xp = math.max(0.0, number(data.xp, 0.0))
         local leveling = I.RequiemLeveling
         if xp > 0 and leveling and type(leveling.addSkillUseXp) == 'function' then
-            local okXp = pcall(leveling.addSkillUseXp, 'pickpocket', xp, 'successful-pickpocket')
-            if cfg.debugLogging == true then if requiemDebugEnabled() then print(string.format('%sXP_AWARD|xp=%.2f|ok=%s|tier=%s', TAG, xp, tostring(okXp), tostring(data.tier or '?'))) end end
+            leveling.addSkillUseXp('pickpocket', xp, 'successful-pickpocket')
         end
-
-        if data.seen == true then
-            -- Defensive compatibility path. v0.96z77a Requiem-successes should
-            -- always return seen=false; if another subsystem reports otherwise,
-            -- close the pocket window rather than allowing repeated thefts.
-            ui.showMessage(l10n('PickpocketStolenSeen', { item = data.name or data.recordId or '?', count = data.count or 1 }))
-            if I.UI and type(I.UI.removeMode) == 'function' then pcall(I.UI.removeMode, 'Container') end
-        else
-            ui.showMessage(l10n('PickpocketStolen', { item = data.name or data.recordId or '?', count = data.count or 1 }))
-            refreshInventoryExtender()
+        if current then
+            ui.showMessage(l10n('PickpocketStolen', { item=data.name or data.recordId or '?', count=data.count or 1 }))
+            if view then view.refresh() end
         end
         return
     end
-
-    if data.reason == 'caught' then
-        ui.showMessage(l10n('PickpocketCaught', { target = data.targetName or '?' }))
-        if I.UI and type(I.UI.removeMode) == 'function' then pcall(I.UI.removeMode, 'Container') end
-        return
+    if not current then return end
+    if data.reason == 'access' then
+        closeSession(data.accessReason)
     elseif data.reason == 'skill' then
-        ui.showMessage(l10n('PickpocketStatusRequiresSkill', { skill = data.requiredSkill or '?' }))
+        ui.showMessage(l10n('PickpocketStatusRequiresSkill', { skill=data.requiredSkill or '?' }))
     elseif data.reason == 'perk' then
         ui.showMessage(l10n('PickpocketRequirementsChanged'))
     else
         ui.showMessage(l10n('PickpocketItemUnavailable'))
     end
-    refreshInventoryExtender()
 end
 
-local function onUpdate()
-    installInventoryExtenderHandlers()
-
-    local mode = I.UI and I.UI.getMode and I.UI.getMode() or nil
-    if currentTarget and mode == 'Container' and threatInCombat() then
-        ui.showMessage(l10n('PickpocketBlockedCombat'))
-        if I.UI and type(I.UI.removeMode) == 'function' then pcall(I.UI.removeMode, 'Container') end
-    end
+local function onFrame(dt)
+    if not currentTarget or not sessionOpened then return end
+    local reason = accessReason(currentTarget)
+    if reason then closeSession(reason)
+    elseif view and focused() then view.onFrame(dt) end
 end
 
 local function onUiModeChanged(data)
     data = type(data) == 'table' and data or {}
-    if data.oldMode == 'Container' then
-        if cfg.debugLogging == true and currentTarget then
-            if requiemDebugEnabled() then print(TAG .. 'CLOSE_IE|target=' .. tostring(currentTarget.recordId) .. '|source=' .. tostring(currentSource)) end
+    if I.UI.getMode() ~= data.newMode then return end -- queued obsolete transition
+    if data.newMode == 'Container' then
+        local target = data.arg
+        if valid(target) and types.NPC.objectIsInstance(target) and not types.Actor.isDead(target) then
+            I.UI.removeMode('Container')
         end
-        clearSession()
+    end
+    if currentTarget then
+        if data.newMode == 'Interface' then
+            for _, window in pairs(I.UI.getWindowsForMode('Interface')) do
+                if I.UI.isWindowVisible(window) then clearSession();return end
+            end
+            sessionOpened = true
+        elseif data.oldMode == 'Interface' then
+            clearSession()
+        end
     end
 end
 
-installInventoryExtenderHandlers()
-
 return {
-    engineHandlers = { onUpdate = onUpdate },
+    interfaceName = 'RequiemPickpocket',
+    interface = { version=1, canOffer=canOffer, canPreview=canPreview, open=begin },
+    engineHandlers = {
+        onFrame=onFrame,
+        onKeyPress=function(event) if view and focused() then view.onKeyPress(event) end end,
+        onMouseWheel=function(delta) if view and focused() then view.onMouseWheel(delta) end end,
+        onLoad=function() closeSession('load') end,
+        onInactive=function() closeSession('inactive') end,
+    },
     eventHandlers = {
-        RequiemPickpocketActivation = function(data)
-            if type(data) == 'table' then begin(data.target, data.source or 'sneak') end
+        RequiemPickpocketUseContext = function()
+            ui.showMessage(l10n('PickpocketUseContext'))
         end,
-        RequiemPickpocketStealResult = onStealResult,
-        UiModeChanged = onUiModeChanged,
+        RequiemPickpocketStealResult=onStealResult,
+        UiModeChanged=onUiModeChanged,
     },
 }

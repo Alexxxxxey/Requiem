@@ -36,18 +36,28 @@ local texSearching = ui.texture { path = 'textures/Requiem/stealth_eye/searching
 local texOpen = ui.texture { path = 'textures/Requiem/stealth_eye/open.png' }
 
 local eyeElement = nil
+local dotElement = nil
+local lastDotVisible = nil
+local lastDotResource = nil
+local lastDotSize = nil
+local lastDotOwned = nil
 local crosshairSuppressed = false
 local lastKind = nil
 local lastHeight = nil
 local lastAlpha = nil
 local lastVisible = nil
 local lastOwned = nil
+local lastWidth = nil
+local lastResource = nil
+local lastColor = nil
 local focusOwned = false
 local focusRecordId = nil
 local loggedOwned = nil
 local loggedOwnedRecordId = nil
 
 local COLOR_NORMAL = util.color.rgb(1.0, 1.0, 1.0)
+local styledTextures = {}
+local styledColors = {}
 
 local function number(value, fallback)
     value = tonumber(value)
@@ -59,11 +69,80 @@ local function clamp(value, low, high)
     return math.max(low, math.min(high, value))
 end
 
+local function eyeStyle()
+    local hud = I.RequiemHUD
+    if not hud or not hud.getCenterStyle then return nil end
+    local ok, style = pcall(hud.getCenterStyle)
+    if ok and type(style) == 'table' and type(style.eye) == 'table' then return style.eye end
+end
+
+local function styledTexture(path, fallback)
+    if type(path) ~= 'string' or path == '' then return fallback end
+    if not styledTextures[path] then
+        local ok, texture = pcall(ui.texture, { path = path })
+        if not ok or not texture then return fallback end
+        styledTextures[path] = texture
+    end
+    return styledTextures[path]
+end
+
+local function normalColor(hex)
+    if type(hex) ~= 'string' or hex == '' then return COLOR_NORMAL end
+    if not styledColors[hex] then
+        local ok, color = pcall(util.color.hex, hex)
+        if not ok or not color then return COLOR_NORMAL end
+        styledColors[hex] = color
+    end
+    return styledColors[hex]
+end
+
 local function ownedTintColor()
     local hex = tostring(cfg.sneakEyeOwnedColor or 'd34a3a')
     local ok, color = pcall(util.color.hex, hex)
     if ok and color then return color end
     return util.color.rgb(0.83, 0.29, 0.23)
+end
+
+local function updateDot(style)
+    local resource = style and styledTexture(style.dot)
+    if not resource then
+        if dotElement and lastDotVisible ~= false then
+            dotElement.layout.props.visible = false
+            dotElement:update()
+            lastDotVisible = false
+        end
+        return
+    end
+
+    local size = number(style.dotSize, 27.0)
+    if not dotElement then
+        dotElement = ui.create({
+            name = 'RequiemSneakDot',
+            layer = 'HUD',
+            type = ui.TYPE.Image,
+            props = {
+                relativePosition = util.vector2(0.5, 0.5),
+                anchor = util.vector2(0.5, 0.5),
+                size = util.vector2(size, size),
+                resource = resource,
+                visible = false,
+                alpha = 1.0,
+                color = COLOR_NORMAL,
+            },
+        })
+    end
+    if lastDotVisible ~= true or lastDotResource ~= resource or lastDotSize ~= size
+        or lastDotOwned ~= focusOwned then
+        dotElement.layout.props.visible = true
+        dotElement.layout.props.resource = resource
+        dotElement.layout.props.size = util.vector2(size, size)
+        dotElement.layout.props.color = focusOwned and ownedTintColor() or COLOR_NORMAL
+        dotElement:update()
+        lastDotVisible = true
+        lastDotResource = resource
+        lastDotSize = size
+        lastDotOwned = focusOwned
+    end
 end
 
 local function hudVisible()
@@ -94,6 +173,7 @@ local function ensureEye()
     local width = number(cfg.sneakEyeWidth, 78.0)
     local height = number(cfg.sneakEyeHeight, 39.0)
     eyeElement = ui.create({
+        name = 'RequiemSneakEye',
         layer = 'HUD',
         type = ui.TYPE.Image,
         props = {
@@ -231,6 +311,7 @@ local function updateEye()
     suppressNativeCrosshairEveryFrame(active)
 
     if not active then
+        updateDot(nil)
         focusOwned = false
         focusRecordId = nil
         if lastVisible ~= false then
@@ -245,9 +326,11 @@ local function updateEye()
     local openness = clamp(number(a.openness, 0.0), 0.0, 1.0)
     local openThreshold = number(cfg.sneakEyeOpenThreshold, 0.90)
     local closedThreshold = number(cfg.sneakEyeClosedThreshold, 0.10)
-    local width = number(cfg.sneakEyeWidth, 78.0)
-    local fullHeight = number(cfg.sneakEyeHeight, 39.0)
-    local minSearchHeight = number(cfg.sneakEyeMinSearchingHeight, 17.0)
+    local style = eyeStyle()
+    updateDot(style)
+    local width = number(style and style.width, number(cfg.sneakEyeWidth, 78.0))
+    local fullHeight = number(style and style.height, number(cfg.sneakEyeHeight, 39.0))
+    local minSearchHeight = number(style and style.minSearchingHeight, number(cfg.sneakEyeMinSearchingHeight, 17.0))
 
     local kind
     local resource
@@ -265,7 +348,9 @@ local function updateEye()
         height = minSearchHeight + (fullHeight - minSearchHeight) * t
     end
 
-    local alpha = number(cfg.sneakEyeAlpha, 0.95)
+    if style then resource = styledTexture(style[kind], resource) end
+    local colorKey = style and style.color or false
+    local alpha = number(style and style.alpha, number(cfg.sneakEyeAlpha, 0.95))
     if kind == 'searching' then
         alpha = alpha * (0.78 + 0.22 * openness)
     end
@@ -273,6 +358,9 @@ local function updateEye()
     local changed = lastVisible ~= true
         or lastKind ~= kind
         or lastOwned ~= focusOwned
+        or lastWidth ~= width
+        or lastResource ~= resource
+        or lastColor ~= colorKey
         or lastHeight == nil or math.abs(lastHeight - height) >= 0.5
         or lastAlpha == nil or math.abs(lastAlpha - alpha) >= 0.01
 
@@ -281,11 +369,14 @@ local function updateEye()
         eyeElement.layout.props.resource = resource
         eyeElement.layout.props.size = util.vector2(width, height)
         eyeElement.layout.props.alpha = alpha
-        eyeElement.layout.props.color = focusOwned and ownedTintColor() or COLOR_NORMAL
+        eyeElement.layout.props.color = focusOwned and ownedTintColor() or normalColor(colorKey)
         eyeElement:update()
         lastVisible = true
         lastKind = kind
         lastOwned = focusOwned
+        lastWidth = width
+        lastResource = resource
+        lastColor = colorKey
         lastHeight = height
         lastAlpha = alpha
     end
@@ -318,6 +409,14 @@ local function reset()
         eyeElement:destroy()
         eyeElement = nil
     end
+    if dotElement then
+        dotElement:destroy()
+        dotElement = nil
+    end
+    lastDotVisible = nil
+    lastDotResource = nil
+    lastDotSize = nil
+    lastDotOwned = nil
     if crosshairSuppressed then
         camera.showCrosshair(true)
     end
@@ -329,6 +428,9 @@ local function reset()
     lastAlpha = nil
     lastVisible = nil
     lastOwned = nil
+    lastWidth = nil
+    lastResource = nil
+    lastColor = nil
     loggedOwned = nil
     loggedOwnedRecordId = nil
 end

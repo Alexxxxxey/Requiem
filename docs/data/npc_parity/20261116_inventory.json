@@ -1,0 +1,459 @@
+{
+  "date": "2026-11-16",
+  "scope": "Historical pre-contact-extension PLAYER inventory; subsequent NPC ownership changes are recorded in current audit/design and 20261116_contact.json",
+  "registration_sha256": "27575b842821a3528bbac29e9f560f668c359bbcaa98f00d91d3400cbbc7e2bf",
+  "player_only_count": 89,
+  "inventory": [
+    {
+      "script": "scripts/Requiem/fargoth_lookout_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/potion_normalization_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/property_rest_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/bed_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/light_wisp_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/teleport_arrival_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/spatial_teleport_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/actor_identity_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/debug_settings_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "developer_fixture_or_diagnostic"
+    },
+    {
+      "script": "scripts/Requiem/property_debug_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "developer_fixture_or_diagnostic"
+    },
+    {
+      "script": "scripts/Requiem/property_watch_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/chargen_post_editor.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/chargen_race_preview.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/alchemy_mvp_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/potion_effect_priority_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/speechcraft.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/economy_barter_probe.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/theft_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/book_reader_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/chest_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/trade_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/guild_fences_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/inventory_window.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/magic_window_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/spell_buying_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/dialogue_service_redirect.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/perk_framework_integration.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_progression_and_explicit_sheets_for_npcs"
+    },
+    {
+      "script": "scripts/Requiem/alteration_test_starter_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "developer_fixture_or_diagnostic"
+    },
+    {
+      "script": "scripts/Requiem/actor_tags_console.lua",
+      "registration": "PLAYER",
+      "audit_class": "developer_fixture_or_diagnostic"
+    },
+    {
+      "script": "scripts/Requiem/magic_cost.lua",
+      "registration": "PLAYER",
+      "audit_class": "shared_actor_executor"
+    },
+    {
+      "script": "scripts/Requiem/magic_cost_api.lua",
+      "registration": "PLAYER",
+      "audit_class": "shared_actor_executor"
+    },
+    {
+      "script": "scripts/Requiem/ability_system.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/channel_animation_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "shared_actor_executor"
+    },
+    {
+      "script": "scripts/Requiem/channel_scroll_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/casting_controller_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "shared_actor_executor"
+    },
+    {
+      "script": "scripts/Requiem/random_teleport_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/aimed_teleport_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/telekinesis_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/ward_power_hud.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/alchemy_mutations_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/restoration_healing_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "shared_actor_executor"
+    },
+    {
+      "script": "scripts/Requiem/detect_life_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/detect_objects_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/enchanting_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/cooking_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/food_effects_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/suns_dusk_compat_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/magic_window_extender_integration.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/bound_armor.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/bound_shield.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/requiem_crafting/player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/smithing_upgrade.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/context_actions_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/gameplay_menus_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/sprint_input.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/weapon_noise_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/stealth_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/threat_state.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/pickpocket_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/resource_regen_state.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/sneak_eye_hud.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/damage_numbers_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/armor_bull_rush.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/armor_perk_effects.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/evasion_perk_effects.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/melee_perk_effects.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/marksman_aim_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/attack_tempo.lua",
+      "registration": "PLAYER",
+      "audit_class": "npc_phase_parity_implemented"
+    },
+    {
+      "script": "scripts/Requiem/power_attack_walk_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/block_shield_charge.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/charge_contact_assist.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/weapon_swap_sheath.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/security_hidden_traps_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/security_lockpicking_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/leveling.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_progression_and_explicit_sheets_for_npcs"
+    },
+    {
+      "script": "scripts/Requiem/spell_noise_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/stats_window_integration.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/perk_stats_autopen.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/class_profile_ui.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/levelup_ui.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/skill_progress_hud.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/inventory_extender_integration.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_input_or_presentation"
+    },
+    {
+      "script": "scripts/Requiem/alcohol_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/mysticism_teleport_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    },
+    {
+      "script": "scripts/Requiem/blindness_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "shared_actor_executor"
+    },
+    {
+      "script": "scripts/Requiem/illusion_effect_xp_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_progression_and_explicit_sheets_for_npcs"
+    },
+    {
+      "script": "scripts/Requiem/mining_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "player_gameplay_interaction"
+    },
+    {
+      "script": "scripts/Requiem/staff_test_tooltips.lua",
+      "registration": "PLAYER",
+      "audit_class": "developer_fixture_or_diagnostic"
+    },
+    {
+      "script": "scripts/Requiem/offhand_throw_test_player.lua",
+      "registration": "PLAYER",
+      "audit_class": "parity_gap_or_conditional_extension"
+    }
+  ],
+  "notes": [
+    "A PLAYER controller may delegate to shared actor rules or a separate NPC executor; registration alone is not a finding.",
+    "evasion_perk_effects is largely diagnostics: functional gaps were checked at movement, armor_weight, guard and perk consumers.",
+    "Offhand throw and NPC potion coating have shared victim transport; AI/equipment admission remains a separate extension.",
+    "No new NPC perks assigned; npcs.byRecordId remains empty apart from its disabled example."
+  ]
+}

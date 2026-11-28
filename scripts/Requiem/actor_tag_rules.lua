@@ -71,8 +71,11 @@ local function classifyCreature(d, set)
     if creatureType == 'daedra' then add(set, 'daedra') end
     if creatureType == 'humanoid' then add(set, 'humanoid') end
 
-    -- Undead families.
-    if containsAny(idNameModel, { 'ancestor ghost', 'ghost', 'wraith', 'spirit' }) then
+    -- The audited living Spirit Bear is an ordinary Bloodmoon creature, not a
+    -- ghost despite its English name. Native Undead above and explicit tags
+    -- below retain precedence; this exception only skips the name heuristic.
+    if lower(d.id) ~= 'bm_bear_spr_unique'
+        and containsAny(idNameModel, { 'ancestor ghost', 'ghost', 'wraith', 'spirit' }) then
         add(set, 'ghost'); add(set, 'spirit'); add(set, 'undead')
     end
     if containsAny(idNameModel, {
@@ -194,4 +197,15 @@ function M.hasAll(set, tags)
     return true
 end
 
+-- Exclusive detection category, native metadata before explicit compatibility records.
+-- Do not inherit broad name heuristics (e.g. ash vampires, Dwarven ghosts).
+function M.detectionCategory(d)
+    if d.creatureType=='undead' then return 'undead' end
+    if d.creatureType=='daedra' then return 'daedra' end
+    if d.kind=='npc' and (d.vampire or lower(d.class)=='vampire') then return 'undead' end
+    local explicit=require('scripts.Requiem.actor_classification_overrides')[lower(d.id)]
+    if explicit then return explicit end
+    if d.kind=='creature' and require('scripts.Requiem.actor_construct_models')[lower(d.model):gsub('\\','/')] then return 'construct' end
+    return 'living'
+end
 return M

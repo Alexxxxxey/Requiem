@@ -10,6 +10,8 @@ local types = require('openmw.types')
 local Actor = types.Actor
 local Armor = types.Armor
 local balance = require('scripts.Requiem.balance_config')
+local itemRules = require('scripts.Requiem.bound_armor_item_rules')
+local catalog = require('scripts.Requiem.spell_catalog')
 local L = core.l10n('Requiem', 'en')
 
 local TAG = '[Requiem:BoundArmorGlobal]'
@@ -58,12 +60,14 @@ end
 
 local function traitSignature(traits)
     traits = type(traits) == 'table' and traits or {}
-    return string.format('b%d-d%d', traits.mysticBanishment == true and 1 or 0, traits.mysticDisruption == true and 1 or 0)
+    return string.format('b%d-d%d-i%s', traits.mysticBanishment == true and 1 or 0,
+        traits.mysticDisruption == true and 1 or 0, tostring(traits.bonusKey or 'spell'))
 end
 
 local function ensureCuirassEnchantment(traits)
     traits = type(traits) == 'table' and traits or {}
-    if traits.mysticBanishment ~= true and traits.mysticDisruption ~= true then return nil end
+    local bonus = itemRules.bonus(traits.bonusKey)
+    if traits.mysticBanishment ~= true and traits.mysticDisruption ~= true and not bonus then return nil end
     local sig = traitSignature(traits)
     local existing = generatedEnchantments[sig]
     if existing and core.magic.enchantments.records[existing] then return existing end
@@ -78,6 +82,30 @@ local function ensureCuirassEnchantment(traits)
     if traits.mysticDisruption == true then
         local amount = math.max(0.0, tonumber(cfg.disruptionMagicResistancePercent) or 10.0)
         effects[#effects+1] = { id='resistmagicka', range=core.magic.RANGE.Self, area=0, duration=0, magnitudeMin=amount, magnitudeMax=amount }
+    end
+    -- Combine overlapping perk/item resistances into one fixed CE component.
+    -- Absorption uses the existing neutral Requiem effect and pooled owner.
+    local function addBonus(id, amount)
+        amount = math.max(0, tonumber(amount) or 0)
+        if amount <= 0 then return end
+        for _, effect in ipairs(effects) do
+            if effect.id == id then
+                effect.magnitudeMin = effect.magnitudeMin + amount
+                effect.magnitudeMax = effect.magnitudeMax + amount
+                return
+            end
+        end
+        effects[#effects+1] = {id=id, range=core.magic.RANGE.Self, area=0,
+            duration=0, magnitudeMin=amount, magnitudeMax=amount}
+    end
+    if bonus then
+        addBonus('resistmagicka', bonus.magicResistance)
+        addBonus('resistshock', bonus.shockResistance)
+        if tonumber(bonus.spellAbsorption) and bonus.spellAbsorption > 0 then
+            local effect = (((balance.pureBonuses or {}).effects or {}).spellAbsorption or {}).id
+            if not effect or effect == '' then return nil, 'missing-owned-absorption-effect' end
+            addBonus(effect, bonus.spellAbsorption)
+        end
     end
     if #effects == 0 then return nil end
 
@@ -169,10 +197,34 @@ local function createSet(data)
     local inv = Actor.inventory(actor)
     if not inv then return end
     local token = tostring(data.token or '')
+    -- Authenticate the item trait against the live native lifetime marker.
+    -- Never accept arbitrary bonus magnitudes, a source key, or an expired
+    -- marker supplied in the local request as authority for a generated item.
+    local marker = nil
+    for _, active in pairs(Actor.activeSpells(actor)) do
+        if tostring(active.activeSpellId or '') == tostring(data.activeSpellId or '')
+            and tostring(active.id or '') == tostring(data.markerSpellId or '') then
+            marker = active
+            break
+        end
+    end
+    if not marker then
+        actor:sendEvent('RequiemBoundArmorCreated', {token=token, ok=false, reason='missing-active-marker'})
+        return
+    end
+    local itemInfo = itemRules.markerInfo(marker.id)
+    local baseSpell = itemInfo and itemInfo.spellId or tostring(marker.id or ''):gsub('_mystic_maelstrom_%d+$', '')
+    local meta = catalog.get(baseSpell)
+    if not meta or meta.implemented == false or not catalog.hasTag(meta, 'boundArmor')
+        or tostring(baseSpell) ~= tostring(data.spellId or '') then
+        actor:sendEvent('RequiemBoundArmorCreated', {token=token, ok=false, reason='marker-spell-mismatch'})
+        return
+    end
     local upgraded = data.mysticMaelstrom == true
     local traits = {
         mysticBanishment = data.mysticBanishment == true,
         mysticDisruption = data.mysticDisruption == true,
+        bonusKey = itemInfo and itemInfo.bonusKey or nil,
     }
     local created = {}
 
@@ -203,6 +255,7 @@ local function createSet(data)
     actor:sendEvent('RequiemBoundArmorCreated', {
         token=token, ok=true, items=created, mysticMaelstrom=upgraded,
         mysticBanishment=traits.mysticBanishment, mysticDisruption=traits.mysticDisruption,
+        bonusKey=traits.bonusKey,
     })
     if requiemDebugEnabled() then print(string.format('%s CREATE | token=%s actor=%s tier=%s pieces=8 banishment=%s disruption=%s', TAG, token, tostring(actor.id), upgraded and 'maelstrom' or 'base', tostring(traits.mysticBanishment), tostring(traits.mysticDisruption))) end
 end

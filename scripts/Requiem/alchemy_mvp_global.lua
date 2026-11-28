@@ -13,6 +13,7 @@ local balance = require('scripts.Requiem.balance_config')
 local data = require('scripts.Requiem.alchemy_mvp_data')
 local effectCatalog = require('scripts.Requiem.alchemy_mvp_effects')
 local potionCatalog = require('scripts.Requiem.potion_catalog')
+local potionRules = require('scripts.Requiem.potion_balance_rules')
 local quality = require('scripts.Requiem.alchemy_quality')
 
 local Actor = types.Actor
@@ -26,7 +27,7 @@ local playerCanBrew = false
 local playerPotionPerkCap = cfg.defaultPerkCap or 'bargain'
 local playerPoisonPerkCap = cfg.defaultPerkCap or 'bargain'
 local generatedPotionCache = {}
-local CACHE_SCHEMA = 1
+local CACHE_SCHEMA = 4
 local tierNameKeys = { bargain='AlchemyMvpTierBargain', cheap='AlchemyMvpTierCheap', standard='AlchemyMvpTierStandard', quality='AlchemyMvpTierQuality', exclusive='AlchemyMvpTierExclusive' }
 
 local function lower(v) return string.lower(tostring(v or '')) end
@@ -35,47 +36,12 @@ local function skillValue(actor)
     if not ok or not stat then return 0 end
     return math.max(0, tonumber(stat.modified) or tonumber(stat.base) or 0)
 end
-local function unlocked(slot, skill)
-    local req = tonumber((cfg.slotSkillRequirements or {})[tonumber(slot) or 1]) or 0
-    return skill >= req, req
-end
-
 local function effectName(effectKey)
     local def=effectCatalog.get(effectKey)
+    if def and def.nameKey then return L(def.nameKey) end
     local rec=def and core.magic.effects.records[def.magicEffectId] or nil
     if rec and rec.name and rec.name~='' then return rec.name end
     return tostring(effectKey)
-end
-
-local function ingredientGroups(ingredientIds,skill)
-    local groups={}
-    for _,recordId in ipairs(ingredientIds or {}) do
-        local row=data.get(recordId)
-        for _,e in ipairs(row and row.effects or {}) do
-            local def=effectCatalog.get(e.key)
-            if def and def.supported==true and unlocked(e.slot,skill) then
-                local group=groups[e.key]
-                if not group then group={key=e.key,entries={}}; groups[e.key]=group end
-                group.entries[#group.entries+1]={recordId=recordId,effect=e}
-            end
-        end
-    end
-    local out={}
-    for key,group in pairs(groups) do
-        if #group.entries>=2 then
-            table.sort(group.entries,function(a,b)
-                local ap,bp=tonumber(a.effect.potency) or 1,tonumber(b.effect.potency) or 1
-                if ap~=bp then return ap>bp end
-                return tostring(a.recordId)<tostring(b.recordId)
-            end)
-            group.a=tonumber(group.entries[1].effect.potency) or 1
-            group.b=tonumber(group.entries[2].effect.potency) or 1
-            group.ingredientTier=data.qualityForPotencies(group.a,group.b)
-            out[#out+1]=group
-        end
-    end
-    table.sort(out,function(a,b) return tostring(a.key)<tostring(b.key) end)
-    return out
 end
 
 local function overallIngredientTier(groups)
@@ -87,19 +53,8 @@ local function overallIngredientTier(groups)
     return quality.key(index or quality.index('bargain'))
 end
 
-local function copyPotionEffect(effect)
-    local row={
-        id=effect.id, range=effect.range, area=tonumber(effect.area) or 0,
-        duration=tonumber(effect.duration) or 0,
-        magnitudeMin=tonumber(effect.magnitudeMin) or 0,
-        magnitudeMax=tonumber(effect.magnitudeMax) or 0,
-    }
-    if effect.affectedSkill then row.affectedSkill=effect.affectedSkill end
-    if effect.affectedAttribute then row.affectedAttribute=effect.affectedAttribute end
-    return row
-end
-
-local function potionForGroups(groups,tierKey)
+local function potionForGroups(groups,tierKey,mixing)
+    tierKey=potionCatalog.resultTier(groups,tierKey)
     if #groups==1 then
         local id=potionCatalog.recordId(groups[1].key,tierKey)
         if id and types.Potion.records[id] then return id end
@@ -107,25 +62,32 @@ local function potionForGroups(groups,tierKey)
     end
     local keys={}
     for _,group in ipairs(groups) do keys[#keys+1]=group.key end
-    table.sort(keys)
+    if not mixing then table.sort(keys) end
     local signature=tostring(tierKey)..'|'..table.concat(keys,',')
     local cached=generatedPotionCache[signature]
     if cached and types.Potion.records[cached] then return cached end
-    local firstId=potionCatalog.recordId(keys[1],tierKey)
+    -- A fixed cure sorted first must not lend its Standard appearance to
+    -- a mixture whose other effects still scale with ordinary brewing quality.
+    local templateKey=keys[1]
+    for _,key in ipairs(keys) do
+        if not potionCatalog.isFixed(key) then templateKey=key; break end
+    end
+    local firstId=potionCatalog.recordId(templateKey,tierKey)
     local template=firstId and types.Potion.records[firstId] or nil
     if not template then return nil,'potion_template_missing:'..tostring(firstId) end
-    local effects={}
+    local effects,effectError=potionRules.mixtureEffects(keys,tierKey,types.Potion.records,mixing)
+    if not effects then return nil,effectError end
     local names={}
     for _,key in ipairs(keys) do
-        local sourceId=potionCatalog.recordId(key,tierKey)
-        local source=sourceId and types.Potion.records[sourceId] or nil
-        local effect=source and source.effects and source.effects[1] or nil
-        if not effect then return nil,'potion_effect_missing:'..tostring(sourceId) end
-        effects[#effects+1]=copyPotionEffect(effect)
         names[#names+1]=effectName(key)
     end
-    local name=L('AlchemyMvpPotionMultiName',{quality=L(tierNameKeys[tierKey] or tierKey),effects=table.concat(names,' + ')})
-    local okDraft,draft=pcall(types.Potion.createRecordDraft,{template=template,name=name,effects=effects,isAutocalc=false})
+    local nameKey=potionCatalog.isFixedResult(groups) and 'AlchemyMvpFixedPotionMultiName'
+        or (effectCatalog.resultKind(groups)=='poison' and 'AlchemyPoisonMultiName' or 'AlchemyMvpPotionMultiName')
+    local name=L(nameKey,{quality=L(tierNameKeys[tierKey] or tierKey),effects=table.concat(names,' + ')})
+    local okDraft,draft=pcall(types.Potion.createRecordDraft,{
+        template=template,name=name,effects=effects,mwscript='',
+        value=potionRules.mixtureValue(keys,tierKey),isAutocalc=false,
+    })
     if not okDraft or not draft then return nil,'potion_draft_failed:'..tostring(draft) end
     local okRecord,record=pcall(world.createRecord,draft)
     if not okRecord or not record then return nil,'potion_record_create_failed:'..tostring(record) end
@@ -141,16 +103,8 @@ local function copyCache(src)
     end
     return out
 end
-local function removeOne(inv, recordId)
-    local okList, list = pcall(inv.findAll, inv, recordId)
-    if not okList or not list then return false end
-    for _, obj in ipairs(list) do
-        if (tonumber(obj.count) or 0) > 0 then return pcall(obj.remove, obj, 1) end
-    end
-    return false
-end
-local function refund(inv, recordId)
-    local ok, obj = pcall(world.createObject, recordId, 1)
+local function refund(inv, recordId, count)
+    local ok, obj = pcall(world.createObject, recordId, count)
     if ok and obj then pcall(obj.moveInto, obj, inv) end
 end
 local function fail(actor, token, reason)
@@ -264,19 +218,19 @@ local function onCraft(dataIn)
     if cfg.enabled~=true then return fail(actor,token,'disabled') end
     if playerCanBrew~=true then return fail(actor,token,'alchemy_fundamentals_required') end
 
-    local ingredientIds={}
-    local seen={}
-    for _,raw in ipairs(type(dataIn.ingredients)=='table' and dataIn.ingredients or {}) do
-        local id=lower(raw)
-        if id~='' and not seen[id] then seen[id]=true; ingredientIds[#ingredientIds+1]=id end
-    end
-    if #ingredientIds<2 or #ingredientIds>4 then return fail(actor,token,'invalid_ingredients') end
-    for _,id in ipairs(ingredientIds) do if not data.get(id) then return fail(actor,token,'unsupported_ingredient:'..id) end end
-
+    local mixing=dataIn.bottles~=nil
+    local inputs=mixing and dataIn.bottles or dataIn.ingredients
+    if type(inputs)~='table' or #inputs<2 or #inputs>(mixing and 2 or 4) then return fail(actor,token,'invalid_ingredients') end
+    local ingredientIds,needed={},{}
     local inv=Actor.inventory(actor)
     if not inv then return fail(actor,token,'inventory_missing') end
-    for _,id in ipairs(ingredientIds) do
-        if (tonumber(inv:countOf(id)) or 0)<1 then return fail(actor,token,'ingredients_missing') end
+    for _,raw in ipairs(inputs) do
+        if type(raw)~='string' then return fail(actor,token,'invalid_ingredients') end
+        local id=mixing and raw or lower(raw)
+        if not mixing and (needed[id] or not data.get(id)) then return fail(actor,token,'invalid_ingredients') end
+        needed[id]=(needed[id] or 0)+1
+        if inv:countOf(id)<needed[id] then return fail(actor,token,'ingredients_missing') end
+        ingredientIds[#ingredientIds+1]=id
     end
 
     local apparatusId=lower(dataIn.apparatusId)
@@ -293,35 +247,53 @@ local function onCraft(dataIn)
     local calcinatorId,_,calcinatorTier,calcinatorErr=resolveTool(actor,inv,'calcinator',toolIds.calcinator,worldTools.calcinator,false)
     if calcinatorErr then return fail(actor,token,calcinatorErr) end
 
-    local skill=skillValue(actor)
-    local groups=ingredientGroups(ingredientIds,skill)
-    if #groups==0 then return fail(actor,token,'no_common_effect') end
-    local ingredientTier=overallIngredientTier(groups)
-    -- Current craftable lines are beneficial potions. Harmful weapon-poison
-    -- effects remain intentionally unsupported until the dedicated poison-on-hit
-    -- gameplay pass, but their independent cap is already published/stored.
-    local perkTier=quality.key(quality.index(playerPotionPerkCap))
-    local tierKey=quality.finalTier(ingredientTier,perkTier,mortarTier,retortTier,alembicTier,calcinatorTier)
-    local potionId,potionErr=potionForGroups(groups,tierKey)
+    local groups,ingredientTier
+    if mixing then
+        groups,ingredientTier=potionRules.bottleRecipe(potionRules.bottle(ingredientIds[1],types.Potion.records),
+            potionRules.bottle(ingredientIds[2],types.Potion.records))
+        if not groups then return fail(actor,token,ingredientTier) end
+    else
+        groups=potionRules.ingredientGroups(ingredientIds,skillValue(actor))
+        if #groups==0 then return fail(actor,token,'no_common_effect') end
+        ingredientTier=overallIngredientTier(groups)
+    end
+    local craftKind=effectCatalog.resultKind(groups)
+    local perkTier=craftKind=='poison' and playerPoisonPerkCap or playerPotionPerkCap
+    local tierKey=potionCatalog.resultTier(groups,quality.finalTier(ingredientTier,perkTier,mortarTier,retortTier,alembicTier,calcinatorTier))
+    if mixing and tierKey~=ingredientTier then return fail(actor,token,'AlchemyMixCap') end
+    local potionId,potionErr=potionForGroups(groups,tierKey,mixing)
     if not potionId then return fail(actor,token,potionErr or 'potion_record_missing') end
 
-    local consumed={}
-    for _,id in ipairs(ingredientIds) do
-        if not removeOne(inv,id) then
-            for _,refundId in ipairs(consumed) do refund(inv,refundId) end
-            return fail(actor,token,'consume_failed:'..id)
+    -- Reserve each physical stack once, including when both slots use the same bottle.
+    local stacks={}
+    for id,count in pairs(needed) do
+        for _,obj in ipairs(inv:findAll(id)) do
+            local take=math.min(count,obj.count)
+            if take>0 then stacks[#stacks+1]={item=obj,id=id,count=take};count=count-take end
+            if count==0 then break end
         end
-        consumed[#consumed+1]=id
+        if count>0 then return fail(actor,token,'ingredients_missing') end
+    end
+    local consumed={}
+    local function restoreInputs()
+        for _,stack in ipairs(consumed) do refund(inv,stack.id,stack.count) end
+    end
+    for _,stack in ipairs(stacks) do
+        if not pcall(stack.item.remove,stack.item,stack.count) then
+            restoreInputs()
+            return fail(actor,token,'consume_failed:'..stack.id)
+        end
+        consumed[#consumed+1]=stack
     end
     local okCreate,potion=pcall(world.createObject,potionId,1)
     if not okCreate or not potion then
-        for _,refundId in ipairs(consumed) do refund(inv,refundId) end
+        restoreInputs()
         return fail(actor,token,'potion_create_failed')
     end
     local okMove=pcall(potion.moveInto,potion,inv)
     if not okMove then
         pcall(potion.remove,potion)
-        for _,refundId in ipairs(consumed) do refund(inv,refundId) end
+        restoreInputs()
         return fail(actor,token,'potion_move_failed')
     end
 
@@ -329,7 +301,7 @@ local function onCraft(dataIn)
     local discovery={}
     for _,group in ipairs(groups) do
         effectKeys[#effectKeys+1]=group.key
-        for _,entry in ipairs(group.entries) do
+        for _,entry in ipairs(group.entries or {}) do
             discovery[#discovery+1]={recordId=entry.recordId,slot=entry.effect.slot,effectKey=group.key}
         end
     end

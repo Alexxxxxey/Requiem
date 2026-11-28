@@ -1,0 +1,244 @@
+{
+  "date": "2026-11-17",
+  "status": "IMPLEMENTED; scoped models and native distance/cadence/retreat TESTED; full visual/mine/native save-load acceptance UNTESTED",
+  "goal": "Kwama warriors should stop and attack farther away so their long arms do not pass deeply through a stationary target.",
+  "sources": [
+    "kwama warrior",
+    "kwama warrior blighted",
+    "kwama warrior shurdan"
+  ],
+  "config": {
+    "owner": "creatures.smallAnimals.profiles.kwamaWarrior",
+    "old": {
+      "nativeStartGap": 48,
+      "biteReach": 64,
+      "nativeApproachGap": 40
+    },
+    "new": {
+      "nativeStartGap": 96,
+      "biteReach": 112,
+      "nativeApproachGap": 88,
+      "nativeStandOff": true
+    },
+    "unchanged": {
+      "closeStepSeconds": 0.75,
+      "minimumIntervalSeconds": 2,
+      "windupSeconds": 0.42,
+      "strikeSeconds": 0.18,
+      "recoverySeconds": 0.5
+    }
+  },
+  "design": [
+    "Distances are physical surface gaps, not actor-center distances.",
+    "Native Combat on its own still approached to about 16 despite START limit 48. Raising the admission limit alone cannot make it stop earlier.",
+    "The existing native contact executor acquires the shared movement hold only with a physical START witness, then pulses the public attack control. Engine owns native clip selection/cost and animal_combat owns existing cadence/phases.",
+    "Committed swing holds copied aim; current physical geometry at actual Hit remains authoritative. No manually played attack or extra damage pipeline.",
+    "After a swing, out-of-range/obstructed target releases native pursuit; reactions, death, swimming, package/target changes and other owners end the hold.",
+    "Other creatures including workers/queens, stats, independent venom, source records, localization and encounter pursuit rules are unchanged."
+  ],
+  "model": {
+    "suitesPassed": [
+      "test_small_animal_attacks",
+      "test_creature_bite_gate",
+      "test_creature_attack_contact",
+      "test_animal_combat",
+      "test_small_animal_behavior",
+      "test_small_animal_observer",
+      "test_predator_attacks",
+      "test_cliff_racer_attacks"
+    ],
+    "syntaxFilesPassed": [
+      "scripts/Requiem/balance_config.lua",
+      "scripts/Requiem/creature_attack_profiles.lua",
+      "scripts/Requiem/predator_attacks.lua",
+      "tools/test_creature_bite_gate.lua",
+      "tools/test_creature_attack_contact.lua",
+      "tools/test_small_animal_attacks.lua"
+    ],
+    "coverage": [
+      "three warriors stop at START boundary; beyond boundary keeps native movement",
+      "request has no scripted clip, direct damage or direct fatigue charge",
+      "native START retains hold; active swing uses copied aim",
+      "actual Hit inclusive 112 and late retreat/wall/rear misses; no duplicate contact",
+      "foreign-owner handoff preserves their controls/AI; load/inactive/package/death/swim/reaction cleanup",
+      "shared Netch/racer/hound/other native surface-contact consumers"
+    ]
+  },
+  "native": {
+    "profile": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-reach-w1k4w919",
+    "fixture": "Separate temporary profile/new game; scripted placement and synthetic initial provocation, followed by real native animation-key contacts. Final three-source run starts 300 units from target.",
+    "finalThreeSource": {
+      "kwama warrior": {
+        "hits": 6,
+        "startGapRange": [
+          83.533450273562,
+          90.749030877816
+        ],
+        "hitGapRange": [
+          83.533450273562,
+          83.533450273562
+        ],
+        "startIntervalRange": [
+          2.0362136669999984,
+          2.094577042
+        ],
+        "groups": [
+          "attack1",
+          "attack2",
+          "attack3"
+        ],
+        "physicalDamage": [
+          65.0
+        ],
+        "fatigueBeforeStart": [
+          250.0,
+          250.0
+        ],
+        "fatigueAtHit": [
+          248.0,
+          248.0
+        ]
+      },
+      "kwama warrior blighted": {
+        "hits": 6,
+        "startGapRange": [
+          82.693535542306,
+          93.225118151737
+        ],
+        "hitGapRange": [
+          82.693535542306,
+          82.693535542306
+        ],
+        "startIntervalRange": [
+          2.021328582999999,
+          2.054836667
+        ],
+        "groups": [
+          "attack1",
+          "attack2",
+          "attack3"
+        ],
+        "physicalDamage": [
+          94.0
+        ],
+        "fatigueBeforeStart": [
+          250.0,
+          250.0
+        ],
+        "fatigueAtHit": [
+          248.0,
+          248.0
+        ]
+      },
+      "kwama warrior shurdan": {
+        "hits": 5,
+        "startGapRange": [
+          94.621193232947,
+          95.454462501608
+        ],
+        "hitGapRange": [
+          94.621193232947,
+          94.621193232947
+        ],
+        "startIntervalRange": [
+          2.0311363749999956,
+          2.057533042000003
+        ],
+        "groups": [
+          "attack1",
+          "attack2",
+          "attack3"
+        ],
+        "physicalDamage": [
+          94.0
+        ],
+        "fatigueBeforeStart": [
+          169.0,
+          169.0
+        ],
+        "fatigueAtHit": [
+          167.0,
+          167.0
+        ]
+      }
+    },
+    "finalThreeSourceHits": 17,
+    "baselineOrdinaryWarrior": {
+      "settledSurfaceGap": 16.114183681302,
+      "horizontalRootDistance": 97.69140625
+    },
+    "finalOrdinaryWarrior": {
+      "settledSurfaceGap": 83.533,
+      "note": "Different initial approach length on the same slope; stopping gap is measured, not a universal target."
+    },
+    "lateRetreat": {
+      "method": "Move the test target 220 units away after first native START using a fixture teleport; not a manual walking test.",
+      "firstHitGap": 307.90355477162,
+      "firstReceiptAbsent": true,
+      "resumedPursuit": true,
+      "laterReceiptSerials": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "laterHits": 6,
+      "settledSurfaceGap": 81.73932869125
+    },
+    "verified": [
+      "all three native groups for each identity",
+      "17 unique receipts and original damage 65/94 in the final cohort",
+      "all starts within 96 and hits within 112",
+      "minimum START intervals 2.021 to 2.095 seconds",
+      "sampled START-to-Hit fatigue difference is 2 points; no direct Requiem charge is added",
+      "late retreat misses then chase resumes; six subsequent hits"
+    ],
+    "logs": {
+      "baseline.log": {
+        "path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-reach-w1k4w919/baseline.log",
+        "sha256": "40051b0fe1a474c7a5aba63202d8c61066b8d94e7379c5efb4f4301707bbcde7"
+      },
+      "stand-off.log": {
+        "path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-reach-w1k4w919/stand-off.log",
+        "sha256": "d88712bc4abf4ddaed4d22d89f8884c6025b4790bb30498d69d856aee6db0fb2"
+      },
+      "final.log": {
+        "path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-reach-w1k4w919/final.log",
+        "sha256": "b36e8785e2eef68d636aa89dffebd50cbbd7ef36ea78746f3fee43a04033d5d7"
+      },
+      "retreat.log": {
+        "path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-reach-w1k4w919/retreat.log",
+        "sha256": "5c45f864c284caa8b3b82091e138bcefc38b350e4c51e490081917e7cc965f5d"
+      }
+    },
+    "intermediateRunLimit": "stand-off.log proves first two sources but Shurdan did not reach the start band during its 12s distant approach; final.log uses a closer initial position and validates all three. No result claimed for that unfinished distant Shurdan route.",
+    "newRequiemRuntimeErrors": 0,
+    "preExistingErrors": [
+      "content mesh-path LOAD error",
+      "external LuaPhysics initialization error"
+    ]
+  },
+  "saveCompatibility": "Existing serial/owned state retained; transient stand-off canceled by current-load ownership recovery. Model-tested, native mid-hold load untested. No legacy migration.",
+  "knownLimitations": [
+    "Full visual contact alignment on all animations/replacement models requires gameplay review.",
+    "Mine routes/crowds and native save-load/control interactions remain outside this scoped smoke.",
+    "No backstep is added when the target itself moves into the warrior; this fixes its own approach stopping distance."
+  ],
+  "notPerformed": [
+    "addon rebuild",
+    "new registration",
+    "external dependency edit",
+    "commit",
+    "ZIP"
+  ],
+  "sourceSha256": {
+    "scripts/Requiem/balance_config.lua": "21c7924659f7587cc86c003e1d6cc4af077c116683b2ecf001a5d92321bffc07",
+    "scripts/Requiem/creature_attack_profiles.lua": "c4e0214e989b82d330004ca6c996250bdaec16e787c9155c1a296481fdab67bc",
+    "scripts/Requiem/predator_attacks.lua": "b7db60e6b3ae97d57bd70de30dac94ab5c262210a91b5c54beb238a7a3adf21f",
+    "tools/test_creature_bite_gate.lua": "2565289b4fa999ac49b67fe221ea97ca3c87a7320f712b0cf7f69e88c6584953",
+    "tools/test_creature_attack_contact.lua": "3389ee68b2aa4a94ef735ab9293d547384a5dee835b0cfd9e43a83b28c5f8428",
+    "tools/test_small_animal_attacks.lua": "267a9385c8eb94ffe0858938ed19f9362ec9e86789d4c29837d8a31842856c6e"
+  }
+}

@@ -14,6 +14,7 @@ local ambient = require('openmw.ambient')
 local animation = require('openmw.animation')
 local async = require('openmw.async')
 local camera = require('openmw.camera')
+local lockView = require('scripts.Requiem.security_lock_view')
 local core = require('openmw.core')
 local input = require('openmw.input')
 local I = require('openmw.interfaces')
@@ -27,6 +28,7 @@ local rules = require('scripts.Requiem.security_rules')
 local common = require('scripts.Requiem.guard_common')
 local storage = require('openmw.storage')
 local uiStyle = require('scripts.Requiem.ui_style')
+local itemPicker = require('scripts.Requiem.item_picker_ui')
 
 local Actor = types.Actor
 local Item = types.Item
@@ -120,8 +122,10 @@ local brokenPickStartRot = nil
 local pickWasShaking = false
 local initialToolInsertActive = false
 local controlsHintVersion = 0
+local controlHints = {}
 local selectorRect = nil
 local selectorRowsByRecord = {}
+local selectorChoices = {}
 local selectionPending = false
 
 -- The selected lockpick is a real equipped inventory item while the minigame is
@@ -143,8 +147,7 @@ local wrenchTune = nil
 
 -- z71i renderer state. Match Skyrim-Inspired Lockpicking's event model:
 -- capture one world-space lock anchor, move the pick only on mouse input, and
--- rotate the lock only while its angle actually changes. The camera is never owned
--- or restored by Requiem; OpenMW / the user's UI-camera stack remains authoritative.
+-- rotate the lock only while its angle actually changes. The view is held for this session.
 local sceneAnchor = nil
 
 local TOOL_NAME_KEYS = {
@@ -226,12 +229,33 @@ end
 local function captureMinigameEquipment()
     if minigameEquipmentCaptured then return end
     minigameEquipmentCaptured = true
-    preMinigameRight = currentRightHand()
-    preMinigameStance = currentStance()
+    local traps = I.RequiemHiddenTraps
+    local inspection = traps and traps.prepareLockpickPresentation and traps.prepareLockpickPresentation()
+    if inspection then
+        preMinigameRight, preMinigameStance = inspection.previous, inspection.stance
+        minigameEquipmentRestore = nil
+    elseif minigameEquipmentRestore then
+        -- An immediate re-entry inherits the hand from before the first lock.
+        preMinigameRight = minigameEquipmentRestore.previous
+        preMinigameStance = minigameEquipmentRestore.previousStance
+        minigameEquipmentRestore = nil
+    else
+        preMinigameRight = currentRightHand()
+        preMinigameStance = currentStance()
+    end
     if cfg.debugLogging ~= false then
         if requiemDebugEnabled() then print(string.format('%sPLAYER PICK CAPTURE | previous=%s | stance=%s', TAG,
             tostring(preMinigameRight and preMinigameRight.recordId or 'empty'), tostring(preMinigameStance))) end
     end
+    return inspection
+end
+
+local function animatedToolView(mode)
+    return mode == camera.MODE.ThirdPerson or mode == camera.MODE.Preview
+end
+
+local function showActorTool(mode)
+    return mode == camera.MODE.FirstPerson or animatedToolView(mode)
 end
 
 local function equipMinigamePick(pick, reason)
@@ -245,7 +269,10 @@ local function equipMinigamePick(pick, reason)
     -- compatibility scripts can observe the stance transition while the old weapon
     -- is still authoritative and draw that weapon instead of the selected lockpick.
     local neutralizedSheathedWeapon = false
-    if reason == 'minigame-start' and preMinigameStance ~= Actor.STANCE.Weapon
+    local visible = showActorTool(lockView.mode())
+    if not visible then
+        if currentStance() ~= Actor.STANCE.Nothing then setStance(Actor.STANCE.Nothing) end
+    elseif reason == 'minigame-start' and preMinigameStance ~= Actor.STANCE.Weapon
         and preMinigameRight and preMinigameRight:isValid() then
         setStance(Actor.STANCE.Nothing)
         neutralizedSheathedWeapon = setRightHand(nil)
@@ -253,7 +280,7 @@ local function equipMinigamePick(pick, reason)
 
     local ok = setRightHand(pick)
     local stanceChanged = false
-    if ok and currentStance() ~= Actor.STANCE.Weapon then
+    if visible and ok and currentStance() ~= Actor.STANCE.Weapon then
         stanceChanged = setStance(Actor.STANCE.Weapon)
     end
     -- Keep a short verification window after every physical pick swap. Some
@@ -278,20 +305,23 @@ local function maintainMinigamePickGuard(now)
     if number(now, core.getRealTime()) > pickEquipGuardUntil then return end
 
     local current = currentRightHand()
+    local mode = lockView.mode()
     local same = current ~= nil and current:isValid() and current == activeMinigamePick
     local repaired = false
     local handReady = same
     if not same then
-        -- Neutralize the stale hand first so a late sheathing callback cannot use
-        -- the old weapon as the object being drawn during this repair pass.
-        setStance(Actor.STANCE.Nothing)
+        -- A delayed equipment repair must not replay the first-person swap.
+        if mode ~= camera.MODE.FirstPerson and currentStance() ~= Actor.STANCE.Nothing then
+            setStance(Actor.STANCE.Nothing)
+        end
         handReady = setRightHand(activeMinigamePick)
         repaired = handReady
     end
     -- Never enter Weapon stance with an empty/stale hand: that would render fists
     -- or redraw the wrong weapon if an equipment swap happened to fail.
-    if handReady and currentStance() ~= Actor.STANCE.Weapon then
-        setStance(Actor.STANCE.Weapon)
+    local wantedStance = showActorTool(mode) and Actor.STANCE.Weapon or Actor.STANCE.Nothing
+    if handReady and currentStance() ~= wantedStance then
+        setStance(wantedStance)
         repaired = true
     end
     if repaired and cfg.debugLogging ~= false then
@@ -302,46 +332,36 @@ local function maintainMinigamePickGuard(now)
     end
 end
 
-local function stopThirdPersonLockpickLoop(reason)
+local function stopLockpickLoop(reason)
     if playerLockpickLoopActive then
         pcall(animation.cancel, self, 'pickprobe')
         if cfg.debugLogging ~= false then
-            if requiemDebugEnabled() then print(string.format('%sPLAYER PICK LOOP STOP | reason=%s | view=third', TAG, tostring(reason or '?'))) end
+            if requiemDebugEnabled() then print(string.format('%sPLAYER PICK LOOP STOP | reason=%s', TAG, tostring(reason or '?'))) end
         end
     end
     playerLockpickLoopActive = false
 end
 
-local function updateThirdPersonLockpickLoop(reason)
-    -- Preserve the old first-person lockpicking path exactly.  The actor animation
-    -- is an optional third-person presentation layer only and never changes FP
-    -- stance, equipment, scene anchor, or lock/pick world transforms.
+local function updateLockpickLoop(reason)
     if mini.playerLockpickAnimationEnabled == false or not session or not sceneReady
         or closing or exitAnimation ~= nil or pickAnimationPhase ~= nil or selectionPending then
-        stopThirdPersonLockpickLoop(reason or 'inactive')
+        stopLockpickLoop(reason or 'inactive')
         return false
     end
 
-    local okMode, mode = pcall(camera.getMode)
-    if not okMode or mode ~= camera.MODE.ThirdPerson then
-        stopThirdPersonLockpickLoop('not-third-person')
+    if not animatedToolView(lockView.mode()) then
+        stopLockpickLoop('view')
         return false
     end
 
-    local okHas, hasGroup = pcall(animation.hasGroup, self, 'pickprobe')
-    if not okHas or hasGroup ~= true then
-        stopThirdPersonLockpickLoop('group-missing')
-        return false
+    if animation.isPlaying(self, 'pickprobe') then
+        -- A native tool animation can still be finishing its draw. Do not
+        -- adopt, retime or later cancel a group started by someone else.
+        return playerLockpickLoopActive
     end
-
+    playerLockpickLoopActive = false
+    if not animation.hasGroup(self, 'pickprobe') then return false end
     local speed = math.max(0.05, number(mini.playerLockpickAnimationSpeed, 0.32))
-    local okPlaying, playing = pcall(animation.isPlaying, self, 'pickprobe')
-    if okPlaying and playing == true then
-        pcall(animation.setSpeed, self, 'pickprobe', speed)
-        playerLockpickLoopActive = true
-        return true
-    end
-
     local options = {
         loops = math.max(100, math.floor(number(mini.playerLockpickAnimationLoops, 100000))),
         priority = animation.PRIORITY.Block,
@@ -380,15 +400,26 @@ local function finishMinigameEquipmentRestore(label)
     minigameEquipmentRestore = nil
 end
 
+local function clearPlayerPickSwap()
+    if playerPickSwap and playerPickSwap.armOnly and playerPickSwap.phase ~= 'await-ready' then
+        animation.cancel(self, 'pickprobe')
+    end
+    playerPickSwap = nil
+end
+
 local function restoreMinigameEquipment(reason)
     pickEquipGuardUntil = 0.0
-    playerPickSwap = nil
-    stopThirdPersonLockpickLoop('equipment-restore')
+    clearPlayerPickSwap()
+    stopLockpickLoop('equipment-restore')
     if minigameEquipmentRestore then return end
     if not minigameEquipmentCaptured then return end
 
     local previous = preMinigameRight
     local previousStance = preMinigameStance or Actor.STANCE.Nothing
+    if previous and not previous:isValid() then
+        previous = nil
+        if previousStance == Actor.STANCE.Weapon then previousStance = Actor.STANCE.Nothing end
+    end
     local previousName = '<empty>'
     if previous and previous:isValid() then previousName = tostring(previous.recordId or '?') end
 
@@ -402,6 +433,7 @@ local function restoreMinigameEquipment(reason)
 
     local now = core.getRealTime()
     minigameEquipmentRestore = {
+        stow = require('scripts.Requiem.security_tool_holster').beginToolStow(false),
         reason = tostring(reason or '?'),
         previous = previous,
         previousName = previousName,
@@ -423,10 +455,22 @@ local function updateMinigameEquipmentRestore(now)
     if not restore then return false end
     now = number(now, core.getRealTime())
 
+    if restore.phase == 'sheathe-current' and restore.stow then
+        if require('scripts.Requiem.security_tool_holster').waiting(restore.stow) then return true end
+        require('scripts.Requiem.security_tool_holster').release(restore.stow)
+        restore.stow = nil
+        -- An advancing put-away clip owns the hand even beyond the ordinary
+        -- restore watchdog. Give equipment submission its own budget afterward.
+        restore.started = now
+    end
+
     local timeout = math.max(0.5, number(mini.playerLockpickRestoreTimeoutSeconds, 3.0))
     if now - restore.started >= timeout then
         local previous = restore.previous
-        if previous and not previous:isValid() then previous = nil end
+        if previous and not previous:isValid() then
+            previous = nil
+            if restore.previousStance == Actor.STANCE.Weapon then restore.previousStance = Actor.STANCE.Nothing end
+        end
         setRightHand(previous)
         setStance(restore.previousStance)
         finishMinigameEquipmentRestore('timeout-fallback')
@@ -457,6 +501,7 @@ local function updateMinigameEquipmentRestore(now)
             previous = nil
             restore.previous = nil
             restore.previousName = '<empty>'
+            if restore.previousStance == Actor.STANCE.Weapon then restore.previousStance = Actor.STANCE.Nothing end
         end
         local ok = setRightHand(previous)
         restore.phase = 'post-equip'
@@ -505,12 +550,8 @@ end
 
 local function aimedLockedObject()
     if not self:isActive() then return nil, nil end
-    local okFrom, from = pcall(camera.getPosition)
-    if not okFrom or not from then return nil, nil end
-    local okDir, direction = pcall(function()
-        return camera.viewportToWorldVector(util.vector2(0.5, 0.5)):normalize()
-    end)
-    if not okDir or not direction then return nil, nil end
+    local ok, from, direction = pcall(lockView.ray)
+    if not ok then return nil, nil end
     local activateDist = number(core.getGMST('iMaxActivateDist'), 192.0)
     local cameraExtra = 0.0
     local okMode, mode = pcall(camera.getMode)
@@ -589,7 +630,8 @@ local function lockpickAutoMode()
 end
 
 local function chooseTool(requiredTier, allowSkeleton)
-    local equipped = pickInfo(equippedLockpick())
+    local owner = I.RequiemEquipmentCompatibility
+    local equipped = pickInfo(owner and owner.getSelectedTool and owner.getSelectedTool('lockpick') or equippedLockpick())
     if equipped and equipped.condition <= 0.0001 then equipped = nil end
 
     local okInv, inventory = pcall(Actor.inventory, self)
@@ -784,8 +826,7 @@ local function rotationFromTo(from, to)
 end
 
 local function captureSceneAnchor()
-    local cameraPos = camera.getPosition()
-    local lookVec = camera.viewportToWorldVector(util.vector2(0.5, 0.5)):normalize()
+    local cameraPos, lookVec = lockView.sceneRay()
 
     local right = lookVec:cross(util.vector3(0, 0, 1))
     if right:length() <= 0.0001 then right = util.vector3(1, 0, 0) end
@@ -809,15 +850,14 @@ local function captureSceneAnchor()
     local rollAngle = math.atan2(faceNormal:dot(rollCross), upDot)
     faceRotation = util.transform.rotate(rollAngle, faceNormal) * faceRotation
 
-    local okMode, mode = pcall(camera.getMode)
-    local cameraMode = okMode and mode or camera.MODE.FirstPerson
+    local cameraMode = lockView.mode()
     local baseDistance = math.max(1.0, number(mini.sceneDistance, 20.0))
     local sceneDistance = baseDistance
     local visualScale = 1.0
     if cameraMode ~= camera.MODE.FirstPerson then
         -- z71r: A 20-unit camera-space scene sits inside OpenMW's close third-person
-        -- camera zone and could disappear. Keep the player's camera mode untouched;
-        -- move the whole minigame farther down the same centre ray and scale it by
+        -- camera zone and could disappear. Place it farther down the ray of
+        -- the original view and scale it by
         -- the same factor so its apparent screen size remains unchanged.
         sceneDistance = math.max(baseDistance, number(mini.thirdPersonSceneDistance, 45.0))
         visualScale = sceneDistance / baseDistance
@@ -1239,6 +1279,7 @@ local function publishBrokenPickPose(progress)
         token = session.token,
         brokenPickPos = pos,
         brokenPickRot = rot,
+        brokenPickLanded = t >= 1.0,
     })
 end
 
@@ -1275,7 +1316,10 @@ local function sweetWidthRadians()
     local degrees = tierWidth(mini.sweetSpotDegreesByTier, tier, 20.0)
     local bonusAt100 = math.max(0.0, number(mini.securitySweetSpotBonusAt100, 0.50))
     local skill = math.max(0.0, math.min(100.0, number(session and session.skill, 0.0)))
-    return math.rad(degrees * (1.0 + bonusAt100 * (skill / 100.0)))
+    local bonus = session and session.purpose ~= 'trap'
+        and require('scripts.Requiem.pure_bonuses').effectMagnitude(self, 'lockpickingSweetSpot') or 0
+    return math.min(math.pi, math.rad(degrees * (1.0 + bonusAt100 * (skill / 100.0))
+        * (1.0 + math.max(0, number(bonus, 0)) / 100)))
 end
 
 local function partialWidthRadians()
@@ -1306,17 +1350,35 @@ local function destroyHelpOverlay()
     controlsHelpActive = false
 end
 
+local lockWindow = require('scripts.Requiem.window_placement').new('RequiemLockpickSelector',
+    function() return overlayElement end, function()
+        return session and not closing and not controlsHelpActive and not turning
+            and itemPicker.keyboardAllowed('security-lockpick-selector')
+    end)
+
+function controlHints.destroy()
+    if controlHints.surface then controlHints.surface.destroy();controlHints.surface=nil end
+    controlHints.stamp=nil
+end
+
 local function destroyOverlay()
+    controlHints.destroy()
+    lockWindow.finish()
+    lockWindow.redraw=nil
+    lockWindow.selected,lockWindow.offset,lockWindow.page=nil,nil,nil
     destroyHelpOverlay()
+    itemPicker.unregisterKeyboardMenu('security-lockpick-selector')
     selectorRowsByRecord = {}
+    selectorChoices = {}
     if overlayElement then
         pcall(overlayElement.destroy, overlayElement)
         overlayElement = nil
     end
 end
 
-local function resetLocalState()
-    stopThirdPersonLockpickLoop('reset')
+local function resetLocalState(savedCamera)
+    stopLockpickLoop('reset')
+    lockView.finish(savedCamera)
     stopRattleSound()
     destroyOverlay()
     session = nil
@@ -1353,7 +1415,7 @@ local function resetLocalState()
     selectorRect = nil
     selectorRowsByRecord = {}
     selectionPending = false
-    playerPickSwap = nil
+    clearPlayerPickSwap()
     pickEquipGuardUntil = 0.0
     wrenchTunerRect = nil
     wrenchTuneValueProps = {}
@@ -1404,6 +1466,7 @@ end
 local function forceCancelMinigame(reason, removeMode)
     if not session then return end
     local token = session.token
+    flushStrain()
     core.sendGlobalEvent('RequiemSecurityMinigameCancel', {
         player = self.object,
         token = token,
@@ -1514,25 +1577,36 @@ end
 
 local function buildLockpickSelector()
     selectorRowsByRecord = {}
+    selectorChoices = {}
     if not session then selectorRect = nil; return nil end
     local requiredTier = math.max(1, math.floor(number(session.tier, 1)))
     local choices = availableLockpickChoices(requiredTier)
+    selectorChoices=choices
     if #choices == 0 then selectorRect = nil; return nil end
 
-    local panelWidth = 304
     local rowHeight = 52
     local titleHeight = 34
-    local panelHeight = titleHeight + (#choices * rowHeight) + 10
     local viewport = screenSize()
-    local relX, relY = 0.985, 0.50
-    selectorRect = {
-        x = viewport.x * relX - panelWidth,
-        y = viewport.y * relY - panelHeight * 0.5,
-        w = panelWidth,
-        h = panelHeight,
-    }
-
+    local panelWidth,panelHeight=lockWindow.size(viewport,304,titleHeight+#choices*rowHeight+10,220,96)
+    local page=math.max(1,math.floor((panelHeight-titleHeight-10)/rowHeight))
+    local offset=math.max(0,math.min(lockWindow.offset or 0,#choices-page))
+    if lockWindow.selected~=session.recordId or lockWindow.page~=page then
+        for i,choice in ipairs(choices) do
+            if choice.recordId==session.recordId then
+                offset=math.min(i-1,math.max(offset,i-page))
+                break
+            end
+        end
+    end
+    lockWindow.selected,lockWindow.offset,lockWindow.page=session.recordId,offset,page
+    local barWidth=#choices>page and 20 or 0
+    local rowWidth=panelWidth-16-barWidth
+    local listArea=itemPicker.area({},rowWidth,math.min(#choices,page)*rowHeight,{padding=0})
+    listArea.name='lockpickChoiceList'
+    listArea.props.position=util.vector2(8,titleHeight)
+    listArea.props.propagateEvents=true
     local rows = {
+        listArea,
         {
             type = ui.TYPE.Text,
             template = I.MWUI.templates.textHeader,
@@ -1550,13 +1624,14 @@ local function buildLockpickSelector()
         },
     }
 
-    for i, choice in ipairs(choices) do
+    for i=offset+1,math.min(#choices,offset+page) do
+        local choice=choices[i]
         local selected = tostring(choice.recordId) == tostring(session.recordId)
-        local y = titleHeight + (i - 1) * rowHeight
+        local y = titleHeight + (i - offset - 1) * rowHeight
         local conditionText = selectorConditionText(choice, selected)
         local conditionProps = {
             position = util.vector2(54, 25),
-            size = util.vector2(panelWidth - 76, 19),
+            size = util.vector2(rowWidth - 60, 19),
             autoSize = false,
             text = conditionText,
             textColor = selected and util.color.rgb(0.93, 0.89, 0.79) or nil,
@@ -1574,7 +1649,6 @@ local function buildLockpickSelector()
             count = math.max(1, math.floor(number(choice.count, 1))),
         }
 
-        local rowWidth = panelWidth - 16
         local rowBoxHeight = rowHeight - 2
         local accentAlpha = selected and 0.95 or 0.0
         local accentColor = util.color.rgb(0.72, 0.62, 0.40)
@@ -1606,7 +1680,7 @@ local function buildLockpickSelector()
                 template = I.MWUI.templates.textNormal,
                 props = {
                     position = util.vector2(54, 4),
-                    size = util.vector2(panelWidth - 76, 21),
+                    size = util.vector2(rowWidth - 60, 21),
                     autoSize = false,
                     text = tostring(choice.name or choice.recordId),
                     textColor = selected and util.color.rgb(0.93, 0.89, 0.79) or nil,
@@ -1644,12 +1718,20 @@ local function buildLockpickSelector()
         rows[#rows + 1] = rowLayout
     end
 
+    if barWidth>0 then
+        local bar=itemPicker.verticalScrollbar{width=barWidth,height=panelHeight-titleHeight-14,
+            totalRows=#choices,visibleRows=page,offset=offset,onOffsetChanged=function(value)
+                if selectorChoices~=choices or not lockWindow.redraw or not itemPicker.keyboardAllowed('security-lockpick-selector') then return end
+                lockWindow.offset=value
+                lockWindow.redraw()
+            end}
+        bar.props.position=util.vector2(panelWidth-barWidth-6,titleHeight)
+        rows[#rows+1]=bar
+    end
     return {
-        type = ui.TYPE.Container,
-        template = uiStyle.flatPanelTemplate { alpha=uiStyle.flatPanelAlpha(), padding=2 },
+        type = ui.TYPE.Widget,
+        template = uiStyle.flatPanelTemplate { fixed=true, alpha=uiStyle.flatPanelAlpha(), padding=0 },
         props = {
-            relativePosition = util.vector2(relX, relY),
-            anchor = util.vector2(1.0, 0.5),
             size = util.vector2(panelWidth, panelHeight),
             propagateEvents = false,
         },
@@ -2031,9 +2113,34 @@ local function makeOverlay(data)
         content = ui.content(overlayContent),
     }
 
+    if selector then
+        local screen=screenSize()
+        local size=selector.props.size
+        local defaultX=screen.x>size.x and (screen.x*.985-size.x)/(screen.x-size.x) or 1
+        local function bounds()
+            local x,y=lockWindow.origin(screen,size.x,size.y,defaultX,.5)
+            selectorRect={x=x,y=y,w=size.x,h=size.y}
+        end
+        lockWindow.screen=screen
+        lockWindow.redraw=function() if session and overlayElement then makeOverlay(session) end end
+        lockWindow.attach(selector,selector.content[2],screen,{ownerRoot=overlay,defaultX=defaultX,
+            resize=lockWindow.redraw,moved=bounds})
+        bounds()
+    else
+        lockWindow.finish()
+        lockWindow.redraw=nil
+    end
+    if overlayElement then
+        overlayElement.layout=overlay
+        overlayElement:update()
+        return true
+    end
     local ok, created = pcall(function() return ui.create(overlay, { noWarnUnused = true }) end)
     if ok then
         overlayElement = created
+        itemPicker.registerKeyboardMenu('security-lockpick-selector',function()
+            return session~=nil and overlayElement~=nil
+        end)
         return true
     end
     if requiemDebugEnabled() then print(TAG .. 'UI CREATE FAILED | ' .. tostring(created)) end
@@ -2233,6 +2340,9 @@ local function makeInputFallbackOverlay()
     local ok, created = pcall(function() return ui.create(fallback, { noWarnUnused = true }) end)
     if ok then
         overlayElement = created
+        itemPicker.registerKeyboardMenu('security-lockpick-selector',function()
+            return session~=nil and overlayElement~=nil
+        end)
         if requiemDebugEnabled() then print(TAG .. 'UI INPUT FALLBACK ACTIVE') end
         return true
     end
@@ -2240,16 +2350,34 @@ local function makeInputFallbackOverlay()
     return false
 end
 
+if I.AnimationController and I.AnimationController.addPlayBlendedAnimationHandler then
+    I.AnimationController.addPlayBlendedAnimationHandler(function(group, options)
+        if session and not closing and lockView.mode() == camera.MODE.FirstPerson
+            and group == 'pickprobe' and options.startKey == 'equip start' then
+            -- The native opening draw otherwise moves the camera bone along
+            -- with the pick. Keep its attach key and its normal arm motion.
+            options.blendMask = animation.BLEND_MASK.RightArm
+        end
+    end)
+end
+
 local function startMinigame(data)
     if type(data) ~= 'table' or tonumber(data.token) == nil then return end
     if session then forceCancelMinigame('replaced', false) end
 
-    captureMinigameEquipment()
-    equipMinigamePick(data.pickObject, 'minigame-start')
+    lockView.begin()
+    local inspection = captureMinigameEquipment()
+    local pendingProbe = inspection and inspection.pending
+    local holster = not pendingProbe and require('scripts.Requiem.security_tool_holster').begin() or nil
+    if not pendingProbe and not holster then equipMinigamePick(data.pickObject, 'minigame-start') end
 
     session = {
+        entryHolster = holster,
+        entryProbePending = pendingProbe,
+        entryPick = (pendingProbe or holster) and data.pickObject or nil,
         token = tonumber(data.token),
         purpose = tostring(data.purpose or 'lock'),
+        openingSneak = self.controls.sneak,
         trapId = tostring(data.trapId or ''),
         lockLevel = number(data.lockLevel, 0.0),
         tier = math.floor(number(data.tier, 0)),
@@ -2308,10 +2436,10 @@ local function startMinigame(data)
     -- z74e: first-time lockpicking instruction modal removed completely.
     -- The normal compact lock UI remains; no saved hint state can reopen it.
     controlsHelpActive = false
-    -- Do not capture the world-space anchor in the same frame as Interface mode.
-    -- UiModes/camera helpers can react one or two frames later; anchoring before
-    -- that transition is what caused the first-mouse lock jump in z71g.
+    -- The opening view is already held. Spawn the world objects once the
+    -- Interface transition settles, using that same captured ray.
     session.startPlayerPos = self.position
+    session.maxDisplacement = number(core.getGMST('iMaxActivateDist'), 192)
     sessionDriftProbeElapsed = 0.0
     sessionDriftLastReported = 0.0
     pickDirty = false
@@ -2369,7 +2497,9 @@ local function offerMinigame(data)
     local equipped, weakest, best, skeleton = chooseTool(requiredTier, true)
     local autoMode = lockpickAutoMode()
 
-    local perkTier = tierRow and rules.securityPerkTier(securityPerkStatus()) or 0
+    local perkBonus = purpose ~= 'trap'
+        and require('scripts.Requiem.pure_bonuses').effectMagnitude(self, 'lockpickingPerkBonus') or 0
+    local perkTier = tierRow and rules.securityPerkTier(securityPerkStatus(), perkBonus) or 0
     local requiredPerk = tierRow and rules.requiredPerkTier(tierRow) or 0
     local normalAllowed = tierRow ~= nil and perkTier >= requiredPerk
     local chosen = nil
@@ -2618,7 +2748,9 @@ local function onResult(data)
         -- same frame as unlock + scene removal. This avoids a camera/UI transition
         -- racing the deferred world-object teleports/removals.
         async:newUnsavableSimulationTimer(0.25, function()
-            pcall(I.UI.removeMode, I.UI.MODE.Interface)
+            if not session and I.UI.getMode() == I.UI.MODE.Interface then
+                pcall(I.UI.removeMode, I.UI.MODE.Interface)
+            end
         end)
         restoreMinigameEquipment('result-' .. (result ~= '' and result or 'unknown'))
         resetLocalState()
@@ -2651,6 +2783,70 @@ local function onCondition(data)
     refreshActiveSelectorCondition()
 end
 
+local function lockpickCameraViewName()
+    local mode = lockView.mode()
+    if mode == camera.MODE.FirstPerson then return 'first' end
+    if mode == camera.MODE.ThirdPerson or mode == camera.MODE.Preview then return 'third' end
+    return 'other'
+end
+
+local function playPickHandTransition(action)
+    -- Keep the native ready pose on the torso and camera bone while the hand
+    -- plays the installed model's actual equip/unequip keys.
+    -- OpenMW retains the final pose until released. Replaying the same group
+    -- with new keys only takes effect after its finished state is cleared.
+    animation.cancel(self, 'pickprobe')
+    I.AnimationController.playBlendedAnimation('pickprobe', {
+        startKey = action .. ' start', stopKey = action .. ' stop',
+        blendMask = animation.BLEND_MASK.RightArm, priority = animation.PRIORITY.Weapon,
+        autoDisable = false,
+    })
+end
+
+local function beginPlayerPickSwap(pick, reason)
+    if not pick or not pick:isValid() then return false end
+    local okPick, isPick = pcall(Lockpick.objectIsInstance, pick)
+    if not okPick or isPick ~= true then return false end
+
+    local current = currentRightHand()
+    if current and current:isValid() and current == pick then
+        activeMinigamePick = pick
+        return false
+    end
+
+    activeMinigamePick = pick
+    pickEquipGuardUntil = 0.0
+
+    -- Leave the arms free for the native sheath/draw before resuming tool use.
+    stopLockpickLoop('swap')
+    local armOnly = lockView.mode() == camera.MODE.FirstPerson and I.AnimationController
+        and animation.getTextKeyTime(self, 'pickprobe: unequip start') ~= nil
+        and animation.getTextKeyTime(self, 'pickprobe: unequip stop') ~= nil
+        and animation.getTextKeyTime(self, 'pickprobe: equip start') ~= nil
+        and animation.getTextKeyTime(self, 'pickprobe: equip stop') ~= nil
+    local phase = 'sheath'
+    if armOnly and animation.isPlaying(self, 'pickprobe') then
+        phase = 'await-ready'
+    elseif armOnly then
+        playPickHandTransition('unequip')
+    else
+        setStance(Actor.STANCE.Nothing)
+    end
+    playerPickSwap = {
+        armOnly = armOnly,
+        pick = pick,
+        recordId = tostring(pick.recordId or '?'),
+        reason = tostring(reason or 'selector'),
+        phase = phase,
+        phaseStarted = core.getRealTime(),
+    }
+    if cfg.debugLogging ~= false then
+        if requiemDebugEnabled() then print(string.format('%sPLAYER PICK SWAP BEGIN | reason=%s | to=%s | view=%s', TAG,
+            tostring(reason or '?'), tostring(pick.recordId or '?'), lockpickCameraViewName())) end
+    end
+    return true
+end
+
 local function onToolReplaced(data)
     if not session or type(data) ~= 'table' or tonumber(data.token) ~= tonumber(session.token) then return end
 
@@ -2669,7 +2865,9 @@ local function onToolReplaced(data)
     session.condition = number(data.condition, 0.0)
     session.maxCondition = number(data.maxCondition, session.maxCondition)
     session.skeletonKey = data.skeletonKey == true
-    equipMinigamePick(data.pickObject, 'replacement')
+    if lockView.mode() ~= camera.MODE.FirstPerson or not beginPlayerPickSwap(data.pickObject, 'replacement') then
+        equipMinigamePick(data.pickObject, 'replacement')
+    end
     turning = false
     blockedPressureTime = 0.0
     pendingStrainSeconds = 0.0
@@ -2689,11 +2887,6 @@ local function onToolReplaced(data)
         pickAnimationPhase = 'drop'
         publishBrokenPickPose(0.0)
     else
-        core.sendGlobalEvent('RequiemSecurityMinigameDiscardBrokenPick', {
-            player = self.object,
-            token = session.token,
-            reason = 'no-drop-visual',
-        })
         pickAnimationPhase = 'replacement-gap'
     end
 
@@ -2706,63 +2899,41 @@ local function onToolReplaced(data)
 end
 
 
-local function lockpickCameraViewName()
-    local ok, mode = pcall(camera.getMode)
-    if ok and mode == camera.MODE.FirstPerson then return 'first' end
-    if ok and mode == camera.MODE.ThirdPerson then return 'third' end
-    return 'other'
-end
-
-local function beginPlayerPickSwap(pick, reason)
-    if not pick or not pick:isValid() then return false end
-    local okPick, isPick = pcall(Lockpick.objectIsInstance, pick)
-    if not okPick or isPick ~= true then return false end
-
-    local current = currentRightHand()
-    if current and current:isValid() and current == pick then
-        activeMinigamePick = pick
-        return false
-    end
-
-    activeMinigamePick = pick
-    pickEquipGuardUntil = 0.0
-
-    -- Recreate the normal weapon-swap presentation without running PickProbe in
-    -- first person: keep the old pick in hand, lower/sheath it, then replace the
-    -- equipment slot and draw the selected pick on a later frame.
-    setStance(Actor.STANCE.Nothing)
-    playerPickSwap = {
-        pick = pick,
-        recordId = tostring(pick.recordId or '?'),
-        reason = tostring(reason or 'selector'),
-        phase = 'sheath',
-        phaseStarted = core.getRealTime(),
-    }
-    if cfg.debugLogging ~= false then
-        if requiemDebugEnabled() then print(string.format('%sPLAYER PICK SWAP BEGIN | reason=%s | to=%s | view=%s', TAG,
-            tostring(reason or '?'), tostring(pick.recordId or '?'), lockpickCameraViewName())) end
-    end
-    return true
-end
-
 local function updatePlayerPickSwap(now)
     local swap = playerPickSwap
     if not swap then return false end
-    if not session or closing or not swap.pick or not swap.pick:isValid() then
-        playerPickSwap = nil
+    if not session or closing then
+        clearPlayerPickSwap()
+        return false
+    end
+    if not swap.pick:isValid() then
+        forceCancelMinigame('tool-changed', true)
         return false
     end
 
     local elapsed = math.max(0.0, number(now, core.getRealTime()) - number(swap.phaseStarted, now))
+    if swap.armOnly and animation.isPlaying(self, 'pickprobe') then return true end
+    if swap.phase == 'await-ready' then
+        playPickHandTransition('unequip')
+        swap.phase = 'sheath'
+        return true
+    end
     if swap.phase == 'sheath' then
         local duration = math.max(0.02, number(mini.playerLockpickSwapSheathSeconds, 0.30))
-        if elapsed < duration then return true end
+        if not swap.armOnly and elapsed < duration then return true end
 
         local ok = setRightHand(swap.pick)
-        if ok then setStance(Actor.STANCE.Weapon) end
+        if not ok then
+            forceCancelMinigame('tool-changed', true)
+            return false
+        end
+        if swap.armOnly then
+            playPickHandTransition('equip')
+        else
+            setStance(Actor.STANCE.Weapon)
+        end
         swap.phase = 'draw'
         swap.phaseStarted = number(now, core.getRealTime())
-        pickEquipGuardUntil = swap.phaseStarted + math.max(0.0, number(mini.playerPickEquipGuardSeconds, 0.55))
         if cfg.debugLogging ~= false then
             if requiemDebugEnabled() then print(string.format('%sPLAYER PICK SWAP DRAW | reason=%s | to=%s | ok=%s | view=%s', TAG,
                 swap.reason, swap.recordId, tostring(ok), lockpickCameraViewName())) end
@@ -2772,15 +2943,15 @@ local function updatePlayerPickSwap(now)
 
     if swap.phase == 'draw' then
         local duration = math.max(0.02, number(mini.playerLockpickSwapDrawSeconds, 0.22))
-        if elapsed < duration then return true end
+        if not swap.armOnly and elapsed < duration then return true end
 
         local reason = swap.reason
         local recordId = swap.recordId
-        playerPickSwap = nil
-        -- onUpdate deliberately knows nothing about playerPickSwap (it is already
-        -- at LuaJIT's upvalue ceiling). Hand the ordinary keyway insertion phase
-        -- back to the existing presentation state machine from onFrame instead.
-        if session and not closing then
+        clearPlayerPickSwap()
+        pickEquipGuardUntil = now + math.max(0.0, number(mini.playerPickEquipGuardSeconds, 0.55))
+        -- Manual selection waits here. After a break, the drop/gap sequence
+        -- releases the spent pick and starts insertion once the hand is ready.
+        if pickAnimationPhase == 'switch-wait' then
             pickAnimationPhase = 'insert'
             pickAnimationElapsed = 0.0
             initialToolInsertActive = false
@@ -2821,8 +2992,8 @@ local function onToolSelected(data)
     session.condition = number(data.condition, session.condition)
     session.maxCondition = number(data.maxCondition, session.maxCondition)
     session.skeletonKey = data.skeletonKey == true
-    local swapStarted = beginPlayerPickSwap(data.pickObject, 'selector')
-    if not swapStarted then equipMinigamePick(data.pickObject, 'selector-fallback') end
+    local swapStarted = showActorTool(lockView.mode()) and beginPlayerPickSwap(data.pickObject, 'selector')
+    if not swapStarted then equipMinigamePick(data.pickObject, 'selector') end
 
     turning = false
     lockAngle = 0.0
@@ -2853,7 +3024,56 @@ local function onToolSelected(data)
 end
 
 
+-- Display only: the existing overlay owns mouse tension/angle, the selector
+-- owns W/S/arrows, and native Interface exit owns Escape and its animation.
+function controlHints.update()
+    if not session or not overlayElement or closing or controlsHelpActive
+        or I.UI.getMode()~='Interface' or not itemPicker.keyboardAllowed('security-lockpick-selector') then
+        controlHints.destroy();return
+    end
+    local screen=screenSize()
+    local ready=sceneReady and replacementPauseRemaining<=0 and pickAnimationPhase==nil
+        and not selectionPending and not successPending
+    local neutral=lockAngle<=math.rad(1.0)
+    local angle=ready and not turning and neutral
+    local tension=ready and (turning or neutral)
+    local change=sceneReady and not selectionPending and pickAnimationPhase==nil and not successPending
+        and not turning and neutral and #selectorChoices>1
+    local stamp=table.concat({screen.x,screen.y,tostring(angle),tostring(tension),tostring(change)},':')
+    if controlHints.surface and controlHints.stamp==stamp then return end
+    local hints=require('scripts.Requiem.loadout_action_hints')
+    if not controlHints.surface then controlHints.surface=hints.new{passive=true} end
+    controlHints.surface.update(screen,{
+        {id='lockAngle',keyLabel=L('SecurityMinigameMouseControl'),label=L('SecurityMinigameAngleAction'),enabled=angle},
+        {id='lockTension',keyLabel=L('SettingsBindingMouseLeft'),label=L('SecurityMinigameTensionAction'),enabled=tension},
+        {id='lockTool',keyLabel=hints.keyLabel('W')..'/'..hints.keyLabel('S'),label=L('SecurityMinigameToolAction'),enabled=change},
+        {id='lockExit',keyLabel=hints.keyLabel('Escape'),label=L('SecurityMinigameExitAction')},
+    })
+    controlHints.stamp=stamp
+end
+
+local function onKeyPress(key)
+    if not session or not overlayElement or not itemPicker.keyboardAllowed('security-lockpick-selector') then return end
+    local direction=itemPicker.navigationDirection(key)
+    if not direction then return end
+    local selectedIndex=nil
+    for index,choice in ipairs(selectorChoices) do
+        if tostring(choice.recordId)==tostring(session.recordId) then selectedIndex=index; break end
+    end
+    -- This selector shows its whole small tool catalogue. Reuse the ordinary
+    -- selection transaction and its tension/animation/pending gates; moving the
+    -- highlight must never apply tension, wear, or attempt to open the lock.
+    local nextIndex=itemPicker.selectionStep(#selectorChoices,selectedIndex,direction,0,math.max(1,#selectorChoices))
+    local choice=nextIndex and selectorChoices[nextIndex] or nil
+    if choice then requestLockpickSelection(choice.recordId) end
+end
+
 local function onFrame()
+    controlHints.update()
+    if lockWindow.redraw then
+        local size=screenSize()
+        if size.x~=lockWindow.screen.x or size.y~=lockWindow.screen.y then lockWindow.redraw() end
+    end
     -- Keep physical equipment presentation out of onUpdate(). onUpdate already
     -- sits at LuaJIT's upvalue ceiling. Equipment restoration continues even after
     -- the lock session itself has ended, because it must wait for native stance
@@ -2865,6 +3085,37 @@ local function onFrame()
         return
     end
     if session then
+        if Actor.isDead(self) or (self.position - session.startPlayerPos):length() > session.maxDisplacement then
+            forceCancelMinigame('interrupted', true)
+            return
+        end
+        if not lockView.update() then
+            forceCancelMinigame('camera-changed', true)
+            return
+        end
+        self.controls.movement = 0
+        self.controls.sideMovement = 0
+        self.controls.sneak = session.openingSneak
+        self.controls.yawChange = 0
+        self.controls.pitchChange = 0
+        self.controls.jump = false
+        self.controls.use = self.ATTACK_TYPE.NoAttack
+        if session.entryProbePending then
+            local traps = I.RequiemHiddenTraps
+            if traps and traps.isProbePresentationPending and traps.isProbePresentationPending() then return end
+            session.entryProbePending = nil
+            session.entryHolster = require('scripts.Requiem.security_tool_holster').begin()
+            if not session.entryHolster then
+                equipMinigamePick(session.entryPick, 'minigame-start')
+                session.entryPick = nil
+            end
+        end
+        if session.entryHolster then
+            if require('scripts.Requiem.security_tool_holster').waiting(session.entryHolster) then return end
+            if session.entryHolster.failed then forceCancelMinigame('weapon-sheath-failed', true); return end
+            equipMinigamePick(session.entryPick, 'minigame-start')
+            session.entryHolster, session.entryPick = nil, nil
+        end
         updatePlayerPickSwap(now)
         if playerPickSwap == nil then
             maintainMinigamePickGuard(now)
@@ -2913,6 +3164,40 @@ local function probePostClose()
     if postCloseProbe.stage > #targets then postCloseProbe = nil end
 end
 
+local function updateReplacementGap()
+    if playerPickSwap or pickAnimationElapsed < math.max(0.0, number(mini.replacementGapSeconds, 0.08)) then return end
+    core.sendGlobalEvent('RequiemSecurityMinigameDiscardBrokenPick', {
+        player = self.object,
+        token = session.token,
+        reason = 'replacement-ready',
+    })
+    destroyOverlay()
+    makeOverlay(session)
+    pickAnimationPhase = 'insert'
+    pickAnimationElapsed = 0.0
+    playPickMovementSound()
+    publishPickInsertionPose(0.0)
+end
+
+local function updateSceneEntry(dt)
+    if session.entryHolster or session.entryProbePending then return end
+    sceneSettleRemaining = math.max(0.0, sceneSettleRemaining - dt)
+    if sceneSettleRemaining <= 0.0 and not lockView.waitingForDraw() then
+        captureSceneAnchor()
+        pickAnimationPhase = 'insert'
+        pickAnimationElapsed = 0.0
+        initialToolInsertActive = true
+        playPickMovementSound()
+        publishInitialScene(0.0, 0.0)
+        sceneReady = true
+        pickDirty = false
+        if cfg.debugLogging ~= false then
+            if requiemDebugEnabled() then print(string.format('%sSCENE READY | token=%d | settle=%.3fs',
+                TAG, session.token, number(mini.sceneSettleSeconds, 0.08))) end
+        end
+    end
+end
+
 local function onUpdate()
     probePostClose()
     if not session then return end
@@ -2937,29 +3222,12 @@ local function onUpdate()
         end
     end
 
-    -- Let Interface mode and any camera/UI compatibility scripts finish their
-    -- own transition before we anchor world-space visuals. Until this point no
-    -- lock object exists, so the first real mouse move cannot reveal a stale anchor.
     if not sceneReady then
-        sceneSettleRemaining = math.max(0.0, sceneSettleRemaining - dt)
-        if sceneSettleRemaining <= 0.0 then
-            captureSceneAnchor()
-            pickAnimationPhase = 'insert'
-            pickAnimationElapsed = 0.0
-            initialToolInsertActive = true
-            playPickMovementSound()
-            publishInitialScene(0.0, 0.0)
-            sceneReady = true
-            pickDirty = false
-            if cfg.debugLogging ~= false then
-                if requiemDebugEnabled() then print(string.format('%sSCENE READY | token=%d | settle=%.3fs',
-                    TAG, session.token, number(mini.sceneSettleSeconds, 0.08))) end
-            end
-        end
+        updateSceneEntry(dt)
         return
     end
 
-    updateThirdPersonLockpickLoop('update')
+    updateLockpickLoop('update')
 
     -- Final scene polish. A successful lock stays visibly turned while both tools
     -- withdraw, and only then is the authoritative unlock/disarm event sent. On
@@ -3078,11 +3346,6 @@ local function onUpdate()
             local t = clamp01(pickAnimationElapsed / duration)
             publishBrokenPickPose(t)
             if t >= 1.0 then
-                core.sendGlobalEvent('RequiemSecurityMinigameDiscardBrokenPick', {
-                    player = self.object,
-                    token = session.token,
-                    reason = 'drop-complete',
-                })
                 pickAnimationPhase = 'replacement-gap'
                 pickAnimationElapsed = 0.0
                 brokenPickStartPos = nil
@@ -3092,18 +3355,7 @@ local function onUpdate()
                 end
             end
         elseif pickAnimationPhase == 'replacement-gap' then
-            local duration = math.max(0.0, number(mini.replacementGapSeconds, 0.08))
-            if pickAnimationElapsed >= duration then
-                destroyOverlay()
-                makeOverlay(session)
-                pickAnimationPhase = 'insert'
-                pickAnimationElapsed = 0.0
-                playPickMovementSound()
-                publishPickInsertionPose(0.0)
-                if cfg.debugLogging ~= false then
-                    if requiemDebugEnabled() then print(TAG .. 'REPLACEMENT INSERT BEGIN | token=' .. tostring(session.token) .. ' | tool=' .. tostring(session.recordId)) end
-                end
-            end
+            updateReplacementGap()
         end
         return
     end
@@ -3256,6 +3508,9 @@ end
 
 local function onSave()
     return {
+        camera = lockView.savedCamera(),
+        previousHand = minigameEquipmentCaptured and {item = preMinigameRight, stance = preMinigameStance}
+            or minigameEquipmentRestore and {item = minigameEquipmentRestore.previous, stance = minigameEquipmentRestore.previousStance},
         controlsHintVersion = controlsHintVersion,
         -- Legacy field retained for old saves/tools; v2 is tracked separately.
         controlsHintShown = controlsHintVersion >= CONTROLS_HELP_VERSION,
@@ -3264,7 +3519,12 @@ end
 
 local function onLoad(data)
     minigameEquipmentRestore = nil
-    resetLocalState()
+    resetLocalState(data and data.camera)
+    if data and data.previousHand then
+        minigameEquipmentCaptured = true
+        preMinigameRight, preMinigameStance = data.previousHand.item, data.previousHand.stance
+        restoreMinigameEquipment('load')
+    end
     if type(data) == 'table' and tonumber(data.controlsHintVersion) ~= nil then
         controlsHintVersion = math.max(0, math.floor(number(data.controlsHintVersion, 0)))
     elseif type(data) == 'table' and data.controlsHintShown == true then
@@ -3292,6 +3552,9 @@ return {
         onSave = onSave,
         onUpdate = onUpdate,
         onFrame = onFrame,
+        onTeleported = function() forceCancelMinigame('teleported', true) end,
+        onInactive = function() forceCancelMinigame('inactive', true) end,
+        onKeyPress = onKeyPress,
     },
     eventHandlers = {
         RequiemSecurityMinigameOffer = offerMinigame,

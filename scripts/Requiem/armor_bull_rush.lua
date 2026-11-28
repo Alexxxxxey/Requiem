@@ -5,8 +5,8 @@
 -- OpenMW 0.51 provides nearby actors, collision rays and a safe Hit pipeline,
 -- but no public physics impulse for pushing an actor. Requiem therefore models
 -- the gameplay consequence of a body collision rather than teleporting actors:
--- guaranteed stagger, mass-ratio knockdown, Fatigue impact, and possible
--- attacker backfire on a failed rush against a heavier target.
+-- deterministic mass-based control and Fatigue impact. The victim resolves
+-- the contact and possible backfire through its shared Impact state.
 
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
@@ -17,14 +17,14 @@ local nearby = require('openmw.nearby')
 local types = require('openmw.types')
 local util = require('openmw.util')
 local I = require('openmw.interfaces')
+local chargenProgress = require('scripts.Requiem.chargen_progress')
 
 local balance = require('scripts.Requiem.balance_config')
-local armorWeightModel = require('scripts.Requiem.armor_weight')
+local impactModel = require('scripts.Requiem.impact_model')
 local defenseTraining = require('scripts.Requiem.defense_training')
 
 local Actor = types.Actor
 local NPC = types.NPC
-local Player = types.Player
 local cfg = ((((balance.perks or {}).armor or {}).relentlessOnslaught or {}).bullRush or {})
 
 local TAG = '[Requiem:BullRush]'
@@ -85,7 +85,7 @@ end
 
 local function canBuildMomentum()
     if cfg.enabled == false or core.isWorldPaused() then return false end
-    if not Player.isCharGenFinished(self) then return false end
+    if not chargenProgress.isGameplayReady() then return false end
     if not perkActive() then return false end
     local guard = I.RequiemGuard
     if guard and type(guard.getState)=='function' and guard.getState() ~= 'IDLE' then return false end
@@ -97,32 +97,9 @@ local function canBuildMomentum()
     return true
 end
 
-local function bodyVolume(actor)
-    local ok, bounds = pcall(Actor.getPathfindingAgentBounds, actor)
-    if not ok or type(bounds) ~= 'table' or not bounds.halfExtents then
-        return number(cfg.referenceBodyBoundsVolume, 55454.0)
-    end
-    local h = bounds.halfExtents
-    local volume = math.abs(number(h.x, 0.0) * number(h.y, 0.0) * number(h.z, 0.0))
-    if volume <= 0.001 then return number(cfg.referenceBodyBoundsVolume, 55454.0) end
-    return volume
-end
-
 local function actorMass(actor)
-    local reference = math.max(1.0, number(cfg.referenceBodyBoundsVolume, 55454.0))
-    local sizeFactor = clamp(
-        bodyVolume(actor) / reference,
-        number(cfg.minimumBodySizeFactor, 0.45),
-        number(cfg.maximumBodySizeFactor, 6.0)
-    )
-    local body = math.max(1.0, number(cfg.baseHumanoidMass, 75.0)) * sizeFactor
-    local rawArmor = 0.0
-    local ok, totals = pcall(armorWeightModel.getEquippedTotals, actor)
-    if ok and type(totals) == 'table' then
-        rawArmor = math.max(0.0, number(totals.rawWeight, 0.0))
-    end
-    local armorMass = rawArmor * math.max(0.0, number(cfg.armorMassMultiplier, 1.0))
-    return body + armorMass, body, rawArmor
+    local mass=impactModel.chargeMass(actor)
+    return mass.mass,mass.bodyMass,mass.rawArmorWeight
 end
 
 local function inFrontArc(target)
@@ -180,19 +157,8 @@ local function findImpactTarget()
     return best, bestSq
 end
 
-local function rollImpact(target)
-    local attackerMass, attackerBody, attackerArmor = actorMass(self)
-    local targetMass, targetBody, targetArmor = actorMass(target)
-    local exponent = math.max(0.1, number(cfg.knockdownMassExponent, 1.50))
-    local ratio = attackerMass / math.max(1.0, targetMass)
-    local knockdownChance = clamp(
-        number(cfg.knockdownChanceEqualMassPercent, 45.0) * (ratio ^ exponent),
-        0.0,
-        number(cfg.knockdownChanceMaxPercent, 95.0)
-    )
-    local roll = math.random() * 100.0
-    local knockdown = roll < knockdownChance
-
+local function applyImpact(target)
+    local attackerMass = actorMass(self)
     local fatigueDamage = clamp(
         number(cfg.fatigueDamageBase, 8.0)
             + attackerMass * math.max(0.0, number(cfg.fatigueDamagePerAttackerMass, 0.10)),
@@ -200,70 +166,20 @@ local function rollImpact(target)
         number(cfg.fatigueDamageMax, 40.0)
     )
 
-    local backfireChance, backfireRoll, backfire = 0.0, 0.0, false
-    if not knockdown then
-        backfireChance = clamp(
-            number(cfg.backfireChanceEqualMassPercent, 25.0)
-                * ((targetMass / math.max(1.0, attackerMass)) ^ exponent),
-            0.0,
-            number(cfg.backfireChanceMaxPercent, 80.0)
-        )
-        backfireRoll = math.random() * 100.0
-        backfire = backfireRoll < backfireChance
-    end
-
-    return {
-        attackerMass = attackerMass,
-        attackerBodyMass = attackerBody,
-        attackerArmorMass = attackerArmor,
-        targetMass = targetMass,
-        targetBodyMass = targetBody,
-        targetArmorMass = targetArmor,
-        ratio = ratio,
-        knockdownChance = knockdownChance,
-        knockdownRoll = roll,
-        knockdown = knockdown,
-        backfireChance = backfireChance,
-        backfireRoll = backfireRoll,
-        backfire = backfire,
-        fatigueDamage = fatigueDamage,
-    }
-end
-
-local function applyImpact(target)
-    local result = rollImpact(target)
     target:sendEvent('RequiemBullRushImpact', {
         attacker = self.object,
-        outcome = result.knockdown and 'KNOCKDOWN' or 'STAGGER',
-        fatigueDamage = result.fatigueDamage,
-        attackerMass = result.attackerMass,
-        targetMass = result.targetMass,
+        sourceType = 'armorRush',
+        fatigueDamage = fatigueDamage,
     })
-
-    if result.backfire then
-        self.object:sendEvent('RequiemBullRushBackfire', {
-            target = target,
-            attackerMass = result.attackerMass,
-            targetMass = result.targetMass,
-        })
-    end
 
     targetCooldowns[cooldownKey(target)] = math.max(0.0, number(cfg.targetCooldownSeconds, 1.0))
     impactLockout = math.max(0.0, number(cfg.postImpactLockoutSeconds, 0.30))
     momentum = 0.0
     readyLogged = false
 
-    if cfg.debugLogging ~= false then
-        if requiemDebugEnabled() then print(string.format(
-            '%s IMPACT | target=%s | mass %.1f (body %.1f + armor %.1f) vs %.1f (body %.1f + armor %.1f) | ratio=%.2f | knockdown %.1f%% roll %.1f => %s | backfire %.1f%% roll %.1f => %s | fatigue=%.1f',
-            TAG, tostring(target),
-            result.attackerMass, result.attackerBodyMass, result.attackerArmorMass,
-            result.targetMass, result.targetBodyMass, result.targetArmorMass,
-            result.ratio,
-            result.knockdownChance, result.knockdownRoll, result.knockdown and 'YES' or 'no',
-            result.backfireChance, result.backfireRoll, result.backfire and 'YES' or 'no',
-            result.fatigueDamage
-        )) end
+    if cfg.debugLogging ~= false and requiemDebugEnabled() then
+        print(string.format('%s CONTACT | target=%s | attackerMass=%.1f | fatigue=%.1f',
+            TAG, tostring(target), attackerMass, fatigueDamage))
     end
 end
 
@@ -293,7 +209,7 @@ local function onUpdate(dt)
     end
 
     momentum = momentum + dt
-    local required = math.max(0.05, number(cfg.minimumMomentumSeconds, 2.0))
+    local required = math.max(0.05, cfg.minimumMomentumSeconds)
     if momentum < required then return end
 
     if not readyLogged and cfg.debugLogging ~= false then
@@ -331,13 +247,13 @@ local function setupTest(data)
     end
     if requiemDebugEnabled() then print(string.format(
         '%s TEST READY | Armor target=%d actual=%s ok=%s | buy Conditioning + Relentless Onslaught, equip Medium/Heavy body armor, sprint forward for %.1fs',
-        TAG, target, tostring(result), tostring(okSet), number(cfg.minimumMomentumSeconds, 2.0)
+        TAG, target, tostring(result), tostring(okSet), cfg.minimumMomentumSeconds
     )) end
 end
 
 if requiemDebugEnabled() then print(string.format(
-    '%s v0.70c armed | Relentless Onslaught contact rush | momentum %.1fs | guaranteed stagger | mass-ratio knockdown | raw armor mass | no coordinate impulse',
-    TAG, number(cfg.minimumMomentumSeconds, 2.0)
+    '%s v0.70c armed | Relentless Onslaught contact rush | momentum %.1fs | victim-owned deterministic Impact | raw armor mass | no coordinate impulse',
+    TAG, cfg.minimumMomentumSeconds
 )) end
 
 return {

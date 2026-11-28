@@ -1,0 +1,130 @@
+diff --git a/apps/openmw/mwbase/windowmanager.hpp b/apps/openmw/mwbase/windowmanager.hpp
+--- a/apps/openmw/mwbase/windowmanager.hpp
++++ b/apps/openmw/mwbase/windowmanager.hpp
+@@ -190,6 +190,9 @@
+         virtual void changeCell(const MWWorld::CellStore* cell) = 0;
+         ///< change the active cell
+ 
++        // Private optional Requiem UI experiment: short render-frame lease.
++        virtual void suppressRequiemWorldTooltips(bool suppress) = 0;
++        virtual MWWorld::Ptr getRequiemWorldTooltipTarget() const = 0;
+         virtual void setFocusObject(const MWWorld::Ptr& focus) = 0;
+         virtual void setFocusObjectScreenCoords(float x, float y) = 0;
+ 
+diff --git a/apps/openmw/mwgui/tooltips.cpp b/apps/openmw/mwgui/tooltips.cpp
+--- a/apps/openmw/mwgui/tooltips.cpp
++++ b/apps/openmw/mwgui/tooltips.cpp
+@@ -67,6 +67,8 @@
+     void ToolTips::onFrame(float frameDuration)
+     {
+         mFrameDuration = frameDuration;
++        if (mRequiemWorldTooltipLease > 0)
++            --mRequiemWorldTooltipLease;
+     }
+ 
+     void ToolTips::update(float frameDuration)
+@@ -305,6 +307,10 @@
+         }
+         else
+         {
++            // Previous widgets were already hidden above. Do not change focus,
++            // ownership, activation, GUI/cursor tooltips or unrelated HUD.
++            if (mRequiemWorldTooltipLease > 0)
++                return;
+             if (!mFocusObject.isEmpty())
+             {
+                 MyGUI::IntSize tooltipSize = getToolTipViaPtr(mFocusObject.getCellRef().getCount(), true, checkOwned());
+@@ -337,6 +343,7 @@
+ 
+     void ToolTips::clear()
+     {
++        mRequiemWorldTooltipLease = 0;
+         mFocusObject = MWWorld::Ptr();
+ 
+         while (mDynamicToolTipBox->getChildCount())
+diff --git a/apps/openmw/mwgui/tooltips.hpp b/apps/openmw/mwgui/tooltips.hpp
+--- a/apps/openmw/mwgui/tooltips.hpp
++++ b/apps/openmw/mwgui/tooltips.hpp
+@@ -57,6 +57,9 @@
+         void update(float frameDuration);
+ 
+         void setEnabled(bool enabled);
++
++        void suppressRequiemWorldTooltips(bool suppress) { mRequiemWorldTooltipLease = suppress ? 2 : 0; }
++        MWWorld::Ptr getRequiemWorldTooltipTarget() const { return mFocusObject; }
+ 
+         bool toggleFullHelp(); ///< show extra info in item tooltips (owner, script)
+         bool getFullHelp() const;
+@@ -128,6 +131,9 @@
+         int mLastMouseX;
+         int mLastMouseY;
+ 
++        // Renew from the actual PLAYER every frame. Expiry restores vanilla
++        // tooltips if the optional Lua owner disappears or stops running.
++        int mRequiemWorldTooltipLease = 0;
+         bool mEnabled;
+ 
+         bool mFullHelp;
+diff --git a/apps/openmw/mwgui/windowmanagerimp.cpp b/apps/openmw/mwgui/windowmanagerimp.cpp
+--- a/apps/openmw/mwgui/windowmanagerimp.cpp
++++ b/apps/openmw/mwgui/windowmanagerimp.cpp
+@@ -1169,6 +1169,16 @@
+         return mHud->toggleFogOfWar();
+     }
+ 
++    void WindowManager::suppressRequiemWorldTooltips(bool suppress)
++    {
++        mToolTips->suppressRequiemWorldTooltips(suppress);
++    }
++
++    MWWorld::Ptr WindowManager::getRequiemWorldTooltipTarget() const
++    {
++        return isGuiMode() ? MWWorld::Ptr() : mToolTips->getRequiemWorldTooltipTarget();
++    }
++
+     void WindowManager::setFocusObject(const MWWorld::Ptr& focus)
+     {
+         mToolTips->setFocusObject(focus);
+diff --git a/apps/openmw/mwgui/windowmanagerimp.hpp b/apps/openmw/mwgui/windowmanagerimp.hpp
+--- a/apps/openmw/mwgui/windowmanagerimp.hpp
++++ b/apps/openmw/mwgui/windowmanagerimp.hpp
+@@ -210,6 +210,8 @@
+ 
+         void changeCell(const MWWorld::CellStore* cell) override; ///< change the active cell
+ 
++        void suppressRequiemWorldTooltips(bool suppress) override;
++        MWWorld::Ptr getRequiemWorldTooltipTarget() const override;
+         void setFocusObject(const MWWorld::Ptr& focus) override;
+         void setFocusObjectScreenCoords(float x, float y) override;
+ 
+diff --git a/apps/openmw/mwlua/uibindings.cpp b/apps/openmw/mwlua/uibindings.cpp
+--- a/apps/openmw/mwlua/uibindings.cpp
++++ b/apps/openmw/mwlua/uibindings.cpp
+@@ -386,6 +386,27 @@
+             // Private test API: no functions are exposed to global/menu scripts.
+             api["REQUIEM_CHARGEN_APPEARANCE"] = 1;
+             api["_requiemChargenAppearance"] = initRequiemAppearanceApi(context);
++            api["REQUIEM_WORLD_TOOLTIPS"] = 1;
++            sol::table worldTooltips(lua, sol::create);
++            worldTooltips["version"] = 1;
++            worldTooltips["suppress"] = [luaManager = context.mLuaManager](const SelfObject& self, bool suppress) {
++                requireRequiemAppearancePlayer(self);
++                const auto epoch = luaManager->getRequiemAppearanceWorldGeneration();
++                luaManager->addAction([luaManager, epoch, player = Object(self.ptr()), suppress] {
++                    if (epoch != luaManager->getRequiemAppearanceWorldGeneration())
++                        return;
++                    requireRequiemAppearancePlayer(player);
++                    MWBase::Environment::get().getWindowManager()->suppressRequiemWorldTooltips(suppress);
++                }, "Requiem world tooltip lease");
++            };
++            worldTooltips["getTarget"] = [](const SelfObject& self) -> sol::optional<LObject> {
++                requireRequiemAppearancePlayer(self);
++                const auto target = MWBase::Environment::get().getWindowManager()->getRequiemWorldTooltipTarget();
++                if (target.isEmpty())
++                    return sol::nullopt;
++                return LObject(target);
++            };
++            api["_requiemWorldTooltips"] = LuaUtil::makeStrictReadOnly(worldTooltips);
+         }
+         api["_setHudVisibility"] = [luaManager = context.mLuaManager](bool state) {
+             luaManager->addAction([state] { MWBase::Environment::get().getWindowManager()->setHudVisibility(state); });

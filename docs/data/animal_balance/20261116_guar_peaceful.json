@@ -1,0 +1,246 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED; scoped models/native smoke TESTED; visual and quest acceptance pending",
+  "scope": [
+    "guar",
+    "guar_feral",
+    "guar_pack"
+  ],
+  "stats": {
+    "level": 6,
+    "health": 250,
+    "fatigue": 300,
+    "naturalArmor": 10,
+    "damage": 0,
+    "nativeFight": 0,
+    "nativeFlee": 100,
+    "landSpeedMultiplier": {
+      "wild": 0.82,
+      "pack": 0.9
+    }
+  },
+  "addon_audit": {
+    "Requiem.omwaddon": [
+      {
+        "record": "guar",
+        "fields": [
+          "NPDT",
+          "AIDT"
+        ],
+        "damage_slots": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ai_byte_offsets": [
+          2,
+          3
+        ]
+      },
+      {
+        "record": "guar_feral",
+        "fields": [
+          "NPDT",
+          "AIDT"
+        ],
+        "damage_slots": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ai_byte_offsets": [
+          2,
+          3
+        ]
+      },
+      {
+        "record": "guar_pack",
+        "fields": [
+          "NPDT",
+          "AIDT"
+        ],
+        "damage_slots": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ai_byte_offsets": [
+          3
+        ]
+      }
+    ],
+    "Requiem_RU.omwaddon": [
+      {
+        "record": "guar",
+        "fields": [
+          "NPDT",
+          "AIDT"
+        ],
+        "damage_slots": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ai_byte_offsets": [
+          2,
+          3
+        ]
+      },
+      {
+        "record": "guar_feral",
+        "fields": [
+          "NPDT",
+          "AIDT"
+        ],
+        "damage_slots": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ai_byte_offsets": [
+          2,
+          3
+        ]
+      },
+      {
+        "record": "guar_pack",
+        "fields": [
+          "NPDT",
+          "AIDT"
+        ],
+        "damage_slots": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ai_byte_offsets": [
+          3
+        ]
+      }
+    ],
+    "Requiem_EN.omwaddon": [
+      {
+        "record": "guar",
+        "fields": [
+          "NPDT",
+          "AIDT"
+        ],
+        "damage_slots": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ai_byte_offsets": [
+          2,
+          3
+        ]
+      },
+      {
+        "record": "guar_feral",
+        "fields": [
+          "NPDT",
+          "AIDT"
+        ],
+        "damage_slots": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ai_byte_offsets": [
+          2,
+          3
+        ]
+      },
+      {
+        "record": "guar_pack",
+        "fields": [
+          "NPDT",
+          "AIDT"
+        ],
+        "damage_slots": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ai_byte_offsets": [
+          3
+        ]
+      }
+    ]
+  },
+  "tests": {
+    "lua_suites": 19,
+    "lua_syntax_files": 4,
+    "python_builder_tests": 25,
+    "builder_check": "PASS"
+  },
+  "native": {
+    "feral": {
+      "completed": true,
+      "straight_run_net_xy_units_s": 336.91,
+      "log_sha256": "ff527b4b6f56ea24d35e6daf0c04daa473116ca1c94dcbcdcad440ccea218f89",
+      "transitions": [
+        "1.009764542 idle init",
+        "8.354873333 aware perceived",
+        "17.337636958 yield personal-space",
+        "18.188195509 aware space-restored",
+        "23.149466769 flee provoked-flee",
+        "25.179297223 settle safe-distance",
+        "28.194732238999 idle calm-again",
+        "30.552596959999 aware perceived"
+      ],
+      "log_path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-guar-txsuafsk/wild-final.log"
+    },
+    "pack": {
+      "completed": true,
+      "straight_run_net_xy_units_s": 341.46,
+      "log_sha256": "2f656cb4ac2b688b0384c14c888bf7fc17449f1470079758ef067804a65679e2",
+      "transitions": [
+        "1.018226666 idle init",
+        "13.808991416 aware perceived",
+        "19.684164515 flee rushed",
+        "22.704453512 settle safe-distance",
+        "25.717325233 idle calm-again",
+        "30.149362574999 flee provoked-flee",
+        "32.390775059999 settle safe-distance",
+        "35.403353317999 idle calm-again",
+        "39.163400925999 aware perceived"
+      ],
+      "log_path": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-guar-txsuafsk/pack-final.log"
+    }
+  },
+  "limitations": [
+    "Hit uses the real Combat.onHit callback with a synthetic successful zero-damage receipt, not a manually swung player weapon.",
+    "Only feral and pack models exercised live; ordinary guar shares feral model/profile.",
+    "Narrow/interior routes, simultaneous attackers, native current-save load, Calm mid-route, quest followers and animation replacers still need gameplay acceptance.",
+    "Pre-existing content.lua mesh-path and Lua Physics initialization errors occurred in the disposable test profile; neither dependency was edited."
+  ],
+  "save_policy": "Existing current-save cleanup retained; no old-save migration."
+}

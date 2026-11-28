@@ -11,6 +11,8 @@ local types = require('openmw.types')
 local I = require('openmw.interfaces')
 local Actor = types.Actor
 local catalog = require('scripts.Requiem.spell_catalog')
+local equipmentRules = require('scripts.Requiem.equipment_compatibility_rules')
+local itemRules = require('scripts.Requiem.bound_armor_item_rules')
 
 local TAG = '[Requiem:BoundArmor]'
 local SLOT = Actor.EQUIPMENT_SLOT
@@ -37,9 +39,10 @@ local EQUIPMENT_CHECK_INTERVAL = 0.10
 
 local function metaFor(id)
     local raw = tostring(id or '')
-    local base = raw:gsub('_mystic_maelstrom_%d+$', '')
+    local itemInfo = itemRules.markerInfo(raw)
+    local base = itemInfo and itemInfo.spellId or raw:gsub('_mystic_maelstrom_%d+$', '')
     local meta = catalog.get(base)
-    if meta and meta.implemented ~= false and catalog.hasTag(meta, 'boundArmor') then return meta end
+    if meta and meta.implemented ~= false and catalog.hasTag(meta, 'boundArmor') then return meta, itemInfo end
     return nil
 end
 
@@ -102,10 +105,15 @@ end
 local function restorePreviousEquipment()
     if not current or type(current.items) ~= 'table' then return end
     local equipment = Actor.getEquipment(self)
+    local wearingRobe = equipmentRules.isRobe(equipment[SLOT.Robe])
     local changed = false
     for pieceKey, slot in pairs(SLOT_BY_PIECE) do
         local boundItem = current.items[pieceKey]
-        if boundItem and (isEquipped(boundItem) or sameObject(equipment[slot], boundItem)) then
+        -- Equipping a robe deliberately replaces these pieces. Native
+        -- hasEquipped may still expose the previous frame during cleanup;
+        -- never restore armor beneath the player's newly chosen robe.
+        local replacedByRobe = wearingRobe and equipmentRules.isRobeArmorSlot(slot)
+        if not replacedByRobe and boundItem and (isEquipped(boundItem) or sameObject(equipment[slot], boundItem)) then
             local previous = current.previous and current.previous[pieceKey] or nil
             equipment[slot] = validObject(previous) and previous or nil
             changed = true
@@ -128,13 +136,22 @@ local function requestCleanup(reason, removeMarker)
     current = nil
 end
 
-local function requestCreate(meta, activeSpell)
+local function requestCreate(meta, activeSpell, itemInfo)
+    -- Cleanup writes equipment asynchronously. Capture the real pre-binding
+    -- choices before replacing the old set, not its soon-to-be-removed items.
+    local equipment = Actor.getEquipment(self)
+    local previous = {}
+    for pieceKey, slot in pairs(SLOT_BY_PIECE) do
+        local oldPiece = current and current.items and current.items[pieceKey]
+        if oldPiece and sameObject(equipment[slot], oldPiece) then
+            previous[pieceKey] = current.previous and current.previous[pieceKey] or nil
+        else
+            previous[pieceKey] = equipment[slot]
+        end
+    end
     if current then requestCleanup('recast', true) end
     serial = serial + 1
     local token = string.format('rqba:%s:%d', tostring(self.id), serial)
-    local equipment = Actor.getEquipment(self)
-    local previous = {}
-    for pieceKey, slot in pairs(SLOT_BY_PIECE) do previous[pieceKey] = equipment[slot] end
     local maelstrom = perkActive('requiem.conjuration.mystic_maelstrom')
     local banishment = perkActive('requiem.conjuration.mystic_banishment')
     local disruption = perkActive('requiem.conjuration.mystic_disruption')
@@ -142,6 +159,8 @@ local function requestCreate(meta, activeSpell)
         token=token,
         spellId=meta.id,
         activeSpellId=tostring(activeSpell.activeSpellId or ''),
+        markerSpellId=tostring(activeSpell.id or ''),
+        bonusKey=itemInfo and itemInfo.bonusKey or nil,
         pending=true,
         items=nil,
         previous=previous,
@@ -150,7 +169,8 @@ local function requestCreate(meta, activeSpell)
         mysticDisruption=disruption,
     }
     core.sendGlobalEvent('RequiemBoundArmorCreate', {
-        actor=self, token=token, spellId=meta.id, mysticMaelstrom=maelstrom,
+        actor=self, token=token, spellId=meta.id, activeSpellId=current.activeSpellId,
+        markerSpellId=current.markerSpellId, mysticMaelstrom=maelstrom,
         mysticBanishment=banishment, mysticDisruption=disruption,
     })
     if requiemDebugEnabled() then print(string.format('%s CAST | spell=%s activeSpellId=%s maelstrom=%s banishment=%s disruption=%s', TAG, meta.id, current.activeSpellId, tostring(maelstrom), tostring(banishment), tostring(disruption))) end
@@ -165,7 +185,7 @@ local function onCreated(data)
     end
     if data.ok ~= true then
         if requiemDebugEnabled() then print(string.format('%s CREATE FAILED | spell=%s reason=%s', TAG, tostring(current.spellId), tostring(data.reason))) end
-        current = nil
+        requestCleanup('create-failed', true)
         return
     end
     if not activeById(current.activeSpellId) then
@@ -178,6 +198,12 @@ local function onCreated(data)
     current.items = data.items or {}
     current.equippedAt = core.getSimulationTime()
     local equipment = Actor.getEquipment(self)
+    -- A new full-set cast is the most recent equipment choice. Resolve the
+    -- robe conflict in the same deferred write, before the generic reconciler
+    -- can interpret the still-worn robe as a reason to remove the new set.
+    if equipmentRules.robeReplacesArmor() and equipmentRules.isRobe(equipment[SLOT.Robe]) then
+        equipment[SLOT.Robe] = nil
+    end
     for pieceKey, slot in pairs(SLOT_BY_PIECE) do
         local item = current.items[pieceKey]
         if item then equipment[slot] = item end
@@ -205,15 +231,19 @@ local function allPiecesStillEquipped()
 end
 
 local function scan()
+    if type(Actor.isDead) == 'function' and Actor.isDead(self) then
+        requestCleanup('death', true)
+        return
+    end
     local foundCurrent = false
     for _, active in pairs(Actor.activeSpells(self)) do
         local aid = tostring(active.activeSpellId or '')
-        local meta = metaFor(active.id)
+        local meta, itemInfo = metaFor(active.id)
         if meta and aid ~= '' then
             if current and aid == current.activeSpellId then foundCurrent = true end
             if not seen[aid] then
                 seen[aid] = true
-                requestCreate(meta, active)
+                requestCreate(meta, active, itemInfo)
                 foundCurrent = true
             end
         end
@@ -236,6 +266,26 @@ end
 local function onPurged()
     initialized = true
     scan()
+end
+
+local function onSave()
+    return {
+        seen=seen, current=current, serial=serial, initialized=initialized,
+        scanElapsed=scanElapsed, equipmentCheckElapsed=equipmentCheckElapsed,
+    }
+end
+
+local function onLoad(data)
+    if type(data) ~= 'table' then return end
+    seen = data.seen or {}
+    current = data.current
+    serial = data.serial or 0
+    initialized = data.initialized == true
+    scanElapsed = data.scanElapsed or 0.0
+    equipmentCheckElapsed = data.equipmentCheckElapsed or 0.0
+    -- Preserve owned items, previous slots and settling time. The native
+    -- marker owns remaining duration; saved engine events finish any pending
+    -- creation without another Create request or a fresh spell lifetime.
 end
 
 local function onUpdate(dt)
@@ -279,7 +329,7 @@ end
 return {
     interfaceName = 'RequiemBoundArmor',
     interface = { isBoundArmorItem=isBoundArmorItem },
-    engineHandlers = { onInit=onInit, onUpdate=onUpdate },
+    engineHandlers = { onInit=onInit, onUpdate=onUpdate, onSave=onSave, onLoad=onLoad },
     eventHandlers = {
         RequiemBoundArmorPurged=onPurged,
         RequiemBoundArmorCreated=onCreated,

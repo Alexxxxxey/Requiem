@@ -5,6 +5,8 @@
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
+local potionIcon=require('scripts.Requiem.potion_icon')
+local magicIcons=require('scripts.Requiem.magic_icons')
 local async = require('openmw.async')
 local core = require('openmw.core')
 local self = require('openmw.self')
@@ -12,10 +14,12 @@ local types = require('openmw.types')
 local ui = require('openmw.ui')
 local util = require('openmw.util')
 local I = require('openmw.interfaces')
+local input = require('openmw.input')
 local balance = require('scripts.Requiem.balance_config')
 local data = require('scripts.Requiem.alchemy_mvp_data')
 local effectCatalog = require('scripts.Requiem.alchemy_mvp_effects')
 local potionCatalog = require('scripts.Requiem.potion_catalog')
+local potionRules = require('scripts.Requiem.potion_balance_rules')
 local quality = require('scripts.Requiem.alchemy_quality')
 local uiStyle = require('scripts.Requiem.ui_style')
 local itemPicker = require('scripts.Requiem.item_picker_ui')
@@ -32,31 +36,59 @@ local TAG = '[Requiem:AlchemyUI] '
 local element = nil
 local ownsMode = false
 local selectedIngredients = {}
+local mixingBottles = false
+local choiceIndex
+local choiceKeys={'AlchemyMixIngredients','AlchemyMixPotions'}
+local choiceHints=require('scripts.Requiem.loadout_action_hints').newMenu(function()
+    return choiceIndex~=nil and ownsMode and itemPicker.keyboardAllowed('alchemy')
+end)
 local apparatusId = nil
 local selectedApparatusIds = { mortar=nil, retort=nil, alembic=nil, calcinator=nil }
+local worldContextActivator,worldContextHitOffset
 local worldApparatus = {} -- legal nearby world apparatus supplied by the contextual action
 local scrollOffset = 0
+local keyboardIngredientId = nil
+local displayedIngredients = {}
 local effectFilterIndex = 1
 local effectFilterKey = 'all'
+local uiGeneration = 0
+local apparatusOffsets = {}
+local toolPickerKind, toolElement, keyboardToolId
+local toolVisibleRows = 5
+local hoverTooltipKey
+local inputPane, pointerOwner = 'ingredients', nil
+local toolsSuspended = false
+local layoutViewportWidth, layoutViewportHeight
+local windows=require('scripts.Requiem.crafting_window_pair').new('Alchemy',function()return element end,function()
+    return ownsMode and itemPicker.keyboardAllowed('alchemy')
+end,function()return toolElement end)
+local choiceWindow=require('scripts.Requiem.window_placement').new('AlchemyChoice',function()return element end,function()
+    return choiceIndex~=nil and ownsMode and itemPicker.keyboardAllowed('alchemy')
+end)
 local pending = false
 local tokenSerial = 0
 local knowledge = {} -- save-local: knowledge[ingredientId][slot] = true
 local KNOWLEDGE_SCHEMA = 1
-local VISIBLE_ROWS = 5
-local INGREDIENT_ROW_WIDTH = 620
+local VISIBLE_ROWS = 4
+local INGREDIENT_ROW_WIDTH = 820
 local SCROLLBAR_WIDTH = 22
 local MAX_INGREDIENTS = 4
 local iconCache = {}
 local selectionTexture = ui.texture({ path = 'textures/Requiem/white.png' })
 local selectionColor = util.color.rgb(0.72, 0.62, 0.40)
-local selectedTextColor = itemPicker.selectedTextColor
 
 local tierNameKeys = {
     bargain='AlchemyMvpTierBargain', cheap='AlchemyMvpTierCheap', standard='AlchemyMvpTierStandard',
     quality='AlchemyMvpTierQuality', exclusive='AlchemyMvpTierExclusive',
 }
+local apparatusTypes={
+    {id='mortar',label='AlchemyUiMortar'},{id='retort',label='AlchemyUiRetort'},
+    {id='alembic',label='AlchemyUiAlembic'},{id='calcinator',label='AlchemyUiCalcinator'},
+}
 
 local function lower(v) return string.lower(tostring(v or '')) end
+local cleanDisplayText=itemPicker.cleanDisplayText
+
 local function tierLabel(key) return L(tierNameKeys[key] or key) end
 local function texture(path)
     path = tostring(path or '')
@@ -108,27 +140,29 @@ local function effectRecord(key)
     return def and core.magic.effects.records[def.magicEffectId] or nil
 end
 local function effectName(key)
+    local def = effectCatalog.get(key)
+    if def and def.nameKey then return L(def.nameKey) end
     local rec = effectRecord(key)
     if rec and rec.name and rec.name ~= '' then return rec.name end
     return tostring(key)
 end
 local function effectIcon(key)
     local rec = effectRecord(key)
-    return texture(rec and rec.icon or nil)
+    return texture(magicIcons.effect(rec))
 end
 local function knownIngredientEffects(recordId)
     recordId=lower(recordId)
     local row=data.get(recordId)
     local out={}
     -- Knowledge is independent from potion/poison crafting support. A player can
-    -- discover Damage Health/Magicka/Fatigue or Paralysis on an ingredient even
+    -- discover poison Health damage, lingering Health damage or Paralysis on an ingredient even
     -- while those effects are intentionally excluded from the current potion MVP.
     for _,e in ipairs(row and row.effects or {}) do
         if effectCatalog.get(e.key) and effectKnown(recordId,e) then
             local rec=effectRecord(e.key)
             out[#out+1]={
                 slot=tonumber(e.slot) or 0, key=e.key, name=effectName(e.key),
-                icon=rec and rec.icon or nil, potency=tonumber(e.potency) or 0,
+                icon=magicIcons.effect(rec), potency=tonumber(e.potency) or 0,
                 craftSupported=effectCatalog.isSupported(e.key),
             }
         end
@@ -150,7 +184,7 @@ local function ingredientEffectSlots(recordId)
         out[#out+1]={
             slot=tonumber(e.slot) or 0, known=known,
             key=known and e.key or nil, name=known and effectName(e.key) or nil,
-            icon=known and rec and rec.icon or nil,
+            icon=known and magicIcons.effect(rec) or nil,
             potency=known and (tonumber(e.potency) or 0) or nil,
             craftSupported=def and effectCatalog.isSupported(e.key) or false,
         }
@@ -208,8 +242,14 @@ local function worldApparatusInfo(object)
     local id=lower(object.recordId)
     local rec=apparatusRecord(id)
     if not rec then return nil end
-    local okDistance,distance=pcall(function() return (object.position-self.position):length() end)
-    if not okDistance or distance>(tonumber(cfg.worldLaboratoryRadius) or 240.0) then return nil end
+    if object==worldContextActivator then
+        local point=worldContextHitOffset and object.position+worldContextHitOffset or object.position
+        if not require('scripts.Requiem.world_focus').withinReach(point) then return nil end
+    else
+        -- This is laboratory tool discovery, not the aimed interaction reach.
+        local okDistance,distance=pcall(function() return (object.position-self.position):length() end)
+        if not okDistance or distance>(tonumber(cfg.worldLaboratoryRadius) or 240.0) then return nil end
+    end
     return {id=id,record=rec,name=tostring(rec.name or id),icon=texture(rec.icon),quality=tonumber(rec.quality),source='world',object=object}
 end
 
@@ -228,6 +268,26 @@ local function sanitizeWorldApparatus(list)
 end
 
 local rebuild
+local function hideTools()
+    windows.side.finish()
+    itemPicker.hideTooltip();hoverTooltipKey=nil
+    if toolElement then toolElement:destroy();toolElement=nil end
+end
+
+local function callbackCurrent(generation)
+    return generation==uiGeneration and element~=nil and ownsMode and I.UI and I.UI.getMode
+        and I.UI.getMode()=='Interface'
+end
+local function pointerFocus(pane,key,generation,focused)
+    if focused then
+        if not callbackCurrent(generation) then return end
+        inputPane=pane;pointerOwner={key=key,generation=generation}
+    elseif pointerOwner and pointerOwner.key==key and pointerOwner.generation==generation then
+        -- A redraw may deliver the old row's leave after invalidating its click.
+        -- Release that row's focus, but never a newer row's focus or tooltip.
+        inputPane='ingredients';pointerOwner=nil
+    end
+end
 
 local function availableApparatus(kind)
     local out, byId = {}, {}
@@ -238,7 +298,7 @@ local function availableApparatus(kind)
             if apparatusKind(rid)==kind then
                 local count=0; pcall(function() count=tonumber(inv:countOf(rid)) or 0 end)
                 if count>0 then
-                    local info={id=rid,record=rec,name=tostring(rec.name or rid),icon=texture(rec.icon),quality=tonumber(rec and rec.quality) or 0,source='inventory'}
+                    local info={id=rid,record=rec,name=tostring(rec.name or rid),icon=texture(rec.icon),quality=tonumber(rec and rec.quality) or 0,count=math.floor(count),source='inventory'}
                     byId[rid]=info; out[#out+1]=info
                 end
             end
@@ -273,18 +333,6 @@ local function selectedAvailableApparatus(kind)
     return info,list
 end
 
-local function cycleApparatus(kind,delta)
-    local current,list=selectedAvailableApparatus(kind)
-    if #list==0 then return end
-    local index=1
-    if current then
-        for i,info in ipairs(list) do if info.id==current.id then index=i; break end end
-    end
-    index=((index-1+(tonumber(delta) or 1)) % #list)+1
-    selectedApparatusIds[kind]=list[index].id
-    rebuild()
-end
-
 local function laboratoryState()
     local tools={}
     for _,kind in ipairs({'mortar','retort','alembic','calcinator'}) do
@@ -307,25 +355,49 @@ local function alchemyPerkStatus()
     end
     return { canBrew=false, fundamentals=false, rank=0, tierCapKey=cfg.defaultPerkCap or 'bargain', potionTierCapKey=cfg.defaultPerkCap or 'bargain', poisonTierCapKey=cfg.defaultPerkCap or 'bargain' }
 end
-local function perkCap()
+local function canOpen()
+    return cfg.enabled==true and alchemyPerkStatus().canBrew==true
+end
+local function perkCap(kind)
     local status=alchemyPerkStatus()
-    return quality.key(quality.index(status.potionTierCapKey or status.tierCapKey or cfg.defaultPerkCap or 'bargain'))
+    return quality.key(quality.index(kind == 'poison' and status.poisonTierCapKey or status.potionTierCapKey or status.tierCapKey or cfg.defaultPerkCap or 'bargain'))
 end
 
 local function inventoryRows()
     local inv = Actor.inventory(self)
     if not inv then return {} end
     local rows = {}
-    for recordId, row in pairs(data.ingredients or {}) do
-        local count = 0
-        local ok = pcall(function() count = tonumber(inv:countOf(recordId)) or 0 end)
-        if ok and count > 0 then
-            local firstItem=nil
-            local okItems, items=pcall(function() return inv:findAll(recordId) end)
-            if okItems and items then
-                for _,candidate in ipairs(items) do firstItem=candidate; break end
+    if mixingBottles then
+        local byId={}
+        for _,item in ipairs(inv:getAll(Potion)) do
+            local id=item.recordId
+            if byId[id] then
+                byId[id].count=byId[id].count+item.count
+            else
+                local bottle=potionRules.bottle(id,Potion.records)
+                if bottle then
+                    local rec=Potion.records[id]
+                    local slots={}
+                    for _,key in ipairs(bottle.keys) do slots[#slots+1]={key=key} end
+                    local row={recordId=id,name=rec.name,count=item.count,icon=texture(rec.icon),item=item,
+                        effectIcons=potionIcon.forEffects(rec.effects),row={source=tierLabel(bottle.tier),effects=slots}}
+                    rows[#rows+1]=row
+                    byId[id]=row
+                end
             end
-            rows[#rows+1] = { recordId=recordId, name=ingredientName(recordId), count=math.floor(count), row=row, icon=ingredientIcon(recordId), item=firstItem }
+        end
+    else
+        for recordId, row in pairs(data.ingredients or {}) do
+            local count = 0
+            local ok = pcall(function() count = tonumber(inv:countOf(recordId)) or 0 end)
+            if ok and count > 0 then
+                local firstItem=nil
+                local okItems, items=pcall(function() return inv:findAll(recordId) end)
+                if okItems and items then
+                    for _,candidate in ipairs(items) do firstItem=candidate; break end
+                end
+                rows[#rows+1] = { recordId=recordId, name=ingredientName(recordId), count=math.floor(count), row=row, icon=ingredientIcon(recordId), item=firstItem }
+            end
         end
     end
     table.sort(rows, function(a,b)
@@ -341,7 +413,7 @@ local function knownEffectFilters(rows)
     local seen, keys = {}, {}
     for _, r in ipairs(rows or {}) do
         for _, e in ipairs(r.row and r.row.effects or {}) do
-            if effectCatalog.isSupported(e.key) and effectKnown(r.recordId, e) and not seen[e.key] then
+            if effectCatalog.isSupported(e.key) and (mixingBottles or effectKnown(r.recordId, e)) and not seen[e.key] then
                 seen[e.key] = true
                 keys[#keys+1] = e.key
             end
@@ -358,7 +430,7 @@ local function filterInventoryRows(rows, filterKey)
     local out = {}
     for _, r in ipairs(rows or {}) do
         for _, e in ipairs(r.row and r.row.effects or {}) do
-            if e.key == filterKey and effectKnown(r.recordId, e) then
+            if e.key == filterKey and (mixingBottles or effectKnown(r.recordId, e)) then
                 out[#out+1] = r
                 break
             end
@@ -405,7 +477,6 @@ local function resultEffectStrength(group, tierKey)
 end
 
 local function selectedIndex(recordId)
-    recordId=lower(recordId)
     for i,id in ipairs(selectedIngredients) do
         if id==recordId then return i end
     end
@@ -413,99 +484,68 @@ local function selectedIndex(recordId)
 end
 
 local function mixtureAnalysis()
-    local result={eligible={},known={},hiddenCount=0,ingredientTier='bargain',finalTier='bargain',previewTier=nil}
+    local result={known={}}
     if #selectedIngredients<2 then return result end
-    local skill=skillValue()
-    local groups={}
-    for _,recordId in ipairs(selectedIngredients) do
-        local row=data.get(recordId)
-        for _,e in ipairs(row and row.effects or {}) do
-            if effectCatalog.isSupported(e.key) and unlocked(e,skill) then
-                local group=groups[e.key]
-                if not group then group={key=e.key,entries={}}; groups[e.key]=group end
-                group.entries[#group.entries+1]={recordId=recordId,effect=e,known=effectKnown(recordId,e)}
-            end
-        end
-    end
-    local ingredientIndex=nil
-    local knownIngredientIndex=nil
-    for key,group in pairs(groups) do
-        if #group.entries>=2 then
-            table.sort(group.entries,function(a,b)
-                local ap,bp=tonumber(a.effect.potency) or 1,tonumber(b.effect.potency) or 1
-                if ap~=bp then return ap>bp end
-                return tostring(a.recordId)<tostring(b.recordId)
-            end)
-            group.name=effectName(key)
-            group.icon=effectIcon(key)
-            group.a=tonumber(group.entries[1].effect.potency) or 1
-            group.b=tonumber(group.entries[2].effect.potency) or 1
-            group.ingredientTier=data.qualityForPotencies(group.a,group.b)
-            local knownCount=0
-            for _,entry in ipairs(group.entries) do if entry.known then knownCount=knownCount+1 end end
-            group.known=knownCount>=2
-            result.eligible[#result.eligible+1]=group
-            if group.known then
-                result.known[#result.known+1]=group
-                local knownIdx=quality.index(group.ingredientTier)
-                knownIngredientIndex=knownIngredientIndex and math.min(knownIngredientIndex,knownIdx) or knownIdx
-            end
-            local idx=quality.index(group.ingredientTier)
-            ingredientIndex=ingredientIndex and math.min(ingredientIndex,idx) or idx
-        end
-    end
-    table.sort(result.eligible,function(a,b) return string.lower(a.name)<string.lower(b.name) end)
-    table.sort(result.known,function(a,b) return string.lower(a.name)<string.lower(b.name) end)
-    result.hiddenCount=#result.eligible-#result.known
-    result.ingredientTier=quality.key(ingredientIndex or quality.index('bargain'))
     local _,caps=laboratoryState()
-    result.perkTier=perkCap()
-    result.mortarTier=caps.mortar
-    result.retortTier=caps.retort
-    result.alembicTier=caps.alembic
-    result.calcinatorTier=caps.calcinator
-    result.finalTier=quality.finalTier(result.ingredientTier,result.perkTier,caps.mortar,caps.retort,caps.alembic,caps.calcinator)
-    -- Knowledge-safe preview: hidden common effects must not affect anything the
-    -- player can infer before brewing.  The authoritative craft still uses
-    -- finalTier above, but previewTier is computed only from already-known
-    -- common effects.  If there are none, no result metadata is exposed.
-    if knownIngredientIndex then
-        local knownIngredientTier=quality.key(knownIngredientIndex)
-        result.previewTier=quality.finalTier(knownIngredientTier,result.perkTier,caps.mortar,caps.retort,caps.alembic,caps.calcinator)
+    if mixingBottles then
+        local groups,tier=potionRules.bottleRecipe(potionRules.bottle(selectedIngredients[1],Potion.records),
+            potionRules.bottle(selectedIngredients[2],Potion.records))
+        if not groups then result.reason=tier;return result end
+        result.known=groups
+        result.previewTier=tier
+        local cap=quality.min(perkCap(effectCatalog.resultKind(groups)),caps.overall)
+        if not potionCatalog.isFixedResult(groups) and quality.index(tier)>quality.index(cap) then result.reason='AlchemyMixCap' end
+    else
+        -- Only known matches enter the preview, so the cap cannot disclose an unknown slot.
+        result.known=potionRules.ingredientGroups(selectedIngredients,skillValue(),effectKnown)
+        local tier=quality.min(perkCap(effectCatalog.resultKind(result.known)),caps.overall)
+        for _,group in ipairs(result.known) do tier=quality.min(tier,group.ingredientTier) end
+        result.previewTier=potionCatalog.resultTier(result.known,tier)
     end
+    for _,group in ipairs(result.known) do group.name=effectName(group.key);group.icon=effectIcon(group.key) end
     return result
 end
 
-local function mixtureEffectSummary(analysis)
-    analysis=analysis or mixtureAnalysis()
-    local names={}
-    for _,group in ipairs(analysis.known or {}) do names[#names+1]=group.name end
-    -- Never reveal whether unknown effects happen to match across ingredients.
-    if #names==0 then return L('AlchemyUiUnknownEffect') end
-    return table.concat(names,' + ')
-end
-
 local function destroyUi()
+    choiceHints.destroy()
+    choiceWindow.finish();choiceIndex=nil
+    windows.finish()
+    uiGeneration=uiGeneration+1
+    toolPickerKind=nil;keyboardToolId=nil;hideTools()
+    inputPane='ingredients';pointerOwner=nil;toolsSuspended=false
+    itemPicker.unregisterKeyboardMenu('alchemy')
     itemPicker.hideTooltip()
     if element then element:destroy(); element=nil end
     selectedIngredients={}
+    mixingBottles=false
     pending=false; scrollOffset=0; effectFilterIndex=1; effectFilterKey='all'
+    keyboardIngredientId=nil;displayedIngredients={}
     apparatusId=nil; selectedApparatusIds={mortar=nil,retort=nil,alembic=nil,calcinator=nil}; worldApparatus={}
+    worldContextActivator,worldContextHitOffset=nil,nil
+    apparatusOffsets={}
     if ownsMode and I.UI and I.UI.removeMode then pcall(I.UI.removeMode,'Interface') end
     ownsMode=false
 end
 local function txt(value,width,height,header,align,color)
     return { type=ui.TYPE.Text, template=header and I.MWUI.templates.textHeader or I.MWUI.templates.textNormal,
-        props={ text=tostring(value or ''), autoSize=width==nil, size=width and util.vector2(width,height or 24) or nil,
-            textSize=header and 16 or 13, textColor=color, textAlignH=align or ui.ALIGNMENT.Start, textAlignV=ui.ALIGNMENT.Center, textShadow=true } }
+        props={ text=cleanDisplayText(value), autoSize=width==nil, size=width and util.vector2(width,height or 24) or nil,
+            textSize=header and 16 or 13, textColor=color, textAlignH=align or ui.ALIGNMENT.Start, textAlignV=ui.ALIGNMENT.Center,
+            multiline=true,wordWrap=true,textShadow=true } }
 end
 local function button(label,fn,width,height)
     width,height=width or 120,height or 28
+    local generation=uiGeneration
     return {
         type=ui.TYPE.Text, template=I.MWUI.templates.textHeader,
-        props={ text=tostring(label or ''), autoSize=false, size=util.vector2(width,height), textSize=15,
+        props={ text=cleanDisplayText(label), autoSize=false, size=util.vector2(width,height), textSize=15,
             textAlignH=ui.ALIGNMENT.Center, textAlignV=ui.ALIGNMENT.Center },
-        events={ mouseClick=async:callback(function() if fn then fn() end return false end) },
+        events={
+            mouseMove=async:callback(function()pointerFocus('ingredients','main-button',generation,true);return false end),
+            mouseClick=async:callback(function()
+                if fn and callbackCurrent(generation) then inputPane='ingredients';fn() end
+                return false
+            end),
+        },
     }
 end
 local function alchemyPanelTemplate(thick)
@@ -600,9 +640,14 @@ local function effectBadge(resource,label,size)
 end
 
 local function chooseIngredient(id)
-    id=lower(id)
+    if not callbackCurrent(uiGeneration) or pending then return end
     local index=selectedIndex(id)
-    if index then
+    if mixingBottles then
+        if #selectedIngredients==2 then return end
+        local needed=index and 2 or 1
+        if Actor.inventory(self):countOf(id)<needed then return end
+        selectedIngredients[#selectedIngredients+1]=id
+    elseif index then
         table.remove(selectedIngredients,index)
     elseif #selectedIngredients<MAX_INGREDIENTS then
         selectedIngredients[#selectedIngredients+1]=id
@@ -613,13 +658,13 @@ local function chooseIngredient(id)
 end
 local function requestCraft()
     local perk=alchemyPerkStatus()
-    if pending or #selectedIngredients<2 or perk.canBrew~=true then return end
+    if not callbackCurrent(uiGeneration) or pending or #selectedIngredients<2 or perk.canBrew~=true then return end
     local tools=laboratoryState()
     pending=true; tokenSerial=tokenSerial+1
     local chosen={}
     for i,id in ipairs(selectedIngredients) do chosen[i]=id end
     core.sendGlobalEvent('RequiemAlchemyMvpCraft',{
-        actor=self,token=tokenSerial,ingredients=chosen,
+        actor=self,token=tokenSerial,[mixingBottles and 'bottles' or 'ingredients']=chosen,
         apparatusId=tools.mortar and tools.mortar.id or '',
         toolIds={
             retort=tools.retort and tools.retort.id or '',
@@ -636,33 +681,138 @@ local function requestCraft()
     rebuild()
 end
 local function apparatusTooltipSpec(info,capKey,title)
-    if not info then return {title=title,rows={{label=L('AlchemyUiToolCap'),value=tierLabel(capKey)}}} end
+    if not info then return {title=title,rows={{label=L('AlchemyUiToolCap',{quality=tierLabel(capKey)})}}} end
     local subtitle=info.source=='world' and L('AlchemyUiNearbyTool',{tool=info.name}) or info.name
     return itemPicker.recordTooltipSpec(info.id,{
         title=info.name, subtitle=subtitle, icon=info.record and info.record.icon or nil, width=390,
-        rows={{label=L('AlchemyUiToolCap'),value=tierLabel(capKey)}}
+        rows={{label=L('AlchemyUiToolCap',{quality=tierLabel(capKey)})}}
     })
 end
 
-local function apparatusCard(kind,title,info,capKey,isLimiter)
-    local name=info and info.name or L('AlchemyUiNone')
-    if info and info.source=='world' then name=L('AlchemyUiNearbyTool',{tool=name}) end
-    return itemPicker.itemRow {
-        width=257,height=48,icon=info and info.record and info.record.icon or nil,iconSize=34,
-        title=title, detail=name, detailSize=11, selected=info~=nil,
-        tooltipKey='alchemy-apparatus|'..kind..'|'..tostring(info and info.id or 'none'),
-        tooltipSpec=function() return apparatusTooltipSpec(info,capKey,title) end,
-    }
+local function toolTooltip(row,kind,title,info,generation,viewport)
+    local key='alchemy-apparatus|'..kind..'|'..tostring(info and info.id or 'none')
+    row.events=row.events or {}
+    row.events.mouseMove=async:callback(function(event)
+        if not callbackCurrent(generation) or pending then return false end
+        pointerFocus('tools',key,generation,true)
+        hoverTooltipKey=key
+        local spec=apparatusTooltipSpec(info,apparatusCapFor(info),title)
+        spec.viewport=viewport
+        itemPicker.showTooltip(key,event and event.position,spec)
+        return false
+    end)
+    row.events.focusLoss=async:callback(function()
+        pointerFocus('tools',key,generation,false)
+        if generation==uiGeneration and hoverTooltipKey==key then itemPicker.hideTooltip();hoverTooltipKey=nil end
+        return false
+    end)
 end
 
-local function apparatusSelector(kind,title,info,capKey,isLimiter)
-    return fixedFlex({
-        button('<',function() cycleApparatus(kind,-1) end,24,28),
-        apparatusCard(kind,title,info,capKey,isLimiter),
-        button('>',function() cycleApparatus(kind,1) end,24,28),
-    },319,48,true,4,ui.ALIGNMENT.Center)
+
+local function chooseTool(id)
+    if not toolPickerKind or not callbackCurrent(uiGeneration) or pending then return end
+    -- Inventory and nearby objects may have changed since the row was rendered.
+    for _,info in ipairs(availableApparatus(toolPickerKind)) do
+        if info.id==id then
+            inputPane='tools'
+            selectedApparatusIds[toolPickerKind]=id;keyboardToolId=id
+            rebuild();return
+        end
+    end
+    rebuild()
 end
+
+local function toolPickerLayout(metrics)
+    local viewport=metrics.viewport
+    local kind=toolPickerKind
+    local generation=uiGeneration
+    local width=metrics.sideWidth
+    local bodyWidth,innerWidth=width-40,width-56
+    toolVisibleRows=math.max(1,math.floor((metrics.sideHeight-186)/76))
+    local listHeight=math.max(1,metrics.sideHeight-190)
+    local current,list=selectedAvailableApparatus(kind)
+    local cursorPresent=false
+    for _,info in ipairs(list) do if info.id==keyboardToolId then cursorPresent=true;break end end
+    if not cursorPresent then keyboardToolId=current and current.id or nil end
+    local offset=apparatusOffsets[kind]
+    if offset==nil then
+        offset=0
+        for i,info in ipairs(list) do if info.id==keyboardToolId then offset=math.max(0,i-toolVisibleRows);break end end
+    end
+    local maxOffset=math.max(0,#list-toolVisibleRows)
+    offset=math.max(0,math.min(offset,maxOffset));apparatusOffsets[kind]=offset
+    local function currentCallback()
+        return callbackCurrent(generation) and toolPickerKind==kind and not pending
+    end
+    local function setOffset(value)
+        if not currentCallback() then return end
+        local nextOffset=math.max(0,math.min(math.floor(tonumber(value) or 0),maxOffset))
+        if nextOffset~=apparatusOffsets[kind] then apparatusOffsets[kind]=nextOffset;rebuild() end
+    end
+    local tabs={}
+    for _,entry in ipairs(apparatusTypes) do tabs[#tabs+1]={id=entry.id,label=L(entry.label)} end
+    local compactTitles=bodyWidth<300
+    local nav=itemPicker.sectionTabs{name='alchemyToolType',tabs=tabs,active=kind,width=bodyWidth,height=40,
+        activeWidth=math.floor(bodyWidth*.375),gap=4,labelPadding=1,
+        textSize=compactTitles and 15 or nil,neighborTextSize=compactTitles and 12 or nil,
+        onSelect=function(id)
+            if not currentCallback() then return end
+            inputPane='tools'
+            toolPickerKind=id;keyboardToolId=nil;rebuild()
+        end}
+    for _,tab in ipairs(nav.content) do
+        tab.events.mouseMove=async:callback(function()
+            if currentCallback() then
+                itemPicker.hideTooltip();hoverTooltipKey=nil
+                pointerFocus('tools','tool-tabs',generation,true)
+            end
+            return false
+        end)
+        tab.events.focusLoss=async:callback(function()pointerFocus('tools','tool-tabs',generation,false);return false end)
+    end
+    local rows={}
+    for i=offset+1,math.min(#list,offset+toolVisibleRows) do
+        local info=list[i]
+        local detail=L('AlchemyUiToolCap',{quality=tierLabel(apparatusCapFor(info))})
+        if info.source=='world' then detail=L('AlchemyUiNearbyTool',{tool=detail}) end
+        local row=itemPicker.itemRow{
+            width=innerWidth-30,height=72,iconSize=44,icon=info.record and info.record.icon,
+            wrapTitle=true,wrapDetail=true,
+            title=cleanDisplayText(info.name),detail=detail,
+            rightWidth=0,
+            selected=current and current.id==info.id,keyboardFocused=keyboardToolId==info.id,
+            onClick=function()if currentCallback() then chooseTool(info.id) end end,
+        }
+        row.name='alchemyToolChoice.'..info.id
+        toolTooltip(row,kind,info.name,info,generation,viewport)
+        rows[#rows+1]=row
+    end
+    if #rows==0 then rows[1]=txt(L('AlchemyUiNone'),innerWidth-30,72,false,ui.ALIGNMENT.Center) end
+    local scrollbar=itemPicker.verticalScrollbar{totalRows=#list,visibleRows=toolVisibleRows,offset=offset,
+        maxOffset=maxOffset,width=22,height=listHeight,onOffsetChanged=setOffset,
+        onPointerFocus=function(focused)
+            if currentCallback() then
+                if focused then itemPicker.hideTooltip();hoverTooltipKey=nil end
+                pointerFocus('tools','tool-scroll',generation,focused)
+            end
+        end}
+    local listArea=itemPicker.area({fixedFlex({fixedFlex(rows,innerWidth-30,listHeight,false,4),scrollbar},
+        innerWidth,listHeight,true,8)},bodyWidth,listHeight+12,{padding={left=8,right=8,top=6,bottom=6}})
+    listArea.name='alchemyToolList'
+    local _,caps=laboratoryState()
+    local title=txt(L('AlchemyUiLaboratory'),bodyWidth,24,true,ui.ALIGNMENT.Center)
+    local window=itemPicker.fixedWindow({
+        title,
+        fixedFlex({nav,listArea},bodyWidth,listHeight+52,false,0),
+        txt(L('AlchemyUiApparatusCap',{quality=tierLabel(caps.overall)}),bodyWidth,24,false,ui.ALIGNMENT.Center),
+        txt(L('AlchemyUiToolsHint'),bodyWidth,40,false,ui.ALIGNMENT.Center),
+    },width,metrics.sideHeight,{layer='Windows',fixed=true})
+    window.name='alchemyToolWindow'
+    return windows.attachSide(window,title,metrics,rebuild)
+end
+
 local function ingredientTooltipSpec(r,skill)
+    if mixingBottles and r.item then return itemPicker.itemTooltipSpec(r.item,{title=r.name,icon=r.icon,effectIcons=r.effectIcons,width=430}) end
     local extra={
         {label=L('AlchemyUiIngredientCount'),value=tostring(r.count)},
     }
@@ -691,15 +841,93 @@ end
 
 local function ingredientRow(r,skill)
     local index=selectedIndex(r.recordId)
-    return itemPicker.itemRow {
-        width=INGREDIENT_ROW_WIDTH,height=46,icon=r.icon,iconSize=38,
+    local generation=uiGeneration
+    local tooltipKey='alchemy|'..tostring(r.recordId)
+    local row=itemPicker.itemRow {
+        width=INGREDIENT_ROW_WIDTH,height=42,icon=r.icon,iconSize=34,effectIcons=r.effectIcons,
         title=r.name,
         detail=string.format('x%d · %s',r.count,tostring(r.row.source or '')),
         rightText=index and tostring(index) or '',rightWidth=30,selected=index~=nil,
-        onClick=function() chooseIngredient(r.recordId) end,
-        tooltipKey='alchemy|'..tostring(r.recordId),
-        tooltipSpec=function() return ingredientTooltipSpec(r,skill) end,
+        keyboardFocused=r.recordId==keyboardIngredientId,
+        onClick=function()if callbackCurrent(generation) then inputPane='ingredients';keyboardIngredientId=r.recordId;chooseIngredient(r.recordId) end end,
+        tooltipKey=tooltipKey,
+        tooltipSpec=function()
+            if callbackCurrent(generation) then
+                pointerFocus('ingredients',tooltipKey,generation,true)
+                hoverTooltipKey=tooltipKey;return ingredientTooltipSpec(r,skill)
+            end
+        end,
     }
+    row.events.focusLoss=async:callback(function()
+        pointerFocus('ingredients',tooltipKey,generation,false)
+        if callbackCurrent(generation) and hoverTooltipKey==tooltipKey then itemPicker.hideTooltip();hoverTooltipKey=nil end
+        return false
+    end)
+    return row
+end
+
+local function selectedIngredientsPanel(allRows,skill,metrics)
+    local byId={}
+    for _,row in ipairs(allRows) do byId[row.recordId]=row end
+    local width=mixingBottles and metrics.innerWidth or (metrics.innerWidth-6)/2
+    local generation=uiGeneration
+    local columns=mixingBottles and {{}} or {{},{}}
+    for index,id in ipairs(selectedIngredients) do
+        local r=byId[id] or {recordId=id,name=ingredientName(id),icon=ingredientIcon(id),count=0,row=data.ingredients[id] or {}}
+        local key='alchemy-selected|'..id
+        local row=itemPicker.itemRow {
+            width=width,height=44,icon=r.icon,iconSize=32,effectIcons=r.effectIcons,title=r.name,
+            detail=L('SmithingCraftIngredientCount',{have=tostring(r.count),need='1'}),
+            available=r.count>0 and not pending,
+            onClick=function()
+                if not callbackCurrent(generation) or pending then return end
+                inputPane='ingredients';keyboardIngredientId=id;table.remove(selectedIngredients,index);rebuild()
+            end,
+            tooltipKey=key,tooltipSpec=function()
+                if callbackCurrent(generation) then
+                    pointerFocus('ingredients',key,generation,true)
+                    hoverTooltipKey=key;return ingredientTooltipSpec(r,skill)
+                end
+            end,
+        }
+        row.name='alchemySelectedIngredient.'..id..(mixingBottles and tostring(index) or '')
+        row.events.focusLoss=async:callback(function()
+            pointerFocus('ingredients',key,generation,false)
+            if callbackCurrent(generation) and hoverTooltipKey==key then itemPicker.hideTooltip();hoverTooltipKey=nil end
+            return false
+        end)
+        local column=columns[math.floor((index-1)/2)+1]
+        column[#column+1]=row
+    end
+    local body
+    if #selectedIngredients==0 then
+        body=txt(L(mixingBottles and 'AlchemyMixHint' or 'AlchemyUiMultiSelectHint'),metrics.innerWidth,90,false,ui.ALIGNMENT.Center)
+    else
+        local content={}
+        for _,column in ipairs(columns) do content[#content+1]=fixedFlex(column,width,90,false,2) end
+        body=fixedFlex(content,metrics.innerWidth,90,true,6)
+    end
+    local panel=itemPicker.area({fixedFlex({
+        fixedFlex({txt(L(mixingBottles and 'AlchemyMixSelected' or 'AlchemyUiSelectedIngredientsHeader'),metrics.innerWidth-88,20,true),
+            txt('',80,20,false),
+        },metrics.innerWidth,20,true,8),body,
+    },metrics.innerWidth,112,false,2)},metrics.bodyWidth,metrics.selectedHeight,
+        {padding={left=8,right=8,top=5,bottom=5}})
+    panel.name='alchemySelectedIngredients'
+    return panel
+end
+
+local function previewResultTier(analysis)
+    return potionCatalog.resultTier(analysis.known or {},analysis.previewTier or 'bargain')
+end
+
+local function previewSourceGroup(groups)
+    -- A mixed recipe uses its scalable effect's appearance. Inspect known groups
+    -- only: a hidden scalable match must not change a visible cure preview.
+    for _,group in ipairs(groups or {}) do
+        if not potionCatalog.isFixed(group.key) then return group end
+    end
+    return (groups or {})[1]
 end
 
 local function previewPotionName(analysis)
@@ -709,54 +937,112 @@ local function previewPotionName(analysis)
     -- A hidden shared effect is not UI knowledge.  A combination with only
     -- hidden matches must look exactly like one with no matching effect at all.
     if #known==0 then return L('AlchemyUiUnknownPotionName') end
-    local previewTier=analysis.previewTier or analysis.finalTier
+    local previewTier=previewResultTier(analysis)
+    local names={}
+    for _,group in ipairs(known) do names[#names+1]=group.name end
+    if potionCatalog.isFixedResult(known) then
+        if #known==1 then return L('AlchemyMvpFixedPotionName',{effect=known[1].name}) end
+        return L('AlchemyMvpFixedPotionMultiName',{effects=table.concat(names,' + ')})
+    end
     if #known==1 then
         local potionId=potionCatalog.recordId(known[1].key,previewTier)
         local rec=potionId and Potion.records[potionId] or nil
         if rec and rec.name and rec.name~='' then return tostring(rec.name) end
     end
-    local names={}
-    for _,group in ipairs(known) do names[#names+1]=group.name end
-    return L('AlchemyMvpPotionMultiName',{quality=tierLabel(previewTier),effects=table.concat(names,' + ')})
+    return L(effectCatalog.resultKind(known) == 'poison' and 'AlchemyPoisonMultiName' or 'AlchemyMvpPotionMultiName',{quality=tierLabel(previewTier),effects=table.concat(names,' + ')})
 end
 
 local function resultTooltipSpec(analysis)
     local rows={}
-    local previewTier=analysis.previewTier
+    local previewTier=previewResultTier(analysis)
     for _, group in ipairs(analysis.known or {}) do
-        rows[#rows+1]={label=group.name,value=resultEffectStrength(group,previewTier or analysis.finalTier),icon=group.icon}
+        rows[#rows+1]={label=group.name,value=resultEffectStrength(group,previewTier),icon=group.icon}
     end
 
     -- Metadata must come only from a result the player can already infer.
     -- Using analysis.eligible here would leak that two unknown ingredient effects
     -- secretly match (weight/value would suddenly appear in the result card).
-    local sourceGroup=(analysis.known or {})[1]
-    local sourceId=sourceGroup and previewTier and potionCatalog.recordId(sourceGroup.key,previewTier) or nil
+    local sourceGroup=previewSourceGroup(analysis.known)
+    local sourceId=sourceGroup and potionCatalog.recordId(sourceGroup.key,previewTier) or nil
     if sourceId then
-        return itemPicker.recordTooltipSpec(sourceId,{title=previewPotionName(analysis),rows=rows,width=440})
+        local spec=itemPicker.recordTooltipSpec(sourceId,{title=previewPotionName(analysis),rows=rows,width=440})
+        local keys={}
+        for _,group in ipairs(analysis.known or {}) do keys[#keys+1]=group.key end
+        local value=potionRules.mixtureValue(keys,previewTier)
+        for _,row in ipairs(spec.rows or {}) do
+            if row.label==L('ItemPickerValue') then row.value=tostring(value) end
+        end
+        return spec
     end
     return {title=previewPotionName(analysis),rows=rows,width=440}
 end
 
-local function resultPanel()
-    local analysis=mixtureAnalysis()
+local function layoutMetrics()
+    local viewport=windows.viewport()
+    local placement=windows.defaults(viewport,true)
+    local minWidth=math.min(placement.mainWidth,454)
+    local width,requestedHeight=windows.main.size(viewport,placement.mainWidth,placement.availableHeight,minWidth,1)
+    local narrow=width<600
+    local compact=requestedHeight<650
+    local short=viewport.y<=500 or (viewport.y<=550 and width<530)
+    local minimumListHeight=short and 42 or 76
+    local singleLineMeta=compact and width>=530
+    local metrics={viewport=viewport,width=width,bodyWidth=width-40,innerWidth=width-56,
+        ingredientRows=5,navHeight=40,footerHeight=compact and 28 or 32,sectionGap=compact and 2 or 6,
+        hintHeight=compact and 0 or (narrow and 40 or 28),resultHeight=112,
+        ingredientChromeHeight=compact and 35 or 39,selectedHeight=122,
+        resultCardHeight=80,headerHeight=narrow and (singleLineMeta and 50 or 72) or 80,
+        showSubtitle=not narrow,
+        metaHeight=narrow and not singleLineMeta and 44 or 22,sideWidth=placement.sideWidth,mainX=placement.mainX,
+        sideX=placement.sideX,availableHeight=placement.availableHeight,
+        defaultX=placement.defaultX,defaultMainWidth=placement.defaultMainWidth,mainWidth=width}
+    metrics.verticalPadding=short and 2 or 14
+    local function height()
+        return metrics.headerHeight+metrics.navHeight+metrics.ingredientChromeHeight+metrics.hintHeight+math.max(minimumListHeight,45*metrics.ingredientRows-3)+3
+            +metrics.selectedHeight+metrics.resultHeight+metrics.footerHeight+4*metrics.sectionGap+4+2*metrics.verticalPadding
+    end
+    local fixedHeight=height()-math.max(minimumListHeight,45*metrics.ingredientRows-3)-metrics.resultCardHeight
+    metrics.resultCardHeight=itemPicker.readingHeight(metrics.availableHeight,fixedHeight+minimumListHeight,80)
+    metrics.resultHeight=metrics.resultCardHeight+32
+    while height()>metrics.availableHeight and metrics.ingredientRows>1 do metrics.ingredientRows=metrics.ingredientRows-1 end
+    local chrome=height()-math.max(minimumListHeight,45*metrics.ingredientRows-3)
+    metrics.width,metrics.height=windows.main.size(viewport,placement.mainWidth,height(),minWidth,chrome+minimumListHeight)
+    metrics.ingredientListHeight=math.max(1,metrics.height-chrome)
+    metrics.ingredientRows=math.max(1,math.floor((metrics.ingredientListHeight+3)/45))
+    local toolRows=math.min(5,math.max(1,math.floor((placement.availableHeight-186)/76)))
+    metrics.sideWidth,metrics.sideHeight=windows.side.size(viewport,placement.sideWidth,186+76*toolRows,230,262)
+    metrics.ingredientPanelHeight=metrics.ingredientChromeHeight+metrics.hintHeight+metrics.ingredientListHeight+3
+    return metrics
+end
+
+local function resultPanel(canBrew,metrics,analysis)
     local knownResult=#(analysis.known or {})>0
-    local visual=potionCatalog.visual(knownResult and (analysis.previewTier or analysis.finalTier or 'bargain') or 'bargain')
-    local title=previewPotionName(analysis)
+    local visual=potionCatalog.visual(knownResult and previewResultTier(analysis) or 'bargain')
+    local title=analysis.reason and L(analysis.reason) or previewPotionName(analysis)
 
     -- Result characteristics are always visible. Hover is reserved for source
     -- ingredients and apparatus, not for the finished potion preview.
     local resultSpec=resultTooltipSpec(analysis)
     resultSpec.title=title
     resultSpec.icon=(visual and visual.icon) or resultSpec.icon
+    if knownResult then
+        local effects={}
+        for _,group in ipairs(analysis.known) do
+            effects[#effects+1]=potionEffectFor(group,analysis.previewTier)
+        end
+        resultSpec.effectIcons=potionIcon.forEffects(effects)
+    end
     local content={
-        txt(L('AlchemyUiResultHeader'),650,20,true),
-        itemPicker.resultCard(resultSpec,{width=650,height=58,leftWidth=300}),
+        txt(L('AlchemyUiResultHeader'),metrics.innerWidth,20,true),
+        itemPicker.resultCard(resultSpec,{width=metrics.innerWidth,height=metrics.resultCardHeight,
+            update=function()if element then element:update() end end,available=canBrew}),
     }
 
-    return itemPicker.area({
+    local panel=itemPicker.area({
         {type=ui.TYPE.Flex,props={horizontal=false,gap=2,arrange=ui.ALIGNMENT.Start},content=ui.content(content)},
-    },666,92,{padding={left=8,right=8,top=5,bottom=5},alpha=0.30})
+    },metrics.bodyWidth,metrics.resultHeight,{padding={left=8,right=8,top=5,bottom=5},alpha=0.30})
+    panel.name='alchemyResult'
+    return panel
 end
 
 local function setScrollOffset(value,maxOffset)
@@ -764,15 +1050,25 @@ local function setScrollOffset(value,maxOffset)
     if nextOffset~=scrollOffset then scrollOffset=nextOffset; rebuild() end
 end
 
-local function ingredientScrollbar(totalRows,maxOffset)
+local function ingredientScrollbar(totalRows,maxOffset,height)
+    local generation=uiGeneration
     return itemPicker.verticalScrollbar {
         totalRows=totalRows, visibleRows=VISIBLE_ROWS, offset=scrollOffset, maxOffset=maxOffset,
-        width=SCROLLBAR_WIDTH, height=244,
-        onOffsetChanged=function(value) setScrollOffset(value,maxOffset) end,
+        width=SCROLLBAR_WIDTH, height=height,
+        onOffsetChanged=function(value)if callbackCurrent(generation) and not pending then setScrollOffset(value,maxOffset) end end,
+        onPointerFocus=function(focused)pointerFocus('ingredients','ingredient-scroll',generation,focused)end,
     }
 end
 
 local function buildLayout()
+    windows.setActions({{id='brew',label=L(mixingBottles and 'AlchemyMixAction' or 'AlchemyMvpBrew'),key='E',enabled=false},
+        {id='clear',label=L('AlchemyUiClear'),key='R',enabled=false},
+        {id='close',label=L('AlchemyMvpClose'),key='Escape',run=destroyUi}})
+    local metrics=layoutMetrics()
+    local width,innerWidth=metrics.bodyWidth,metrics.innerWidth
+    VISIBLE_ROWS=metrics.ingredientRows
+    INGREDIENT_ROW_WIDTH=innerWidth-SCROLLBAR_WIDTH-8
+    layoutViewportWidth,layoutViewportHeight=metrics.viewport.x,metrics.viewport.y
     local allInvRows=inventoryRows()
     local effectFilters=knownEffectFilters(allInvRows)
     effectFilterIndex=1
@@ -783,98 +1079,141 @@ local function buildLayout()
     local currentFilter=effectFilters[effectFilterIndex] or effectFilters[1]
     effectFilterKey=currentFilter and currentFilter.key or 'all'
     local invRows=filterInventoryRows(allInvRows,currentFilter and currentFilter.key or 'all')
+    displayedIngredients=invRows
+    local cursorPresent=false
+    for _,row in ipairs(invRows) do
+        if row.recordId==keyboardIngredientId then cursorPresent=true;break end
+    end
+    if not cursorPresent then keyboardIngredientId=nil end
     local maxOffset=math.max(0,#invRows-VISIBLE_ROWS)
     scrollOffset=math.max(0,math.min(scrollOffset,maxOffset))
-    local skill=skillValue(); local perk=alchemyPerkStatus(); local tools,toolCaps=laboratoryState(); local appCap=toolCaps.overall
-    local appCapIndex=quality.index(appCap)
-    local function limitsApparatus(capKey) return quality.index(capKey)==appCapIndex end
-
+    local skill=skillValue(); local perk=alchemyPerkStatus(); local tools=laboratoryState()
     local rows={}
     local first=scrollOffset+1; local last=math.min(#invRows,first+VISIBLE_ROWS-1)
     for i=first,last do rows[#rows+1]=ingredientRow(invRows[i],skill) end
-    if #invRows==0 then rows[#rows+1]=txt(L('AlchemyMvpNoIngredients'),INGREDIENT_ROW_WIDTH,70,false,ui.ALIGNMENT.Center) end
-    local filterNav=fixedFlex({
-        button('<',function()
-            effectFilterIndex=effectFilterIndex-1
-            if effectFilterIndex<1 then effectFilterIndex=#effectFilters end
-            effectFilterKey=effectFilters[effectFilterIndex].key
-            scrollOffset=0
+    if #invRows==0 then rows[#rows+1]=txt(L(mixingBottles and 'AlchemyMixEmpty' or 'AlchemyMvpNoIngredients'),INGREDIENT_ROW_WIDTH,math.min(70,metrics.ingredientListHeight),false,ui.ALIGNMENT.Center) end
+    local tabs={}
+    for _,filter in ipairs(effectFilters) do tabs[#tabs+1]={id=filter.key,label=cleanDisplayText(filter.name)} end
+    local generation=uiGeneration
+    local filterNav=itemPicker.sectionTabs{name='alchemyEffect',tabs=tabs,active=effectFilterKey,width=width,height=metrics.navHeight,
+        enabled=not pending,onSelect=function(key)
+            if not callbackCurrent(generation) or pending then return end
+            inputPane='ingredients'
+            effectFilterKey=key
+            scrollOffset=0;keyboardIngredientId=nil
             rebuild()
-        end,50,28),
-        txt(L('AlchemyUiEffectFilter',{effect=currentFilter and currentFilter.name or L('AlchemyUiFilterAll')}),360,28,true,ui.ALIGNMENT.Center),
-        button('>',function()
-            effectFilterIndex=effectFilterIndex+1
-            if effectFilterIndex>#effectFilters then effectFilterIndex=1 end
-            effectFilterKey=effectFilters[effectFilterIndex].key
-            scrollOffset=0
-            rebuild()
-        end,50,28),
-    },650,28,true,10,ui.ALIGNMENT.Center)
-    local listRows={type=ui.TYPE.Flex,props={horizontal=false,gap=3,arrange=ui.ALIGNMENT.Start,size=util.vector2(INGREDIENT_ROW_WIDTH,244),autoSize=false},content=ui.content(rows)}
-    local listBlock=itemPicker.area({
-        fixedFlex({
-            fixedFlex({txt(L('AlchemyMvpIngredientsHeader'),430,22,true),txt(L('AlchemyUiSelectedCount',{count=#selectedIngredients,max=MAX_INGREDIENTS}),210,22,true,ui.ALIGNMENT.End)},650,22,true,8,ui.ALIGNMENT.Center),
-            txt(L('AlchemyUiMultiSelectHint'),650,28,false),
-            fixedFlex({listRows,ingredientScrollbar(#invRows,maxOffset)},650,244,true,8,ui.ALIGNMENT.Start),
-            fixedFlex({
-                button(L('AlchemyUiClear'),function() selectedIngredients={}; rebuild() end,150,27),
-                txt(#invRows>0 and (tostring(first)..'–'..tostring(last)..' / '..tostring(#invRows)) or '0 / 0',130,27,false,ui.ALIGNMENT.Center),
-            },650,27,true,10,ui.ALIGNMENT.Center),
-        },650,330,false,4),
-    },666,344,{padding={left=8,right=8,top=6,bottom=6}})
-
-    local apparatusPanel=itemPicker.area({
-        fixedFlex({
-            fixedFlex({txt(L('AlchemyUiLaboratory'),310,22,true),txt(L('AlchemyUiApparatusCap',{quality=tierLabel(appCap)}),332,22,true,ui.ALIGNMENT.End)},650,22,true,8,ui.ALIGNMENT.Center),
-            fixedFlex({
-                apparatusSelector('mortar',L('AlchemyUiMortar'),tools.mortar,toolCaps.mortar,limitsApparatus(toolCaps.mortar)),
-                apparatusSelector('retort',L('AlchemyUiRetort'),tools.retort,toolCaps.retort,limitsApparatus(toolCaps.retort)),
-            },650,52,true,12,ui.ALIGNMENT.Center),
-            fixedFlex({
-                apparatusSelector('alembic',L('AlchemyUiAlembic'),tools.alembic,toolCaps.alembic,limitsApparatus(toolCaps.alembic)),
-                apparatusSelector('calcinator',L('AlchemyUiCalcinator'),tools.calcinator,toolCaps.calcinator,limitsApparatus(toolCaps.calcinator)),
-            },650,52,true,12,ui.ALIGNMENT.Center),
-        },650,132,false,3),
-    },666,144,{padding={left=8,right=8,top=5,bottom=5}})
-
-    local analysis=mixtureAnalysis()
-    local canBrew=#selectedIngredients>=2 and tools.mortar~=nil and perk.canBrew==true
-    local footerButtons=fixedFlex({
-        button((pending or not canBrew) and '-' or L('AlchemyMvpBrew'),function() if canBrew then requestCraft() end end,260,32),
-        button(L('AlchemyMvpClose'),destroyUi,180,32),
-    },666,32,true,10,ui.ALIGNMENT.Center)
-
-    local perkInfo
-    if perk.canBrew==true then
-        perkInfo=fixedFlex({
-            txt(L('AlchemyUiSkill',{skill=math.floor(skill+0.5)}),250,18,true,ui.ALIGNMENT.End),
-            txt(L('AlchemyUiPotionCap',{quality=tierLabel(perk.potionTierCapKey or perk.tierCapKey)}),250,18,false,ui.ALIGNMENT.End),
-            txt(L('AlchemyUiPoisonCap',{quality=tierLabel(perk.poisonTierCapKey or 'bargain')}),250,18,false,ui.ALIGNMENT.End),
-        },250,54,false,0)
-    else
-        perkInfo=fixedFlex({
-            txt(L('AlchemyUiSkill',{skill=math.floor(skill+0.5)}),250,20,true,ui.ALIGNMENT.End),
-            txt(L('AlchemyUiBrewingLocked'),250,32,false,ui.ALIGNMENT.End),
-        },250,54,false,0)
+        end}
+    for _,tab in ipairs(filterNav.content) do
+        tab.events.mouseMove=async:callback(function()pointerFocus('ingredients','effect-tabs',generation,true);return false end)
+        tab.events.focusLoss=async:callback(function()pointerFocus('ingredients','effect-tabs',generation,false);return false end)
     end
-    local header=fixedFlex({
-        fixedFlex({txt(L('AlchemyUiTitle'),404,25,true),txt(L('AlchemyUiSubtitleSimple'),404,18,false)},404,54,false,0),
-        perkInfo,
-    },666,54,true,12,ui.ALIGNMENT.Center)
+    local listRows={type=ui.TYPE.Flex,props={horizontal=false,gap=3,arrange=ui.ALIGNMENT.Start,size=util.vector2(INGREDIENT_ROW_WIDTH,metrics.ingredientListHeight),autoSize=false},content=ui.content(rows)}
+    local listContent={
+        fixedFlex({
+            txt(L(mixingBottles and 'AlchemyMixPotions' or 'AlchemyMvpIngredientsHeader'),innerWidth*.58,22,true),
+            txt(L('AlchemyUiSelectedCount',{count=#selectedIngredients,max=mixingBottles and 2 or MAX_INGREDIENTS}),
+                innerWidth*.42-8,22,true,ui.ALIGNMENT.End),
+        },innerWidth,22,true,8,ui.ALIGNMENT.Center),
+    }
+    if metrics.hintHeight>0 then listContent[#listContent+1]=txt(L(mixingBottles and 'AlchemyMixHint' or 'AlchemyUiMultiSelectHint'),innerWidth,metrics.hintHeight,false) end
+    listContent[#listContent+1]=fixedFlex({listRows,ingredientScrollbar(#invRows,maxOffset,metrics.ingredientListHeight)},innerWidth,metrics.ingredientListHeight,true,8,ui.ALIGNMENT.Start)
+    local listBlock=itemPicker.area({
+        fixedFlex(listContent,innerWidth,metrics.ingredientPanelHeight-12,false,4),
+    },width,metrics.ingredientPanelHeight,{padding={left=8,right=8,top=6,bottom=6}})
 
-    local content={header,filterNav,listBlock,apparatusPanel,resultPanel(),footerButtons}
+
+    -- Availability reflects permission to attempt brewing, including unknown
+    -- mixtures. Matching hidden effects must never influence this presentation.
+    local analysis=mixtureAnalysis()
+    local canBrew=not analysis.reason and #selectedIngredients>=2 and tools.mortar~=nil and perk.canBrew==true and not pending
+    windows.setActions({{id='brew',label=L(mixingBottles and 'AlchemyMixAction' or 'AlchemyMvpBrew'),key='E',enabled=canBrew,run=requestCraft},
+        {id='clear',label=L('AlchemyUiClear'),key='R',enabled=not pending and #selectedIngredients>0,
+            run=function()selectedIngredients={};rebuild()end},
+        {id='close',label=L('AlchemyMvpClose'),key='Escape',run=destroyUi}})
+    local footerButtons=fixedFlex({},width,1,true,10,ui.ALIGNMENT.Center)
+    footerButtons.name='alchemyFooter'
+
+    local perkText=L('AlchemyUiSkill',{skill=math.floor(skill+0.5)})
+    if perk.canBrew==true then
+        perkText=perkText..' · '..L('AlchemyUiPotionCap',{quality=tierLabel(perk.potionTierCapKey or perk.tierCapKey)})
+            ..' · '..L('AlchemyUiPoisonCap',{quality=tierLabel(perk.poisonTierCapKey or 'bargain')})
+    else perkText=perkText..' · '..L('AlchemyUiBrewingLocked') end
+    local headerRows={txt(L('AlchemyUiTitle'),width,26,true,ui.ALIGNMENT.Center)}
+    if metrics.showSubtitle then
+        headerRows[#headerRows+1]=txt(L(mixingBottles and 'AlchemyMixSubtitle' or 'AlchemyUiSubtitleSimple',{max=cfg.maxPotionEffects}),width,28,false,ui.ALIGNMENT.Center)
+    end
+    headerRows[#headerRows+1]=txt(perkText,width,metrics.metaHeight,false,ui.ALIGNMENT.Center)
+    local header=fixedFlex(headerRows,width,metrics.headerHeight,false,2)
+
+    local ingredientsSection=fixedFlex({filterNav,listBlock},width,metrics.navHeight+metrics.ingredientPanelHeight,false,0)
+    ingredientsSection.name='alchemyIngredientChoices'
+    local content={header,ingredientsSection,selectedIngredientsPanel(allInvRows,skill,metrics),resultPanel(canBrew,metrics,analysis),footerButtons}
     -- Fixed shell: selecting ingredients/results must never resize the laboratory.
-    return itemPicker.fixedWindow(content,706,756,{layer='Windows'})
+    local window=itemPicker.fixedWindow(content,metrics.width,metrics.height,{layer='Windows',fixed=true,gap=metrics.sectionGap,
+        padding={left=18,right=18,top=metrics.verticalPadding,bottom=metrics.verticalPadding}})
+    window.name='alchemyLaboratory'
+    return windows.attachMain(window,headerRows[1],metrics,rebuild)
 end
 
-rebuild=function() itemPicker.hideTooltip(); if element then element.layout=buildLayout(); element:update() end end
+local function createToolWindow()
+    local ok,created=pcall(function()return ui.create(toolPickerLayout(layoutMetrics()),{noWarnUnused=true})end)
+    if ok then toolElement=created
+    elseif requiemDebugEnabled() then print(TAG..'TOOL UI CREATE FAILED | '..tostring(created)) end
+end
+
+local function selectMode(index)
+    if not choiceIndex then return end
+    if not choiceKeys[index] or not canOpen() then destroyUi();return end
+    choiceHints.destroy()
+    choiceWindow.finish()
+    choiceIndex=nil
+    mixingBottles=index==2
+    rebuild()
+end
+
+local function choiceLayout()
+    local generation=uiGeneration
+    local choices={}
+    for i,key in ipairs(choiceKeys) do
+        choices[i]={label=L(key),selected=i==choiceIndex,onClick=function()
+            if callbackCurrent(generation) and itemPicker.keyboardAllowed('alchemy') then selectMode(i) end
+        end}
+    end
+    local screen=windows.viewport()
+    layoutViewportWidth,layoutViewportHeight=screen.x,screen.y
+    local inset=choiceHints.update(screen,{
+        {id='select',label=L(choiceKeys[choiceIndex] or choiceKeys[1]),key='E',run=function()selectMode(choiceIndex)end},
+        {id='close',label=L('AlchemyMvpClose'),key='Escape',run=destroyUi}})
+    local layout=require('scripts.Requiem.context_ui').choicePanel(L('AlchemyUiTitle'),choices,
+        {width=340,window=choiceWindow,screen=screen,resize=rebuild,bottomInset=inset})
+    layout.name='alchemyModeChoice'
+    return layout
+end
+
+rebuild=function()
+    uiGeneration=uiGeneration+1
+    itemPicker.hideTooltip();hoverTooltipKey=nil
+    if element then
+        element.layout=choiceIndex and choiceLayout() or buildLayout();element:update()
+        itemPicker.registerKeyboardMenu('alchemy',function()return element~=nil end)
+        if not choiceIndex and not toolsSuspended and I.UI and I.UI.getMode()=='Interface' then
+            if toolElement then toolElement.layout=toolPickerLayout(layoutMetrics());toolElement:update()
+            else createToolWindow() end
+        end
+    end
+end
 local function openUi(dataIn)
     if cfg.enabled~=true then return end
+    if not canOpen() then ui.showMessage(L('AlchemyUiBrewingLocked'));return end
     apparatusId=lower(dataIn and dataIn.apparatusId)
     selectedApparatusIds={mortar=nil,retort=nil,alembic=nil,calcinator=nil}
+    apparatusOffsets={};toolPickerKind='mortar';keyboardToolId=nil;hideTools()
+    inputPane='ingredients';pointerOwner=nil;toolsSuspended=false
+    worldContextActivator=dataIn and dataIn.worldActivator
+    worldContextHitOffset=dataIn and dataIn.worldActivatorHitOffset
     worldApparatus=sanitizeWorldApparatus(dataIn and dataIn.nearbyApparatus or {})
     local preferredKind=apparatusKind(apparatusId)
-    if preferredKind then selectedApparatusIds[preferredKind]=apparatusId end
+    if preferredKind then selectedApparatusIds[preferredKind]=apparatusId;toolPickerKind=preferredKind end
     if dataIn and dataIn.worldActivator and validObject(dataIn.worldActivator) then
         local found=false
         for _,object in ipairs(worldApparatus) do if object==dataIn.worldActivator then found=true; break end end
@@ -888,18 +1227,20 @@ local function openUi(dataIn)
     -- Replace that mode with an empty Interface host so the inventory closes
     -- before our laboratory window appears.  World-context opens use the same
     -- path, keeping one predictable lifecycle.
-    if I.UI then
-        if type(I.UI.setMode) == 'function' then
-            local okMode = pcall(I.UI.setMode, 'Interface', { windows={} })
-            ownsMode = okMode == true
-        elseif I.UI.getMode and I.UI.getMode()==nil and I.UI.addMode then
-            local okMode = pcall(I.UI.addMode, 'Interface', { windows={} })
-            ownsMode = okMode == true
-        end
+    -- addMode updates OpenMW's Lua mode stack immediately. setMode left it
+    -- empty until engine acknowledgement, so onFrame tore down the new lab.
+    choiceIndex=1
+    if I.UI.getMode()=='Interface' then I.UI.removeMode('Interface') end
+    I.UI.addMode('Interface',{windows={}})
+    ownsMode=true
+    local ok,created=pcall(function() return ui.create(choiceLayout(),{noWarnUnused=true}) end)
+    if ok then
+        element=created
+        itemPicker.registerKeyboardMenu('alchemy',function()return element~=nil end)
+    else
+        destroyUi()
+        if requiemDebugEnabled() then print(TAG..'UI CREATE FAILED | '..tostring(created)) end
     end
-    local ok,created=pcall(function() return ui.create(buildLayout(),{noWarnUnused=true}) end)
-    if ok then element=created; if cfg.debugLogging~=false then local _,caps=laboratoryState(); if requiemDebugEnabled() then print(string.format('%sOPEN | preferredTool=%s | nearbyWorld=%d | caps mortar=%s retort=%s alembic=%s calcinator=%s apparatus=%s perk=%s',TAG,tostring(apparatusId),#worldApparatus,tostring(caps.mortar),tostring(caps.retort),tostring(caps.alembic),tostring(caps.calcinator),tostring(caps.overall),tostring(perkCap()))) end end
-    else if requiemDebugEnabled() then print(TAG..'UI CREATE FAILED | '..tostring(created)) end end
 end
 local function onCraftResult(result)
     if not result or tonumber(result.token)~=tokenSerial then return end
@@ -914,16 +1255,20 @@ local function onCraftResult(result)
                 end
             end
         end
-        local names={}
-        for _,key in ipairs(type(result.effectKeys)=='table' and result.effectKeys or {}) do names[#names+1]=effectName(key) end
-        ui.showMessage(L('AlchemyMvpCraftSuccess',{quality=tierLabel(result.tierKey),effect=#names>0 and table.concat(names,' + ') or L('AlchemyUiUnknownEffect')}))
+        local names,groups={},{}
+        for _,key in ipairs(type(result.effectKeys)=='table' and result.effectKeys or {}) do
+            names[#names+1]=effectName(key)
+            groups[#groups+1]={key=key}
+        end
+        local successKey=potionCatalog.isFixedResult(groups) and 'AlchemyMvpFixedCraftSuccess' or 'AlchemyMvpCraftSuccess'
+        ui.showMessage(L(successKey,{quality=tierLabel(result.tierKey),effect=#names>0 and table.concat(names,' + ') or L('AlchemyUiUnknownEffect')}))
         if discovered>0 then ui.showMessage(L('AlchemyUiEffectsDiscoveredCount',{count=discovered})) end
         local inv=Actor.inventory(self)
         local kept={}
         for _,id in ipairs(selectedIngredients) do if (tonumber(inv:countOf(id)) or 0)>0 then kept[#kept+1]=id end end
-        selectedIngredients=kept
+        selectedIngredients=mixingBottles and {} or kept
     else
-        ui.showMessage(L('AlchemyMvpCraftFailed',{reason=tostring(result.reason or '?')}))
+        ui.showMessage(L('AlchemyMvpCraftFailed',{reason=tostring(result.reason or '?'):match('^AlchemyMix') and L(result.reason) or tostring(result.reason or '?')}))
     end
     if element then rebuild() end
 end
@@ -942,6 +1287,7 @@ local function onIngredientTasted(dataIn)
     if element then rebuild() end
 end
 local function onLoad(savedData)
+    if element or toolElement then destroyUi() end
     knowledge={}
     if type(savedData)=='table' and tonumber(savedData.schema)==KNOWLEDGE_SCHEMA then
         knowledge=copyKnowledge(savedData.knowledge)
@@ -964,18 +1310,100 @@ local function onTestSetup(dataIn)
     ui.showMessage(L('AlchemyMvpTestReady',{skill=target}))
 end
 local function onMouseWheel(vertical, _horizontal)
-    if not element then return end
+    if not element or choiceIndex or pending or not ownsMode or not I.UI or I.UI.getMode()~='Interface' then return end
+    if not itemPicker.keyboardAllowed('alchemy') then return end
+    if inputPane=='tools' and toolElement then
+        local maxOffset=math.max(0,#availableApparatus(toolPickerKind)-toolVisibleRows)
+        local offset=apparatusOffsets[toolPickerKind] or 0
+        local nextOffset=itemPicker.wheelOffset(offset,maxOffset,vertical)
+        if nextOffset~=offset then apparatusOffsets[toolPickerKind]=nextOffset;rebuild() end
+        return
+    end
     local invRows=filterInventoryRows(inventoryRows(),effectFilterKey or 'all')
     local maxOffset=math.max(0,#invRows-VISIBLE_ROWS)
     local nextOffset=itemPicker.wheelOffset(scrollOffset,maxOffset,vertical)
     if nextOffset~=scrollOffset then scrollOffset=nextOffset; rebuild() end
 end
-local function onUpdate() if element and I.UI and I.UI.getMode and I.UI.getMode()==nil then destroyUi() end end
-if cfg.debugLogging~=false then if requiemDebugEnabled() then print(TAG..'READY | v0.96z81aa | knowledge-safe result preview + mouseWheel=true | tooltip lifecycle safe + canonical 4-slot IE knowledge + potion/poison support separated | knowledge interface v8') end end
+local function onKeyPress(key)
+    if choiceHints.onKeyPress(key)then return true end
+    if windows.onKeyPress and windows.onKeyPress(key) then return true end
+    if not element or pending or not ownsMode then return false end
+    if not (I.UI and I.UI.getMode) or I.UI.getMode()~='Interface' then return false end
+    if not itemPicker.keyboardAllowed('alchemy') then return false end
+    if key.code==input.KEY.Escape then destroyUi();return true end
+    local direction=itemPicker.navigationDirection(key)
+    if choiceIndex then
+        if direction then
+            choiceIndex=itemPicker.selectionStep(#choiceKeys,choiceIndex,direction,0,#choiceKeys)
+            rebuild()
+        elseif itemPicker.isSelectionConfirmKey(key) then selectMode(choiceIndex)
+        else return false end
+        return true
+    end
+    if inputPane=='tools' and toolElement then
+        if not direction then
+            if itemPicker.isSelectionConfirmKey(key) and keyboardToolId then chooseTool(keyboardToolId) end
+            return true
+        end
+        local list=availableApparatus(toolPickerKind)
+        local index
+        for i,info in ipairs(list) do if info.id==keyboardToolId then index=i;break end end
+        local nextIndex,nextOffset=itemPicker.selectionStep(#list,index,direction,apparatusOffsets[toolPickerKind] or 0,toolVisibleRows)
+        local info=nextIndex and list[nextIndex]
+        if info and (info.id~=keyboardToolId or nextOffset~=apparatusOffsets[toolPickerKind]) then
+            keyboardToolId=info.id;apparatusOffsets[toolPickerKind]=nextOffset;rebuild()
+        end
+        return true
+    end
+    if not direction then
+        if not itemPicker.isSelectionConfirmKey(key) then return false end
+        for _,row in ipairs(displayedIngredients) do
+            if row.recordId==keyboardIngredientId then
+                -- Enter uses the same bounded multi-selection as a row click.
+                chooseIngredient(row.recordId)
+                break
+            end
+        end
+        return true
+    end
+    local cursorIndex=nil
+    for index,row in ipairs(displayedIngredients) do
+        if row.recordId==keyboardIngredientId then cursorIndex=index;break end
+    end
+    local nextIndex,nextOffset=itemPicker.selectionStep(#displayedIngredients,cursorIndex,direction,scrollOffset,VISIBLE_ROWS)
+    local row=nextIndex and displayedIngredients[nextIndex] or nil
+    if row and (row.recordId~=keyboardIngredientId or nextOffset~=scrollOffset) then
+        -- Moving the cursor never adds/removes ingredients or attempts a brew.
+        keyboardIngredientId=row.recordId
+        scrollOffset=nextOffset
+        rebuild()
+    end
+    return true
+end
+local function onFrame()
+    choiceHints.onFrame()
+    windows.onFrame()
+    if not element or not I.UI or not I.UI.getMode then return end
+    local mode=I.UI.getMode()
+    if mode==nil then destroyUi()
+    elseif mode~='Interface' then
+        if not toolsSuspended then
+            windows.main.finish()
+            toolsSuspended=true;uiGeneration=uiGeneration+1
+            hideTools();inputPane='ingredients';pointerOwner=nil
+        end
+    elseif mode=='Interface' then
+        local viewport=windows.viewport()
+        if toolsSuspended then toolsSuspended=false;rebuild()
+        elseif viewport.x~=layoutViewportWidth or viewport.y~=layoutViewportHeight then rebuild() end
+    end
+end
+if cfg.debugLogging~=false then if requiemDebugEnabled() then print(TAG..'READY | unified brewing + effect tabs + tabbed apparatus picker | knowledge-safe result preview + mouseWheel=true | canonical 4-slot IE knowledge | knowledge interface v8') end end
 return {
     interfaceName='RequiemAlchemyMvp',
     interface={
-        version=8,
+        version=9,
+        canOpen=canOpen,
         open=openUi,
         getKnownIngredientEffects=function(recordId) return knownIngredientEffects(recordId) end,
         getIngredientEffectSlots=function(recordId) return ingredientEffectSlots(recordId) end,
@@ -985,7 +1413,7 @@ return {
             return effectKnown(recordId,effect)
         end,
     },
-    engineHandlers={onUpdate=onUpdate,onMouseWheel=onMouseWheel,onInactive=destroyUi,onLoad=onLoad,onSave=onSave},
+    engineHandlers={onFrame=onFrame,onMouseWheel=onMouseWheel,onKeyPress=onKeyPress,onInactive=destroyUi,onLoad=onLoad,onSave=onSave},
     eventHandlers={
         RequiemAlchemyMvpOpen=openUi,
         RequiemAlchemyMvpCraftResult=onCraftResult,

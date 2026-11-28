@@ -62,6 +62,11 @@ return {
 
         ['ebony_bow_auriel'] = { artifact = true, material = 'ebony', rangedClass = 'heavy' },
         ['longbow_shadows_unique'] = { artifact = true, material = 'ebony', rangedClass = 'light' },
+        -- Reworked Sanguine bow uses Steel/Heavy damage and tempering; native
+        -- weight/value and its original world/quest identity remain separate.
+        ['shortbow of sanguine sureflight'] = { material='steel', rangedClass='heavy',
+            temperMaterial='steel', materialPerk='requiem.smithing.basic',
+            model='meshes/w/w_longbow_steel.nif', modelMatchBase='steel longbow' },
 
         ['katana_bluebrand_unique'] = { artifact = true, material = 'ebony' },
         ['katana_goldbrand_unique'] = { artifact = true, material = 'ebony' },
@@ -124,6 +129,9 @@ return {
         ----------------------------------------------------------------------
         ['bm_mace_aevar_uni'] = { artifact = true, material = 'silver' },
         ['bm_hunterspear_unique'] = { artifact = true, material = 'daedric' },
+        -- Valbrandr's vanilla HitOnMe checks this literal weapon ID.
+        -- Keep ordinary smithing requirements and preserve it when coating.
+        ['solvistapp'] = { preserveRecordId = true },
 
         ----------------------------------------------------------------------
         -- OFFICIAL BETHESDA PLUG-INS

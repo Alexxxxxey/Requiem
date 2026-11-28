@@ -14,8 +14,10 @@ local M = {}
 
 local BOUND_WEAPON_NAME_KEYS = {
     'SpellBoundDaggerName',
+    'BoundTantoName',
     'SpellBoundShortswordName',
     'SpellBoundLongswordName',
+    'BoundKatanaName',
     'SpellBoundGreatswordName',
     'SpellBoundWarAxeName',
     'SpellBoundBattleaxeName',
@@ -28,10 +30,32 @@ local BOUND_WEAPON_NAME_KEYS = {
 }
 
 local boundWeaponNames = {}
+local boundBladeProfiles = {}
+local handlingByNameKey={
+    SpellBoundDaggerName='dagger1H',BoundTantoName='tanto1H',
+    SpellBoundShortswordName='shortsword1H',SpellBoundLongswordName='straightSword1H',
+    BoundKatanaName='katana1H',SpellBoundGreatswordName='claymore2H',
+    SpellBoundWarAxeName='axe1H',SpellBoundBattleaxeName='axe2H',
+    SpellBoundMaceName='mace1H',SpellBoundWarhammerName='warhammer2H',
+    SpellBoundStaffName='staff2H',SpellBoundSpearName='spear2H',
+}
+local boundHandlingProfiles={}
 for _, key in ipairs(BOUND_WEAPON_NAME_KEYS) do
     local name = tostring(L(key) or '')
-    if name ~= '' then boundWeaponNames[string.lower(name)] = true end
+    if name ~= '' then
+        name = string.lower(name)
+        boundWeaponNames[name] = true
+        boundHandlingProfiles[name]=handlingByNameKey[key]
+        -- These item-only forms preserve their authored construction despite
+        -- opaque generated IDs; ordinary Bound spell profiles stay unchanged.
+        if key == 'BoundTantoName' then boundBladeProfiles[name] = 'tanto1H' end
+        if key == 'BoundKatanaName' then boundBladeProfiles[name] = 'katana1H' end
+    end
 end
+
+-- GLOBAL's existing logical definitions use these same name keys. Keeping the
+-- semantic mapping here also identifies the resulting opaque generated RefIds.
+function M.weaponHandlingProfile(nameKey) return handlingByNameKey[nameKey] end
 
 local BOUND_ARMOR_NAME_KEYS = {
     'BoundArmorHelmName', 'BoundArmorCuirassName', 'BoundArmorGreavesName',
@@ -48,6 +72,14 @@ local function weaponRecord(value)
     if not value then return nil end
     local ok, rec = pcall(Weapon.record, value)
     if ok and rec then return rec end
+    -- Tooltips also pass a native WeaponRecord userdata. Weapon.record accepts
+    -- IDs/GameObjects, so resolve its ID before classifying generated equipment.
+    -- Otherwise the tooltip loses Bound/Heavy identity and uses Basic damage.
+    local okId, id = pcall(function() return value.id end)
+    if okId and id then
+        ok, rec = pcall(Weapon.record, id)
+        if ok and rec then return rec end
+    end
     if type(value) == 'table' and value.type ~= nil then return value end
     return nil
 end
@@ -64,6 +96,12 @@ local function hasEnchantmentEffect(rec, wantedId)
     if not rec then return false end
     local enchantId = tostring(rec.enchant or '')
     if enchantId == '' then return false end
+    local original=require('scripts.Requiem.smithing_upgrade_cache').originalRecordId(rec) or rec.id
+    local bound=require('scripts.Requiem.bound_weapon_records').get(original)
+    if bound and bound.melee and bound.enchantmentId==enchantId then
+        enchantId=bound.payloadEnchantmentId
+        if not enchantId or enchantId=='' then return false end
+    end
     local ok, ench = pcall(function() return core.magic.enchantments.records[enchantId] end)
     if not ok or not ench then return false end
     wantedId = string.lower(tostring(wantedId or ''))
@@ -92,6 +130,8 @@ function M.weaponState(value)
         mysticMaelstrom = maelstrom,
         material = 'bound',
         damageMaterial = string.lower(damageMaterial),
+        bladeProfile = boundBladeProfiles[name],
+        handlingProfile = boundHandlingProfiles[name],
         rangedClass = (rec.type == Weapon.TYPE.MarksmanBow or rec.type == Weapon.TYPE.MarksmanCrossbow)
             and 'heavy' or nil,
     }

@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-28",
+  "status": {
+    "implementation": "IMPLEMENTED",
+    "balance": "TEST / NOT FINAL",
+    "automated": "TESTED with mocked engine APIs",
+    "updatedNativeGameplay": "UNTESTED"
+  },
+  "scope": [
+    "cliff racer",
+    "cliff racer_diseased",
+    "cliff racer_blighted"
+  ],
+  "approvedDirection": [
+    "faster flight",
+    "more active attacks",
+    "reactive escape from a visible melee windup",
+    "strong aerial sight"
+  ],
+  "rootCauses": [
+    "indefinite territorial observation",
+    "admitted Combat incorrectly reused initial attackDistance after sight reacquisition",
+    "exterior cell identity change reset same-world flight episode"
+  ],
+  "preChangeUserLog": [
+    "[01:58:50.868 I] L@0x5af[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x5af] FLIGHT_PHASE | circle",
+    "[01:59:00.854 I] L@0x5af[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x5af] ATTACK_HIT | variant=swoop | serial=1",
+    "[01:59:05.383 I] L@0x5af[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x5af] FLIGHT_PHASE | circle",
+    "[01:59:09.597 I] L@0x5af[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x5af] ATTACK_HIT | variant=swoop | serial=2",
+    "[01:59:13.508 I] L@0x5af[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x5af] FLIGHT_PHASE | circle",
+    "[01:59:18.346 I] L@0x5af[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x5af] ATTACK_MISS | variant=swoop | serial=3 | reach=180.0 | firstCollider=none",
+    "[01:59:22.065 I] L@0x5af[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x5af] FLIGHT_PHASE | circle",
+    "[01:59:38.874 I] L@0x5af[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x5af] FLIGHT_PHASE | circle",
+    "[01:59:48.267 I] L@0x5af[scripts/requiem/stealth_observer.lua]:\t[Requiem:SmallAnimal] cliff racer [@0x5af] DECISION | release:actor-cell-changed | mode=combat | target=@0x1"
+  ],
+  "centralTuning": {
+    "flightSpeedMultiplier": 1.2,
+    "cruiseDiveExitFactors": [
+      0.8,
+      1,
+      1
+    ],
+    "watchSeconds": {
+      "normal": 2.5,
+      "blighted": 0.75
+    },
+    "circleSeconds": 0.45,
+    "telegraphSeconds": 0.4,
+    "recoverSeconds": 0.55,
+    "staggerSpacingSeconds": 0.25,
+    "exitDistance": 480,
+    "exitSideDistance": 250,
+    "evasion": {
+      "chance": 1,
+      "reactionSeconds": 0.1,
+      "cooldownSeconds": 3,
+      "fatigueCost": 12,
+      "maxDistance": 320,
+      "reachMargin": 200,
+      "maxVerticalDistance": 200,
+      "arcDegrees": 55,
+      "outwardDistance": 140,
+      "upwardDistance": 100,
+      "moveSeconds": 0.65,
+      "turnDegreesPerSecond": 420
+    },
+    "vision": {
+      "maxVisualDistance": 4200,
+      "visualArcDegrees": 240,
+      "visualGainMultiplier": 1.6,
+      "exposedAutoConfirmDistance": 3000,
+      "exposedMinimumVisibility": 0.35
+    },
+    "noticeDistance": 4200,
+    "leashNormalBlighted": [
+      5000,
+      5500
+    ],
+    "combatPollSeconds": 0.1
+  },
+  "contracts": [
+    "HP/damage40/58 and reach180 unchanged",
+    "existing Speed/control/observation/evasion/attack/Combat owners only",
+    "pose query only on a new confirmed perception serial; hidden20ms between-polls cue rejected",
+    "one decision per windup, finite cooldown/Fatigue, own committed attack wins",
+    "side/up escape retains physical collisions and resumes alignment",
+    "same-world adjacent exteriors retain anchor; interior/other worlds terminate old episode",
+    "current save retains consumed cue/cooldown; transient action aborted; no old-save migration",
+    "shared visual and action-time witness closures retain LoS/lighting/trainedSneak/Invisibility/Blind; exact source scope"
+  ],
+  "automated": {
+    "luaSyntaxChecks": 10,
+    "focusedSharedModels": 18,
+    "registeredPaths": 202,
+    "tests": [
+      "tools/test_cliff_racer_observer.lua",
+      "tools/test_cliff_racer_tactics.lua",
+      "tools/test_cliff_racer_attacks.lua",
+      "tools/test_cliff_racer_evasion.lua",
+      "tools/test_cliff_racer_movement.lua",
+      "tools/test_cliff_racer_vision.lua",
+      "tools/test_property_watch_flight.lua",
+      "tools/test_small_animal_observer.lua",
+      "tools/test_small_animal_behavior.lua",
+      "tools/test_small_animal_movement_tempo.lua",
+      "tools/test_predator_attacks.lua",
+      "tools/test_predator_tactics.lua",
+      "tools/test_predator_evasion.lua",
+      "tools/test_property_watch_partial_run.lua",
+      "tools/test_creature_attack_contact.lua",
+      "tools/test_physical_slow.lua",
+      "tools/test_mobility_magic.lua",
+      "tools/test_visual_confirmation.lua"
+    ],
+    "result": "PASS",
+    "mutationChecks": [
+      "old reacquisition distance gate fails explicit distant-Combat assertion",
+      "old cell identity gate fails explicit adjacent-exterior assertion"
+    ]
+  },
+  "delivery": {
+    "nativeAddonsChanged": false,
+    "newRegistrations": 0,
+    "externalFilesChanged": false,
+    "gameUiOperatedDuringThisPass": false,
+    "nativeValidation": "user testing pending; prior native15-exit prototype run does not validate this pass"
+  },
+  "sourceSha256": {
+    "scripts/Requiem/balance_config.lua": "0f57b75f0831e386b3882886e3414740206398c6bc8563dd0041cf00c9869038",
+    "scripts/Requiem/cliff_racer_tactics.lua": "c62886ae3dc7cbc456dfc290375451ca1de7726cceb82f0763cfc7c02acdf7da",
+    "scripts/Requiem/small_animal_behavior.lua": "c10d2bfd0994e9519085b42f31289fa5836697919a2cc5e90931c327708c63c3",
+    "scripts/Requiem/stealth_observer.lua": "39934446905b5baa25ea9236beb148284cc633e0c013d47e20e03f280fcd41f0",
+    "scripts/Requiem/predator_evasion.lua": "562e33f592aa2a335d7aabf173bc676a2a2207fd72617ec46314c25db3f7f800",
+    "scripts/Requiem/movement.lua": "93f39e02bf26957ac62fb010eb110ae2c0e3b91aae670637ee273bb6e99fd799"
+  }
+}

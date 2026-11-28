@@ -1,0 +1,31 @@
+-- Generated from Morrowind.esm by tools/build_settlement_schedules.py.
+return {grids={{-1,18}},places={
+    ["valenvaryon, durz's hut"]={cell="valenvaryon, durz's hut"},
+    ["valenvaryon, gashna's hut"]={cell="valenvaryon, gashna's hut"},
+    ["valenvaryon, lambug's hut"]={cell="valenvaryon, lambug's hut"},
+    ["valenvaryon, lurog's hut"]={cell="valenvaryon, lurog's hut"},
+    ["valenvaryon, propylon chamber"]={cell="valenvaryon, propylon chamber"},
+    ["valenvaryon, umug's hut"]={cell="valenvaryon, umug's hut"},
+},edges={
+    {"street","valenvaryon, propylon chamber",118396,127910},
+    {"street","valenvaryon, lambug's hut",118419,118657},
+    {"street","valenvaryon, umug's hut",118420,118552},
+    {"street","valenvaryon, lurog's hut",118429,118475},
+    {"street","valenvaryon, durz's hut",118432,118586},
+    {"street","valenvaryon, gashna's hut",118438,118641},
+},residents={
+    [0x01cea9]={id="kharzug gra-gat", day="street", point={-4015,153016,2339}, role="protected"},
+    [0x01ceaa]={id="yam gro-muzgur", day="street", point={-2880,152294,2322}, role="protected"},
+    [0x01ceab]={id="bumbub gro-murgol", day="street", point={-3472,152941,2333}, role="protected"},
+    [0x01ceac]={id="urzul gra-agum", day="street", point={-4035,154634,2345}, role="protected"},
+    [0x01cead]={id="yadba gro-khash", day="street", point={-6700,152673,2334}, role="protected"},
+    [0x01ced3]={id="grat gra-sharolg", day="valenvaryon, lurog's hut", point={-308,1184,-412}, role="protected"},
+    [0x01cf0d]={id="lurog gro-khagdum", day="valenvaryon, lurog's hut", point={177,1400,-408}, role="protected"},
+    [0x01cf16]={id="umug gro-mashnar", day="valenvaryon, umug's hut", point={159,717,-434}, role="protected"},
+    [0x01cf17]={id="snaglak gro-yak", day="valenvaryon, umug's hut", point={-379,886,-434}, role="protected"},
+    [0x01cf40]={id="durz gro-olor", day="valenvaryon, durz's hut", point={-406,495,-260}, role="protected"},
+    [0x01cf41]={id="ogrumbu gro-bugarn", day="valenvaryon, durz's hut", point={36,827,-258}, role="protected"},
+    [0x01cf7d]={id="gashna gro-mogduk", day="valenvaryon, gashna's hut", point={32,513,-275}, role="protected"},
+    [0x01cf8e]={id="lambug gra-lurn", day="valenvaryon, lambug's hut", point={17,354,-226}, role="protected"},
+    [0x063315]={id="abelle chriditte", day="valenvaryon, propylon chamber", point={-300,744,-563}, role="protected"},
+}}

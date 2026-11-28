@@ -12,6 +12,7 @@
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
+local magicIcons=require('scripts.Requiem.magic_icons')
 local core = require('openmw.core')
 local I = require('openmw.interfaces')
 local ui = require('openmw.ui')
@@ -21,6 +22,7 @@ local util = require('openmw.util')
 local armorWeightModel = require('scripts.Requiem.armor_weight')
 local equipmentStats = require('scripts.Requiem.equipment_stats')
 local balance = require('scripts.Requiem.balance_config')
+local channelScrollRules = require('scripts.Requiem.channel_scroll_rules')
 local upgradeCache = require('scripts.Requiem.smithing_upgrade_cache')
 local ingredientDb = require('scripts.Requiem.ingredient_database')
 local consumableDb = require('scripts.Requiem.consumable_database')
@@ -29,6 +31,10 @@ local racial = require('scripts.Requiem.racial_traits')
 local craftingRecipes = require('scripts.Requiem.crafting_recipe_data')
 local smithingCommon = require('scripts.Requiem.smithing_perk_common')
 local smithingUpgradeRules = require('scripts.Requiem.smithing_upgrade_rules')
+local daedraEquipment = require('scripts.Requiem.daedra_equipment_rules')
+local guildFences = require('scripts.Requiem.guild_fence_rules')
+local equipmentCompatibility = require('scripts.Requiem.equipment_compatibility_rules')
+local enchantmentPresentation = require('scripts.Requiem.inventory_enchantment_presentation')
 
 local l10n = core.l10n('Requiem')
 local temperCfg = (((balance.perks or {}).smithing or {}).tempering or {})
@@ -289,7 +295,8 @@ local function resolvedRowWeight(row, total)
 
     local count = rowCount(row)
 
-    if types.Weapon.objectIsInstance(row.item) then
+    if types.Weapon.objectIsInstance(row.item)
+        or (types.Clothing and types.Clothing.objectIsInstance(row.item)) then
         local raw = math.max(0.0, number(equipmentStats.getLogicalWeight(row.item), 0.0))
         return round2(total and raw * count or raw), true
     end
@@ -324,7 +331,8 @@ end
 
 local function resolvedRowValue(row, total)
     if not row or not row.item then return nil, false end
-    if not types.Weapon.objectIsInstance(row.item) and not types.Armor.objectIsInstance(row.item) then
+    if not types.Weapon.objectIsInstance(row.item) and not types.Armor.objectIsInstance(row.item)
+        and not (types.Clothing and types.Clothing.objectIsInstance(row.item)) then
         return nil, false
     end
     local value = math.max(0.0, number(equipmentStats.getRequiemValue(row.item), 0.0))
@@ -521,6 +529,10 @@ local function ensureCommerceBarterFilter(window)
 
     local original = current
     local wrapper = function(row)
+        -- Intrinsic no-sale applies before humanoid-only commerce perks and
+        -- also to creature merchants. Bought rows remain removable normally.
+        if I.UI.getMode() == 'Barter' and row and not row.isBartered
+            and daedraEquipment.isCursed(row.item) then return false end
         local okOriginal, normal = pcall(original, row)
         normal = okOriginal and normal == true or false
 
@@ -538,15 +550,17 @@ local function ensureCommerceBarterFilter(window)
 
         local perks = speechcraftCommerceStatus()
         local stolen = hasStolenLedgerEntry(ctx, row.item and row.item.recordId)
+        local fence=guildFences.profile(merchant)~=nil
+        if fence and not guildFences.authorized(self,merchant) then return false end
 
         -- Fencing is the permission gate for stolen goods. IE's stolen ledger is
         -- record-based, so mixed legitimate/stolen copies of one record follow
         -- the same conservative rule IE uses for its stolen badge.
-        if stolen and not perks.fencing then
+        if stolen and not perks.fencing and not fence then
             return false
         end
 
-        if perks.merchant then
+        if perks.merchant or fence then
             -- Ignore only the merchant's servicesOffered category restriction.
             -- Gold, keys, empty rows, barter counts, bound-item handling, funds,
             -- and all finalization checks remain owned by Inventory Extender.
@@ -562,7 +576,7 @@ local function ensureCommerceBarterFilter(window)
     if window.itemTable.layout.userData.refresh then
         pcall(window.itemTable.layout.userData.refresh)
     end
-    if requiemDebugEnabled() then print('[Requiem:CommerceIE] FILTER_INSTALLED|v0.93b|Merchant=any_legal_player_goods|Fencing=stolen_goods|original_owner_check=PRESERVED|creature_merchants=UNCHANGED') end
+    if requiemDebugEnabled() then print('[Requiem:CommerceIE] FILTER_INSTALLED|v0.93b|Merchant=any_legal_player_goods|Fencing=stolen_goods|original_owner_check=PRESERVED|cursed_no_sale=all_merchants') end
     return true
 end
 
@@ -829,7 +843,8 @@ end
 
 local function resolvedTooltipWeight(item)
     if not item then return nil end
-    if types.Weapon.objectIsInstance(item) then
+    if types.Weapon.objectIsInstance(item)
+        or (types.Clothing and types.Clothing.objectIsInstance(item)) then
         return math.max(0.0, number(equipmentStats.getLogicalWeight(item), 0.0))
     end
     if types.Armor.objectIsInstance(item) then
@@ -882,7 +897,8 @@ end
 
 local function resolvedTooltipValue(item)
     if not item then return nil end
-    if types.Weapon.objectIsInstance(item) or types.Armor.objectIsInstance(item) then
+    if types.Weapon.objectIsInstance(item) or types.Armor.objectIsInstance(item)
+        or (types.Clothing and types.Clothing.objectIsInstance(item)) then
         return math.max(0.0, number(equipmentStats.getRequiemValue(item), 0.0))
     end
     return nil
@@ -1028,6 +1044,31 @@ local function patchEquipmentSmithingDebug(item, layout)
 end
 
 local function patchEquipmentTooltipMetadata(item, layout)
+    if equipmentDebugCfg.enabled ~= true then
+        local inner = tooltipInner(layout)
+        if inner then
+            local rows = {}
+            for _, child in ipairs(inner) do
+                local row = asLayout(child)
+                local name = row and row.name or ''
+                if name ~= 'requiemEquipmentMaterial' and name ~= 'requiemEquipmentSource'
+                    and name ~= 'requiemEquipmentRangedClass' and name ~= 'requiemEquipmentClass'
+                    and name ~= 'requiemEquipmentFallback'
+                    and not tostring(name):match('^requiemEquipmentDebug') then
+                    rows[#rows + 1] = child
+                end
+            end
+            layout.content.padding.content.tooltip.content = ui.content(rows)
+        end
+    end
+    if equipmentCompatibility.robeReplacesArmor() and equipmentCompatibility.isRobe(item) then
+        local inner = tooltipInner(layout)
+        if inner then
+            local reference = findNamed(inner, 'weight') or findNamed(inner, 'weightValue')
+            appendTooltipTextLine(inner, 'requiemRobeArmorSlots', l10n('RobeReplacesBodyArmor'), reference)
+        end
+        return layout
+    end
     local isWeapon = types.Weapon.objectIsInstance(item)
     local isArmor = types.Armor.objectIsInstance(item)
     if not isWeapon and not isArmor then return layout end
@@ -1040,24 +1081,25 @@ local function patchEquipmentTooltipMetadata(item, layout)
         or equipmentStats.getArmorStats(item)
     if not stats then return layout end
 
-    appendTooltipTextLine(
-        inner,
-        'requiemEquipmentMaterial',
-        l10n('EquipmentMaterialLabel') .. ': ' .. localizedMaterial(stats.material),
-        reference
-    )
-
-    if stats.source then
+    if equipmentDebugCfg.enabled == true then
         appendTooltipTextLine(
             inner,
-            'requiemEquipmentSource',
-            l10n('EquipmentSourceLabel') .. ': ' .. tostring(stats.source),
+            'requiemEquipmentMaterial',
+            l10n('EquipmentMaterialLabel') .. ': ' .. localizedMaterial(stats.material),
             reference
         )
+        if stats.source then
+            appendTooltipTextLine(
+                inner,
+                'requiemEquipmentSource',
+                l10n('EquipmentSourceLabel') .. ': ' .. tostring(stats.source),
+                reference
+            )
+        end
     end
 
-
-    if isWeapon and (stats.rangedClass == 'light' or stats.rangedClass == 'heavy') then
+    if equipmentDebugCfg.enabled == true and isWeapon
+        and (stats.rangedClass == 'light' or stats.rangedClass == 'heavy') then
         appendTooltipTextLine(
             inner,
             'requiemEquipmentRangedClass',
@@ -1073,12 +1115,15 @@ local function patchEquipmentTooltipMetadata(item, layout)
             local ok, value = pcall(I.Combat.getArmorSkill, item)
             if ok then skillId = value end
         end
-        appendTooltipTextLine(
-            inner,
-            'requiemEquipmentClass',
-            l10n('EquipmentArmorClassLabel') .. ': ' .. localizedArmorClass(skillId),
-            reference
-        )
+        -- IE already shows the Combat-provided class in `type` or `weight`.
+        if equipmentDebugCfg.enabled == true then
+            appendTooltipTextLine(
+                inner,
+                'requiemEquipmentClass',
+                l10n('EquipmentArmorClassLabel') .. ': ' .. localizedArmorClass(skillId),
+                reference
+            )
+        end
 
         if I.Combat and I.Combat.getRequiemArmorDisplayStats then
             local ok, display = pcall(I.Combat.getRequiemArmorDisplayStats, item, self)
@@ -1101,7 +1146,7 @@ local function patchEquipmentTooltipMetadata(item, layout)
         end
     end
 
-    if not stats.known then
+    if equipmentDebugCfg.enabled == true and not stats.known then
         appendTooltipTextLine(
             inner,
             'requiemEquipmentFallback',
@@ -1228,7 +1273,7 @@ end
 
 local function foodEffectIcon(effectId)
     local ok, rec = pcall(function() return core.magic.effects.records[effectId] end)
-    if ok and rec and type(rec.icon) == 'string' and rec.icon ~= '' then return rec.icon end
+    if ok then return magicIcons.effect(rec) end
     return nil
 end
 
@@ -1491,6 +1536,94 @@ local function patchIngredientTooltipKnowledge(item, layout)
     return layout
 end
 
+local function patchEquipmentEnchantmentDescriptions(item, layout, charged, params)
+    local inner = tooltipInner(layout)
+    local options = {}
+    if charged and params then
+        local cost = charged.castType == 'channel' and params.rate or params.cost
+        options.chargeQuote = { current=params.charge, maximum=params.maxCharge, cost=cost }
+        if charged.castType == 'channel' then
+            local display = require('scripts.Requiem.inventory_charge_preview').formatCharge
+            options.chargeQuote.text = display(params.charge)..' / '..display(params.maxCharge)
+                ..' · '..l10n('StaffChannelChargeShort', {cost=display(cost)})
+        end
+    end
+    if inner and item and types.Weapon.objectIsInstance(item)
+        and not findNamed(inner, 'requiemStaffDescription')
+        and not findNamed(inner, 'requiemMeleeDescription')
+        and not findNamed(inner, 'requiemChannelScroll') then
+        -- Resolve the real source again here: this finalizer can run after the
+        -- charge adapter, while the native held selector has an empty ENCH.
+        local bows = require('scripts.Requiem.bow_enchantments')
+        local _, enchantment, melee = bows.meleeProfile(item)
+        if enchantment and melee and melee.generic and melee.payloadEnchantmentId then
+            options.effects = enchantment.effects
+            options.onHit = true
+        elseif bows.source(item) then
+            options.onHit = true
+        end
+    end
+    return enchantmentPresentation.modify(item, layout, options)
+end
+
+local function patchWeaponPoisonTooltip(item, layout)
+    if not types.Weapon.objectIsInstance(item) then return layout end
+    local cache = require('scripts.Requiem.weapon_poison_cache')
+    local entry = cache.entry(item)
+    local inner = tooltipInner(layout)
+    if not inner then return layout end
+    -- Modifier layouts can be reused: remove a stale poison row after the last charge.
+    local rebuilt = {}
+    local afterSpeed, beforeEnchantCapacity
+    for _, child in ipairs(inner) do
+        local row = asLayout(child)
+        if not row or row.name ~= 'requiemWeaponPoison' then
+            rebuilt[#rebuilt+1]=child
+            if row and row.name == 'speed' then afterSpeed = #rebuilt + 1 end
+            if row and row.name == 'enchantCapacity' then beforeEnchantCapacity = #rebuilt end
+        end
+    end
+    if entry then
+        local poisonRow = {}
+        appendTooltipIconLine(poisonRow, 'requiemWeaponPoison', l10n('AlchemyPoisonWeaponTooltip', {
+            effects = cache.effectNames(entry,l10n), charges = entry.charges,
+        }), nil)
+        table.insert(rebuilt, afterSpeed or beforeEnchantCapacity or #rebuilt + 1, poisonRow[1])
+    end
+    layout.content.padding.content.tooltip.content = ui.content(rebuilt)
+    return layout
+end
+
+local function patchBlockingReflectionTooltip(item, layout)
+    local sources = require('scripts.Requiem.blocking_ward_sources')
+    local _, profile = sources.forItem(item)
+    local inner = tooltipInner(layout)
+    if not inner then return layout end
+    if not profile then
+        local rebuilt = {}
+        for _, child in ipairs(inner) do
+            local row = asLayout(child)
+            if not row or row.name ~= 'requiemBlockingReflection' then rebuilt[#rebuilt+1] = child end
+        end
+        layout.content.padding.content.tooltip.content = ui.content(rebuilt)
+        return layout
+    end
+    local description = l10n(profile.descriptionKey, {
+        power=profile.ward.maxPower, recharge=profile.ward.chargePerSecond,
+    })
+    local existing = findNamed(inner, 'requiemBlockingReflection')
+    if existing then existing.props.text = description
+    else
+        local paragraph = {
+            name='requiemBlockingReflection',
+            template=I.InventoryExtender.Templates.BASE.textParagraph,
+            props={text=description, size=util.vector2(320, 0), autoSize=true},
+        }
+        if inner.add then inner:add(paragraph) else table.insert(inner, paragraph) end
+    end
+    return layout
+end
+
 local function ensureArmorTooltipIntegration()
     if tooltipIntegrationRegistered
         or not I.InventoryExtender
@@ -1507,10 +1640,54 @@ local function ensureArmorTooltipIntegration()
                 patched = patchEquipmentTooltipWeight(item, patched)
                 patched = patchEquipmentTooltipValue(item, patched)
                 patched = patchEquipmentTooltipMetadata(item, patched)
+                patched = patchWeaponPoisonTooltip(item, patched)
+                patched = patchBlockingReflectionTooltip(item, patched)
+                local scroll = item and channelScrollRules.byRecord(item.recordId)
+                local items = require('scripts.Requiem.channel_item_profiles')
+                local charged = not scroll and items.forItem(item)
+                local params = charged and items.descriptionParams(charged, item)
+                if scroll or (charged and params) then
+                    local inner = tooltipInner(patched)
+                    if inner then
+                        local description = charged
+                            and l10n(charged.descriptionKey,params)
+                            or l10n(scroll.descriptionKey, channelScrollRules.descriptionParams(scroll))
+                        local conj = I.RequiemConjuration
+                        if scroll and conj and type(conj.getDurationPreview) == 'function' then
+                            local ok, preview = pcall(conj.getDurationPreview, scroll.spellId,
+                                {kind='scroll', recordId=scroll.recordId})
+                            if ok and preview then
+                                description = description .. '\n' .. l10n('MagicWindowSummonDurationLabel')
+                                    .. ': ' .. l10n('MagicWindowSecondsShort',
+                                        {seconds=math.floor(preview.normalDuration + 0.5)})
+                            end
+                        end
+                        local existing = findNamed(inner, 'requiemChannelScroll')
+                        if existing then existing.props.text = description
+                        else
+                            -- Match IE's bounded, multiline lore paragraphs.
+                            local paragraph = {
+                                name = 'requiemChannelScroll',
+                                template = I.InventoryExtender.Templates.BASE.textParagraph,
+                                props = {
+                                    text = description,
+                                    size = util.vector2(320, 0),
+                                    autoSize = true,
+                                },
+                            }
+                            if inner.add then
+                                inner:add(paragraph)
+                            else
+                                table.insert(inner, paragraph)
+                            end
+                        end
+                    end
+                end
                 patched = patchEquipmentSmithingDebug(item, patched)
                 patched = stripSunsDuskSectionFromNonFoodIngredient(item, patched)
                 patched = patchFoodTooltip(item, patched)
-                return patchIngredientTooltipKnowledge(item, patched)
+                patched = patchIngredientTooltipKnowledge(item, patched)
+                return patchEquipmentEnchantmentDescriptions(item, patched, charged, params)
             end)
             if not ok then
                 if requiemDebugEnabled() then print('[Requiem:InventoryExtender:TooltipError] ' .. tostring(result)) end
@@ -2015,7 +2192,34 @@ local function onUpdate(dt)
     end
 end
 
+-- Both inventory presentations use the same Requiem numbers and food text.
+-- These readers do not require an installed window plugin.
+local function foodLines(recordId)
+    local row = foodEffectsData.get(recordId)
+    local result = {}
+    for _, category in ipairs(row and row.categories or {}) do
+        local line = foodTooltipLine(category, foodDurationSeconds(row))
+        result[#result + 1] = line
+        if category == 'meat' and (row.duration or 'raw') == 'raw'
+            and (foodCfg.foodPoisoning or {}).rawMeatEnabled ~= false then
+            result[#result + 1] = l10n('FoodTooltipRawMeatLabel')
+        end
+    end
+    if #result == 0 then result[1] = l10n('FoodTooltipNoNutrient') end
+    return result
+end
+
 return {
+    interfaceName = 'RequiemInventoryPresentation',
+    interface = {
+        getTemperedName = protectedTemperedDisplayName,
+        getFoodLines = foodLines,
+        getCarry = function()
+            local current = getEffectiveInventoryWeight()
+            local maximum = getEffectivePhysicalCapacity(current)
+            return {current=current, maximum=maximum}
+        end,
+    },
     engineHandlers = {
         onUpdate = onUpdate,
     },

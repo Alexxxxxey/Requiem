@@ -1,0 +1,67 @@
+{
+  "id": "requiem_breton_v5_makehuman_bob01",
+  "status": "IMPLEMENTED optional preview; limited native review; final acceptance UNTESTED",
+  "addon": "RequiemBretonV4Preview.omwaddon",
+  "npcIds": [
+    "req_preview_breton_v4",
+    "req_breton_frame_v1"
+  ],
+  "profile": "tools/body_assets/breton_head_finish_v5.json",
+  "profileSha256": "30bd933d3198b378497c4e8989784757087840e928b56009f381c34686db5fc5",
+  "authoritativeV4": "docs/assets/mpfb_face_trial/openmw/robert_fit_v4/Breton_Robert_V4.blend",
+  "authoritativeV4Sha256": "7b63e32a46a9ca7e052b492555ad776baac8bcbbfde509e39cc514594ebfc5ad",
+  "hairAsset": "MakeHuman system bob01",
+  "hairLicense": "CC0-1.0",
+  "vanillaHairUsed": false,
+  "ordinaryBodyResourcesChanged": false,
+  "globalHeadReplacement": false,
+  "preserved": "All18 V4 scene meshes: coordinates/polygons/matrices/UV/weights and Basis/Talk/Blink; native head positions/UV/faces/morph/controller/text keys",
+  "checks": {
+    "focused": 5,
+    "sharedTextureChecks": 6,
+    "nativeNifParses": 2,
+    "savedSceneReadback": "PASS",
+    "ordinaryVisualsRegressionChecks": 6
+  },
+  "nativeCoverage": [
+    "neutral front",
+    "strand alpha",
+    "live automatic blink observed"
+  ],
+  "untested": [
+    "full V5 native head turns",
+    "speech",
+    "back",
+    "warm/cool lighting",
+    "helmets/equipment",
+    "normal-save replay",
+    "final user art acceptance"
+  ],
+  "knownIssues": [
+    "visible neck/nape colour and shading boundary",
+    "source strand silhouettes/detail need art review"
+  ],
+  "evidence": "docs/assets/mpfb_face_trial/openmw/robert_fit_v5/README.md",
+  "files": {
+    "RequiemBretonV4Preview.omwaddon": {
+      "sha256": "f924aff650c3c443537edbf9871a8bb96fd9d70b24fe3355ecfed6f8a6f0e734",
+      "bytes": 3623
+    },
+    "meshes/Requiem/mpfb/br_hair_b5.nif": {
+      "sha256": "4b5a48b9e20a9af4a1f9682269eda9a58490dbb0098846954cce076ec3764881",
+      "bytes": 312348
+    },
+    "meshes/Requiem/mpfb/br_fit_b5.nif": {
+      "sha256": "cd1d53b6880100f482c01159a9b7bc6e5ed83d2abba231d1f8fc7f515dc4ecfb",
+      "bytes": 1676625
+    },
+    "textures/Requiem/mpfb/br_fit_b5.dds": {
+      "sha256": "0b5d56d49e98c79c2df6a22c8249fcb2301e4c4db1fb9d19224c5cb3528593d3",
+      "bytes": 2796344
+    },
+    "textures/Requiem/mpfb/br_hair_b5.dds": {
+      "sha256": "b0006425e7ccbcc548365198ed0695c9bb78782da79550dcb1125d9a08261a20",
+      "bytes": 5592560
+    }
+  }
+}

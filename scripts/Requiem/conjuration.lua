@@ -17,6 +17,7 @@ local balance = require('scripts.Requiem.balance_config')
 local catalog = require('scripts.Requiem.spell_catalog')
 local conjurationStatus = require('scripts.Requiem.conjuration_status')
 local conjurationDuration = require('scripts.Requiem.conjuration_duration')
+local scrollRules = require('scripts.Requiem.channel_scroll_rules')
 
 local Actor = types.Actor
 local Player = types.Player
@@ -33,6 +34,7 @@ local sequence = 0
 local seenCastIds = {}
 local activeSummons = {} -- ordered logical summon instances
 local orphanStatusCleanup = {} -- recordId -> pending orphan count
+local dynamicStatusRecordIds = {} -- explicit GLOBAL-owned Generated status ids
 local bootstrapStatusCleanupFrames = 8
 
 local function number(value, fallback)
@@ -77,14 +79,16 @@ local function spellDuration(spellId)
     return math.max(0.1, number(spellCfg.duration, 60.0))
 end
 
-local function bindingDurationMultiplier(meta)
+local function bindingDurationMultiplier(meta, castSource)
     if not meta then return 1.0 end
     local multiplier = 1.0
     if catalog.hasTag(meta, 'daedra') and perkActive('requiem.conjuration.stabilized_binding') then
         local masteryId = conjurationDuration.masteryPerkId(meta.rank)
         if masteryId and perkActive(masteryId) then
-            local skill = types.NPC.stats.skills.conjuration(self)
-            local baseSkill = skill and tonumber(skill.base) or 0
+            local baseSkill = scrollRules.skillValue(meta.id, castSource, function()
+                local skill = types.NPC.stats.skills.conjuration(self)
+                return skill and tonumber(skill.base) or 0
+            end)
             multiplier = multiplier * conjurationDuration.stabilizedMultiplier(meta.rank, baseSkill)
         end
     end
@@ -95,7 +99,11 @@ local function bindingDurationMultiplier(meta)
             multiplier = multiplier * math.max(0.0, number((perkCfg.necromancy or {}).undeadDurationMultiplier, 1.25))
         end
     end
-    return multiplier
+    local pureBonuses = require('scripts.Requiem.pure_bonuses')
+    local bonus = conjurationDuration.summonBonusPercent(meta, function(key)
+        return pureBonuses.effectMagnitude(self, key)
+    end)
+    return multiplier * conjurationDuration.summonMultiplier(bonus)
 end
 
 local function summonVariantTier(meta)
@@ -139,18 +147,18 @@ local function summonAugmentFlags(meta)
     }
 end
 
-local function durationPreview(spellId)
+local function durationPreview(spellId, castSource)
     local meta = catalog.get(spellId)
     if not meta or meta.implemented == false or not catalog.hasTag(meta, 'summon') then return nil end
     local base = spellDuration(meta.id)
-    local bindingMultiplier = bindingDurationMultiplier(meta)
+    local bindingMultiplier = bindingDurationMultiplier(meta, castSource)
     local normalDuration = base * bindingMultiplier
 
     local profile = (((balance.magicCasting or {}).spells or {})[meta.id] or {})
-    local empowered = type(profile.empowered) == 'table' and profile.empowered or nil
+    local empowered = require('scripts.Requiem.spell_cast_profiles').empoweredDefinition(profile)
     local empoweredDuration = nil
     local empoweredAvailable = false
-    if empowered and empowered.enabled == true then
+    if castSource == nil and empowered and empowered.enabled == true then
         local requiredPerk = tostring(empowered.requiredPerk or '')
         empoweredAvailable = requiredPerk == '' or perkActive(requiredPerk)
         if empoweredAvailable then
@@ -168,7 +176,9 @@ local function durationPreview(spellId)
 end
 
 local function isSummonStatusSpellId(id)
-    return string.sub(tostring(id or ''), 1, 22) == 'requiem_summon_status_'
+    id=tostring(id or '')
+    return string.sub(id, 1, 22) == 'requiem_summon_status_'
+        or dynamicStatusRecordIds[id]==true
 end
 
 local function removeActiveSpellById(active, activeId)
@@ -184,15 +194,17 @@ local function queueOrphanStatusCleanup(recordId)
     orphanStatusCleanup[recordId] = (orphanStatusCleanup[recordId] or 0) + 1
 end
 
-local function addSummonStatus(entry)
+local function addSummonStatus(entry, suppliedRecordId)
     if not entry then return false end
     if not isPlayer() then return true end
-    local recordId = conjurationStatus.recordId(entry.spellId, entry.duration)
+    local recordId = suppliedRecordId or conjurationStatus.recordId(entry.spellId, entry.duration)
     local record = core.magic.spells.records[recordId]
     if not record then
-        if DEBUG then
-            if requiemDebugEnabled() then print(string.format('[Requiem:Conjuration] SUMMON STATUS ADD FAILED | instance=%s | record=%s | reason=missing-record', tostring(entry.instanceId), recordId)) end
-        end
+        -- Arbitrary crafted duration bonuses need no combinatorial LOAD
+        -- expansion. The successful GLOBAL spawn supplies this missing timer.
+        entry.needsDynamicStatus=true
+        entry.statusRecordRequested=false
+        entry.statusRecordWait=0
         return false
     end
 
@@ -221,6 +233,34 @@ local function addSummonStatus(entry)
         )) end
     end
     return true
+end
+
+local function onStatusReady(data)
+    if not isPlayer() or type(data)~='table' then return end
+    for _,entry in ipairs(activeSummons)do
+        if entry.instanceId==data.instanceId and entry.spellId==data.spellId
+            and entry.needsDynamicStatus and not entry.statusSpellId then
+            local remaining=number(entry.duration,0)-number(entry.elapsed,0)
+            local seconds=tonumber(data.duration)
+            if remaining<=0 or not seconds
+                or math.abs(seconds-conjurationStatus.durationSeconds(remaining))>1 then return end
+            local meta=catalog.get(entry.spellId)
+            local record=core.magic.spells.records[tostring(data.recordId or '')]
+            local effects=record and record.effects
+            local effect=effects and #effects==1 and effects[1]
+            if not meta or not effect or effect.id~=meta.markerEffectId
+                or effect.range~=core.magic.RANGE.Self or effect.duration~=seconds
+                or effect.magnitudeMin~=1 or effect.magnitudeMax~=1
+                or (tonumber(effect.area)or 0)~=0 then return end
+            dynamicStatusRecordIds[record.id]=true
+            -- If the native add transiently fails, retain the same bounded
+            -- retry clock rather than sending a new request every frame.
+            entry.statusRecordRequested=true
+            entry.statusRecordWait=0
+            addSummonStatus(entry,record.id)
+            return
+        end
+    end
 end
 
 local function removeSummonStatus(entry, reason)
@@ -255,10 +295,24 @@ local function removeSummonStatus(entry, reason)
     return false
 end
 
-local function reconcileSummonStatuses()
+local function reconcileSummonStatuses(dt)
     if not isPlayer() then return end
     local active = Actor.activeSpells(self)
     if not active then return end
+    for _,entry in ipairs(activeSummons)do
+        if entry.needsDynamicStatus and not entry.statusSpellId then
+            entry.statusRecordWait=number(entry.statusRecordWait,0)+math.max(0,number(dt,0))
+            -- A delayed reply may no longer match the remaining lifetime, or
+            -- GLOBAL's public record API may have failed transiently. Neither
+            -- case may latch the UI off until the next save/load.
+            if not entry.statusRecordRequested or entry.statusRecordWait>=cfg.statusRecordRetrySeconds then
+                entry.statusRecordRequested=true
+                entry.statusRecordWait=0
+                core.sendGlobalEvent('RequiemConjurationStatusRequest',{
+                    instanceId=entry.instanceId,caster=self})
+            end
+        end
+    end
 
     local claimed = {}
     -- Preserve ids already bound to live logical summons, but heal ids which
@@ -348,12 +402,15 @@ local function spawnPayload(entry)
         caster = self,
         variantTier = entry.variantTier,
         darkInfusion = entry.darkInfusion == true,
+        needsDynamicStatus = entry.needsDynamicStatus==true or nil,
+        statusDuration = entry.needsDynamicStatus and entry.duration or nil,
     }
     if entry.spawnX ~= nil and entry.spawnY ~= nil and entry.spawnZ ~= nil then
         data.spawnX, data.spawnY, data.spawnZ = entry.spawnX, entry.spawnY, entry.spawnZ
         data.spawnRange = entry.spawnRange
         data.extendedBinding = entry.extendedBinding == true
     end
+    if entry.needsDynamicStatus then entry.statusRecordRequested=true;entry.statusRecordWait=0 end
     return data
 end
 
@@ -380,7 +437,22 @@ end
 
 local function enforceLimit()
     local limit = summonLimit()
-    while #activeSummons > limit do
+    local extra = math.max(0, math.floor(number(require('scripts.Requiem.pure_bonuses')
+        .effectMagnitude(self, 'undeadSummonSlots'), 0)))
+    -- Ordinary slots are universal; extra slots can hold only tagged undead.
+    -- Preserve oldest-first replacement within the overflowing category.
+    local ordinary = 0
+    for _, entry in ipairs(activeSummons) do
+        if not catalog.hasTag(catalog.get(entry.spellId), 'undead') then ordinary = ordinary + 1 end
+    end
+    while extra > 0 and ordinary > limit do
+        for index, entry in ipairs(activeSummons) do
+            if not catalog.hasTag(catalog.get(entry.spellId), 'undead') then
+                removeLogicalByIndex(index, 'ordinary-cap-overflow'); ordinary = ordinary - 1; break
+            end
+        end
+    end
+    while #activeSummons > limit + extra do
         local oldest = removeLogicalByIndex(1, 'cap-overflow')
         if DEBUG and oldest then
             if requiemDebugEnabled() then print(string.format(
@@ -454,6 +526,17 @@ local function canDirectCast(spellId)
     return meta ~= nil and meta.implemented ~= false and catalog.hasTag(meta, 'summon')
 end
 
+local function scrollAuthority(spellId, castSource)
+    local def = type(castSource) == 'table' and scrollRules.byRecord(castSource.recordId)
+    local scrolls = I.RequiemChannelScrolls
+    if not isPlayer() or not def or def.recordId ~= castSource.recordId
+        or def.spellId ~= spellId or def.castType ~= 'release' or castSource.kind ~= 'scroll'
+        or not scrolls or type(scrolls.isActiveSource) ~= 'function'
+        or type(scrolls.consumeRelease) ~= 'function' then return nil end
+    local ok, active = pcall(scrolls.isActiveSource, castSource)
+    if ok and active == true then return scrolls end
+end
+
 local function castDirect(spellId, context)
     local meta = catalog.get(spellId)
     if not meta or meta.implemented == false or not catalog.hasTag(meta, 'summon') then
@@ -462,14 +545,27 @@ local function castDirect(spellId, context)
     end
 
     context = type(context) == 'table' and context or {}
-    sequence = sequence + 1
-    local activeId = string.format('direct:%d', sequence)
-    local instanceId = string.format('rqsum:%s:%d:%s', actorInstanceKey(), sequence, activeId)
-    local castDurationMultiplier = math.max(0.0, number(context.durationMultiplier, 1.0))
-    local bindingMultiplier = bindingDurationMultiplier(meta)
+    local castSource = context.castSource
+    local scrolls
+    if castSource ~= nil then
+        scrolls = scrollAuthority(meta.id, castSource)
+        if not scrolls then return false end
+    end
+    local castDurationMultiplier = castSource and 1.0
+        or math.max(0.0, number(context.durationMultiplier, 1.0))
+    local bindingMultiplier = bindingDurationMultiplier(meta, castSource)
     local durationMultiplier = castDurationMultiplier * bindingMultiplier
     local duration = spellDuration(meta.id) * durationMultiplier
     local augments = summonAugmentFlags(meta)
+    -- Validate and resolve the entire effect before consuming the receipt.
+    -- A dispatched summon stays spent even if the later GLOBAL spawn fails.
+    if castSource then
+        local ok, consumed = pcall(scrolls.consumeRelease, castSource, meta.id)
+        if not ok or consumed ~= true then return false end
+    end
+    sequence = sequence + 1
+    local activeId = string.format('direct:%d', sequence)
+    local instanceId = string.format('rqsum:%s:%d:%s', actorInstanceKey(), sequence, activeId)
     local entry = {
         instanceId = instanceId,
         activeSpellId = activeId,
@@ -478,7 +574,7 @@ local function castDirect(spellId, context)
         duration = duration,
         order = sequence,
         source = tostring(context.source or 'direct'),
-        empowered = context.empowered == true,
+        empowered = castSource == nil and context.empowered == true,
         variantTier = augments.variantTier,
         darkInfusion = augments.darkInfusion,
         spawnX = tonumber(context.spawnX),
@@ -661,7 +757,7 @@ local function onUpdate(dt)
     dt = math.max(0.0, number(dt, 0.0))
     applyTestRefillIfReady(dt)
     updateDurations(dt)
-    reconcileSummonStatuses()
+    reconcileSummonStatuses(dt)
 
     scanAccum = scanAccum + dt
     local interval = math.max(0.02, number(magicCfg.summonLimitCheckIntervalSeconds, 0.05))
@@ -678,6 +774,7 @@ local function onInit()
     seenCastIds = {}
     activeSummons = {}
     orphanStatusCleanup = {}
+    dynamicStatusRecordIds = {}
     bootstrapStatusCleanupFrames = 8
     testRefillDelay = nil
     if DEBUG then
@@ -706,10 +803,41 @@ local function activeSnapshot()
     return out
 end
 
+local function onSave()
+    return {
+        sequence = sequence,
+        seenCastIds = seenCastIds,
+        activeSummons = activeSummons,
+        orphanStatusCleanup = orphanStatusCleanup,
+        dynamicStatusRecordIds = dynamicStatusRecordIds,
+        testSetupApplied = testSetupApplied,
+    }
+end
+
+local function onLoad(data)
+    data = type(data) == 'table' and data or {}
+    sequence = data.sequence or 0
+    seenCastIds = data.seenCastIds or {}
+    activeSummons = data.activeSummons or {}
+    orphanStatusCleanup = data.orphanStatusCleanup or {}
+    dynamicStatusRecordIds = type(data.dynamicStatusRecordIds)=='table' and data.dynamicStatusRecordIds or {}
+    for _,entry in ipairs(activeSummons)do
+        if entry.needsDynamicStatus and not entry.statusSpellId then
+            entry.statusRecordRequested=false;entry.statusRecordWait=0
+        end
+    end
+    testSetupApplied = data.testSetupApplied == true
+    scanAccum = 0.0
+    testRefillDelay = nil
+    bootstrapStatusCleanupFrames = 8
+    -- The engine restores the native status and GLOBAL restores the same
+    -- creature references. Resume their remaining timer; never summon again.
+end
+
 return {
     interfaceName = 'RequiemConjuration',
     interface = {
-        version = 8,
+        version = 9,
         getSummonLimit = summonLimit,
         canDirectCast = canDirectCast,
         castDirect = castDirect,
@@ -719,9 +847,12 @@ return {
     engineHandlers = {
         onInit = onInit,
         onUpdate = onUpdate,
+        onSave = onSave,
+        onLoad = onLoad,
     },
     eventHandlers = {
         RequiemConjurationTestSetup = applyTestSetup,
         RequiemConjurationSummonGone = onSummonGone,
+        RequiemConjurationStatusReady = onStatusReady,
     },
 }

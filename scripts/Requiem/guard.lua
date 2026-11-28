@@ -1,9 +1,8 @@
 ---@omw-context local
 -- Morrowind Requiem v0.96z80c Guard core + PLAYER input bridge hotfix + deterministic NPC Guard AI.
 --
--- N'Garde is used only as an external animation/resource dependency. Its
--- ngarde.omwscripts gameplay logic must stay disabled. Requiem owns the full
--- Guard calculation and exposes a same-actor interface consumed by combat.lua.
+-- Requiem owns Guard mechanics and animation resources, and exposes the
+-- same-actor interface consumed by combat.lua. External block owners conflict.
 
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
@@ -12,18 +11,20 @@ local core = require('openmw.core')
 local self = require('openmw.self')
 local types = require('openmw.types')
 local I = require('openmw.interfaces')
+local chargenProgress = require('scripts.Requiem.chargen_progress')
 local anim = require('openmw.animation')
 local nearby = require('openmw.nearby')
 local balance = require('scripts.Requiem.balance_config')
+local nativeKnockout = require('scripts.Requiem.native_knockout')
 local derived = require('scripts.Requiem.derived_attributes')
 local pure = require('scripts.Requiem.pure_bonuses')
 local common = require('scripts.Requiem.guard_common')
+local wardActorRules = require('scripts.Requiem.ward_actor_rules')
 
 local AI = I.AI
 
 local Actor = types.Actor
 local Armor = types.Armor
-local Creature = types.Creature
 local NPC = types.NPC
 local Player = types.Player
 local Weapon = types.Weapon
@@ -33,9 +34,9 @@ local npcAiCfg = cfg.npcAi or {}
 local DEBUG = cfg.debugLogging ~= false
 local NPC_AI_DEBUG = DEBUG and npcAiCfg.debugLogging ~= false
 
-local input = nil
+local gameplayInput = nil
 if self.type == Player then
-    input = require('openmw.input')
+    gameplayInput = require('scripts.Requiem.gameplay_input')
 end
 
 local STATE_IDLE = 'IDLE'
@@ -48,10 +49,16 @@ local perfectWindowRemaining = 0.0
 local recoveryRemaining = 0.0
 local raisedPriority = nil
 local raisedBlendMask = nil
+local shieldMotion = nil
+local attackWasPressed, consumedAttack = false, false
 local missingAnimationLogged = {}
 local ngardeConflictLogged = false
 local lastToolSignature = nil
 local holdDebugRemaining = 0.0
+local isWardReady
+local canRestoreArmPose
+local blockingItemClock, blockingItemSequence = 0.0, 0
+local pendingItemTransfers, itemTransferOrder = {}, {}
 
 -- v0.47 NPC Guard AI runtime. The AI only decides when to request the same
 -- Guard used by the player; none of these fields alter Guard effectiveness.
@@ -129,6 +136,10 @@ local function naturalFatigueRegenRate(fatigue)
         return 0.0
     end
 
+    local owner = I.RequiemDerivedAttributes
+    if owner and owner.getFatigueRegeneration then
+        return math.max(0.0, owner.getFatigueRegeneration().pointsPerSecond)
+    end
     local regenCfg = balance.fatigueRegen or {}
     local basePercent = tonumber(regenCfg.npcFallbackPercentMaxFatiguePerSecond) or 0.80
     if self.type == Player and I.RequiemLeveling and I.RequiemLeveling.getResourceBreakdown then
@@ -186,58 +197,58 @@ local TWO_HANDED = {
 
 local MELEE_ANIMATION = {
     [Weapon.TYPE.ShortBladeOneHand] = {
-        group = '1hSupportedHighGuard',
-        speed = 2.4074,
-        torso = true,
-        vfxBone = 'Bip01 Parry Sparks 0',
+        group = 'requiemguardsupported',
+        speed = 1.0,
+        torso = false,
+        vfxBone = 'Weapon Bone',
     },
     [Weapon.TYPE.LongBladeOneHand] = {
-        group = '1hSwHighGuard',
-        speed = 2.4074,
+        group = 'requiemguardsword',
+        speed = 1.0,
         torso = false,
-        vfxBone = 'Bip01 Parry Sparks 1',
+        vfxBone = 'Weapon Bone',
     },
     [Weapon.TYPE.LongBladeTwoHand] = {
-        group = '2hSwHighGuard',
-        speed = 2.333335,
-        torso = true,
-        vfxBone = 'Bip01 Parry Sparks 1',
+        group = 'requiemguardgreatsword',
+        speed = 1.0,
+        torso = false,
+        vfxBone = 'Weapon Bone',
     },
     [Weapon.TYPE.BluntOneHand] = {
-        group = '1hSupportedHighGuard',
-        speed = 2.4074,
-        torso = true,
-        vfxBone = 'Bip01 Parry Sparks 1',
+        group = 'requiemguardsupported',
+        speed = 1.0,
+        torso = false,
+        vfxBone = 'Weapon Bone',
     },
     [Weapon.TYPE.BluntTwoClose] = {
-        group = '2hAxeBluntGuard',
-        speed = 2.333335,
-        torso = true,
-        vfxBone = 'Bip01 Parry Sparks 1',
+        group = 'requiemguardaxe',
+        speed = 1.0,
+        torso = false,
+        vfxBone = 'Weapon Bone',
     },
     [Weapon.TYPE.BluntTwoWide] = {
-        group = '2hStaffSpearGuard',
-        speed = 2.333335,
-        torso = true,
-        vfxBone = 'Bip01 Parry Sparks 1',
+        group = 'requiemguardpolearm',
+        speed = 1.0,
+        torso = false,
+        vfxBone = 'Weapon Bone',
     },
     [Weapon.TYPE.SpearTwoWide] = {
-        group = '2hStaffSpearGuard',
-        speed = 2.333335,
-        torso = true,
-        vfxBone = 'Bip01 Parry Sparks 0',
+        group = 'requiemguardpolearm',
+        speed = 1.0,
+        torso = false,
+        vfxBone = 'Weapon Bone',
     },
     [Weapon.TYPE.AxeOneHand] = {
-        group = '1hSupportedHighGuard',
-        speed = 2.4074,
-        torso = true,
-        vfxBone = 'Bip01 Parry Sparks 1',
+        group = 'requiemguardsupported',
+        speed = 1.0,
+        torso = false,
+        vfxBone = 'Weapon Bone',
     },
     [Weapon.TYPE.AxeTwoHand] = {
-        group = '2hAxeBluntGuard',
-        speed = 2.333335,
-        torso = true,
-        vfxBone = 'Bip01 Parry Sparks 1',
+        group = 'requiemguardaxe',
+        speed = 1.0,
+        torso = false,
+        vfxBone = 'Weapon Bone',
     },
 }
 
@@ -282,8 +293,19 @@ local function toolSignature(tool)
 end
 
 local function selectGuardTool()
-    if Creature.objectIsInstance(self) then
+    if not wardActorRules.isEligible(self) then
         return nil
+    end
+    -- Spell/staff channels already own the arms. Equipment-powered reflection
+    -- observes Guard itself and must remain compatible with ordinary blocking.
+    local ward=I.RequiemReflectChannel
+    if ward and type(ward.isActive)=='function' then
+        local ok,active=pcall(ward.isActive)
+        if not ok then return nil end
+        if active then
+            local provider=type(ward.getProvider)=='function' and ward.getProvider() or nil
+            if not require('scripts.Requiem.ward_profiles').isBlockingProvider(provider) then return nil end
+        end
     end
 
     local right = getEquipment(Actor.EQUIPMENT_SLOT.CarriedRight)
@@ -314,8 +336,8 @@ local function selectGuardTool()
                     conditionRatio = conditionRatio,
                     condition = condition,
                     maxCondition = maxCondition,
-                    animation = 'shieldraise',
-                    animationSpeed = 1.66665,
+                    animation = 'requiemguardshield',
+                    animationSpeed = 1.0,
                     vfxBone = 'Shield Bone',
                     blendMask = animationMask(false, true),
                     priority = animationPriority(false, true),
@@ -359,11 +381,11 @@ local function selectGuardTool()
             conditionRatio = 1.0,
             condition = 1.0,
             maxCondition = 1.0,
-            animation = 'h2hblock',
-            animationSpeed = 2.4074,
+            animation = 'requiemguardunarmed',
+            animationSpeed = 1.0,
             vfxBone = 'Bip01 L Hand',
-            blendMask = animationMask(true, false),
-            priority = animationPriority(true, false),
+            blendMask = animationMask(false, false),
+            priority = animationPriority(false, false),
             arcDegrees = tonumber(cfg.frontArcDegrees.handtohand) or 120.0,
         }
     end
@@ -383,6 +405,163 @@ local function objectIsValid(object)
     end
     local ok, valid = pcall(object.isValid, object)
     return ok and valid == true
+end
+
+-- These powers belong to the physical Guard owner. The exact private source
+-- and real blocking tool are authenticated; merely carrying a hidden shield
+-- while guarding with a two-handed weapon cannot activate either power.
+local function blockingItemRecordMatches(recordId, profile)
+    if recordId == profile.recordId then return true end
+    for _, alias in ipairs(profile.recordIds or {}) do
+        if recordId == alias then return true end
+    end
+    return false
+end
+
+local function blockingItemSource(key, tool)
+    local itemCfg = balance.blockingItems
+    local profile = itemCfg and itemCfg.profiles and itemCfg.profiles[key]
+    if type(profile) ~= 'table' then return nil end
+    tool = tool or selectGuardTool()
+    if not tool or tool.kind ~= 'shield' or not objectIsValid(tool.item) then return nil end
+    local item = tool.item
+    local ok, matches = pcall(function()
+        if (tonumber(item.count) or 0) < 1
+            or item.parentContainer ~= self.object
+            or not Armor.objectIsInstance(item) then return false end
+        if not blockingItemRecordMatches(item.recordId, profile)
+            and not blockingItemRecordMatches(require('scripts.Requiem.smithing_upgrade_cache').originalRecordId(item), profile)
+        then return false end
+        local record = Armor.record(item)
+        if not record or record.type ~= Armor.TYPE.Shield
+            or record.enchant ~= profile.enchantmentId then return false end
+        local enchantment = core.magic.enchantments.records[record.enchant]
+        return enchantment ~= nil and enchantment.type == core.magic.ENCHANTMENT_TYPE.ConstantEffect
+    end)
+    if not ok or matches ~= true then return nil end
+    return {object=item, profile=profile}
+end
+
+local function blockingItemSameSpace(actor)
+    if not objectIsValid(actor) or actor == self.object then return false end
+    local ok, same = pcall(function()
+        return Actor.objectIsInstance(actor) and self.cell ~= nil and self.cell:isInSameSpace(actor)
+    end)
+    return ok and same == true
+end
+
+local function pruneItemTransfers()
+    if next(pendingItemTransfers) ~= nil then
+        local source = blockingItemSource('bloodFeast')
+        local ok, alive = pcall(function()
+            local health = Actor.stats.dynamic.health(self)
+            return not Actor.isDead(self) and health ~= nil and (tonumber(health.current) or 0) > 0
+        end)
+        if not source or not ok or not alive then
+            pendingItemTransfers, itemTransferOrder = {}, {}
+            return
+        end
+        for id, receipt in pairs(pendingItemTransfers) do
+            if receipt.source ~= source.object or not blockingItemSameSpace(receipt.victim) then
+                pendingItemTransfers[id] = nil
+            end
+        end
+    end
+    while #itemTransferOrder > 0 do
+        local id = itemTransferOrder[1]
+        local receipt = pendingItemTransfers[id]
+        if receipt and receipt.expires >= blockingItemClock then break end
+        pendingItemTransfers[id] = nil
+        table.remove(itemTransferOrder, 1)
+    end
+end
+
+local function applyBlockingItemContact(attack, result, source, paidFatigue)
+    if not source or not result or result.guardBreak or (tonumber(paidFatigue) or 0) <= 0
+        or result.absorption <= 0 or attack.sourceType ~= I.Combat.ATTACK_SOURCE_TYPES.Melee
+        or not blockingItemSameSpace(attack.attacker) then return end
+    local ok, alive = pcall(function() return not Actor.isDead(attack.attacker) end)
+    if not ok or not alive then return end
+    local amount = tonumber(source.profile.lifeSteal)
+    if not amount or amount <= 0 or amount ~= amount or amount == math.huge
+        or type(source.profile.hitSpellId) ~= 'string' then return end
+    blockingItemSequence = blockingItemSequence + 1
+    local hitId = string.format('guard-item:%s:%d', tostring(self.object.id), blockingItemSequence)
+    local itemCfg = balance.blockingItems
+    -- Register before sending: a victim-local result may return immediately in
+    -- model tests, and must never be accepted without its exact contact claim.
+    pendingItemTransfers[hitId] = {victim=attack.attacker, spellId=source.profile.hitSpellId,
+        source=source.object, expires=blockingItemClock + itemCfg.receiptTtl}
+    itemTransferOrder[#itemTransferOrder + 1] = hitId
+    while #itemTransferOrder > itemCfg.recentReceiptLimit do
+        pendingItemTransfers[table.remove(itemTransferOrder, 1)] = nil
+    end
+    attack.attacker:sendEvent('RequiemElementalStreamHit', {
+        attacker=self.object, hitId=hitId, spellId=source.profile.hitSpellId, damage=amount,
+        resourceDamage=0, absorptionMagicka=0, hitPos=attack.attacker.position,
+    })
+end
+
+local function acceptHealthTransfer(data)
+    if type(data) ~= 'table' or type(data.hitId) ~= 'string' or data.reflected then return false end
+    local amount = tonumber(data.amount)
+    if not amount or amount ~= amount or amount <= 0 or amount == math.huge then return false end
+    local receipt = pendingItemTransfers[data.hitId]
+    if not receipt or receipt.victim ~= data.victim or receipt.spellId ~= data.spellId
+        or receipt.expires < blockingItemClock or not blockingItemSameSpace(data.victim) then return false end
+    local ok, alive = pcall(function()
+        local health = Actor.stats.dynamic.health(self)
+        return not Actor.isDead(self) and health ~= nil and (tonumber(health.current) or 0) > 0
+    end)
+    local source = blockingItemSource('bloodFeast')
+    if not ok or not alive or not source or source.object ~= receipt.source then return false end
+    -- A legitimate victim may have died from this contact. The common victim
+    -- resolver reports only committed Health loss, including normal MR/Weakness.
+    pendingItemTransfers[data.hitId] = nil
+    return true
+end
+
+local function restoreBlockingResource(stat, rate, dt)
+    if not stat or not rate or rate <= 0 or rate ~= rate or rate == math.huge then return end
+    local current = tonumber(stat.current) or 0
+    if current <= 0 then return end
+    -- Fixed item restoration, independent of maximum resources and regeneration
+    -- modifiers. Preserve overmaximum and never revive.
+    stat.current = current + math.min(rate * dt, math.max(0, dynamicMaximum(stat) - current))
+end
+
+local function blockingResourceProfile(recordId)
+    local profiles = balance.blockingItems and balance.blockingItems.profiles or {}
+    for key, profile in pairs(profiles) do
+        if blockingItemRecordMatches(recordId, profile) and (profile.healingPerSecond or profile.fatiguePerSecond) then
+            return key
+        end
+    end
+    return nil
+end
+
+local function restoreBlockingItemResources(dt)
+    if dt <= 0 or not isWardReady() then return end
+    local health = Actor.stats.dynamic.health(self)
+    if not health or (tonumber(health.current) or 0) <= 0 then return end
+    if not activeTool or activeTool.kind ~= 'shield' or not objectIsValid(activeTool.item) then return end
+    local recordId = activeTool.item.recordId
+    local key = blockingResourceProfile(recordId)
+    -- Only current generated tempering variants can have a registered origin;
+    -- ordinary shields must not copy the Smithing ledgers on every Guard frame.
+    if not key and type(recordId) == 'string' and string.lower(recordId):sub(1, 10) == 'generated:' then
+        local ok, original = pcall(function()
+            return require('scripts.Requiem.smithing_upgrade_cache').originalRecordId(activeTool.item)
+        end)
+        if not ok then return end
+        key = blockingResourceProfile(original)
+    end
+    local source = key and blockingItemSource(key, activeTool)
+    if not source then return end
+    restoreBlockingResource(health, tonumber(source.profile.healingPerSecond), dt)
+    -- The caller already charged hold cost and retired depleted Guard;
+    -- a shield cannot recover a broken Guard or native knockout here.
+    restoreBlockingResource(getFatigueStat(), tonumber(source.profile.fatiguePerSecond), dt)
 end
 
 local function distanceSquared(a, b)
@@ -431,7 +610,7 @@ local function outgoingAttackProfile()
         end
     end
     -- Bare-hand humanoids are the only attacks eligible for bare-hand Guard.
-    return I.Combat.ATTACK_SOURCE_TYPES.Melee, 1.0, not Creature.objectIsInstance(self)
+    return I.Combat.ATTACK_SOURCE_TYPES.Melee, 1.0, wardActorRules.isEligible(self)
 end
 
 local function addUniqueTarget(list, seen, target)
@@ -570,6 +749,12 @@ local function baseAbsorption(tool, _blockSkill)
 end
 
 local function plannedAbsorption(tool, blockSkill, fatigueRatio)
+    -- Hands can stop only humanoid unarmed melee (checked before either hit
+    -- branch). A payable block stops that hit completely even when tired;
+    -- insufficient contact Fatigue still uses the shared GuardBreak path.
+    if tool.kind == 'handtohand' then
+        return baseAbsorption(tool, blockSkill)
+    end
     local fatigueFactor = (tonumber(cfg.fatigueAbsorptionFloor) or 0.60)
         + (1.0 - (tonumber(cfg.fatigueAbsorptionFloor) or 0.60)) * fatigueRatio
     local entry = cfg.absorption[tool.kind]
@@ -671,23 +856,51 @@ local function refundFatigue(amount)
     if amount <= 0.0 then return 0.0 end
     local fatigue = getFatigueStat()
     if not fatigue then return 0.0 end
+    if nativeKnockout.isActive() then
+        local before = nativeKnockout.virtualCurrent()
+        if before == nil then return 0.0 end
+        local after = math.min(dynamicMaximum(fatigue), before + amount)
+        if not nativeKnockout.setVirtualCurrent(after) then return 0.0 end
+        return math.max(0.0, after - before)
+    end
     local before = tonumber(fatigue.current) or 0.0
     fatigue.current = math.min(dynamicMaximum(fatigue), before + amount)
     return math.max(0.0, (tonumber(fatigue.current) or before) - before)
 end
+local function cancelShieldMotion()
+    local motion = shieldMotion
+    shieldMotion = nil
+    if motion and type(anim.cancel) == 'function' then
+        pcall(anim.cancel, self, motion.group)
+    end
+end
+
 local function lowerGuard(reason, applyRecovery)
     if state == STATE_IDLE then
         return
     end
 
-    if raisedPriority and raisedBlendMask and anim.hasAnimation(self) then
-        pcall(I.AnimationController.playBlendedAnimation, 'idle1', {
-            startKey = 'loop start',
-            stopKey = 'loop stop',
+    local lowerGroup = activeTool and (activeTool.animation .. 'lower')
+    local startPoint = 0
+    if state == STATE_RAISING and activeTool and type(anim.getCompletion) == 'function' then
+        local ok, completion = pcall(anim.getCompletion, self, activeTool.animation)
+        if ok and tonumber(completion) then startPoint = 1 - clamp(completion, 0, 1) end
+    end
+    cancelShieldMotion()
+    if raisedPriority and raisedBlendMask and anim.hasAnimation(self) and lowerGroup
+        and anim.hasGroup(self, lowerGroup)
+    then
+        pcall(I.AnimationController.playBlendedAnimation, lowerGroup, {
+            startKey = 'start',
+            stopKey = 'stop',
+            startPoint = startPoint,
             priority = raisedPriority,
             autoDisable = true,
             blendMask = raisedBlendMask,
         })
+    end
+    if activeTool and type(anim.cancel) == 'function' then
+        pcall(anim.cancel, self, activeTool.animation)
     end
 
     if DEBUG and self.type == Player then
@@ -734,6 +947,121 @@ local function lowerGuard(reason, applyRecovery)
     end
 end
 
+local function restoreHeldGuard()
+    cancelShieldMotion()
+    if state ~= STATE_READY or not activeTool then return false end
+    if not isWardReady or not isWardReady() then
+        lowerGuard('shield motion interrupted', false)
+        return false
+    end
+    if type(anim.getActiveGroup) == 'function' and not canRestoreArmPose() then return false end
+    -- Re-enter the exact terminal pose without raising again or reopening
+    -- Perfect. The bash/recoil ends in this same pose on every shipped rig.
+    local ok = pcall(I.AnimationController.playBlendedAnimation, activeTool.animation, {
+        startKey = 'start', stopKey = 'stop', startPoint = 1, speed = 0,
+        priority = activeTool.priority, blendMask = activeTool.blendMask,
+        autoDisable = false,
+    })
+    if not ok then lowerGuard('could not restore shield pose', false) end
+    return ok
+end
+
+canRestoreArmPose = function()
+    if not activeTool or type(anim.getActiveGroup) ~= 'function' then return false end
+    local lanes = {anim.BONE_GROUP.LeftArm}
+    if activeTool.kind ~= 'shield' then lanes[#lanes+1] = anim.BONE_GROUP.RightArm end
+    for _,lane in ipairs(lanes) do
+        local ok, group = pcall(anim.getActiveGroup, self, lane)
+        if not ok then return false end
+        group = string.lower(tostring(group or ''))
+        -- Rebind after a rebuilt FP/TP skeleton or a native idle/movement.
+        -- Other authored spells/reactions retain their own presentation lease.
+        local heldTorch = lane == anim.BONE_GROUP.LeftArm and group == 'torch' and activeTool.kind ~= 'shield'
+        if not heldTorch and group ~= '' and not group:match('^requiemguard')
+            and not group:match('^idle') and not group:match('^walk')
+            and not group:match('^run') and not group:match('^turn')
+            and not group:match('^sneak') and not group:match('^swim')
+            and not group:match('^jump') and not group:match('^land')
+        then return false end
+    end
+    return true
+end
+
+local function playShieldMotion(kind, group, speed)
+    if state ~= STATE_READY or not activeTool or activeTool.kind ~= 'shield'
+        or (shieldMotion and (kind ~= 'bash' or shieldMotion.kind ~= 'hit'))
+        or not isWardReady or not isWardReady()
+    then return false end
+    group = string.lower(group or (kind == 'hit' and 'requiemguardshieldhit' or 'requiemguardshieldbash'))
+    speed = math.max(0.01, tonumber(speed) or 1)
+    if not anim.hasGroup(self, group) then return false end
+    local ok = pcall(I.AnimationController.playBlendedAnimation, group, {
+        startKey = 'start', stopKey = 'stop', speed = speed, autoDisable = false,
+        priority = activeTool.priority, blendMask = activeTool.blendMask,
+    })
+    if not ok then return false end
+    if type(anim.isPlaying) == 'function' and not anim.isPlaying(self, group) then return false end
+    -- A deliberate bash can take over a short defensive recoil, while another
+    -- bash and incoming recoil cannot restart the existing offensive gesture.
+    cancelShieldMotion()
+    local timing = cfg.animation
+    local duration = kind == 'bash' and timing.shieldBashSeconds or timing.shieldHitSeconds
+    local startTime, stopTime
+    if type(anim.getTextKeyTime) == 'function' then
+        startTime = anim.getTextKeyTime(self, group .. ': start')
+        stopTime = anim.getTextKeyTime(self, group .. ': stop')
+    end
+    shieldMotion = {kind=kind, group=group, speed=speed, progress=0,
+        startTime=startTime, stopTime=stopTime,
+        remaining=duration/speed + timing.motionGraceSeconds}
+    -- Presentation only. No Hit, damage, payment, XP or Impact is emitted.
+    return true
+end
+
+local function updateShieldMotion(dt)
+    if not shieldMotion or core.isWorldPaused() then return end
+    local motion = shieldMotion
+    motion.remaining = motion.remaining - dt
+    if motion.remaining <= 0 then restoreHeldGuard(); return end
+    if type(anim.isPlaying) ~= 'function' then return end
+    if motion.startTime and motion.stopTime and motion.stopTime > motion.startTime
+        and type(anim.getCurrentTime) == 'function'
+    then
+        local time = anim.getCurrentTime(self, motion.group)
+        if time and time >= motion.startTime then
+            motion.progress = clamp((time-motion.startTime)/(motion.stopTime-motion.startTime),0,1)
+        end
+    end
+    if motion.progress >= 1 then restoreHeldGuard(); return end
+    if not anim.isPlaying(self, motion.group) and canRestoreArmPose() then
+        -- Changing viewpoint rebuilds the animation object. Continue the
+        -- existing movement, keeping its progress and original safety deadline.
+        local ok = pcall(I.AnimationController.playBlendedAnimation, motion.group, {
+            startKey='start', stopKey='stop', startPoint=motion.progress,
+            speed=motion.speed, autoDisable=false,
+            priority=activeTool.priority, blendMask=activeTool.blendMask,
+        })
+        if not ok then restoreHeldGuard() end
+    end
+end
+
+local function updateHeldPose()
+    if state ~= STATE_READY or not activeTool or shieldMotion or core.isWorldPaused()
+        or not canRestoreArmPose() then return end
+    -- A finished non-auto-disabling clip still owns its frozen arm pose.
+    -- Check the actual lanes instead of replaying that terminal clip every tick.
+    local lanes = {anim.BONE_GROUP.LeftArm}
+    if activeTool.kind ~= 'shield' then lanes[#lanes+1] = anim.BONE_GROUP.RightArm end
+    for _,lane in ipairs(lanes) do
+        local owner = string.lower(tostring(anim.getActiveGroup(self,lane) or ''))
+        local heldTorch = lane == anim.BONE_GROUP.LeftArm and owner == 'torch' and activeTool.kind ~= 'shield'
+        if not heldTorch and owner ~= activeTool.animation then
+            restoreHeldGuard()
+            return
+        end
+    end
+end
+
 local function guardRaiseAnimationSpeed(tool)
     local speed = tonumber(tool and tool.animationSpeed) or 1.0
     if self.type ~= NPC then
@@ -746,10 +1074,22 @@ local function guardRaiseAnimationSpeed(tool)
     return speed * math.max(0.01, multiplier)
 end
 
+-- Humanoid creatures can use the existing public Guard mechanics without
+-- enrolling them in the NPC threat/reaction AI. Their caller owns the decision
+-- to raise/lower; physical incapacitation still invalidates the stance.
+local function creatureGuardAvailable()
+    if core.isWorldPaused() or Actor.isDead(self) or not Actor.canMove(self)
+        or Actor.getStance(self) ~= Actor.STANCE.Weapon or nativeKnockout.isActive()
+    then return false end
+    local fatigue = getFatigueStat()
+    return fatigue ~= nil and (tonumber(fatigue.current) or 0) > 0
+end
+
 local function raiseGuard()
     if state ~= STATE_IDLE or recoveryRemaining > 0.0 then
         return false
     end
+    if wardActorRules.isHumanoidCreature(self) and not creatureGuardAvailable() then return false end
 
     local tool = selectGuardTool()
     if not tool then
@@ -761,7 +1101,7 @@ local function raiseGuard()
         if DEBUG and not missingAnimationLogged[group] then
             missingAnimationLogged[group] = true
             if requiemDebugEnabled() then print(string.format(
-                '[Requiem:Guard] Missing animation group "%s". Install N\'Garde animation assets and enable Use Additional Animation Sources.',
+                '[Requiem:Guard] Missing own animation group "%s". Install Requiem animations and enable Use Additional Animation Sources.',
                 tool.animation
             )) end
         end
@@ -783,6 +1123,7 @@ local function raiseGuard()
         end
         return false
     end
+    if type(anim.isPlaying) == 'function' and not anim.isPlaying(self, group) then return false end
 
     state = STATE_RAISING
     activeTool = tool
@@ -815,6 +1156,7 @@ end
 local guardInputWasPressed = false
 
 local function rawGuardActionPressed()
+    if gameplayInput and not gameplayInput.allowed() then return false, 'UI_BLOCKED' end
     -- v0.90a: Boolean Actions are refreshed immediately before PLAYER onFrame.
     -- Prefer the player input bridge (same proven path as Sprint/Dodge) so this
     -- actor-local onUpdate never depends on action-refresh ordering.
@@ -825,8 +1167,8 @@ local function rawGuardActionPressed()
     end
 
     -- Compatibility fallback for unusual script orders / older bridge builds.
-    if input then
-        local ok, value = pcall(input.getBooleanActionValue, common.guardActionKey)
+    if gameplayInput then
+        local ok, value = pcall(gameplayInput.booleanAction, common.guardActionKey)
         if ok then return value == true, 'DIRECT_FALLBACK' end
     end
     return false, 'NONE'
@@ -857,7 +1199,7 @@ local function guardActionRequested()
     end
 
     if not pressed then return false end
-    if not Player.isCharGenFinished(self) or core.isWorldPaused() then
+    if not chargenProgress.isGameplayReady() or core.isWorldPaused() then
         return false
     end
     if not Actor.canMove(self) then
@@ -1178,7 +1520,7 @@ local function isHumanoidH2HAttack(attack)
     then
         return false
     end
-    return not Creature.objectIsInstance(attack.attacker)
+    return wardActorRules.isEligible(attack.attacker)
 end
 
 local function damageComponents(attack)
@@ -1195,9 +1537,15 @@ local function spendFatigue(amount)
     if not fatigue then
         return 0.0, 0.0
     end
+    if nativeKnockout.isActive() and (tonumber(fatigue.current) or 0.0) < 0.0 then
+        return 0.0, 0.0
+    end
     local before = math.max(0.0, tonumber(fatigue.current) or 0.0)
     local paid = math.min(before, amount)
-    fatigue.current = before - paid
+    if nativeKnockout.isActive() then
+        local current = nativeKnockout.virtualCurrent()
+        if current == nil or not nativeKnockout.setVirtualCurrent(current - paid) then return 0.0, before end
+    else fatigue.current = before - paid end
     return paid, before
 end
 
@@ -1271,61 +1619,29 @@ local function feedbackOutcomeKey(outcome)
     return 'block'
 end
 
-local function playGuardVisualFeedback(tool, outcome)
+local function playGuardVisualFeedback(tool, outcome, contact)
     local visual = cfg.visualFeedback or {}
-    if visual.enabled == false or not tool then
+    if visual.enabled == false or not tool or contact == false then
         return false, false
     end
 
     local outcomeKey = feedbackOutcomeKey(outcome)
-    local sparkPlayed = false
-    local sparkModel = visual.sparkModel or 'meshes/e/spark.nif'
-    local preferredBone = tool.vfxBone
-    local fallbackBone = tool.kind == 'shield' and 'Shield Bone'
-        or (tool.kind == 'handtohand' and 'Bip01 L Hand' or 'Weapon Bone')
-    local boneName = preferredBone
-    if boneName and not anim.hasBone(self, boneName) then
-        boneName = fallbackBone
-    end
-
-    if boneName and anim.hasBone(self, boneName) then
-        local ok = pcall(anim.addVfx, self, sparkModel, {
-            boneName = boneName,
-            loop = false,
-        })
-        sparkPlayed = ok == true
-    end
-
     local shieldReactionPlayed = false
-    if tool.kind == 'shield' and anim.hasGroup(self, visual.shieldHitAnimation or 'shield') then
+    if tool.kind == 'shield' then
         local speeds = visual.shieldHitAnimationSpeed
         local speed = type(speeds) == 'table' and tonumber(speeds[outcomeKey]) or tonumber(speeds)
-        speed = speed or 2.0
-        local ok = pcall(I.AnimationController.playBlendedAnimation, visual.shieldHitAnimation or 'shield', {
-            startKey = 'block start',
-            stopKey = 'block stop',
-            priority = {
-                [anim.BONE_GROUP.LeftArm] = anim.PRIORITY.Block,
-                [anim.BONE_GROUP.Torso] = anim.PRIORITY.Block,
-            },
-            autoDisable = true,
-            blendMask = anim.BLEND_MASK.LeftArm + anim.BLEND_MASK.Torso,
-            speed = speed,
-        })
-        shieldReactionPlayed = ok == true
+        shieldReactionPlayed = playShieldMotion('hit', visual.shieldHitAnimation, speed)
     end
 
     if DEBUG and self.type == Player then
         if requiemDebugEnabled() then print(string.format(
-            '[Requiem:GuardVFX] %s | Tool %s | Spark %s%s | ShieldReaction %s',
+            '[Requiem:GuardVFX] %s | Tool %s | ShieldReaction %s',
             string.upper(tostring(outcome or 'BLOCK')),
             tool.kind,
-            sparkPlayed and 'YES' or 'NO',
-            boneName and (' @ ' .. boneName) or '',
             shieldReactionPlayed and 'YES' or 'NO'
         )) end
     end
-    return sparkPlayed, shieldReactionPlayed
+    return false, shieldReactionPlayed
 end
 
 local function playGuardSoundFeedback(tool, outcome)
@@ -1378,8 +1694,8 @@ local function playGuardSoundFeedback(tool, outcome)
     return ok == true
 end
 
-local function playGuardFeedback(tool, outcome)
-    playGuardVisualFeedback(tool, outcome)
+local function playGuardFeedback(tool, outcome, contact)
+    playGuardVisualFeedback(tool, outcome, contact)
     playGuardSoundFeedback(tool, outcome)
 end
 
@@ -1458,6 +1774,7 @@ local function applyToAttack(attack)
     if incomingLoad <= 0.0 then
         return nil
     end
+    local blockingItem = isWardReady() and blockingItemSource('bloodFeast', activeTool) or nil
 
     local humanoidH2H = isHumanoidH2HAttack(attack)
     if activeTool.kind == 'handtohand' and not humanoidH2H then
@@ -1487,6 +1804,10 @@ local function applyToAttack(attack)
     -- through into an ordinary Guard calculation.
     if perfectCandidate then
         local perfectAbsorption = clamp(perkValue('guardPerfectAbsorption', tonumber(cfg.perfectBaseAbsorption) or 0.75), 0.0, 1.0)
+        if activeTool.kind == 'handtohand' then
+            -- Successful timing must not weaken a full ordinary fist block.
+            perfectAbsorption = math.max(perfectAbsorption, plannedAbsorption(activeTool, blockSkill, fatigueRatio))
+        end
         local absorbedLoad = incomingLoad * perfectAbsorption
         local fullCost = contactFatigueCost(activeTool, absorbedLoad, blockSkill)
             * math.max(0.0, perkValue('guardPerfectFatigueCostMultiplier', tonumber(cfg.perfectBaseFatigueCostMultiplier) or 0.75))
@@ -1527,6 +1848,7 @@ local function applyToAttack(attack)
                 guardBreak = false,
             }
             attack.requiemGuardResult = result
+            applyBlockingItemContact(attack, result, blockingItem, paid)
             playGuardFeedback(activeTool, 'PERFECT')
             logGuardResult('PERFECT', attack, activeTool, result)
             if attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged then
@@ -1621,6 +1943,7 @@ local function applyToAttack(attack)
         guardBreak = guardBreak,
     }
     attack.requiemGuardResult = result
+    applyBlockingItemContact(attack, result, blockingItem, paid)
     playGuardFeedback(activeTool, guardBreak and 'GUARD_BREAK' or 'BLOCK')
     logGuardResult('BLOCK', attack, activeTool, result)
     if attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged then
@@ -1647,6 +1970,12 @@ local function applyToAttack(attack)
 end
 
 local function onTextKey(groupName, key)
+    if shieldMotion and string.lower(tostring(groupName or '')) == shieldMotion.group
+        and string.lower(tostring(key or '')) == 'stop'
+    then
+        restoreHeldGuard()
+        return
+    end
     if state ~= STATE_RAISING or not activeTool then
         return
     end
@@ -1712,12 +2041,18 @@ local function onAttackerFatigue(data)
 
     local fatigue = getFatigueStat()
     if fatigue then
-        fatigue.current = (tonumber(fatigue.current) or 0.0) - amount
+        if nativeKnockout.isActive() then
+            local current = nativeKnockout.virtualCurrent()
+            if current ~= nil then nativeKnockout.setVirtualCurrent(current - amount) end
+        else fatigue.current = (tonumber(fatigue.current) or 0.0) - amount end
     end
 end
 
 local function onUpdate(dt)
     dt = math.max(0.0, tonumber(dt) or 0.0)
+    if not core.isWorldPaused() then blockingItemClock = blockingItemClock + dt end
+    pruneItemTransfers()
+    updateShieldMotion(dt)
 
     if recoveryRemaining > 0.0 then
         recoveryRemaining = math.max(0.0, recoveryRemaining - dt)
@@ -1728,7 +2063,7 @@ local function onUpdate(dt)
 
     if self.type == Player and I.NGardePlayer and not ngardeConflictLogged then
         ngardeConflictLogged = true
-        if requiemDebugEnabled() then print('[Requiem:Guard] WARNING: N\'Garde gameplay scripts are active. Disable ngarde.omwscripts; Requiem uses only N\'Garde animation assets.') end
+        if requiemDebugEnabled() then print('[Requiem:Guard] WARNING: N\'Garde gameplay scripts are active. Disable ngarde.omwscripts and its data directory; Requiem owns Guard animations.') end
     end
 
     if state ~= STATE_IDLE then
@@ -1739,6 +2074,9 @@ local function onUpdate(dt)
             activeTool = freshTool
         end
     end
+    if state ~= STATE_IDLE and wardActorRules.isHumanoidCreature(self)
+        and not creatureGuardAvailable()
+    then lowerGuard('creature can no longer guard', false) end
 
     -- Player input remains the only direct manual Guard request.
     if self.type == Player then
@@ -1773,7 +2111,7 @@ local function onUpdate(dt)
     -- overlapping attack. We stop overriding as soon as Guard lowers; vanilla
     -- AI then resumes control on the next update.
     if state ~= STATE_IDLE and self.controls
-        and (self.type == Player or self.type == NPC)
+        and wardActorRules.isEligible(self)
     then
         self.controls.use = self.ATTACK_TYPE.NoAttack
         local perks = I.RequiemPerks
@@ -1796,7 +2134,10 @@ local function onUpdate(dt)
             local holdRate = holdFatiguePerSecond(activeTool, getBlockSkill())
             local regenCompensationRate = naturalFatigueRegenRate(fatigue)
             local totalDrain = (holdRate + regenCompensationRate) * dt
-            fatigue.current = math.max(0.0, current - totalDrain)
+            if nativeKnockout.isActive() then
+                local virtual = nativeKnockout.virtualCurrent()
+                if virtual ~= nil then nativeKnockout.setVirtualCurrent(math.max(0.0, virtual - totalDrain)) end
+            else fatigue.current = math.max(0.0, current - totalDrain) end
 
             if DEBUG and self.type == Player then
                 holdDebugRemaining = holdDebugRemaining - dt
@@ -1816,7 +2157,7 @@ local function onUpdate(dt)
             end
 
             if fatigue.current <= 0.0 then
-                playGuardFeedback(activeTool, 'GUARD_BREAK')
+                playGuardFeedback(activeTool, 'GUARD_BREAK', false)
                 if DEBUG then
                     if requiemDebugEnabled() then print(string.format(
                         '[Requiem:GuardBreak] Defender %s | Tool %s | HOLD depletion | Recovery %.2fs',
@@ -1829,10 +2170,66 @@ local function onUpdate(dt)
             end
         end
     end
+    restoreBlockingItemResources(dt)
+    updateHeldPose()
+end
+
+local function onFrame()
+    if self.type ~= Player then return end
+    local pressed = gameplayInput.booleanAction('Use')
+    local rising = pressed and not attackWasPressed
+    attackWasPressed = pressed
+    if not pressed then consumedAttack = false end
+    if pressed and state ~= STATE_IDLE then consumedAttack = true end
+    if rising and state == STATE_READY and activeTool and activeTool.kind == 'shield' then
+        playShieldMotion('bash')
+    end
+    -- Consume this physical press through release, including an early release
+    -- of Guard. It must not turn into a queued sword attack after lowering.
+    if self.controls and (state ~= STATE_IDLE or consumedAttack) then
+        self.controls.use = self.ATTACK_TYPE.NoAttack
+    end
 end
 
 if I.AnimationController and I.AnimationController.addTextKeyHandler then
     I.AnimationController.addTextKeyHandler('', onTextKey)
+end
+
+-- Item-powered Wards observe the existing Guard without owning its input,
+-- animation, Fatigue or physical protection. Read the live qualifications here:
+-- READY alone can be stale until the next Guard update after an equipment,
+-- stance or input change.
+isWardReady = function(source)
+    if state ~= STATE_READY or not activeTool or core.isWorldPaused() then return false end
+    local okDead, dead = pcall(Actor.isDead, self)
+    if not okDead or dead or not Actor.canMove(self)
+        or Actor.getStance(self) ~= Actor.STANCE.Weapon or nativeKnockout.isActive()
+    then return false end
+    local fatigue = getFatigueStat()
+    if not fatigue or (tonumber(fatigue.current) or 0) <= 0 then return false end
+    local freshTool = selectGuardTool()
+    if not freshTool or toolSignature(freshTool) ~= lastToolSignature then return false end
+    if source ~= nil then
+        if type(source) ~= 'table' then return false end
+        local profile = require('scripts.Requiem.blocking_ward_sources').profile(source.provider)
+        if not profile then return false end
+        -- A carried shield may be hidden while a two-handed weapon supplies
+        -- the real Guard. Its enchantment requires that exact shield's block;
+        -- ring sources remain usable with any supported Guard tool.
+        if profile.sourceType == 'shield'
+            and (freshTool.kind ~= 'shield' or freshTool.item ~= source.object)
+        then return false end
+    end
+    if self.type == Player then
+        if not chargenProgress.isGameplayReady() or not rawGuardActionPressed() then return false end
+        if I.UI and type(I.UI.getMode) == 'function' then
+            local ok, mode = pcall(I.UI.getMode)
+            if not ok or mode ~= nil then return false end
+        end
+        return true
+    end
+    if self.type == NPC then return npcHardCanGuard() end
+    return wardActorRules.isHumanoidCreature(self)
 end
 
 return {
@@ -1843,12 +2240,16 @@ return {
         lowerGuard = function(reason)
             lowerGuard(reason or 'external', false)
         end,
+        playShieldBash = function() return playShieldMotion('bash') end,
+        getShieldMotion = function() return shieldMotion and shieldMotion.kind or nil end,
         getState = function()
             return state
         end,
         isReady = function()
             return state == STATE_READY
         end,
+        isWardReady = isWardReady,
+        acceptHealthTransfer = acceptHealthTransfer,
         getPerfectWindowRemaining = function()
             return perfectWindowRemaining
         end,
@@ -1888,7 +2289,22 @@ return {
     },
     engineHandlers = {
         onUpdate = onUpdate,
-        onLoad = function()
+        onFrame = self.type == Player and onFrame or nil,
+        onSave = function()
+            -- Victim-owned hit dedup survives current-save reloads. Keep the
+            -- source sequence monotonic too, while never restoring an in-flight
+            -- credit or a stale Guard pose.
+            return {blockingItemSequence=blockingItemSequence}
+        end,
+        onLoad = function(saved)
+            cancelShieldMotion()
+            attackWasPressed, consumedAttack = true, true
+            local sequence = type(saved) == 'table' and tonumber(saved.blockingItemSequence) or nil
+            if sequence and sequence == sequence and sequence >= 0
+                and sequence < math.huge and sequence == math.floor(sequence) then
+                blockingItemSequence = math.max(blockingItemSequence, sequence)
+            end
+            pendingItemTransfers, itemTransferOrder = {}, {}
             state = STATE_IDLE
             activeTool = nil
             perfectWindowRemaining = 0.0
@@ -1907,6 +2323,9 @@ return {
             guardInputWasPressed = false
         end,
         onInactive = function()
+            cancelShieldMotion()
+            attackWasPressed, consumedAttack = true, true
+            pendingItemTransfers, itemTransferOrder = {}, {}
             -- An inactive actor receives no updates; never resume later in a
             -- stale READY/RAISING state from an old combat cell.
             state = STATE_IDLE

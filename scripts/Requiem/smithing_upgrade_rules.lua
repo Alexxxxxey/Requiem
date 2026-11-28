@@ -62,12 +62,6 @@ local function getOriginalRecord(item, originalRecordId)
     return nil
 end
 
-local function isAmmo(record)
-    if not record or not record.type then return false end
-    local W = types.Weapon
-    return record.type == W.TYPE.Arrow or record.type == W.TYPE.Bolt
-end
-
 -- v0.96z81db: tempering policy is static-only; classification audit state is explicit.
 -- Exact-model matching is performed by the development export/classification pass,
 -- then written into equipment_static_classification.lua. Gameplay never inspects
@@ -77,10 +71,27 @@ function M.detectMaterial(item)
     return equipmentStats.materialKey(item)
 end
 
+-- Quality/eligibility remain unchanged. The worn bonus amplifies only the
+-- improvement made by personal work and is persisted in the normal ledger.
+function M.improvementMultiplier(actor, rule, tier, serviceMode)
+    local fixed = tonumber(rule and rule.fixedMultiplier)
+    if fixed then return fixed end
+    local ordinary = math.max(1.0, tonumber(tier and tier.multiplier) or 1.0)
+    if serviceMode then return ordinary end
+    local bonus = require('scripts.Requiem.pure_bonuses').effectMagnitude(actor, 'smithingImprovement')
+    return 1.0 + (ordinary - 1.0) * (1.0 + math.max(0.0, tonumber(bonus) or 0.0) / 100.0)
+end
+
+function M.canImprove(entry, target, multiplier)
+    entry = entry or {}
+    return target >= (tonumber(entry.tier) or 0)
+        and multiplier > math.max(1.0, tonumber(entry.multiplier) or 1.0) + 0.000000001
+end
+
 function M.resolve(item)
     local runtimeRec = getRecord(item)
     if not runtimeRec then return { upgradeable = false, reason = 'not_equipment' } end
-    if types.Weapon.objectIsInstance(item) and isAmmo(runtimeRec) then
+    if types.Weapon.objectIsInstance(item) and equipmentStats.isTemperingExcludedWeapon(item) then
         return { upgradeable = false, reason = 'ammo' }
     end
 

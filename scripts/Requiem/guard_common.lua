@@ -12,6 +12,8 @@ return {
     uiStyleReimaginedValue = 'SettingsUiStyleReimagined',
     perkMenuActionKey = 'MorrowindRequiem_PerkMenuAction',
     perkMenuBindingSettingKey = 'MorrowindRequiem_PerkMenuBinding',
+    markFavoriteActionKey = 'MorrowindRequiem_MarkFavoriteAction',
+    markFavoriteBindingSettingKey = 'MorrowindRequiem_MarkFavoriteBinding',
     guardActionKey = 'MorrowindRequiem_GuardAction',
     guardBindingSettingKey = 'MorrowindRequiem_GuardBinding',
 
@@ -28,6 +30,10 @@ return {
     abilityBindingSettingKey = 'MorrowindRequiem_AbilityBinding',
 
     castingSettingsGroupKey = 'Settings_MorrowindRequiem_Casting',
+    staffCastActionKey = 'MorrowindRequiem_StaffCastAction',
+    staffCastBindingSettingKey = 'MorrowindRequiem_StaffCastBinding',
+    offhandThrowActionKey = 'MorrowindRequiem_OffhandThrowTestAction',
+    offhandThrowBindingSettingKey = 'MorrowindRequiem_OffhandThrowTestBinding',
     quickCastActionKey = 'MorrowindRequiem_QuickCastAction',
     quickCastBindingSettingKey = 'MorrowindRequiem_QuickCastBinding',
 
@@ -47,6 +53,8 @@ return {
     debugSettingsGroupKey = 'Settings_MorrowindRequiem_Debug',
     debugLoggingSettingKey = 'MorrowindRequiem_DebugLogging',
     debugLoggingEvent = 'Requiem_DebugLoggingChanged',
+    meleeContactMarkActionKey = 'MorrowindRequiem_MeleeContactMarkAction',
+    meleeContactMarkBindingSettingKey = 'MorrowindRequiem_MeleeContactMarkBinding',
     lockpickAutoModeSettingKey = 'MorrowindRequiem_LockpickAutoMode',
     trapContextActionSettingKey = 'MorrowindRequiem_TrapContextActionEnabled',
     trapDisarmContextActionSettingKey = 'MorrowindRequiem_TrapDisarmContextActionEnabled',

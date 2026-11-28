@@ -1,0 +1,256 @@
+{
+  "date": "2026-11-17",
+  "status": "IMPLEMENTED; scoped model/native timing TESTED; visual acceptance and native mid-swing save/load UNTESTED",
+  "goal": "Finish deferred Kwama shorter intervals and independent windup/strike/recovery",
+  "config": {
+    "worker": {
+      "intervalSeconds": 1.6,
+      "windupSeconds": 0.3,
+      "strikeSeconds": 0.15,
+      "recoverySeconds": 0.35,
+      "strikeStartFraction": 0.6,
+      "startGap": 32,
+      "hitGap": 40
+    },
+    "warrior": {
+      "intervalSeconds": 2,
+      "windupSeconds": 0.42,
+      "strikeSeconds": 0.18,
+      "recoverySeconds": 0.5,
+      "strikeStartFraction": 0.6,
+      "startGap": 48,
+      "hitGap": 64
+    }
+  },
+  "unchanged": [
+    "healthy/infected worker behavior and quest cure",
+    "persistent warriors",
+    "stationary nonattacking queens",
+    "stats, movement and independent venom doses",
+    "Shalk cadence and Alit/Kagouti natural power",
+    "native actual Hit contact geometry"
+  ],
+  "model": {
+    "suitesPassed": 11,
+    "luaSyntaxFilesPassed": 5,
+    "coverage": [
+      "7 fighter identities, all three land/swim groups",
+      "before/after-hook 0.5/1/1.6 speed multipliers once",
+      "actual cursor boundary, duplicate Hit, frame crossing windup and strike",
+      "current-save windup/strike/recovery, interrupted phase cleanup, remaining cooldown",
+      "missing phase/Hit keys",
+      "shared contact, poison, behavior, Shalk and natural-power consumers"
+    ],
+    "fixtureMaintenance": "Update two existing accuracy stubs for the NPC contact API/type introduced by the previous task; no gameplay accuracy edits"
+  },
+  "native": {
+    "application": "/Applications/OpenMW.app/Contents/MacOS/openmw",
+    "profile": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-phases-otqht9f0",
+    "logs": [
+      "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-phases-otqht9f0/run.log",
+      "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-phases-otqht9f0/worker-fixed.log"
+    ],
+    "ownedContactCount": 44,
+    "actors": {
+      "kwama worker": {
+        "starts": 7,
+        "hits": 7,
+        "stops": 7,
+        "strikeSpeedSamples": 7,
+        "ownedContacts": 7,
+        "groups": [
+          "attack1",
+          "attack2",
+          "attack3"
+        ],
+        "preContactSeconds": {
+          "min": 0.407,
+          "max": 0.4491
+        },
+        "recoverySeconds": {
+          "min": 0.3486,
+          "max": 0.4373
+        },
+        "startIntervalSeconds": {
+          "min": 1.774,
+          "max": 2.1079
+        }
+      },
+      "kwama worker entrance": {
+        "starts": 7,
+        "hits": 7,
+        "stops": 7,
+        "strikeSpeedSamples": 7,
+        "ownedContacts": 7,
+        "groups": [
+          "attack1",
+          "attack2",
+          "attack3"
+        ],
+        "preContactSeconds": {
+          "min": 0.4344,
+          "max": 0.45
+        },
+        "recoverySeconds": {
+          "min": 0.35,
+          "max": 0.3552
+        },
+        "startIntervalSeconds": {
+          "min": 1.657,
+          "max": 2.1446
+        }
+      },
+      "kwama worker diseased": {
+        "starts": 7,
+        "hits": 6,
+        "stops": 6,
+        "strikeSpeedSamples": 7,
+        "ownedContacts": 6,
+        "groups": [
+          "attack1",
+          "attack2",
+          "attack3"
+        ],
+        "preContactSeconds": {
+          "min": 0.3417,
+          "max": 0.4475
+        },
+        "recoverySeconds": {
+          "min": 0.3415,
+          "max": 0.489
+        },
+        "startIntervalSeconds": {
+          "min": 1.7076,
+          "max": 2.4931
+        }
+      },
+      "kwama worker blighted": {
+        "starts": 7,
+        "hits": 7,
+        "stops": 7,
+        "strikeSpeedSamples": 7,
+        "ownedContacts": 7,
+        "groups": [
+          "attack1",
+          "attack2",
+          "attack3"
+        ],
+        "preContactSeconds": {
+          "min": 0.4075,
+          "max": 0.4501
+        },
+        "recoverySeconds": {
+          "min": 0.3442,
+          "max": 0.3944
+        },
+        "startIntervalSeconds": {
+          "min": 1.6437,
+          "max": 2.0666
+        }
+      },
+      "kwama warrior": {
+        "starts": 6,
+        "hits": 5,
+        "stops": 5,
+        "strikeSpeedSamples": 5,
+        "ownedContacts": 5,
+        "groups": [
+          "attack1",
+          "attack3"
+        ],
+        "preContactSeconds": {
+          "min": 0.5854,
+          "max": 0.6034
+        },
+        "recoverySeconds": {
+          "min": 0.4745,
+          "max": 0.5138
+        },
+        "startIntervalSeconds": {
+          "min": 2.0578,
+          "max": 2.6294
+        }
+      },
+      "kwama warrior blighted": {
+        "starts": 6,
+        "hits": 6,
+        "stops": 6,
+        "strikeSpeedSamples": 6,
+        "ownedContacts": 6,
+        "groups": [
+          "attack1",
+          "attack2",
+          "attack3"
+        ],
+        "preContactSeconds": {
+          "min": 0.5912,
+          "max": 0.605
+        },
+        "recoverySeconds": {
+          "min": 0.4813,
+          "max": 0.5033
+        },
+        "startIntervalSeconds": {
+          "min": 2.0405,
+          "max": 2.3045
+        }
+      },
+      "kwama warrior shurdan": {
+        "starts": 6,
+        "hits": 6,
+        "stops": 5,
+        "strikeSpeedSamples": 6,
+        "ownedContacts": 6,
+        "groups": [
+          "attack1",
+          "attack2",
+          "attack3"
+        ],
+        "preContactSeconds": {
+          "min": 0.5895,
+          "max": 0.601
+        },
+        "recoverySeconds": {
+          "min": 0.487,
+          "max": 0.5089
+        },
+        "startIntervalSeconds": {
+          "min": 2.104,
+          "max": 2.3443
+        }
+      }
+    },
+    "assertions": [
+      "START speed = actual pre-contact clip span * 0.6 / windup seconds",
+      "STRIKE speed = actual pre-contact clip span * 0.4 / strike seconds",
+      "Hit and STOP speed = actual recovery clip span / recovery seconds",
+      "all observed inter-START gaps exceed the configured minimum",
+      "only playing-group keys and owned=true contacts counted"
+    ],
+    "limits": [
+      "Scripted provocation/placement and passive logging, not manual/visual acceptance",
+      "Native readiness adds time after the configured minimum",
+      "Frame stalls and delayed callbacks make wall-time observations differ from nominal phase durations",
+      "Ordinary warrior attack2 not selected in this random run; same native warrior clip exercised by both blighted variants",
+      "Current-save animation continuation/cancellation modeled, not loaded natively",
+      "Initial ordinary-worker sample excluded: actor placed in the old cell before queued player teleport completed; corrected fixture uses explicit exterior cell",
+      "Warmup-only attempt paused during chargen and was terminated; no gameplay result attributed to it"
+    ],
+    "preexistingEnvironmentErrors": [
+      "content LOAD mesh-path error",
+      "LuaPhysics onInit error",
+      "missing new_game.webm"
+    ]
+  },
+  "sourceHashes": {
+    "scripts/Requiem/animal_combat.lua": "94b2a3c34a47589720e3a0a5edf12a022bba4dce7317ddf1e4f618d6802ee9a6",
+    "scripts/Requiem/balance_config.lua": "2a19ed94381a93735d01761d15248839214def1279a65195b181694e095dced3"
+  },
+  "saves": "Current phase/cooldown serialized; interrupted/absent clip phase discarded without replay. No legacy migration.",
+  "notPerformed": [
+    "addon rebuild (no record changes)",
+    "commit",
+    "ZIP",
+    "external dependency edits"
+  ]
+}

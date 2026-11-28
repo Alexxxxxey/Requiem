@@ -1,0 +1,215 @@
+{
+  "status": "OFFLINE SIDE V2 / NOT INSTALLED",
+  "kind": "side",
+  "seatHeight": 35,
+  "frames": 72,
+  "prompt": "A person steps decisively sideways into a chair and sits down in one fluid confident movement.",
+  "keys": [
+    {
+      "frame": 0,
+      "pose": "stand"
+    },
+    {
+      "frame": 10,
+      "pose": "stepLead"
+    },
+    {
+      "frame": 18,
+      "pose": "plantLead"
+    },
+    {
+      "frame": 28,
+      "pose": "gather"
+    },
+    {
+      "frame": 36,
+      "pose": "lower"
+    },
+    {
+      "frame": 43,
+      "pose": "sit"
+    },
+    {
+      "frame": 52,
+      "pose": "rest"
+    },
+    {
+      "frame": 71,
+      "pose": "rest"
+    }
+  ],
+  "intent": "Stay tall while stepping across; one supported weight transfer, prompt lowering, hands settle after seat contact; avoid searching, tiny shuffles and a long squat.",
+  "poses": {
+    "stepLead": [
+      [
+        39,
+        -3,
+        37
+      ],
+      10,
+      -1,
+      [
+        [
+          12,
+          12,
+          -14
+        ],
+        [
+          62.78,
+          -16.91,
+          -28.38
+        ]
+      ],
+      null,
+      0.1
+    ],
+    "plantLead": [
+      [
+        24,
+        5,
+        35
+      ],
+      12,
+      -3,
+      [
+        [
+          -8,
+          16,
+          -28
+        ],
+        [
+          62.78,
+          -16.91,
+          -28.38
+        ]
+      ],
+      null,
+      0.15
+    ],
+    "gather": [
+      [
+        5,
+        5,
+        31
+      ],
+      8,
+      -9,
+      [
+        [
+          -8,
+          16,
+          -28
+        ],
+        [
+          17,
+          20,
+          -18
+        ]
+      ],
+      null,
+      0.4
+    ],
+    "lower": [
+      [
+        0,
+        -2,
+        15
+      ],
+      3,
+      -16,
+      [
+        [
+          -8,
+          16,
+          -28
+        ],
+        [
+          10,
+          22,
+          -28
+        ]
+      ],
+      [
+        [
+          -11,
+          8,
+          18
+        ],
+        [
+          11,
+          10,
+          18
+        ]
+      ],
+      0.7
+    ],
+    "sit": [
+      [
+        0,
+        -14,
+        10
+      ],
+      0,
+      -3,
+      [
+        [
+          -8,
+          16,
+          -28
+        ],
+        [
+          10,
+          22,
+          -28
+        ]
+      ],
+      [
+        [
+          -10,
+          3,
+          18
+        ],
+        [
+          11,
+          5,
+          18
+        ]
+      ],
+      1
+    ],
+    "rest": [
+      [
+        0,
+        -14,
+        10
+      ],
+      0,
+      2,
+      [
+        [
+          -8,
+          16,
+          -28
+        ],
+        [
+          10,
+          22,
+          -28
+        ]
+      ],
+      [
+        [
+          -10,
+          3,
+          18
+        ],
+        [
+          11,
+          5,
+          18
+        ]
+      ],
+      1
+    ]
+  }
+}

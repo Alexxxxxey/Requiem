@@ -1,0 +1,13 @@
+{
+  "id": "breton_shoulders_waist_v1",
+  "selectedBuild": "Breton V4 trial with slightly broader shoulders and waist",
+  "sourceSha256": "6531c027838a607e2d2555b5b8c87bd53ed01702ab84e8a9dc6c5344a9fcce7f",
+  "frameOnly": true,
+  "frame": {
+    "shoulders": {"spreadPerSide": 2.0, "verticalFade": [99, 106, 116, 122], "medialFade": [6, 12], "armEndFade": [18, 29.5]},
+    "pelvis": {"widthGain": 0, "depthGain": 0, "verticalFade": [51, 65, 78, 90]},
+    "waist": {"widthGain": 0.105, "height": 91.4, "radius": 13.5, "lateralFade": [13, 16]}
+  },
+  "preview": {"npc": "req_breton_frame_v1"},
+  "comparison": {"baselineNpc": "req_preview_breton_v4"}
+}

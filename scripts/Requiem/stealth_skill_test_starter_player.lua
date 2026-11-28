@@ -159,16 +159,17 @@ local function movementSnapshot(label)
         return
     end
 
-    local special = impactModel.calculateSpecialKnockdown(self, self)
+    local special = impactModel.calculateSpecialKnockdown(self, self, 1.0)
     if requiemDebugEnabled() then print(string.format(
-        '%s %s | heavy=%s/%d | eff=%.0f bonus=%.0f skillx=%.3f skillGate=%s det=%.3f | emit=%.3f displayNoise=%.3f | acroKD=%.2f impactKD=%.1f%%->%.1f%% | fall=%.2f',
+        '%s %s | heavy=%s/%d | eff=%.0f bonus=%.0f skillx=%.3f skillGate=%s det=%.3f | emit=%.3f displayNoise=%.3f | acroKDForce=%.2f impactKDForce=%.2f->%.2f threshold=%.2f succeeds=%s | fall=%.2f',
         MOVE_TAG, label,
         tostring(p.heavyArmorWorn == true), math.floor(number(p.heavyArmorPieces, 0)),
         number(p.effectiveSkill, 0.0), number(p.rankBonus, 0.0), number(p.skillDetectionMultiplier, 1.0),
         p.skillScalingBlockedByHeavyArmor and 'heavy' or 'active', number(p.visualDetectionMultiplier, 1.0),
         number(p.emittedNoiseMultiplier, 1.0), number(p.displayNoiseModifier, 1.0),
-        number(p.acrobaticsKnockdownMultiplier, 1.0),
-        number(special.chanceBeforeAcrobatics, special.chance), number(special.chance, 0.0),
+        number(p.acrobaticsKnockdownForceMultiplier, 1.0),
+        number(special.forceBeforeAcrobatics, special.force), number(special.force, 0.0),
+        number(special.threshold, 0.0), tostring(special.succeeds == true),
         perkFallMultiplier()
     )) end
 end

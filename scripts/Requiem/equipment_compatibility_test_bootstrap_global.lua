@@ -41,7 +41,7 @@ local function onPlayerAdded(player)
         end
     end
     if requiemDebugEnabled() then print(string.format(
-        '%s READY | v0.90c | added=%d failed=%d | START: existing bootstrap equips Steel Longsword + Iron Shield. TEST 1: equip Steel Claymore -> shield must auto-unequip. TEST 2: equip Long Bow -> shield must remain unequipped. TEST 3: switch to bare hands -> shield cannot stay equipped. TEST 4: with Claymore/Bow/bare hands try to equip Iron Shield -> it must be rejected. TEST 5: equip Steel Longsword then Iron Shield -> valid.',
+        '%s READY | added=%d failed=%d | TEST 1: wear Iron Shield with an empty right hand -> it stays, no rejection message. TEST 2: equip Steel Claymore/Long Bow -> shield unequips. TEST 3: equip Iron Shield after Claymore/Bow -> weapon unequips, no rejection message. TEST 4: remove the winning item -> displaced item stays in inventory. TEST 5: Steel Longsword + Iron Shield -> both stay. Repeat equip directions for NPCs; preserve unrelated gear.',
         TAG, added, failed
     )) end
 end

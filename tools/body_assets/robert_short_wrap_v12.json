@@ -1,0 +1,88 @@
+{
+  "id": "requiem_robert_short_wrap_v12",
+  "baseProfile": "tools/body_assets/robert_compact_linen_v9.json",
+  "baseGarmentsSha256": "8ed523b03c812ea9676423963488b6b3381cc1febe3fb8b6365f59210e88b517",
+  "shortOuterWrap": {
+    "thetaSegments": 48,
+    "verticalSegments": 16,
+    "topZ": 79.95,
+    "hemSideRise": 0.35,
+    "topClearance": -0.1,
+    "hemClearance": 0.62,
+    "thicknessNative": 0.055,
+    "foldAmplitude": 0.13,
+    "foldTurns": 4.5,
+    "foldSlant": 1.5,
+    "splitLap": {
+      "waistTwist": 0.3,
+      "waistLap": 0.15,
+      "cornerRise": 2.15,
+      "frontLapSpan": [73.0, 79.8],
+      "fit": {
+        "angles": [0.0, 35.0, 65.0, 95.0, 138.0, 180.0],
+        "heights": [69.0, 72.8, 76.6, 80.0, 82.0],
+        "thigh": [
+          [0.4848, 0.16, 0.0, 0.0, 0.0],
+          [0.7992, 0.6395, 0.3483, 0.0991, 0.0096],
+          [0.9456, 0.7039, 0.4919, 0.2063, 0.0583],
+          [0.8936, 0.5757, 0.3134, 0.1318, 0.0782],
+          [0.4438, 0.1852, 0.0388, 0.0, 0.0272],
+          [0.0608, 0.0, 0.0, 0.0, 0.0]
+        ],
+        "ease": [
+          [1.9646, 2.1178, 1.535, 0.6, -0.1878],
+          [1.8434, 2.25, 1.7636, 0.6, -0.1695],
+          [1.2933, 1.5215, 1.2992, 0.6, -0.0289],
+          [0.796, 0.9644, 0.8513, 0.5168, 0.0915],
+          [0.3892, 0.4951, 0.4837, 0.3665, 0.12],
+          [0.0271, 0.0634, 0.1009, 0.1262, 0.1141]
+        ],
+        "spine": [0, 0.001, 0.02, 0.085, 0.12]
+      },
+      "creases": [
+        {
+          "height": 0.052,
+          "slant": 0.006,
+          "relief": 0.09,
+          "width": 0.053
+        },
+        {
+          "height": 0.48,
+          "slant": 0.29,
+          "relief": 0.22,
+          "width": 0.084
+        },
+        {
+          "height": 0.78,
+          "slant": 0.12,
+          "relief": 0.13,
+          "width": 0.085
+        }
+      ]
+    },
+    "panels": [
+      {
+        "name": "Short linen left lap",
+        "nativeName": "Tri Groin 1 Requiem Linen Left",
+        "thighBone": "Bip01 L Thigh",
+        "thetaStart": -3.12,
+        "thetaEnd": -0.05,
+        "hemCenterZ": 68.5,
+        "topSlant": 0.85,
+        "lapAllowance": {"front": 1.35, "back": 0.60, "falloff": 8},
+        "layerOffset": 0.13
+      },
+      {
+        "name": "Short linen right lap",
+        "nativeName": "Tri Groin 1 Requiem Linen Right",
+        "thighBone": "Bip01 R Thigh",
+        "thetaStart": 0.05,
+        "thetaEnd": 3.12,
+        "hemCenterZ": 68.75,
+        "topSlant": 0.85,
+        "lapAllowance": {"front": 0.0, "back": 0.0, "falloff": 8},
+        "layerOffset": 0.0
+      }
+    ]
+  }
+}

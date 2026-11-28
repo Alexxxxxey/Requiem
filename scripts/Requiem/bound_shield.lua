@@ -8,23 +8,13 @@ requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 local core = require('openmw.core')
 local self = require('openmw.self')
 local types = require('openmw.types')
-local ui = require('openmw.ui')
 local I = require('openmw.interfaces')
 local Actor = types.Actor
 local Armor = types.Armor
-local Weapon = types.Weapon
 local catalog = require('scripts.Requiem.spell_catalog')
 
 local TAG = '[Requiem:BoundShield]'
 local SLOT = Actor.EQUIPMENT_SLOT.CarriedLeft
-local l10n = core.l10n('Requiem')
-
-local ALLOWED_WITH_SHIELD = {
-    [Weapon.TYPE.ShortBladeOneHand] = true,
-    [Weapon.TYPE.LongBladeOneHand] = true,
-    [Weapon.TYPE.AxeOneHand] = true,
-    [Weapon.TYPE.BluntOneHand] = true,
-}
 
 local seen = {}
 local current = nil
@@ -92,18 +82,10 @@ local function isEquipped(item)
     return ok and value == true
 end
 
-local function hasCompatibleRightHand(showMessage)
-    local equipment = Actor.getEquipment(self)
-    local right = equipment and equipment[Actor.EQUIPMENT_SLOT.CarriedRight] or nil
-    local allowed = false
-    if right and Weapon.objectIsInstance(right) then
-        local ok, rec = pcall(Weapon.record, right)
-        allowed = ok and rec and ALLOWED_WITH_SHIELD[rec.type] == true
-    end
-    if not allowed and showMessage == true then
-        pcall(ui.showMessage, l10n('ShieldRequiresOneHandedWeapon'))
-    end
-    return allowed
+local function canCast()
+    -- Shields also work with a free right hand. The shared equipment owner
+    -- resolves a newly materialized shield against any two-handed weapon.
+    return true
 end
 
 local function restorePreviousEquipment()
@@ -227,6 +209,26 @@ local function onPurged()
     scan()
 end
 
+local function onSave()
+    return {
+        seen=seen, current=current, serial=serial, initialized=initialized,
+        scanElapsed=scanElapsed, equipmentCheckElapsed=equipmentCheckElapsed,
+    }
+end
+
+local function onLoad(data)
+    if type(data) ~= 'table' then return end
+    seen = data.seen or {}
+    current = data.current
+    serial = data.serial or 0
+    initialized = data.initialized == true
+    scanElapsed = data.scanElapsed or 0.0
+    equipmentCheckElapsed = data.equipmentCheckElapsed or 0.0
+    -- The saved marker supplies remaining duration and the saved event queue
+    -- completes pending creation. Restore refs/previous slot without purge,
+    -- equipment writes, a duplicate Create request or a renewed lifetime.
+end
+
 local function onUpdate(dt)
     if not initialized then return end
     local step = math.max(0.0, tonumber(dt) or 0.0)
@@ -256,8 +258,8 @@ end
 
 return {
     interfaceName='RequiemBoundShield',
-    interface={ canCast=hasCompatibleRightHand, isBoundShieldItem=isBoundShieldItem },
-    engineHandlers={ onInit=onInit, onUpdate=onUpdate },
+    interface={ canCast=canCast, isBoundShieldItem=isBoundShieldItem },
+    engineHandlers={ onInit=onInit, onUpdate=onUpdate, onSave=onSave, onLoad=onLoad },
     eventHandlers={
         RequiemBoundShieldPurged=onPurged,
         RequiemBoundShieldCreated=onCreated,

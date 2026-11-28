@@ -14,7 +14,7 @@ requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
 local camera = require('openmw.camera')
 local core = require('openmw.core')
-local input = require('openmw.input')
+local gameplayInput = require('scripts.Requiem.gameplay_input')
 local I = require('openmw.interfaces')
 local self = require('openmw.self')
 local types = require('openmw.types')
@@ -71,12 +71,13 @@ local function drainAimFatigue(dt)
 end
 
 local function guardPressed()
+    if not gameplayInput.allowed() then return false end
     local bridge = I.RequiemSprintInput
     if bridge and type(bridge.isGuardPressed) == 'function' then
         local ok, value = pcall(bridge.isGuardPressed)
         if ok then return value == true end
-    elseif type(input.getBooleanActionValue) == 'function' then
-        local ok, value = pcall(input.getBooleanActionValue, common.guardActionKey)
+    else
+        local ok, value = pcall(gameplayInput.booleanAction, common.guardActionKey)
         if ok then return value == true end
     end
     return false
@@ -96,11 +97,7 @@ local function equippedRanged()
 end
 
 local function gameplayUiOpen()
-    if I.UI and type(I.UI.getMode) == 'function' then
-        local ok, mode = pcall(I.UI.getMode)
-        if ok and mode ~= nil then return true end
-    end
-    return false
+    return not gameplayInput.allowed()
 end
 
 local function currentRecordId(record)

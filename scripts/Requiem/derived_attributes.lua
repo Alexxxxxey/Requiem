@@ -116,6 +116,17 @@ function M.intelligenceSpellCostMultiplier(intelligence)
     return math.max(0.0, 1.0 - reduction / 100.0)
 end
 
+function M.personalityDispositionBonus(personality)
+    return rootBonus(personality, cfg.personality.dispositionThresholdAttribute,
+        cfg.personality.dispositionPointsAtAnchor)
+end
+
+-- Native disposition and activeEffects.modify use whole points. Apply and
+-- present the same rounded contribution, without a fractional ownership debt.
+function M.personalityDispositionPoints(personality)
+    return math.floor(M.personalityDispositionBonus(personality) + 0.5)
+end
+
 function M.getBreakdown(values)
     values = values or {}
     local str = tonumber(values.strength) or 0.0
@@ -124,8 +135,14 @@ function M.getBreakdown(values)
     local speed = tonumber(values.speed) or 0.0
     local wil = tonumber(values.willpower) or 0.0
     local int = tonumber(values.intelligence) or 0.0
+    local per = tonumber(values.personality) or 0.0
 
     return {
+        personality = {
+            value = per,
+            rawDispositionBonus = M.personalityDispositionBonus(per),
+            dispositionBonus = M.personalityDispositionPoints(per),
+        },
         strength = {
             value = str,
             equivalent = equivalent(str),

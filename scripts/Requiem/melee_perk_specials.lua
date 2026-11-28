@@ -122,7 +122,7 @@ local function eligibleSecondary(localSelf, attacker, target)
 end
 
 local function sendCleaveSecondaries(localSelf, attack, info, offenseSnapshot)
-    if cleaveCfg.enabled == false or cleaveSecondaryAttack[attack] then return end
+    if cleaveCfg.enabled == false or cleaveSecondaryAttack[attack] or attack and attack.requiemCleaveSecondary then return end
     if not attack or not attack.attacker or attack.attacker.type ~= Player then return end
     if attack.sourceType ~= I.Combat.ATTACK_SOURCE_TYPES.Melee
         or attack.type ~= I.Combat.ATTACK_TYPES.Slash
@@ -132,7 +132,7 @@ local function sendCleaveSecondaries(localSelf, attack, info, offenseSnapshot)
         return
     end
 
-    local _, profile, record = rightHandWeapon(attack.attacker)
+    local profile, record = profileForWeapon(attack.weapon)
     if not isTwoHanded(profile) or not record then return end
 
     local candidates = {}
@@ -149,6 +149,7 @@ local function sendCleaveSecondaries(localSelf, attack, info, offenseSnapshot)
         if sent >= maximum then break end
         candidate.actor:sendEvent('RequiemMeleeCleaveSecondary', {
             attacker = attack.attacker,
+            weapon = attack.weapon,
             rawCharge = number(info.rawCharge, 1.0),
             originalRaw = math.max(0.0, number(info.originalRaw, 0.0)),
             weaponId = tostring(info.weaponId or ''),
@@ -168,11 +169,13 @@ end
 
 local function onCleaveSecondary(localSelf, data)
     if type(data) ~= 'table' or not data.attacker or data.attacker.type ~= Player then return end
-    local weapon, profile, record = rightHandWeapon(data.attacker)
-    if not weapon or not isTwoHanded(profile) or not record then return end
+    local weapon = data.weapon
+    if not objectIsValid(weapon) then return end
+    local profile, record = profileForWeapon(weapon)
+    if not isTwoHanded(profile) or not record then return end
     if tostring(data.weaponId or '') ~= '' and tostring(record.id or '') ~= tostring(data.weaponId) then
-        -- Do not let an equipment swap between the primary and the queued event
-        -- turn the cleave into an unrelated weapon hit.
+        -- The exact released instance owns both damage and any paid enchantment;
+        -- never substitute a newly equipped copy of the same record.
         return
     end
 
@@ -188,6 +191,9 @@ local function onCleaveSecondary(localSelf, data)
         damage = { health = originalRaw },
         successful = true,
         hitPos = localSelf.position,
+        requiemOwnedMelee = true, requiemMeleeMode = 'POWER',
+        requiemCleaveSecondary = true, requiemWeaponSkillNotified = true,
+        requiemCleaveKnockdown = data.forceKnockdown == true,
     }
     cleaveSecondaryAttack[synthetic] = true
     if data.forceKnockdown == true then forcedKnockdownAttack[synthetic] = 'DEVASTATING_CLEAVE' end
@@ -210,6 +216,7 @@ end
 
 local function forcedKnockdownReason(attack, info, offenseSnapshot)
     if forcedKnockdownAttack[attack] then return forcedKnockdownAttack[attack] end
+    if attack and attack.requiemCleaveKnockdown then return 'DEVASTATING_CLEAVE' end
     if not attack or not attack.attacker or attack.attacker.type ~= Player or not isPower(info) then return nil end
     if attack.sourceType ~= I.Combat.ATTACK_SOURCE_TYPES.Melee then return nil end
 

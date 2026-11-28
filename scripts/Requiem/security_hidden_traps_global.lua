@@ -375,16 +375,9 @@ local function consumeProbeUseFallback(data)
     local player = data.player
     if not player or not player:isValid() then return end
 
-    local okEquip, probe = pcall(Actor.getEquipment, player, Actor.EQUIPMENT_SLOT.CarriedRight)
-    if not okEquip or not probe or not probe:isValid() then
-        if cfg.debugLogging ~= false then if requiemDebugEnabled() then print(TAG .. 'CONSUME GLOBAL FAILED | no equipped right-hand item') end end
-        return
-    end
-    local okProbe, isProbe = pcall(Probe.objectIsInstance, probe)
-    if not okProbe or isProbe ~= true then
-        if cfg.debugLogging ~= false then if requiemDebugEnabled() then print(TAG .. 'CONSUME GLOBAL FAILED | equipped item is not Probe') end end
-        return
-    end
+    local probe = data.probe
+    if not types.Player.objectIsInstance(player)
+        or not require('scripts.Requiem.security_tools').carried(player, probe, 'probe') then return end
     if data.recordId and lower(probe.recordId) ~= lower(data.recordId) then
         if cfg.debugLogging ~= false then
             if requiemDebugEnabled() then print(string.format('%sCONSUME GLOBAL FAILED | probe changed | expected=%s actual=%s',
@@ -406,6 +399,7 @@ local function consumeProbeUseFallback(data)
     before = math.max(0.0, before or 0.0)
     if before <= 0.0001 then return end
     local amount = math.max(0.0, tonumber(data.amount) or 1.0)
+    if amount <= 0 or before + 0.0001 < amount then return end
     local target = math.max(0.0, before - amount)
 
     if target <= 0.0001 then
@@ -417,7 +411,14 @@ local function consumeProbeUseFallback(data)
         return
     end
 
-    local okWrite, err = pcall(function() itemData.condition = target end)
+    -- Native hand equip used to split stacks. Independent selection must wear
+    -- only one copy as well; return the untouched remainder to the inventory.
+    local okWrite, err = pcall(function()
+        local remainder = probe.count > 1 and probe:split(probe.count - 1) or nil
+        itemData = Item.itemData(probe)
+        itemData.condition = target
+        if remainder then remainder:moveInto(Actor.inventory(player)) end
+    end)
     local after = nil
     if okWrite then
         local okVerify, verifyData = pcall(Item.itemData, probe)

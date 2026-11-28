@@ -11,13 +11,14 @@ local types = require('openmw.types')
 
 local Weapon = types.Weapon
 local M = {}
+local specializationOverrides = { alchemy = 'stealth', marksman = 'combat' }
 
 M.virtual = {
     evasion = {
         id = 'evasion',
         nameKey = 'SkillEvasionName',
         descriptionKey = 'SkillEvasionDescription',
-        specialization = 'combat',
+        specialization = 'stealth',
         attribute = 'agility',
         migrationSources = { 'lightarmor', 'unarmored' },
         mirrorSources = { 'lightarmor', 'unarmored' },
@@ -123,6 +124,19 @@ local displayNameKeys = {
 
 local displayDescriptionKeys = {
     armorer = 'SkillSmithingDescription',
+    block = 'SkillBlockDescription',
+    marksman = 'SkillMarksmanDescription',
+    enchant = 'SkillEnchantDescription',
+    alchemy = 'SkillAlchemyDescription',
+    destruction = 'SkillDestructionDescription',
+    alteration = 'SkillAlterationDescription',
+    illusion = 'SkillIllusionDescription',
+    conjuration = 'SkillConjurationDescription',
+    mysticism = 'SkillMysticismDescription',
+    restoration = 'SkillRestorationDescription',
+    security = 'SkillSecurityDescription',
+    sneak = 'SkillSneakDescription',
+    speechcraft = 'SkillSpeechcraftDescription',
 }
 
 local function lower(skillId)
@@ -184,6 +198,11 @@ function M.hasDisplayOverride(skillId)
     return M.virtual[skillId] ~= nil or displayNameKeys[skillId] ~= nil or displayDescriptionKeys[skillId] ~= nil
 end
 
+function M.hasCustomDisplayName(skillId)
+    skillId=M.canonical(skillId)
+    return skillId~=nil and (M.virtual[skillId]~=nil or displayNameKeys[skillId]~=nil)
+end
+
 function M.isLegacy(skillId)
     skillId = lower(skillId)
     return M.legacyToCanonical[skillId] ~= nil or legacyMeleeSkills[skillId] == true
@@ -202,7 +221,7 @@ function M.getDefinition(skillId)
     if not record then return nil end
     return {
         id = record.id,
-        specialization = record.specialization,
+        specialization = specializationOverrides[skillId] or record.specialization,
         attribute = record.attribute,
         native = true,
         record = record,

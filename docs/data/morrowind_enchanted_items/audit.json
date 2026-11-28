@@ -1,0 +1,589 @@
+{
+  "recordCounts": {
+    "ACTI": 697,
+    "ALCH": 258,
+    "APPA": 22,
+    "ARMO": 280,
+    "BODY": 1125,
+    "BOOK": 574,
+    "BSGN": 13,
+    "CELL": 2538,
+    "CLAS": 77,
+    "CLOT": 510,
+    "CONT": 890,
+    "CREA": 260,
+    "DIAL": 2358,
+    "DOOR": 140,
+    "ENCH": 708,
+    "FACT": 22,
+    "GLOB": 73,
+    "GMST": 1449,
+    "INFO": 23913,
+    "INGR": 95,
+    "LAND": 1390,
+    "LEVC": 116,
+    "LEVI": 227,
+    "LIGH": 574,
+    "LOCK": 6,
+    "LTEX": 107,
+    "MGEF": 137,
+    "MISC": 536,
+    "NPC_": 2675,
+    "PGRD": 1194,
+    "PROB": 6,
+    "RACE": 10,
+    "REGN": 9,
+    "REPA": 6,
+    "SCPT": 632,
+    "SKIL": 27,
+    "SNDG": 168,
+    "SOUN": 430,
+    "SPEL": 990,
+    "STAT": 2788,
+    "TES3": 1,
+    "WEAP": 485
+  },
+  "headerRecordCount": 48515,
+  "itemCount": 836,
+  "equipmentCount": 707,
+  "scrollCount": 129,
+  "byRecordType": {
+    "ARMO": 83,
+    "BOOK": 129,
+    "CLOT": 309,
+    "WEAP": 315
+  },
+  "byCategory": {
+    "amulet": 74,
+    "armor": 83,
+    "belt": 50,
+    "left_glove": 7,
+    "pants": 3,
+    "right_glove": 8,
+    "ring": 130,
+    "robe": 24,
+    "scroll": 129,
+    "shirt": 5,
+    "shoes": 7,
+    "skirt": 1,
+    "weapon": 315
+  },
+  "enchantmentCount": 708,
+  "usedEnchantmentCount": 582,
+  "duplicateIds": [],
+  "missingEnchantmentIds": [],
+  "malformedRecords": [],
+  "emptyEnchantments": [
+    "orc strength enchantment"
+  ],
+  "unknownEffectIds": [],
+  "sharedEnchantments": {
+    "slave_bracer_en": [
+      "slave_bracer_left",
+      "slave_bracer_right"
+    ],
+    "orc's strength_en": [
+      "amulet of mighty blows",
+      "belt of orc's strength",
+      "bugharz's belt"
+    ],
+    "rest of st. merris_en": [
+      "amulet of rest",
+      "merisan club",
+      "merisan helm",
+      "merisan_cuirass"
+    ],
+    "light_en": [
+      "amulet of light",
+      "light amulet",
+      "light ring",
+      "light staff",
+      "sarandas_shoes_2",
+      "shield_of_light"
+    ],
+    "weariness_en": [
+      "daunting mace",
+      "shame ring",
+      "the_chiding_cuirass"
+    ],
+    "veloth's benison_en": [
+      "amulet of health",
+      "blessed_shield",
+      "blessed_tower_shield",
+      "holy_shield",
+      "holy_tower_shield",
+      "life belt",
+      "life ring",
+      "succour of indoril",
+      "veloth's robe",
+      "velothian shield",
+      "velothian_helm",
+      "velothis_shield",
+      "veloths_shield",
+      "veloths_tower_shield"
+    ],
+    "feather_en": [
+      "feather belt",
+      "feather ring",
+      "feather_shield"
+    ],
+    "burning touch_en": [
+      "fireblade",
+      "last rites"
+    ],
+    "freezing touch_en": [
+      "icebreaker",
+      "icicle",
+      "snowy crown"
+    ],
+    "shocking touch_en": [
+      "cloudcleaver_unique",
+      "stormblade"
+    ],
+    "sting_en": [
+      "last wish",
+      "spiderbite"
+    ],
+    "flame_en": [
+      "banhammer_unique",
+      "flame arrow",
+      "flame_bolt",
+      "flamestar"
+    ],
+    "shard_en": [
+      "iron shardaxe",
+      "shard arrow",
+      "shard_bolt",
+      "shardstar",
+      "wooden staff of war"
+    ],
+    "viper_en": [
+      "iron viperskewer",
+      "iron viperslayer",
+      "iron vipersword",
+      "viper arrow",
+      "viper_bolt",
+      "viperstar"
+    ],
+    "spark_en": [
+      "spark arrow",
+      "spark_bolt",
+      "sparkstar"
+    ],
+    "paralysis_en": [
+      "dwemer jinksword",
+      "glass jinkblade",
+      "grey shaft of holding",
+      "peacemaker",
+      "silver staff of peace",
+      "steel jinkblade",
+      "steel jinksword",
+      "steel staff of peace",
+      "wooden staff of peace"
+    ],
+    "first barrier_en": [
+      "first barrier belt",
+      "first barrier ring",
+      "herder's belt"
+    ],
+    "magickguard_en": [
+      "glass claymore_magebane",
+      "magickguard robe"
+    ],
+    "cruel flame_en": [
+      "cruel flame bolt",
+      "cruel flamearrow",
+      "cruel flameblade",
+      "cruel flamestar",
+      "cruel flamesword",
+      "silver flameaxe",
+      "silver flameskewer",
+      "silver flameslayer",
+      "steel firesword",
+      "steel flameaxe",
+      "steel flameblade",
+      "steel flamecleaver",
+      "steel flamemace",
+      "steel flamemauler",
+      "steel flamescythe",
+      "steel flameskewer",
+      "steel flameslayer",
+      "steel flamesword"
+    ],
+    "cruel shard_en": [
+      "cruel shard bolt",
+      "cruel shardarrow",
+      "cruel shardblade",
+      "cruel shardstar",
+      "cruel shardsword",
+      "silver shardaxe",
+      "silver shardskewer",
+      "silver shardslayer",
+      "steel frostsword",
+      "steel shardaxe",
+      "steel shardblade",
+      "steel shardcleaver",
+      "steel shardmace",
+      "steel shardmauler",
+      "steel shardscythe",
+      "steel shardskewer",
+      "steel shardslayer",
+      "steel shardsword"
+    ],
+    "cruel spark_en": [
+      "cruel spark bolt",
+      "cruel sparkarrow",
+      "cruel sparkblade",
+      "cruel sparkstar",
+      "cruel sparksword",
+      "cruel viper bolt",
+      "silver sparkaxe",
+      "silver sparkskewer",
+      "silver sparkslayer",
+      "steel sparkaxe",
+      "steel sparkblade",
+      "steel sparkcleaver",
+      "steel sparkmace",
+      "steel sparkmauler",
+      "steel sparkscythe",
+      "steel sparkskewer",
+      "steel sparkslayer",
+      "steel sparksword",
+      "steel stormsword"
+    ],
+    "cruel viper_en": [
+      "cruel viperarrow",
+      "cruel viperblade",
+      "cruel viperstar",
+      "cruel vipersword",
+      "silver viperaxe",
+      "silver viperskewer",
+      "silver viperslayer",
+      "steel viperaxe",
+      "steel viperblade",
+      "steel vipercleaver",
+      "steel vipermace",
+      "steel vipermauler",
+      "steel viperscythe",
+      "steel viperskewer",
+      "steel viperslayer",
+      "steel vipersword"
+    ],
+    "poisonbloom_en": [
+      "ring of poisonblooms",
+      "steel poisonsword"
+    ],
+    "bonebiter_en": [
+      "bonebiter charm",
+      "bonebiter_bow_unique"
+    ],
+    "second barrier_en": [
+      "hunter's belt",
+      "second barrier belt",
+      "second barrier ring"
+    ],
+    "iron will_peakstar_en": [
+      "belt of iron will",
+      "peakstar_belt_unique"
+    ],
+    "fortitude_en": [
+      "belt of fortitude",
+      "heartstone"
+    ],
+    "balyna's soothing balm_en": [
+      "amulet of balyna's soothing bal",
+      "balm amulet",
+      "belt of balyna's soothing balm"
+    ],
+    "stamina_en": [
+      "amulet of stamina",
+      "shield of the undaunted"
+    ],
+    "lock_en": [
+      "amulet of locking",
+      "hlervu_locket_unique"
+    ],
+    "divine intervention_en": [
+      "Adusamsi's_Ring",
+      "amulet of divine intervention"
+    ],
+    "sparkbolt_en": [
+      "shockbite battle axe",
+      "shockbite halberd",
+      "shockbite mace",
+      "shockbite war axe",
+      "shockbite warhammer",
+      "sparkbolt ring"
+    ],
+    "flame_enu": [
+      "iron flameblade",
+      "iron flamecleaver",
+      "iron flamemace",
+      "iron flamemauler",
+      "iron flameskewer",
+      "iron flameslayer",
+      "iron flamesword"
+    ],
+    "shard_enu": [
+      "iron shardblade",
+      "iron shardcleaver",
+      "iron shardmace",
+      "iron shardskewer",
+      "iron shardslayer",
+      "iron shardsword"
+    ],
+    "spark_enu": [
+      "iron shardmauler",
+      "iron sparkaxe",
+      "iron sparkblade",
+      "iron sparkcleaver",
+      "iron sparkmace",
+      "iron sparkmauler",
+      "iron sparkskewer",
+      "iron sparkslayer",
+      "iron sparksword"
+    ],
+    "viper_enu": [
+      "iron viperaxe",
+      "iron viperblade",
+      "iron vipercleaver",
+      "iron vipermauler"
+    ],
+    "dynamic horny fist_en": [
+      "lbonemold brace of horny fist",
+      "left cloth horny fist bracer",
+      "left_horny_fist_gauntlet",
+      "rbonemold bracer of horny fist",
+      "right cloth horny fist bracer"
+    ],
+    "fire bite_en": [
+      "firebite club",
+      "firebite dagger",
+      "firebite star",
+      "firebite sword",
+      "firebite war axe"
+    ],
+    "dire flame_en": [
+      "dire flame bolt",
+      "dire flamearrow",
+      "dire flameblade",
+      "dire flamesword",
+      "glass firesword",
+      "silver flameblade",
+      "silver flamesword"
+    ],
+    "dire shard_en": [
+      "dire shard bolt",
+      "dire shardarrow",
+      "dire shardblade",
+      "dire shardsword",
+      "glass frostsword",
+      "silver shardblade",
+      "silver shardsword"
+    ],
+    "dire spark_en": [
+      "dire spark bolt",
+      "dire sparkarrow",
+      "dire sparkblade",
+      "dire sparksword",
+      "glass stormblade",
+      "glass stormsword",
+      "silver sparkblade",
+      "silver sparksword"
+    ],
+    "dire viper_en": [
+      "dire viper bolt",
+      "dire viperblade",
+      "dire vipersword",
+      "erur_dan_spear_unique",
+      "glass poisonsword",
+      "silver viperblade",
+      "silver vipersword"
+    ],
+    "summon skeletal minion_en": [
+      "bone charm",
+      "graveward amulet"
+    ],
+    "summon ancestral ghost_en": [
+      "Expensive_Ring_01_HRDT",
+      "ancestor's ring",
+      "ghost charm",
+      "spirit of indoril",
+      "staff of the forefathers",
+      "steel staff of the ancestors",
+      "summon ancestor amulet"
+    ],
+    "silence_enu": [
+      "amulet of silence",
+      "silence charm"
+    ],
+    "third barrier_en": [
+      "champion belt",
+      "third barrier belt",
+      "third barrier ring"
+    ],
+    "crying eye_enu": [
+      "crying ring",
+      "ring of tears"
+    ],
+    "far silence_en": [
+      "amulet of far silence",
+      "witch charm"
+    ],
+    "wound_en": [
+      "axe_queen_of_bats_unique",
+      "battle axe of wounds",
+      "gavel of the ordinator",
+      "sword of white woe",
+      "warhammer of wounds"
+    ],
+    "wound_enu": [
+      "helm of wounding",
+      "shield of wounds",
+      "war axe of wounds"
+    ],
+    "freezing touch_enu": [
+      "amulet of frost",
+      "amulet_usheeja"
+    ],
+    "shocking touch_enu": [
+      "ring of shocking touch",
+      "thunderfall"
+    ],
+    "vigor_en": [
+      "Restoration_Shirt",
+      "belt of vigor"
+    ],
+    "crimson despair_en": [
+      "blood despair amulet",
+      "crimson despair amulet"
+    ],
+    "wild flame_en": [
+      "wild flameblade",
+      "wild flamesword"
+    ],
+    "wild shard_en": [
+      "wild shardblade",
+      "wild shardsword"
+    ],
+    "wild spark_en": [
+      "wild sparkblade",
+      "wild sparksword"
+    ],
+    "wild viper_en": [
+      "wild viperblade",
+      "wild vipersword"
+    ],
+    "knuckle luck_en": [
+      "Belt of Northern Knuck Knuck",
+      "ring of knuckle luck"
+    ],
+    "masterful horny fist_en": [
+      "gauntlet _horny_fist_l",
+      "gauntlet_horny_fist_r",
+      "left gauntlet of the horny fist",
+      "right gauntlet of horny fist"
+    ],
+    "dynamic hewing_en": [
+      "steel broadsword of hewing",
+      "steel claymore of hewing"
+    ],
+    "fire shield_en": [
+      "chest of fire",
+      "helm of holy fire"
+    ],
+    "lightning bolt_en": [
+      "Stormkiss",
+      "ring of lightning bolt",
+      "st. sotha's judgement"
+    ],
+    "weeping wound_en": [
+      "ring of wounds",
+      "weeping robe"
+    ],
+    "fireball_en": [
+      "ring of fireball",
+      "ring of fireballs"
+    ],
+    "shield_en": [
+      "amulet of shield",
+      "brawlers_belt"
+    ],
+    "medusa's gaze_en": [
+      "Adusamsi's_robe",
+      "ring of medusa's gaze"
+    ],
+    "fiend_spear_en": [
+      "fiend spear",
+      "fiend spear_Dae_cursed"
+    ],
+    "devil tanto_en": [
+      "devil tanto",
+      "devil_tanto_tgamg"
+    ],
+    "ward of uthol": [
+      "artifact_belt_of_heartfire",
+      "belt of heartfire",
+      "extravagant_belt_hf"
+    ],
+    "theranafeather_en_uniq": [
+      "daedric_cuirass_htab",
+      "daedric_greaves_htab"
+    ],
+    "ebony_staff_caper_en": [
+      "ebony staff caper",
+      "ebony_staff_tges"
+    ],
+    "wraithguard_en": [
+      "wraithguard",
+      "wraithguard_jury_rig"
+    ],
+    "ward of gilvoth": [
+      "artifact_blood_ring",
+      "blood ring"
+    ],
+    "ward of araynys": [
+      "artifact_soul_ring",
+      "soul ring"
+    ],
+    "judgement_en": [
+      "Dagger of Judgement",
+      "staff_of_llevule"
+    ],
+    "dire weakness to fire_en": [
+      "ember hand",
+      "ember_hand"
+    ],
+    "spider venom_en": [
+      "iron spider dagger",
+      "steel spider blade"
+    ],
+    "netch venom_en": [
+      "glass netch dagger",
+      "imperial netch blade"
+    ],
+    "left hand of zenithar_en": [
+      "Left_Hand_of_Zenithar",
+      "Left_Hand_of_Zenithar_EN"
+    ],
+    "maran blessing_en": [
+      "Linus_Iulus_Maran Amulet",
+      "Maran Amulet"
+    ],
+    "stendarran blessing_en": [
+      "Linus_Iulus_Stendarran_Belt",
+      "Stendarran Belt"
+    ],
+    "akatosh's blessing_en": [
+      "Akatosh Ring",
+      "Akatosh's Ring"
+    ],
+    "we_soultrap_en": [
+      "daedric dagger_soultrap",
+      "dwarven axe_soultrap",
+      "dwarven halberd_soultrap",
+      "silver staff of hunger"
+    ]
+  },
+  "orphanManualIds": []
+}

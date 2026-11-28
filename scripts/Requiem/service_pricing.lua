@@ -65,13 +65,17 @@ function M.smithingTemperValue(baseRecordOrId, multiplier)
     return round(M.recordValue(baseRecordOrId) * math.max(0, num(multiplier, 1)))
 end
 
-function M.enchantingRechargeCost(info)
-    if type(info) ~= 'table' then return 0 end
-    local value = M.recordValue(info.record)
-    local fullService = M.serviceCost(value, 'enchanting')
-    local maxCharge = math.max(1, num(info.maxCharge, 1))
-    local missing = math.max(0, num(info.missingCharge, 0))
-    return math.max(1, round(fullService * math.min(1, missing / maxCharge)))
+function M.enchantingRechargeCost(plan)
+    if type(plan) ~= 'table' or not plan.record then return 0 end
+    local maxCharge = tonumber(plan.maxCharge)
+    local amount = tonumber(plan.rechargeAmount)
+    if not maxCharge or maxCharge <= 0 or maxCharge ~= maxCharge or maxCharge == math.huge
+        or not amount or amount <= 0 or amount ~= amount or amount == math.huge then return 0 end
+    local value = M.recordValue(plan.record)
+    local fraction = math.max(0, num((cfg.enchanting or {}).rechargePriceFractionOfItemValue))
+    -- Charge for the selected soul's actual restoration, capped by the reserve.
+    -- Creation still uses its independent fraction of the resulting item value.
+    return math.max(1, round(value * fraction * math.min(1, amount / maxCharge)))
 end
 
 function M.enchantingValue(plan)

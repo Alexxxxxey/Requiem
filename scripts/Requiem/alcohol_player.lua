@@ -15,6 +15,8 @@ local types = require('openmw.types')
 local ui = require('openmw.ui')
 local balance = require('scripts.Requiem.balance_config')
 
+local rules = require('scripts.Requiem.alcohol_rules')
+
 local Actor = types.Actor
 local Weapon = types.Weapon
 local cfg = balance.alcohol or {}
@@ -23,10 +25,14 @@ local TAG = '[Requiem:Alcohol] '
 
 local level = 0.0
 local stageKey = 'sober'
+local severeThreshold
+local lastGameTime, lastSimTime
 local stumbleTimer = 0.0
 local stumbleRollTimer = 0.0
 local fallCheckAccumulator = 0.0
 local fallCooldownTimer = 0.0
+local sprintFallArmed = true
+local jumpPending, jumpWasAirborne = false, false
 local swayTime = 0.0
 local ownYaw, ownPitch, ownRoll = 0.0, 0.0, 0.0
 
@@ -37,7 +43,6 @@ local LEGACY_STAGE_ABILITY_IDS = {
     severe = 'rq_intox_state_severe',
 }
 
-local activeIntoxicationSpellId = nil
 local activeIntoxicationRecordId = nil
 local activeEffectCheckTimer = 0.0
 local stageMessageKey
@@ -52,44 +57,33 @@ local function clamp(v, lo, hi)
     return math.max(lo, math.min(hi, number(v, lo)))
 end
 
-local function maxLevel()
-    return math.max(1.0, number(cfg.maxLevel, 100.0))
+local function personalThreshold()
+    return rules.severeThreshold(Actor.stats.attributes.endurance(self).base)
 end
 
-local function resolveStage(value)
-    value = math.max(0.0, number(value, 0.0))
-    local order = { 'severe', 'strong', 'drunk', 'light' }
-    for _, key in ipairs(order) do
-        local row = (cfg.stages or {})[key] or {}
-        if value >= math.max(0.0, number(row.minLevel, math.huge)) then
-            return key, row
-        end
-    end
-    return 'sober', (cfg.stages or {}).sober or {}
+local function levelAt(gameTime, simTime)
+    if level <= 0 or not lastSimTime then return level, false end
+    local elapsed = math.max(0, simTime - lastSimTime)
+    local scale = core.getGameTimeScale()
+    local skipped = gameTime - lastGameTime - elapsed * scale
+    -- GameHour is stored as a float. Ignore subsecond calendar rounding on
+    -- ordinary frames. A completed hour of Wait/Rest advances it by 3600.
+    local timeSkipped = skipped > 1
+    if timeSkipped then elapsed = elapsed + skipped / (scale > 0 and scale or 1) end
+    return math.max(0, level - elapsed * cfg.decayPerSecond), timeSkipped
 end
 
-local function timerStepSeconds()
-    return math.max(1, math.floor(number(cfg.activeEffectTimerStepSeconds, 5.0) + 0.5))
-end
-
-local function decayPerSecond()
-    return math.max(0.0001, number(cfg.decayPerSecond, 0.10))
+local function advanceLevel()
+    local gameTime, simTime = core.getGameTime(), core.getSimulationTime()
+    local skipped
+    level, skipped = levelAt(gameTime, simTime)
+    lastGameTime, lastSimTime = gameTime, simTime
+    return skipped
 end
 
 local function remainingIntoxicationSeconds()
     if level <= 0.0 then return 0.0 end
-    return level / decayPerSecond()
-end
-
-local function timerRecordId(key, seconds)
-    return string.format('rq_itx_%s_%04d', tostring(key), math.max(1, math.floor(number(seconds, 1))))
-end
-
-local function roundedTimerSeconds()
-    local remaining = remainingIntoxicationSeconds()
-    if remaining <= 0.0 then return 0 end
-    local step = timerStepSeconds()
-    return math.max(step, math.ceil(remaining / step) * step)
+    return level / cfg.decayPerSecond
 end
 
 local function cleanupLegacyStageAbilities()
@@ -103,13 +97,8 @@ end
 local function removeActiveIntoxicationSpells()
     local activeSpells = Actor.activeSpells(self)
     if not activeSpells then
-        activeIntoxicationSpellId = nil
         activeIntoxicationRecordId = nil
         return
-    end
-
-    if activeIntoxicationSpellId and activeIntoxicationSpellId ~= '' then
-        pcall(activeSpells.remove, activeSpells, activeIntoxicationSpellId)
     end
 
     -- Also clean stale copies from previous frames/saves. Timer record IDs are
@@ -125,7 +114,6 @@ local function removeActiveIntoxicationSpells()
         if activeId ~= '' then pcall(activeSpells.remove, activeSpells, activeId) end
     end
 
-    activeIntoxicationSpellId = nil
     activeIntoxicationRecordId = nil
 end
 
@@ -139,10 +127,8 @@ local function findActiveTimer(activeSpells, recordId)
 end
 
 local function syncActiveIntoxication(force)
-    cleanupLegacyStageAbilities()
-
     if stageKey == 'sober' or level <= 0.0 then
-        if activeIntoxicationSpellId or activeIntoxicationRecordId then
+        if force or activeIntoxicationRecordId then
             removeActiveIntoxicationSpells()
         end
         return
@@ -151,21 +137,21 @@ local function syncActiveIntoxication(force)
     local activeSpells = Actor.activeSpells(self)
     if not activeSpells then return end
 
-    local seconds = roundedTimerSeconds()
-    if seconds <= 0 then
-        removeActiveIntoxicationSpells()
-        return
-    end
-    local targetId = timerRecordId(stageKey, seconds)
-
-    if not force and activeIntoxicationRecordId == targetId then
-        local found = findActiveTimer(activeSpells, targetId)
+    local remaining = remainingIntoxicationSeconds()
+    if not force and activeIntoxicationRecordId then
+        local found = findActiveTimer(activeSpells, activeIntoxicationRecordId)
         if found then
-            activeIntoxicationSpellId = tostring(found.activeSpellId or '')
-            return
+            local effect = found.effects[1]
+            if effect and effect.durationLeft
+                and (math.abs(effect.durationLeft - remaining) <= cfg.activeEffectTimerStepSeconds + 1
+                    or (remaining > rules.maxTimerSeconds and effect.durationLeft > 0)) then
+                return
+            end
         end
     end
 
+    local seconds = math.min(rules.maxTimerSeconds, rules.roundTimer(remaining))
+    local targetId = rules.timerId(stageKey, seconds)
     removeActiveIntoxicationSpells()
     activeSpells = Actor.activeSpells(self)
     if not activeSpells then return end
@@ -187,21 +173,12 @@ local function syncActiveIntoxication(force)
         return
     end
 
-    local added = findActiveTimer(activeSpells, targetId)
     activeIntoxicationRecordId = targetId
-    activeIntoxicationSpellId = tostring(added and added.activeSpellId or '')
 
     if cfg.debugLogging ~= false then
-        if requiemDebugEnabled() then print(string.format('%sACTIVE TIMER | stage=%s | level=%.1f | remaining=%.1fs | recordDuration=%ds | record=%s | active=%s',
-            TAG, tostring(stageKey), level, remainingIntoxicationSeconds(), seconds, targetId,
-            tostring(activeIntoxicationSpellId ~= '' and activeIntoxicationSpellId or 'pending'))) end
+        if requiemDebugEnabled() then print(string.format('%sACTIVE TIMER | stage=%s | level=%.1f | remaining=%.1fs | recordDuration=%ds | record=%s',
+            TAG, tostring(stageKey), level, remainingIntoxicationSeconds(), seconds, targetId)) end
     end
-end
-
-local function stageRow()
-    local key, row = resolveStage(level)
-    stageKey = key
-    return row
 end
 
 stageMessageKey = {
@@ -214,10 +191,9 @@ stageMessageKey = {
 
 local function setStageFromLevel(showMessage)
     local old = stageKey
-    local key = select(1, resolveStage(level))
+    local key = rules.stage(level, severeThreshold)
     stageKey = key
     if old ~= key then
-        syncActiveIntoxication(true)
         if showMessage then
             local msgKey = stageMessageKey[key]
             if msgKey then pcall(ui.showMessage, L(msgKey)) end
@@ -226,6 +202,7 @@ local function setStageFromLevel(showMessage)
             end
         end
     end
+    return old ~= key
 end
 
 local function drinkId(item)
@@ -238,11 +215,14 @@ local function onConsume(item)
     local drink = (cfg.drinks or {})[id]
     if not drink then return end
 
+    advanceLevel()
+    severeThreshold = personalThreshold()
+    local maxLevel = rules.maxLevel(severeThreshold)
     local before = level
     if drink.forceMaxIntoxication == true then
-        level = maxLevel()
+        level = maxLevel
     else
-        level = clamp(level + math.max(0.0, number(drink.alcoholLevel, 0.0)), 0.0, maxLevel())
+        level = clamp(level + math.max(0.0, number(drink.alcoholLevel, 0.0)), 0.0, maxLevel)
     end
     setStageFromLevel(true)
     -- Drinking again must refresh the visible remaining-time countdown even if
@@ -259,18 +239,17 @@ local function movementState()
     local movement = I.RequiemMovement
     if movement and type(movement.isMoving) == 'function' then
         local okMove, moving = pcall(movement.isMoving)
-        local okRun, running = pcall(movement.isRunning)
         local okSprint, sprinting = pcall(movement.isSprinting)
         if okMove then
-            return moving == true, okRun and running == true, okSprint and sprinting == true
+            return moving == true, okSprint and sprinting == true
         end
     end
     local controls = self.controls
-    if not controls then return false, false, false end
+    if not controls then return false, false end
     local f = number(controls.movement, 0.0)
     local s = number(controls.sideMovement, 0.0)
     local moving = math.sqrt(f*f+s*s) > 0.05
-    return moving, moving and controls.run == true, false
+    return moving, false
 end
 
 local function requestAlcoholFall(duration)
@@ -280,52 +259,70 @@ local function requestAlcoholFall(duration)
     return ok
 end
 
+local function startAlcoholFall(row, cause)
+    local duration = math.max(0.05, number(row.fallKnockdownDurationSeconds, 1.30))
+    if requestAlcoholFall(duration) then
+        jumpPending, jumpWasAirborne = false, false
+        fallCheckAccumulator = 0.0
+        fallCooldownTimer = duration
+        if cause == 'sprint' then sprintFallArmed = false end
+        stumbleTimer = duration
+        stumbleRollTimer = duration
+        if cfg.debugLogging ~= false then
+            if requiemDebugEnabled() then print(string.format('%sFALL | stage=%s | cause=%s | duration=%.2f | level=%.1f',
+                TAG, tostring(stageKey), cause, duration, level)) end
+        end
+    end
+end
+
+local function onSkillUsed(skill, params)
+    if skill ~= 'acrobatics' or not params
+        or params.useType ~= I.SkillProgression.SKILL_USE_TYPES.Acrobatics_Jump then return end
+    if cfg.enabled ~= true or stageKey ~= tostring(cfg.fallStageKey or 'severe')
+        or fallCooldownTimer > 0.0 or Actor.isSwimming(self) or not Actor.canMove(self) then return end
+    -- Observe an executed native jump, not held input, ledge falls or levitation.
+    -- Wait for landing so the existing ground knockdown never plays in midair.
+    jumpPending = true
+    jumpWasAirborne = not Actor.isOnGround(self)
+end
+
+-- Listed after leveling so this observer runs before retired Acrobatics XP is
+-- suppressed (reverse handler order). Never consume or modify skill-use events.
+I.SkillProgression.addSkillUsedHandler(onSkillUsed)
+
 local function maybeStartAlcoholFall(dt)
+    if dt <= 0.0 or core.isWorldPaused() then return end
+    if stageKey ~= tostring(cfg.fallStageKey or 'severe')
+        or Actor.isSwimming(self) or not Actor.canMove(self) then
+        jumpPending, jumpWasAirborne = false, false
+        fallCheckAccumulator = 0.0
+        return
+    end
+    if not Actor.isOnGround(self) then
+        if jumpPending then jumpWasAirborne = true end
+        fallCheckAccumulator = 0.0
+        return
+    end
     if fallCooldownTimer > 0.0 then return end
-    local fallStageKey = tostring(cfg.fallStageKey or 'severe')
-    if stageKey ~= fallStageKey then
-        fallCheckAccumulator = 0.0
-        return
-    end
     local row = (cfg.stages or {})[stageKey] or {}
-    local runChance = math.max(0.0, number(row.fallRunChancePerSecond, 0.0))
-    local sprintChance = math.max(0.0, number(row.fallSprintChancePerSecond, 0.0))
-    if runChance <= 0.0 and sprintChance <= 0.0 then
+    if jumpPending and jumpWasAirborne then
+        jumpPending, jumpWasAirborne = false, false
+        fallCheckAccumulator = 0.0
+        startAlcoholFall(row, 'jump')
+        return
+    end
+    local moving, sprinting = movementState()
+    if not sprinting then sprintFallArmed = true end
+    if not moving or not sprinting or not sprintFallArmed then
         fallCheckAccumulator = 0.0
         return
     end
-
-    if Actor.isSwimming(self) or (Actor.isOnGround and not Actor.isOnGround(self)) or not Actor.canMove(self) then
-        fallCheckAccumulator = 0.0
-        return
-    end
-
-    local moving, running, sprinting = movementState()
-    if not moving or (not running and not sprinting) then
-        fallCheckAccumulator = 0.0
-        return
-    end
-
-    fallCheckAccumulator = fallCheckAccumulator + math.max(0.0, number(dt, 0.0))
+    fallCheckAccumulator = fallCheckAccumulator + dt
     local interval = math.max(0.05, number(cfg.fallCheckIntervalSeconds, 0.25))
     if fallCheckAccumulator < interval then return end
     local windows = math.floor(fallCheckAccumulator / interval)
     fallCheckAccumulator = fallCheckAccumulator - windows * interval
-
-    local chancePerSecond = sprinting and sprintChance or runChance
-    local chance = math.min(1.0, chancePerSecond * interval * windows)
-    if chance <= 0.0 or math.random() >= chance then return end
-
-    local duration = math.max(0.05, number(row.fallKnockdownDurationSeconds, 1.30))
-    if requestAlcoholFall(duration) then
-        fallCooldownTimer = math.max(duration, number(row.fallCooldownSeconds, 2.0))
-        stumbleTimer = duration
-        stumbleRollTimer = duration
-        if cfg.debugLogging ~= false then
-            if requiemDebugEnabled() then print(string.format('%sFALL | stage=%s | sprint=%s | chance/s=%.2f | duration=%.2f | cooldown=%.2f | level=%.1f',
-                TAG, tostring(stageKey), tostring(sprinting), chancePerSecond, duration, fallCooldownTimer, level)) end
-        end
-    end
+    if windows > 0 then startAlcoholFall(row, 'sprint') end
 end
 
 local function isRangedReadied()
@@ -353,7 +350,7 @@ local function onFrame(dt)
         return
     end
 
-    local row = stageRow()
+    local row = cfg.stages[stageKey]
     local ampDeg = math.max(0.0, number(row.aimSwayDegrees, 0.0))
     local shouldSway = ampDeg > 0.0001 and isRangedReadied()
     local baseYaw = number(camera.getExtraYaw(), 0.0) - ownYaw
@@ -379,29 +376,53 @@ local function onFrame(dt)
     ownYaw, ownPitch, ownRoll = yaw, pitch, roll
 end
 
+local motion
+local function releaseMotion()
+    if motion then motion.reset(); motion = nil end
+end
+
+local function updateMotion(dt)
+    if not cfg.animation or not cfg.animation.enabled or stageKey ~= 'severe'
+        or stumbleTimer > 0 or not I.AnimationController then releaseMotion(); return end
+    if dt <= 0 or core.isWorldPaused() then return end
+    motion = motion or require('scripts.Requiem.intoxication_animation')
+    motion.update(dt, stageKey == cfg.fallStageKey and not sprintFallArmed)
+end
+
 local function onUpdate(dt)
     dt = math.max(0.0, number(dt, 0.0))
-    if cfg.enabled ~= true then return end
+    if cfg.enabled ~= true then
+        jumpPending, jumpWasAirborne = false, false
+        releaseMotion()
+        return
+    end
 
-    if level > 0.0 and dt > 0.0 then
-        level = math.max(0.0, level - math.max(0.0, number(cfg.decayPerSecond, 0.10)) * dt)
-        setStageFromLevel(true)
+    local skipped, stageChanged, capChanged = false, false, false
+    severeThreshold = personalThreshold()
+    if level > 0 then
+        skipped = advanceLevel()
+        local cap = rules.maxLevel(severeThreshold)
+        if level > cap then
+            level, capChanged = cap, true
+        end
+        stageChanged = setStageFromLevel(true)
     end
     if stumbleTimer > 0.0 then stumbleTimer = math.max(0.0, stumbleTimer - dt) end
     if stumbleRollTimer > 0.0 then stumbleRollTimer = math.max(0.0, stumbleRollTimer - dt) end
     if fallCooldownTimer > 0.0 then fallCooldownTimer = math.max(0.0, fallCooldownTimer - dt) end
 
     activeEffectCheckTimer = activeEffectCheckTimer + dt
-    if activeEffectCheckTimer >= 1.0 then
-        activeEffectCheckTimer = activeEffectCheckTimer - math.floor(activeEffectCheckTimer)
-        syncActiveIntoxication(false)
+    if stageChanged or capChanged or skipped or activeEffectCheckTimer >= 1.0 then
+        activeEffectCheckTimer = 0.0
+        syncActiveIntoxication(stageChanged or capChanged)
     end
 
     maybeStartAlcoholFall(dt)
+    updateMotion(dt)
 end
 
 local function getState()
-    local row = stageRow()
+    local row = cfg.stages[stageKey]
     local movePenalty = clamp(number(row.movementPenaltyPercent, 0.0), 0.0, 100.0)
     local sprintPenalty = clamp(number(row.sprintSpeedPenaltyPercent, 0.0), 0.0, 100.0)
     local stumblePenalty = 0.0
@@ -410,7 +431,7 @@ local function getState()
     end
     return {
         level = level,
-        maxLevel = maxLevel(),
+        maxLevel = rules.maxLevel(severeThreshold or personalThreshold()),
         stage = stageKey,
         remainingSeconds = remainingIntoxicationSeconds(),
         spellCostMultiplier = 1.0 + math.max(0.0, number(row.spellCostIncreasePercent, 0.0)) / 100.0,
@@ -424,34 +445,51 @@ local function getState()
 end
 
 local function onSave()
-    return { level = level, stage = stageKey }
+    local threshold = personalThreshold()
+    local savedLevel = levelAt(core.getGameTime(), core.getSimulationTime())
+    savedLevel = math.min(savedLevel, rules.maxLevel(threshold))
+    return { level = savedLevel, stage = rules.stage(savedLevel, threshold),
+        fallRemaining = stumbleTimer, sprintFallArmed = sprintFallArmed,
+        jumpPending = jumpPending, jumpWasAirborne = jumpWasAirborne }
 end
 
 local function onLoad(data)
+    releaseMotion()
     clearCameraOffsets()
     data = type(data) == 'table' and data or {}
-    level = clamp(number(data.level, 0.0), 0.0, maxLevel())
-    stageKey = select(1, resolveStage(level))
-    activeIntoxicationSpellId, activeIntoxicationRecordId = nil, nil
+    severeThreshold = personalThreshold()
+    level = clamp(number(data.level, 0.0), 0.0, rules.maxLevel(severeThreshold))
+    lastGameTime, lastSimTime = core.getGameTime(), core.getSimulationTime()
+    stageKey = rules.stage(level, severeThreshold)
+    activeIntoxicationRecordId = nil
     activeEffectCheckTimer = 0.0
     cleanupLegacyStageAbilities()
     syncActiveIntoxication(true)
     stumbleTimer, stumbleRollTimer, fallCheckAccumulator, fallCooldownTimer, swayTime = 0.0, 0.0, 0.0, 0.0, 0.0
+    stumbleTimer = math.max(0, number(data.fallRemaining, 0))
+    stumbleRollTimer, fallCooldownTimer = stumbleTimer, stumbleTimer
+    sprintFallArmed = data.sprintFallArmed ~= false
+    jumpPending, jumpWasAirborne = data.jumpPending == true, data.jumpWasAirborne == true
 end
 
 local function onInit()
+    releaseMotion()
     level, stageKey = 0.0, 'sober'
-    activeIntoxicationSpellId, activeIntoxicationRecordId = nil, nil
+    severeThreshold = personalThreshold()
+    lastGameTime, lastSimTime = nil, nil
+    activeIntoxicationRecordId = nil
     activeEffectCheckTimer = 0.0
     cleanupLegacyStageAbilities()
     syncActiveIntoxication(true)
     stumbleTimer, stumbleRollTimer, fallCheckAccumulator, fallCooldownTimer, swayTime = 0.0, 0.0, 0.0, 0.0, 0.0
-    if requiemDebugEnabled() then print(string.format('%sv0.96z81bz PLAYER armed | decay=%.3f/s | active intoxication timer=true | timerStep=%ds | drunken falls=final-stage-only scripted-vanilla-knockdown', TAG, decayPerSecond(), timerStepSeconds())) end
+    sprintFallArmed = true
+    jumpPending, jumpWasAirborne = false, false
+    if requiemDebugEnabled() then print(string.format('%sv0.96z81bz PLAYER armed | decay=%.3f/s | active intoxication timer=true | timerStep=%ds | drunken falls=final-stage-only scripted-recovery', TAG, cfg.decayPerSecond, cfg.activeEffectTimerStepSeconds)) end
 end
 
 return {
     interfaceName = 'RequiemAlcohol',
-    interface = { version = 1, getState = getState },
+    interface = { version = 1, getState = getState, getSevereThreshold = personalThreshold },
     engineHandlers = {
         onInit = onInit,
         onLoad = onLoad,
@@ -459,6 +497,7 @@ return {
         onConsume = onConsume,
         onUpdate = onUpdate,
         onFrame = onFrame,
-        onInactive = clearCameraOffsets,
+        onInactive = function() releaseMotion(); clearCameraOffsets() end,
+        onTeleported = releaseMotion,
     },
 }

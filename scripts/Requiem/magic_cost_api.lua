@@ -17,7 +17,8 @@ end
 return {
     interfaceName = 'RequiemMagicCost',
     interface = {
-        version = 5,
+        version = 6,
+        getChannelCost = rules.getChannelCost,
         getCostBreakdown = function(spellOrId)
             return rules.getCostBreakdown(spellOrId)
         end,

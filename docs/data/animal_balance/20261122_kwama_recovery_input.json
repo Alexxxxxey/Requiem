@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-22",
+  "goal": "Keep Kwama warrior attack input released through post-swing recovery and existing cooldown.",
+  "status": {
+    "implementation": "IMPLEMENTED",
+    "modelRegression": "TESTED",
+    "nativeCadenceAndOwnedContactSmoke": "TESTED",
+    "exactUserVisualTwitchReproductionAndAcceptance": "UNTESTED"
+  },
+  "scope": [
+    "kwama warrior",
+    "kwama warrior blighted",
+    "kwama warrior shurdan"
+  ],
+  "implementation": "Expose read-only animal_combat readiness through Combat. The existing predator_attacks stand-off retains movement ownership with NoAttack until the existing saved cooldown and active attack playback finish. No parallel timer or manual animation.",
+  "balanceChanges": null,
+  "retainedBalance": {
+    "surfaceGaps": {
+      "start": 64,
+      "hit": 80,
+      "close": 56
+    },
+    "phaseSeconds": {
+      "windup": 0.42,
+      "strike": 0.18,
+      "recovery": 0.5
+    },
+    "minimumStartIntervalSeconds": 2
+  },
+  "checks": {
+    "luaSyntax": [
+      "scripts/Requiem/animal_combat.lua",
+      "scripts/Requiem/combat.lua",
+      "scripts/Requiem/predator_attacks.lua",
+      "tools/test_small_animal_attacks.lua",
+      "tools/test_animal_combat.lua"
+    ],
+    "luaSuites": [
+      "test_small_animal_attacks",
+      "test_animal_combat",
+      "test_predator_attacks",
+      "test_cliff_racer_attacks",
+      "test_creature_attack_contact",
+      "test_small_animal_behavior",
+      "test_small_animal_observer"
+    ],
+    "result": "PASS; 5 syntax files, 7 suites",
+    "integrationCoverage": "Real animal_combat plus predator_attacks and property_watch_run; all three warriors, both update orders, 90 cooldown frames per case, exact ready boundary, current save/load cooldown and playback extending beyond cooldown.",
+    "negativeControl": {
+      "result": "EXPECTED FAILURE",
+      "setup": "Prior predator_attacks producer with current real cadence owner and current regression",
+      "failure": "cooldown emitted native attack input",
+      "file": "tools/test_small_animal_attacks.lua:406"
+    }
+  },
+  "native": {
+    "fixture": "Separate OpenMW config/user directory and copied Requiem Lua; new game, stationary player, exact creature records, ordinary native pursuit/animation plus Requiem-owned contact. No manual animation or direct fabricated melee damage; initial 1-damage provocation only.",
+    "acceptedLog": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-jitter-cikeg57n/verified.log",
+    "acceptedLogSha256": "b72cf035eb89cf28d12ae1442ac23c2611503d232e3aa7362cf8dd118247c18c",
+    "metrics": {
+      "kwama warrior": {
+        "requests": 5,
+        "ownedContacts": 5,
+        "readyInputEdges": 5,
+        "requestIntervalsSeconds": [
+          2.032875709,
+          2.037048833,
+          2.044178167,
+          2.0342446249999995
+        ],
+        "damage": [
+          65.0
+        ]
+      },
+      "kwama warrior blighted": {
+        "requests": 5,
+        "ownedContacts": 5,
+        "readyInputEdges": 5,
+        "requestIntervalsSeconds": [
+          2.0307548749999995,
+          2.0297307910000004,
+          2.033568333999998,
+          2.043011916000001
+        ],
+        "damage": [
+          94.0
+        ]
+      },
+      "kwama warrior shurdan": {
+        "requests": 2,
+        "ownedContacts": 2,
+        "readyInputEdges": 2,
+        "requestIntervalsSeconds": [
+          2.0337479169999995
+        ],
+        "damage": [
+          94.0
+        ]
+      }
+    },
+    "postFirstSwingOwnedIdleSamples": 81,
+    "idleObservation": "All sampled owned idle states after the first swing have movement=0 and turn=0; ordinary first recovery idle advances its cursor smoothly at speed=1 with stable position. Sampled state is not a frame-by-frame visual proof.",
+    "baseline": {
+      "log": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-jitter-cikeg57n/baseline.log",
+      "ordinaryRequests": 5,
+      "ordinaryOwnedContacts": 4,
+      "limitation": "The native baseline did not reproduce premature animation requests in the observed update order. The order-sensitive fault is reproduced by the integrated model, not claimed as native before/after visual reproduction."
+    },
+    "earlierValidAfter": {
+      "log": "/var/folders/3c/rc6hxfx93079hpxmz9q3ljv00000gn/T/req-kwama-jitter-cikeg57n/after.log",
+      "ordinaryRequests": 5,
+      "ordinaryOwnedContacts": 5
+    },
+    "excludedRuns": {
+      "before.log": "Missing CUSTOM diagnostic registration.",
+      "inspect.log": "Diagnostic text-key handler incorrectly read an undefined o; disrupted callback chain. Excluded including visual observations.",
+      "final.log": "Same diagnostic error; no accepted contacts. Excluded."
+    },
+    "startupErrors": [
+      "Load[scripts/requiem/content.lua] onContentFilesLoaded failed. Lua error: Path should start with 'meshes\\'",
+      "Global[scripts/maxyari/luaphysics/physicsdestructibleglobal.lua] onInit failed: Lua error: This function cannot be used until the game is fully initialized.",
+      "Failed to open video: Resource 'video/new_game.webm' not found"
+    ],
+    "startupErrorScope": "Pre-existing content mesh-path and external LuaPhysics init errors; missing intro video also reported. No accepted-run diagnostic or changed-mechanic runtime errors.",
+    "limitations": [
+      "Only two Shurdan swings and one intervening pause sampled; five swings each for ordinary and blighted.",
+      "Exact player-reported twitch and reach alignment require visual acceptance in the user scene.",
+      "Native current-save reload was not tested; cooldown serialization was checked by the integration model."
+    ]
+  },
+  "compatibility": {
+    "saveSchemaChanged": false,
+    "migrationAdded": false,
+    "externalDependenciesChanged": false,
+    "localizationChanges": false,
+    "addonOrRegistrationChanged": false,
+    "archiveCreated": false,
+    "commitCreated": false
+  },
+  "sourceSha256": {
+    "scripts/Requiem/animal_combat.lua": "267f89df6db8aca143d80175e6a10925dffecdafb5acf496077caa6c87a24f36",
+    "scripts/Requiem/combat.lua": "0632958dbab6dadcbc721172a170fb79e58c422d5ff1d7be311e1dc0fabaaad3",
+    "scripts/Requiem/predator_attacks.lua": "fe8c04dcf79bfb7d1ba50ca4dc4f92c1b9c0ce59d002997cd0b8fdfae7d63754",
+    "tools/test_small_animal_attacks.lua": "268b79386d60eb2373dc26b2ed181fe4ef478786211bf2113d42a3e49fc145b0",
+    "tools/test_animal_combat.lua": "843b38a36c5c3fbc78861676e63a273a9c1743447b8241d271e5d5359c93aa12"
+  }
+}

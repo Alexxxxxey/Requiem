@@ -1,0 +1,32 @@
+-- Exact official CLOT subtypes, from the reviewed Sanguine source census.
+-- These older authored profiles omit sourceClothingType; never infer a slot
+-- from a display name, an ID substring or the effect being audited.
+return {
+    sanguineamuletenterprise=9,
+    sanguineamuletglibspeech=9,
+    sanguineamuletnimblearmor=9,
+    sanguinebeltbalancedarmor=3,
+    sanguinebeltdeepbiting=3,
+    sanguinebeltdenial=3,
+    sanguinebeltfleetness=3,
+    sanguinebelthewing=3,
+    sanguinebeltimpaling=3,
+    sanguinebeltmartialcraft=3,
+    sanguinebeltsmiting=3,
+    sanguinebeltstolidarmor=3,
+    sanguinebeltsureflight=3,
+    sanguinelglovesafekeeping=6,
+    sanguinerglovehornyfist=5,
+    sanguinergloveswiftblade=5,
+    sanguineringfluidevasion=8,
+    sanguineringgoldenw=8,
+    sanguineringgreenw=8,
+    sanguineringredw=8,
+    sanguineringsilverw=8,
+    sanguineringsublimew=8,
+    sanguineringtranscendw=8,
+    sanguineringtransfigurw=8,
+    sanguineringunseenw=8,
+    sanguineshoesleaping=1,
+    sanguineshoesstalking=1,
+}

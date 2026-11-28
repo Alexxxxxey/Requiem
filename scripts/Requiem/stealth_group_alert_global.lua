@@ -7,6 +7,7 @@ print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
 local world = require('openmw.world')
+local core = require('openmw.core')
 local types = require('openmw.types')
 local balance = require('scripts.Requiem.balance_config')
 
@@ -75,8 +76,12 @@ local function relay(data)
     end
 end
 
+local pack=require('scripts.Requiem.predator_pack').new(core,world,types,balance,valid,sameSpace)
+
 return {
+    engineHandlers = {onLoad=pack.clear,onNewGame=pack.clear},
     eventHandlers = {
         Requiem_StealthGroupBroadcast = relay,
+        Requiem_PredatorIntent = pack.intent,
     },
 }

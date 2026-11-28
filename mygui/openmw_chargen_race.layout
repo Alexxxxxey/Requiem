@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Resource" version="1.1">
+    <Resource type="ResourceSkin" name="RequiemRaceChoice" size="256 30">
+        <Property key="FontName" value="Default" />
+        <Property key="TextAlign" value="Center" />
+        <BasisSkin type="SimpleText" offset="8 0 240 30" align="Stretch">
+            <State name="normal" colour="#{fontcolour=normal}" shift="0" />
+            <State name="highlighted" colour="#{fontcolour=normal_over}" shift="0" />
+            <State name="pushed" colour="#{fontcolour=normal}" shift="0" />
+            <State name="disabled" colour="0.58 0.58 0.58" shift="0" />
+            <State name="normal_checked" colour="0.93 0.89 0.79" shift="0" />
+            <State name="highlighted_checked" colour="0.93 0.89 0.79" shift="0" />
+            <State name="pushed_checked" colour="0.93 0.89 0.79" shift="0" />
+            <State name="disabled_checked" colour="0.58 0.58 0.58" shift="0" />
+        </BasisSkin>
+    </Resource>
+    <Resource type="ResourceLayout" name="RequiemRaceList">
+        <Widget type="Widget" position="0 0 288 392" name="Root">
+            <Property key="NeedKey" value="true" />
+            <UserString key="SkinLine" value="RequiemRaceChoice" />
+            <UserString key="HeightLine" value="30" />
+            <Widget type="ScrollBar" skin="MW_VScroll" position="272 4 14 384" align="Right VStretch" name="VScroll" />
+            <Widget type="Widget" skin="" position="8 4 258 384" align="Stretch" name="Client" />
+        </Widget>
+    </Resource>
+    <Resource type="ResourceLayout" name="openmw_chargen_race.layout">
+        <Widget type="Window" skin="" layer="Modal" position="0 0 640 433" align="Center" name="_Main">
+            <Widget type="ImageBox" skin="ImageBox" position="0 0 640 433" align="Stretch" name="RequiemRaceBackdrop">
+                <Property key="ImageTexture" value="textures\Requiem\white.png" />
+                <Property key="Colour" value="0 0 0" />
+                <Property key="Alpha" value="0.60" />
+                <Property key="NeedMouse" value="false" />
+                <Property key="NeedKey" value="false" />
+            </Widget>
+            <Widget type="TextBox" skin="HeaderText" position="8 16 241 18" name="AppearanceT" align="Left Top">
+                <Property key="Caption" value="Appearance" />
+                <Property key="TextAlign" value="Left Top" />
+            </Widget>
+            <Widget type="Widget" skin="MW_Box" position="8 39 241 220">
+                <Widget type="ImageBox" skin="ImageBox" position="2 2 237 216" align="Stretch" name="PreviewImage" />
+            </Widget>
+            <Widget type="ScrollBar" skin="MW_HScroll" position="8 270 241 14" name="HeadRotate" />
+            <Widget type="Widget" skin="MW_Box" position="8 298 15 14">
+                <Widget type="Button" skin="MW_ArrowLeft" position="2 2 10 10" align="Left VStretch" name="PrevGenderButton" />
+            </Widget>
+            <Widget type="TextBox" skin="HeaderText" position="25 294 205 18" name="GenderChoiceT" />
+            <Widget type="Widget" skin="MW_Box" position="234 298 15 14">
+                <Widget type="Button" skin="MW_ArrowRight" position="2 2 10 10" align="Right VStretch" name="NextGenderButton" />
+            </Widget>
+            <Widget type="Widget" skin="MW_Box" position="8 320 15 14">
+                <Widget type="Button" skin="MW_ArrowLeft" position="2 2 10 10" align="Left VStretch" name="PrevFaceButton" />
+            </Widget>
+            <Widget type="TextBox" skin="HeaderText" position="25 316 205 18" name="FaceChoiceT" />
+            <Widget type="Widget" skin="MW_Box" position="234 320 15 14">
+                <Widget type="Button" skin="MW_ArrowRight" position="2 2 10 10" align="Right VStretch" name="NextFaceButton" />
+            </Widget>
+            <Widget type="Widget" skin="MW_Box" position="8 342 15 14">
+                <Widget type="Button" skin="MW_ArrowLeft" position="2 2 10 10" align="Left VStretch" name="PrevHairButton" />
+            </Widget>
+            <Widget type="TextBox" skin="HeaderText" position="25 338 205 18" name="HairChoiceT" />
+            <Widget type="Widget" skin="MW_Box" position="234 342 15 14">
+                <Widget type="Button" skin="MW_ArrowRight" position="2 2 10 10" align="Right VStretch" name="NextHairButton" />
+            </Widget>
+            <Widget type="TextBox" skin="HeaderText" position="261 16 160 18" name="RaceT" align="Left Top">
+                <Property key="TextAlign" value="Left Top" />
+            </Widget>
+            <Widget type="ListBox" skin="RequiemRaceList" position="264 39 160 150" name="RaceList" />
+            <Widget type="TextBox" skin="HeaderText" position="261 210 160 18" name="SpellPowerT" align="Left Top">
+                <Property key="TextAlign" value="Left Top" />
+            </Widget>
+            <Widget type="Widget" skin="" position="261 230 350 140" name="SpellPowerList" />
+            <Widget type="TextBox" skin="HeaderText" position="432 39 190 18" name="SkillsT" align="Left Top">
+                <Property key="TextAlign" value="Left Top" />
+            </Widget>
+            <Widget type="Widget" skin="" position="432 59 190 360" name="SkillList" />
+            <Widget type="HBox" position="0 393 626 28">
+                <Widget type="Spacer" />
+                <Widget type="AutoSizedButton" skin="SandTextButtonC" position="471 397 53 23" name="BackButton">
+                    <Property key="Caption" value="#{sBack}" />
+                </Widget>
+                <Widget type="AutoSizedButton" skin="SandTextButtonC" position="532 397 42 23" name="OKButton">
+                    <Property key="Caption" value="#{Interface:OK}" />
+                </Widget>
+            </Widget>
+        </Widget>
+    </Resource>
+</MyGUI>

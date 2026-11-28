@@ -38,6 +38,16 @@ function M.sourcePower(sourceId, data, opts)
     opts = type(opts) == 'table' and opts or {}
     local gate = number(opts.effectBaseCostGate, 0.0)
     local scale = math.max(0.0, number(opts.incomingPowerScale, 1.0))
+    -- Owned target streams have no native applied spell. Their one Requiem
+    -- outcome includes all components, so use the same WardPower calculation
+    -- with an explicit combined base magnitude instead of a dormant record.
+    local ownedPower = type(data)=='table' and tonumber(data.requiemOwnedMagicPower
+        or data.requiemOwnedElementalPower)
+    if ownedPower and ownedPower >= 0 then
+        return ownedPower*scale, {sourceType='requiem-owned',countedEffects=1,
+            parts={'owned-magic='..string.format('%.1f',ownedPower)},
+            rawPower=ownedPower,scale=scale,fallback=false}
+    end
     local record, sourceType = sourceRecord(sourceId)
     local forced = forcedEffectSet(data)
     local total = 0.0

@@ -1,0 +1,524 @@
+diff --git a/apps/openmw/mwbase/mechanicsmanager.hpp b/apps/openmw/mwbase/mechanicsmanager.hpp
+--- a/apps/openmw/mwbase/mechanicsmanager.hpp
++++ b/apps/openmw/mwbase/mechanicsmanager.hpp
+@@ -72,7 +72,8 @@
+         virtual void setPlayerName(const std::string& name) = 0;
+         ///< Set player name.
+ 
+-        virtual void setPlayerRace(const ESM::RefId& id, bool male, const ESM::RefId& head, const ESM::RefId& hair) = 0;
++        virtual void setPlayerRace(const ESM::RefId& id, bool male, const ESM::RefId& head, const ESM::RefId& hair,
++            bool rebuildStats = true) = 0;
+         ///< Set player race.
+ 
+         virtual void setPlayerBirthsign(const ESM::RefId& id) = 0;
+diff --git a/apps/openmw/mwbase/windowmanager.hpp b/apps/openmw/mwbase/windowmanager.hpp
+--- a/apps/openmw/mwbase/windowmanager.hpp
++++ b/apps/openmw/mwbase/windowmanager.hpp
+@@ -120,6 +120,9 @@
+ 
+         virtual void setNewGame(bool newgame) = 0;
+ 
++        virtual bool isRequiemRaceEditingAvailable() const = 0;
++        virtual void syncRequiemRace(bool finish) = 0;
++
+         virtual void pushGuiMode(MWGui::GuiMode mode, const MWWorld::Ptr& arg) = 0;
+         virtual void pushGuiMode(MWGui::GuiMode mode) = 0;
+         virtual void popGuiMode(bool forceExit = false) = 0;
+diff --git a/apps/openmw/mwgui/charactercreation.cpp b/apps/openmw/mwgui/charactercreation.cpp
+--- a/apps/openmw/mwgui/charactercreation.cpp
++++ b/apps/openmw/mwgui/charactercreation.cpp
+@@ -166,6 +166,24 @@
+             default:
+                 break;
+         }
++    }
++
++    bool CharacterCreation::isRequiemRaceEditingAvailable() const
++    {
++        return mCreationStage <= CSE_RaceChosen;
++    }
++
++    void CharacterCreation::syncRequiemRace(bool finish)
++    {
++        if (!isRequiemRaceEditingAvailable())
++            throw std::runtime_error("appearance-stage-closed");
++        const MWWorld::Ptr player = MWBase::Environment::get().getWorld()->getPlayerPtr();
++        mPlayerRaceId = player.get<ESM::NPC>()->mBase->mRace;
++        // Editing never accepts a native dialog or advances class/sign flow.
++        // Continue only records the equivalent completed race step; the owned
++        // dock script resumes normally after the Lua controller sees its ACK.
++        if (finish)
++            mCreationStage = CSE_RaceChosen;
+     }
+ 
+     void CharacterCreation::spawnDialog(const GuiMode id)
+diff --git a/apps/openmw/mwgui/charactercreation.hpp b/apps/openmw/mwgui/charactercreation.hpp
+--- a/apps/openmw/mwgui/charactercreation.hpp
++++ b/apps/openmw/mwgui/charactercreation.hpp
+@@ -48,6 +48,9 @@
+         // Hide the native race/class-choice modal when its owning GUI mode is removed.
+         // This does not accept pending choices or advance character creation.
+         void onGuiModeRemoved(GuiMode mode);
++
++        bool isRequiemRaceEditingAvailable() const;
++        void syncRequiemRace(bool finish);
+ 
+         void setAttribute(ESM::RefId id, const MWMechanics::AttributeValue& value) override;
+         void setValue(std::string_view id, const MWMechanics::DynamicStat<float>& value) override;
+diff --git a/apps/openmw/mwgui/windowmanagerimp.cpp b/apps/openmw/mwgui/windowmanagerimp.cpp
+--- a/apps/openmw/mwgui/windowmanagerimp.cpp
++++ b/apps/openmw/mwgui/windowmanagerimp.cpp
+@@ -1380,6 +1380,18 @@
+         mCursorManager->cursorChanged(name);
+     }
+ 
++    bool WindowManager::isRequiemRaceEditingAvailable() const
++    {
++        return mCharGen && mCharGen->isRequiemRaceEditingAvailable();
++    }
++
++    void WindowManager::syncRequiemRace(bool finish)
++    {
++        if (!mCharGen)
++            throw std::runtime_error("appearance-stage-closed");
++        mCharGen->syncRequiemRace(finish);
++    }
++
+     void WindowManager::pushGuiMode(GuiMode mode)
+     {
+         pushGuiMode(mode, MWWorld::Ptr());
+diff --git a/apps/openmw/mwgui/windowmanagerimp.hpp b/apps/openmw/mwgui/windowmanagerimp.hpp
+--- a/apps/openmw/mwgui/windowmanagerimp.hpp
++++ b/apps/openmw/mwgui/windowmanagerimp.hpp
+@@ -149,6 +149,9 @@
+         void setKeyFocusWidget(MyGUI::Widget* widget) override;
+ 
+         void setNewGame(bool newgame) override;
++
++        bool isRequiemRaceEditingAvailable() const override;
++        void syncRequiemRace(bool finish) override;
+ 
+         void pushGuiMode(GuiMode mode, const MWWorld::Ptr& arg) override;
+         void pushGuiMode(GuiMode mode) override;
+diff --git a/apps/openmw/mwlua/luamanagerimp.cpp b/apps/openmw/mwlua/luamanagerimp.cpp
+--- a/apps/openmw/mwlua/luamanagerimp.cpp
++++ b/apps/openmw/mwlua/luamanagerimp.cpp
+@@ -384,6 +384,9 @@
+ 
+     void LuaManager::clear()
+     {
++        // Revoke optional appearance sessions before any player/world pointers
++        // are cleared. The ordinary delayed-action queue is unchanged.
++        ++mRequiemAppearanceWorldGeneration;
+         LuaUi::clearGameInterface();
+         mUiResourceManager.clear();
+         MWBase::Environment::get().getWorld()->getPostProcessor()->disableDynamicShaders();
+diff --git a/apps/openmw/mwlua/luamanagerimp.hpp b/apps/openmw/mwlua/luamanagerimp.hpp
+--- a/apps/openmw/mwlua/luamanagerimp.hpp
++++ b/apps/openmw/mwlua/luamanagerimp.hpp
+@@ -1,6 +1,7 @@
+ #ifndef MWLUA_LUAMANAGERIMP_H
+ #define MWLUA_LUAMANAGERIMP_H
+ 
++#include <cstdint>
+ #include <filesystem>
+ #include <map>
+ #include <set>
+@@ -70,6 +71,8 @@
+         // Additionally must be called before making a save to ensure that there are no pending delayed
+         // actions and the world is in a consistent state.
+         void applyDelayedActions() override;
++
++        std::uint64_t getRequiemAppearanceWorldGeneration() const { return mRequiemAppearanceWorldGeneration; }
+ 
+         // Available everywhere through the MWBase::LuaManager interface.
+         // LuaManager queues these events and propagates to scripts on the next `update` call.
+@@ -243,6 +246,7 @@
+             std::function<void()> mFn;
+             std::string mName;
+         };
++        std::uint64_t mRequiemAppearanceWorldGeneration = 0;
+         std::vector<DelayedAction> mActionQueue;
+         std::optional<DelayedAction> mTeleportPlayerAction;
+         std::vector<std::pair<std::string, MWGui::ShowInDialogueMode>> mUIMessages;
+diff --git a/apps/openmw/mwlua/uibindings.cpp b/apps/openmw/mwlua/uibindings.cpp
+--- a/apps/openmw/mwlua/uibindings.cpp
++++ b/apps/openmw/mwlua/uibindings.cpp
+@@ -1,5 +1,13 @@
+ #include "uibindings.hpp"
+ 
++#include <algorithm>
++#include <atomic>
++#include <cstdint>
++#include <memory>
++
++#include <components/esm3/loadbody.hpp>
++#include <components/esm3/loadnpc.hpp>
++#include <components/esm3/loadrace.hpp>
+ #include <components/lua/util.hpp>
+ #include <components/lua_ui/alignment.hpp>
+ #include <components/lua_ui/content.hpp>
+@@ -13,15 +21,312 @@
+ #include <components/settings/values.hpp>
+ 
+ #include "context.hpp"
++#include "localscripts.hpp"
+ #include "luamanagerimp.hpp"
+ 
+ #include "../mwbase/environment.hpp"
++#include "../mwbase/mechanicsmanager.hpp"
+ #include "../mwbase/windowmanager.hpp"
++#include "../mwbase/world.hpp"
++#include "../mwscript/locals.hpp"
++#include "../mwworld/esmstore.hpp"
++#include "../mwworld/globals.hpp"
+ 
+ namespace MWLua
+ {
+     namespace
+     {
++        class RequiemAppearanceError : public std::runtime_error
++        {
++        public:
++            using std::runtime_error::runtime_error;
++        };
++
++        struct RequiemAppearanceSession
++        {
++            std::string mToken, mRequestId, mStatus = "idle", mErrorCode, mError;
++            std::string mAppliedRace, mAppliedHead, mAppliedHair;
++            std::uint64_t mWorldGeneration = 0, mGeneration = 0;
++            bool mOpen = false, mAppliedMale = true;
++
++            void begin(std::string token, std::uint64_t worldGeneration)
++            {
++                mToken = std::move(token);
++                mWorldGeneration = worldGeneration;
++                ++mGeneration;
++                mRequestId.clear();
++                mStatus = "idle";
++                mErrorCode.clear();
++                mError.clear();
++                mAppliedRace.clear();
++                mAppliedHead.clear();
++                mAppliedHair.clear();
++                mOpen = true;
++            }
++
++            std::uint64_t queue(const std::string& id)
++            {
++                if (!mOpen || mStatus == "finishing")
++                    throw RequiemAppearanceError("appearance-session-closed");
++                if (id.empty() || id.size() > 128 || id == mRequestId)
++                    throw RequiemAppearanceError("appearance-request-id");
++                mRequestId = id;
++                mStatus = "pending";
++                mErrorCode.clear();
++                mError.clear();
++                return ++mGeneration;
++            }
++
++            bool matches(const std::string& token, std::uint64_t generation, std::uint64_t worldGeneration) const
++            {
++                return mOpen && mToken == token && mGeneration == generation && mWorldGeneration == worldGeneration;
++            }
++
++            void fail(const std::string& code, const std::string& error)
++            {
++                mStatus = "error";
++                mErrorCode = code;
++                mError = error;
++                if (code == "appearance-stage-closed" || code == "appearance-session-closed")
++                    mOpen = false;
++            }
++        };
++
++        bool requiemAppearancePartMatches(
++            const ESM::BodyPart& part, const ESM::RefId& race, bool male, ESM::BodyPart::MeshPart meshPart)
++        {
++            return !(part.mData.mFlags & ESM::BodyPart::BPF_NotPlayable)
++                && part.mData.mType == ESM::BodyPart::MT_Skin && part.mData.mPart == meshPart
++                && bool(part.mData.mFlags & ESM::BodyPart::BPF_Female) == !male
++                && !ESM::isFirstPersonBodyPart(part) && part.mRace == race;
++        }
++
++        std::vector<ESM::RefId> requiemAppearanceParts(
++            const ESM::RefId& race, bool male, ESM::BodyPart::MeshPart meshPart)
++        {
++            std::vector<ESM::RefId> result;
++            for (const auto& part : MWBase::Environment::get().getESMStore()->get<ESM::BodyPart>())
++                if (requiemAppearancePartMatches(part, race, male, meshPart))
++                    result.push_back(part.mId);
++            return result;
++        }
++
++        MWWorld::Ptr requireRequiemAppearancePlayer(const Object& player)
++        {
++            const MWWorld::Ptr ptr = player.ptrOrEmpty();
++            if (ptr.isEmpty() || ptr != MWBase::Environment::get().getWorld()->getPlayerPtr())
++                throw RequiemAppearanceError("appearance-player-only");
++            return ptr;
++        }
++
++        void requireRequiemAppearanceFence(const Object& player)
++        {
++            requireRequiemAppearancePlayer(player);
++            MWBase::World* world = MWBase::Environment::get().getWorld();
++            MWBase::WindowManager* windows = MWBase::Environment::get().getWindowManager();
++            if (world->getGlobalFloat(MWWorld::Globals::sCharGenState) == -1
++                || !windows->isRequiemRaceEditingAvailable())
++                throw RequiemAppearanceError("appearance-stage-closed");
++            // CharacterCreation's stage is not saved and starts at NotStarted
++            // after loading. The owned dock script's real race lease is the
++            // authoritative early fence, including current-save restoration.
++            const MWWorld::Ptr guard = world->searchPtr(ESM::RefId::stringRefId("chargen dock guard"), true, false);
++            if (guard.isEmpty())
++                throw RequiemAppearanceError("appearance-stage-closed");
++            auto& locals = guard.getRefData().getLocals();
++            const ESM::RefId script = locals.getScriptId();
++            if (script != ESM::RefId::stringRefId("chargenracenpc") || locals.getIntVar(script, "state") != 41)
++                throw RequiemAppearanceError("appearance-stage-closed");
++            for (auto mode : { MWGui::GM_Name, MWGui::GM_Race, MWGui::GM_Class, MWGui::GM_ClassPick,
++                     MWGui::GM_ClassCreate, MWGui::GM_ClassGenerate, MWGui::GM_Birth, MWGui::GM_Review })
++                if (windows->containsMode(mode))
++                    throw RequiemAppearanceError("appearance-native-menu");
++        }
++
++        void requireRequiemAppearanceSession(const RequiemAppearanceSession& session,
++            const std::string& token, const LuaManager* manager, bool open)
++        {
++            if (token != session.mToken || token.empty()
++                || session.mWorldGeneration != manager->getRequiemAppearanceWorldGeneration()
++                || (open && !session.mOpen))
++                throw RequiemAppearanceError("appearance-session-closed");
++        }
++
++        struct RequiemAppearanceSelection
++        {
++            ESM::RefId mRace, mHead, mHair;
++            bool mMale;
++        };
++
++        void validateRequiemAppearance(const RequiemAppearanceSelection& selection)
++        {
++            const auto* race = MWBase::Environment::get().getESMStore()->get<ESM::Race>().search(selection.mRace);
++            if (!race || !(race->mData.mFlags & ESM::Race::Playable))
++                throw RequiemAppearanceError("appearance-race-unavailable");
++            auto valid = [](const std::vector<ESM::RefId>& choices, const ESM::RefId& id) {
++                return choices.empty() ? id.empty() : std::find(choices.begin(), choices.end(), id) != choices.end();
++            };
++            if (!valid(requiemAppearanceParts(selection.mRace, selection.mMale, ESM::BodyPart::MP_Head), selection.mHead))
++                throw RequiemAppearanceError("appearance-head-unavailable");
++            if (!valid(requiemAppearanceParts(selection.mRace, selection.mMale, ESM::BodyPart::MP_Hair), selection.mHair))
++                throw RequiemAppearanceError("appearance-hair-unavailable");
++        }
++
++        sol::table requiemAppearanceActual(sol::state_view lua, const MWWorld::Ptr& player)
++        {
++            const auto& record = *player.get<ESM::NPC>()->mBase;
++            sol::table actual(lua, sol::create);
++            actual["race"] = record.mRace.serializeText();
++            actual["male"] = record.isMale();
++            actual["head"] = record.mHead.serializeText();
++            actual["hair"] = record.mHair.serializeText();
++            return actual;
++        }
++
++        bool requiemAppearanceIsCurrent(const RequiemAppearanceSession& session, const MWWorld::Ptr& player)
++        {
++            const auto& record = *player.get<ESM::NPC>()->mBase;
++            return record.mRace.serializeText() == session.mAppliedRace && record.isMale() == session.mAppliedMale
++                && record.mHead.serializeText() == session.mAppliedHead && record.mHair.serializeText() == session.mAppliedHair;
++        }
++
++        sol::table initRequiemAppearanceApi(const Context& context)
++        {
++            sol::state_view lua = context.sol();
++            sol::table api(lua, sol::create);
++            auto session = std::make_shared<RequiemAppearanceSession>();
++            LuaManager* manager = context.mLuaManager;
++            api["version"] = 1;
++            api["begin"] = [session, manager](const SelfObject& self) {
++                requireRequiemAppearanceFence(self);
++                static std::atomic_uint64_t nextSession{ 0 };
++                session->begin(std::to_string(++nextSession), manager->getRequiemAppearanceWorldGeneration());
++                return session->mToken;
++            };
++            api["get"] = [session, manager, lua](const SelfObject& self, const std::string& token) {
++                // Check world identity before dereferencing a stale self pointer.
++                requireRequiemAppearanceSession(*session, token, manager, false);
++                const auto player = requireRequiemAppearancePlayer(self);
++                sol::table result(lua, sol::create);
++                result["session"] = session->mToken;
++                result["status"] = session->mStatus;
++                result["requestId"] = session->mRequestId;
++                result["errorCode"] = session->mErrorCode;
++                result["error"] = session->mError;
++                result["actual"] = requiemAppearanceActual(lua, player);
++                return result;
++            };
++            api["races"] = [session, manager, lua](const SelfObject& self, const std::string& token) {
++                requireRequiemAppearanceSession(*session, token, manager, true);
++                requireRequiemAppearanceFence(self);
++                std::vector<const ESM::Race*> races;
++                for (const auto& race : MWBase::Environment::get().getESMStore()->get<ESM::Race>())
++                    if (race.mData.mFlags & ESM::Race::Playable)
++                        races.push_back(&race);
++                std::sort(races.begin(), races.end(), [](const auto* a, const auto* b) {
++                    return a->mName == b->mName ? a->mId < b->mId : a->mName < b->mName;
++                });
++                sol::table result(lua, sol::create);
++                for (std::size_t i = 0; i < races.size(); ++i)
++                {
++                    sol::table row(lua, sol::create);
++                    row["id"] = races[i]->mId.serializeText();
++                    row["name"] = races[i]->mName;
++                    result[i + 1] = row;
++                }
++                return result;
++            };
++            api["choices"] = [session, manager, lua](const SelfObject& self, const std::string& token,
++                                 const std::string& raceId, bool male) {
++                requireRequiemAppearanceSession(*session, token, manager, true);
++                requireRequiemAppearanceFence(self);
++                const ESM::RefId race = ESM::RefId::deserializeText(raceId);
++                const auto* record = MWBase::Environment::get().getESMStore()->get<ESM::Race>().search(race);
++                if (!record || !(record->mData.mFlags & ESM::Race::Playable))
++                    throw RequiemAppearanceError("appearance-race-unavailable");
++                sol::table result(lua, sol::create);
++                for (const auto& [name, type] : { std::pair{ "heads", ESM::BodyPart::MP_Head },
++                         std::pair{ "hairs", ESM::BodyPart::MP_Hair } })
++                {
++                    sol::table values(lua, sol::create);
++                    const auto parts = requiemAppearanceParts(race, male, type);
++                    for (std::size_t i = 0; i < parts.size(); ++i)
++                        values[i + 1] = parts[i].serializeText();
++                    result[name] = values;
++                }
++                return result;
++            };
++            api["apply"] = [session, manager](const SelfObject& self, const std::string& token, const sol::table& request) {
++                requireRequiemAppearanceSession(*session, token, manager, true);
++                requireRequiemAppearanceFence(self);
++                const std::string id = request.get<std::string>("id");
++                const RequiemAppearanceSelection selection{ ESM::RefId::deserializeText(request.get<std::string>("race")),
++                    ESM::RefId::deserializeText(request.get<std::string>("head")),
++                    ESM::RefId::deserializeText(request.get<std::string>("hair")), request.get<bool>("male") };
++                validateRequiemAppearance(selection);
++                const auto generation = session->queue(id);
++                manager->addAction([session, manager, token, generation, selection, player = Object(self.ptr())] {
++                    // Superseded requests and previous-save actions cannot mutate
++                    // the player. No pointer/store lookup precedes this check.
++                    if (!session->matches(token, generation, manager->getRequiemAppearanceWorldGeneration()))
++                        return;
++                    try
++                    {
++                        requireRequiemAppearanceFence(player);
++                        validateRequiemAppearance(selection);
++                        MWBase::Environment::get().getMechanicsManager()->setPlayerRace(
++                            selection.mRace, selection.mMale, selection.mHead, selection.mHair, false);
++                        MWBase::Environment::get().getWindowManager()->syncRequiemRace(false);
++                        session->mAppliedRace = selection.mRace.serializeText();
++                        session->mAppliedMale = selection.mMale;
++                        session->mAppliedHead = selection.mHead.serializeText();
++                        session->mAppliedHair = selection.mHair.serializeText();
++                        session->mStatus = "applied";
++                    }
++                    catch (const RequiemAppearanceError& error)
++                    {
++                        session->fail(error.what(), error.what());
++                    }
++                    catch (const std::exception& error)
++                    {
++                        session->fail("appearance-apply-failed", error.what());
++                    }
++                }, "Requiem chargen appearance");
++            };
++            api["finish"] = [session, manager](const SelfObject& self, const std::string& token, const std::string& id) {
++                requireRequiemAppearanceSession(*session, token, manager, true);
++                requireRequiemAppearanceFence(self);
++                if (session->mStatus != "applied" || session->mRequestId != id)
++                    throw RequiemAppearanceError("appearance-request-pending");
++                if (!requiemAppearanceIsCurrent(*session, requireRequiemAppearancePlayer(self)))
++                    throw RequiemAppearanceError("appearance-request-stale");
++                session->mStatus = "finishing";
++                const auto generation = ++session->mGeneration;
++                manager->addAction([session, manager, token, generation, player = Object(self.ptr())] {
++                    if (!session->matches(token, generation, manager->getRequiemAppearanceWorldGeneration()))
++                        return;
++                    try
++                    {
++                        requireRequiemAppearanceFence(player);
++                        if (!requiemAppearanceIsCurrent(*session, requireRequiemAppearancePlayer(player)))
++                            throw RequiemAppearanceError("appearance-request-stale");
++                        MWBase::Environment::get().getWindowManager()->syncRequiemRace(true);
++                        session->mStatus = "finished";
++                        session->mOpen = false;
++                    }
++                    catch (const RequiemAppearanceError& error)
++                    {
++                        session->fail(error.what(), error.what());
++                    }
++                    catch (const std::exception& error)
++                    {
++                        session->fail("appearance-finish-failed", error.what());
++                    }
++                }, "Requiem chargen appearance finish");
++            };
++            return LuaUtil::makeStrictReadOnly(api);
++        }
++
+         const std::unordered_map<MWGui::GuiMode, std::string_view> modeToName{
+             { MWGui::GM_Inventory, "Interface" },
+             { MWGui::GM_Container, "Container" },
+@@ -76,6 +381,12 @@
+         // Private, versioned feature probe for the optional Requiem UI test add-on.
+         // Advertise only together with the native chargen mode-cleanup patch.
+         api["REQUIEM_CHARGEN_MODE_CLEANUP"] = 1;
++        if (context.mType == Context::Local)
++        {
++            // Private test API: no functions are exposed to global/menu scripts.
++            api["REQUIEM_CHARGEN_APPEARANCE"] = 1;
++            api["_requiemChargenAppearance"] = initRequiemAppearanceApi(context);
++        }
+         api["_setHudVisibility"] = [luaManager = context.mLuaManager](bool state) {
+             luaManager->addAction([state] { MWBase::Environment::get().getWindowManager()->setHudVisibility(state); });
+         };
+diff --git a/apps/openmw/mwmechanics/mechanicsmanagerimp.cpp b/apps/openmw/mwmechanics/mechanicsmanagerimp.cpp
+--- a/apps/openmw/mwmechanics/mechanicsmanagerimp.cpp
++++ b/apps/openmw/mwmechanics/mechanicsmanagerimp.cpp
+@@ -424,7 +424,7 @@
+     }
+ 
+     void MechanicsManager::setPlayerRace(
+-        const ESM::RefId& race, bool male, const ESM::RefId& head, const ESM::RefId& hair)
++        const ESM::RefId& race, bool male, const ESM::RefId& head, const ESM::RefId& hair, bool rebuildStats)
+     {
+         MWBase::World* world = MWBase::Environment::get().getWorld();
+ 
+@@ -442,7 +442,11 @@
+         }
+ 
+         mRaceSelected = true;
+-        buildPlayer();
++        // The optional early Requiem appearance editor updates the real model
++        // without resetting skills, resources, spells or equipment on each click.
++        // Native callers retain their original complete rebuild by default.
++        if (rebuildStats)
++            buildPlayer();
+         mUpdatePlayer = true;
+     }
+ 
+diff --git a/apps/openmw/mwmechanics/mechanicsmanagerimp.hpp b/apps/openmw/mwmechanics/mechanicsmanagerimp.hpp
+--- a/apps/openmw/mwmechanics/mechanicsmanagerimp.hpp
++++ b/apps/openmw/mwmechanics/mechanicsmanagerimp.hpp
+@@ -66,7 +66,8 @@
+         void setPlayerName(const std::string& name) override;
+         ///< Set player name.
+ 
+-        void setPlayerRace(const ESM::RefId& id, bool male, const ESM::RefId& head, const ESM::RefId& hair) override;
++        void setPlayerRace(const ESM::RefId& id, bool male, const ESM::RefId& head, const ESM::RefId& hair,
++            bool rebuildStats = true) override;
+         ///< Set player race.
+ 
+         void setPlayerBirthsign(const ESM::RefId& id) override;
