@@ -1,0 +1,898 @@
+{
+  "method": "Actual unretouched 3D renders; crop, uniform resize and labels only. Not image-generated character art.",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "armorProfileSha256": "647ac5c24e6f3fb4f3055d77754d97c94b0592ecb61d9a87e4f1a2cf031227b5",
+  "scope": "Current authored armor/head review, not final native/KF/production-clearance or user art acceptance. Drawn concepts are approximate design references, never mesh evidence.",
+  "sheets": [
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/armor_turnaround.png",
+      "sha256": "b6267543120669db485a7b8c3038b6214af3d28cbb8ed5f83c8bbbefa489f7a4",
+      "canvasPixels": [
+        1800,
+        935
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_front.png",
+          "sha256": "d39167096908324116db434d0ac343eb9ff3824835c380177b443154501972c8",
+          "crop": [
+            350,
+            0,
+            1150,
+            1400
+          ],
+          "displayPixels": [
+            414,
+            724
+          ],
+          "label": "Спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_profile_right.png",
+          "sha256": "eb9f4faf14847ef2d3190f0468a189d867f7ab8fb0bb489a2fc9fd1703228f91",
+          "crop": [
+            350,
+            0,
+            1150,
+            1400
+          ],
+          "displayPixels": [
+            414,
+            724
+          ],
+          "label": "Справа"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_back.png",
+          "sha256": "cb742971c114e55b566325a73b7785f8c44db450bf267ca5d00a60a2b1bedad5",
+          "crop": [
+            350,
+            0,
+            1150,
+            1400
+          ],
+          "displayPixels": [
+            414,
+            724
+          ],
+          "label": "Сзади"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_oblique_right.png",
+          "sha256": "148a5b20e59039bf33859e966403d22e4c271ccce64178d59bc565d2b89afc81",
+          "crop": [
+            350,
+            0,
+            1150,
+            1400
+          ],
+          "displayPixels": [
+            414,
+            724
+          ],
+          "label": "Три четверти"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/armor_details.png",
+      "sha256": "d36409ec89d76e9b6fc2620fc44ed7df8bf9878c4f16c3a3002382145c8fc141",
+      "canvasPixels": [
+        1540,
+        1165
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_armor_chest.png",
+          "sha256": "0750b07766054148971bcf40d9efd0285ac7b74fae87b4e08d0bb08f7cef4ae4",
+          "crop": null,
+          "displayPixels": [
+            474,
+            434
+          ],
+          "label": "Кираса"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_armor_open_back.png",
+          "sha256": "02c0e933fe0fd7948cefb07209a2d32bcf10093140da649e8a5bd4f770399278",
+          "crop": null,
+          "displayPixels": [
+            474,
+            434
+          ],
+          "label": "Открытая спина"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_armor_shoulder.png",
+          "sha256": "86af6f526e3e85ccf01bb513078c854ea636473f89db2ceef419176d0ccd7517",
+          "crop": null,
+          "displayPixels": [
+            474,
+            434
+          ],
+          "label": "Наплечник"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_armor_glove.png",
+          "sha256": "3c2eee2c1cffb26150f5b0e63662fc7740b3dbf03d04bbb19a04d242d6d57f6c",
+          "crop": null,
+          "displayPixels": [
+            474,
+            434
+          ],
+          "label": "Перчатка и наруч"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_armor_waist.png",
+          "sha256": "57944ca968cc34b90f4bba00859c141b10ee95d651280496155412a793c58128",
+          "crop": null,
+          "displayPixels": [
+            474,
+            434
+          ],
+          "label": "Пояс и юбка"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_armor_boot.png",
+          "sha256": "0b54c2ec79f96f56f23149df384098a794a54f89631bc34650edb4ace1671d82",
+          "crop": null,
+          "displayPixels": [
+            474,
+            434
+          ],
+          "label": "Сапог и поножи"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/armor_poses.png",
+      "sha256": "758a4c61a9b8299e0983427fde246295493c3f74f1711429e9198c7c789eb260",
+      "canvasPixels": [
+        1540,
+        745
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_pose_cast_front.png",
+          "sha256": "00cefad172abd75354004b67ec5d87c02bd7eb6fefc586905d675c9e480daf4e",
+          "crop": null,
+          "displayPixels": [
+            474,
+            442
+          ],
+          "label": "Проверочная поза рук"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_pose_stride_front.png",
+          "sha256": "defe07c52c5bf54d0f272072a0b91418877c3ab63cd647aed2c27fa047e458db",
+          "crop": null,
+          "displayPixels": [
+            474,
+            442
+          ],
+          "label": "Шаг"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_pose_sit_oblique_right.png",
+          "sha256": "93b99cdf13467b8ea77597fac8f714dcb97ad4cca7a4539cdbe07ace7f77350b",
+          "crop": null,
+          "displayPixels": [
+            474,
+            442
+          ],
+          "label": "Сидя"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/head_turnaround.png",
+      "sha256": "acef3d5d8879057a42fe0cc691144a27f497b950d4d533583466749ac6e02352",
+      "canvasPixels": [
+        1760,
+        735
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_head_front.png",
+          "sha256": "b3f0f4abbd048a104bfd02fa3edff5aaa8253a27d93a308fa7ef2e8bb7b0d6e5",
+          "crop": null,
+          "displayPixels": [
+            404,
+            370
+          ],
+          "label": "Спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_head_profile.png",
+          "sha256": "5076df1ae62297060ce265076f1c56330ec4af8aa00ad1f655390e2a9b5df367",
+          "crop": null,
+          "displayPixels": [
+            404,
+            370
+          ],
+          "label": "Профиль"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_head_back.png",
+          "sha256": "279955942396b3d31f0a0741533eefb48d92d5ec6c5eb0f0437c2bc8e12d640c",
+          "crop": null,
+          "displayPixels": [
+            404,
+            370
+          ],
+          "label": "Сзади"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_head_oblique.png",
+          "sha256": "59fec88fb1c30073840accde69a88cef92313650308277056af6677108d4a789",
+          "crop": null,
+          "displayPixels": [
+            404,
+            370
+          ],
+          "label": "Три четверти"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/armor_helmet_details.png",
+      "sha256": "05bdf345ccd6820f76476fe4c80e2fb6491b5047355a15063f79a08c1eb8fe88",
+      "canvasPixels": [
+        1160,
+        795
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_armor_helmet.png",
+          "sha256": "68cec6b80d749aabaab0faff4a193f6eeb87316f6418223cae7185b0331f9009",
+          "crop": null,
+          "displayPixels": [
+            534,
+            490
+          ],
+          "label": "Шлем спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_armor_face_profile.png",
+          "sha256": "3a36a5e38cb788954ff30e07947385385048110b9dfb1b9f4cdd2ccee08692cf",
+          "crop": null,
+          "displayPixels": [
+            534,
+            490
+          ],
+          "label": "Шлем в профиль"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/armor_before_after.png",
+      "sha256": "8827d3fcbda8b30aa780d286f546326d5d76188ecb782abefbea98caaae429e5",
+      "canvasPixels": [
+        1200,
+        1145
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/armor_a_front.png",
+          "sha256": "69702ee4218c9849c585d9bef7b1b183d73020e22e7034848f4bdf387ccf6313",
+          "crop": [
+            350,
+            0,
+            1150,
+            1400
+          ],
+          "displayPixels": [
+            544,
+            952
+          ],
+          "label": "Предыдущая версия"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_front.png",
+          "sha256": "d39167096908324116db434d0ac343eb9ff3824835c380177b443154501972c8",
+          "crop": [
+            350,
+            0,
+            1150,
+            1400
+          ],
+          "displayPixels": [
+            544,
+            952
+          ],
+          "label": "Текущая модель"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/armor_upper_before_after.png",
+      "sha256": "845bfcafa661c97fa319ac1afae68e0f2a3a7acb162dc887e1548ee366312779",
+      "canvasPixels": [
+        1280,
+        795
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/armor_a_front.png",
+          "sha256": "69702ee4218c9849c585d9bef7b1b183d73020e22e7034848f4bdf387ccf6313",
+          "crop": [
+            400,
+            285,
+            1100,
+            840
+          ],
+          "displayPixels": [
+            594,
+            471
+          ],
+          "label": "Предыдущая версия"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_front.png",
+          "sha256": "d39167096908324116db434d0ac343eb9ff3824835c380177b443154501972c8",
+          "crop": [
+            400,
+            285,
+            1100,
+            840
+          ],
+          "displayPixels": [
+            594,
+            471
+          ],
+          "label": "Текущая модель"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/armor_head_before_after.png",
+      "sha256": "62a909c036270c915cd6cdcab5547252ff184137d762d1cf435c8f61aa775833",
+      "canvasPixels": [
+        1280,
+        795
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/armor_a_front.png",
+          "sha256": "69702ee4218c9849c585d9bef7b1b183d73020e22e7034848f4bdf387ccf6313",
+          "crop": [
+            520,
+            50,
+            980,
+            425
+          ],
+          "displayPixels": [
+            594,
+            484
+          ],
+          "label": "Предыдущая версия"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_front.png",
+          "sha256": "d39167096908324116db434d0ac343eb9ff3824835c380177b443154501972c8",
+          "crop": [
+            520,
+            50,
+            980,
+            425
+          ],
+          "displayPixels": [
+            594,
+            484
+          ],
+          "label": "Текущая модель"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/neck_profile_before_after.png",
+      "sha256": "248003fb47068cb1c0e14099a18ab3706e3aaeb20b13938be75d6e3d7b2a8ac5",
+      "canvasPixels": [
+        1340,
+        885
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/detail_head_profile.png",
+          "sha256": "a68dd147ff4b9bdc2cdf0f033206116b860f3cef17d1a2ba5f082f78a664f37b",
+          "crop": [
+            200,
+            100,
+            1150,
+            1100
+          ],
+          "displayPixels": [
+            624,
+            657
+          ],
+          "label": "Предыдущая версия"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_head_profile.png",
+          "sha256": "5076df1ae62297060ce265076f1c56330ec4af8aa00ad1f655390e2a9b5df367",
+          "crop": [
+            200,
+            100,
+            1150,
+            1100
+          ],
+          "displayPixels": [
+            624,
+            657
+          ],
+          "label": "Текущая модель"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/neck_collar_before_after.png",
+      "sha256": "e60047b70569861b3e142ff0f61fd5323946e233e95572c9fb71416d7a3275fb",
+      "canvasPixels": [
+        1340,
+        885
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/detail_armor_face_profile.png",
+          "sha256": "07dc3ef36ac220b24279e4e0a737d2d7aff0d910f8def1dff7b7ae10a4df5109",
+          "crop": [
+            150,
+            200,
+            1150,
+            1100
+          ],
+          "displayPixels": [
+            624,
+            562
+          ],
+          "label": "Предыдущая версия"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_armor_face_profile.png",
+          "sha256": "3a36a5e38cb788954ff30e07947385385048110b9dfb1b9f4cdd2ccee08692cf",
+          "crop": [
+            150,
+            200,
+            1150,
+            1100
+          ],
+          "displayPixels": [
+            624,
+            562
+          ],
+          "label": "Текущая модель"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/neck_views_before_after.png",
+      "sha256": "fcc432d0e81b2e838868132dedd807ab5329e8761bd16b1e036304fe9487f1bf",
+      "canvasPixels": [
+        1180,
+        1765
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/detail_head_front.png",
+          "sha256": "4cb15a573e1eeaa10dd71b350082fd3d9fa4329f664e58f5d74e5717238d2cea",
+          "crop": null,
+          "displayPixels": [
+            537,
+            492
+          ],
+          "label": "Спереди · предыдущая версия"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_head_front.png",
+          "sha256": "b3f0f4abbd048a104bfd02fa3edff5aaa8253a27d93a308fa7ef2e8bb7b0d6e5",
+          "crop": null,
+          "displayPixels": [
+            537,
+            492
+          ],
+          "label": "Спереди · текущая модель"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/detail_head_back.png",
+          "sha256": "e1990b81b08a613354d13b2e2bdd43ab53c66439baf78c29c76716d6a3786b9f",
+          "crop": null,
+          "displayPixels": [
+            537,
+            492
+          ],
+          "label": "Сзади · предыдущая версия"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_head_back.png",
+          "sha256": "279955942396b3d31f0a0741533eefb48d92d5ec6c5eb0f0437c2bc8e12d640c",
+          "crop": null,
+          "displayPixels": [
+            537,
+            492
+          ],
+          "label": "Сзади · текущая модель"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/detail_head_oblique.png",
+          "sha256": "bcda1c673b835a45a922b8374f5d49bb7681885aeef89f15fb4280027246f3e3",
+          "crop": null,
+          "displayPixels": [
+            537,
+            492
+          ],
+          "label": "Три четверти · предыдущая версия"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/detail_head_oblique.png",
+          "sha256": "59fec88fb1c30073840accde69a88cef92313650308277056af6677108d4a789",
+          "crop": null,
+          "displayPixels": [
+            537,
+            492
+          ],
+          "label": "Три четверти · текущая модель"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/neck_head_poses.png",
+      "sha256": "82532ae0d64e36f4339e287b984aab5b4bc11242c7f8f2a687a247fcd630425e",
+      "canvasPixels": [
+        1600,
+        1165
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/head_motion/nod_up_front.png",
+          "sha256": "8b9a6d1218ad0780d8afdfbb878f67dea8dbe275368bf00d6abc7f2b776b9138",
+          "crop": null,
+          "displayPixels": [
+            364,
+            404
+          ],
+          "label": "Наклон вверх · спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/head_motion/nod_down_front.png",
+          "sha256": "daccea9a5e4195c51a0277bff461f72f92c0391e460b0503286d185bdd0e8818",
+          "crop": null,
+          "displayPixels": [
+            364,
+            404
+          ],
+          "label": "Наклон вниз · спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/head_motion/turn_left_front.png",
+          "sha256": "51696fd7f1812dc2fc130885476a7f0d410d6040ed41836f33c6281731e3fab8",
+          "crop": null,
+          "displayPixels": [
+            364,
+            404
+          ],
+          "label": "Поворот влево · спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/head_motion/turn_right_front.png",
+          "sha256": "8075dc9594922966671410b469898e27d9495660a40946c158756048ed6d58f1",
+          "crop": null,
+          "displayPixels": [
+            364,
+            404
+          ],
+          "label": "Поворот вправо · спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/head_motion/nod_up_profile.png",
+          "sha256": "cd13d719632fe6ce812c93e8f970c87e78fc84e3a0ff4be82823d5f1ae4cf220",
+          "crop": null,
+          "displayPixels": [
+            364,
+            404
+          ],
+          "label": "Наклон вверх · сбоку"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/head_motion/nod_down_profile.png",
+          "sha256": "a8c70488579e9fed5f7dc10bc42b85f1c6c1421cdcc228dff0a7abed659550f0",
+          "crop": null,
+          "displayPixels": [
+            364,
+            404
+          ],
+          "label": "Наклон вниз · сбоку"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/head_motion/turn_left_profile.png",
+          "sha256": "7a9aeb39ae92afd94c5488aa3ca5c551abac5f804be345e1e367d89b3e82f69f",
+          "crop": null,
+          "displayPixels": [
+            364,
+            404
+          ],
+          "label": "Поворот влево · сбоку"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/head_motion/turn_right_profile.png",
+          "sha256": "b2cf4e749f5307585ac8cd929986fc263e18fd49490a696ebd29b623c4d6e74c",
+          "crop": null,
+          "displayPixels": [
+            364,
+            404
+          ],
+          "label": "Поворот вправо · сбоку"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/proportions_before_after.png",
+      "sha256": "ff180588fe46193bf57895f6c8690534c4ba42e100b0482a195426321f33833f",
+      "canvasPixels": [
+        1800,
+        1255
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/proportion_review/figure_front.png",
+          "sha256": "d60a68192a4e0ae6415bb105f402dafa2433b4f094c12af62db70730d26d981a",
+          "crop": [
+            300,
+            50,
+            900,
+            1560
+          ],
+          "displayPixels": [
+            414,
+            1042
+          ],
+          "label": "Спереди · было"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/proportion_review/figure_front.png",
+          "sha256": "07cbb98db8db42e96380181dd3c0abcfcb26270e87819362a42cc192efce82e5",
+          "crop": [
+            300,
+            50,
+            900,
+            1560
+          ],
+          "displayPixels": [
+            414,
+            1042
+          ],
+          "label": "Спереди · стало"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/proportion_review/figure_profile.png",
+          "sha256": "a63cd6b56a8971cf49e694301ba7744149d839418ff69a97748e91689b52f5ed",
+          "crop": [
+            300,
+            50,
+            900,
+            1560
+          ],
+          "displayPixels": [
+            414,
+            1042
+          ],
+          "label": "Сбоку · было"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/proportion_review/figure_profile.png",
+          "sha256": "64a893ebfb4b9278420bdec868bab9525e7520cd624f5274ce9c7d1a948fe901",
+          "crop": [
+            300,
+            50,
+            900,
+            1560
+          ],
+          "displayPixels": [
+            414,
+            1042
+          ],
+          "label": "Сбоку · стало"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/neck_length_before_after.png",
+      "sha256": "0d9f60bf476c2d18b60656954bc3d64274f203e02561449ffc16ff667525ed46",
+      "canvasPixels": [
+        1280,
+        1345
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/proportion_review/figure_front.png",
+          "sha256": "d60a68192a4e0ae6415bb105f402dafa2433b4f094c12af62db70730d26d981a",
+          "crop": [
+            375,
+            65,
+            840,
+            485
+          ],
+          "displayPixels": [
+            594,
+            537
+          ],
+          "label": "Спереди · было"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/proportion_review/figure_front.png",
+          "sha256": "07cbb98db8db42e96380181dd3c0abcfcb26270e87819362a42cc192efce82e5",
+          "crop": [
+            375,
+            65,
+            840,
+            485
+          ],
+          "displayPixels": [
+            594,
+            537
+          ],
+          "label": "Спереди · стало"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v4/proportion_review/figure_profile.png",
+          "sha256": "a63cd6b56a8971cf49e694301ba7744149d839418ff69a97748e91689b52f5ed",
+          "crop": [
+            375,
+            65,
+            840,
+            485
+          ],
+          "displayPixels": [
+            594,
+            537
+          ],
+          "label": "Сбоку · было"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/proportion_review/figure_profile.png",
+          "sha256": "64a893ebfb4b9278420bdec868bab9525e7520cd624f5274ce9c7d1a948fe901",
+          "crop": [
+            375,
+            65,
+            840,
+            485
+          ],
+          "displayPixels": [
+            594,
+            537
+          ],
+          "label": "Сбоку · стало"
+        }
+      ]
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v5/armor_concept_comparison.png",
+      "sha256": "4d2d0d1145bd0c5cd9d4651281ffc0fa397763474fcc8fb9bdd0a9e236ec4606",
+      "canvasPixels": [
+        1540,
+        1805
+      ],
+      "inputs": [
+        {
+          "file": "docs/assets/character_visuals/dark_seducer_robert_frame_v1/armor_turnaround.png",
+          "sha256": "3f2fa61288b4bdefac1edfee7a94f9a54e6e2a04b7fb0b971ecc7a7360c6e3ec",
+          "crop": [
+            250,
+            40,
+            570,
+            985
+          ],
+          "displayPixels": [
+            265,
+            782
+          ],
+          "label": "Эскиз · спереди"
+        },
+        {
+          "file": "docs/assets/character_visuals/dark_seducer_robert_frame_v1/armor_turnaround.png",
+          "sha256": "3f2fa61288b4bdefac1edfee7a94f9a54e6e2a04b7fb0b971ecc7a7360c6e3ec",
+          "crop": [
+            690,
+            40,
+            950,
+            985
+          ],
+          "displayPixels": [
+            215,
+            782
+          ],
+          "label": "Эскиз · сбоку"
+        },
+        {
+          "file": "docs/assets/character_visuals/dark_seducer_robert_frame_v1/armor_turnaround.png",
+          "sha256": "3f2fa61288b4bdefac1edfee7a94f9a54e6e2a04b7fb0b971ecc7a7360c6e3ec",
+          "crop": [
+            1070,
+            40,
+            1385,
+            985
+          ],
+          "displayPixels": [
+            261,
+            782
+          ],
+          "label": "Эскиз · сзади"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_front.png",
+          "sha256": "d39167096908324116db434d0ac343eb9ff3824835c380177b443154501972c8",
+          "crop": [
+            500,
+            80,
+            1000,
+            1340
+          ],
+          "displayPixels": [
+            310,
+            782
+          ],
+          "label": "3D · спереди"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_profile_right.png",
+          "sha256": "eb9f4faf14847ef2d3190f0468a189d867f7ab8fb0bb489a2fc9fd1703228f91",
+          "crop": [
+            500,
+            80,
+            1000,
+            1340
+          ],
+          "displayPixels": [
+            310,
+            782
+          ],
+          "label": "3D · сбоку"
+        },
+        {
+          "file": "docs/assets/dark_seducer/frame_fit_v5/armor_a_back.png",
+          "sha256": "cb742971c114e55b566325a73b7785f8c44db450bf267ca5d00a60a2b1bedad5",
+          "crop": [
+            500,
+            80,
+            1000,
+            1340
+          ],
+          "displayPixels": [
+            310,
+            782
+          ],
+          "label": "3D · сзади"
+        }
+      ]
+    }
+  ],
+  "historicalComparison": {
+    "directory": "docs/assets/dark_seducer/frame_fit_v4",
+    "reportSha256": "f3031140289b64aa9017403063bb654f0097c7b9c272098a959c2c3420326883",
+    "equalCanvasPixels": [
+      1500,
+      1400
+    ],
+    "equalReportedFrontCamera": true,
+    "cameraFieldsChecked": [
+      "eyeNative",
+      "targetNative",
+      "orthographicScaleNative",
+      "canvasPixels",
+      "hiddenArmSide"
+    ],
+    "limits": "Actual historical/current model renders with identical pair crops and uniform resize. Material, lighting and geometry equality are not asserted; no silhouette-distance or anatomical metric."
+  },
+  "neutralProportionComparison": {
+    "before": "docs/assets/dark_seducer/frame_fit_v4/proportion_review/measurements.json",
+    "after": "docs/assets/dark_seducer/frame_fit_v5/proportion_review/measurements.json",
+    "cameraEquality": "eye/target/orthographic scale/canvas, both views",
+    "headHeightDefinition": "Crown of evaluated skin to retained source chin anchor; evaluated-surface chin reported separately by neck QA"
+  },
+  "drawnReference": {
+    "file": "docs/assets/character_visuals/dark_seducer_robert_frame_v1/armor_turnaround.png",
+    "sha256": "3f2fa61288b4bdefac1edfee7a94f9a54e6e2a04b7fb0b971ecc7a7360c6e3ec",
+    "role": "Approximate drawn armor-design reference; not measured anatomy, a rendered mesh or proof of matching contours.",
+    "registration": "Only fixed figure crops and uniform display resizing; no warping, overlay, automatic matching or error metric."
+  },
+  "omittedOptionalSheets": []
+}

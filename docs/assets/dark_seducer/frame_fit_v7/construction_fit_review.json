@@ -1,0 +1,697 @@
+{
+  "status": "PASS bounded construction witnesses",
+  "scope": "Bounded actual shoe construction, bilateral source-foot coverage, complete constant plate weights, evaluated edge rigidity and noncoplanar Hip/BODY/continuous-cloth crossings in stored authoring poses. Not complete collision, all-motion, native delivery or art acceptance.",
+  "groups": "footwear",
+  "profile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v7.json",
+  "study": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v7",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v7.json": "dece6ebcde83a93557efdbf5a5effe4266b71c4ec9936e5d7e60b33e307fa4be",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v2/female_head.json": "fcd3cd744d5f157dec0d2d2ecd79f27f2ee2b9eb050d4a4e70a6f9c5184ffb66",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v2/head_provenance.json": "5af8eb8ec8daa693caca401265a0cf34485487f406dbf60721c7c7f40fdd86c8",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/MPFB_LICENSE.md": "5cefb60680cb9efd4550a2e65d719021cfbec9dad3658481d11d48ae863ce04d",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/female_head.json": "c64fe01dec84ba480b38170ece21d37522360d4768e93bfaf55297f99de41166",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/dark_seducer_body_input_checks.py": "25871c449e092c14055c5ac7c2d5e089991c5cf0ddc27fdfdcb4ed5f27f403cb",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v5/armor_t_pose.blend": "127a67675847a4fcd8a8d6ddea990016a8993d0f1b4fc06caf27ddbaf1eb9d24",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v7/armor_t_pose.blend": "cf1327cee393029ba400f9c866e979b2be38f02c9639f576671259be3f18b332",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v7/armor_stride_pose.blend": "7de495515697995903da5ac12a0c3fb7048752d7ce7a36a7b2408a621c64af13",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v7/armor_sit_pose.blend": "3a9d94e8991f1edc5b218f9cb7e1849daad65356359781d2e66b23c500dfb6b7"
+  },
+  "checkerSha256": "32fa4c8c3327f64b52ec57606e45bccb84baabb374352be85178f7f715381626",
+  "settings": {
+    "rigidEdgeToleranceNative": 0.0001,
+    "projectedFootprintToleranceNative": 0.0001,
+    "topologyWeldToleranceNative": 1e-05,
+    "crossingEpsilonNative": 1e-05,
+    "referenceHeadScene": "docs/assets/dark_seducer/frame_fit_v5/armor_t_pose.blend",
+    "hipAttachmentStatus": "KNOWN ISSUE: retained V5 analytic cloth field; rigid plate trials rejected for worse seated contact",
+    "bootRevisionLowerBoundsMaxZNative": 6.0,
+    "bootFlexAnglesDegrees": [
+      -15.0,
+      15.0
+    ],
+    "bootFlexAngleToleranceDegrees": 0.001
+  },
+  "bodyInputReview": {
+    "status": "PASS approved neck-only BODY derivative",
+    "kind": "neck-shortening-v1",
+    "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+    "baselineBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "approvedParts": [
+      "Tri Neck",
+      "Tri Chest 0"
+    ],
+    "approvedROI": {
+      "z": [
+        115.0,
+        122.67
+      ],
+      "maxAbsX": 5.5,
+      "y": [
+        -3.94,
+        6.07
+      ]
+    },
+    "changedVerticesByPart": {
+      "Tri Chest 1": 0,
+      "Tri Groin 1": 0,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 0,
+      "Tri Left Upper Arm": 0,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 0,
+      "Tri Right Upper Arm": 0,
+      "Tri Neck": 294,
+      "Tri Chest 0": 294,
+      "Tri Groin 0": 0,
+      "Tri Right Upper Leg": 0,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "changedNormalsByPart": {
+      "Tri Chest 1": 0,
+      "Tri Groin 1": 0,
+      "Tri Left hand": 0,
+      "Tri Left Wrist": 0,
+      "Tri Left Forearm": 0,
+      "Tri Left Upper Arm": 0,
+      "Tri Right Hand": 0,
+      "Tri Right Wrist": 0,
+      "Tri Right Forearm": 0,
+      "Tri Right Upper Arm": 0,
+      "Tri Neck": 294,
+      "Tri Chest 0": 294,
+      "Tri Groin 0": 0,
+      "Tri Right Upper Leg": 0,
+      "Tri Right Knee": 0,
+      "Tri Right Ankle": 0,
+      "Tri Right Foot": 0
+    },
+    "maximumDownwardNative": 1.5,
+    "maximumNormalChangeDegrees": 3.3508155081094126,
+    "unchangedTopologyUVFullWeightsBonesBindsSourceVerticesAndOtherMeshFields": true,
+    "axialCompression": {
+      "distinctBaselineZLevels": 1012,
+      "minimumObservedAxialRatio": 0.6274857742005381,
+      "maximumObservedAxialExpansion": 0.0,
+      "method": "Actual shared Z\u2192Z-prime data, equal-source-Z consistency, strictly ordered levels and nonincreasing translation; no shaping-function evaluation"
+    },
+    "meshGeometry": {
+      "affectedTriangles": 1052,
+      "minimumTriangleOrientationCosine": 0.9921474880678608,
+      "minimumTriangleAreaRatio": 0.6307128360291469,
+      "verticalEdges": 1084,
+      "minimumVerticalEdgeZRatio": 0.6292701931581847
+    },
+    "attachment": {
+      "sourceRimVertices": 37,
+      "maximumRigidTranslationErrorNative": 0.0
+    },
+    "existingSeams": {
+      "existingSeamPairs": 428,
+      "exactlyCoincidentPairs": 396,
+      "maximumNearSeamGapIncreaseNative": 0.0,
+      "maximumExactWeldDisplacementDifferenceNative": 0.0,
+      "scope": "Preservation of actual baseline coincident/near-coincident segmented BODY points, not a new weld or watertightness claim"
+    },
+    "headTranslationNative": [
+      0.0,
+      0.0,
+      -1.5
+    ],
+    "referenceScene": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+    "referenceSceneSha256": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+    "referenceProfile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json",
+    "referenceProfileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+    "protectedInputPaths": [
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+      "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+      "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json"
+    ],
+    "scope": "Pinned6158 delta, bounded actual discrete compression/face-orientation/seam witnesses; not all-volume injectivity, all-motion collision, native or artistic acceptance"
+  },
+  "headSourceReview": {
+    "status": "PASS pinned CC0 source and independent planar recut",
+    "historicalFoundationSha256": "c64fe01dec84ba480b38170ece21d37522360d4768e93bfaf55297f99de41166",
+    "neckCutSourceY": 5.720271444177964,
+    "neckBoundaryNodes": 48,
+    "maximumSourceFaceGeometryUVError": 5.551115123125783e-17,
+    "sourceSha256": "fcd3cd744d5f157dec0d2d2ecd79f27f2ee2b9eb050d4a4e70a6f9c5184ffb66",
+    "provenancePath": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v2/head_provenance.json",
+    "provenanceSha256": "5af8eb8ec8daa693caca401265a0cf34485487f406dbf60721c7c7f40fdd86c8",
+    "licensePath": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/MPFB_LICENSE.md",
+    "licenseSha256": "5cefb60680cb9efd4550a2e65d719021cfbec9dad3658481d11d48ae863ce04d"
+  },
+  "referenceHeadScene": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v5/armor_t_pose.blend",
+  "poses": {
+    "t": {
+      "sourceReadback": {
+        "status": "PASS declared neck-derivative body readback",
+        "storedBodyParts": 17,
+        "maximumBodyPositionErrorNative": 4.762051545981194e-06,
+        "maximumBodyUVError": 0.0,
+        "maximumFullBodyWeightError": 0.0,
+        "maximumRetainedHeadCornerUVError": 2.9773712162395327e-08,
+        "bodyAttachmentSourceVertices": 37,
+        "bodyAttachmentAllHeadWeightOne": true
+      },
+      "headFrozenFromV5": {
+        "status": "PASS",
+        "sameStoredTopology": true,
+        "maximumStoredPositionErrorNative": 0.0
+      },
+      "footwearCoverage": {
+        "status": "PASS",
+        "directionalProbes": {
+          "-X": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 8930,
+              "visibleNodes": 337,
+              "visibleTriangleInteriors": 3821,
+              "hiddenOrInterior": 6022,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 140.4515504837036,
+            "minimumLeatherAheadOfSourceNative": 0.11002826690673828,
+            "maximumLeatherAheadOfSourceNative": 29.738980293273926,
+            "examples": []
+          },
+          "+X": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 8930,
+              "visibleNodes": 327,
+              "visibleTriangleInteriors": 3821,
+              "hiddenOrInterior": 6032,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 140.4515504837036,
+            "minimumLeatherAheadOfSourceNative": 0.11649799346923828,
+            "maximumLeatherAheadOfSourceNative": 25.90129566192627,
+            "examples": []
+          },
+          "-Y": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 6060,
+              "visibleNodes": 271,
+              "visibleTriangleInteriors": 3664,
+              "hiddenOrInterior": 3375,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 44.25284028053284,
+            "minimumLeatherAheadOfSourceNative": 0.24890351295471191,
+            "maximumLeatherAheadOfSourceNative": 14.989643335342407,
+            "examples": []
+          },
+          "+Y": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 10960,
+              "visibleNodes": 710,
+              "visibleTriangleInteriors": 9086,
+              "hiddenOrInterior": 2414,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 44.25284028053284,
+            "minimumLeatherAheadOfSourceNative": 0.08630967140197754,
+            "maximumLeatherAheadOfSourceNative": 12.426027536392212,
+            "examples": []
+          },
+          "-Z": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 7320,
+              "visibleNodes": 554,
+              "visibleTriangleInteriors": 6908,
+              "hiddenOrInterior": 1108,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 141.33895799517632,
+            "minimumLeatherAheadOfSourceNative": 0.3723594844341278,
+            "maximumLeatherAheadOfSourceNative": 11.47228929400444,
+            "examples": []
+          },
+          "+Z": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 9820,
+              "visibleNodes": 513,
+              "visibleTriangleInteriors": 7328,
+              "hiddenOrInterior": 3229,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 141.33895799517632,
+            "minimumLeatherAheadOfSourceNative": 0.05401536822319031,
+            "maximumLeatherAheadOfSourceNative": 3.505782335996628,
+            "examples": []
+          }
+        },
+        "bootObjects": [
+          "Boot / plain leather foot -1",
+          "Boot / rounded last end -1 0",
+          "Boot / rounded last end -1 1",
+          "Boot / leather sole -1",
+          "Boot / low leather heel -1",
+          "Boot / stitched leather welt -1",
+          "Boot / leather toe seam -1",
+          "Boot / plain leather foot 1",
+          "Boot / rounded last end 1 0",
+          "Boot / rounded last end 1 1",
+          "Boot / leather sole 1",
+          "Boot / low leather heel 1",
+          "Boot / stitched leather welt 1",
+          "Boot / leather toe seam 1"
+        ],
+        "testedMaterials": [
+          "Leather"
+        ],
+        "excludedMaterials": [
+          "Metal",
+          "Edge"
+        ],
+        "scope": "Six orthographic directions on hidden source-foot nodes/interiors against evaluated leather shoe/sole/shaft union; finite rest coverage only, not native animation or full contact certification",
+        "sourceMeshContainsBothPhysicalSides": true
+      },
+      "shoeConstruction": {
+        "-1": {
+          "status": "PASS",
+          "side": -1,
+          "projectedSamples": 1676,
+          "rawProjectedMisses": 0,
+          "heelFootprintProjectedOutsideSole": 0,
+          "projectedToleranceNative": 0.0001,
+          "outsideExamples": [],
+          "heelCapPoints": 66,
+          "heelCapWithoutSoleOverlap": 0,
+          "heelCapExamples": [],
+          "minimumHeelIntoSoleNative": 0.2999998666346073,
+          "shoeBottomSamples": 231,
+          "shoeBottomWithoutSoleOverlap": 0,
+          "shoeBottomExamples": [],
+          "minimumSoleAboveShoeBottomNative": 0.025645066052675247,
+          "closures": {
+            "shoeUpper": {
+              "status": "PASS",
+              "objects": [
+                "Boot / plain leather foot -1",
+                "Boot / rounded last end -1 0",
+                "Boot / rounded last end -1 1"
+              ],
+              "roundedWeldKeySpacingNative": 1e-05,
+              "boundaryEdges": 0,
+              "nonManifoldEdges": 0,
+              "maximumEdgeIncidence": 2,
+              "scope": "Closed shoe upper/end-cap union or sole/heel component; open upper shaft is deliberately not part of this closure test."
+            },
+            "sole": {
+              "status": "PASS",
+              "objects": [
+                "Boot / leather sole -1"
+              ],
+              "roundedWeldKeySpacingNative": 1e-05,
+              "boundaryEdges": 0,
+              "nonManifoldEdges": 0,
+              "maximumEdgeIncidence": 2,
+              "scope": "Closed shoe upper/end-cap union or sole/heel component; open upper shaft is deliberately not part of this closure test."
+            },
+            "heel": {
+              "status": "PASS",
+              "objects": [
+                "Boot / low leather heel -1"
+              ],
+              "roundedWeldKeySpacingNative": 1e-05,
+              "boundaryEdges": 0,
+              "nonManifoldEdges": 0,
+              "maximumEdgeIncidence": 2,
+              "scope": "Closed shoe upper/end-cap union or sole/heel component; open upper shaft is deliberately not part of this closure test."
+            }
+          },
+          "scope": "Actual evaluated heel vertices/triangle-centroid projection and physical component overlap; no claim that finite projection samples prove all-direction contact."
+        },
+        "1": {
+          "status": "PASS",
+          "side": 1,
+          "projectedSamples": 1676,
+          "rawProjectedMisses": 0,
+          "heelFootprintProjectedOutsideSole": 0,
+          "projectedToleranceNative": 0.0001,
+          "outsideExamples": [],
+          "heelCapPoints": 66,
+          "heelCapWithoutSoleOverlap": 0,
+          "heelCapExamples": [],
+          "minimumHeelIntoSoleNative": 0.2999998591840267,
+          "shoeBottomSamples": 232,
+          "shoeBottomWithoutSoleOverlap": 0,
+          "shoeBottomExamples": [],
+          "minimumSoleAboveShoeBottomNative": 0.023185722529888153,
+          "closures": {
+            "shoeUpper": {
+              "status": "PASS",
+              "objects": [
+                "Boot / plain leather foot 1",
+                "Boot / rounded last end 1 0",
+                "Boot / rounded last end 1 1"
+              ],
+              "roundedWeldKeySpacingNative": 1e-05,
+              "boundaryEdges": 0,
+              "nonManifoldEdges": 0,
+              "maximumEdgeIncidence": 2,
+              "scope": "Closed shoe upper/end-cap union or sole/heel component; open upper shaft is deliberately not part of this closure test."
+            },
+            "sole": {
+              "status": "PASS",
+              "objects": [
+                "Boot / leather sole 1"
+              ],
+              "roundedWeldKeySpacingNative": 1e-05,
+              "boundaryEdges": 0,
+              "nonManifoldEdges": 0,
+              "maximumEdgeIncidence": 2,
+              "scope": "Closed shoe upper/end-cap union or sole/heel component; open upper shaft is deliberately not part of this closure test."
+            },
+            "heel": {
+              "status": "PASS",
+              "objects": [
+                "Boot / low leather heel 1"
+              ],
+              "roundedWeldKeySpacingNative": 1e-05,
+              "boundaryEdges": 0,
+              "nonManifoldEdges": 0,
+              "maximumEdgeIncidence": 2,
+              "scope": "Closed shoe upper/end-cap union or sole/heel component; open upper shaft is deliberately not part of this closure test."
+            }
+          },
+          "scope": "Actual evaluated heel vertices/triangle-centroid projection and physical component overlap; no claim that finite projection samples prove all-direction contact."
+        }
+      }
+    },
+    "stride": {
+      "sourceReadback": {
+        "status": "PASS declared neck-derivative body readback",
+        "storedBodyParts": 17,
+        "maximumBodyPositionErrorNative": 4.762051545981194e-06,
+        "maximumBodyUVError": 0.0,
+        "maximumFullBodyWeightError": 0.0,
+        "maximumRetainedHeadCornerUVError": 2.9773712162395327e-08,
+        "bodyAttachmentSourceVertices": 37,
+        "bodyAttachmentAllHeadWeightOne": true
+      },
+      "headFrozenFromV5": {
+        "status": "PASS",
+        "sameStoredTopology": true,
+        "maximumStoredPositionErrorNative": 0.0
+      },
+      "footwearCoverage": {
+        "status": "PASS",
+        "directionalProbes": {
+          "-X": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 8930,
+              "visibleNodes": 472,
+              "visibleTriangleInteriors": 6338,
+              "hiddenOrInterior": 3370,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 56.476335525512695,
+            "minimumLeatherAheadOfSourceNative": 0.04590415954589844,
+            "maximumLeatherAheadOfSourceNative": 5.637178421020508,
+            "examples": []
+          },
+          "+X": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 8930,
+              "visibleNodes": 479,
+              "visibleTriangleInteriors": 6338,
+              "hiddenOrInterior": 3363,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 56.476335525512695,
+            "minimumLeatherAheadOfSourceNative": 0.05923271179199219,
+            "maximumLeatherAheadOfSourceNative": 5.637178421020508,
+            "examples": []
+          },
+          "-Y": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 6660,
+              "visibleNodes": 424,
+              "visibleTriangleInteriors": 5289,
+              "hiddenOrInterior": 2197,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 102.02284812927246,
+            "minimumLeatherAheadOfSourceNative": 0.2590312957763672,
+            "maximumLeatherAheadOfSourceNative": 11.542745590209961,
+            "examples": []
+          },
+          "+Y": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 10320,
+              "visibleNodes": 739,
+              "visibleTriangleInteriors": 9091,
+              "hiddenOrInterior": 1740,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 102.02284812927246,
+            "minimumLeatherAheadOfSourceNative": 0.04823112487792969,
+            "maximumLeatherAheadOfSourceNative": 14.298635482788086,
+            "examples": []
+          },
+          "-Z": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 7920,
+              "visibleNodes": 607,
+              "visibleTriangleInteriors": 7155,
+              "hiddenOrInterior": 1408,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 136.44547939300537,
+            "minimumLeatherAheadOfSourceNative": 0.1658620834350586,
+            "maximumLeatherAheadOfSourceNative": 15.800314903259277,
+            "examples": []
+          },
+          "+Z": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 9330,
+              "visibleNodes": 527,
+              "visibleTriangleInteriors": 7465,
+              "hiddenOrInterior": 2588,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 136.44547939300537,
+            "minimumLeatherAheadOfSourceNative": 0.049544334411621094,
+            "maximumLeatherAheadOfSourceNative": 20.562872886657715,
+            "examples": []
+          }
+        },
+        "bootObjects": [
+          "Boot / plain leather foot -1",
+          "Boot / rounded last end -1 0",
+          "Boot / rounded last end -1 1",
+          "Boot / leather sole -1",
+          "Boot / low leather heel -1",
+          "Boot / stitched leather welt -1",
+          "Boot / leather toe seam -1",
+          "Boot / plain leather foot 1",
+          "Boot / rounded last end 1 0",
+          "Boot / rounded last end 1 1",
+          "Boot / leather sole 1",
+          "Boot / low leather heel 1",
+          "Boot / stitched leather welt 1",
+          "Boot / leather toe seam 1"
+        ],
+        "testedMaterials": [
+          "Leather"
+        ],
+        "excludedMaterials": [
+          "Metal",
+          "Edge"
+        ],
+        "scope": "Six orthographic directions on hidden source-foot nodes/interiors against evaluated leather shoe/sole/shaft union; finite rest coverage only, not native animation or full contact certification",
+        "sourceMeshContainsBothPhysicalSides": true
+      }
+    },
+    "sit": {
+      "sourceReadback": {
+        "status": "PASS declared neck-derivative body readback",
+        "storedBodyParts": 17,
+        "maximumBodyPositionErrorNative": 4.762051545981194e-06,
+        "maximumBodyUVError": 0.0,
+        "maximumFullBodyWeightError": 0.0,
+        "maximumRetainedHeadCornerUVError": 2.9773712162395327e-08,
+        "bodyAttachmentSourceVertices": 37,
+        "bodyAttachmentAllHeadWeightOne": true
+      },
+      "headFrozenFromV5": {
+        "status": "PASS",
+        "sameStoredTopology": true,
+        "maximumStoredPositionErrorNative": 0.0
+      },
+      "footwearCoverage": {
+        "status": "PASS",
+        "directionalProbes": {
+          "-X": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 8930,
+              "visibleNodes": 333,
+              "visibleTriangleInteriors": 3821,
+              "hiddenOrInterior": 6026,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 57.6057767868042,
+            "minimumLeatherAheadOfSourceNative": 0.11003780364990234,
+            "maximumLeatherAheadOfSourceNative": 29.73829936981201,
+            "examples": []
+          },
+          "+X": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 8930,
+              "visibleNodes": 323,
+              "visibleTriangleInteriors": 3821,
+              "hiddenOrInterior": 6036,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 57.6057767868042,
+            "minimumLeatherAheadOfSourceNative": 0.11649227142333984,
+            "maximumLeatherAheadOfSourceNative": 25.90061092376709,
+            "examples": []
+          },
+          "-Y": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 6440,
+              "visibleNodes": 306,
+              "visibleTriangleInteriors": 4102,
+              "hiddenOrInterior": 3282,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 71.32345259189606,
+            "minimumLeatherAheadOfSourceNative": 0.24947035312652588,
+            "maximumLeatherAheadOfSourceNative": 16.511105179786682,
+            "examples": []
+          },
+          "+Y": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 10840,
+              "visibleNodes": 725,
+              "visibleTriangleInteriors": 9252,
+              "hiddenOrInterior": 2113,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 71.32345259189606,
+            "minimumLeatherAheadOfSourceNative": 0.07639753818511963,
+            "maximumLeatherAheadOfSourceNative": 10.939785599708557,
+            "examples": []
+          },
+          "-Z": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 7460,
+              "visibleNodes": 579,
+              "visibleTriangleInteriors": 7014,
+              "hiddenOrInterior": 1117,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 114.2836332321167,
+            "minimumLeatherAheadOfSourceNative": 0.3737668991088867,
+            "maximumLeatherAheadOfSourceNative": 11.226000785827637,
+            "examples": []
+          },
+          "+Z": {
+            "status": "PASS",
+            "counts": {
+              "selectedNodes": 1250,
+              "selectedTriangleInteriors": 9820,
+              "visibleNodes": 577,
+              "visibleTriangleInteriors": 8138,
+              "hiddenOrInterior": 2355,
+              "missingLeatherHits": 0,
+              "sourceOutsideFootwear": 0
+            },
+            "rayPadNative": 114.2836332321167,
+            "minimumLeatherAheadOfSourceNative": 0.08388042449951172,
+            "maximumLeatherAheadOfSourceNative": 36.69746685028076,
+            "examples": []
+          }
+        },
+        "bootObjects": [
+          "Boot / plain leather foot -1",
+          "Boot / rounded last end -1 0",
+          "Boot / rounded last end -1 1",
+          "Boot / leather sole -1",
+          "Boot / low leather heel -1",
+          "Boot / stitched leather welt -1",
+          "Boot / leather toe seam -1",
+          "Boot / plain leather foot 1",
+          "Boot / rounded last end 1 0",
+          "Boot / rounded last end 1 1",
+          "Boot / leather sole 1",
+          "Boot / low leather heel 1",
+          "Boot / stitched leather welt 1",
+          "Boot / leather toe seam 1"
+        ],
+        "testedMaterials": [
+          "Leather"
+        ],
+        "excludedMaterials": [
+          "Metal",
+          "Edge"
+        ],
+        "scope": "Six orthographic directions on hidden source-foot nodes/interiors against evaluated leather shoe/sole/shaft union; finite rest coverage only, not native animation or full contact certification",
+        "sourceMeshContainsBothPhysicalSides": true
+      }
+    }
+  },
+  "inputFilesUnchanged": true,
+  "failures": []
+}

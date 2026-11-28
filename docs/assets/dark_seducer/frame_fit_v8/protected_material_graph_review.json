@@ -1,0 +1,70 @@
+{
+  "status": "PASS final protected material graphs equal V7",
+  "inputSha256": {
+    "referenceScene": "f84587496143af7933bc178268bb38a8fe4e26fb289dd43ac23529c288a244c2",
+    "candidateScene": "d128581b6276bb3024fa15dbb95bc85524fdc7a640059aba7a1e847642caade1",
+    "referenceProfile": "dece6ebcde83a93557efdbf5a5effe4266b71c4ec9936e5d7e60b33e307fa4be",
+    "candidateProfile": "72f7d6e6501da8b7aaf9885c5e45375be10cb544936774cffdbc9516d1660030"
+  },
+  "materialGraphEquality": {
+    "Cloth facing": true,
+    "Cloth seam": true,
+    "Dark engraving": true,
+    "Face eye white": true,
+    "Face iris": true,
+    "Face iris rim": true,
+    "Face pupil": true,
+    "Floor": true,
+    "Glove skin": true,
+    "Hair charcoal": true,
+    "Hair cool black": true,
+    "Hair soft black": true,
+    "Material": true,
+    "Own face color study / CC0 topology": true,
+    "Skin reference": true,
+    "Skirt cloth": true,
+    "Underwear reference": true
+  },
+  "materialProfileEquality": {
+    "Skirt cloth": true,
+    "Skin reference": true,
+    "Glove skin": true,
+    "Dark engraving": true,
+    "Face eye white": true,
+    "Face iris rim": true,
+    "Face iris": true,
+    "Face pupil": true,
+    "Face lips": true,
+    "Face recess": true,
+    "Hair charcoal": true,
+    "Hair soft black": true,
+    "Hair cool black": true,
+    "Cloth facing": true,
+    "Cloth seam": true
+  },
+  "surfaceDetailEquality": {
+    "Skirt cloth": true,
+    "Skin reference": true,
+    "Glove skin": true,
+    "Dark engraving": true,
+    "Face eye white": true,
+    "Face iris rim": true,
+    "Face iris": true,
+    "Face pupil": true,
+    "Face lips": true,
+    "Face recess": true,
+    "Hair charcoal": true,
+    "Hair soft black": true,
+    "Hair cool black": true,
+    "Cloth facing": true,
+    "Cloth seam": true
+  },
+  "inputFilesUnchanged": true,
+  "unusedProfileMaterialsAbsentInBothScenes": [
+    "Face lips",
+    "Face recess"
+  ],
+  "scope": "Exact material graph/default/link equality for all actual protected materials in saved A scenes, including body skin, source face materials, hair and continuous cloth; unused profile-only material names separately recorded. No geometry or runtime material validation.",
+  "checker": "reproduce_checks/check_protected_materials.py",
+  "checkerSha256": "862a8083020bac08916d35717ebb755564e57ab42a74fc6f5349b34aa38811cf"
+}

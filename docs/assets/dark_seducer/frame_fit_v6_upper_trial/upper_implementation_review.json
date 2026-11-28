@@ -1,0 +1,65 @@
+{
+  "status": "IMPLEMENTED / reviewed upper armor candidate; bounded clearance and historical checks, full upper-arm clearance KNOWN ISSUE",
+  "upperSectionsFile": "/private/tmp/requiem_v6_upper_sections.json",
+  "upperSectionsSha256": "3ea537cac91f26afed2ff904d0bd89e20ce0ecfa2c5ad5a9cbcf09de97c72e8f",
+  "functionSha256": {
+    "concept_cuirass": "7e58673271ac33d95190a3ecc6848fb6a9e7e6ff8791dad3db38b980cd96a9c2",
+    "concept_shoulders": "2f9f0670117d5e4a4a3226cf04ab72c7e897035f0024125056a139346e7658de"
+  },
+  "actualGeometryReceipt": {
+    "file": "upper_actual_fit_check.json",
+    "sha256": "77bab0a8c4a119a9242238a90a0e95348a076d7c3dd4c9eb6aec35ea4d2d1fd6"
+  },
+  "reviewedImages": [
+    {
+      "file": "detail_armor_chest.png",
+      "sha256": "cafca5e07caf68bb21e52276118e85ff54939f0856254dd33a32b8d9302df551"
+    },
+    {
+      "file": "detail_armor_shoulder.png",
+      "sha256": "c09488a5546f82e82ef2bc481344e7ca570f5e67815bb80ad28f2b3fd14e8bdc"
+    },
+    {
+      "file": "detail_armor_open_back.png",
+      "sha256": "e43892dfd49e1edd0def3303e0cfa80ff0bca6dab4a6995325dee5efe413be6f"
+    }
+  ],
+  "changes": [
+    "Closed historical chest backing retained; separately formed curved leaf faces and an underbust band create real relief, with crescent/pendant following the outward facing surface.",
+    "The band stays in the front sector and no longer adds its own upper-arm contacts.",
+    "Compact pauldrons have deeper crowns and returned hems while XY footprint stays within V5.",
+    "Existing back buckle frames have crossbars/tongues.",
+    "Historical V5 without formedPanels/formedCap reproduces its upper object names, faces and positions exactly."
+  ],
+  "checks": [
+    {
+      "pose": "t",
+      "historicalMaximumCoordinateErrorNative": 0.0,
+      "backingMaximumCoordinateErrorNative": 0.0,
+      "shoulderMaximumXYGrowthNative": -0.09679603576660156,
+      "minimumNewPanelBodyGapNative": 0.7497278544017867,
+      "newPanelBodyCrossings": 0,
+      "newPanelNonManifoldEdges": 0,
+      "baselineRawUpperArmPairHits": 1995,
+      "newRawUpperArmPairHits": 1871
+    },
+    {
+      "pose": "a",
+      "historicalMaximumCoordinateErrorNative": 0.0,
+      "backingMaximumCoordinateErrorNative": 0.0,
+      "shoulderMaximumXYGrowthNative": -0.09679603576660156,
+      "minimumNewPanelBodyGapNative": 0.5074330369256277,
+      "newPanelBodyCrossings": 0,
+      "newPanelNonManifoldEdges": 0,
+      "baselineRawUpperArmPairHits": 1556,
+      "newRawUpperArmPairHits": 1569
+    }
+  ],
+  "remaining": [
+    "Strict raw BODY UpperArm contacts remain in V5 and V6, including the unchanged backing; this review does not establish zero whole-arm collision. Internal segmented-cap versus exposed-skin contacts have not all been classified.",
+    "No obvious new exposed skin-over-metal fragment was visible in these three actual static images; this does not replace all-angle or animation acceptance.",
+    "Metal shading/production maps, broader poses and final user art acceptance remain unfinished."
+  ],
+  "sourceBodyHeadNeckRigModifiedByThisTask": false,
+  "mainProfileModifiedByThisTask": false
+}

@@ -1,0 +1,33 @@
+{
+  "status": "INSPECTED final V7 actual boot shape; final user art/native acceptance remains UNTESTED",
+  "profileSha256": "dece6ebcde83a93557efdbf5a5effe4266b71c4ec9936e5d7e60b33e307fa4be",
+  "buildReportSha256": "942ba41368d79734fc64e4cbc48b4d0deca0e2939aa50ad883f36d38b62d4fd7",
+  "reviewedSheets": [
+    {
+      "file": "boots_before_after.png",
+      "sha256": "24230b171b7eb64471194aceef0931d78396db54cc100b917849bc7fd9db1881"
+    },
+    {
+      "file": "boot_concept_comparison.png",
+      "sha256": "9fc7a560df90b1cc92940e0e45a2815e04e5704812efc2db0519cf841eb76398"
+    },
+    {
+      "file": "boot_turnaround.png",
+      "sha256": "d485489defb9d814050636ff936a306361085237ce547c5fd362529d9726e10b"
+    },
+    {
+      "file": "armor_poses.png",
+      "sha256": "9213259a5a9adbec393dbd0d3008b3946b56bd6aeef8f2c5bc9f2e83676b8621"
+    }
+  ],
+  "method": "Actual model renders; fixed crops, uniform display resize and labels only. Drawn concept is an approximate shape reference with separate display scale.",
+  "observations": [
+    "The old inflated instep and independent cut shaft edge are removed; a continuous leather ankle joins the compact foot.",
+    "Forefoot follows the source outward axis, with a rounded compact toe, a fitted sole and low heel.",
+    "Toe seam follows actual upper and ends at the sole rather than floating.",
+    "Rear leather retains slight surface unevenness; final wrinkle/sculpt/UV/material finish is not accepted.",
+    "Step and sit gallery views inspected; inherited hip/cloth issues remain separate.",
+    "Four relative-foot-flex PNGs independently inspected with hashes in foot_flex_review.json."
+  ],
+  "scope": "No anatomy/body change, no native animation/export test or all-motion guarantee."
+}

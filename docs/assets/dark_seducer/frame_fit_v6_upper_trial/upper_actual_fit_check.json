@@ -1,0 +1,4408 @@
+{
+  "status": "MEASURED bounded T/A upper armor projection, upper-arm intersection and historical V5 replay",
+  "profileSha256": "76cd707ccf6729204580b847f11c13b31210688a113fd1a97448b81a28174bfe",
+  "results": [
+    {
+      "pose": "t",
+      "sourceSceneSha256": "dfc092053b18fd66a00c73fd75fba1f79530f640bccaca424c65a5b70a1100e1",
+      "sourceSceneUnchanged": true,
+      "baselineSceneSha256": "127a67675847a4fcd8a8d6ddea990016a8993d0f1b4fc06caf27ddbaf1eb9d24",
+      "historicalReplaySceneSha256": "4953f765f949aa525b2c7eec3aa31449293307f80baf2c6e30094b31c98023b4",
+      "historicalMaximumCoordinateErrorNative": 0.0,
+      "historicalObjectNamesAndFacesUnchanged": true,
+      "closedBackingMaximumCoordinateErrorNative": 0.0,
+      "closedBackingFacesUnchanged": true,
+      "shoulderXYMaximumOutwardGrowthNative": -0.09679603576660156,
+      "oldShoulderXYBounds": [
+        [
+          -20.599328994750977,
+          -3.079282283782959
+        ],
+        [
+          20.59933090209961,
+          6.474681377410889
+        ]
+      ],
+      "newShoulderXYBounds": [
+        [
+          -20.435073852539062,
+          -2.9824862480163574
+        ],
+        [
+          20.435070037841797,
+          6.318767070770264
+        ]
+      ],
+      "panels": [
+        {
+          "mesh": "Cuirass / formed leaf -1 0",
+          "samples": 13763,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.7520996837337393,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        },
+        {
+          "mesh": "Cuirass / formed leaf -1 1",
+          "samples": 10874,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.7921886142139449,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        },
+        {
+          "mesh": "Cuirass / formed leaf 1 0",
+          "samples": 13763,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.7521004759745296,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        },
+        {
+          "mesh": "Cuirass / formed leaf 1 1",
+          "samples": 10874,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.792184705902363,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        },
+        {
+          "mesh": "Cuirass / formed underbust band",
+          "samples": 4964,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.7497278544017867,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        }
+      ],
+      "baselineUpperArmCrossings": 1995,
+      "baselineUpperArmCollisionMeshes": [
+        {
+          "mesh": "Cuirass / continuous closed front",
+          "crossings": 333,
+          "examples": [
+            {
+              "ownTriangle": 8973,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.356546401977539,
+                3.2604963779449463,
+                112.62127685546875
+              ]
+            },
+            {
+              "ownTriangle": 8972,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.53734016418457,
+                3.2336080074310303,
+                112.64700317382812
+              ]
+            },
+            {
+              "ownTriangle": 7156,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.53734016418457,
+                3.2336080074310303,
+                112.64700317382812
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / upper rim",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 960,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.465921401977539,
+                3.220712661743164,
+                112.70387268066406
+              ]
+            },
+            {
+              "ownTriangle": 961,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.51052188873291,
+                3.2345972061157227,
+                112.65172576904297
+              ]
+            },
+            {
+              "ownTriangle": 974,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.528206825256348,
+                3.239675521850586,
+                112.63227081298828
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / side rim L",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 189,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.758447647094727,
+                1.4106305837631226,
+                105.18870544433594
+              ]
+            },
+            {
+              "ownTriangle": 186,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.758447647094727,
+                1.4106305837631226,
+                105.18870544433594
+              ]
+            },
+            {
+              "ownTriangle": 184,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.73217487335205,
+                1.4663162231445312,
+                105.20042419433594
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / side rim R",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 189,
+              "bodyTriangle": 2114,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.737009048461914,
+                1.4560703039169312,
+                105.1982650756836
+              ]
+            },
+            {
+              "ownTriangle": 188,
+              "bodyTriangle": 2114,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.73217487335205,
+                1.4663161039352417,
+                105.20042419433594
+              ]
+            },
+            {
+              "ownTriangle": 186,
+              "bodyTriangle": 2114,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.758447647094727,
+                1.4106305837631226,
+                105.18870544433594
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / raised leaf rib -1 2",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 488,
+              "bodyTriangle": 358,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.347762107849121,
+                3.4707508087158203,
+                110.81472778320312
+              ]
+            },
+            {
+              "ownTriangle": 491,
+              "bodyTriangle": 358,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.347762107849121,
+                3.4707510471343994,
+                110.81472778320312
+              ]
+            },
+            {
+              "ownTriangle": 489,
+              "bodyTriangle": 358,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.36103343963623,
+                3.4802474975585938,
+                110.74174499511719
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / raised leaf rib 1 2",
+          "crossings": 38,
+          "examples": [
+            {
+              "ownTriangle": 492,
+              "bodyTriangle": 1422,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.34821891784668,
+                3.4720656871795654,
+                110.80513000488281
+              ]
+            },
+            {
+              "ownTriangle": 493,
+              "bodyTriangle": 1422,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.369787216186523,
+                3.476867914199829,
+                110.76268005371094
+              ]
+            },
+            {
+              "ownTriangle": 495,
+              "bodyTriangle": 1422,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.34821891784668,
+                3.4720656871795654,
+                110.80513000488281
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / lateral strap -1",
+          "crossings": 5,
+          "examples": [
+            {
+              "ownTriangle": 15,
+              "bodyTriangle": 17,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.957287788391113,
+                2.6804873943328857,
+                105.8907241821289
+              ]
+            },
+            {
+              "ownTriangle": 12,
+              "bodyTriangle": 1049,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.631569862365723,
+                1.7611585855484009,
+                105.3052978515625
+              ]
+            },
+            {
+              "ownTriangle": 12,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.58139705657959,
+                1.6069552898406982,
+                105.13614654541016
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / lateral strap 1",
+          "crossings": 7,
+          "examples": [
+            {
+              "ownTriangle": 15,
+              "bodyTriangle": 1081,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.952330589294434,
+                2.6598894596099854,
+                105.8817367553711
+              ]
+            },
+            {
+              "ownTriangle": 14,
+              "bodyTriangle": 1081,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.957287788391113,
+                2.6804873943328857,
+                105.89071655273438
+              ]
+            },
+            {
+              "ownTriangle": 12,
+              "bodyTriangle": 1081,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.942350387573242,
+                2.6327662467956543,
+                105.86666107177734
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed leaf 0",
+          "crossings": 304,
+          "examples": [
+            {
+              "ownTriangle": 3177,
+              "bodyTriangle": 732,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -17.969703674316406,
+                2.4088122844696045,
+                112.44966888427734
+              ]
+            },
+            {
+              "ownTriangle": 3177,
+              "bodyTriangle": 807,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.044702529907227,
+                2.4521615505218506,
+                112.37348175048828
+              ]
+            },
+            {
+              "ownTriangle": 3177,
+              "bodyTriangle": 805,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.044702529907227,
+                2.4521615505218506,
+                112.37348175048828
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed edge 0",
+          "crossings": 16,
+          "examples": [
+            {
+              "ownTriangle": 68,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.379011154174805,
+                2.9189181327819824,
+                111.13143157958984
+              ]
+            },
+            {
+              "ownTriangle": 69,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.405128479003906,
+                2.918520927429199,
+                111.13909149169922
+              ]
+            },
+            {
+              "ownTriangle": 66,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.448976516723633,
+                2.9178638458251953,
+                111.15190887451172
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / inset leaf rim 0",
+          "crossings": 38,
+          "examples": [
+            {
+              "ownTriangle": 64,
+              "bodyTriangle": 854,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.381301879882812,
+                2.2828850746154785,
+                112.49742126464844
+              ]
+            },
+            {
+              "ownTriangle": 67,
+              "bodyTriangle": 854,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.381301879882812,
+                2.2828850746154785,
+                112.49742126464844
+              ]
+            },
+            {
+              "ownTriangle": 68,
+              "bodyTriangle": 854,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.303998947143555,
+                2.28438663482666,
+                112.50411224365234
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / etched curl -1",
+          "crossings": 46,
+          "examples": [
+            {
+              "ownTriangle": 376,
+              "bodyTriangle": 530,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.461552619934082,
+                0.774803876876831,
+                114.27114868164062
+              ]
+            },
+            {
+              "ownTriangle": 374,
+              "bodyTriangle": 530,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.440825462341309,
+                0.7375143766403198,
+                114.28357696533203
+              ]
+            },
+            {
+              "ownTriangle": 377,
+              "bodyTriangle": 530,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.451642990112305,
+                0.756974995136261,
+                114.27709197998047
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / etched curl 1",
+          "crossings": 78,
+          "examples": [
+            {
+              "ownTriangle": 334,
+              "bodyTriangle": 705,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.37161922454834,
+                0.9747875928878784,
+                114.23504638671875
+              ]
+            },
+            {
+              "ownTriangle": 334,
+              "bodyTriangle": 525,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.370281219482422,
+                0.9556125402450562,
+                114.24180603027344
+              ]
+            },
+            {
+              "ownTriangle": 335,
+              "bodyTriangle": 705,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.37161922454834,
+                0.9747875928878784,
+                114.23504638671875
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed leaf 1",
+          "crossings": 215,
+          "examples": [
+            {
+              "ownTriangle": 2465,
+              "bodyTriangle": 713,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -16.455528259277344,
+                2.7401559352874756,
+                112.39756774902344
+              ]
+            },
+            {
+              "ownTriangle": 526,
+              "bodyTriangle": 710,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.657635688781738,
+                2.645474672317505,
+                112.91859436035156
+              ]
+            },
+            {
+              "ownTriangle": 527,
+              "bodyTriangle": 736,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.822249412536621,
+                2.611318826675415,
+                112.91292572021484
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed edge 1",
+          "crossings": 16,
+          "examples": [
+            {
+              "ownTriangle": 50,
+              "bodyTriangle": 619,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.4755916595459,
+                2.8025126457214355,
+                109.87699890136719
+              ]
+            },
+            {
+              "ownTriangle": 53,
+              "bodyTriangle": 619,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.418556213378906,
+                2.7917280197143555,
+                109.86293029785156
+              ]
+            },
+            {
+              "ownTriangle": 52,
+              "bodyTriangle": 619,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.404930114746094,
+                2.789144277572632,
+                109.85955810546875
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / inset leaf rim 1",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 67,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.291013717651367,
+                2.9222421646118164,
+                111.09541320800781
+              ]
+            },
+            {
+              "ownTriangle": 66,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.279705047607422,
+                2.9205520153045654,
+                111.10164642333984
+              ]
+            },
+            {
+              "ownTriangle": 64,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.316680908203125,
+                2.9260780811309814,
+                111.08125305175781
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / leaf spine 1",
+          "crossings": 24,
+          "examples": [
+            {
+              "ownTriangle": 73,
+              "bodyTriangle": 709,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -16.41731071472168,
+                2.584449291229248,
+                112.71369171142578
+              ]
+            },
+            {
+              "ownTriangle": 70,
+              "bodyTriangle": 710,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -16.394908905029297,
+                2.556546211242676,
+                112.77759552001953
+              ]
+            },
+            {
+              "ownTriangle": 70,
+              "bodyTriangle": 709,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -16.395090103149414,
+                2.574801206588745,
+                112.73907470703125
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed leaf 0",
+          "crossings": 283,
+          "examples": [
+            {
+              "ownTriangle": 1422,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.658656120300293,
+                3.0924673080444336,
+                112.97932434082031
+              ]
+            },
+            {
+              "ownTriangle": 3367,
+              "bodyTriangle": 1426,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.95750904083252,
+                3.1798088550567627,
+                112.66734313964844
+              ]
+            },
+            {
+              "ownTriangle": 1567,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.658655166625977,
+                3.0924673080444336,
+                112.97932434082031
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed edge 0",
+          "crossings": 16,
+          "examples": [
+            {
+              "ownTriangle": 69,
+              "bodyTriangle": 1928,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                19.486968994140625,
+                2.9240951538085938,
+                111.12812042236328
+              ]
+            },
+            {
+              "ownTriangle": 68,
+              "bodyTriangle": 1928,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                19.511789321899414,
+                2.9281680583953857,
+                111.11256408691406
+              ]
+            },
+            {
+              "ownTriangle": 66,
+              "bodyTriangle": 1928,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                19.448974609375,
+                2.917863607406616,
+                111.15191650390625
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / inset leaf rim 0",
+          "crossings": 38,
+          "examples": [
+            {
+              "ownTriangle": 439,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.74549674987793,
+                3.0919456481933594,
+                112.95375061035156
+              ]
+            },
+            {
+              "ownTriangle": 441,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.75438404083252,
+                3.1164228916168213,
+                112.91172790527344
+              ]
+            },
+            {
+              "ownTriangle": 438,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.744948387145996,
+                3.1118061542510986,
+                112.92201232910156
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / etched curl -1",
+          "crossings": 44,
+          "examples": [
+            {
+              "ownTriangle": 7,
+              "bodyTriangle": 1606,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                15.841194152832031,
+                -0.08868897706270218,
+                114.15025329589844
+              ]
+            },
+            {
+              "ownTriangle": 4,
+              "bodyTriangle": 1606,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                15.841194152832031,
+                -0.08868897706270218,
+                114.15025329589844
+              ]
+            },
+            {
+              "ownTriangle": 2,
+              "bodyTriangle": 1606,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                15.835909843444824,
+                -0.17216461896896362,
+                114.16631317138672
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / etched curl 1",
+          "crossings": 78,
+          "examples": [
+            {
+              "ownTriangle": 571,
+              "bodyTriangle": 1589,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                14.236659049987793,
+                0.3655329942703247,
+                114.25960540771484
+              ]
+            },
+            {
+              "ownTriangle": 570,
+              "bodyTriangle": 1589,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                14.238012313842773,
+                0.36823052167892456,
+                114.25885009765625
+              ]
+            },
+            {
+              "ownTriangle": 573,
+              "bodyTriangle": 1589,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                14.238012313842773,
+                0.36823058128356934,
+                114.25885009765625
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed leaf 1",
+          "crossings": 212,
+          "examples": [
+            {
+              "ownTriangle": 694,
+              "bodyTriangle": 1447,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                14.01483154296875,
+                2.819066047668457,
+                112.75165557861328
+              ]
+            },
+            {
+              "ownTriangle": 696,
+              "bodyTriangle": 1447,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.814515113830566,
+                2.8495731353759766,
+                112.70201873779297
+              ]
+            },
+            {
+              "ownTriangle": 2638,
+              "bodyTriangle": 1436,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.708151817321777,
+                3.0593059062957764,
+                112.2291030883789
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed edge 1",
+          "crossings": 16,
+          "examples": [
+            {
+              "ownTriangle": 53,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.52503204345703,
+                2.788541793823242,
+                109.85244750976562
+              ]
+            },
+            {
+              "ownTriangle": 52,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.538707733154297,
+                2.784681558609009,
+                109.84565734863281
+              ]
+            },
+            {
+              "ownTriangle": 50,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.475589752197266,
+                2.8025081157684326,
+                109.87700653076172
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / inset leaf rim 1",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 457,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.699070930480957,
+                3.4648756980895996,
+                111.51734924316406
+              ]
+            },
+            {
+              "ownTriangle": 455,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.701437950134277,
+                3.4571516513824463,
+                111.5568618774414
+              ]
+            },
+            {
+              "ownTriangle": 454,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.691892623901367,
+                3.4634511470794678,
+                111.5291519165039
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / leaf spine 1",
+          "crossings": 24,
+          "examples": [
+            {
+              "ownTriangle": 88,
+              "bodyTriangle": 1777,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                16.629179000854492,
+                2.595770835876465,
+                112.61597442626953
+              ]
+            },
+            {
+              "ownTriangle": 89,
+              "bodyTriangle": 1777,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                16.628719329833984,
+                2.5929923057556152,
+                112.6215591430664
+              ]
+            },
+            {
+              "ownTriangle": 90,
+              "bodyTriangle": 1777,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                16.562376022338867,
+                2.6129777431488037,
+                112.6067123413086
+              ]
+            }
+          ]
+        }
+      ],
+      "upperArmCrossings": 1871,
+      "upperArmCollisionMeshes": [
+        {
+          "mesh": "Cuirass / continuous closed front",
+          "crossings": 333,
+          "examples": [
+            {
+              "ownTriangle": 8973,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.356546401977539,
+                3.2604963779449463,
+                112.62127685546875
+              ]
+            },
+            {
+              "ownTriangle": 8972,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.53734016418457,
+                3.2336080074310303,
+                112.64700317382812
+              ]
+            },
+            {
+              "ownTriangle": 7156,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.53734016418457,
+                3.2336080074310303,
+                112.64700317382812
+              ]
+            },
+            {
+              "ownTriangle": 7158,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.61152458190918,
+                3.2307093143463135,
+                112.63436889648438
+              ]
+            },
+            {
+              "ownTriangle": 7159,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.626473426818848,
+                3.232635498046875,
+                112.62466430664062
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / upper rim",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 960,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.465921401977539,
+                3.220712661743164,
+                112.70387268066406
+              ]
+            },
+            {
+              "ownTriangle": 961,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.51052188873291,
+                3.2345972061157227,
+                112.65172576904297
+              ]
+            },
+            {
+              "ownTriangle": 974,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.528206825256348,
+                3.239675521850586,
+                112.63227081298828
+              ]
+            },
+            {
+              "ownTriangle": 975,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.514277458190918,
+                3.2594571113586426,
+                112.57980346679688
+              ]
+            },
+            {
+              "ownTriangle": 972,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.50949478149414,
+                3.265691041946411,
+                112.5633773803711
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / side rim L",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 189,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.758447647094727,
+                1.4106305837631226,
+                105.18870544433594
+              ]
+            },
+            {
+              "ownTriangle": 186,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.758447647094727,
+                1.4106305837631226,
+                105.18870544433594
+              ]
+            },
+            {
+              "ownTriangle": 184,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.73217487335205,
+                1.4663162231445312,
+                105.20042419433594
+              ]
+            },
+            {
+              "ownTriangle": 187,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.754226684570312,
+                1.4195764064788818,
+                105.19058990478516
+              ]
+            },
+            {
+              "ownTriangle": 185,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.722829818725586,
+                1.4700208902359009,
+                105.19275665283203
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / side rim R",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 189,
+              "bodyTriangle": 2114,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.737009048461914,
+                1.4560703039169312,
+                105.1982650756836
+              ]
+            },
+            {
+              "ownTriangle": 188,
+              "bodyTriangle": 2114,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.73217487335205,
+                1.4663161039352417,
+                105.20042419433594
+              ]
+            },
+            {
+              "ownTriangle": 186,
+              "bodyTriangle": 2114,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.758447647094727,
+                1.4106305837631226,
+                105.18870544433594
+              ]
+            },
+            {
+              "ownTriangle": 190,
+              "bodyTriangle": 2114,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.677821159362793,
+                1.4878637790679932,
+                105.15582275390625
+              ]
+            },
+            {
+              "ownTriangle": 187,
+              "bodyTriangle": 2114,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.756148338317871,
+                1.4029828310012817,
+                105.18052673339844
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / lateral strap -1",
+          "crossings": 5,
+          "examples": [
+            {
+              "ownTriangle": 15,
+              "bodyTriangle": 17,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.957287788391113,
+                2.6804873943328857,
+                105.8907241821289
+              ]
+            },
+            {
+              "ownTriangle": 12,
+              "bodyTriangle": 1049,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.631569862365723,
+                1.7611585855484009,
+                105.3052978515625
+              ]
+            },
+            {
+              "ownTriangle": 12,
+              "bodyTriangle": 1050,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.58139705657959,
+                1.6069552898406982,
+                105.13614654541016
+              ]
+            },
+            {
+              "ownTriangle": 12,
+              "bodyTriangle": 17,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.94234848022461,
+                2.632761001586914,
+                105.86666107177734
+              ]
+            },
+            {
+              "ownTriangle": 12,
+              "bodyTriangle": 18,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.760711669921875,
+                2.1323304176330566,
+                105.59086608886719
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / lateral strap 1",
+          "crossings": 7,
+          "examples": [
+            {
+              "ownTriangle": 15,
+              "bodyTriangle": 1081,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.952330589294434,
+                2.6598894596099854,
+                105.8817367553711
+              ]
+            },
+            {
+              "ownTriangle": 14,
+              "bodyTriangle": 1081,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.957287788391113,
+                2.6804873943328857,
+                105.89071655273438
+              ]
+            },
+            {
+              "ownTriangle": 12,
+              "bodyTriangle": 1081,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.942350387573242,
+                2.6327662467956543,
+                105.86666107177734
+              ]
+            },
+            {
+              "ownTriangle": 12,
+              "bodyTriangle": 1082,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.707657814025879,
+                2.1137051582336426,
+                105.50113677978516
+              ]
+            },
+            {
+              "ownTriangle": 13,
+              "bodyTriangle": 2114,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.58139705657959,
+                1.6069552898406982,
+                105.13614654541016
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed leaf 0",
+          "crossings": 324,
+          "examples": [
+            {
+              "ownTriangle": 3176,
+              "bodyTriangle": 731,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -17.838285446166992,
+                2.1058006286621094,
+                112.8199462890625
+              ]
+            },
+            {
+              "ownTriangle": 3176,
+              "bodyTriangle": 732,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.00046730041504,
+                2.2548818588256836,
+                112.60688018798828
+              ]
+            },
+            {
+              "ownTriangle": 1374,
+              "bodyTriangle": 731,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.2225341796875,
+                1.8813396692276,
+                112.9258041381836
+              ]
+            },
+            {
+              "ownTriangle": 1374,
+              "bodyTriangle": 732,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.322839736938477,
+                1.973774790763855,
+                112.8000717163086
+              ]
+            },
+            {
+              "ownTriangle": 3175,
+              "bodyTriangle": 731,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -17.770320892333984,
+                2.031846761703491,
+                112.90606689453125
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed edge 0",
+          "crossings": 16,
+          "examples": [
+            {
+              "ownTriangle": 68,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.224077224731445,
+                2.9155547618865967,
+                111.11531829833984
+              ]
+            },
+            {
+              "ownTriangle": 69,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.25834083557129,
+                2.915055274963379,
+                111.12525939941406
+              ]
+            },
+            {
+              "ownTriangle": 66,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.29410171508789,
+                2.9145419597625732,
+                111.1355972290039
+              ]
+            },
+            {
+              "ownTriangle": 67,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.3253116607666,
+                2.9197094440460205,
+                111.11579895019531
+              ]
+            },
+            {
+              "ownTriangle": 64,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.356775283813477,
+                2.924917459487915,
+                111.0958480834961
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / returned leaf hem 0",
+          "crossings": 33,
+          "examples": [
+            {
+              "ownTriangle": 1595,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.119686126708984,
+                2.9342968463897705,
+                110.99663543701172
+              ]
+            },
+            {
+              "ownTriangle": 614,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.966936111450195,
+                2.9596245288848877,
+                110.83373260498047
+              ]
+            },
+            {
+              "ownTriangle": 615,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.976526260375977,
+                2.9558396339416504,
+                110.855224609375
+              ]
+            },
+            {
+              "ownTriangle": 613,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.96826934814453,
+                2.9605512619018555,
+                110.82926177978516
+              ]
+            },
+            {
+              "ownTriangle": 612,
+              "bodyTriangle": 864,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.96826934814453,
+                2.9605512619018555,
+                110.82926177978516
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / inset leaf rim 0",
+          "crossings": 34,
+          "examples": [
+            {
+              "ownTriangle": 50,
+              "bodyTriangle": 732,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.195035934448242,
+                1.9983159303665161,
+                112.81836700439453
+              ]
+            },
+            {
+              "ownTriangle": 53,
+              "bodyTriangle": 732,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.175832748413086,
+                2.013827085494995,
+                112.8082046508789
+              ]
+            },
+            {
+              "ownTriangle": 52,
+              "bodyTriangle": 732,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.158552169799805,
+                2.027796745300293,
+                112.7990493774414
+              ]
+            },
+            {
+              "ownTriangle": 55,
+              "bodyTriangle": 732,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.15302276611328,
+                2.049065113067627,
+                112.77777862548828
+              ]
+            },
+            {
+              "ownTriangle": 54,
+              "bodyTriangle": 732,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -18.145809173583984,
+                2.07686710357666,
+                112.74996948242188
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed leaf 1",
+          "crossings": 228,
+          "examples": [
+            {
+              "ownTriangle": 2327,
+              "bodyTriangle": 710,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.774557113647461,
+                2.639566421508789,
+                112.87709045410156
+              ]
+            },
+            {
+              "ownTriangle": 2326,
+              "bodyTriangle": 710,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.856480598449707,
+                2.6244497299194336,
+                112.8736572265625
+              ]
+            },
+            {
+              "ownTriangle": 2325,
+              "bodyTriangle": 710,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.955471992492676,
+                2.6097750663757324,
+                112.8611068725586
+              ]
+            },
+            {
+              "ownTriangle": 2324,
+              "bodyTriangle": 710,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -16.03809356689453,
+                2.5967817306518555,
+                112.85237884521484
+              ]
+            },
+            {
+              "ownTriangle": 2323,
+              "bodyTriangle": 710,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -16.182680130004883,
+                2.5787432193756104,
+                112.82612609863281
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed edge 1",
+          "crossings": 16,
+          "examples": [
+            {
+              "ownTriangle": 50,
+              "bodyTriangle": 619,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.309221267700195,
+                2.7902145385742188,
+                109.86617279052734
+              ]
+            },
+            {
+              "ownTriangle": 53,
+              "bodyTriangle": 619,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.25703239440918,
+                2.780466318130493,
+                109.8534927368164
+              ]
+            },
+            {
+              "ownTriangle": 52,
+              "bodyTriangle": 619,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.238523483276367,
+                2.7769992351531982,
+                109.8489761352539
+              ]
+            },
+            {
+              "ownTriangle": 55,
+              "bodyTriangle": 619,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.20985984802246,
+                2.7486319541931152,
+                109.80574035644531
+              ]
+            },
+            {
+              "ownTriangle": 54,
+              "bodyTriangle": 619,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.201560974121094,
+                2.7404115200042725,
+                109.793212890625
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / returned leaf hem 1",
+          "crossings": 26,
+          "examples": [
+            {
+              "ownTriangle": 1592,
+              "bodyTriangle": 619,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.219396591186523,
+                2.7578179836273193,
+                109.81973266601562
+              ]
+            },
+            {
+              "ownTriangle": 1592,
+              "bodyTriangle": 618,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.012571334838867,
+                2.6625967025756836,
+                109.68260955810547
+              ]
+            },
+            {
+              "ownTriangle": 1593,
+              "bodyTriangle": 618,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -20.012571334838867,
+                2.6625967025756836,
+                109.68260955810547
+              ]
+            },
+            {
+              "ownTriangle": 606,
+              "bodyTriangle": 618,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.955364227294922,
+                2.627345085144043,
+                109.63285064697266
+              ]
+            },
+            {
+              "ownTriangle": 607,
+              "bodyTriangle": 618,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.957416534423828,
+                2.6294777393341064,
+                109.63595581054688
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / inset leaf rim 1",
+          "crossings": 36,
+          "examples": [
+            {
+              "ownTriangle": 67,
+              "bodyTriangle": 863,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.157447814941406,
+                2.8857767581939697,
+                111.22383880615234
+              ]
+            },
+            {
+              "ownTriangle": 66,
+              "bodyTriangle": 863,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.14475440979004,
+                2.8826346397399902,
+                111.23116302490234
+              ]
+            },
+            {
+              "ownTriangle": 64,
+              "bodyTriangle": 863,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.181495666503906,
+                2.8917293548583984,
+                111.20996856689453
+              ]
+            },
+            {
+              "ownTriangle": 68,
+              "bodyTriangle": 863,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.10462760925293,
+                2.882345676422119,
+                111.21809387207031
+              ]
+            },
+            {
+              "ownTriangle": 69,
+              "bodyTriangle": 863,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -19.11835289001465,
+                2.882441997528076,
+                111.22257232666016
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / leaf spine 1",
+          "crossings": 24,
+          "examples": [
+            {
+              "ownTriangle": 38,
+              "bodyTriangle": 735,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.786703109741211,
+                2.0464069843292236,
+                113.32796478271484
+              ]
+            },
+            {
+              "ownTriangle": 39,
+              "bodyTriangle": 735,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.736175537109375,
+                1.984114170074463,
+                113.3759994506836
+              ]
+            },
+            {
+              "ownTriangle": 39,
+              "bodyTriangle": 743,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.7186279296875,
+                1.9631893634796143,
+                113.39128875732422
+              ]
+            },
+            {
+              "ownTriangle": 36,
+              "bodyTriangle": 743,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.7186279296875,
+                1.9631894826889038,
+                113.39128875732422
+              ]
+            },
+            {
+              "ownTriangle": 37,
+              "bodyTriangle": 743,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -15.731266021728516,
+                1.9215960502624512,
+                113.41084289550781
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed leaf 0",
+          "crossings": 315,
+          "examples": [
+            {
+              "ownTriangle": 3367,
+              "bodyTriangle": 1426,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.81020736694336,
+                3.209347724914551,
+                112.63267517089844
+              ]
+            },
+            {
+              "ownTriangle": 3367,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.998476028442383,
+                3.087906837463379,
+                112.8833236694336
+              ]
+            },
+            {
+              "ownTriangle": 3367,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.860749244689941,
+                3.1852428913116455,
+                112.69376373291016
+              ]
+            },
+            {
+              "ownTriangle": 3510,
+              "bodyTriangle": 1426,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.81020736694336,
+                3.209347724914551,
+                112.63267517089844
+              ]
+            },
+            {
+              "ownTriangle": 3511,
+              "bodyTriangle": 1426,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.643818855285645,
+                3.293684244155884,
+                112.41400146484375
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed edge 0",
+          "crossings": 16,
+          "examples": [
+            {
+              "ownTriangle": 66,
+              "bodyTriangle": 1928,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                19.294097900390625,
+                2.914541244506836,
+                111.13560485839844
+              ]
+            },
+            {
+              "ownTriangle": 69,
+              "bodyTriangle": 1928,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                19.324939727783203,
+                2.9196462631225586,
+                111.11605072021484
+              ]
+            },
+            {
+              "ownTriangle": 68,
+              "bodyTriangle": 1928,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                19.356773376464844,
+                2.9249165058135986,
+                111.09585571289062
+              ]
+            },
+            {
+              "ownTriangle": 71,
+              "bodyTriangle": 1928,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                19.365171432495117,
+                2.9319851398468018,
+                111.06138610839844
+              ]
+            },
+            {
+              "ownTriangle": 70,
+              "bodyTriangle": 1928,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                19.37537384033203,
+                2.9405975341796875,
+                111.01937866210938
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / returned leaf hem 0",
+          "crossings": 33,
+          "examples": [
+            {
+              "ownTriangle": 1641,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.35193157196045,
+                3.4407451152801514,
+                111.88214111328125
+              ]
+            },
+            {
+              "ownTriangle": 796,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.379834175109863,
+                3.4409353733062744,
+                111.8622817993164
+              ]
+            },
+            {
+              "ownTriangle": 798,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.396248817443848,
+                3.4433000087738037,
+                111.8378677368164
+              ]
+            },
+            {
+              "ownTriangle": 797,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.392909049987793,
+                3.4428203105926514,
+                111.84282684326172
+              ]
+            },
+            {
+              "ownTriangle": 799,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.390095710754395,
+                3.447525978088379,
+                111.81814575195312
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / inset leaf rim 0",
+          "crossings": 34,
+          "examples": [
+            {
+              "ownTriangle": 442,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.836008071899414,
+                2.9742558002471924,
+                113.11531829833984
+              ]
+            },
+            {
+              "ownTriangle": 445,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.839510917663574,
+                2.972642660140991,
+                113.1168441772461
+              ]
+            },
+            {
+              "ownTriangle": 444,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.872685432434082,
+                2.9573659896850586,
+                113.13130187988281
+              ]
+            },
+            {
+              "ownTriangle": 447,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.872764587402344,
+                2.954526901245117,
+                113.1358413696289
+              ]
+            },
+            {
+              "ownTriangle": 433,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.871474266052246,
+                2.932140827178955,
+                113.17219543457031
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed leaf 1",
+          "crossings": 221,
+          "examples": [
+            {
+              "ownTriangle": 2638,
+              "bodyTriangle": 1447,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.930280685424805,
+                2.8858721256256104,
+                112.63410949707031
+              ]
+            },
+            {
+              "ownTriangle": 2641,
+              "bodyTriangle": 1447,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.593733787536621,
+                2.96616268157959,
+                112.49871826171875
+              ]
+            },
+            {
+              "ownTriangle": 2640,
+              "bodyTriangle": 1447,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.593733787536621,
+                2.96616268157959,
+                112.49871826171875
+              ]
+            },
+            {
+              "ownTriangle": 2640,
+              "bodyTriangle": 1436,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.532349586486816,
+                2.9727227687835693,
+                112.4769058227539
+              ]
+            },
+            {
+              "ownTriangle": 2643,
+              "bodyTriangle": 1436,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.459524154663086,
+                2.9810638427734375,
+                112.44879150390625
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed edge 1",
+          "crossings": 16,
+          "examples": [
+            {
+              "ownTriangle": 53,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.354331970214844,
+                2.777395248413086,
+                109.84365844726562
+              ]
+            },
+            {
+              "ownTriangle": 52,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.37224006652832,
+                2.7723100185394287,
+                109.83472442626953
+              ]
+            },
+            {
+              "ownTriangle": 50,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.30921745300293,
+                2.790210008621216,
+                109.86618041992188
+              ]
+            },
+            {
+              "ownTriangle": 48,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.238521575927734,
+                2.776995897293091,
+                109.84899139404297
+              ]
+            },
+            {
+              "ownTriangle": 51,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.289478302001953,
+                2.786513328552246,
+                109.86136627197266
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / returned leaf hem 1",
+          "crossings": 26,
+          "examples": [
+            {
+              "ownTriangle": 601,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.263179779052734,
+                2.7576663494110107,
+                109.81725311279297
+              ]
+            },
+            {
+              "ownTriangle": 600,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.26888084411621,
+                2.756042242050171,
+                109.81439971923828
+              ]
+            },
+            {
+              "ownTriangle": 602,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.245595932006836,
+                2.762664794921875,
+                109.82603454589844
+              ]
+            },
+            {
+              "ownTriangle": 1171,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.310848236083984,
+                2.726839065551758,
+                109.76620483398438
+              ]
+            },
+            {
+              "ownTriangle": 1170,
+              "bodyTriangle": 1683,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                20.323381423950195,
+                2.718132734298706,
+                109.75183868408203
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / inset leaf rim 1",
+          "crossings": 36,
+          "examples": [
+            {
+              "ownTriangle": 457,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.817784309387207,
+                3.4275102615356445,
+                111.6449203491211
+              ]
+            },
+            {
+              "ownTriangle": 455,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.815655708312988,
+                3.4204142093658447,
+                111.6847152709961
+              ]
+            },
+            {
+              "ownTriangle": 454,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.815655708312988,
+                3.4204142093658447,
+                111.6847152709961
+              ]
+            },
+            {
+              "ownTriangle": 454,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.807599067687988,
+                3.4254894256591797,
+                111.66166687011719
+              ]
+            },
+            {
+              "ownTriangle": 452,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.821216583251953,
+                3.4169411659240723,
+                111.7005844116211
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / leaf spine 1",
+          "crossings": 24,
+          "examples": [
+            {
+              "ownTriangle": 52,
+              "bodyTriangle": 1799,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                15.890936851501465,
+                1.9620059728622437,
+                113.36845397949219
+              ]
+            },
+            {
+              "ownTriangle": 54,
+              "bodyTriangle": 1799,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                16.098888397216797,
+                2.109646797180176,
+                113.24203491210938
+              ]
+            },
+            {
+              "ownTriangle": 56,
+              "bodyTriangle": 1799,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                16.132001876831055,
+                2.1463422775268555,
+                113.21326446533203
+              ]
+            },
+            {
+              "ownTriangle": 56,
+              "bodyTriangle": 1800,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                16.196048736572266,
+                2.223937749862671,
+                113.1439208984375
+              ]
+            },
+            {
+              "ownTriangle": 57,
+              "bodyTriangle": 1799,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                16.132001876831055,
+                2.1463422775268555,
+                113.21326446533203
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pose": "a",
+      "sourceSceneSha256": "3dc83bbad5629ea427249fe9729d79a3ea347644235fe1d97822e448c8ea0994",
+      "sourceSceneUnchanged": true,
+      "baselineSceneSha256": "b4c18109b18b8efa58b0191203378ac15111278a93b7f8fbd333ffe5759fc646",
+      "historicalReplaySceneSha256": "3bdaaec3f0db03e9a77bd5199dab4f16bec6210a87e0e70028272b8324e565c2",
+      "historicalMaximumCoordinateErrorNative": 0.0,
+      "historicalObjectNamesAndFacesUnchanged": true,
+      "closedBackingMaximumCoordinateErrorNative": 0.0,
+      "closedBackingFacesUnchanged": true,
+      "shoulderXYMaximumOutwardGrowthNative": -0.09679603576660156,
+      "oldShoulderXYBounds": [
+        [
+          -20.599328994750977,
+          -3.079282283782959
+        ],
+        [
+          20.59933090209961,
+          6.474681377410889
+        ]
+      ],
+      "newShoulderXYBounds": [
+        [
+          -20.435073852539062,
+          -2.9824862480163574
+        ],
+        [
+          20.435070037841797,
+          6.318767070770264
+        ]
+      ],
+      "panels": [
+        {
+          "mesh": "Cuirass / formed leaf -1 0",
+          "samples": 13763,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.7460527231320011,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        },
+        {
+          "mesh": "Cuirass / formed leaf -1 1",
+          "samples": 10874,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.5074417107941294,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        },
+        {
+          "mesh": "Cuirass / formed leaf 1 0",
+          "samples": 13763,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.746052387863493,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        },
+        {
+          "mesh": "Cuirass / formed leaf 1 1",
+          "samples": 10874,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.5074330369256277,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        },
+        {
+          "mesh": "Cuirass / formed underbust band",
+          "samples": 4964,
+          "rayMisses": 0,
+          "minimumRadialBodyClearanceNative": 0.7497278544017867,
+          "nonManifoldTriangleEdges": 0,
+          "bodyCrossings": 0,
+          "examples": []
+        }
+      ],
+      "baselineUpperArmCrossings": 1556,
+      "baselineUpperArmCollisionMeshes": [
+        {
+          "mesh": "Cuirass / continuous closed front",
+          "crossings": 396,
+          "examples": [
+            {
+              "ownTriangle": 8973,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.322331428527832,
+                3.307661294937134,
+                112.6559829711914
+              ]
+            },
+            {
+              "ownTriangle": 8972,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.517513275146484,
+                3.251406192779541,
+                112.65814971923828
+              ]
+            },
+            {
+              "ownTriangle": 7156,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.517513275146484,
+                3.251406192779541,
+                112.65814971923828
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / upper rim",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 960,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.42749309539795,
+                3.252549648284912,
+                112.72586059570312
+              ]
+            },
+            {
+              "ownTriangle": 961,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.478458404541016,
+                3.2575111389160156,
+                112.67198181152344
+              ]
+            },
+            {
+              "ownTriangle": 974,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.50439167022705,
+                3.2595224380493164,
+                112.64599609375
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / side rim L",
+          "crossings": 22,
+          "examples": [
+            {
+              "ownTriangle": 37,
+              "bodyTriangle": 578,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.39391040802002,
+                1.413971185684204,
+                101.81452941894531
+              ]
+            },
+            {
+              "ownTriangle": 36,
+              "bodyTriangle": 578,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.39676570892334,
+                1.4196820259094238,
+                101.8150634765625
+              ]
+            },
+            {
+              "ownTriangle": 34,
+              "bodyTriangle": 578,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.367987632751465,
+                1.3620740175247192,
+                101.80960083007812
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / side rim R",
+          "crossings": 22,
+          "examples": [
+            {
+              "ownTriangle": 37,
+              "bodyTriangle": 1642,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                10.368011474609375,
+                1.3620749711990356,
+                101.80963897705078
+              ]
+            },
+            {
+              "ownTriangle": 37,
+              "bodyTriangle": 1657,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                10.36279296875,
+                1.3398462533950806,
+                101.78248596191406
+              ]
+            },
+            {
+              "ownTriangle": 34,
+              "bodyTriangle": 1642,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                10.368011474609375,
+                1.3620749711990356,
+                101.80963897705078
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / raised leaf rib -1 2",
+          "crossings": 36,
+          "examples": [
+            {
+              "ownTriangle": 522,
+              "bodyTriangle": 359,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.166769981384277,
+                3.3155295848846436,
+                111.52728271484375
+              ]
+            },
+            {
+              "ownTriangle": 525,
+              "bodyTriangle": 359,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.166769981384277,
+                3.3155295848846436,
+                111.52728271484375
+              ]
+            },
+            {
+              "ownTriangle": 520,
+              "bodyTriangle": 359,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.089276313781738,
+                3.3334264755249023,
+                111.5361099243164
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / raised leaf rib 1 2",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 523,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.196423530578613,
+                3.315561532974243,
+                111.4737319946289
+              ]
+            },
+            {
+              "ownTriangle": 522,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.165573120117188,
+                3.3145828247070312,
+                111.53633117675781
+              ]
+            },
+            {
+              "ownTriangle": 525,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.120291709899902,
+                3.3251945972442627,
+                111.54036712646484
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / lateral strap -1",
+          "crossings": 10,
+          "examples": [
+            {
+              "ownTriangle": 9,
+              "bodyTriangle": 653,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.306371688842773,
+                2.584415912628174,
+                104.28202056884766
+              ]
+            },
+            {
+              "ownTriangle": 9,
+              "bodyTriangle": 654,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.31240177154541,
+                2.5898544788360596,
+                104.29547882080078
+              ]
+            },
+            {
+              "ownTriangle": 9,
+              "bodyTriangle": 875,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.990860939025879,
+                2.2807459831237793,
+                103.56665802001953
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / lateral strap 1",
+          "crossings": 12,
+          "examples": [
+            {
+              "ownTriangle": 9,
+              "bodyTriangle": 1939,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.040534973144531,
+                2.337385654449463,
+                103.72786712646484
+              ]
+            },
+            {
+              "ownTriangle": 8,
+              "bodyTriangle": 1718,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.31242847442627,
+                2.589858055114746,
+                104.29551696777344
+              ]
+            },
+            {
+              "ownTriangle": 8,
+              "bodyTriangle": 1717,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.130776405334473,
+                2.4266397953033447,
+                103.91844177246094
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed leaf 0",
+          "crossings": 192,
+          "examples": [
+            {
+              "ownTriangle": 2514,
+              "bodyTriangle": 573,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.646815299987793,
+                1.182314395904541,
+                113.65153503417969
+              ]
+            },
+            {
+              "ownTriangle": 2513,
+              "bodyTriangle": 573,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.631265640258789,
+                1.268879771232605,
+                113.63570404052734
+              ]
+            },
+            {
+              "ownTriangle": 2528,
+              "bodyTriangle": 1056,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.893531799316406,
+                0.26288899779319763,
+                113.73949432373047
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed edge 0",
+          "crossings": 20,
+          "examples": [
+            {
+              "ownTriangle": 814,
+              "bodyTriangle": 425,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.07271957397461,
+                -2.91825270652771,
+                112.00125122070312
+              ]
+            },
+            {
+              "ownTriangle": 815,
+              "bodyTriangle": 425,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.12202262878418,
+                -2.9085710048675537,
+                111.94523620605469
+              ]
+            },
+            {
+              "ownTriangle": 815,
+              "bodyTriangle": 442,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.130875587463379,
+                -2.906226634979248,
+                111.93370819091797
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / inset leaf rim 0",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 446,
+              "bodyTriangle": 364,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.723688125610352,
+                3.08669376373291,
+                112.9219970703125
+              ]
+            },
+            {
+              "ownTriangle": 447,
+              "bodyTriangle": 364,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.746790885925293,
+                3.0939719676971436,
+                112.8904800415039
+              ]
+            },
+            {
+              "ownTriangle": 433,
+              "bodyTriangle": 364,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.723899841308594,
+                3.0839316844940186,
+                112.9266586303711
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed leaf 1",
+          "crossings": 218,
+          "examples": [
+            {
+              "ownTriangle": 2649,
+              "bodyTriangle": 382,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.0062894821167,
+                2.6464061737060547,
+                112.15987396240234
+              ]
+            },
+            {
+              "ownTriangle": 2648,
+              "bodyTriangle": 382,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.0062894821167,
+                2.6464061737060547,
+                112.15987396240234
+              ]
+            },
+            {
+              "ownTriangle": 2648,
+              "bodyTriangle": 394,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.180755615234375,
+                2.3296918869018555,
+                112.30643463134766
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed edge 1",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 817,
+              "bodyTriangle": 890,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.60664176940918,
+                -2.871530055999756,
+                110.55113220214844
+              ]
+            },
+            {
+              "ownTriangle": 817,
+              "bodyTriangle": 515,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.626947402954102,
+                -2.852952480316162,
+                110.60237884521484
+              ]
+            },
+            {
+              "ownTriangle": 831,
+              "bodyTriangle": 890,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.615166664123535,
+                -2.867198944091797,
+                110.5366439819336
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / inset leaf rim 1",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 817,
+              "bodyTriangle": 520,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.037055969238281,
+                -2.027776002883911,
+                111.54043579101562
+              ]
+            },
+            {
+              "ownTriangle": 830,
+              "bodyTriangle": 520,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.039143562316895,
+                -2.032862663269043,
+                111.52928161621094
+              ]
+            },
+            {
+              "ownTriangle": 831,
+              "bodyTriangle": 520,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.058600425720215,
+                -2.02374267578125,
+                111.49907684326172
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed leaf 0",
+          "crossings": 186,
+          "examples": [
+            {
+              "ownTriangle": 3367,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.853414535522461,
+                3.175340414047241,
+                112.6043930053711
+              ]
+            },
+            {
+              "ownTriangle": 1567,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.627406120300293,
+                3.115792751312256,
+                112.94731140136719
+              ]
+            },
+            {
+              "ownTriangle": 1567,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.633418083190918,
+                3.1103477478027344,
+                112.9539794921875
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed edge 0",
+          "crossings": 20,
+          "examples": [
+            {
+              "ownTriangle": 830,
+              "bodyTriangle": 1489,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.245325088500977,
+                -2.7666521072387695,
+                111.99874877929688
+              ]
+            },
+            {
+              "ownTriangle": 817,
+              "bodyTriangle": 1489,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.245325088500977,
+                -2.7666521072387695,
+                111.99874877929688
+              ]
+            },
+            {
+              "ownTriangle": 828,
+              "bodyTriangle": 1506,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.252340316772461,
+                -2.7972071170806885,
+                111.93194580078125
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / inset leaf rim 0",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 439,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.725314140319824,
+                3.0653998851776123,
+                112.95794677734375
+              ]
+            },
+            {
+              "ownTriangle": 441,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.727612495422363,
+                3.08792781829834,
+                112.9166488647461
+              ]
+            },
+            {
+              "ownTriangle": 438,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.723684310913086,
+                3.0866897106170654,
+                112.92201232910156
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed leaf 1",
+          "crossings": 208,
+          "examples": [
+            {
+              "ownTriangle": 2505,
+              "bodyTriangle": 1458,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.205015182495117,
+                2.280168294906616,
+                112.32490539550781
+              ]
+            },
+            {
+              "ownTriangle": 2935,
+              "bodyTriangle": 1435,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.487556457519531,
+                3.1076271533966064,
+                111.78199005126953
+              ]
+            },
+            {
+              "ownTriangle": 2934,
+              "bodyTriangle": 1445,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.74532699584961,
+                2.8870370388031006,
+                111.97904968261719
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed edge 1",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 816,
+              "bodyTriangle": 1579,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.74666690826416,
+                -2.7315731048583984,
+                110.61637115478516
+              ]
+            },
+            {
+              "ownTriangle": 817,
+              "bodyTriangle": 1579,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.762042999267578,
+                -2.72088885307312,
+                110.58317565917969
+              ]
+            },
+            {
+              "ownTriangle": 830,
+              "bodyTriangle": 1579,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.777937889099121,
+                -2.709843158721924,
+                110.54886627197266
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / inset leaf rim 1",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 457,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.676411628723145,
+                3.4372482299804688,
+                111.52139282226562
+              ]
+            },
+            {
+              "ownTriangle": 455,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.68326187133789,
+                3.4301881790161133,
+                111.560546875
+              ]
+            },
+            {
+              "ownTriangle": 454,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.672343254089355,
+                3.4371869564056396,
+                111.5291519165039
+              ]
+            }
+          ]
+        }
+      ],
+      "upperArmCrossings": 1569,
+      "upperArmCollisionMeshes": [
+        {
+          "mesh": "Cuirass / continuous closed front",
+          "crossings": 396,
+          "examples": [
+            {
+              "ownTriangle": 8973,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.322331428527832,
+                3.307661294937134,
+                112.6559829711914
+              ]
+            },
+            {
+              "ownTriangle": 8972,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.517513275146484,
+                3.251406192779541,
+                112.65814971923828
+              ]
+            },
+            {
+              "ownTriangle": 7156,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.517513275146484,
+                3.251406192779541,
+                112.65814971923828
+              ]
+            },
+            {
+              "ownTriangle": 7158,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.608599662780762,
+                3.233496904373169,
+                112.63603973388672
+              ]
+            },
+            {
+              "ownTriangle": 7159,
+              "bodyTriangle": 365,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.626578330993652,
+                3.2325150966644287,
+                112.62460327148438
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / upper rim",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 960,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.42749309539795,
+                3.252549648284912,
+                112.72586059570312
+              ]
+            },
+            {
+              "ownTriangle": 961,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.478458404541016,
+                3.2575111389160156,
+                112.67198181152344
+              ]
+            },
+            {
+              "ownTriangle": 974,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.50439167022705,
+                3.2595224380493164,
+                112.64599609375
+              ]
+            },
+            {
+              "ownTriangle": 975,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.487445831298828,
+                3.281320571899414,
+                112.59894561767578
+              ]
+            },
+            {
+              "ownTriangle": 972,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.480061531066895,
+                3.290156364440918,
+                112.58028411865234
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / side rim L",
+          "crossings": 22,
+          "examples": [
+            {
+              "ownTriangle": 37,
+              "bodyTriangle": 578,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.39391040802002,
+                1.413971185684204,
+                101.81452941894531
+              ]
+            },
+            {
+              "ownTriangle": 36,
+              "bodyTriangle": 578,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.39676570892334,
+                1.4196820259094238,
+                101.8150634765625
+              ]
+            },
+            {
+              "ownTriangle": 34,
+              "bodyTriangle": 578,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.367987632751465,
+                1.3620740175247192,
+                101.80960083007812
+              ]
+            },
+            {
+              "ownTriangle": 39,
+              "bodyTriangle": 578,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.423104286193848,
+                1.4439284801483154,
+                101.75204467773438
+              ]
+            },
+            {
+              "ownTriangle": 35,
+              "bodyTriangle": 578,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.367244720458984,
+                1.359083890914917,
+                101.80587768554688
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / sculpted leaf edge / side rim R",
+          "crossings": 22,
+          "examples": [
+            {
+              "ownTriangle": 37,
+              "bodyTriangle": 1642,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                10.368011474609375,
+                1.3620749711990356,
+                101.80963897705078
+              ]
+            },
+            {
+              "ownTriangle": 37,
+              "bodyTriangle": 1657,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                10.36279296875,
+                1.3398462533950806,
+                101.78248596191406
+              ]
+            },
+            {
+              "ownTriangle": 34,
+              "bodyTriangle": 1642,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                10.368011474609375,
+                1.3620749711990356,
+                101.80963897705078
+              ]
+            },
+            {
+              "ownTriangle": 32,
+              "bodyTriangle": 1642,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                10.396788597106934,
+                1.4196827411651611,
+                101.81510162353516
+              ]
+            },
+            {
+              "ownTriangle": 35,
+              "bodyTriangle": 1642,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                10.369841575622559,
+                1.365736722946167,
+                101.80998229980469
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / lateral strap -1",
+          "crossings": 10,
+          "examples": [
+            {
+              "ownTriangle": 9,
+              "bodyTriangle": 653,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.306371688842773,
+                2.584415912628174,
+                104.28202056884766
+              ]
+            },
+            {
+              "ownTriangle": 9,
+              "bodyTriangle": 654,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -11.31240177154541,
+                2.5898544788360596,
+                104.29547882080078
+              ]
+            },
+            {
+              "ownTriangle": 9,
+              "bodyTriangle": 875,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.990860939025879,
+                2.2807459831237793,
+                103.56665802001953
+              ]
+            },
+            {
+              "ownTriangle": 7,
+              "bodyTriangle": 620,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.875489234924316,
+                2.155660629272461,
+                103.26734924316406
+              ]
+            },
+            {
+              "ownTriangle": 7,
+              "bodyTriangle": 625,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -10.69900131225586,
+                1.9632840156555176,
+                102.79998779296875
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Cuirass / lateral strap 1",
+          "crossings": 12,
+          "examples": [
+            {
+              "ownTriangle": 9,
+              "bodyTriangle": 1939,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.040534973144531,
+                2.337385654449463,
+                103.72786712646484
+              ]
+            },
+            {
+              "ownTriangle": 8,
+              "bodyTriangle": 1718,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.31242847442627,
+                2.589858055114746,
+                104.29551696777344
+              ]
+            },
+            {
+              "ownTriangle": 8,
+              "bodyTriangle": 1717,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.130776405334473,
+                2.4266397953033447,
+                103.91844177246094
+              ]
+            },
+            {
+              "ownTriangle": 8,
+              "bodyTriangle": 1939,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.040534973144531,
+                2.337385416030884,
+                103.72786712646484
+              ]
+            },
+            {
+              "ownTriangle": 7,
+              "bodyTriangle": 1684,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                10.826200485229492,
+                2.099987030029297,
+                103.12633514404297
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed leaf 0",
+          "crossings": 175,
+          "examples": [
+            {
+              "ownTriangle": 2827,
+              "bodyTriangle": 402,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.735605239868164,
+                -0.6480638384819031,
+                113.8443603515625
+              ]
+            },
+            {
+              "ownTriangle": 2826,
+              "bodyTriangle": 402,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.730904579162598,
+                -0.6366357207298279,
+                113.8495101928711
+              ]
+            },
+            {
+              "ownTriangle": 2973,
+              "bodyTriangle": 402,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.860316276550293,
+                -0.9078257083892822,
+                113.71673583984375
+              ]
+            },
+            {
+              "ownTriangle": 2972,
+              "bodyTriangle": 402,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.809845924377441,
+                -0.8134812712669373,
+                113.76612854003906
+              ]
+            },
+            {
+              "ownTriangle": 2974,
+              "bodyTriangle": 402,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.90734577178955,
+                -0.9958294630050659,
+                113.67069244384766
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed edge 0",
+          "crossings": 20,
+          "examples": [
+            {
+              "ownTriangle": 814,
+              "bodyTriangle": 425,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.172381401062012,
+                -2.8298139572143555,
+                112.00128173828125
+              ]
+            },
+            {
+              "ownTriangle": 801,
+              "bodyTriangle": 425,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.171279907226562,
+                -2.82600474357605,
+                112.0091552734375
+              ]
+            },
+            {
+              "ownTriangle": 803,
+              "bodyTriangle": 425,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.16982364654541,
+                -2.789060115814209,
+                112.0720443725586
+              ]
+            },
+            {
+              "ownTriangle": 800,
+              "bodyTriangle": 425,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.163026809692383,
+                -2.797497272491455,
+                112.06808471679688
+              ]
+            },
+            {
+              "ownTriangle": 802,
+              "bodyTriangle": 425,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.209228515625,
+                -2.740145444869995,
+                112.0949935913086
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / returned leaf hem 0",
+          "crossings": 33,
+          "examples": [
+            {
+              "ownTriangle": 410,
+              "bodyTriangle": 442,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.247570991516113,
+                -2.796630859375,
+                111.94577026367188
+              ]
+            },
+            {
+              "ownTriangle": 409,
+              "bodyTriangle": 425,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.245293617248535,
+                -2.7850441932678223,
+                111.96852111816406
+              ]
+            },
+            {
+              "ownTriangle": 409,
+              "bodyTriangle": 442,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.247570991516113,
+                -2.796630859375,
+                111.94577026367188
+              ]
+            },
+            {
+              "ownTriangle": 411,
+              "bodyTriangle": 442,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.248714447021484,
+                -2.796222686767578,
+                111.94400024414062
+              ]
+            },
+            {
+              "ownTriangle": 408,
+              "bodyTriangle": 425,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.245145797729492,
+                -2.784349203109741,
+                111.96988677978516
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / inset leaf rim 0",
+          "crossings": 36,
+          "examples": [
+            {
+              "ownTriangle": 799,
+              "bodyTriangle": 419,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.10501480102539,
+                -1.950404405593872,
+                113.14236450195312
+              ]
+            },
+            {
+              "ownTriangle": 798,
+              "bodyTriangle": 419,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.079462051391602,
+                -1.9535136222839355,
+                113.17041015625
+              ]
+            },
+            {
+              "ownTriangle": 785,
+              "bodyTriangle": 420,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.072245597839355,
+                -1.9440746307373047,
+                113.1859130859375
+              ]
+            },
+            {
+              "ownTriangle": 785,
+              "bodyTriangle": 419,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.079462051391602,
+                -1.9535136222839355,
+                113.17041015625
+              ]
+            },
+            {
+              "ownTriangle": 796,
+              "bodyTriangle": 419,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.114919662475586,
+                -1.9491996765136719,
+                113.1314926147461
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed leaf 1",
+          "crossings": 209,
+          "examples": [
+            {
+              "ownTriangle": 2649,
+              "bodyTriangle": 395,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.977625846862793,
+                2.4829301834106445,
+                112.44881439208984
+              ]
+            },
+            {
+              "ownTriangle": 2650,
+              "bodyTriangle": 394,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.139643669128418,
+                2.1278305053710938,
+                112.62882995605469
+              ]
+            },
+            {
+              "ownTriangle": 2650,
+              "bodyTriangle": 395,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.023093223571777,
+                2.3857171535491943,
+                112.50040435791016
+              ]
+            },
+            {
+              "ownTriangle": 708,
+              "bodyTriangle": 394,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.022483825683594,
+                1.9996694326400757,
+                112.99430847167969
+              ]
+            },
+            {
+              "ownTriangle": 708,
+              "bodyTriangle": 395,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -12.958878517150879,
+                2.126415967941284,
+                112.94136047363281
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / pointed edge 1",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 817,
+              "bodyTriangle": 515,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.728217124938965,
+                -2.7534751892089844,
+                110.5913314819336
+              ]
+            },
+            {
+              "ownTriangle": 831,
+              "bodyTriangle": 515,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.7310209274292,
+                -2.760202407836914,
+                110.52340698242188
+              ]
+            },
+            {
+              "ownTriangle": 830,
+              "bodyTriangle": 515,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.718173027038574,
+                -2.7691261768341064,
+                110.5511703491211
+              ]
+            },
+            {
+              "ownTriangle": 828,
+              "bodyTriangle": 515,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.74942398071289,
+                -2.7474172115325928,
+                110.48365783691406
+              ]
+            },
+            {
+              "ownTriangle": 829,
+              "bodyTriangle": 515,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -13.780669212341309,
+                -2.718308210372925,
+                110.46896362304688
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / returned leaf hem 1",
+          "crossings": 28,
+          "examples": [
+            {
+              "ownTriangle": 1547,
+              "bodyTriangle": 515,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.03537654876709,
+                -2.479294776916504,
+                110.36141204833984
+              ]
+            },
+            {
+              "ownTriangle": 999,
+              "bodyTriangle": 444,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.041719436645508,
+                -2.4694647789001465,
+                110.38650512695312
+              ]
+            },
+            {
+              "ownTriangle": 996,
+              "bodyTriangle": 515,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.03537654876709,
+                -2.479294776916504,
+                110.36141204833984
+              ]
+            },
+            {
+              "ownTriangle": 997,
+              "bodyTriangle": 444,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.041975021362305,
+                -2.46927809715271,
+                110.3859634399414
+              ]
+            },
+            {
+              "ownTriangle": 997,
+              "bodyTriangle": 515,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.035425186157227,
+                -2.4792211055755615,
+                110.3615951538086
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron -1 / inset leaf rim 1",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 817,
+              "bodyTriangle": 520,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.033721923828125,
+                -1.9293327331542969,
+                111.67616271972656
+              ]
+            },
+            {
+              "ownTriangle": 830,
+              "bodyTriangle": 520,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.036409378051758,
+                -1.9358797073364258,
+                111.66180419921875
+              ]
+            },
+            {
+              "ownTriangle": 831,
+              "bodyTriangle": 520,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.0537691116333,
+                -1.9277433156967163,
+                111.63485717773438
+              ]
+            },
+            {
+              "ownTriangle": 829,
+              "bodyTriangle": 520,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.083115577697754,
+                -1.8977530002593994,
+                111.61050415039062
+              ]
+            },
+            {
+              "ownTriangle": 828,
+              "bodyTriangle": 520,
+              "bodyPart": "Requiem Fit / Tri Left Upper Arm",
+              "pointNative": [
+                -14.061477661132812,
+                -1.9241290092468262,
+                111.62289428710938
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed leaf 0",
+          "crossings": 173,
+          "examples": [
+            {
+              "ownTriangle": 3367,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.788446426391602,
+                3.183579683303833,
+                112.63272094726562
+              ]
+            },
+            {
+              "ownTriangle": 3367,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.889336585998535,
+                3.08388090133667,
+                112.79228210449219
+              ]
+            },
+            {
+              "ownTriangle": 3510,
+              "bodyTriangle": 1429,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.788446426391602,
+                3.183579921722412,
+                112.63272094726562
+              ]
+            },
+            {
+              "ownTriangle": 3510,
+              "bodyTriangle": 1426,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.655680656433105,
+                3.2946438789367676,
+                112.42415618896484
+              ]
+            },
+            {
+              "ownTriangle": 3511,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.542160034179688,
+                3.359647750854492,
+                112.2691421508789
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed edge 0",
+          "crossings": 20,
+          "examples": [
+            {
+              "ownTriangle": 817,
+              "bodyTriangle": 1489,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.295050621032715,
+                -2.6869592666625977,
+                112.05725860595703
+              ]
+            },
+            {
+              "ownTriangle": 816,
+              "bodyTriangle": 1489,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.28659725189209,
+                -2.6889865398406982,
+                112.0662612915039
+              ]
+            },
+            {
+              "ownTriangle": 830,
+              "bodyTriangle": 1489,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.350029945373535,
+                -2.673778772354126,
+                111.99871063232422
+              ]
+            },
+            {
+              "ownTriangle": 819,
+              "bodyTriangle": 1489,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.28659725189209,
+                -2.6889865398406982,
+                112.0662612915039
+              ]
+            },
+            {
+              "ownTriangle": 831,
+              "bodyTriangle": 1489,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.353092193603516,
+                -2.6828532218933105,
+                111.97931671142578
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / returned leaf hem 0",
+          "crossings": 33,
+          "examples": [
+            {
+              "ownTriangle": 1641,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.357341766357422,
+                3.4621694087982178,
+                111.89125061035156
+              ]
+            },
+            {
+              "ownTriangle": 796,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.393919944763184,
+                3.457584857940674,
+                111.86228942871094
+              ]
+            },
+            {
+              "ownTriangle": 798,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.408447265625,
+                3.457717180252075,
+                111.83787536621094
+              ]
+            },
+            {
+              "ownTriangle": 797,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.404711723327637,
+                3.457684278488159,
+                111.84414672851562
+              ]
+            },
+            {
+              "ownTriangle": 799,
+              "bodyTriangle": 1421,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.402894020080566,
+                3.4618582725524902,
+                111.81951141357422
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / inset leaf rim 0",
+          "crossings": 36,
+          "examples": [
+            {
+              "ownTriangle": 454,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.739776611328125,
+                2.9372270107269287,
+                113.17050170898438
+              ]
+            },
+            {
+              "ownTriangle": 455,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.740448951721191,
+                2.9321231842041016,
+                113.17888641357422
+              ]
+            },
+            {
+              "ownTriangle": 455,
+              "bodyTriangle": 1425,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.733526229858398,
+                2.900367259979248,
+                113.20933532714844
+              ]
+            },
+            {
+              "ownTriangle": 457,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.762818336486816,
+                2.945805788040161,
+                113.13675689697266
+              ]
+            },
+            {
+              "ownTriangle": 456,
+              "bodyTriangle": 1428,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.766371726989746,
+                2.9471280574798584,
+                113.13155364990234
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed leaf 1",
+          "crossings": 198,
+          "examples": [
+            {
+              "ownTriangle": 4525,
+              "bodyTriangle": 1411,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.229591369628906,
+                3.573115587234497,
+                110.72710418701172
+              ]
+            },
+            {
+              "ownTriangle": 2937,
+              "bodyTriangle": 1446,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.736601829528809,
+                2.8218414783477783,
+                112.19485473632812
+              ]
+            },
+            {
+              "ownTriangle": 2937,
+              "bodyTriangle": 1445,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.5453519821167,
+                3.011898994445801,
+                112.00531768798828
+              ]
+            },
+            {
+              "ownTriangle": 1136,
+              "bodyTriangle": 1430,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.33648681640625,
+                3.082709789276123,
+                112.28559112548828
+              ]
+            },
+            {
+              "ownTriangle": 3080,
+              "bodyTriangle": 1445,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                12.5453519821167,
+                3.011898994445801,
+                112.00531768798828
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / pointed edge 1",
+          "crossings": 18,
+          "examples": [
+            {
+              "ownTriangle": 830,
+              "bodyTriangle": 1508,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.882000923156738,
+                -2.6060736179351807,
+                110.548828125
+              ]
+            },
+            {
+              "ownTriangle": 830,
+              "bodyTriangle": 1579,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.8704833984375,
+                -2.6239593029022217,
+                110.50294494628906
+              ]
+            },
+            {
+              "ownTriangle": 817,
+              "bodyTriangle": 1508,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.87256145477295,
+                -2.6128692626953125,
+                110.5698013305664
+              ]
+            },
+            {
+              "ownTriangle": 816,
+              "bodyTriangle": 1508,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.851625442504883,
+                -2.6279406547546387,
+                110.61634063720703
+              ]
+            },
+            {
+              "ownTriangle": 819,
+              "bodyTriangle": 1508,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                13.826615333557129,
+                -2.650879144668579,
+                110.6279525756836
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / returned leaf hem 1",
+          "crossings": 28,
+          "examples": [
+            {
+              "ownTriangle": 998,
+              "bodyTriangle": 1508,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                14.04198932647705,
+                -2.469280481338501,
+                110.38593292236328
+              ]
+            },
+            {
+              "ownTriangle": 998,
+              "bodyTriangle": 1579,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                14.041836738586426,
+                -2.4695029258728027,
+                110.38538360595703
+              ]
+            },
+            {
+              "ownTriangle": 997,
+              "bodyTriangle": 1508,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                14.04198932647705,
+                -2.469280481338501,
+                110.38593292236328
+              ]
+            },
+            {
+              "ownTriangle": 999,
+              "bodyTriangle": 1579,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                14.041836738586426,
+                -2.4695029258728027,
+                110.38538360595703
+              ]
+            },
+            {
+              "ownTriangle": 1547,
+              "bodyTriangle": 1579,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                14.03506088256836,
+                -2.479682445526123,
+                110.36100006103516
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "Pauldron 1 / inset leaf rim 1",
+          "crossings": 32,
+          "examples": [
+            {
+              "ownTriangle": 457,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.788511276245117,
+                3.391925573348999,
+                111.65029907226562
+              ]
+            },
+            {
+              "ownTriangle": 455,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.792263984680176,
+                3.385607957839966,
+                111.68961334228516
+              ]
+            },
+            {
+              "ownTriangle": 454,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.782550811767578,
+                3.391835927963257,
+                111.66166687011719
+              ]
+            },
+            {
+              "ownTriangle": 452,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.796075820922852,
+                3.3831627368927,
+                111.7005844116211
+              ]
+            },
+            {
+              "ownTriangle": 453,
+              "bodyTriangle": 1423,
+              "bodyPart": "Requiem Fit / Tri Right Upper Arm",
+              "pointNative": [
+                11.82336711883545,
+                3.3749008178710938,
+                111.71176147460938
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

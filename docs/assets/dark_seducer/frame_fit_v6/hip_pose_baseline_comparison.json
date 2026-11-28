@@ -1,0 +1,208 @@
+{
+  "status": "KNOWN ISSUE / measured V5 baseline Hip contacts retained; footwear separately PASS",
+  "method": "Same focused construction checker in five saved authoring poses; source-visible BODY and actual continuous cloth. Crossings are exact positive-length transverse triangle intersections. Radial occlusion is supplementary and is not Euclidean penetration or a watertight-volume test.",
+  "baseline": {
+    "path": "hip_pose_baseline_v5.json",
+    "sha256": "2ae1dd8d631fc00afb5745746a12e3db3ee7b0246b2881c148ee13882541157e"
+  },
+  "current": {
+    "path": "hip_pose_known_issue.json",
+    "sha256": "9ada3a05bba3ce6b0e3a787f500a94bdb3a93cd061499b3082e3fe1d0f6820d7"
+  },
+  "exactHipGeometryComparison": {
+    "path": "hip_geometry_baseline_v5_comparison.json",
+    "sha256": "93428214456dde78547e5eb9870ce4889de4e3cd6d8ebee6d7bbe291f0a16310",
+    "status": "PASS exact V5 Hip geometry comparison"
+  },
+  "footwear": {
+    "path": "construction_fit_review.json",
+    "sha256": "4afc089cfe221bdc0de7fedcecd54b016c376f00de5720879d7a31f84bb81968",
+    "status": "PASS bounded construction witnesses"
+  },
+  "poses": {
+    "t": {
+      "V5": {
+        "bodyCrossingTrianglePairs": 0,
+        "continuousClothCrossingTrianglePairs": 0,
+        "maximumEvaluatedEdgeLengthChangeNative": 0.0,
+        "bodyCounterpartObjects": [],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 0.0,
+          "Hip -1 / curved leaf 0": 0.0,
+          "Hip -1 / curved leaf 1": 0.0,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 0.0,
+          "Hip 1 / curved leaf 1": 0.0,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      },
+      "V6": {
+        "bodyCrossingTrianglePairs": 0,
+        "continuousClothCrossingTrianglePairs": 0,
+        "maximumEvaluatedEdgeLengthChangeNative": 0.0,
+        "bodyCounterpartObjects": [],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 0.0,
+          "Hip -1 / curved leaf 0": 0.0,
+          "Hip -1 / curved leaf 1": 0.0,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 0.0,
+          "Hip 1 / curved leaf 1": 0.0,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      }
+    },
+    "a": {
+      "V5": {
+        "bodyCrossingTrianglePairs": 0,
+        "continuousClothCrossingTrianglePairs": 0,
+        "maximumEvaluatedEdgeLengthChangeNative": 0.0,
+        "bodyCounterpartObjects": [],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 0.0,
+          "Hip -1 / curved leaf 0": 0.0,
+          "Hip -1 / curved leaf 1": 0.0,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 0.0,
+          "Hip 1 / curved leaf 1": 0.0,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      },
+      "V6": {
+        "bodyCrossingTrianglePairs": 0,
+        "continuousClothCrossingTrianglePairs": 0,
+        "maximumEvaluatedEdgeLengthChangeNative": 0.0,
+        "bodyCounterpartObjects": [],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 0.0,
+          "Hip -1 / curved leaf 0": 0.0,
+          "Hip -1 / curved leaf 1": 0.0,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 0.0,
+          "Hip 1 / curved leaf 1": 0.0,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      }
+    },
+    "cast": {
+      "V5": {
+        "bodyCrossingTrianglePairs": 0,
+        "continuousClothCrossingTrianglePairs": 0,
+        "maximumEvaluatedEdgeLengthChangeNative": 0.0,
+        "bodyCounterpartObjects": [],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 0.0,
+          "Hip -1 / curved leaf 0": 0.0,
+          "Hip -1 / curved leaf 1": 0.0,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 0.0,
+          "Hip 1 / curved leaf 1": 0.0,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      },
+      "V6": {
+        "bodyCrossingTrianglePairs": 0,
+        "continuousClothCrossingTrianglePairs": 0,
+        "maximumEvaluatedEdgeLengthChangeNative": 0.0,
+        "bodyCounterpartObjects": [],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 0.0,
+          "Hip -1 / curved leaf 0": 0.0,
+          "Hip -1 / curved leaf 1": 0.0,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 0.0,
+          "Hip 1 / curved leaf 1": 0.0,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      }
+    },
+    "stride": {
+      "V5": {
+        "bodyCrossingTrianglePairs": 627,
+        "continuousClothCrossingTrianglePairs": 34,
+        "maximumEvaluatedEdgeLengthChangeNative": 0.4428649257875854,
+        "bodyCounterpartObjects": [
+          "Requiem Fit / Tri Left hand",
+          "Requiem Fit / Tri Right Hand"
+        ],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 0.1185140609741211,
+          "Hip -1 / curved leaf 0": 0.0,
+          "Hip -1 / curved leaf 1": 0.0,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 0.0,
+          "Hip 1 / curved leaf 1": 0.0,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      },
+      "V6": {
+        "bodyCrossingTrianglePairs": 627,
+        "continuousClothCrossingTrianglePairs": 34,
+        "maximumEvaluatedEdgeLengthChangeNative": 0.4428649257875854,
+        "bodyCounterpartObjects": [
+          "Requiem Fit / Tri Left hand",
+          "Requiem Fit / Tri Right Hand"
+        ],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 0.1185140609741211,
+          "Hip -1 / curved leaf 0": 0.0,
+          "Hip -1 / curved leaf 1": 0.0,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 0.0,
+          "Hip 1 / curved leaf 1": 0.0,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      }
+    },
+    "sit": {
+      "V5": {
+        "bodyCrossingTrianglePairs": 366,
+        "continuousClothCrossingTrianglePairs": 2752,
+        "maximumEvaluatedEdgeLengthChangeNative": 1.162915401314825,
+        "bodyCounterpartObjects": [
+          "Requiem Fit / Tri Groin 0",
+          "Requiem Fit / Tri Right Upper Leg"
+        ],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 3.803767204284668,
+          "Hip -1 / curved leaf 0": 2.2374448776245117,
+          "Hip -1 / curved leaf 1": 0.8564176559448242,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 2.2376279830932617,
+          "Hip 1 / curved leaf 1": 0.856532096862793,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      },
+      "V6": {
+        "bodyCrossingTrianglePairs": 366,
+        "continuousClothCrossingTrianglePairs": 2752,
+        "maximumEvaluatedEdgeLengthChangeNative": 1.162915401314825,
+        "bodyCounterpartObjects": [
+          "Requiem Fit / Tri Groin 0",
+          "Requiem Fit / Tri Right Upper Leg"
+        ],
+        "perPlateMaximumClothRadialOcclusionNative": {
+          "Hip / central pointed shield": 4.591547966003418,
+          "Hip -1 / curved leaf 0": 2.2374448776245117,
+          "Hip -1 / curved leaf 1": 0.8564176559448242,
+          "Hip -1 / curved leaf 2": 0.0,
+          "Hip 1 / curved leaf 0": 2.2376279830932617,
+          "Hip 1 / curved leaf 1": 0.856532096862793,
+          "Hip 1 / curved leaf 2": 0.0
+        }
+      }
+    }
+  },
+  "observations": [
+    "All 21 evaluated Hip objects have exactly equal vertices/topology to V5 in T/A/cast/stride/sit; maximum position difference is 0.0 native.",
+    "Measured transverse BODY/continuous-cloth crossing-pair counts match V5 in every pose: T/A/cast 0/0, stride 627/34, sit 366/2752.",
+    "The retained analytic Hip field still bends metal: maximum edge change is 0.4428649 native in stride and 1.1629154 in sit. Rigidity and full pose clearance remain KNOWN ISSUES.",
+    "Stride BODY witnesses concern source wrists/hands; sit witnesses concern the groin/upper legs and central shield.",
+    "Central-shield radial occlusion differs with the added cloth envelope while transverse crossing-pair counts match. The radial number is not penetration depth and is not a separate physical non-regression guarantee.",
+    "Triangle-pair counts are mesh-dependent witnesses, not counts of separate visible defects; finite stored-pose checks do not certify native/all-motion collision.",
+    "Failed rigid/DQ alternatives remain historical negative controls; V6 does not claim a production rigid-metal solution."
+  ],
+  "inputsUnchangedInBothRuns": true,
+  "artAcceptance": "UNTESTED / final user acceptance pending",
+  "nativeAnimation": "UNTESTED"
+}

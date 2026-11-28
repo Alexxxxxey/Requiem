@@ -1,0 +1,101 @@
+{
+  "status": "VISUALLY REVIEWED / first V5 trial neckBlend6.30; newer main profile requires its own fresh build",
+  "profileSha256": "4e7a018abe9758340442201aa65092ae80bd34d2633cf73276b471e161b29493",
+  "neckBlendEndYTested": 6.3,
+  "sourceBodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "sourceSceneSha256": "07014d4810535a286a0f6150f7d41f069028ae2b371befe41416d2249137a5f7",
+  "sourceSceneUnchangedByVisualRender": true,
+  "reviewedImages": [
+    {
+      "file": "detail_armor_helmet.png",
+      "sha256": "d20fee11ff0885572e8ec2b424dcda826aec7b6afabf35ee2716efd83ba5763c"
+    },
+    {
+      "file": "detail_armor_face_profile.png",
+      "sha256": "dd709e871bedf2ec9992160be13a22ff91bc644e3a7e08846a5229de331ae9fb"
+    },
+    {
+      "file": "detail_armor_open_back.png",
+      "sha256": "c68b5229fb9f862e2f80e138bc0cec6c9e7c62fa444b3f153fbee2307244e4b6"
+    },
+    {
+      "file": "detail_head_profile.png",
+      "sha256": "1940275b6738901fff5282f249779cb36b977f7df516a7c10080f3f760f138c2"
+    },
+    {
+      "file": "head_motion/nod_up_front.png",
+      "sha256": "292c07011b697e99acb32bf2e4b61d3a5c2bd6306fdb82f828fe8c54276643ce"
+    },
+    {
+      "file": "head_motion/nod_up_profile.png",
+      "sha256": "035440bb00322c4d77e53a2efe2f78b01b6eb379de2e2c2a475fef337ab7239c"
+    },
+    {
+      "file": "head_motion/nod_down_front.png",
+      "sha256": "c80ef8c27e6519df182388bc9d7d82944ec1db8b3168a248ebbb100217139745"
+    },
+    {
+      "file": "head_motion/nod_down_profile.png",
+      "sha256": "96d1c8e7c0c1e3ac3dae0f34930c4934499ba2ab83c260565175119994b0c863"
+    },
+    {
+      "file": "head_motion/turn_left_front.png",
+      "sha256": "4ae25eb329834fa266922839f28090ab540d32c6e0da44d8c6cd1c905558035f"
+    },
+    {
+      "file": "head_motion/turn_left_profile.png",
+      "sha256": "6cae06868ec60010a5ef81ea3dd7acdd70b5d2697febe416e81f3e0a990df5ee"
+    },
+    {
+      "file": "head_motion/turn_right_front.png",
+      "sha256": "e83089a28590f6c6e2f4f6a35fe27d708e33702d4c33dadfab767cd87076f700"
+    },
+    {
+      "file": "head_motion/turn_right_profile.png",
+      "sha256": "2d7426e78fbcc7b5c0a51394947670907d686a5240d859ee7585ac4ade5b16a9"
+    }
+  ],
+  "observations": [
+    "No additional helmet or collar configuration patch is indicated by these actual views.",
+    "The shortened upper collar stays clear of the visible chin/jaw in the four existing nod/turn diagnostic views; no new skin-over-metal patch is visible at the rim.",
+    "Fine hair roots remain connected at scalp; no hair spike above crown metal is visible.",
+    "Existing lower drape and open back remain; head-pose hair is the existing rigid authoring attachment, not simulated final motion."
+  ],
+  "geometryReceiptHashes": [
+    {
+      "file": "upper_hair_actual_check.json",
+      "sha256": "e66b8c123427d7ab237a8667e78689c8d930597a3fc3b3ba358af3608da72357"
+    },
+    {
+      "file": "hair_drape_actual_check.json",
+      "sha256": "d90544b814c0ee5c61afb59a81bad64a3dbdde079375d6dd2600c5d53e297b10"
+    },
+    {
+      "file": "crown_clearance_review.json",
+      "sha256": "bdb2252ed948d8371f60144784fa65a060647cb88564ba7b0a6020401ad1495b"
+    },
+    {
+      "file": "hair_root_gap_review.json",
+      "sha256": "24f90e0619af421aa27a051c1ec2ec5373a24e2ce4758e57ab845006784ea7d2"
+    }
+  ],
+  "boundedHairSummary": {
+    "hairMeshes": 35,
+    "headExposedCrossings": 0,
+    "exposedSkinPenetrationMeshes": 0,
+    "headBuriedRootCrossings": 2312,
+    "buriedRootNegativeSkinProbes": 3166,
+    "maximumPermittedRootSectionLengthNative": 0.457665939031876,
+    "helmetTargets": 20,
+    "helmetCrossings": 0
+  },
+  "lowerMinimumGapNative": 0.219984769821167,
+  "crownMinimumGapNative": 0.17305145506608532,
+  "allCapsInsideSkin": true,
+  "headGeometryAndSeamQAOwner": "seducer_fit_validation / tools/check_dark_seducer_neck.py; this visual receipt does not assert that its independent shape guard passed",
+  "limitations": [
+    "These static views do not prove a full swept collision solution for head/collar/hair.",
+    "Native export, animation, installation and user art acceptance remain untested."
+  ],
+  "modelRendererProfileModifiedByThisReview": false
+}

@@ -1,0 +1,63 @@
+{
+  "status": "PASS material graph regression and negative controls",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v7/armor_a_pose.blend": "f84587496143af7933bc178268bb38a8fe4e26fb289dd43ac23529c288a244c2",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v7.json": "dece6ebcde83a93557efdbf5a5effe4266b71c4ec9936e5d7e60b33e307fa4be",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v8_material_trial/material_trial.blend": "6d5b8bf3bc30c667e0604b83bb15bace9de60cc37d0b559a4c62033303cf5ed3",
+    "/private/tmp/requiem_v8_material_profile.json": "100464b21a22134b9173e3c52fe7ed455862251c6fbb0782f1f71fc63b894dbb"
+  },
+  "checkerSha256": "539bdbc05b4e48f1e4e1a1ec7e63e040778d4d547440501424d3b1e36976eb72",
+  "legacyGraphEquality": {
+    "Metal": true,
+    "Edge": true,
+    "Leather": true,
+    "Skirt cloth": true,
+    "Cloth facing": true,
+    "Cloth seam": true
+  },
+  "activeModels": {
+    "Metal": "brushed_metal_v1",
+    "Edge": "brushed_metal_v1",
+    "Leather": "pebbled_leather_v1"
+  },
+  "negativeControls": [
+    {
+      "case": "disconnected base pigment",
+      "material": "Leather",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Leather.001', 'Base Color', 'Missing active shader link')"
+    },
+    {
+      "case": "wrong pigment anchor",
+      "material": "Leather",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "disconnected roughness",
+      "material": "Metal",
+      "status": "PASS rejected altered active graph",
+      "reason": "('Metal.001', 'Roughness', 'Missing active shader link')"
+    },
+    {
+      "case": "wrong brushing stretch",
+      "material": "Metal",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "oversized normal relief",
+      "material": "Metal",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    },
+    {
+      "case": "wrong pore model",
+      "material": "Leather",
+      "status": "PASS rejected altered active graph",
+      "reason": ""
+    }
+  ],
+  "inputFilesUnchanged": true,
+  "scope": "Actual serialized source shader graph versus fresh legacy factory, active candidate link/value checks and six rejected graph mutations. Visual contrast is separately inspected in paired real renders; native materials remain UNTESTED."
+}

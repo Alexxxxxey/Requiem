@@ -1,0 +1,57 @@
+{
+  "status": "TESTED bounded authoring material visual review; user art acceptance pending",
+  "reviewType": "Manual inspection of four actual final Blender PNGs; no rerender or image editing",
+  "profile": "tools/body_assets/dark_seducer_frame_fit_v8.json",
+  "profileSha256": "72f7d6e6501da8b7aaf9885c5e45375be10cb544936774cffdbc9516d1660030",
+  "scene": "docs/assets/dark_seducer/frame_fit_v8/armor_a_pose.blend",
+  "sceneSha256": "d128581b6276bb3024fa15dbb95bc85524fdc7a640059aba7a1e847642caade1",
+  "images": [
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v8/armor_a_front.png",
+      "sha256": "6736319ccfe9afd092643668bd9209dca6a11a4298252b6781e06ca5ec668e64",
+      "observation": "At the ordinary whole-figure distance, dark metal on the cuirass, pauldrons, forearms and greaves has concentrated light bands and bright narrow edges. Black leather hands, belt and feet remain distinctly matte. The dark green skirt remains green."
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v8/detail_armor_boot.png",
+      "sha256": "a07b245b09aa232d6305bd4244ae14dff686668222b82f5d0e8aadb95d411e46",
+      "observation": "Fine irregular leather pebbling is visible on the foot and ankle; greave plates show finer vertically directed brushing and a broader coherent metallic highlight. The leather remains black/charcoal rather than grey steel."
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v8/detail_armor_glove.png",
+      "sha256": "1612962880184bc4f969746a5bec3aeae399b4ff2cd899c7a24830846372ef45",
+      "observation": "The glove and cuff show fine matte leather grain, visibly unlike the adjacent smooth reflective forearm/hip metal. Metal has directional fine streaks and brighter edge reflections; leather has no metal-like glare."
+    },
+    {
+      "file": "docs/assets/dark_seducer/frame_fit_v8/detail_armor_chest.png",
+      "sha256": "8c4138c1d3b74e5136bbb7705f1af6551f1578df4ef6cae4fde2cf751461cbac",
+      "observation": "Cuirass and pauldrons retain dark-grey/black steel with strong shaped highlights and small-scale directional surface variation. Face, hair and skin have no newly introduced armor grain."
+    }
+  ],
+  "boundedFindings": {
+    "ordinaryViewMaterialSeparation": "PASS visible reflective dark steel versus matte black leather",
+    "closeupMaterialSeparation": "PASS irregular leather pebbling versus fine directional metal brushing",
+    "palette": "PASS dark-grey steel, black leather and dark-green skirt retained",
+    "alphaOrDisplacementMasking": "None introduced by the material models; the audit does not certify boot geometry"
+  },
+  "graphReview": {
+    "file": "docs/assets/dark_seducer/frame_fit_v8/material_graph_review.json",
+    "sha256": "bf5de785cf11d52804fd9d6d539d34172b8086dab76c2a48cb539b0c33348fb4"
+  },
+  "protectedGraphsReview": {
+    "file": "docs/assets/dark_seducer/frame_fit_v8/protected_material_graph_review.json",
+    "sha256": "08560589c9b4e23d44632bcab9e80b5c58d3ba7a00abfe82906afe06c31cea41"
+  },
+  "materialOnlyControl": {
+    "receipt": "docs/assets/dark_seducer/frame_fit_v8_material_trial/material_trial_review.json",
+    "receiptSha256": "e390e493f652ff2732232cd0550bcd21f0132a5f73620c513cbc3a0b4840c173",
+    "scope": "Paired V7-geometry renders with identical cameras, light and pose; separate control for material-only changes. These are not final V8 boot geometry renders.",
+    "preserved": true,
+    "receiptStatus": "IMPLEMENTED material-only prototype; active graph checks TESTED; visual/art acceptance pending"
+  },
+  "limits": [
+    "This review covers four saved authoring images under their current studio lighting, not every pose, angle or lighting condition.",
+    "It does not certify anatomy, armor construction, collisions or footwear clearance. Those use separate checks.",
+    "Procedural Blender materials have not been exported or verified in native OpenMW rendering.",
+    "The user has not accepted the V8 art result."
+  ]
+}

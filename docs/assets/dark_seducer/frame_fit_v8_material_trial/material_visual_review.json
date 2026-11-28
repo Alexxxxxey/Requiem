@@ -1,0 +1,51 @@
+{
+  "status": "INSPECTED paired real renders; final user art acceptance pending",
+  "scope": "Pure material comparison on frozen V7 geometry, not the combined V8 boot-shape result.",
+  "views": [
+    {
+      "view": "whole_figure",
+      "before": "v7_whole_figure.png",
+      "beforeSha256": "5a4372f78b7a7f42543b2b013881f3dbedab6067aace6e95dcec11de25296512",
+      "after": "v8_whole_figure.png",
+      "afterSha256": "fec139f71ae7ea9cb00f55853af67e663cb14a584bc7f44646ec0587c5b0969b",
+      "sameCameraAndGeometry": true,
+      "reviewed": true
+    },
+    {
+      "view": "armor_boot",
+      "before": "v7_armor_boot.png",
+      "beforeSha256": "66e475b087b2752bab64813c9d7927cfcebcd476cc16076c06ef97ac2bf51c21",
+      "after": "v8_armor_boot.png",
+      "afterSha256": "5252472af9c0e12ffaa97894e86bc368a6e99a28ce7767ebf5125612f5ab6bd3",
+      "sameCameraAndGeometry": true,
+      "reviewed": true
+    },
+    {
+      "view": "armor_glove",
+      "before": "v7_armor_glove.png",
+      "beforeSha256": "b3208320d55d45eeed1710b52fa55e4abc66dc2839613b7dd52483a45798f1c4",
+      "after": "v8_armor_glove.png",
+      "afterSha256": "5f46194f484ff5e5e9e3587c7003c22a1199c5ed50d56d149332c66918c7b4ad",
+      "sameCameraAndGeometry": true,
+      "reviewed": true
+    },
+    {
+      "view": "armor_chest",
+      "before": "v7_armor_chest.png",
+      "beforeSha256": "63dac0a5c1edc6eb9fd6b6b8569caa7937f57b1dd2c9726a820c31635fe97654",
+      "after": "v8_armor_chest.png",
+      "afterSha256": "1f57f49acc33427b0b3b780661b4f3f9b35cbfdbc8ae945f62aee43d2959800d",
+      "sameCameraAndGeometry": true,
+      "reviewed": true
+    }
+  ],
+  "observations": [
+    "Whole-figure view shows a brighter directional metal reflection and a broad matte leather response.",
+    "Boot/glove closeups show fine pebbled black leather and elongated fine brushing on dark-grey metal.",
+    "Grey/black/green palette is retained; Metal color is tuned within dark-grey while Skin/head/hair/cloth material graphs remain unchanged."
+  ],
+  "graphReceipt": "material_graph_review.json",
+  "unchangedGeometryAndOtherGraphsReceipt": "material_trial_review.json",
+  "sectionsSha256": "03110c54345275719e8e149527484f1ea9c65478715a44127726c0956eb8d3db",
+  "nativeMaterials": "UNTESTED / procedural Blender authoring shaders; no external textures or runtime export introduced"
+}

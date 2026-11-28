@@ -1,0 +1,134 @@
+{
+  "status": "VISUALLY REVIEWED / final V5 bounded head-hair-collar fit; final user art acceptance UNTESTED",
+  "profileSha256": "647ac5c24e6f3fb4f3055d77754d97c94b0592ecb61d9a87e4f1a2cf031227b5",
+  "sourceBodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "sourceSceneSha256": "b4c18109b18b8efa58b0191203378ac15111278a93b7f8fbd333ffe5759fc646",
+  "rendererSha256": "c86baddac6952a2079d1916a8d64aacfde15f89e1980627d7a93b1605b82a0a8",
+  "reviewedImages": [
+    {
+      "file": "detail_armor_helmet.png",
+      "sha256": "68cec6b80d749aabaab0faff4a193f6eeb87316f6418223cae7185b0331f9009"
+    },
+    {
+      "file": "detail_armor_face_profile.png",
+      "sha256": "3a36a5e38cb788954ff30e07947385385048110b9dfb1b9f4cdd2ccee08692cf"
+    },
+    {
+      "file": "detail_armor_open_back.png",
+      "sha256": "02c0e933fe0fd7948cefb07209a2d32bcf10093140da649e8a5bd4f770399278"
+    },
+    {
+      "file": "detail_head_profile.png",
+      "sha256": "5076df1ae62297060ce265076f1c56330ec4af8aa00ad1f655390e2a9b5df367"
+    },
+    {
+      "file": "head_motion/nod_up_front.png",
+      "sha256": "8b9a6d1218ad0780d8afdfbb878f67dea8dbe275368bf00d6abc7f2b776b9138"
+    },
+    {
+      "file": "head_motion/nod_up_profile.png",
+      "sha256": "cd13d719632fe6ce812c93e8f970c87e78fc84e3a0ff4be82823d5f1ae4cf220"
+    },
+    {
+      "file": "head_motion/nod_down_front.png",
+      "sha256": "daccea9a5e4195c51a0277bff461f72f92c0391e460b0503286d185bdd0e8818"
+    },
+    {
+      "file": "head_motion/nod_down_profile.png",
+      "sha256": "a8c70488579e9fed5f7dc10bc42b85f1c6c1421cdcc228dff0a7abed659550f0"
+    },
+    {
+      "file": "head_motion/turn_left_front.png",
+      "sha256": "51696fd7f1812dc2fc130885476a7f0d410d6040ed41836f33c6281731e3fab8"
+    },
+    {
+      "file": "head_motion/turn_left_profile.png",
+      "sha256": "7a9aeb39ae92afd94c5488aa3ca5c551abac5f804be345e1e367d89b3e82f69f"
+    },
+    {
+      "file": "head_motion/turn_right_front.png",
+      "sha256": "8075dc9594922966671410b469898e27d9495660a40946c158756048ed6d58f1"
+    },
+    {
+      "file": "head_motion/turn_right_profile.png",
+      "sha256": "b2cf4e749f5307585ac8cd929986fc263e18fd49490a696ebd29b623c4d6e74c"
+    }
+  ],
+  "observations": [
+    "No additional helmet, hair or collar configuration patch was indicated by the final actual views.",
+    "The lowered head and shortened collar retain a visible jaw/chin separation in the existing nod-up/down and left/right diagnostic views; no new skin-over-metal patch is visible.",
+    "Fine roots remain connected at scalp and no black hair spike is visible above helmet metal.",
+    "The lower shoulder routes and exposed central back remain; hair remains the existing rigid stylized authoring attachment rather than final simulated motion."
+  ],
+  "boundedHairSummary": {
+    "hairMeshes": 35,
+    "headExposedCrossings": 0,
+    "exposedSkinPenetrationMeshes": 0,
+    "headBuriedRootCrossings": 2312,
+    "buriedRootNegativeSkinProbes": 3166,
+    "maximumPermittedRootSectionLengthNative": 0.457665939031876,
+    "helmetTargets": 20,
+    "helmetCrossings": 0
+  },
+  "lowerMinimumPosteriorGapNative": 0.219984769821167,
+  "lowerPoses": [
+    "t",
+    "a",
+    "cast",
+    "stride",
+    "sit"
+  ],
+  "minimumCrownRadialGapNative": 0.17305145506608532,
+  "closedCapSignedSkinMarginRangeNative": [
+    -0.07117588610898462,
+    -0.012318582134995815
+  ],
+  "headPoseEvidence": {
+    "file": "neck_pose_diagnostic.json",
+    "sha256": "4e761e395b8268543e77d2e7f3ad3983b32068cd67a465cb5b37ac0ca3727147",
+    "status": "PASS bounded authoring attachment motion; collar not certified",
+    "collarDiagnosticStatus": "MEASURED UNSIGNED ONLY / collision acceptance UNTESTED",
+    "owner": "tools/check_dark_seducer_neck.py / seducer_fit_validation; shared eight PNGs reused without duplicate render"
+  },
+  "geometryReceiptHashes": [
+    {
+      "file": "upper_hair_actual_check.json",
+      "sha256": "fbcc2ad8bf334ae4f3f96b317da5acefdb423bca0677006e68e70a4a145d20e0"
+    },
+    {
+      "file": "hair_drape_actual_check.json",
+      "sha256": "604683f97b53ef25105d06c4ae77dcfd7e8eda9511156be8b34e7b28edb8477a"
+    },
+    {
+      "file": "crown_clearance_review.json",
+      "sha256": "81c7b3e4201e26e57912d4564daa54d7cd72dd10e622eb33977773940681d440"
+    },
+    {
+      "file": "hair_root_gap_review.json",
+      "sha256": "404b5677b27ff744564844101ed346cea0a743e82b8b55d3994ec205aa49a686"
+    }
+  ],
+  "reproductionScripts": [
+    {
+      "file": "reproduce_checks/crown_clearance_check.py",
+      "sha256": "e34e3985af92bf0386960c8031ac432c8fdcad94aa1ccc1f4674ddb0a136c9ff"
+    },
+    {
+      "file": "reproduce_checks/hair_root_gap_check.py",
+      "sha256": "9d5560f739d4bc3ad173211200d02a63e15aee385ec172aa737bde02ae535b57"
+    },
+    {
+      "file": "reproduce_checks/lower_hair_check.py",
+      "sha256": "0cef288859a0399b8204103e95fcda0004d297527ab59e558eb72fe402666f76"
+    },
+    {
+      "file": "reproduce_checks/upper_hair_check.py",
+      "sha256": "233ca9fd338c41330a901d1cf92cf1d88b58e7d4bd78d917f7498ff481f86f53"
+    }
+  ],
+  "limitations": [
+    "The visual collar/jaw review and unsigned neck-checker samples do not certify a complete swept collision solution.",
+    "Hair/BODY checks cover five existing authoring body poses; native motion, independent head rotations, production export and user art acceptance are not certified."
+  ],
+  "modelRendererProfileOrSavedScenesModifiedByThisReview": false
+}

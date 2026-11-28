@@ -1,0 +1,89 @@
+{
+  "status": "PASS negative control: actual old heel shelf rejected on both sides",
+  "scope": "Historical shape-trial actual upper evaluated with explicitly declared current V8 low-wall limits; this is not an assertion that the historical study profile equals current V8.",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v8.json": "72f7d6e6501da8b7aaf9885c5e45375be10cb544936774cffdbc9516d1660030",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v7.json": "dece6ebcde83a93557efdbf5a5effe4266b71c4ec9936e5d7e60b33e307fa4be",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v8_shape_trial/armor_t_pose.blend": "49989103a5984128a45ba24de62e55bf8d90072a011fbdd042112f62183697f0"
+  },
+  "checkerSha256": "b7c7211bb2687b733b30c17becf12678c84e8318314dc88239155aedda6ae177",
+  "oldUpperWitnesses": {
+    "-1": {
+      "status": "FAIL",
+      "object": "Boot / plain leather foot -1",
+      "requestedProbeZ": [
+        0.08,
+        1.1
+      ],
+      "effectiveProbeZ": [
+        0.08000030182301998,
+        1.1
+      ],
+      "basePlaneSnapNative": 3.0182301997971894e-07,
+      "toleranceNative": 0.03,
+      "maximumOutwardShelfNative": 0.4117216169834137,
+      "baseRearmostPointNative": [
+        -10.817768573760986,
+        -2.040650397539139,
+        0.08000030182301998
+      ],
+      "bandRearmostPointNative": [
+        -10.790783166885376,
+        -2.4523720145225525,
+        0.9649316966533661
+      ],
+      "originalVerticesInBand": 576,
+      "baseSectionPoints": 12,
+      "upperSectionPoints": 384,
+      "scope": "Actual neutral main-upper rear -Y extremum in the declared low band; no overlay, ray-padding, radial-generator or anatomical assumption. This rejects the observed low outward heel shelf, not every possible crease."
+    },
+    "1": {
+      "status": "FAIL",
+      "object": "Boot / plain leather foot 1",
+      "requestedProbeZ": [
+        0.08,
+        1.1
+      ],
+      "effectiveProbeZ": [
+        0.08,
+        1.1
+      ],
+      "basePlaneSnapNative": 0.0,
+      "toleranceNative": 0.03,
+      "maximumOutwardShelfNative": 0.4117206066078811,
+      "baseRearmostPointNative": [
+        10.81776737404565,
+        -2.040650215821776,
+        0.08
+      ],
+      "bandRearmostPointNative": [
+        10.79078197479248,
+        -2.452370822429657,
+        0.9649311006069183
+      ],
+      "originalVerticesInBand": 480,
+      "baseSectionPoints": 384,
+      "upperSectionPoints": 384,
+      "scope": "Actual neutral main-upper rear -Y extremum in the declared low band; no overlay, ray-padding, radial-generator or anatomical assumption. This rejects the observed low outward heel shelf, not every possible crease."
+    }
+  },
+  "historicalV7GuardAbsentPreservesPreviousBehavior": true,
+  "inputFilesUnchanged": true,
+  "reproduction": {
+    "checkerModule": "tools/check_dark_seducer_construction.py",
+    "function": "heel_counter_wall(actual_evaluated_main_upper_surface)",
+    "scene": "docs/assets/dark_seducer/frame_fit_v8_shape_trial/armor_t_pose.blend",
+    "settingsProfile": "tools/body_assets/dark_seducer_frame_fit_v8.json",
+    "settingsKeys": [
+      "heelCounterWallProbeZ",
+      "heelCounterWallToleranceNative",
+      "topologyWeldToleranceNative"
+    ],
+    "expected": [
+      "Left old main upper FAIL",
+      "Right old main upper FAIL",
+      "V7 profile without optional keys returns None"
+    ],
+    "note": "No old generator rebuilt and no current renderer used to reconstruct the negative mesh; stored historical surfaces are evaluated directly."
+  }
+}
