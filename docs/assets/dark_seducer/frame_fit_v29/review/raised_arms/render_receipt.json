@@ -1,0 +1,211 @@
+{
+  "source": "docs/assets/dark_seducer/frame_fit_v29/armor_t_pose.blend",
+  "sourceSha256": "37cac9b37d35635382bc6f5371e1a9926b074665049beb979358edfef4195e61",
+  "sceneModifiedOnDisk": false,
+  "profile": "tools/body_assets/dark_seducer_frame_fit_v29.json",
+  "profileSha256": "a4612fd3c161d8b0fdb58ca30339bb291a891ebacf43883a04e347d99f91011c",
+  "blenderVersion": "4.5.16 LTS",
+  "ownerPose": "tools/blender_dark_seducer_blockout.py apply_form_pose(\"raised\")",
+  "recipe": {
+    "armsDegreesFromT": -45,
+    "boneRotations": []
+  },
+  "leftRightLabel": "Rig bone name in saved scene. Shoulder and wrist landmarks are world locations of UpperArm and Hand pivots.",
+  "boneRotations": [
+    {
+      "bone": "Bip01 L UpperArm",
+      "axis": "global Y",
+      "degrees": 45
+    },
+    {
+      "bone": "Bip01 R UpperArm",
+      "axis": "global Y",
+      "degrees": -45
+    }
+  ],
+  "tPose": {
+    "L": {
+      "shoulderNative": [
+        -11.687690734863281,
+        1.133596658706665,
+        112.11239624023438
+      ],
+      "wristNative": [
+        -46.55266189575195,
+        0.7236207723617554,
+        110.28022003173828
+      ],
+      "shoulderWristElevationDegrees": -3.0079547079484388
+    },
+    "R": {
+      "shoulderNative": [
+        11.687708854675293,
+        1.1336218118667603,
+        112.11239624023438
+      ],
+      "wristNative": [
+        46.55265426635742,
+        0.7237399220466614,
+        110.28022766113281
+      ],
+      "shoulderWristElevationDegrees": -3.0079445998560326
+    }
+  },
+  "raisedPose": {
+    "L": {
+      "shoulderNative": [
+        -11.687687873840332,
+        1.1335965394973755,
+        112.11239624023438
+      ],
+      "wristNative": [
+        -37.6364860534668,
+        0.723618745803833,
+        135.47010803222656
+      ],
+      "shoulderWristElevationDegrees": 41.98828330784996
+    },
+    "R": {
+      "shoulderNative": [
+        11.687705993652344,
+        1.1336216926574707,
+        112.11239624023438
+      ],
+      "wristNative": [
+        37.63648223876953,
+        0.7237368822097778,
+        135.4700927734375
+      ],
+      "shoulderWristElevationDegrees": 41.988291431998825
+    }
+  },
+  "uncoveredSourceHandParts": [
+    "Requiem Fit / Tri Left hand",
+    "Requiem Fit / Tri Left Wrist",
+    "Requiem Fit / Tri Right Hand",
+    "Requiem Fit / Tri Right Wrist"
+  ],
+  "handMaterialInMemory": {
+    "original": "Glove skin",
+    "display": "Skin reference",
+    "source": "right forearm skin; original scene authoring materials preserved"
+  },
+  "visibleArmorObjects": 35,
+  "camera": "Original lighting and materials. Equal vertical frame and image scale.",
+  "staticContactReview": {
+    "status": "PASS bounded transverse contact probes",
+    "epsilonNative": 1e-05,
+    "targets": {
+      "body": {
+        "rawTrianglePairs": 0,
+        "visibleTrianglePairs": 0,
+        "objectPairs": []
+      },
+      "head": {
+        "rawTrianglePairs": 0,
+        "visibleTrianglePairs": 0,
+        "objectPairs": []
+      }
+    },
+    "scope": "Shared actual triangle intersection routine; all raw proper crossings retained. BODY-cap/internal crossings are excluded only by the existing six-cardinal visible-skin witness. Tangencies, containment without transverse crossing and swept motion are not certified."
+  },
+  "mainFacets": {
+    "object": "Cuirass / complete leather foundation",
+    "status": "PASS actual posed main facets",
+    "rawVertices": 13100,
+    "rawTriangles": 24665,
+    "minimumDoubleTriangleAreaNative": 1.6687027259389093e-05,
+    "degenerateFaces": 0,
+    "sharedEdgeWindingErrors": 0,
+    "nonManifoldEdges": 0,
+    "oppositeAdjacentNormalPairs": 0,
+    "minimumAdjacentNormalDot": 0.710487188606581,
+    "oppositeNormalDotThreshold": -0.2,
+    "positiveAreaEpsilonNative": 1e-10,
+    "examples": {
+      "degenerateFaces": [],
+      "winding": [],
+      "oppositeNormals": []
+    },
+    "scope": "Actual armature-deformed MAIN before physical wall/bevel, using its actual unchanged triangle indices. Existing raw facet predicates remain exact: area>1e-10, zero shared-edge winding/nonmanifold/opposing-normal pairs below−0.2. No lower gear, BODY or source weights are changed."
+  },
+  "frameLeatherContact": {
+    "status": "PASS frame rings do not cross leather",
+    "crossingEpsilonNative": 1e-05,
+    "frameRings": [
+      "Cuirass / leather fastening buckle 0",
+      "Cuirass / leather fastening buckle 1",
+      "Cuirass / leather fastening buckle 2",
+      "Cuirass / leather fastening buckle 3",
+      "Cuirass / leather fastening buckle 4"
+    ],
+    "leatherSupports": [
+      "Cuirass / complete leather foundation",
+      "Cuirass / rear horizontal strap overlap",
+      "Cuirass / rear shoulder strap overlap -1",
+      "Cuirass / rear shoulder strap overlap 1"
+    ],
+    "bvhCandidates": 0,
+    "nontransverseOrTangentCandidates": 0,
+    "crossingTrianglePairs": 0,
+    "objectPairs": [],
+    "maximumSegmentLengthNative": 0.0,
+    "examples": [],
+    "scope": "Exact five actual evaluated closed frame RINGS vsMAIN+three physical leather overlaps, using unchanged proper transverse triangle predicate. Every proper crossing fails, without skin-visibility exclusions. Tongues are separate functional fasteners and are explicitly outside this gate; tangency and containment without transverse crossing remain outside the predicate."
+  },
+  "views": {
+    "front": {
+      "eyeNative": [
+        0.0,
+        361.0,
+        116.11581420898438
+      ],
+      "targetNative": [
+        0.0,
+        1.0,
+        116.11581420898438
+      ],
+      "orthographicScaleNative": 103.62244162111867,
+      "dimensions": [
+        1606,
+        980
+      ],
+      "rawRenderedPngSha256": "9124dad3f67e4f212a3e65c9b945d7706316f2678bc8d67fefab26bcc67df356",
+      "panelBounds": [
+        10,
+        40,
+        1147,
+        700
+      ]
+    },
+    "rear_oblique": {
+      "eyeNative": [
+        -254.55844116210938,
+        -253.55844116210938,
+        116.11581420898438
+      ],
+      "targetNative": [
+        0.0,
+        1.0,
+        116.11581420898438
+      ],
+      "orthographicScaleNative": 78.32979086428273,
+      "dimensions": [
+        1214,
+        980
+      ],
+      "rawRenderedPngSha256": "8b433a724d44eacde0084da07aa4b4e9ff63d130840b226acc5638ff37870a9a",
+      "panelBounds": [
+        1167,
+        40,
+        867,
+        700
+      ]
+    }
+  },
+  "panelImage": {
+    "path": "docs/assets/dark_seducer/frame_fit_v29/review/raised_arms/raised_arms.png",
+    "sha256": "c9add97497542b35130af1770237a7b8a8dba0f565eddc5642d5cbe87818fe62",
+    "compositing": "Uniform downscale, Russian view labels and exterior gutters; full image of each camera retained."
+  }
+}

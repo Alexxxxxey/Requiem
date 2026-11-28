@@ -1,0 +1,1319 @@
+{
+  "status": "PASS / evaluated hanging-hair posterior samples and angle-independent BVH triangle regression",
+  "scope": "Actual saved surfaces with nodes, triangulated face centroids and edge midpoints, independent of camera direction. BVH candidates are checked with finite edge/triangle tests; this is bounded authoring-pose evidence, not complete native animation or head-turn clearance. Covered roots/scalp/crown intentionally excluded from BODY/armor obstacles.",
+  "profileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+  "sourceBuildReportSha256": "f3031140289b64aa9017403063bb654f0097c7b9c272098a959c2c3420326883",
+  "checkerSha256": "004a4d8be772f9a70bbb723f81f01c355bbb9ad09738ec53a9f36804fd500529",
+  "bodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "posesRequested": [
+    "t",
+    "a",
+    "cast",
+    "stride",
+    "sit"
+  ],
+  "requiredPosteriorGapNative": 0.22,
+  "numericToleranceNative": 0.001,
+  "results": [
+    {
+      "pose": "t",
+      "scene": "armor_t_pose.blend",
+      "sceneSha256": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+      "sceneUnchanged": true,
+      "hairMeshes": 35,
+      "sampledNodesTriangleCentroidsAndEdgeMidpoints": 311498,
+      "samplesWithObstacle": 38549,
+      "minimumPosteriorGapNative": 0.21999263763427734,
+      "belowClearanceExamples": [],
+      "bvhOverlapCandidates": 0,
+      "finiteEdgeTriangleCrossings": [],
+      "strands": [
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3945,
+          "minimumPosteriorGapNative": 0.2200002670288086
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1921,
+          "minimumPosteriorGapNative": 0.22000360488891602
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3749,
+          "minimumPosteriorGapNative": 0.21999263763427734
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 801,
+          "minimumPosteriorGapNative": 0.7570114135742188
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3189,
+          "minimumPosteriorGapNative": 0.22045040130615234
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2100,
+          "minimumPosteriorGapNative": 0.2200001080830889
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3939,
+          "minimumPosteriorGapNative": 0.3514852523803711
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1039,
+          "minimumPosteriorGapNative": 0.9958715438842773
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3376,
+          "minimumPosteriorGapNative": 0.3311796188354492
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 4954,
+          "minimumPosteriorGapNative": 0.35872888565063477
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2235,
+          "minimumPosteriorGapNative": 0.3781561851501465
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1537,
+          "minimumPosteriorGapNative": 0.45179057121276855
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2785,
+          "minimumPosteriorGapNative": 0.3887038230895996
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 673,
+          "minimumPosteriorGapNative": 0.735107421875
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1345,
+          "minimumPosteriorGapNative": 0.6854920387268066
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 961,
+          "minimumPosteriorGapNative": 0.6355066299438477
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        }
+      ]
+    },
+    {
+      "pose": "a",
+      "scene": "armor_a_pose.blend",
+      "sceneSha256": "e993e027680dcc4be0c7447f524973f7ab79c1b276a8e6ce717b14a0e4b802a0",
+      "sceneUnchanged": true,
+      "hairMeshes": 35,
+      "sampledNodesTriangleCentroidsAndEdgeMidpoints": 311498,
+      "samplesWithObstacle": 39708,
+      "minimumPosteriorGapNative": 0.21999263763427734,
+      "belowClearanceExamples": [],
+      "bvhOverlapCandidates": 0,
+      "finiteEdgeTriangleCrossings": [],
+      "strands": [
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 4015,
+          "minimumPosteriorGapNative": 0.2200002670288086
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2081,
+          "minimumPosteriorGapNative": 0.22000360488891602
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3861,
+          "minimumPosteriorGapNative": 0.21999263763427734
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 961,
+          "minimumPosteriorGapNative": 0.22033977508544922
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3265,
+          "minimumPosteriorGapNative": 0.22045040130615234
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2187,
+          "minimumPosteriorGapNative": 0.2200001080830889
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 4044,
+          "minimumPosteriorGapNative": 0.22434139251708984
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1162,
+          "minimumPosteriorGapNative": 0.8299589157104492
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3494,
+          "minimumPosteriorGapNative": 0.22136974334716797
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 5040,
+          "minimumPosteriorGapNative": 0.22525644302368164
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2213,
+          "minimumPosteriorGapNative": 0.23016619682312012
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1537,
+          "minimumPosteriorGapNative": 0.21999645233154297
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2763,
+          "minimumPosteriorGapNative": 0.2322988510131836
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 704,
+          "minimumPosteriorGapNative": 0.5565528869628906
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1345,
+          "minimumPosteriorGapNative": 0.22000765800476074
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1036,
+          "minimumPosteriorGapNative": 0.22692036628723145
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        }
+      ]
+    },
+    {
+      "pose": "cast",
+      "scene": "armor_cast_pose.blend",
+      "sceneSha256": "564dcccb21d9494e3af493203258c9caddd45ad5b16e98f54cc1a61042bd25d2",
+      "sceneUnchanged": true,
+      "hairMeshes": 35,
+      "sampledNodesTriangleCentroidsAndEdgeMidpoints": 311498,
+      "samplesWithObstacle": 40020,
+      "minimumPosteriorGapNative": 0.21999263763427734,
+      "belowClearanceExamples": [],
+      "bvhOverlapCandidates": 0,
+      "finiteEdgeTriangleCrossings": [],
+      "strands": [
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 4035,
+          "minimumPosteriorGapNative": 0.2200002670288086
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2081,
+          "minimumPosteriorGapNative": 0.22000360488891602
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3861,
+          "minimumPosteriorGapNative": 0.21999263763427734
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 961,
+          "minimumPosteriorGapNative": 0.24298763275146484
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3265,
+          "minimumPosteriorGapNative": 0.22045040130615234
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2181,
+          "minimumPosteriorGapNative": 0.2200001080830889
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 4038,
+          "minimumPosteriorGapNative": 0.24213695526123047
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1151,
+          "minimumPosteriorGapNative": 0.8408231735229492
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3481,
+          "minimumPosteriorGapNative": 0.23070049285888672
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 5030,
+          "minimumPosteriorGapNative": 0.24556207656860352
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2321,
+          "minimumPosteriorGapNative": 0.2613399028778076
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1615,
+          "minimumPosteriorGapNative": 0.23563671112060547
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2797,
+          "minimumPosteriorGapNative": 0.26812267303466797
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 769,
+          "minimumPosteriorGapNative": 0.4473762512207031
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1377,
+          "minimumPosteriorGapNative": 0.23743700981140137
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1057,
+          "minimumPosteriorGapNative": 0.2200068235397339
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        }
+      ]
+    },
+    {
+      "pose": "stride",
+      "scene": "armor_stride_pose.blend",
+      "sceneSha256": "73ff4405f5e1465eb34bcda6d9608154b61052f6d551ce9d37528512d7f766ac",
+      "sceneUnchanged": true,
+      "hairMeshes": 35,
+      "sampledNodesTriangleCentroidsAndEdgeMidpoints": 311498,
+      "samplesWithObstacle": 39570,
+      "minimumPosteriorGapNative": 0.21999263763427734,
+      "belowClearanceExamples": [],
+      "bvhOverlapCandidates": 0,
+      "finiteEdgeTriangleCrossings": [],
+      "strands": [
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 4007,
+          "minimumPosteriorGapNative": 0.2200002670288086
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2081,
+          "minimumPosteriorGapNative": 0.22000360488891602
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3857,
+          "minimumPosteriorGapNative": 0.21999263763427734
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 961,
+          "minimumPosteriorGapNative": 0.2200002670288086
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3265,
+          "minimumPosteriorGapNative": 0.22045040130615234
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2187,
+          "minimumPosteriorGapNative": 0.2200001080830889
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 4046,
+          "minimumPosteriorGapNative": 0.21999645233154297
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1165,
+          "minimumPosteriorGapNative": 0.8296308517456055
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3494,
+          "minimumPosteriorGapNative": 0.2200002670288086
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 5042,
+          "minimumPosteriorGapNative": 0.2199997901916504
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2209,
+          "minimumPosteriorGapNative": 0.2200000286102295
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1537,
+          "minimumPosteriorGapNative": 0.22280406951904297
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2740,
+          "minimumPosteriorGapNative": 0.2200002670288086
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 673,
+          "minimumPosteriorGapNative": 0.6116409301757812
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1345,
+          "minimumPosteriorGapNative": 0.22009921073913574
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 961,
+          "minimumPosteriorGapNative": 0.24120640754699707
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        }
+      ]
+    },
+    {
+      "pose": "sit",
+      "scene": "armor_sit_pose.blend",
+      "sceneSha256": "39508d3f3be0534c158c874c72b8ad9973688a3a53437a32a76b9ce55f1602a4",
+      "sceneUnchanged": true,
+      "hairMeshes": 35,
+      "sampledNodesTriangleCentroidsAndEdgeMidpoints": 311498,
+      "samplesWithObstacle": 39708,
+      "minimumPosteriorGapNative": 0.21999263763427734,
+      "belowClearanceExamples": [],
+      "bvhOverlapCandidates": 0,
+      "finiteEdgeTriangleCrossings": [],
+      "strands": [
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 4015,
+          "minimumPosteriorGapNative": 0.2200002670288086
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2081,
+          "minimumPosteriorGapNative": 0.22000360488891602
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3861,
+          "minimumPosteriorGapNative": 0.21999263763427734
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 961,
+          "minimumPosteriorGapNative": 0.22033977508544922
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 0 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3265,
+          "minimumPosteriorGapNative": 0.22045040130615234
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2187,
+          "minimumPosteriorGapNative": 0.2200001080830889
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 4044,
+          "minimumPosteriorGapNative": 0.22434139251708984
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1162,
+          "minimumPosteriorGapNative": 0.8299589157104492
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 3494,
+          "minimumPosteriorGapNative": 0.22136974334716797
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 1 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 5040,
+          "minimumPosteriorGapNative": 0.22525644302368164
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2213,
+          "minimumPosteriorGapNative": 0.23016619682312012
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1537,
+          "minimumPosteriorGapNative": 0.21999645233154297
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 2763,
+          "minimumPosteriorGapNative": 0.2322988510131836
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 2 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 704,
+          "minimumPosteriorGapNative": 0.5565528869628906
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1345,
+          "minimumPosteriorGapNative": 0.22000765800476074
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 3 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 1036,
+          "minimumPosteriorGapNative": 0.22692036628723145
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 4 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 5 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 0",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 1",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 2",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 3",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        },
+        {
+          "mesh": "Hair / sculpted shoulder lock 6 / individual strand 4",
+          "evaluatedVertices": 2338,
+          "evaluatedTriangles": 4672,
+          "posteriorSamplesWithObstacle": 0,
+          "minimumPosteriorGapNative": null
+        }
+      ]
+    }
+  ]
+}

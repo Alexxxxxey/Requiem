@@ -1,0 +1,118 @@
+{
+  "viewer": "docs/assets/dark_seducer/frame_fit_v29/review/arm_pose_viewer.blend",
+  "viewerSha256": "9bb88576bb6a9ac0dd6be6afb67cde267e70bacda5edf5aa7224fca91b943356",
+  "source": "docs/assets/dark_seducer/frame_fit_v29/armor_t_pose.blend",
+  "sourceSha256": "37cac9b37d35635382bc6f5371e1a9926b074665049beb979358edfef4195e61",
+  "profile": "tools/body_assets/dark_seducer_frame_fit_v29.json",
+  "profileSha256": "a4612fd3c161d8b0fdb58ca30339bb291a891ebacf43883a04e347d99f91011c",
+  "blenderVersion": "4.5.16 LTS",
+  "review": "Reopened saved viewer and read the actual action, viewport, surfaces and posed geometry.",
+  "activeOpeningFrame": 1,
+  "timelineMarkers": {
+    "1": "T · Руки в стороны",
+    "25": "Y · Руки подняты"
+  },
+  "frameRange": [
+    1,
+    25
+  ],
+  "rotationChannelPaths": [
+    "pose.bones[\"Bip01 L UpperArm\"].rotation_quaternion",
+    "pose.bones[\"Bip01 R UpperArm\"].rotation_quaternion"
+  ],
+  "componentCurves": 8,
+  "keyframesOnEachComponent": [
+    1,
+    25
+  ],
+  "interpolation": "LINEAR",
+  "viewports": [
+    [
+      "ORTHO",
+      "MATERIAL",
+      2.049999952316284
+    ]
+  ],
+  "markersVisible": true,
+  "visibleCuirassObjects": 35,
+  "uncoveredHandAndWristParts": [
+    "Requiem Fit / Tri Left Wrist",
+    "Requiem Fit / Tri Left hand",
+    "Requiem Fit / Tri Right Hand",
+    "Requiem Fit / Tri Right Wrist"
+  ],
+  "displaySkin": "Existing forearm material on source wrist/hand objects. Original feet and lower underwear shown below isolated cuirass.",
+  "frames": {
+    "1": {
+      "elevationDegrees": {
+        "L": -3.007960918216734,
+        "R": -3.007947643331048
+      },
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "headVisible": 0,
+      "buckleLeather": 0,
+      "opposingFacetPairs": 0,
+      "degenerateFacets": 0,
+      "referenceGeometryComparedMeshes": 53,
+      "maxEvaluatedVertexErrorNative": 0.0
+    },
+    "7": {
+      "elevationDegrees": {
+        "L": 8.131772850333476,
+        "R": 8.131794687977633
+      },
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "headVisible": 0,
+      "buckleLeather": 0,
+      "opposingFacetPairs": 0,
+      "degenerateFacets": 0
+    },
+    "13": {
+      "elevationDegrees": {
+        "L": 19.49043337888926,
+        "R": 19.49044576192302
+      },
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "headVisible": 0,
+      "buckleLeather": 0,
+      "opposingFacetPairs": 0,
+      "degenerateFacets": 0
+    },
+    "19": {
+      "elevationDegrees": {
+        "L": 30.848946895988316,
+        "R": 30.848975453034114
+      },
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "headVisible": 0,
+      "buckleLeather": 0,
+      "opposingFacetPairs": 0,
+      "degenerateFacets": 0
+    },
+    "25": {
+      "elevationDegrees": {
+        "L": 41.988282087010894,
+        "R": 41.98829038752547
+      },
+      "bodyRaw": 0,
+      "bodyVisible": 0,
+      "headRaw": 0,
+      "headVisible": 0,
+      "buckleLeather": 0,
+      "opposingFacetPairs": 0,
+      "degenerateFacets": 0,
+      "referenceGeometryComparedMeshes": 53,
+      "maxEvaluatedVertexErrorNative": 2.701511072469615e-05
+    }
+  },
+  "crossingEpsilonNative": 1e-05,
+  "scope": "Five discrete Blender poses. Raw and visible are proper transverse triangle intersections in actual evaluated surfaces. No native OpenMW playback or swept collision test."
+}

@@ -1,0 +1,733 @@
+{
+  "status": "PASS bounded T-pose probes",
+  "scope": "Read-only evaluated geometry only; UV, skin weights, shaders and frozen-body equality are independently reviewed elsewhere.",
+  "scene": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v2_smoke/armor_t_pose.blend",
+  "profile": "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v2.json",
+  "body": "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+  "inputSha256": {
+    "scene": "5288c307cfdb6ca1472c03ed0df92e314753de510f1cbf2c54caebac018852f4",
+    "profile": "9a621da80c9a1fd84e3499aa5d29094e152f055d3424238075d4cb32fbf12ef6",
+    "body": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811"
+  },
+  "checkerSha256": "ace8c5fd0bb12f9ab6bd36458cb33b071d9dbf2eba47ae73bb1694edfc8ffd1e",
+  "sceneScaleMetersPerNativeUnit": 0.0125,
+  "pose": {
+    "maximumRestMatrixError": 1.7881393432617188e-07
+  },
+  "sampleGrid": {
+    "denominator": 6,
+    "interiorSamplesPerTriangle": 10
+  },
+  "evaluatedObjects": {
+    "body": 17,
+    "armor": 174
+  },
+  "checks": {
+    "chestCoverage": {
+      "status": "PASS",
+      "roi": {
+        "z": [
+          99.5,
+          112
+        ],
+        "minY": 2,
+        "maxAbsX": 8.5
+      },
+      "expectation": "armor in front of visible skin",
+      "direction": "front +Y",
+      "counts": {
+        "selectedNodes": 273,
+        "selectedTriangleInteriors": 5456,
+        "visibleNodes": 273,
+        "visibleTriangleInteriors": 5456,
+        "hiddenOrInteriorSamples": 0,
+        "failures": 0
+      },
+      "minimumArmorAheadOfSkinNative": 0.6798343658447266,
+      "maximumArmorAheadOfSkinNative": 4.71095085144043,
+      "firstHitObjects": {
+        "Cuirass / continuous closed front": 5314,
+        "Cuirass / central spine": 38,
+        "Cuirass / pointed pendant": 5,
+        "Cuirass / etched leaf 1 1": 13,
+        "Cuirass / raised leaf rib 1 0": 128,
+        "Cuirass / raised leaf rib 1 1": 29,
+        "Cuirass / etched leaf 1 0": 15,
+        "Cuirass / etched leaf -1 1": 15,
+        "Cuirass / raised leaf rib -1 0": 128,
+        "Cuirass / raised leaf rib -1 1": 28,
+        "Cuirass / etched leaf -1 0": 16
+      },
+      "examples": [],
+      "scope": "Orthographic directional rays at actual nodes and triangle interiors; source caps hidden by the visible skin union are excluded"
+    },
+    "openBack": {
+      "status": "PASS",
+      "roi": {
+        "z": [
+          102,
+          112
+        ],
+        "maxY": 0,
+        "maxAbsX": 4
+      },
+      "expectation": "visible skin opening",
+      "direction": "back -Y",
+      "counts": {
+        "selectedNodes": 66,
+        "selectedTriangleInteriors": 1020,
+        "visibleNodes": 66,
+        "visibleTriangleInteriors": 1020,
+        "hiddenOrInteriorSamples": 0,
+        "failures": 0
+      },
+      "minimumArmorAheadOfSkinNative": -18.059810638427734,
+      "maximumArmorAheadOfSkinNative": -10.856145858764648,
+      "firstHitObjects": {
+        "Cuirass / continuous closed front": 1086
+      },
+      "examples": [],
+      "scope": "Orthographic directional rays at actual nodes and triangle interiors; source caps hidden by the visible skin union are excluded"
+    },
+    "openAbdomen": {
+      "status": "PASS",
+      "roi": {
+        "z": [
+          88,
+          97.5
+        ],
+        "minY": 0,
+        "maxAbsX": 4
+      },
+      "expectation": "visible skin opening",
+      "direction": "front +Y",
+      "counts": {
+        "selectedNodes": 55,
+        "selectedTriangleInteriors": 1206,
+        "visibleNodes": 55,
+        "visibleTriangleInteriors": 1206,
+        "hiddenOrInteriorSamples": 0,
+        "failures": 0
+      },
+      "minimumArmorAheadOfSkinNative": null,
+      "maximumArmorAheadOfSkinNative": null,
+      "firstHitObjects": {},
+      "examples": [],
+      "scope": "Orthographic directional rays at actual nodes and triangle interiors; source caps hidden by the visible skin union are excluded"
+    },
+    "skirtDirectionalClearance": {
+      "status": "PASS",
+      "zNative": [
+        64.5,
+        87
+      ],
+      "warningClearanceNative": 0.2,
+      "samples": {
+        "node": {
+          "counts": {
+            "selected": 1379,
+            "visible": 1126,
+            "hiddenOrInterior": 253,
+            "missingClothHits": 0,
+            "outsideCloth": 0,
+            "belowWarningClearance": 0
+          },
+          "minimumClothAheadNative": 0.49230194091796875,
+          "maximumClothAheadNative": 10.376008033752441,
+          "examples": [],
+          "status": "PASS"
+        },
+        "triangleInterior": {
+          "counts": {
+            "selected": 22042,
+            "visible": 17840,
+            "hiddenOrInterior": 4202,
+            "missingClothHits": 0,
+            "outsideCloth": 0,
+            "belowWarningClearance": 0
+          },
+          "minimumClothAheadNative": 0.5081748962402344,
+          "maximumClothAheadNative": 11.619389533996582,
+          "examples": [],
+          "status": "PASS"
+        }
+      },
+      "scope": "Horizontal radial first hits on evaluated continuous cloth only; nodes and true interior samples on visible source-skin/retained-underwear union, excluding end hems; no signed body winding"
+    },
+    "evaluatedMetalBounds": {
+      "status": "PASS",
+      "forearmMetal": {
+        "status": "PASS",
+        "maximumAbsXNative": 45.69998264312744,
+        "maximumAllowedAbsXNative": 46.1,
+        "objects": [
+          {
+            "object": "Forearm -1 / pointed main leaf",
+            "evaluatedMetalVertices": 2176,
+            "evaluatedMetalTriangles": 4348,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm -1 / main leaf / silver contour",
+            "evaluatedMetalVertices": 912,
+            "evaluatedMetalTriangles": 1824,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / diagonal leaf rib 0",
+            "evaluatedMetalVertices": 468,
+            "evaluatedMetalTriangles": 932,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm -1 / silver rib 0",
+            "evaluatedMetalVertices": 280,
+            "evaluatedMetalTriangles": 544,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / diagonal leaf rib 1",
+            "evaluatedMetalVertices": 468,
+            "evaluatedMetalTriangles": 932,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm -1 / silver rib 1",
+            "evaluatedMetalVertices": 280,
+            "evaluatedMetalTriangles": 544,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm -1 / main leaf / raised silver scroll",
+            "evaluatedMetalVertices": 528,
+            "evaluatedMetalTriangles": 1040,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / pointed main leaf",
+            "evaluatedMetalVertices": 2176,
+            "evaluatedMetalTriangles": 4348,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm 1 / main leaf / silver contour",
+            "evaluatedMetalVertices": 912,
+            "evaluatedMetalTriangles": 1824,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / diagonal leaf rib 0",
+            "evaluatedMetalVertices": 468,
+            "evaluatedMetalTriangles": 932,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm 1 / silver rib 0",
+            "evaluatedMetalVertices": 280,
+            "evaluatedMetalTriangles": 544,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / diagonal leaf rib 1",
+            "evaluatedMetalVertices": 468,
+            "evaluatedMetalTriangles": 932,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Forearm 1 / silver rib 1",
+            "evaluatedMetalVertices": 280,
+            "evaluatedMetalTriangles": 544,
+            "modifiers": []
+          },
+          {
+            "object": "Forearm 1 / main leaf / raised silver scroll",
+            "evaluatedMetalVertices": 528,
+            "evaluatedMetalTriangles": 1040,
+            "modifiers": []
+          }
+        ]
+      },
+      "shinMetal": {
+        "status": "PASS",
+        "actualZNative": [
+          12.195162773132324,
+          40.48415184020996
+        ],
+        "allowedZNative": [
+          11.02,
+          43.5
+        ],
+        "objects": [
+          {
+            "object": "Shin -1 / elongated pointed leaf",
+            "evaluatedMetalVertices": 3455,
+            "evaluatedMetalTriangles": 6906,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin -1 / main leaf / silver contour",
+            "evaluatedMetalVertices": 1152,
+            "evaluatedMetalTriangles": 2304,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / nested leaf rib 0",
+            "evaluatedMetalVertices": 524,
+            "evaluatedMetalTriangles": 1044,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin -1 / silver rib 0",
+            "evaluatedMetalVertices": 312,
+            "evaluatedMetalTriangles": 608,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / nested leaf rib 1",
+            "evaluatedMetalVertices": 516,
+            "evaluatedMetalTriangles": 1028,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin -1 / silver rib 1",
+            "evaluatedMetalVertices": 312,
+            "evaluatedMetalTriangles": 608,
+            "modifiers": []
+          },
+          {
+            "object": "Shin -1 / main leaf / raised silver scroll",
+            "evaluatedMetalVertices": 528,
+            "evaluatedMetalTriangles": 1040,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / elongated pointed leaf",
+            "evaluatedMetalVertices": 3455,
+            "evaluatedMetalTriangles": 6906,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin 1 / main leaf / silver contour",
+            "evaluatedMetalVertices": 1152,
+            "evaluatedMetalTriangles": 2304,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / nested leaf rib 0",
+            "evaluatedMetalVertices": 524,
+            "evaluatedMetalTriangles": 1044,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin 1 / silver rib 0",
+            "evaluatedMetalVertices": 312,
+            "evaluatedMetalTriangles": 608,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / nested leaf rib 1",
+            "evaluatedMetalVertices": 516,
+            "evaluatedMetalTriangles": 1028,
+            "modifiers": [
+              {
+                "name": "Reference bone only",
+                "type": "ARMATURE",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Prototype plate thickness",
+                "type": "SOLIDIFY",
+                "viewport": true,
+                "render": true
+              },
+              {
+                "name": "Readable plate edge",
+                "type": "BEVEL",
+                "viewport": true,
+                "render": true
+              }
+            ]
+          },
+          {
+            "object": "Shin 1 / silver rib 1",
+            "evaluatedMetalVertices": 312,
+            "evaluatedMetalTriangles": 608,
+            "modifiers": []
+          },
+          {
+            "object": "Shin 1 / main leaf / raised silver scroll",
+            "evaluatedMetalVertices": 528,
+            "evaluatedMetalTriangles": 1040,
+            "modifiers": []
+          }
+        ]
+      },
+      "nativeLandmarkContext": {
+        "Bip01 R Forearm": [
+          29.64973831477972,
+          0.15466919787252453,
+          111.16868047260898
+        ],
+        "Bip01 R Hand": [
+          46.55265130544551,
+          0.7237405275849917,
+          110.28023802251715
+        ],
+        "Bip01 R Calf": [
+          8.661120115631299,
+          2.174647872414705,
+          43.50882321273577
+        ],
+        "Bip01 R Foot": [
+          10.977967048032912,
+          0.4038648030492342,
+          6.486404199125914
+        ]
+      },
+      "sourceFootPartMaximumZNative": 11.018792152404785,
+      "scope": "Metal/Edge evaluated vertices including SOLIDIFY, BEVEL and curve rims; Foot part extends above its anatomical ankle and its bbox alone is not a footplate test"
+    },
+    "leatherFootwearCoverage": {
+      "status": "PASS",
+      "directionalProbes": {
+        "-X": {
+          "status": "PASS",
+          "counts": {
+            "selectedNodes": 1250,
+            "selectedTriangleInteriors": 8930,
+            "visibleNodes": 337,
+            "visibleTriangleInteriors": 3821,
+            "hiddenOrInterior": 6022,
+            "missingLeatherHits": 0,
+            "sourceOutsideFootwear": 0
+          },
+          "rayPadNative": 140.4515504837036,
+          "minimumLeatherAheadOfSourceNative": 0.18298053741455078,
+          "maximumLeatherAheadOfSourceNative": 29.638867378234863,
+          "examples": []
+        },
+        "+X": {
+          "status": "PASS",
+          "counts": {
+            "selectedNodes": 1250,
+            "selectedTriangleInteriors": 8930,
+            "visibleNodes": 327,
+            "visibleTriangleInteriors": 3821,
+            "hiddenOrInterior": 6032,
+            "missingLeatherHits": 0,
+            "sourceOutsideFootwear": 0
+          },
+          "rayPadNative": 140.4515504837036,
+          "minimumLeatherAheadOfSourceNative": 0.18118000030517578,
+          "maximumLeatherAheadOfSourceNative": 26.766743659973145,
+          "examples": []
+        },
+        "-Y": {
+          "status": "PASS",
+          "counts": {
+            "selectedNodes": 1250,
+            "selectedTriangleInteriors": 6060,
+            "visibleNodes": 271,
+            "visibleTriangleInteriors": 3664,
+            "hiddenOrInterior": 3375,
+            "missingLeatherHits": 0,
+            "sourceOutsideFootwear": 0
+          },
+          "rayPadNative": 44.25284028053284,
+          "minimumLeatherAheadOfSourceNative": 0.24226593971252441,
+          "maximumLeatherAheadOfSourceNative": 15.957767724990845,
+          "examples": []
+        },
+        "+Y": {
+          "status": "PASS",
+          "counts": {
+            "selectedNodes": 1250,
+            "selectedTriangleInteriors": 10960,
+            "visibleNodes": 710,
+            "visibleTriangleInteriors": 9086,
+            "hiddenOrInterior": 2414,
+            "missingLeatherHits": 0,
+            "sourceOutsideFootwear": 0
+          },
+          "rayPadNative": 44.25284028053284,
+          "minimumLeatherAheadOfSourceNative": 0.18851304054260254,
+          "maximumLeatherAheadOfSourceNative": 16.85904335975647,
+          "examples": []
+        },
+        "-Z": {
+          "status": "PASS",
+          "counts": {
+            "selectedNodes": 1250,
+            "selectedTriangleInteriors": 7320,
+            "visibleNodes": 554,
+            "visibleTriangleInteriors": 6908,
+            "hiddenOrInterior": 1108,
+            "missingLeatherHits": 0,
+            "sourceOutsideFootwear": 0
+          },
+          "rayPadNative": 142.83895418047905,
+          "minimumLeatherAheadOfSourceNative": 0.5223648250102997,
+          "maximumLeatherAheadOfSourceNative": 11.672312945127487,
+          "examples": []
+        },
+        "+Z": {
+          "status": "PASS",
+          "counts": {
+            "selectedNodes": 1250,
+            "selectedTriangleInteriors": 9820,
+            "visibleNodes": 513,
+            "visibleTriangleInteriors": 7328,
+            "hiddenOrInterior": 3229,
+            "missingLeatherHits": 0,
+            "sourceOutsideFootwear": 0
+          },
+          "rayPadNative": 142.83895418047905,
+          "minimumLeatherAheadOfSourceNative": 0.7103836238384247,
+          "maximumLeatherAheadOfSourceNative": 5.596598833799362,
+          "examples": []
+        }
+      },
+      "bootObjects": [
+        "Boot / leather shaft -1",
+        "Boot / plain leather foot -1",
+        "Boot / rounded last end -1 0",
+        "Boot / rounded last end -1 1",
+        "Boot / leather sole -1",
+        "Boot / low leather heel -1",
+        "Boot / leather toe seam -1",
+        "Boot / leather shaft 1",
+        "Boot / plain leather foot 1",
+        "Boot / rounded last end 1 0",
+        "Boot / rounded last end 1 1",
+        "Boot / leather sole 1",
+        "Boot / low leather heel 1",
+        "Boot / leather toe seam 1"
+      ],
+      "testedMaterials": [
+        "Leather"
+      ],
+      "excludedMaterials": [
+        "Metal",
+        "Edge"
+      ],
+      "scope": "Six orthographic directions on hidden source-foot nodes/interiors against evaluated leather shoe/sole/shaft union; finite rest coverage only, not native animation or full contact certification"
+    }
+  },
+  "knownIssues": [
+    "Only the saved T-pose is measured; native/KF/animation and production collision acceptance remain UNTESTED.",
+    "Finite directional node/interior grids cannot establish whole-surface or all-direction contact clearance.",
+    "Source segmented-body caps and overlapping/internal samples are excluded by first-visible surface rays; no watertight-body assumption.",
+    "Head/hair remain provisional. Ornament joins, all plate-layer contacts and cloth dynamics require visual/pose review."
+  ],
+  "inputFilesUnchanged": true
+}

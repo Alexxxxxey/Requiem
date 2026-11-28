@@ -1,0 +1,104 @@
+{
+  "status": "Rendered from the saved Blender T pose, using the saved pose and evaluated mesh.",
+  "scene": "docs/assets/dark_seducer/frame_fit_v28/armor_t_pose.blend",
+  "sceneSha256": "f12a85613fe9016573705234fbcf0f0e0ca7b78205c60c90c39efadaf1ef6c3b",
+  "profile": "tools/body_assets/dark_seducer_frame_fit_v28.json",
+  "profileSha256": "f558ff4b6d66c67054a3f9548ca4a7dc5cd3674fd68264406fe09408bd515942",
+  "blender": "4.5.16 LTS",
+  "pose": "t",
+  "poseMode": "Saved rig matrices; no pose reapplied, no mesh rebuilt, no scene file written.",
+  "surfaces": "Body, head and all 35 cuirass components; remaining Armor collection objects (including hair) hidden in memory to expose the garment.",
+  "visibleOriginalHandAndWristParts": [
+    "Requiem Fit / Tri Left Wrist",
+    "Requiem Fit / Tri Left hand",
+    "Requiem Fit / Tri Right Hand",
+    "Requiem Fit / Tri Right Wrist"
+  ],
+  "handWristDisplayOnly": {
+    "fromMaterial": "Glove skin",
+    "toMaterial": "Skin reference",
+    "scope": "In-memory object slot overrides for the four revealed skin parts; source scene and rig unchanged."
+  },
+  "rigPoseSha256": "a6c01a1432ac84fa8ed0f1712d18f88e0b67ef4298f0180719419d24537b63b3",
+  "blenderUnitPerNative": 0.0125,
+  "camera": "Orthographic, common vertical frame, original studio light and materials",
+  "samples": 20,
+  "views": {
+    "front": {
+      "image": "front.png",
+      "sha256": "ee1311dde41cd9a2e6eb5636b7c4a6d41ec4cedacc73a3dd5653a98e90023e1a",
+      "dimensions": [
+        1930,
+        860
+      ],
+      "eyeNative": [
+        0.0,
+        361.0,
+        111.75
+      ],
+      "targetNative": [
+        0.0,
+        1.0,
+        111.75
+      ],
+      "orthoScaleNative": 131.28488372093022
+    },
+    "rear_oblique": {
+      "image": "rear_oblique.png",
+      "sha256": "dfa5d471c3042496a607a0f737e2f528e0f155e8e8884047e6d8dc3e31c30adf",
+      "dimensions": [
+        1490,
+        860
+      ],
+      "eyeNative": [
+        -255.0,
+        -254.0,
+        111.75
+      ],
+      "targetNative": [
+        0.0,
+        1.0,
+        111.75
+      ],
+      "orthoScaleNative": 101.3546511627907
+    },
+    "back": {
+      "image": "back.png",
+      "sha256": "3826fd08a6c9af6ba0f50c8ed70fb530d800850bd715fb916a9ea9c2067e90c5",
+      "dimensions": [
+        1930,
+        860
+      ],
+      "eyeNative": [
+        0.0,
+        -359.0,
+        111.75
+      ],
+      "targetNative": [
+        0.0,
+        1.0,
+        111.75
+      ],
+      "orthoScaleNative": 131.28488372093022
+    },
+    "rightprofile": {
+      "image": "rightprofile.png",
+      "sha256": "b57adbce059ee30efc9fb56b1671d164dd507c5527626b224b16546badd04a18",
+      "dimensions": [
+        790,
+        860
+      ],
+      "eyeNative": [
+        360.0,
+        1.0,
+        111.75
+      ],
+      "targetNative": [
+        0.0,
+        1.0,
+        111.75
+      ],
+      "orthoScaleNative": 58.5
+    }
+  }
+}

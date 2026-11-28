@@ -1,0 +1,145 @@
+{
+  "status": "VISUALLY REVIEWED / bounded actual head, crown and hair fit; final user art acceptance UNTESTED",
+  "profileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+  "sourceBuildReportSha256": "f3031140289b64aa9017403063bb654f0097c7b9c272098a959c2c3420326883",
+  "rendererSha256": "f05fd8c4ea65e75949ba27aff3954d629df99dd02d1d6767be63a27cedb8396c",
+  "sourceBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+  "sceneSha256": "e993e027680dcc4be0c7447f524973f7ab79c1b276a8e6ce717b14a0e4b802a0",
+  "reviewedImages": [
+    {
+      "file": "detail_head_front.png",
+      "sha256": "4cb15a573e1eeaa10dd71b350082fd3d9fa4329f664e58f5d74e5717238d2cea",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "detail_head_profile.png",
+      "sha256": "a68dd147ff4b9bdc2cdf0f033206116b860f3cef17d1a2ba5f082f78a664f37b",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "detail_head_back.png",
+      "sha256": "e1990b81b08a613354d13b2e2bdd43ab53c66439baf78c29c76716d6a3786b9f",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "detail_head_oblique.png",
+      "sha256": "bcda1c673b835a45a922b8374f5d49bb7681885aeef89f15fb4280027246f3e3",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "detail_armor_helmet.png",
+      "sha256": "2fc4f0df72b8d26d49785f856666e83f59717fd39f6e6bb2a5ec96c29bdae755",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "detail_armor_face_profile.png",
+      "sha256": "07dc3ef36ac220b24279e4e0a737d2d7aff0d910f8def1dff7b7ae10a4df5109",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "armor_a_profile_right.png",
+      "sha256": "e65991f7e42f5661c921198e005c2561f100b5b1eaf2813f6c04103df53abf98",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "armor_a_profile_left.png",
+      "sha256": "706f23fff0e851fee225de6472169d9084b4c1a57b36fa466e7003fb03003a19",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "armor_a_back.png",
+      "sha256": "82109346a04c6f5850596a710553347e9f9a93722e71e3ca74d68e7808f858f1",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "armor_a_back_oblique_right.png",
+      "sha256": "f04dcf51ff0b37b6689c2cc455a4c818ceb68b68ff0f6d0e14b3b8163f5488d7",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "armor_a_back_oblique_left.png",
+      "sha256": "15b20b660bd6f2fec3a40b278527f0275c6e536ffa431f989d12d778923e4a97",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    },
+    {
+      "file": "detail_armor_open_back.png",
+      "sha256": "baf43c215f4667c42939466d089a36c1ca1492d7b89c47d1f7fc76186582360e",
+      "method": "Actual PNG inspected directly and/or in unmodified-source crop contact sheets"
+    }
+  ],
+  "observations": [
+    "Larger/wider head and lower chin are visible relative to the frozen torso in actual profile and rear-oblique images.",
+    "Fine root ends now enter scalp rather than closing freely in the air; the signed root-depth receipt confirms every closed cap lies inside skin.",
+    "No black hair spikes are visible above helmet metal in the reviewed worn head/profile views.",
+    "Hair length, lower shoulder routes and the open central back remain; hair is still stylized strand groups rather than a finished groom.",
+    "Face coloring, eyes, brows and lips remain a simplified authoring foundation rather than a finished character likeness."
+  ],
+  "boundedGeometrySummary": {
+    "upper": {
+      "hairMeshes": 35,
+      "headExposedCrossings": 0,
+      "exposedSkinPenetrationMeshes": 0,
+      "headBuriedRootCrossings": 2310,
+      "buriedRootNegativeSkinProbes": 3102,
+      "maximumPermittedRootSectionLengthNative": 0.4905940592849476,
+      "helmetTargets": 20,
+      "helmetCrossings": 0
+    },
+    "lowerMinimumPosteriorGapNative": 0.21999263763427734,
+    "lowerPoses": [
+      "t",
+      "a",
+      "cast",
+      "stride",
+      "sit"
+    ],
+    "minimumCrownRadialGapNative": 0.17305149802778175,
+    "closedCapSignedSkinMarginRangeNative": [
+      -0.07117747629312099,
+      -0.012318582134995815
+    ]
+  },
+  "declaredRootScope": "Only first closed cap and two short actual tube strips (max0.490594 native, bounded to0.5) may enter skin. All later hair/head contacts and all20 Helmet targets are checked without this exception. Root contact counts are reported, not presented as zero for the whole model.",
+  "limitations": [
+    "The tests cover the existing five authoring body poses and static evaluated head/helmet fit, not all native animations or independent head rotations.",
+    "Head/neck shape, hairstyle, material and final art acceptance remain subject to user review.",
+    "No native export, installation or gameplay change is established."
+  ],
+  "reproductionScripts": [
+    {
+      "file": "reproduce_checks/crown_clearance_check.py",
+      "sha256": "72df9473dd260cdc5c7ad0080f3b0c715882db83da7ffb42802a5cce53586fe1"
+    },
+    {
+      "file": "reproduce_checks/hair_root_gap_check.py",
+      "sha256": "52b6513aad86fdcf490d8ca81d3aca62e954a0c8aa91290d8e037f22af55c116"
+    },
+    {
+      "file": "reproduce_checks/lower_hair_check.py",
+      "sha256": "004a4d8be772f9a70bbb723f81f01c355bbb9ad09738ec53a9f36804fd500529"
+    },
+    {
+      "file": "reproduce_checks/upper_hair_check.py",
+      "sha256": "0068ffeb6ba9eb272eb6c997f23dbecc3f4593f7493479fe3ec0020ead182160"
+    }
+  ],
+  "geometryReceipts": [
+    {
+      "file": "upper_hair_actual_check.json",
+      "sha256": "bc06653254635061a45ab760f5a12fe6e904cc6f804887f8a7b332ed82410d50"
+    },
+    {
+      "file": "hair_drape_actual_check.json",
+      "sha256": "4c1eb06c3349f9647e5777dc7c006728b4b4d6129a03dfd5b2c8858dd18379f5"
+    },
+    {
+      "file": "crown_clearance_review.json",
+      "sha256": "bffd33419bd8ec2552526c1dcf0a841281f831c2893794e290a5fd4cab602797"
+    },
+    {
+      "file": "hair_root_gap_review.json",
+      "sha256": "95eb7f813b919e889363e394e3f28dc3facf614526a48603c59ba143f45db8e2"
+    }
+  ],
+  "modelProfileAndSavedScenesModifiedByReview": false
+}

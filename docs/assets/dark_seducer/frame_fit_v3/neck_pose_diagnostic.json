@@ -1,0 +1,244 @@
+{
+  "status": "PASS bounded authoring attachment motion; collar not certified",
+  "collarDiagnosticStatus": "MEASURED UNSIGNED ONLY / collision acceptance UNTESTED",
+  "method": "Existing rotate_reference_bone Head rotations and render_form_study Head-delta follower relation, with actual source-weighted BODY and bone-bound armor evaluated in memory.",
+  "cases": [
+    {
+      "pose": "nod_up",
+      "actualHeadBoneWorldAxis": "X",
+      "degrees": 15.0,
+      "status": "PASS bounded seam motion",
+      "actualBoneMatrix": [
+        [
+          1.0,
+          -3.448622138725599e-14,
+          6.975004612514574e-14,
+          4.538689779565175e-08
+        ],
+        [
+          2.8582136115361256e-13,
+          -0.25881898403167725,
+          -0.9659257531166077,
+          0.014897564426064491
+        ],
+        [
+          3.850968209682254e-13,
+          0.9659257531166077,
+          -0.2588188946247101,
+          1.4872031211853027
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "attachment": {
+        "evaluatedEdges": 100,
+        "evaluatedUniqueVertices": 100,
+        "nodeAndEdgeInteriorSamples": 400,
+        "minimumDistanceToBodyPolylineNative": 0.053343523761840136,
+        "maximumDistanceToBodyPolylineNative": 0.09485065896771738
+      },
+      "maximumAttachmentDistanceDriftNative": 1.2592160036906108e-08,
+      "minimumSampledUnsignedDistanceToCollarNative": 0.39232850074768066,
+      "collarDiagnosticStatus": "MEASURED UNSIGNED ONLY / collision acceptance UNTESTED",
+      "collarObjects": [
+        "Cuirass / collar",
+        "Cuirass / collar piping 0",
+        "Cuirass / collar piping -1",
+        "Cuirass / collar leaf rib -0.7853981633974483",
+        "Cuirass / collar leaf rib 0.0",
+        "Cuirass / collar leaf rib 0.7853981633974483",
+        "Cuirass / collar leaf rib 2.356194490192345",
+        "Cuirass / collar leaf rib 3.9269908169872414"
+      ],
+      "collarSampledHeadVertices": 574,
+      "collarScope": "Unsigned nearest-surface samples, not an intersection solver or complete collision PASS.",
+      "images": [
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v3/head_motion/nod_up_front.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v3/head_motion/nod_up_profile.png"
+      ]
+    },
+    {
+      "pose": "nod_down",
+      "actualHeadBoneWorldAxis": "X",
+      "degrees": -15.0,
+      "status": "PASS bounded seam motion",
+      "actualBoneMatrix": [
+        [
+          1.0,
+          2.5382392585329705e-14,
+          1.5762361576555917e-13,
+          4.538689779565175e-08
+        ],
+        [
+          3.7305697268320837e-13,
+          0.25881898403167725,
+          -0.9659257531166077,
+          0.014897564426064491
+        ],
+        [
+          2.6841953681445985e-13,
+          0.9659257531166077,
+          0.2588190734386444,
+          1.4872031211853027
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "attachment": {
+        "evaluatedEdges": 100,
+        "evaluatedUniqueVertices": 100,
+        "nodeAndEdgeInteriorSamples": 400,
+        "minimumDistanceToBodyPolylineNative": 0.05335168076849781,
+        "maximumDistanceToBodyPolylineNative": 0.09485499284310372
+      },
+      "maximumAttachmentDistanceDriftNative": 4.346467546378907e-06,
+      "minimumSampledUnsignedDistanceToCollarNative": 0.4377676248550415,
+      "collarDiagnosticStatus": "MEASURED UNSIGNED ONLY / collision acceptance UNTESTED",
+      "collarObjects": [
+        "Cuirass / collar",
+        "Cuirass / collar piping 0",
+        "Cuirass / collar piping -1",
+        "Cuirass / collar leaf rib -0.7853981633974483",
+        "Cuirass / collar leaf rib 0.0",
+        "Cuirass / collar leaf rib 0.7853981633974483",
+        "Cuirass / collar leaf rib 2.356194490192345",
+        "Cuirass / collar leaf rib 3.9269908169872414"
+      ],
+      "collarSampledHeadVertices": 574,
+      "collarScope": "Unsigned nearest-surface samples, not an intersection solver or complete collision PASS.",
+      "images": [
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v3/head_motion/nod_down_front.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v3/head_motion/nod_down_profile.png"
+      ]
+    },
+    {
+      "pose": "turn_left",
+      "actualHeadBoneWorldAxis": "Z",
+      "degrees": 30.0,
+      "status": "PASS bounded seam motion",
+      "actualBoneMatrix": [
+        [
+          0.8660253286361694,
+          -2.153695710660486e-08,
+          0.5000001192092896,
+          4.535980124842354e-08
+        ],
+        [
+          0.5000001192092896,
+          5.031616789885618e-11,
+          -0.8660253286361694,
+          0.014897563494741917
+        ],
+        [
+          -2.150751043927812e-08,
+          1.0,
+          8.032665732571331e-08,
+          1.4872031211853027
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "attachment": {
+        "evaluatedEdges": 100,
+        "evaluatedUniqueVertices": 100,
+        "nodeAndEdgeInteriorSamples": 400,
+        "minimumDistanceToBodyPolylineNative": 0.0533392950926474,
+        "maximumDistanceToBodyPolylineNative": 0.09485254423698906
+      },
+      "maximumAttachmentDistanceDriftNative": 1.8978614317183284e-06,
+      "minimumSampledUnsignedDistanceToCollarNative": 0.4852519631385803,
+      "collarDiagnosticStatus": "MEASURED UNSIGNED ONLY / collision acceptance UNTESTED",
+      "collarObjects": [
+        "Cuirass / collar",
+        "Cuirass / collar piping 0",
+        "Cuirass / collar piping -1",
+        "Cuirass / collar leaf rib -0.7853981633974483",
+        "Cuirass / collar leaf rib 0.0",
+        "Cuirass / collar leaf rib 0.7853981633974483",
+        "Cuirass / collar leaf rib 2.356194490192345",
+        "Cuirass / collar leaf rib 3.9269908169872414"
+      ],
+      "collarSampledHeadVertices": 574,
+      "collarScope": "Unsigned nearest-surface samples, not an intersection solver or complete collision PASS.",
+      "images": [
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v3/head_motion/turn_left_front.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v3/head_motion/turn_left_profile.png"
+      ]
+    },
+    {
+      "pose": "turn_right",
+      "actualHeadBoneWorldAxis": "Z",
+      "degrees": -30.0,
+      "status": "PASS bounded seam motion",
+      "actualBoneMatrix": [
+        [
+          0.8660253286361694,
+          2.1536946448463823e-08,
+          -0.5000001192092896,
+          4.535980124842354e-08
+        ],
+        [
+          -0.5000001192092896,
+          5.050102003245627e-11,
+          -0.8660253286361694,
+          0.014897563494741917
+        ],
+        [
+          2.1508189007590772e-08,
+          1.0,
+          8.032648679545673e-08,
+          1.4872031211853027
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "attachment": {
+        "evaluatedEdges": 100,
+        "evaluatedUniqueVertices": 100,
+        "nodeAndEdgeInteriorSamples": 400,
+        "minimumDistanceToBodyPolylineNative": 0.05333948798195503,
+        "maximumDistanceToBodyPolylineNative": 0.09485253864489025
+      },
+      "maximumAttachmentDistanceDriftNative": 1.8922693329065376e-06,
+      "minimumSampledUnsignedDistanceToCollarNative": 0.48526108264923096,
+      "collarDiagnosticStatus": "MEASURED UNSIGNED ONLY / collision acceptance UNTESTED",
+      "collarObjects": [
+        "Cuirass / collar",
+        "Cuirass / collar piping 0",
+        "Cuirass / collar piping -1",
+        "Cuirass / collar leaf rib -0.7853981633974483",
+        "Cuirass / collar leaf rib 0.0",
+        "Cuirass / collar leaf rib 0.7853981633974483",
+        "Cuirass / collar leaf rib 2.356194490192345",
+        "Cuirass / collar leaf rib 3.9269908169872414"
+      ],
+      "collarSampledHeadVertices": 574,
+      "collarScope": "Unsigned nearest-surface samples, not an intersection solver or complete collision PASS.",
+      "images": [
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v3/head_motion/turn_right_front.png",
+        "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v3/head_motion/turn_right_profile.png"
+      ]
+    }
+  ],
+  "savedInputSceneModified": false,
+  "limits": [
+    "These four static authoring poses are not OpenMW KF, native face/neck export or all-motion acceptance.",
+    "Collar distances are unsigned node probes; no complete collision or swept-motion claim."
+  ]
+}

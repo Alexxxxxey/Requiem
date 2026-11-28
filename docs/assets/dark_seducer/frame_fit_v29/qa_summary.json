@@ -1,0 +1,417 @@
+{
+  "focusedStatus": "PASS focused bounded leather foundation authoring QA",
+  "standardStatus": "PASS / bounded stored-body, armor construction, saved authoring-pose and rest-coverage readback",
+  "inputFilesUnchanged": true,
+  "receipts": {
+    "leather_foundation_fit_review.json": "70c661eafdd86f21f9dd6cb24f56fe17e358831b2386f11bd11a15f2bd65e456",
+    "scene_verification.json": "6ff02f40595c024aacefafef0dc183f14610945e085b0d6cc971c8c86c92e8f2"
+  },
+  "profileSha256": "a4612fd3c161d8b0fdb58ca30339bb291a891ebacf43883a04e347d99f91011c",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "protectedAssemblyCount": 6,
+  "protectedAssemblies": {
+    "armor_t_pose.blend": {
+      "status": "PASS",
+      "bodyObjects": 17,
+      "headObjects": 11,
+      "otherArmorObjects": 260,
+      "exactHair": "PASS",
+      "rig": "PASS"
+    },
+    "armor_a_pose.blend": {
+      "status": "PASS",
+      "bodyObjects": 17,
+      "headObjects": 11,
+      "otherArmorObjects": 260,
+      "exactHair": "PASS",
+      "rig": "PASS"
+    },
+    "armor_cast_pose.blend": {
+      "status": "PASS",
+      "bodyObjects": 17,
+      "headObjects": 11,
+      "otherArmorObjects": 260,
+      "exactHair": "PASS",
+      "rig": "PASS"
+    },
+    "armor_stride_pose.blend": {
+      "status": "PASS",
+      "bodyObjects": 17,
+      "headObjects": 11,
+      "otherArmorObjects": 260,
+      "exactHair": "PASS",
+      "rig": "PASS"
+    },
+    "armor_sit_pose.blend": {
+      "status": "PASS",
+      "bodyObjects": 17,
+      "headObjects": 11,
+      "otherArmorObjects": 260,
+      "exactHair": "PASS",
+      "rig": "PASS"
+    },
+    "armor_full_body_view.blend": {
+      "status": "PASS",
+      "bodyObjects": 17,
+      "headObjects": 11,
+      "otherArmorObjects": 260,
+      "exactHair": "PASS",
+      "rig": "PASS"
+    }
+  },
+  "poses": {
+    "t": {
+      "status": "PASS",
+      "bodyCrossingTrianglePairs": 0,
+      "headCrossingTrianglePairs": 0,
+      "frameRingLeatherCrossingTrianglePairs": 0,
+      "opposingAdjacentMainFacetPairs": 0,
+      "degenerateMainFacets": 0,
+      "minimumAdjacentMainFacetNormalDot": 0.6939181104200416,
+      "mainRearBarHeightRangeNative": {
+        "hem": 0.0,
+        "window": 1.176789670864764e-05
+      },
+      "fullOverlapPoseHeightChangeRangeNative": 0.0,
+      "maximumUpperFrameRestCornerShearNative": 2.017125383557694e-06,
+      "rigidFrameAndTongues": "PASS rigid rear hardware in actual pose",
+      "coverageRequired": true,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      }
+    },
+    "a": {
+      "status": "PASS",
+      "bodyCrossingTrianglePairs": 0,
+      "headCrossingTrianglePairs": 0,
+      "frameRingLeatherCrossingTrianglePairs": 0,
+      "opposingAdjacentMainFacetPairs": 0,
+      "degenerateMainFacets": 0,
+      "minimumAdjacentMainFacetNormalDot": 0.6882764400870156,
+      "mainRearBarHeightRangeNative": {
+        "hem": 0.0,
+        "window": 1.176789670864764e-05
+      },
+      "fullOverlapPoseHeightChangeRangeNative": 0.0,
+      "maximumUpperFrameRestCornerShearNative": 2.017125383557694e-06,
+      "rigidFrameAndTongues": "PASS rigid rear hardware in actual pose",
+      "coverageRequired": true,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      }
+    },
+    "cast": {
+      "status": "PASS",
+      "bodyCrossingTrianglePairs": 0,
+      "headCrossingTrianglePairs": 0,
+      "frameRingLeatherCrossingTrianglePairs": 0,
+      "opposingAdjacentMainFacetPairs": 0,
+      "degenerateMainFacets": 0,
+      "minimumAdjacentMainFacetNormalDot": 0.6859408713688759,
+      "mainRearBarHeightRangeNative": {
+        "hem": 0.0,
+        "window": 1.176789670864764e-05
+      },
+      "fullOverlapPoseHeightChangeRangeNative": 0.0,
+      "maximumUpperFrameRestCornerShearNative": 2.017125383557694e-06,
+      "rigidFrameAndTongues": "PASS rigid rear hardware in actual pose",
+      "coverageRequired": true,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      }
+    },
+    "stride": {
+      "status": "PASS",
+      "bodyCrossingTrianglePairs": 0,
+      "headCrossingTrianglePairs": 0,
+      "frameRingLeatherCrossingTrianglePairs": 0,
+      "opposingAdjacentMainFacetPairs": 0,
+      "degenerateMainFacets": 0,
+      "minimumAdjacentMainFacetNormalDot": 0.6874221544663431,
+      "mainRearBarHeightRangeNative": {
+        "hem": 0.0,
+        "window": 1.176789670864764e-05
+      },
+      "fullOverlapPoseHeightChangeRangeNative": 0.0,
+      "maximumUpperFrameRestCornerShearNative": 2.017125383557694e-06,
+      "rigidFrameAndTongues": "PASS rigid rear hardware in actual pose",
+      "coverageRequired": false,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      }
+    },
+    "sit": {
+      "status": "PASS",
+      "bodyCrossingTrianglePairs": 0,
+      "headCrossingTrianglePairs": 0,
+      "frameRingLeatherCrossingTrianglePairs": 0,
+      "opposingAdjacentMainFacetPairs": 0,
+      "degenerateMainFacets": 0,
+      "minimumAdjacentMainFacetNormalDot": 0.6882764400870156,
+      "mainRearBarHeightRangeNative": {
+        "hem": 0.0,
+        "window": 1.176789670864764e-05
+      },
+      "fullOverlapPoseHeightChangeRangeNative": 0.0,
+      "maximumUpperFrameRestCornerShearNative": 2.017125383557694e-06,
+      "rigidFrameAndTongues": "PASS rigid rear hardware in actual pose",
+      "coverageRequired": false,
+      "coverage": {
+        "chestCoverage": "PASS",
+        "openBack": "PASS",
+        "openAbdomen": "PASS"
+      }
+    }
+  },
+  "headPoses": {
+    "nod_up": {
+      "status": "PASS bounded transverse contact probes",
+      "axis": "X",
+      "degrees": 15.0,
+      "bodyCrossingTrianglePairs": 0,
+      "headCrossingTrianglePairs": 0
+    },
+    "nod_down": {
+      "status": "PASS bounded transverse contact probes",
+      "axis": "X",
+      "degrees": -15.0,
+      "bodyCrossingTrianglePairs": 0,
+      "headCrossingTrianglePairs": 0
+    },
+    "turn_left": {
+      "status": "PASS bounded transverse contact probes",
+      "axis": "Z",
+      "degrees": 30.0,
+      "bodyCrossingTrianglePairs": 0,
+      "headCrossingTrianglePairs": 0
+    },
+    "turn_right": {
+      "status": "PASS bounded transverse contact probes",
+      "axis": "Z",
+      "degrees": -30.0,
+      "bodyCrossingTrianglePairs": 0,
+      "headCrossingTrianglePairs": 0
+    }
+  },
+  "rearStations": {
+    "status": "PASS explicit rear opening/support stations",
+    "counts": {
+      "total": 14,
+      "failures": 0,
+      "expectedOpen": 10,
+      "expectedCovered": 4
+    }
+  },
+  "standardReadback": {
+    "savedAssemblies": 6,
+    "maximumStoredBodyPositionErrorNative": 4.762051545981194e-06,
+    "maximumFullWeightError": 0.0,
+    "maximumSourceUVError": 0.0,
+    "sourceBodyAndFrozenInputsModified": false
+  },
+  "frontComparison": {
+    "status": "PASS identical-body-witness breast-fit comparison",
+    "sameSelectedAndVisibleBodyWitnesses": true,
+    "selectedWitnessSha256": "a496c804fc1ed75f0b4b6a735bcaf32aa2f9d1f7f0be36eadb9767e286e295d6",
+    "visibleWitnessSha256": "e181c604adb23ee26d3bd6d35d9d6c4f69d03ca707a91a66ac71019507fd324a",
+    "innerFrontGapNative": {
+      "minimum": 0.06017132600148578,
+      "median": 0.0923667848110199,
+      "percentile95": 0.13852430184682268,
+      "maximum": 0.20887454350789625
+    },
+    "pairedVerifiedWitnesses": 4420,
+    "minimumChangeNative": -0.0030689239501953125,
+    "medianChangeNative": 0.0021562576293945312,
+    "maximumChangeNative": 0.06482315063476562,
+    "maximumAbsoluteChangeNative": 0.06482315063476562
+  },
+  "scope": "Stored Blender scenes, the authored pose samples and the explicit garment probes. Final user art acceptance, continuous/KF motion and OpenMW remain UNTESTED.",
+  "moldedChest": {
+    "status": "PASS molded front surfaces",
+    "scope": "Actual evaluated front leather in the saved T pose and the raised-arm recipe applied to the same saved rig. Front sections use 61 rays at each of six fixed heights. Crossing pairs and inward orientation use the whole configured forming region.",
+    "coplanarOverlapControl": "PASS",
+    "poses": {
+      "t": {
+        "status": "PASS",
+        "wallGeometryStatus": "PASS",
+        "elevationsDegrees": {
+          "L": -3.007961,
+          "R": -3.007948
+        },
+        "validRays": 366,
+        "wallTriangles": {
+          "outer": 13703,
+          "inner": 13899,
+          "rim": 557
+        },
+        "degenerateWallTriangles": 0,
+        "properTransversePairs": 0,
+        "coplanarInteriorPairs": 0,
+        "liningFacesOrientedAwayFromBody": 0,
+        "minimumLiningDirectionDotTowardBody": 0.873704,
+        "minimumRayThicknessNative": 0.292924,
+        "minMaxRayLiningClearanceNative": [
+          0.063134,
+          0.539414
+        ],
+        "fixedZ104Native": {
+          "baselineV28": {
+            "centerOuterY": 10.203288,
+            "outerCrestY": 12.708266,
+            "outerRelief": 2.504978,
+            "centerInnerY": 10.020309,
+            "innerCrestY": 12.529403,
+            "innerRelief": 2.509093
+          },
+          "currentV29": {
+            "centerOuterY": 12.208065,
+            "outerCrestY": 12.877967,
+            "outerRelief": 0.669902,
+            "centerInnerY": 10.020338,
+            "innerCrestY": 12.529204,
+            "innerRelief": 2.508866
+          },
+          "changeOuterRelief": -1.835076
+        }
+      },
+      "raised": {
+        "status": "PASS",
+        "wallGeometryStatus": "PASS",
+        "elevationsDegrees": {
+          "L": 41.988276,
+          "R": 41.98829
+        },
+        "validRays": 366,
+        "wallTriangles": {
+          "outer": 13602,
+          "inner": 13876,
+          "rim": 500
+        },
+        "degenerateWallTriangles": 0,
+        "properTransversePairs": 0,
+        "coplanarInteriorPairs": 0,
+        "liningFacesOrientedAwayFromBody": 0,
+        "minimumLiningDirectionDotTowardBody": 0.864326,
+        "minimumRayThicknessNative": 0.292924,
+        "minMaxRayLiningClearanceNative": [
+          0.063134,
+          0.539414
+        ],
+        "fixedZ104Native": {
+          "baselineV28": {
+            "centerOuterY": 10.203288,
+            "outerCrestY": 12.708266,
+            "outerRelief": 2.504978,
+            "centerInnerY": 10.020309,
+            "innerCrestY": 12.529403,
+            "innerRelief": 2.509093
+          },
+          "currentV29": {
+            "centerOuterY": 12.208065,
+            "outerCrestY": 12.877967,
+            "outerRelief": 0.669902,
+            "centerInnerY": 10.020338,
+            "innerCrestY": 12.529204,
+            "innerRelief": 2.508866
+          },
+          "changeOuterRelief": -1.835076
+        }
+      }
+    }
+  },
+  "garmentSilhouette": {
+    "measurement": "Evaluate the outer cut sheet with shell and bevel paused, retaining the saved armature. Intersect each actual boundary edge with vertical half-planes about XY (0,1), from front +Y through right +X at 90 degrees. The flank thickness here is the vertical height from the first crossing at the hem to the next crossing at the armhole. Rear opening width uses maxX minus minX at fixed Z on the connected rear rim with minimum average Y. All dimensions in native units. V28 and V29 use their saved T assembly and the same raised-arm recipe; source blend SHA256s are included.",
+    "poses": {
+      "t": {
+        "V28": {
+          "sceneSha256": "f12a85613fe9016573705234fbcf0f0e0ca7b78205c60c90c39efadaf1ef6c3b",
+          "flankHeightNativeByAzimuth": {
+            "75": 7.6893,
+            "90": 5.7954,
+            "105": 4.2108
+          },
+          "rearOpeningWidthNativeByZ": {
+            "103": 13.2939,
+            "106": 13.0145,
+            "109": 12.0797,
+            "112": 10.0148
+          },
+          "frontHemTipZ": 95.508,
+          "rearHemCenterZ": 98.45,
+          "collarFrontToRearRiseNative": 1.7633
+        },
+        "V29": {
+          "sceneSha256": "37cac9b37d35635382bc6f5371e1a9926b074665049beb979358edfef4195e61",
+          "flankHeightNativeByAzimuth": {
+            "75": 7.3544,
+            "90": 6.2819,
+            "105": 4.689
+          },
+          "rearOpeningWidthNativeByZ": {
+            "103": 13.2939,
+            "106": 13.0145,
+            "109": 12.0797,
+            "112": 10.0148
+          },
+          "frontHemTipZ": 95.508,
+          "rearHemCenterZ": 98.45,
+          "collarFrontToRearRiseNative": 1.7633
+        }
+      },
+      "raised": {
+        "V28": {
+          "sceneSha256": "f12a85613fe9016573705234fbcf0f0e0ca7b78205c60c90c39efadaf1ef6c3b",
+          "flankHeightNativeByAzimuth": {
+            "75": 7.797,
+            "90": 5.883,
+            "105": 4.2612
+          },
+          "rearOpeningWidthNativeByZ": {
+            "103": 14.6231,
+            "106": 14.233,
+            "109": 12.1611,
+            "112": 9.9827
+          },
+          "frontHemTipZ": 95.508,
+          "rearHemCenterZ": 98.45,
+          "collarFrontToRearRiseNative": 1.7633
+        },
+        "V29": {
+          "sceneSha256": "37cac9b37d35635382bc6f5371e1a9926b074665049beb979358edfef4195e61",
+          "flankHeightNativeByAzimuth": {
+            "75": 7.464,
+            "90": 6.379,
+            "105": 4.7655
+          },
+          "rearOpeningWidthNativeByZ": {
+            "103": 14.4776,
+            "106": 13.5232,
+            "109": 12.091,
+            "112": 9.9827
+          },
+          "frontHemTipZ": 95.508,
+          "rearHemCenterZ": 98.45,
+          "collarFrontToRearRiseNative": 1.7633
+        }
+      }
+    }
+  },
+  "raisedFullCuirassContacts": {
+    "status": "PASS bounded transverse contact probes",
+    "receipt": "review/raised_arms/render_receipt.json",
+    "receiptSha256": "b05aaa1a2aec266eadf178e2111c3949a4a628e67e6ecab91dcb5952f9ba9a68",
+    "rawPairs": {
+      "body": 0,
+      "head": 0
+    }
+  }
+}

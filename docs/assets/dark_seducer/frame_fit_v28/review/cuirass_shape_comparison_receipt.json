@@ -1,0 +1,373 @@
+{
+  "scope": "Overall cuirass silhouette. Existing full leather garment visible in torso views. Full assembly retains its stored A-pose presentation. Authoring views only.",
+  "method": "Fixed crops, labels and uniform resizing. V27 and V28 share identical source cameras, visibility and display transforms in each view. The original V2 panels use one uniform illustration scale, independent of the actual models. The drawing's body, pose and camera are illustrative.",
+  "drawingSha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+  "torso": {
+    "sheet": "cuirass_shape_comparison.png",
+    "sheetSha256": "0e7211afb59cbfae28eb82188a19f40c7f5fa6644835b407348e5b9ac3e40a72",
+    "renderReceipts": {
+      "before": {
+        "path": "docs/assets/dark_seducer/frame_fit_v27/review/cuirass_review.json",
+        "sha256": "1f08a7a80261bad0a99511204b8a6b86eb1de9b2a2dc0375f58c39677d5ec81e",
+        "profileSha256": "dd29bbd077133a0d54569218bc04006cf6a7aae35910d217429c73b798d59db7"
+      },
+      "after": {
+        "path": "docs/assets/dark_seducer/frame_fit_v28/review/cuirass_review.json",
+        "sha256": "7a58c2beacccd4bedf6ed6b9e998b3ec8b00f047cdefc04acc055122a0e89998",
+        "profileSha256": "f558ff4b6d66c67054a3f9548ca4a7dc5cd3674fd68264406fe09408bd515942"
+      }
+    },
+    "views": {
+      "front": {
+        "drawing": {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            8,
+            64,
+            534,
+            395
+          ],
+          "displayPixels": [
+            421,
+            265
+          ]
+        },
+        "before": {
+          "file": "docs/assets/dark_seducer/frame_fit_v27/review/front.png",
+          "sha256": "9389cd0c3c7af9cc46547770e63d91f7021726e21609f4052e6646bebe5d18a1",
+          "crop": [
+            60,
+            201,
+            1140,
+            1147
+          ],
+          "displayPixels": [
+            309,
+            271
+          ]
+        },
+        "after": {
+          "file": "docs/assets/dark_seducer/frame_fit_v28/review/front.png",
+          "sha256": "e1fc534d6a4ec1dac05af33164cade1ccd5ca6a5f3c47417c64bf748015df97d",
+          "crop": [
+            60,
+            201,
+            1140,
+            1147
+          ],
+          "displayPixels": [
+            309,
+            271
+          ]
+        },
+        "camera": {
+          "eyeNative": [
+            0,
+            361,
+            108
+          ],
+          "targetNative": [
+            0,
+            1,
+            108
+          ],
+          "orthographicScaleNative": 37
+        }
+      },
+      "rightprofile": {
+        "drawing": {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            543,
+            64,
+            1011,
+            395
+          ],
+          "displayPixels": [
+            374,
+            265
+          ]
+        },
+        "before": {
+          "file": "docs/assets/dark_seducer/frame_fit_v27/review/rightprofile.png",
+          "sha256": "fb7b8a5c2c0a45a37d02b9806928f255a87e9bd3e168457e36fc3f41a553488c",
+          "crop": [
+            120,
+            201,
+            1200,
+            1147
+          ],
+          "displayPixels": [
+            309,
+            271
+          ]
+        },
+        "after": {
+          "file": "docs/assets/dark_seducer/frame_fit_v28/review/rightprofile.png",
+          "sha256": "5a687afce5ae3437097bbd060296cdfbbeed51f0ad69cf7adf5675e6c003b11d",
+          "crop": [
+            120,
+            201,
+            1200,
+            1147
+          ],
+          "displayPixels": [
+            309,
+            271
+          ]
+        },
+        "camera": {
+          "eyeNative": [
+            360,
+            1,
+            108
+          ],
+          "targetNative": [
+            0,
+            1,
+            108
+          ],
+          "orthographicScaleNative": 37
+        }
+      },
+      "back": {
+        "drawing": {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            1021,
+            64,
+            1527,
+            395
+          ],
+          "displayPixels": [
+            405,
+            265
+          ]
+        },
+        "before": {
+          "file": "docs/assets/dark_seducer/frame_fit_v27/review/back.png",
+          "sha256": "3cdd812f2629d39613f903c4a6ff440016a90dc96d9f57a63fd5889358579462",
+          "crop": [
+            60,
+            201,
+            1140,
+            1147
+          ],
+          "displayPixels": [
+            309,
+            271
+          ]
+        },
+        "after": {
+          "file": "docs/assets/dark_seducer/frame_fit_v28/review/back.png",
+          "sha256": "d360d0e3be0959e7e2289312c69021ef8e7a92c4619bda81b41e8eecbbb0d5ec",
+          "crop": [
+            60,
+            201,
+            1140,
+            1147
+          ],
+          "displayPixels": [
+            309,
+            271
+          ]
+        },
+        "camera": {
+          "eyeNative": [
+            0,
+            -359,
+            108
+          ],
+          "targetNative": [
+            0,
+            1,
+            108
+          ],
+          "orthographicScaleNative": 37
+        }
+      },
+      "rear_oblique": {
+        "drawing": {
+          "file": "docs/assets/dark_seducer/cuirass_construction_v1/leather_foundation_v2.png",
+          "sha256": "5fbfa3249123cc823f5b69687ae72b94b2f7e916bb04b164fb53c59935b9a0f1",
+          "crop": [
+            1021,
+            404,
+            1527,
+            741
+          ],
+          "displayPixels": [
+            405,
+            270
+          ]
+        },
+        "before": {
+          "file": "docs/assets/dark_seducer/frame_fit_v27/review/rear_oblique.png",
+          "sha256": "f3d13eede9532f5d9a2258a15714b3e7d8bb507352ad8939e3a61351a85a160a",
+          "crop": [
+            33,
+            201,
+            1113,
+            1147
+          ],
+          "displayPixels": [
+            309,
+            271
+          ]
+        },
+        "after": {
+          "file": "docs/assets/dark_seducer/frame_fit_v28/review/rear_oblique.png",
+          "sha256": "c4e4b8b25ec54e3d5f45f3bf39aabb70b2232983654005d0d9eeec59551b9dd5",
+          "crop": [
+            33,
+            201,
+            1113,
+            1147
+          ],
+          "displayPixels": [
+            309,
+            271
+          ]
+        },
+        "camera": {
+          "eyeNative": [
+            -255,
+            -254,
+            108
+          ],
+          "targetNative": [
+            0,
+            1,
+            108
+          ],
+          "orthographicScaleNative": 37
+        }
+      }
+    }
+  },
+  "fullFigure": {
+    "sheet": "cuirass_full_figure_comparison.png",
+    "sheetSha256": "83f67edc8fb839b7c67ea61b56acd744d3f2a13abded0fcc2cb29cef59b97545",
+    "sources": {
+      "V27_front": {
+        "sha256": "3fe38cc2ec9d2c8590fc4aeb6b078f04ae2f2b508c8934df954fe6dd7f071ee1",
+        "crop": [
+          110,
+          0,
+          370,
+          466
+        ],
+        "displayPixels": [
+          138,
+          247
+        ],
+        "rawRenderName": "front.png",
+        "scene": "docs/assets/dark_seducer/frame_fit_v27/armor_a_pose.blend",
+        "sceneSha256": "6137f1454a587aec1498dc171914ad42d25faf8bb493c55cca977de8041117d7",
+        "camera": {
+          "eyeNative": [
+            0.0,
+            361.0,
+            70.0
+          ],
+          "targetNative": [
+            0.0,
+            1.0,
+            70.0
+          ],
+          "orthoScaleNative": 160
+        }
+      },
+      "V28_front": {
+        "sha256": "a8d0937227dbc0077e6358e268efba3fe83a306556acbcd07ef4bd78903a0211",
+        "crop": [
+          110,
+          0,
+          370,
+          466
+        ],
+        "displayPixels": [
+          138,
+          247
+        ],
+        "rawRenderName": "front.png",
+        "scene": "docs/assets/dark_seducer/frame_fit_v28/armor_a_pose.blend",
+        "sceneSha256": "8d69b66f684db19f3678bf6921aa8bcf9ea12fd6556e19de9001a4633979a3e8",
+        "camera": {
+          "eyeNative": [
+            0.0,
+            361.0,
+            70.0
+          ],
+          "targetNative": [
+            0.0,
+            1.0,
+            70.0
+          ],
+          "orthoScaleNative": 160
+        }
+      },
+      "V27_rear_oblique": {
+        "sha256": "3c2e7cea02dc3820c2280493518f06d4479ea39e375609a3d3067147614947da",
+        "crop": [
+          110,
+          0,
+          370,
+          466
+        ],
+        "displayPixels": [
+          138,
+          247
+        ],
+        "rawRenderName": "rear_oblique.png",
+        "scene": "docs/assets/dark_seducer/frame_fit_v27/armor_a_pose.blend",
+        "sceneSha256": "6137f1454a587aec1498dc171914ad42d25faf8bb493c55cca977de8041117d7",
+        "camera": {
+          "eyeNative": [
+            -255.0,
+            -254.0,
+            70.0
+          ],
+          "targetNative": [
+            0.0,
+            1.0,
+            70.0
+          ],
+          "orthoScaleNative": 160
+        }
+      },
+      "V28_rear_oblique": {
+        "sha256": "41121acca8fe3cf3038f7a0d4e9b939277138bd7baa059e32e42b07df6f4cf66",
+        "crop": [
+          110,
+          0,
+          370,
+          466
+        ],
+        "displayPixels": [
+          138,
+          247
+        ],
+        "rawRenderName": "rear_oblique.png",
+        "scene": "docs/assets/dark_seducer/frame_fit_v28/armor_a_pose.blend",
+        "sceneSha256": "8d69b66f684db19f3678bf6921aa8bcf9ea12fd6556e19de9001a4633979a3e8",
+        "camera": {
+          "eyeNative": [
+            -255.0,
+            -254.0,
+            70.0
+          ],
+          "targetNative": [
+            0.0,
+            1.0,
+            70.0
+          ],
+          "orthoScaleNative": 160
+        }
+      }
+    }
+  }
+}

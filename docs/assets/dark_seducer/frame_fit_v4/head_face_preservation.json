@@ -1,0 +1,43 @@
+{
+  "status": "PASS final protected face/chin unchanged",
+  "baseline": "First retained simple-fit V4 trial; protected face did not participate in its lower-neck fit",
+  "sceneOrder": [
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4_neck_trial/armor_full_body_view.blend",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_full_body_view.blend"
+  ],
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4_neck_trial/armor_full_body_view.blend": "619af1d2ddd843ae67395af4ddce10da7bc9dd9eb7b4cfeb2a5954941db38880",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v4/armor_full_body_view.blend": "1094995d8392cc11dc807b0434ecf1ed64610690f5742fcdb9c5a8315269d061",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v4.json": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v2/female_head.json": "fcd3cd744d5f157dec0d2d2ecd79f27f2ee2b9eb050d4a4e70a6f9c5184ffb66",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v2/head_provenance.json": "5af8eb8ec8daa693caca401265a0cf34485487f406dbf60721c7c7f40fdd86c8",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/MPFB_LICENSE.md": "5cefb60680cb9efd4550a2e65d719021cfbec9dad3658481d11d48ae863ce04d",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/seducer_head_v1/female_head.json": "c64fe01dec84ba480b38170ece21d37522360d4768e93bfaf55297f99de41166"
+  },
+  "inputFilesUnchanged": true,
+  "chinSourceVertex": 732,
+  "chinExtractedVertex": 1077,
+  "baselineChinNative": [
+    1.0862803678215929e-13,
+    9.23229992389679,
+    123.16814422607422
+  ],
+  "finalChinNative": [
+    1.0862803678215929e-13,
+    9.23229992389679,
+    123.16814422607422
+  ],
+  "affineChinNative": [
+    0.0,
+    9.2323,
+    123.16814572448732
+  ],
+  "maximumChinCoordinateDifferenceNative": 0.0,
+  "maximumChinAffineCoordinateErrorNative": 1.4984130984885269e-06,
+  "protectedFacePredicate": "Original CC0 source-front>=1.15 and baseline nativeZ>=BODY join+.50",
+  "protectedFaceVertices": 2013,
+  "maximumProtectedFaceCoordinateDifferenceNative": 0.0,
+  "totalChangedStoredHeadVertices": 346,
+  "scope": "Stored actual skin coordinate equality for the protected face and independently affine-placed chin; not all-motion or artistic acceptance."
+}
