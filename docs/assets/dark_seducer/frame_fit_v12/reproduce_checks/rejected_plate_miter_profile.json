@@ -1,0 +1,4856 @@
+{
+  "id": "requiem_dark_seducer_frame_fit_v12",
+  "revision": 12,
+  "status": "IMPLEMENTED substantial C1 cloth tailoring, worked belt and swept inlaid plates; full motion/native acceptance pending",
+  "bodyJson": "docs/assets/bodies/female_fit_v1/robert_neck_study_v1/body.json",
+  "bodyJsonSha256": "6bf1ebd587b090ed6670e70a9adbd808d02eacd76a64f4d8dc907c03eb19c8cd",
+  "approvedConcept": "docs/assets/dark_seducer/concept_b4_front_back.png",
+  "paletteSource": "tools/body_assets/dark_seducer_b4_palette.json",
+  "materials": {
+    "Metal": {
+      "color": [
+        0.075,
+        0.08,
+        0.087
+      ],
+      "metallic": 1.0,
+      "roughness": 0.34
+    },
+    "Edge": {
+      "color": [
+        0.18,
+        0.2,
+        0.21
+      ],
+      "metallic": 1.0,
+      "roughness": 0.24
+    },
+    "Leather": {
+      "color": [
+        0.009,
+        0.01,
+        0.015
+      ],
+      "metallic": 0.0,
+      "roughness": 0.76
+    },
+    "Skirt cloth": {
+      "color": [
+        0.012,
+        0.043,
+        0.023
+      ],
+      "metallic": 0.0,
+      "roughness": 0.88
+    },
+    "Skin reference": {
+      "color": [
+        0.25,
+        0.21,
+        0.27
+      ],
+      "metallic": 0,
+      "roughness": 0.7
+    },
+    "Glove skin": {
+      "color": [
+        0.009,
+        0.01,
+        0.015
+      ],
+      "metallic": 0,
+      "roughness": 0.85
+    },
+    "Dark engraving": {
+      "color": [
+        0.014,
+        0.017,
+        0.02
+      ],
+      "metallic": 0.7,
+      "roughness": 0.6
+    },
+    "Face eye white": {
+      "color": [
+        0.45,
+        0.46,
+        0.45
+      ],
+      "metallic": 0,
+      "roughness": 0.22
+    },
+    "Face iris rim": {
+      "color": [
+        0.025,
+        0.015,
+        0.028
+      ],
+      "metallic": 0,
+      "roughness": 0.25
+    },
+    "Face iris": {
+      "color": [
+        0.1,
+        0.065,
+        0.11
+      ],
+      "metallic": 0,
+      "roughness": 0.25
+    },
+    "Face pupil": {
+      "color": [
+        0.004,
+        0.003,
+        0.005
+      ],
+      "metallic": 0,
+      "roughness": 0.19
+    },
+    "Face lips": {
+      "color": [
+        0.065,
+        0.026,
+        0.045
+      ],
+      "metallic": 0,
+      "roughness": 0.63
+    },
+    "Face recess": {
+      "color": [
+        0.105,
+        0.065,
+        0.095
+      ],
+      "metallic": 0,
+      "roughness": 0.77
+    },
+    "Hair charcoal": {
+      "color": [
+        0.005,
+        0.006,
+        0.008
+      ],
+      "metallic": 0,
+      "roughness": 0.72
+    },
+    "Hair soft black": {
+      "color": [
+        0.0035,
+        0.004,
+        0.005
+      ],
+      "metallic": 0,
+      "roughness": 0.72
+    },
+    "Hair cool black": {
+      "color": [
+        0.004,
+        0.0055,
+        0.008
+      ],
+      "metallic": 0,
+      "roughness": 0.72
+    },
+    "Cloth facing": {
+      "color": [
+        0.022,
+        0.071,
+        0.041
+      ],
+      "metallic": 0,
+      "roughness": 0.87
+    },
+    "Cloth seam": {
+      "color": [
+        0.014,
+        0.04,
+        0.024
+      ],
+      "metallic": 0,
+      "roughness": 0.88
+    },
+    "Leather seam": {
+      "color": [
+        0.015,
+        0.017,
+        0.022
+      ],
+      "metallic": 0.0,
+      "roughness": 0.87
+    },
+    "Hip steel": {
+      "color": [
+        0.052,
+        0.058,
+        0.065
+      ],
+      "metallic": 1.0,
+      "roughness": 0.52
+    },
+    "Belt thread": {
+      "color": [
+        0.12,
+        0.113,
+        0.098
+      ],
+      "metallic": 0.0,
+      "roughness": 0.95
+    },
+    "Hip inlay silver": {
+      "color": [
+        0.21,
+        0.23,
+        0.25
+      ],
+      "metallic": 1.0,
+      "roughness": 0.48
+    },
+    "Belt leather": {
+      "color": [
+        0.015,
+        0.017,
+        0.021
+      ],
+      "metallic": 0.0,
+      "roughness": 0.68
+    },
+    "Belt bound edge": {
+      "color": [
+        0.035,
+        0.038,
+        0.043
+      ],
+      "metallic": 0.0,
+      "roughness": 0.69
+    },
+    "Belt silver": {
+      "color": [
+        0.26,
+        0.28,
+        0.3
+      ],
+      "metallic": 1.0,
+      "roughness": 0.33
+    },
+    "Belt hole shadow": {
+      "color": [
+        0.0008,
+        0.001,
+        0.0013
+      ],
+      "metallic": 0.0,
+      "roughness": 1.0
+    }
+  },
+  "geometry": {
+    "general": {
+      "plateThickness": 0.35,
+      "plateBevel": 0.08,
+      "plateBevelSegments": 2,
+      "rimRadius": 0.1,
+      "edgeRadius": 0.1,
+      "boxBevel": 0.1
+    },
+    "cuirass": {
+      "sectorDegrees": 88,
+      "columns": 65,
+      "rows": 29,
+      "lowerBase": 98.7,
+      "lowerWave": 0.65,
+      "upperBase": 110.5,
+      "upperFrontRise": 3.6,
+      "clearance": 0.78,
+      "fairingPasses": 5,
+      "frontShift": 0.32,
+      "yokePoints": [
+        [
+          0,
+          5.6,
+          116.5
+        ],
+        [
+          5,
+          4,
+          116
+        ],
+        [
+          10.1,
+          3.9,
+          112
+        ],
+        [
+          9,
+          6.5,
+          110
+        ],
+        [
+          4.8,
+          10,
+          112
+        ],
+        [
+          0,
+          8.8,
+          114
+        ]
+      ],
+      "yokeThickness": 0.3,
+      "collarZ": [
+        115.4,
+        120.9
+      ],
+      "collarRows": 13,
+      "collarColumns": 72,
+      "collarCenterY": 1.2,
+      "collarClearance": 0.55,
+      "backStrapZ": [
+        100.2,
+        101.1
+      ],
+      "backArcDegrees": [
+        85,
+        275
+      ],
+      "backColumns": 44,
+      "backClearance": 0.5,
+      "sideArcDegrees": [
+        82,
+        87
+      ],
+      "sideZ": [
+        100.5,
+        112
+      ],
+      "sideRows": 16,
+      "sideClearance": 0.6,
+      "crescentZ": 113.2,
+      "crescentClearance": 0.36,
+      "crescentRadius": 1.05,
+      "crescentAnglesDegrees": [
+        185,
+        355
+      ],
+      "crescentSamples": 40,
+      "crescentCordRadius": 0.15,
+      "minimumAfterFairing": 0.72,
+      "conceptFit": true,
+      "edgeAngleDegrees": [
+        0,
+        20,
+        42,
+        65,
+        80,
+        88
+      ],
+      "lowerEdgeZ": [
+        98.05,
+        99.05,
+        98.6,
+        99.05,
+        99.0,
+        101.0
+      ],
+      "upperEdgeZ": [
+        117.0,
+        116.0,
+        115.0,
+        114.2,
+        112.5,
+        111.5
+      ],
+      "leafRibPaths": [
+        [
+          [
+            0,
+            98.3
+          ],
+          [
+            22,
+            102
+          ],
+          [
+            34,
+            107
+          ],
+          [
+            25,
+            112
+          ],
+          [
+            0,
+            117
+          ]
+        ],
+        [
+          [
+            42,
+            98.9
+          ],
+          [
+            61,
+            102
+          ],
+          [
+            64,
+            107
+          ],
+          [
+            50,
+            111
+          ],
+          [
+            28,
+            115.4
+          ]
+        ],
+        [
+          [
+            80,
+            100.5
+          ],
+          [
+            76,
+            103
+          ],
+          [
+            77,
+            107
+          ],
+          [
+            80,
+            112.4
+          ]
+        ]
+      ],
+      "engravingPaths": [
+        [
+          [
+            12,
+            101
+          ],
+          [
+            18,
+            103
+          ],
+          [
+            16,
+            106
+          ],
+          [
+            10,
+            108
+          ]
+        ],
+        [
+          [
+            38,
+            104
+          ],
+          [
+            43,
+            106
+          ],
+          [
+            44,
+            108
+          ],
+          [
+            39,
+            110
+          ]
+        ],
+        [
+          [
+            65,
+            102
+          ],
+          [
+            71,
+            104
+          ],
+          [
+            72,
+            107
+          ],
+          [
+            69,
+            109
+          ]
+        ]
+      ],
+      "ornamentSamples": 36,
+      "ribLift": 0.29,
+      "ribRadius": 0.095,
+      "engravingLift": 0.23,
+      "engravingRadius": 0.065,
+      "collarFrontNotch": 1.2,
+      "collarNotchPower": 10,
+      "collarRimRadius": 0.075,
+      "collarRibAnglesDegrees": [
+        -45,
+        0,
+        45,
+        135,
+        225
+      ],
+      "collarRibLift": 0.27,
+      "collarRibRadius": 0.065,
+      "backShoulderStrapPath": [
+        [
+          118,
+          101
+        ],
+        [
+          122,
+          108
+        ],
+        [
+          126,
+          113
+        ],
+        [
+          130,
+          115
+        ]
+      ],
+      "backStrapRows": 24,
+      "backStrapHalfDegrees": 2.6,
+      "backBuckleCenters": [
+        [
+          122,
+          104
+        ],
+        [
+          126,
+          112
+        ]
+      ],
+      "backBuckleLift": 0.15,
+      "backBuckleHalfSize": [
+        0.54,
+        0.67
+      ],
+      "backBuckleRadius": 0.09,
+      "pendantOutline": [
+        [
+          -5,
+          111.3
+        ],
+        [
+          0,
+          111.8
+        ],
+        [
+          5,
+          111.3
+        ],
+        [
+          0,
+          109.0
+        ]
+      ],
+      "pendantLift": 0.32,
+      "centralSpineZ": [
+        98.3,
+        107.7
+      ],
+      "centralSpineRadius": 0.075,
+      "collarUpperFlareSidesNative": 0.4,
+      "collarUpperFlareFrontBackNative": 1.15,
+      "collarFlarePower": 2.0,
+      "formedPanels": true,
+      "formedPanelSubdivisions": 10,
+      "formedPanelEdgeLift": 0.24,
+      "formedPanelThickness": 0.18,
+      "formedPanelBevel": 0.045,
+      "formedPanelBevelSegments": 2,
+      "formedPanelRimSamples": 12,
+      "formedPanelRimLift": 0.11,
+      "formedPanelRimRadius": 0.045,
+      "formedDecorationRayDistance": 80.0,
+      "formedLeafPanels": [
+        {
+          "outline": [
+            [
+              1.8,
+              101.1
+            ],
+            [
+              24,
+              101.6
+            ],
+            [
+              46,
+              105.6
+            ],
+            [
+              40,
+              110.5
+            ],
+            [
+              24,
+              114.3
+            ],
+            [
+              3.5,
+              115.4
+            ],
+            [
+              6.5,
+              109.3
+            ]
+          ],
+          "reliefNative": 0.24
+        },
+        {
+          "outline": [
+            [
+              43,
+              101.1
+            ],
+            [
+              63,
+              102.4
+            ],
+            [
+              74,
+              106.2
+            ],
+            [
+              73,
+              110.4
+            ],
+            [
+              57,
+              112.4
+            ],
+            [
+              43,
+              109.6
+            ]
+          ],
+          "reliefNative": 0.16
+        }
+      ],
+      "underbustBandRows": 8,
+      "underbustBandHeights": [
+        2.4,
+        2.8,
+        2.8,
+        2.0,
+        1.8,
+        1.2
+      ],
+      "underbustBandInset": 0.16,
+      "underbustBandLift": 0.24,
+      "underbustBandCrown": 0.12,
+      "underbustBandThickness": 0.22,
+      "underbustBandRimLift": 0.13,
+      "underbustBandRimRadius": 0.055,
+      "backBuckleMechanismLift": 0.04,
+      "backBuckleMechanismRadius": 0.055,
+      "backBuckleTongueFraction": 0.7,
+      "formedOutlineFairingPasses": 2,
+      "formedOutlineCornerWeight": 0.18,
+      "formedPanelShoulderWidth": 0.22,
+      "formedPanelDomeFalloff": 0.7,
+      "underbustBandHalfAngleDegrees": 70
+    },
+    "shoulders": {
+      "center": [
+        14.3,
+        3.8,
+        110.8
+      ],
+      "radii": [
+        5.5,
+        4.6,
+        4.1
+      ],
+      "tiers": [
+        [
+          0.08,
+          1.25,
+          0
+        ],
+        [
+          0.95,
+          1.6,
+          -0.65
+        ]
+      ],
+      "rows": 9,
+      "columns": 44,
+      "rearRadiusFactor": 0.8,
+      "leafAngleDegrees": 45,
+      "leafExtension": 0.65,
+      "leafDrop": 1.5,
+      "crownRidge": 0.35,
+      "rimRadius": 0.12,
+      "tabCenter": [
+        10.7,
+        1.4,
+        113.4
+      ],
+      "tabSize": [
+        1.8,
+        2.0,
+        0.6
+      ],
+      "conceptFit": true,
+      "leafRows": 15,
+      "leafColumns": 72,
+      "leafLayers": [
+        {
+          "center": [
+            14.3,
+            0.7,
+            113.0
+          ],
+          "radiusX": 4.25,
+          "radiusY": 4.6,
+          "crownHeight": 1.2,
+          "edgeDrop": 1.0
+        },
+        {
+          "center": [
+            14.8,
+            1.1,
+            112.1
+          ],
+          "radiusX": 4.85,
+          "radiusY": 5.0,
+          "crownHeight": 0.8,
+          "edgeDrop": 1.55
+        }
+      ],
+      "tipAngleDegrees": 38,
+      "tipPower": 6,
+      "tipExtension": 1.65,
+      "tipDrop": 1.2,
+      "ridgeHeight": 0.6,
+      "ridgeAngleDegrees": 38,
+      "leafRimRadius": 0.095,
+      "insetRingT": 0.8,
+      "insetLift": 0.08,
+      "insetRimRadius": 0.055,
+      "spineLift": 0.1,
+      "spineRadius": 0.08,
+      "ornamentSamples": 44,
+      "curlStartAngle": 0.4,
+      "curlTurns": 0.8,
+      "curlRadius": 1.8,
+      "curlLift": 0.12,
+      "curlLineRadius": 0.055,
+      "formedCap": true,
+      "formedFootprintScale": 0.97,
+      "formedCapRiseNative": [
+        0.75,
+        0.4
+      ],
+      "formedCapPower": 1.15,
+      "formedEdgeReturnInset": 0.055,
+      "formedEdgeReturnDepthNative": 0.22,
+      "formedEngravingRayZ": 180.0,
+      "formedEngravingLift": 0.2,
+      "formedHemThicknessNative": 0.16,
+      "formedHemBevelNative": 0.035
+    },
+    "skirt": {
+      "z": [
+        64.5,
+        87
+      ],
+      "rows": 128,
+      "columns": 288,
+      "depthSpan": 22.5,
+      "baseRadii": [
+        11.8,
+        7.8
+      ],
+      "radiusGrowth": [
+        1.5,
+        1.5
+      ],
+      "depthBulge": 1.8,
+      "taperRate": 8,
+      "centerY": 3,
+      "clothClearance": 0.65,
+      "rippleAmplitude": 0.3,
+      "rippleFrequency": 20,
+      "beltZ": [
+        84.2,
+        87.6
+      ],
+      "beltExtra": 0.26,
+      "buckleZ": 86.0,
+      "buckleExtra": 0.46,
+      "buckleRadii": [
+        1.26,
+        1.26
+      ],
+      "buckleSamples": 96,
+      "buckleCordRadius": 0.17,
+      "apronArcHalfWidth": 0.24,
+      "apronColumns": 9,
+      "apronZ": [
+        62,
+        67,
+        75,
+        85
+      ],
+      "apronExtra": 0.22,
+      "apronPointLift": 1.4,
+      "tassetTiers": 2,
+      "tassetSideSweep": 0.25,
+      "tassetArcHalfWidth": 0.84,
+      "tassetColumns": 29,
+      "tassetRows": 22,
+      "tassetTop": 84.4,
+      "tassetBottom": 73.2,
+      "tassetTierStep": 3.3,
+      "tassetLobeDrop": 4,
+      "tassetExtra": 0.9,
+      "tassetExtraStep": 0.15,
+      "restEnvelopeMaxRatio": 0.99,
+      "clothBinding": {
+        "waistAnchorZ": 81.0,
+        "hemZ": 64.5,
+        "frontFactor": 1,
+        "backFactor": 0.55,
+        "frontYSpan": [
+          -2,
+          5
+        ],
+        "centerBlendWidth": 4,
+        "thighFollowZ": 76.0,
+        "backThighFollowZ": 64.5,
+        "mode": "source_surface",
+        "sourceParts": [
+          "Tri Chest 0",
+          "Tri Groin 0",
+          "Tri Right Upper Leg",
+          "Tri Left Upper Leg"
+        ],
+        "drapeField": {
+          "midlineHalfWidthNative": 3.0,
+          "fadeZ": [
+            73.0,
+            79.0
+          ],
+          "minimumFrontThighWeight": 0.9,
+          "frontCosRange": [
+            0.65,
+            0.95
+          ],
+          "maximumFrontThighWeight": 1.0,
+          "waistReferenceZ": 83.5
+        },
+        "sourceSmoothingNative": 1.4,
+        "sourceSmoothingPower": 2.0
+      },
+      "clothThickness": 0.025,
+      "beltStitchRadius": 0.012,
+      "beltRivetAnglesDegrees": [
+        -145,
+        -72,
+        -37,
+        37,
+        72,
+        145
+      ],
+      "beltRivetRadius": 0.13,
+      "beltRivetExtra": 0.39,
+      "shieldRows": 17,
+      "shieldColumns": 25,
+      "shieldArcHalfWidth": 0.29,
+      "shieldTipWidth": 0.055,
+      "shieldShoulderT": 0.4,
+      "shieldZ": [
+        72.0,
+        84.7
+      ],
+      "shieldBottomPointLift": 0.6,
+      "shieldExtra": 0.9,
+      "shieldRimRadius": 0.105,
+      "shieldSpineLift": 0.27,
+      "shieldSpineRadius": 0.045,
+      "tassetDiagonalSweep": -0.65,
+      "tassetDiagonalRise": 1.6,
+      "tassetTipSpan": 0.045,
+      "tassetWidthPower": 0.65,
+      "tassetCenterRidge": 0.25,
+      "tassetRimRadius": 0.105,
+      "ornamentSamples": 50,
+      "ornamentTurns": 0.9,
+      "ornamentArcRadius": 0.24,
+      "ornamentHeightRadius": 3.0,
+      "ornamentLift": 0.18,
+      "ornamentRadius": 0.032,
+      "conceptFit": true,
+      "edgeLift": 0.27,
+      "ornamentCenterT": 0.5,
+      "ornamentCenterQ": -0.05,
+      "ornamentTRadius": 0.18,
+      "ornamentQRadius": 0.45,
+      "ornamentMaterial": "Dark engraving",
+      "articulatedHipAttachments": true,
+      "clothAngularOffsetDegrees": 1.25,
+      "tailoredCloth": {
+        "panelCount": 12,
+        "panelPhaseDegrees": 0,
+        "foldFadeProgress": [
+          0.08,
+          0.68
+        ],
+        "foldShoulderRange": [
+          0.62,
+          0.96
+        ],
+        "foldDepthNative": 1.15,
+        "hemCenterDropNative": 1.1,
+        "hemDropPower": 4,
+        "hemFacingWidthNative": 0.4,
+        "hemFacingLiftNative": 0.045,
+        "seamRows": 36,
+        "seamHalfAngleDegrees": 0.08,
+        "seamLiftNative": 0.02,
+        "underMetalFoldFactor": 0.0,
+        "uncoveredBackCosRange": [
+          0.6,
+          0.9
+        ],
+        "freeHemZRange": [
+          64.5,
+          68.0
+        ],
+        "hemSideDropNative": 0.0,
+        "uncoveredFrontCosRange": [
+          0.15,
+          0.5
+        ]
+      },
+      "beltConstruction": {
+        "bandColumns": 22,
+        "strapThicknessNative": 0.14,
+        "tongueArcDegrees": [
+          -32,
+          -5
+        ],
+        "tongueZ": [
+          84.4,
+          87.4
+        ],
+        "tongueExtra": 0.4,
+        "attachmentHalfArcDegrees": 2.8,
+        "attachmentZ": [
+          84.25,
+          87.5
+        ],
+        "attachmentExtra": 0.39,
+        "keeperAnglesDegrees": [
+          -22,
+          22
+        ],
+        "keeperHalfArcDegrees": 2.0,
+        "keeperZ": [
+          84.1,
+          87.75
+        ],
+        "keeperExtra": 0.41,
+        "pinHalfWidthNative": 0.95,
+        "pinLiftNative": 0.04,
+        "pinRadiusNative": 0.08,
+        "holeAnglesDegrees": [
+          -34,
+          -28,
+          -16,
+          -10,
+          10,
+          16,
+          28,
+          34
+        ],
+        "holeZ": 85.9,
+        "holeRadiusNative": 0.105,
+        "holeExtra": 0.405,
+        "holeColumns": 16,
+        "seamInsetNative": 0.32,
+        "seamHalfWidthNative": 0.018,
+        "threadPitchDegrees": 1.8,
+        "threadDashDegrees": 0.75,
+        "threadLiftNative": 0.07,
+        "studRadiusNative": 0.24,
+        "edgeBindingWidthNative": 0.16,
+        "edgeBindingInsetNative": 0.08,
+        "edgeBindingLiftNative": 0.055,
+        "edgeBindingThicknessNative": 0.025,
+        "edgeBindingMaterial": "Belt bound edge",
+        "stitchMaterial": "Belt thread",
+        "leatherMaterial": "Belt leather",
+        "c1Hardware": {
+          "material": "Belt silver",
+          "frameHalfSizeNative": [
+            2.22,
+            1.43
+          ],
+          "frameWidthNative": 0.4,
+          "frameDepthNative": 0.18,
+          "frameCornerNative": 0.35,
+          "frameCornerSamples": 10,
+          "frameLiftNative": 0.1,
+          "frameBevelNative": 0.035,
+          "ringLiftNative": 0.22,
+          "pinEndpoints": [
+            [
+              0,
+              1.25
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0.1,
+              0.48
+            ]
+          ],
+          "pinForwardNative": 0.055,
+          "pinRadiusNative": 0.075,
+          "bracketGrooveRadiusNative": 0.016,
+          "studRadiusNative": 0.28,
+          "studColumns": 28,
+          "studProfile": [
+            [
+              0.88,
+              -0.015
+            ],
+            [
+              1.0,
+              0.025
+            ],
+            [
+              0.92,
+              0.075
+            ],
+            [
+              0.63,
+              0.13
+            ],
+            [
+              0.17,
+              0.155
+            ]
+          ],
+          "keeperBowNative": 0.1,
+          "keeperRows": 20,
+          "keeperThreadRadiusNative": 0.012,
+          "holeEdgeRadiusNative": 0.017,
+          "holeEdgeMaterial": "Belt bound edge",
+          "holeSurfaceLiftNative": 0.008,
+          "holeMaterial": "Belt hole shadow",
+          "strapRows": 32
+        }
+      },
+      "garmentConstruction": {
+        "overlayNames": [
+          "front",
+          "rear"
+        ],
+        "overlayAnglesDegrees": [
+          0,
+          180
+        ],
+        "overlayZ": [
+          69.5,
+          84.85
+        ],
+        "overlayHalfArcDegrees": 19.0,
+        "overlayTipHalfWidthFactor": 0.02,
+        "overlayShoulderProgress": 0.2,
+        "overlayRows": 257,
+        "overlayColumns": 79,
+        "overlayLiftNative": 0.38,
+        "overlayThicknessNative": 0.045,
+        "overlayEdgeHalfWidthNative": 0.035,
+        "overlayEdgeLiftNative": 0.025,
+        "hangerCountPerSide": 2,
+        "hangerLeafProgress": 0.18,
+        "hangerLeafAcross": [
+          -0.3,
+          0.3
+        ],
+        "hangerTopZ": 85.0,
+        "hangerRows": 18,
+        "hangerColumns": 7,
+        "hangerHalfWidthNative": 0.48,
+        "hangerTopExtraNative": 0.08,
+        "hangerPlateClearanceNative": 0.075,
+        "hangerThicknessNative": 0.12,
+        "hangerStitchInsetNative": 0.12,
+        "hangerStitchHalfWidthNative": 0.022,
+        "hangerStitchLiftNative": 0.025,
+        "rivetRadiusNative": 0.16,
+        "rivetHeightNative": 0.09,
+        "rivetColumns": 20,
+        "rivetFromTabEndNative": 0.12,
+        "foldRayPadNative": 5.0,
+        "foldMetalClearanceNative": 0.55,
+        "waistSagNative": 1.4,
+        "waistSagPower": 2.0,
+        "waistSagFadeZ": [
+          78,
+          87
+        ],
+        "buckleFrameHalfSizeNative": [
+          2.05,
+          1.45
+        ],
+        "buckleFrameWidthNative": 0.22,
+        "buckleFrameLiftNative": -0.1,
+        "outerPanels": {
+          "count": 12,
+          "rows": 128,
+          "columns": 49,
+          "overlapHalfAngleDegrees": 1.25,
+          "hemInsetNative": 0.1,
+          "liftNative": 0.16,
+          "overlapStepNative": 0.025,
+          "thicknessNative": 0.04,
+          "edgeHalfWidthNative": 0.025,
+          "edgeLiftNative": 0.015
+        },
+        "foldBoundaryFadeNative": 3.0,
+        "overlayCut": {
+          "upperWidthFadeZ": [
+            80.0,
+            82.3
+          ],
+          "upperHalfArcDegrees": 13.5,
+          "facingWidthNative": 0.43
+        },
+        "tailoredTabardSurface": {
+          "tipZ": 69.5,
+          "rootZ": 84.85,
+          "widthZ": [
+            69.5,
+            72.45,
+            78,
+            81.3,
+            83.8,
+            84.85
+          ],
+          "halfWidthsNative": [
+            0.04,
+            4.2,
+            4.2,
+            3.1,
+            3.1,
+            1.6
+          ],
+          "axisRayPadNative": 40,
+          "stackGapNative": 0.025,
+          "flatBlendZ": [
+            79.5,
+            82.2
+          ],
+          "camberNative": 0.045,
+          "freeLiftNative": 0.29,
+          "maximumAxisGapNative": 0.34,
+          "edgeAlignedFacing": true,
+          "minimumInnerFraction": 0.08,
+          "longitudinalBendNative": 0.11,
+          "actualBeltRootCap": true,
+          "beltInnerClearanceNative": 0.025,
+          "beltCapLookaheadNative": 0.7,
+          "beltCapLookaheadSamples": 9,
+          "facingSegments": 9,
+          "innerSupportIterations": 6,
+          "innerSupportAboveZ": 76.5,
+          "liningInnerGapNative": 0.015,
+          "innerSupportConvergenceNative": 1e-05,
+          "innerSupportFaceAboveZ": 76.5,
+          "innerSupportBaryDenominator": 4,
+          "innerSupportSampleMarginNative": 0.006
+        }
+      },
+      "formedLeaves": {
+        "progress": [
+          0,
+          0.08,
+          0.22,
+          0.42,
+          0.62,
+          0.8,
+          0.94,
+          1.0
+        ],
+        "halfSpan": [
+          0.045,
+          0.55,
+          0.95,
+          1.0,
+          0.9,
+          0.65,
+          0.3,
+          0.025
+        ],
+        "tiers": [
+          {
+            "topZ": 84.4,
+            "bottomZ": 74.7,
+            "halfArc": 0.88,
+            "diagonalSweep": 0.9,
+            "diagonalRise": 1.2,
+            "sideSweep": 0.25,
+            "halfSpan": [
+              0.06,
+              0.64,
+              0.97,
+              1.0,
+              0.86,
+              0.6,
+              0.24,
+              0.025
+            ]
+          },
+          {
+            "topZ": 81.7,
+            "bottomZ": 66.7,
+            "halfArc": 0.78,
+            "diagonalSweep": 1.05,
+            "diagonalRise": 1.7,
+            "sideSweep": 0.25,
+            "halfSpan": [
+              0.025,
+              0.45,
+              0.86,
+              1.0,
+              0.9,
+              0.6,
+              0.22,
+              0.02
+            ]
+          }
+        ]
+      },
+      "sculptedPlates": {
+        "rows": 57,
+        "columns": 49,
+        "endHalfAngle": 0.004,
+        "thicknessNative": 0.16,
+        "bevelNative": 0.0,
+        "bevelSegments": 3,
+        "rimRadiusNative": 0.042,
+        "rimLiftNative": 0.025,
+        "domeAcrossPower": 0.85,
+        "domeLengthPower": 0.75,
+        "engravingSamples": 100,
+        "engravingRadiusNative": 0.018,
+        "engravingLiftNative": 0.014,
+        "engravingMaterial": "Edge",
+        "engravingCurves": [
+          [
+            [
+              0.87,
+              0.05
+            ],
+            [
+              0.7,
+              -0.1
+            ],
+            [
+              0.5,
+              -0.75
+            ],
+            [
+              0.34,
+              -0.62
+            ]
+          ],
+          [
+            [
+              0.34,
+              -0.62
+            ],
+            [
+              0.18,
+              -0.55
+            ],
+            [
+              0.25,
+              0.52
+            ],
+            [
+              0.47,
+              0.55
+            ],
+            [
+              0.69,
+              0.58
+            ],
+            [
+              0.7,
+              -0.18
+            ],
+            [
+              0.54,
+              -0.22
+            ]
+          ],
+          [
+            [
+              0.66,
+              -0.22
+            ],
+            [
+              0.53,
+              0.08
+            ],
+            [
+              0.29,
+              -0.06
+            ],
+            [
+              0.19,
+              0.31
+            ]
+          ]
+        ],
+        "tiers": [
+          {
+            "sideSweep": 0.25,
+            "surfaceExtraNative": 0.6,
+            "domeNative": 0.35,
+            "leftBoundary": [
+              [
+                -0.38,
+                84.5
+              ],
+              [
+                -0.9,
+                84.5
+              ],
+              [
+                -1.0,
+                82.8
+              ],
+              [
+                -0.72,
+                81.0
+              ],
+              [
+                -0.44,
+                79.2
+              ],
+              [
+                -0.05,
+                77.4
+              ],
+              [
+                0.55,
+                74.4
+              ]
+            ],
+            "rightBoundary": [
+              [
+                -0.38,
+                84.5
+              ],
+              [
+                0.2,
+                84.5
+              ],
+              [
+                0.95,
+                84.0
+              ],
+              [
+                1.0,
+                81.4
+              ],
+              [
+                1.05,
+                78.8
+              ],
+              [
+                0.9,
+                76.9
+              ],
+              [
+                0.55,
+                74.4
+              ]
+            ],
+            "freeContour": {
+              "rootFadeProgress": [
+                0.22,
+                0.42
+              ],
+              "leftDelta": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  -0.08,
+                  -0.35
+                ],
+                [
+                  -0.08,
+                  -0.4
+                ],
+                [
+                  0.04,
+                  -0.4
+                ],
+                [
+                  0.1,
+                  -0.35
+                ],
+                [
+                  0.08,
+                  -0.42
+                ]
+              ],
+              "rightDelta": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  -0.02,
+                  0.15
+                ],
+                [
+                  -0.09,
+                  0.28
+                ],
+                [
+                  -0.16,
+                  0.3
+                ],
+                [
+                  -0.01,
+                  -0.2
+                ],
+                [
+                  0.08,
+                  -0.42
+                ]
+              ]
+            }
+          },
+          {
+            "sideSweep": 0.25,
+            "surfaceExtraNative": 0.18,
+            "domeNative": 0.2,
+            "leftBoundary": [
+              [
+                -0.96,
+                81.6
+              ],
+              [
+                -0.72,
+                79.0
+              ],
+              [
+                -0.85,
+                76.6
+              ],
+              [
+                -0.46,
+                74.4
+              ],
+              [
+                -0.07,
+                72.2
+              ],
+              [
+                0.45,
+                69.4
+              ],
+              [
+                0.85,
+                66.4
+              ]
+            ],
+            "rightBoundary": [
+              [
+                -0.96,
+                81.6
+              ],
+              [
+                -0.4,
+                80.9
+              ],
+              [
+                0.0,
+                81.3
+              ],
+              [
+                0.48,
+                79.7
+              ],
+              [
+                0.96,
+                78.1
+              ],
+              [
+                1.26,
+                72.1
+              ],
+              [
+                0.85,
+                66.4
+              ]
+            ],
+            "topClothClearanceNative": 0.24,
+            "topClothClearanceProgress": 0.15,
+            "freeContour": {
+              "rootFadeProgress": [
+                0.22,
+                0.42
+              ],
+              "leftDelta": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  -0.08,
+                  0.8
+                ],
+                [
+                  -0.1,
+                  0.85
+                ],
+                [
+                  -0.08,
+                  0.9
+                ],
+                [
+                  0.1,
+                  -0.35
+                ],
+                [
+                  0.04,
+                  -0.65
+                ]
+              ],
+              "rightDelta": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.13,
+                  1.1
+                ],
+                [
+                  0.17,
+                  1.0
+                ],
+                [
+                  0.15,
+                  0.25
+                ],
+                [
+                  0.12,
+                  -0.15
+                ],
+                [
+                  0.04,
+                  -0.65
+                ]
+              ]
+            }
+          }
+        ],
+        "stackClearanceNative": 0.24,
+        "nestingRayPadNative": 4.0,
+        "supportFitDegree": 3,
+        "supportFitMarginNative": 0.035,
+        "supportProbeExtraNative": 0.1,
+        "rigidBinding": {
+          "sampleProgress": [
+            0.13,
+            0.13
+          ],
+          "thighFollow": [
+            0.02,
+            0.02
+          ],
+          "sharedSidePalette": true
+        },
+        "attachmentProbeNative": 1.0,
+        "rimBand": {
+          "widthNative": 0.32,
+          "maximumTInset": 0.1,
+          "maximumQInset": 0.19,
+          "liftNative": 0.033,
+          "crownNative": 0.018,
+          "thicknessNative": 0.02,
+          "crossProfile": [
+            [
+              0,
+              0
+            ],
+            [
+              0.22,
+              0.8
+            ],
+            [
+              0.7,
+              1.0
+            ],
+            [
+              1,
+              0.2
+            ]
+          ],
+          "material": "Hip inlay silver",
+          "widthNativeByTier": [
+            0.32,
+            0.34
+          ],
+          "innerReveal": {
+            "radiusNative": 0.018,
+            "liftNative": 0.025,
+            "material": "Dark engraving"
+          }
+        },
+        "inlayOrnament": {
+          "samples": 128,
+          "halfWidthNative": 0.046,
+          "tipWidthFraction": 0.12,
+          "taperPower": 0.7,
+          "joinMatchingBranches": false,
+          "crossProfile": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "layers": [
+            {
+              "name": "dark surround",
+              "material": "Dark engraving",
+              "extraHalfWidthNative": 0.018,
+              "liftNative": 0.008,
+              "crownNative": 0.0,
+              "thicknessNative": 0.006
+            },
+            {
+              "name": "silver face",
+              "material": "Hip inlay silver",
+              "extraHalfWidthNative": 0.0,
+              "liftNative": 0.02,
+              "crownNative": 0.004,
+              "thicknessNative": 0.01
+            }
+          ],
+          "parameterRanges": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.28,
+              1.0
+            ]
+          ],
+          "curvesByTier": [
+            [
+              {
+                "name": "flowing lower-margin stem",
+                "controls": [
+                  [
+                    0.92,
+                    -0.4
+                  ],
+                  [
+                    0.67,
+                    -0.66
+                  ],
+                  [
+                    0.4,
+                    -0.7
+                  ],
+                  [
+                    0.18,
+                    -0.22
+                  ]
+                ],
+                "halfWidthNative": 0.047,
+                "taperPower": 0.7
+              },
+              {
+                "name": "swept branching curl 0",
+                "controls": [
+                  [
+                    0.7681600000000003,
+                    -0.5272000000000002
+                  ],
+                  [
+                    0.7231600000000002,
+                    0.1227999999999998
+                  ],
+                  [
+                    0.6581600000000003,
+                    0.7927999999999998
+                  ],
+                  [
+                    0.5881600000000002,
+                    0.5127999999999998
+                  ],
+                  [
+                    0.5481600000000002,
+                    0.3527999999999998
+                  ],
+                  [
+                    0.5831600000000002,
+                    -0.05720000000000014
+                  ],
+                  [
+                    0.6581600000000003,
+                    0.11279999999999979
+                  ]
+                ],
+                "halfWidthNative": 0.045,
+                "taperPower": 0.7
+              },
+              {
+                "name": "swept branching curl 1",
+                "controls": [
+                  [
+                    0.54632943,
+                    -0.5884393
+                  ],
+                  [
+                    0.50132943,
+                    0.061560700000000024
+                  ],
+                  [
+                    0.43632943,
+                    0.7315607000000001
+                  ],
+                  [
+                    0.36632943,
+                    0.45156070000000004
+                  ],
+                  [
+                    0.32632943000000003,
+                    0.2915607
+                  ],
+                  [
+                    0.36132943,
+                    -0.11843929999999991
+                  ],
+                  [
+                    0.43632943,
+                    0.051560700000000015
+                  ]
+                ],
+                "halfWidthNative": 0.041999999999999996,
+                "taperPower": 0.7
+              },
+              {
+                "name": "swept branching curl 2",
+                "controls": [
+                  [
+                    0.35328125,
+                    -0.4871875
+                  ],
+                  [
+                    0.32578124999999997,
+                    0.16281250000000003
+                  ],
+                  [
+                    0.31328125,
+                    0.7128125000000001
+                  ],
+                  [
+                    0.24328125,
+                    0.43281250000000004
+                  ],
+                  [
+                    0.20328125,
+                    0.2728125
+                  ],
+                  [
+                    0.23828125,
+                    -0.1371874999999999
+                  ],
+                  [
+                    0.31328125,
+                    0.03281250000000002
+                  ]
+                ],
+                "halfWidthNative": 0.039,
+                "taperPower": 0.7
+              },
+              {
+                "name": "lower inner countercurl",
+                "controls": [
+                  [
+                    0.73,
+                    -0.54
+                  ],
+                  [
+                    0.65,
+                    -0.32
+                  ],
+                  [
+                    0.59,
+                    -0.39
+                  ],
+                  [
+                    0.61,
+                    -0.11
+                  ],
+                  [
+                    0.63,
+                    0.09
+                  ],
+                  [
+                    0.7,
+                    -0.02
+                  ],
+                  [
+                    0.68,
+                    -0.16
+                  ]
+                ],
+                "halfWidthNative": 0.032,
+                "taperPower": 0.75
+              },
+              {
+                "name": "middle inner countercurl",
+                "controls": [
+                  [
+                    0.51,
+                    -0.61
+                  ],
+                  [
+                    0.44,
+                    -0.37
+                  ],
+                  [
+                    0.39,
+                    -0.4
+                  ],
+                  [
+                    0.4,
+                    -0.15
+                  ],
+                  [
+                    0.41,
+                    0.04
+                  ],
+                  [
+                    0.48,
+                    -0.02
+                  ],
+                  [
+                    0.46,
+                    -0.18
+                  ]
+                ],
+                "halfWidthNative": 0.03,
+                "taperPower": 0.75
+              },
+              {
+                "name": "front countercurl opposite the stem",
+                "controls": [
+                  [
+                    0.66,
+                    -0.62
+                  ],
+                  [
+                    0.57,
+                    -0.94
+                  ],
+                  [
+                    0.39,
+                    -0.99
+                  ],
+                  [
+                    0.33,
+                    -0.84
+                  ],
+                  [
+                    0.27,
+                    -0.69
+                  ],
+                  [
+                    0.36,
+                    -0.61
+                  ],
+                  [
+                    0.43,
+                    -0.74
+                  ]
+                ],
+                "halfWidthNative": 0.041,
+                "taperPower": 0.75
+              },
+              {
+                "name": "small nested front crown curl",
+                "controls": [
+                  [
+                    0.27514792,
+                    -0.3918472
+                  ],
+                  [
+                    0.24,
+                    -0.8
+                  ],
+                  [
+                    0.13,
+                    -0.85
+                  ],
+                  [
+                    0.14,
+                    -0.6
+                  ],
+                  [
+                    0.15,
+                    -0.4
+                  ],
+                  [
+                    0.23,
+                    -0.43
+                  ],
+                  [
+                    0.21,
+                    -0.6
+                  ]
+                ],
+                "halfWidthNative": 0.034,
+                "taperPower": 0.8
+              }
+            ],
+            [
+              {
+                "name": "flowing lower-margin stem",
+                "controls": [
+                  [
+                    0.94,
+                    -0.4
+                  ],
+                  [
+                    0.74,
+                    -0.68
+                  ],
+                  [
+                    0.48,
+                    -0.73
+                  ],
+                  [
+                    0.28,
+                    -0.42
+                  ]
+                ],
+                "halfWidthNative": 0.047,
+                "taperPower": 0.7
+              },
+              {
+                "name": "swept branching curl 0",
+                "controls": [
+                  [
+                    0.8137600000000001,
+                    -0.5393600000000002
+                  ],
+                  [
+                    0.7762600000000002,
+                    0.11063999999999985
+                  ],
+                  [
+                    0.7337600000000002,
+                    0.7806399999999999
+                  ],
+                  [
+                    0.6637600000000001,
+                    0.5006399999999999
+                  ],
+                  [
+                    0.6237600000000001,
+                    0.34063999999999983
+                  ],
+                  [
+                    0.6587600000000001,
+                    -0.06936000000000009
+                  ],
+                  [
+                    0.7337600000000002,
+                    0.10063999999999984
+                  ]
+                ],
+                "halfWidthNative": 0.045,
+                "taperPower": 0.7
+              },
+              {
+                "name": "swept branching curl 1",
+                "controls": [
+                  [
+                    0.61689988,
+                    -0.63063663
+                  ],
+                  [
+                    0.57939988,
+                    0.01936336999999999
+                  ],
+                  [
+                    0.53689988,
+                    0.68936337
+                  ],
+                  [
+                    0.46689987999999993,
+                    0.40936337
+                  ],
+                  [
+                    0.42689987999999995,
+                    0.24936337
+                  ],
+                  [
+                    0.46189987999999993,
+                    -0.16063662999999995
+                  ],
+                  [
+                    0.53689988,
+                    0.009363369999999982
+                  ]
+                ],
+                "halfWidthNative": 0.041999999999999996,
+                "taperPower": 0.7
+              },
+              {
+                "name": "swept branching curl 2",
+                "controls": [
+                  [
+                    0.439375,
+                    -0.58703125
+                  ],
+                  [
+                    0.40937500000000004,
+                    0.06296875000000002
+                  ],
+                  [
+                    0.389375,
+                    0.6129687500000001
+                  ],
+                  [
+                    0.319375,
+                    0.33296875000000004
+                  ],
+                  [
+                    0.27937500000000004,
+                    0.17296875000000003
+                  ],
+                  [
+                    0.314375,
+                    -0.23703124999999992
+                  ],
+                  [
+                    0.389375,
+                    -0.06703124999999999
+                  ]
+                ],
+                "halfWidthNative": 0.039,
+                "taperPower": 0.7
+              },
+              {
+                "name": "lower inner countercurl",
+                "controls": [
+                  [
+                    0.79,
+                    -0.57
+                  ],
+                  [
+                    0.72,
+                    -0.32
+                  ],
+                  [
+                    0.67,
+                    -0.39
+                  ],
+                  [
+                    0.68,
+                    -0.11
+                  ],
+                  [
+                    0.69,
+                    0.09
+                  ],
+                  [
+                    0.76,
+                    -0.02
+                  ],
+                  [
+                    0.74,
+                    -0.16
+                  ]
+                ],
+                "halfWidthNative": 0.033,
+                "taperPower": 0.75
+              },
+              {
+                "name": "middle inner countercurl",
+                "controls": [
+                  [
+                    0.62,
+                    -0.66
+                  ],
+                  [
+                    0.56,
+                    -0.37
+                  ],
+                  [
+                    0.51,
+                    -0.4
+                  ],
+                  [
+                    0.52,
+                    -0.15
+                  ],
+                  [
+                    0.53,
+                    0.04
+                  ],
+                  [
+                    0.6,
+                    -0.02
+                  ],
+                  [
+                    0.58,
+                    -0.18
+                  ]
+                ],
+                "halfWidthNative": 0.031,
+                "taperPower": 0.75
+              },
+              {
+                "name": "leading countercurl opposite the stem",
+                "controls": [
+                  [
+                    0.79,
+                    -0.64
+                  ],
+                  [
+                    0.7,
+                    -0.96
+                  ],
+                  [
+                    0.52,
+                    -0.99
+                  ],
+                  [
+                    0.46,
+                    -0.84
+                  ],
+                  [
+                    0.4,
+                    -0.69
+                  ],
+                  [
+                    0.49,
+                    -0.61
+                  ],
+                  [
+                    0.56,
+                    -0.74
+                  ]
+                ],
+                "halfWidthNative": 0.041,
+                "taperPower": 0.75
+              }
+            ]
+          ]
+        },
+        "plateMaterial": "Hip steel",
+        "supportReferenceTiers": [
+          {
+            "sideSweep": 0.25,
+            "surfaceExtraNative": 0.6,
+            "domeNative": 0.35,
+            "leftBoundary": [
+              [
+                -0.38,
+                84.5
+              ],
+              [
+                -0.9,
+                84.5
+              ],
+              [
+                -1.0,
+                82.8
+              ],
+              [
+                -0.72,
+                81.0
+              ],
+              [
+                -0.44,
+                79.2
+              ],
+              [
+                -0.05,
+                77.4
+              ],
+              [
+                0.55,
+                74.4
+              ]
+            ],
+            "rightBoundary": [
+              [
+                -0.38,
+                84.5
+              ],
+              [
+                0.2,
+                84.5
+              ],
+              [
+                0.95,
+                84.0
+              ],
+              [
+                1.0,
+                81.4
+              ],
+              [
+                1.05,
+                78.8
+              ],
+              [
+                0.9,
+                76.9
+              ],
+              [
+                0.55,
+                74.4
+              ]
+            ]
+          },
+          {
+            "sideSweep": 0.25,
+            "surfaceExtraNative": 0.18,
+            "domeNative": 0.2,
+            "leftBoundary": [
+              [
+                -0.96,
+                81.6
+              ],
+              [
+                -0.72,
+                79.0
+              ],
+              [
+                -0.85,
+                76.6
+              ],
+              [
+                -0.46,
+                74.4
+              ],
+              [
+                -0.07,
+                72.2
+              ],
+              [
+                0.45,
+                69.4
+              ],
+              [
+                0.85,
+                66.4
+              ]
+            ],
+            "rightBoundary": [
+              [
+                -0.96,
+                81.6
+              ],
+              [
+                -0.4,
+                80.9
+              ],
+              [
+                0.0,
+                81.3
+              ],
+              [
+                0.48,
+                79.7
+              ],
+              [
+                0.96,
+                78.1
+              ],
+              [
+                1.26,
+                72.1
+              ],
+              [
+                0.85,
+                66.4
+              ]
+            ],
+            "topClothClearanceNative": 0.24,
+            "topClothClearanceProgress": 0.15
+          }
+        ]
+      },
+      "bodyFittedWaist": {
+        "sourceParts": [
+          "Tri Chest 0",
+          "Tri Groin 0",
+          "Tri Right Upper Leg",
+          "Tri Left Upper Leg"
+        ],
+        "zRange": [
+          62.0,
+          90.0
+        ],
+        "rows": 216,
+        "columns": 192,
+        "angularSmoothPasses": 2,
+        "clearanceNative": 0.28,
+        "blendZ": [
+          75.0,
+          83.0
+        ],
+        "beltRows": 64,
+        "includeSourceVertexHeights": true,
+        "convexHullBelowZ": 77.0,
+        "lowerDrape": {
+          "fadeZ": [
+            75,
+            81
+          ],
+          "clearanceNative": 0.25,
+          "hemEaseNative": 0.3,
+          "verticalHangBelowZ": 83.0
+        },
+        "beltSurface": {
+          "heightDegree": 4,
+          "angularHarmonics": 12,
+          "heightSamples": 65,
+          "validationAngularSubdivisions": 2,
+          "innerGapRangeNative": [
+            0.42,
+            0.76
+          ],
+          "frontConcavity": {
+            "halfAngleDegrees": 8.0,
+            "z": [
+              85.25,
+              86.2,
+              86.85
+            ],
+            "insetNative": 0.12
+          },
+          "localClothEase": {
+            "absXCenterNative": 2.05,
+            "xHalfWidthNative": 1.05,
+            "zCenterNative": 83.26,
+            "zHalfWidthNative": 0.55,
+            "rearCosRange": [
+              0.75,
+              0.9
+            ],
+            "outwardNative": 0.065
+          }
+        },
+        "rawWaistBlendZ": [
+          80.0,
+          83.0
+        ]
+      },
+      "fabricUV": {
+        "name": "Garment weave",
+        "referenceRadiusNative": 12.0
+      },
+      "tailoredDrape": {
+        "gatherDepthNative": 0.8,
+        "foldLeanCycles": 0.08,
+        "driftFrequency": 3,
+        "foldDepthNative": 1.15,
+        "gatherAmplitudeNative": 0.18,
+        "gatherPhase": 0.45,
+        "gatherFalloffNative": 4.0,
+        "hemPanelDropNative": 0.0,
+        "hemFacingWidthNative": 0.4,
+        "outerWaistLiftFadeZ": [
+          80,
+          84.8
+        ],
+        "outerWaistLiftNative": 0.055,
+        "apronWrinkleAmplitudeNative": 0.02,
+        "apronWrinkleCycles": 1.5,
+        "facingConstruction": "integrated",
+        "panelOverlapSourceColumns": 1,
+        "hemFacingSourceRows": 3,
+        "creaseCount": 12,
+        "mirrorCreases": true,
+        "creasePhaseCycles": 0.5,
+        "creasePositions": [
+          0.0,
+          0.06,
+          0.12,
+          0.21,
+          0.64,
+          0.78,
+          0.9,
+          1.0
+        ],
+        "creaseHeights": [
+          0.0,
+          0.02,
+          0.9,
+          1.0,
+          0.72,
+          0.2,
+          0.0,
+          0.0
+        ],
+        "creaseAmplitudeDepthNative": [
+          0.8,
+          6.0
+        ],
+        "waistFoldFraction": 0.55,
+        "gatherCyclesPerPanel": 2.0,
+        "gatherCrownPower": 1.5,
+        "hemFoldDropNative": 0.0,
+        "apronRootLiftNative": 0.18,
+        "apronRootFadeFromBeltBottomNative": [
+          -1.8,
+          -0.3
+        ],
+        "panelHemCut": {
+          "centerHalfAngleDegrees": 62.0,
+          "minimumDropNative": 0.12,
+          "centerDropNative": 0.75,
+          "centerFlatHalfAngleDegrees": 3.0
+        },
+        "outerHemSourceRows": [
+          1,
+          1,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          1,
+          1
+        ],
+        "creaseVariation": {
+          "amplitude": 0.14,
+          "frequencies": [
+            3,
+            5
+          ],
+          "phases": [
+            0.2,
+            1.1
+          ],
+          "weights": [
+            1.0,
+            0.45
+          ]
+        },
+        "boxPleats": {
+          "count": 12,
+          "phaseCycles": 0.5,
+          "faceHalfSpanCycles": 0.34,
+          "supportSamples": 5,
+          "growthNative": 3.0,
+          "depthNative": 0.78,
+          "facePhaseRange": [
+            0.14,
+            0.84
+          ],
+          "perPanelDepthScale": [
+            0.92,
+            1.08,
+            0.97,
+            0.97,
+            1.08,
+            0.92,
+            0.92,
+            1.08,
+            0.97,
+            0.97,
+            1.08,
+            0.92
+          ]
+        },
+        "suspendedClothField": {
+          "halfAngleRangeDegrees": [
+            25,
+            34
+          ],
+          "verticalRangeZ": [
+            60,
+            62,
+            79.5,
+            81.5
+          ],
+          "tipZ": 63.5,
+          "supportSamples": 48,
+          "falloff": 5.8,
+          "supportPaddingNative": 0.1,
+          "retainedFoldFraction": 0.03,
+          "maximumAddedNative": 2.0
+        },
+        "sourceHemChart": {
+          "cutCount": 6,
+          "phaseCycles": 0.5,
+          "minimumCutLiftNative": 0.12,
+          "cornerRiseNative": 0.9,
+          "facingWidthNative": 0.4,
+          "raisedCutOffsetNative": 0.55,
+          "joinZ": 68.5,
+          "cutSourceRows": [
+            1,
+            3
+          ],
+          "joiningFractions": [
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "underlayFollowsCut": true,
+          "cornerFlatHalfAngleDegrees": 3.0,
+          "liningFacingSourceRows": 1
+        },
+        "actualBeltRootTuck": {
+          "axisRayPadNative": 40,
+          "stackReserveNative": 0.08,
+          "minimumLiftNative": 0.055
+        }
+      },
+      "coveredSourceUnderwearParts": [
+        "Tri Chest 1",
+        "Tri Groin 1"
+      ]
+    },
+    "forearms": {
+      "axisX": [
+        29.65,
+        46.553
+      ],
+      "axisY": [
+        0.155,
+        0.724
+      ],
+      "axisZ": [
+        111.169,
+        110.28
+      ],
+      "cuffX": [
+        31,
+        46
+      ],
+      "cuffRows": 24,
+      "cuffColumns": 64,
+      "cuffClearance": 0.2,
+      "plateTiers": 3,
+      "plateRows": 7,
+      "plateColumns": 20,
+      "plateArcDegrees": [
+        -100,
+        100
+      ],
+      "plateStartX": 30.2,
+      "plateTierStep": 5.2,
+      "plateVDepth": 0.95,
+      "plateLength": 6.4,
+      "plateEndX": 46,
+      "plateClearance": 0.7,
+      "plateClearanceStep": 0.08,
+      "maximumMetalAbsX": 46.1,
+      "gloveShellClearance": 0.15,
+      "gloveRadialBlendX": [
+        48,
+        50
+      ],
+      "leafCenterDegrees": 42,
+      "leafHalfArcDegrees": 87,
+      "leafX": [
+        30.1,
+        45.6
+      ],
+      "leafElbowSideInset": 3.8,
+      "leafWristSideInset": 2.2,
+      "leafPointPower": 1.4,
+      "leafRows": 24,
+      "leafColumns": 35,
+      "leafClearance": 0.75,
+      "leafRidge": 0.36,
+      "leafRimRadius": 0.1,
+      "ribX": [
+        35.8,
+        40.7
+      ],
+      "ribVDepth": 1.6,
+      "ribWidth": 0.65,
+      "ribLift": 0.31,
+      "ribRimRadius": 0.075,
+      "strapX": [
+        33.7,
+        43.5
+      ],
+      "strapClearance": 0.42,
+      "strapHalfWidth": 0.45,
+      "wristSeamX": 45.95,
+      "wristSeamClearance": 0.2,
+      "wristSeamRadius": 0.1,
+      "conceptFit": true,
+      "edgeLift": 0.27,
+      "ornamentSamples": 66,
+      "ornamentTurns": 0.9,
+      "ornamentCenterT": 0.57,
+      "ornamentCenterQ": 0,
+      "ornamentTRadius": 0.18,
+      "ornamentQRadius": 0.45,
+      "ornamentLift": 0.18,
+      "ornamentRadius": 0.032,
+      "wristTransitionColumns": 64,
+      "wristTransitionRows": 13,
+      "wristTransitionSampleX": [
+        44.8,
+        48.8
+      ],
+      "wristTransitionX": [
+        45.0,
+        48.1
+      ],
+      "wristTransitionClearance": 0.24,
+      "wristTransitionBulge": 0.05,
+      "wristTransitionRayPad": 2,
+      "ornamentMaterial": "Dark engraving",
+      "functionalFasteners": true,
+      "buckleAngleDegrees": 222,
+      "fastenerConstruction": {
+        "frameHalfLength": 0.62,
+        "frameHalfWidth": 0.53,
+        "frameLift": 0.2,
+        "frameRadius": 0.08,
+        "pinBow": 0.065,
+        "pinEngagement": 0.055,
+        "pinRadius": 0.055,
+        "tailRows": 11,
+        "tailLength": 1.65,
+        "tailHalfWidth": 0.38,
+        "tailTipStart": 0.76,
+        "tailTipFraction": 0.28,
+        "tailLift": 0.1,
+        "leatherThickness": 0.1,
+        "leatherBevel": 0.02,
+        "bevelSegments": 2,
+        "keeperOffset": 0.65,
+        "keeperHalfLength": 0.18,
+        "keeperHalfWidth": 0.5,
+        "keeperShoulder": 0.82,
+        "keeperEndLift": 0.035,
+        "keeperLift": 0.24
+      }
+    },
+    "boots": {
+      "axisZ": [
+        6.486,
+        43.509
+      ],
+      "axisAbsX": [
+        10.978,
+        8.661
+      ],
+      "axisY": [
+        0.404,
+        2.175
+      ],
+      "shaftZ": [
+        6.6,
+        39.7
+      ],
+      "shaftRows": 34,
+      "shaftColumns": 72,
+      "shaftClearance": 0.3,
+      "footExpand": [
+        1.07,
+        1.045,
+        1.04
+      ],
+      "footFloorZ": -0.45,
+      "plateTiers": 3,
+      "plateRows": 8,
+      "plateColumns": 23,
+      "plateArcDegrees": [
+        -82,
+        82
+      ],
+      "plateStartZ": 12.1,
+      "plateTierStep": 8,
+      "plateLength": 10,
+      "plateTopZ": 39,
+      "plateVDepth": 2,
+      "plateClearance": 0.75,
+      "plateClearanceStep": 0.08,
+      "strapZ": [
+        18.5,
+        34.5
+      ],
+      "strapHalfWidth": 0.6,
+      "strapColumns": 48,
+      "strapClearance": 0.54,
+      "metalZLimits": [
+        11.02,
+        43.5
+      ],
+      "leafHalfArcDegrees": 80,
+      "leafZ": [
+        12.3,
+        40.4
+      ],
+      "leafAnkleSideLift": 2.0,
+      "leafKneeNotch": 2.9,
+      "leafPointPower": 1.3,
+      "leafRows": 35,
+      "leafColumns": 39,
+      "leafClearance": 0.8,
+      "leafRidge": 0.34,
+      "leafRimRadius": 0.105,
+      "ribZ": [
+        20.8,
+        30.4
+      ],
+      "ribVDepth": 2.4,
+      "ribWidth": 0.72,
+      "ribLift": 0.33,
+      "ribRimRadius": 0.08,
+      "lastSections": [
+        [
+          -1.95,
+          0.1,
+          3.6,
+          10.8
+        ],
+        [
+          -1.7,
+          0.85,
+          4.6,
+          10.8
+        ],
+        [
+          -1.1,
+          1.7,
+          6.0,
+          10.85
+        ],
+        [
+          -0.3,
+          2.15,
+          7.3,
+          10.95
+        ],
+        [
+          1.0,
+          2.55,
+          8.7,
+          11.05
+        ],
+        [
+          3.0,
+          2.85,
+          8.3,
+          11.3
+        ],
+        [
+          5.0,
+          3.1,
+          7.4,
+          11.55
+        ],
+        [
+          7.0,
+          3.35,
+          6.1,
+          11.9
+        ],
+        [
+          10.0,
+          3.45,
+          4.6,
+          12.1
+        ],
+        [
+          12.5,
+          3.55,
+          3.5,
+          12.1
+        ],
+        [
+          14.0,
+          3.0,
+          2.9,
+          11.8
+        ],
+        [
+          15.5,
+          2.45,
+          2.5,
+          11.0
+        ],
+        [
+          16.5,
+          1.15,
+          1.8,
+          10.5
+        ],
+        [
+          17.0,
+          0.14,
+          0.65,
+          10.25
+        ]
+      ],
+      "lastRows": 68,
+      "lastColumns": 56,
+      "lastBaseZ": 0.12,
+      "lastUpperRoundness": 0.76,
+      "lastLowerRoundness": 0.16,
+      "soleLip": 0.085,
+      "soleZ": [
+        -0.55,
+        0.25
+      ],
+      "soleBevel": 0.12,
+      "heelCenter": [
+        10.98,
+        -0.15,
+        -0.85
+      ],
+      "heelSize": [
+        4.9,
+        4.5,
+        1.0
+      ],
+      "toeSeamY": 12.6,
+      "toeSeamBow": 0.4,
+      "toeSeamLift": 0.045,
+      "toeSeamRadius": 0.045,
+      "buckleAngleDegrees": 140,
+      "buckleClearance": 0.8,
+      "buckleWidth": 0.7,
+      "buckleHeight": 0.75,
+      "buckleCordRadius": 0.09,
+      "conceptFit": true,
+      "edgeLift": 0.27,
+      "ornamentSamples": 66,
+      "ornamentTurns": 0.9,
+      "ornamentCenterT": 0.57,
+      "ornamentCenterQ": 0,
+      "ornamentTRadius": 0.18,
+      "ornamentQRadius": 0.45,
+      "ornamentLift": 0.18,
+      "ornamentRadius": 0.032,
+      "ornamentMaterial": "Dark engraving",
+      "soleOutlineRows": 55,
+      "leafAnkleArcFactor": 0.7,
+      "leafCalfT": 0.65,
+      "leafKneeArcFactor": 0.94,
+      "functionalFasteners": true,
+      "fastenerConstruction": {
+        "frameHalfLength": 0.75,
+        "frameHalfWidth": 0.72,
+        "frameLift": 0.2,
+        "frameRadius": 0.08,
+        "pinBow": 0.065,
+        "pinEngagement": 0.055,
+        "pinRadius": 0.055,
+        "tailRows": 11,
+        "tailLength": 2.0,
+        "tailHalfWidth": 0.49,
+        "tailTipStart": 0.76,
+        "tailTipFraction": 0.28,
+        "tailLift": 0.1,
+        "leatherThickness": 0.1,
+        "leatherBevel": 0.02,
+        "bevelSegments": 2,
+        "keeperOffset": 0.65,
+        "keeperHalfLength": 0.18,
+        "keeperHalfWidth": 0.66,
+        "keeperShoulder": 0.82,
+        "keeperEndLift": 0.035,
+        "keeperLift": 0.24
+      },
+      "commonSoleHeel": true,
+      "heelFrontY": 2.1,
+      "heelFootprintInset": 0.1,
+      "heelZ": [
+        -1.15,
+        -0.25
+      ],
+      "heelBevel": 0.08,
+      "heelBevelSegments": 3,
+      "weltZ": 0.23,
+      "weltRadius": 0.045,
+      "ankleRolledSeam": false,
+      "ankleSeamZ": 8.3,
+      "ankleSeamClearance": 0.34,
+      "ankleSeamRadius": 0.045,
+      "ankleSourceUnion": {
+        "topZ": 12.0
+      },
+      "continuousUpper": {
+        "baseZ": 0.08,
+        "joinTopZ": 13.0,
+        "lowerRows": 74,
+        "upperRows": 30,
+        "columns": 96,
+        "sourceClearance": 0.3,
+        "filletNative": 0.3,
+        "smoothPasses": 3,
+        "soleFootprintMaxZ": 3.5,
+        "toeSeamAnchorZ": 0.65,
+        "toeSeamUnderturnDegrees": 25.0,
+        "minimumSourceAnkleWeightSum": 0.999,
+        "skinBinding": "Nearest actual source ankle/foot triangle barycentric Foot/Calf weights; calf-only above joinTopZ",
+        "formedCounter": {
+          "sections": [
+            [
+              0.08,
+              10.85,
+              0.75,
+              2.1,
+              2.8
+            ],
+            [
+              1.5,
+              10.8,
+              0.8,
+              2.2,
+              2.85
+            ],
+            [
+              3.0,
+              10.75,
+              0.9,
+              2.3,
+              2.95
+            ],
+            [
+              4.5,
+              10.7,
+              1.25,
+              2.35,
+              3.05
+            ],
+            [
+              6.0,
+              10.6,
+              1.85,
+              2.4,
+              3.12
+            ],
+            [
+              7.5,
+              10.56,
+              2.496,
+              2.4,
+              3.28
+            ],
+            [
+              9.4,
+              10.48,
+              2.417,
+              2.2,
+              3.1
+            ],
+            [
+              11.0,
+              10.38,
+              2.343,
+              2.23,
+              3.03
+            ],
+            [
+              13.0,
+              10.26,
+              2.332,
+              2.32,
+              3.05
+            ]
+          ],
+          "posteriorMaskCosRange": [
+            -0.35,
+            0.15
+          ],
+          "wholeAnkleZ": [
+            8.8,
+            11.0
+          ],
+          "shaftFadeZ": [
+            11.0,
+            13.0
+          ],
+          "angularSmoothPasses": 5,
+          "envelopeActiveMask": 0.05,
+          "envelopeLiftNative": 0.005,
+          "allowanceSmoothPasses": 4,
+          "heelBaseSupport": {
+            "sampleMaxZ": 2.0,
+            "fullToZ": 1.1,
+            "fadeToZ": 3.0
+          }
+        },
+        "counterDetails": {
+          "halfArcDegrees": 82.0,
+          "rows": 36,
+          "columns": 81,
+          "bottomZ": 0.12,
+          "sideTopZ": 4.6,
+          "centerTopZ": 7.2,
+          "panelLiftNative": 0.075,
+          "stitchHalfWidthNative": 0.035,
+          "stitchLiftNative": 0.11,
+          "rearSeamTopZ": 39.5,
+          "rearSeamRows": 100,
+          "bottomBlendTopZ": 1.1,
+          "sideBlendFraction": 0.22,
+          "edgeInsetNative": 0.035
+        }
+      }
+    },
+    "helmet": {
+      "phi": [
+        0.05,
+        1.7
+      ],
+      "rows": 16,
+      "columns": 64,
+      "frontLimit": 0.91,
+      "sideLimit": 1.7,
+      "frontThreshold": 0.3,
+      "radii": [
+        8.5,
+        7.285714285714285,
+        10.928571428571427
+      ],
+      "center": [
+        0.0,
+        4.403571428571429,
+        131.0181457244873
+      ],
+      "cheekPoints": [
+        [
+          6.658333333333334,
+          8.775000000000002,
+          136.482431438773
+        ],
+        [
+          8.216666666666667,
+          7.682142857142857,
+          133.44671715305873
+        ],
+        [
+          8.075000000000001,
+          7.439285714285715,
+          122.76100286734446
+        ],
+        [
+          6.8,
+          9.50357142857143,
+          126.64671715305874
+        ]
+      ],
+      "cheekThickness": 0.3,
+      "hornPath": [
+        [
+          6.729166666666667,
+          3.675,
+          138.06100286734446
+        ],
+        [
+          8.924999999999999,
+          3.067857142857143,
+          140.85386001020157
+        ],
+        [
+          9.633333333333333,
+          2.5214285714285714,
+          143.7681457244873
+        ],
+        [
+          9.066666666666668,
+          2.0964285714285715,
+          146.07528858163016
+        ],
+        [
+          7.933333333333333,
+          2.5214285714285714,
+          148.0181457244873
+        ]
+      ],
+      "hornRadii": [
+        1.05,
+        0.79,
+        0.48,
+        0.23,
+        0.018
+      ],
+      "hornDepthFactor": 0.62,
+      "hornColumns": 20,
+      "crest": [
+        [
+          -1.4166666666666667,
+          10.475,
+          138.06100286734446
+        ],
+        [
+          1.4166666666666667,
+          10.475,
+          138.06100286734446
+        ],
+        [
+          0.0,
+          9.74642857142857,
+          149.232431438773
+        ],
+        [
+          0.0,
+          7.560714285714285,
+          144.37528858163017
+        ]
+      ],
+      "hairSections": [
+        [
+          0.0,
+          -2.0321428571428575,
+          138.3038600102016,
+          4.7
+        ],
+        [
+          -1.4166666666666667,
+          -2.6392857142857142,
+          128.58957429591587,
+          4.7
+        ],
+        [
+          -5.383333333333333,
+          -2.0321428571428575,
+          118.87528858163016,
+          3.2
+        ],
+        [
+          -9.633333333333333,
+          -0.0892857142857143,
+          110.37528858163016,
+          2.5
+        ],
+        [
+          -13.033333333333331,
+          2.2178571428571425,
+          103.08957429591588,
+          0.6
+        ]
+      ],
+      "hairDepth": 0.75,
+      "hairColumns": 32,
+      "crownCenter": [
+        0.0,
+        4.282142857142857,
+        130.89671715305874
+      ],
+      "crownRadii": [
+        8.2875,
+        7.407142857142856,
+        9.714285714285714
+      ],
+      "crownAnglesDegrees": [
+        0,
+        25,
+        55,
+        75,
+        100,
+        130,
+        180
+      ],
+      "crownLimits": [
+        1.31,
+        1.2,
+        1.28,
+        1.18,
+        1.22,
+        1.65,
+        1.9
+      ],
+      "crownColumns": 128,
+      "crownRows": 36,
+      "crownStart": 0.025,
+      "crownApexLift": 0.22,
+      "crownApexPower": 6,
+      "browRimRadius": 0.075,
+      "leafSubdivision": 8,
+      "leafThickness": 0.13,
+      "leafEdgeSamples": 8,
+      "leafClearance": 0.16,
+      "leafLayerStep": 0.008,
+      "leafRimLift": 0.07,
+      "leafRimRadius": 0.045,
+      "centralLeaf": [
+        [
+          0,
+          0.1
+        ],
+        [
+          -12,
+          0.36
+        ],
+        [
+          -17,
+          0.76
+        ],
+        [
+          0,
+          1.012
+        ],
+        [
+          17,
+          0.76
+        ],
+        [
+          12,
+          0.36
+        ]
+      ],
+      "sideLeaves": [
+        [
+          [
+            11,
+            0.18
+          ],
+          [
+            35,
+            0.31
+          ],
+          [
+            53,
+            0.62
+          ],
+          [
+            68,
+            0.93
+          ],
+          [
+            42,
+            0.9
+          ],
+          [
+            24,
+            0.66
+          ]
+        ],
+        [
+          [
+            40,
+            0.16
+          ],
+          [
+            69,
+            0.27
+          ],
+          [
+            101,
+            0.63
+          ],
+          [
+            116,
+            0.92
+          ],
+          [
+            84,
+            0.88
+          ],
+          [
+            56,
+            0.58
+          ]
+        ],
+        [
+          [
+            88,
+            0.2
+          ],
+          [
+            119,
+            0.34
+          ],
+          [
+            149,
+            0.69
+          ],
+          [
+            171,
+            0.96
+          ],
+          [
+            138,
+            0.88
+          ],
+          [
+            109,
+            0.58
+          ]
+        ]
+      ],
+      "crownRidges": [
+        [
+          [
+            0,
+            0.1
+          ],
+          [
+            0,
+            0.35
+          ],
+          [
+            0,
+            0.72
+          ],
+          [
+            0,
+            1.008
+          ]
+        ]
+      ],
+      "ridgeSamplesPerSpan": 10,
+      "ridgeClearance": 0.245,
+      "ridgeRadius": 0.035,
+      "hornSamplesPerSpan": 10,
+      "hairSamplesPerSpan": 6,
+      "hairLocks": [
+        {
+          "path": [
+            [
+              -2.7327561662543918,
+              -3.3956006575718636,
+              128.6741893081903
+            ],
+            [
+              -4.354624841398688,
+              -3.173390427421711,
+              126.09457405389425
+            ],
+            [
+              -7.366666666666667,
+              -2.7607142857142852,
+              122.05386001020159
+            ],
+            [
+              -6.8,
+              -2.68,
+              118.015
+            ],
+            [
+              -7.9,
+              -3.0,
+              112.5
+            ],
+            [
+              -8.5,
+              -2.5,
+              110.5
+            ]
+          ],
+          "radii": [
+            [
+              0.03,
+              0.02
+            ],
+            [
+              1.35,
+              0.55
+            ],
+            [
+              1.4,
+              0.55
+            ],
+            [
+              1.2,
+              0.45
+            ],
+            [
+              0.7,
+              0.28
+            ],
+            [
+              0.035,
+              0.02
+            ]
+          ]
+        },
+        {
+          "path": [
+            [
+              0.14708239630455927,
+              -3.660306543303273,
+              127.91662408898569
+            ],
+            [
+              -1.8381464424020362,
+              -3.536699253147126,
+              125.60215666141126
+            ],
+            [
+              -5.5249999999999995,
+              -3.307142857142857,
+              122.05386001020159
+            ],
+            [
+              -5.3,
+              -3.03,
+              118.515
+            ],
+            [
+              -6.1,
+              -3.3,
+              112.5
+            ],
+            [
+              -6.3,
+              -2.8,
+              110.8
+            ]
+          ],
+          "radii": [
+            [
+              0.03,
+              0.02
+            ],
+            [
+              1.3,
+              0.55
+            ],
+            [
+              1.3,
+              0.48
+            ],
+            [
+              1.05,
+              0.4
+            ],
+            [
+              0.5,
+              0.22
+            ],
+            [
+              0.035,
+              0.02
+            ]
+          ]
+        },
+        {
+          "path": [
+            [
+              -4.804534120424022,
+              -1.895115297688026,
+              129.51444243823605
+            ],
+            [
+              -6.544197178275615,
+              -2.0280749434972165,
+              126.81073858842399
+            ],
+            [
+              -9.775,
+              -2.2750000000000004,
+              122.53957429591588
+            ],
+            [
+              -8.3,
+              -1.88,
+              119.515
+            ],
+            [
+              -9.8,
+              -2.2,
+              114.0
+            ],
+            [
+              -10.2,
+              -1.8,
+              112.0
+            ]
+          ],
+          "radii": [
+            [
+              0.03,
+              0.02
+            ],
+            [
+              1.15,
+              0.5
+            ],
+            [
+              1.25,
+              0.5
+            ],
+            [
+              1.0,
+              0.4
+            ],
+            [
+              0.55,
+              0.22
+            ],
+            [
+              0.035,
+              0.02
+            ]
+          ]
+        },
+        {
+          "path": [
+            [
+              4.385576452913265,
+              -2.387166956043213,
+              129.29891132762407
+            ],
+            [
+              5.577708027726955,
+              -2.390408521428089,
+              126.9256433665262
+            ],
+            [
+              7.791666666666667,
+              -2.3964285714285714,
+              123.26814572448731
+            ],
+            [
+              7.0,
+              -1.7799999999999998,
+              120.515
+            ],
+            [
+              8.3,
+              -2.3,
+              115.5
+            ],
+            [
+              8.8,
+              -1.8,
+              113.5
+            ]
+          ],
+          "radii": [
+            [
+              0.03,
+              0.02
+            ],
+            [
+              1.15,
+              0.5
+            ],
+            [
+              1.25,
+              0.5
+            ],
+            [
+              1.0,
+              0.4
+            ],
+            [
+              0.5,
+              0.2
+            ],
+            [
+              0.035,
+              0.02
+            ]
+          ]
+        },
+        {
+          "path": [
+            [
+              5.625715878035975,
+              -0.4327428311158634,
+              130.05837485149863
+            ],
+            [
+              6.87963198739005,
+              -0.4825328402253115,
+              127.41929465704467
+            ],
+            [
+              9.208333333333334,
+              -0.575,
+              123.26814572448731
+            ],
+            [
+              7.8,
+              -0.48,
+              120.515
+            ],
+            [
+              8.6,
+              -1.0,
+              117.0
+            ]
+          ],
+          "radii": [
+            [
+              0.03,
+              0.02
+            ],
+            [
+              0.95,
+              0.38
+            ],
+            [
+              0.95,
+              0.4
+            ],
+            [
+              0.7,
+              0.3
+            ],
+            [
+              0.025,
+              0.02
+            ]
+          ]
+        },
+        {
+          "path": [
+            [
+              -5.783873032618028,
+              4.282142857142857,
+              132.88945333983554
+            ],
+            [
+              -7.791666666666667,
+              4.7678571428571415,
+              129.19671715305873
+            ],
+            [
+              -8.075000000000001,
+              4.403571428571429,
+              124.94671715305873
+            ],
+            [
+              -8.216666666666667,
+              3.553571428571429,
+              120.69671715305873
+            ]
+          ],
+          "radii": [
+            [
+              0.03,
+              0.02
+            ],
+            [
+              0.7,
+              0.38
+            ],
+            [
+              0.55,
+              0.3
+            ],
+            [
+              0.025,
+              0.02
+            ]
+          ]
+        },
+        {
+          "path": [
+            [
+              5.783874385107591,
+              4.282142857142857,
+              132.88945380581308
+            ],
+            [
+              7.791666666666667,
+              4.7678571428571415,
+              129.19671715305873
+            ],
+            [
+              8.075000000000001,
+              4.403571428571429,
+              124.94671715305873
+            ],
+            [
+              8.216666666666667,
+              3.553571428571429,
+              120.69671715305873
+            ]
+          ],
+          "radii": [
+            [
+              0.03,
+              0.02
+            ],
+            [
+              0.7,
+              0.38
+            ],
+            [
+              0.55,
+              0.3
+            ],
+            [
+              0.025,
+              0.02
+            ]
+          ]
+        }
+      ],
+      "conceptFit": true,
+      "crownThickness": 0.2,
+      "fitEvaluatedHead": true,
+      "fitHeadObject": "HEAD / CC0 female foundation + own character fit",
+      "fitRadialClearance": 0.3,
+      "fitRayLimit": 40,
+      "fitMinimumHit": 0.01,
+      "hornRootAngleDegrees": 90,
+      "hornRootProgress": 0.55,
+      "hornRootOffset": 0.02,
+      "fitHairRoots": true,
+      "hairRootClearance": -0.04,
+      "hairRootFitControls": 1,
+      "hairCoveredControls": 0,
+      "hairCoverInsetRadiusFactor": 1.05,
+      "hairCoverInset": 0.05,
+      "hairCoveredLimitFactor": 1.0,
+      "hairStrandClusters": true,
+      "hairStrandsPerLock": 5,
+      "hairClusterSpread": 0.62,
+      "hairStrandWidthFactor": 0.4,
+      "hairStrandDepthFactor": 0.32,
+      "hairDepthSpread": 0.15,
+      "hairLengthFractions": [
+        1.0,
+        0.89,
+        0.98,
+        0.83,
+        0.94
+      ],
+      "hairClusterPathSamples": 12,
+      "hairClusterControls": 13,
+      "hairPhaseStep": 1.7,
+      "hairLockPhaseStep": 0.61,
+      "hairMaterialStride": 2,
+      "hairTangentSample": 0.02,
+      "hairWaveStart": 0.25,
+      "hairWaveAmplitudeNative": 1.45,
+      "hairFineWaveAmplitudeNative": 0.22,
+      "hairDepthWaveAmplitudeNative": 0.28,
+      "hairWaveTurns": 1.25,
+      "hairFineWaveTurns": 2.3,
+      "hairTipTaperStart": 0.64,
+      "hairTipTaperPower": 0.65,
+      "hairTipRadii": [
+        0.014,
+        0.009
+      ],
+      "hairGrooves": 8,
+      "hairGrooveDepth": 0.04,
+      "hairGrooveTwist": 1.3,
+      "hairStrandMaterials": [
+        "Hair charcoal",
+        "Hair soft black",
+        "Hair cool black"
+      ],
+      "hairTextureStretch": [
+        12,
+        0.22,
+        1
+      ],
+      "hairTextureScale": 4,
+      "hairTextureDetail": 2,
+      "hairBumpStrength": 0.14,
+      "hairBumpDistanceNative": 0.018,
+      "hairAnisotropy": 0.1,
+      "hairRoughnessFactors": [
+        0.9,
+        1.08
+      ],
+      "hairBodyDrape": true,
+      "hairDrapeRestoreLockIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "hairDrapeRestoreControlStart": 3,
+      "hairDrapeRestoreControlFull": 4,
+      "hairDrapePlacementTranslationNative": [
+        0,
+        0,
+        0
+      ],
+      "hairDrapeMaximumZNative": 124.0,
+      "hairDrapeClearanceNative": 0.22,
+      "hairDrapeSmoothSpanNative": 2.2,
+      "hairDrapeRayOriginYNative": -60,
+      "hairDrapeRayLimitNative": 150,
+      "hairDrapeCacheDigits": 5,
+      "hairDrapeMovedToleranceNative": 0.0001,
+      "hairDrapeHiddenBodyParts": [
+        "Tri Chest 1",
+        "Tri Left hand",
+        "Tri Left Wrist",
+        "Tri Right Hand",
+        "Tri Right Wrist",
+        "Tri Right Foot"
+      ],
+      "hairDrapeObstaclePoses": [
+        "t",
+        "a",
+        "cast",
+        "stride",
+        "sit"
+      ]
+    },
+    "head": {
+      "conceptFit": true,
+      "status": "V4 head size retained; whole head lowered1.5native on locally shortened owned body neck",
+      "sourceMesh": "tools/body_assets/seducer_head_v2/female_head.json",
+      "sourceSha256": "fcd3cd744d5f157dec0d2d2ecd79f27f2ee2b9eb050d4a4e70a6f9c5184ffb66",
+      "scaleXYZNative": [
+        8.5,
+        8.5,
+        8.5
+      ],
+      "frontOffset": -1.0,
+      "verticalOrigin": 5.7863,
+      "chinZ": 121.6681457244873,
+      "bodyNeckMinZ": 121.0,
+      "neckCenterY": 1.0629,
+      "sourceNeckHalfWidth": 0.45881637019972404,
+      "sourceNeckCenterFront": 0.3199640455057215,
+      "sourceNeckHalfDepth": 0.47713977738773167,
+      "neckBlendEndY": 6.35,
+      "neckOverlap": 0.055,
+      "earStartX": 0.62,
+      "earSpanX": 0.2,
+      "earTipY": 6.8,
+      "earTipSpreadY": 0.18,
+      "earOutward": 0.48,
+      "earLift": 0.65,
+      "subdivision": 1,
+      "lipHalfWidthSource": 0.24,
+      "lipLineY": 6.189,
+      "lipCurveY": 0.014,
+      "upperLipSource": 0.082,
+      "lowerLipSource": 0.093,
+      "lipFrontGate": 1.3,
+      "eyeSourceX": 0.298,
+      "eyeSourceY": 6.795,
+      "eyeSourceFront": 1.11485,
+      "eyeRadiiNative": [
+        1.2750000000000001,
+        1.3357142857142859,
+        1.250714285714286
+      ],
+      "eyeShadowWidth": 0.3,
+      "eyeShadowHeight": 0.19,
+      "eyeShadowFrontGate": 1.27,
+      "eyeShadowStrength": 0.22,
+      "browLift": 0.055,
+      "browPathSource": [
+        [
+          0.08,
+          6.93,
+          0.005
+        ],
+        [
+          0.17,
+          6.955,
+          0.012
+        ],
+        [
+          0.29,
+          6.97,
+          0.016
+        ],
+        [
+          0.41,
+          6.945,
+          0.011
+        ],
+        [
+          0.51,
+          6.9,
+          0.0015
+        ]
+      ],
+      "irisRadius": 0.55,
+      "pupilRadius": 0.243,
+      "browSamplesPerSpan": 16,
+      "mouthClosure": 0.82,
+      "mouthClosureSpread": 0.035,
+      "neckNormalBlendEndY": 5.755,
+      "proportionFit": {
+        "chinSourceVertex": 732,
+        "reference": "full CC0 female body and primary anthropometry context; art bounds, not clinical norms",
+        "staturePerHeadRange": [
+          7.5,
+          8.5
+        ],
+        "chinToClaviclePerHeadRange": [
+          0.4,
+          0.62
+        ],
+        "cranialWidthPerHeadRange": [
+          0.64,
+          0.75
+        ]
+      },
+      "neckFaceProtectionFrontSource": [
+        0.85,
+        1.15
+      ]
+    }
+  },
+  "review": {
+    "poses": [
+      "t",
+      "a",
+      "cast",
+      "stride",
+      "sit"
+    ],
+    "castPose": {
+      "armDegrees": 60,
+      "rotations": [
+        [
+          "Bip01 L Forearm",
+          "NATIVE_ELBOW",
+          1,
+          65
+        ],
+        [
+          "Bip01 R Forearm",
+          "NATIVE_ELBOW",
+          1,
+          65
+        ]
+      ]
+    },
+    "poseCameras": {
+      "a": {
+        "targetNative": [
+          0,
+          1,
+          75
+        ],
+        "orthographicScaleNative": 180
+      },
+      "cast": {
+        "targetNative": [
+          0,
+          1,
+          80
+        ],
+        "orthographicScaleNative": 190
+      },
+      "stride": {
+        "targetNative": [
+          0,
+          8,
+          75
+        ],
+        "orthographicScaleNative": 180
+      },
+      "sit": {
+        "targetNative": [
+          0,
+          16,
+          85
+        ],
+        "orthographicScaleNative": 180
+      },
+      "t": {
+        "targetNative": [
+          0,
+          1,
+          75
+        ],
+        "orthographicScaleNative": 180
+      }
+    },
+    "detailViews": [
+      {
+        "name": "armor_chest",
+        "eyeNative": [
+          0,
+          220,
+          111
+        ],
+        "targetNative": [
+          0,
+          1,
+          109
+        ],
+        "orthographicScaleNative": 48
+      },
+      {
+        "name": "armor_open_back",
+        "eyeNative": [
+          0,
+          -220,
+          109
+        ],
+        "targetNative": [
+          0,
+          0,
+          108
+        ],
+        "orthographicScaleNative": 48
+      },
+      {
+        "name": "armor_shoulder",
+        "eyeNative": [
+          165,
+          210,
+          115
+        ],
+        "targetNative": [
+          12,
+          2,
+          112
+        ],
+        "orthographicScaleNative": 32
+      },
+      {
+        "name": "armor_glove",
+        "focusBone": "Bip01 R Hand",
+        "focusOffsetNative": [
+          2,
+          0,
+          -5
+        ],
+        "eyeOffsetNative": [
+          100,
+          150,
+          30
+        ],
+        "orthographicScaleNative": 32
+      },
+      {
+        "name": "armor_waist",
+        "eyeNative": [
+          150,
+          210,
+          80
+        ],
+        "targetNative": [
+          0,
+          0,
+          79
+        ],
+        "orthographicScaleNative": 58
+      },
+      {
+        "name": "armor_boot",
+        "eyeNative": [
+          135,
+          200,
+          23
+        ],
+        "targetNative": [
+          10,
+          2,
+          20
+        ],
+        "orthographicScaleNative": 54
+      },
+      {
+        "name": "armor_helmet",
+        "eyeNative": [
+          140,
+          220,
+          136
+        ],
+        "targetNative": [
+          0,
+          0,
+          132
+        ],
+        "orthographicScaleNative": 44
+      },
+      {
+        "name": "armor_face_profile",
+        "eyeNative": [
+          230,
+          0,
+          133
+        ],
+        "targetNative": [
+          0,
+          1,
+          132
+        ],
+        "orthographicScaleNative": 29
+      },
+      {
+        "name": "head_front",
+        "eyeNative": [
+          0,
+          230,
+          132
+        ],
+        "targetNative": [
+          0,
+          1,
+          131.7
+        ],
+        "orthographicScaleNative": 28,
+        "hideArmor": true
+      },
+      {
+        "name": "head_profile",
+        "eyeNative": [
+          230,
+          1,
+          132
+        ],
+        "targetNative": [
+          0,
+          1,
+          131.7
+        ],
+        "orthographicScaleNative": 28,
+        "hideArmor": true
+      },
+      {
+        "name": "head_back",
+        "eyeNative": [
+          0,
+          -230,
+          132
+        ],
+        "targetNative": [
+          0,
+          1,
+          131.7
+        ],
+        "orthographicScaleNative": 28,
+        "hideArmor": true
+      },
+      {
+        "name": "head_oblique",
+        "eyeNative": [
+          145,
+          210,
+          132
+        ],
+        "targetNative": [
+          0,
+          1,
+          131.7
+        ],
+        "orthographicScaleNative": 28,
+        "hideArmor": true,
+        "saveHeadViewer": true
+      },
+      {
+        "name": "armor_boot_front",
+        "eyeNative": [
+          11,
+          180,
+          13
+        ],
+        "targetNative": [
+          11,
+          4,
+          12
+        ],
+        "orthographicScaleNative": 30
+      },
+      {
+        "name": "armor_boot_profile",
+        "eyeNative": [
+          190,
+          4,
+          12
+        ],
+        "targetNative": [
+          11,
+          4,
+          11
+        ],
+        "orthographicScaleNative": 32
+      },
+      {
+        "name": "armor_boot_back",
+        "eyeNative": [
+          11,
+          -180,
+          13
+        ],
+        "targetNative": [
+          11,
+          1,
+          12
+        ],
+        "orthographicScaleNative": 30
+      },
+      {
+        "name": "armor_boot_ankle",
+        "eyeNative": [
+          100,
+          150,
+          18
+        ],
+        "targetNative": [
+          11,
+          2,
+          9
+        ],
+        "orthographicScaleNative": 23
+      },
+      {
+        "name": "armor_skirt_front",
+        "eyeNative": [
+          0,
+          220,
+          79
+        ],
+        "targetNative": [
+          0,
+          0,
+          76
+        ],
+        "orthographicScaleNative": 43
+      },
+      {
+        "name": "armor_skirt_back",
+        "eyeNative": [
+          0,
+          -220,
+          79
+        ],
+        "targetNative": [
+          0,
+          0,
+          76
+        ],
+        "orthographicScaleNative": 43
+      },
+      {
+        "name": "armor_skirt_profile",
+        "eyeNative": [
+          220,
+          -20,
+          80
+        ],
+        "targetNative": [
+          0,
+          0,
+          76
+        ],
+        "orthographicScaleNative": 43
+      },
+      {
+        "name": "armor_skirt_attachment",
+        "eyeNative": [
+          35,
+          210,
+          110
+        ],
+        "targetNative": [
+          10,
+          5,
+          84.5
+        ],
+        "orthographicScaleNative": 19
+      },
+      {
+        "name": "armor_skirt_waist_fit",
+        "eyeNative": [
+          25,
+          210,
+          109
+        ],
+        "targetNative": [
+          0,
+          2,
+          86
+        ],
+        "orthographicScaleNative": 30
+      },
+      {
+        "name": "armor_skirt_hem",
+        "eyeNative": [
+          70,
+          210,
+          70
+        ],
+        "targetNative": [
+          0,
+          0,
+          67.5
+        ],
+        "orthographicScaleNative": 33
+      },
+      {
+        "name": "armor_belt_buckle",
+        "eyeNative": [
+          0,
+          220,
+          92
+        ],
+        "targetNative": [
+          0,
+          4,
+          85.0
+        ],
+        "orthographicScaleNative": 16
+      },
+      {
+        "name": "armor_hip_plate",
+        "eyeNative": [
+          45,
+          220,
+          89
+        ],
+        "targetNative": [
+          10,
+          3,
+          77.0
+        ],
+        "orthographicScaleNative": 24
+      }
+    ],
+    "canvasPixels": [
+      1500,
+      1400
+    ],
+    "detailCanvasPixels": [
+      1200,
+      1100
+    ],
+    "selfShadowPolicy": "Body off only for inherited segmented-cap diagnostic; real armor casts shadows",
+    "poseClearance": "Authoring cast/stride/sit inspected; bounded Pelvis/Thigh field on cloth and rest-baked side hip leaves/trim, central shield and other plates rigid. Full production/native clearance UNTESTED"
+  },
+  "lockedFeatures": [
+    "High collar and closed chest",
+    "Open abdomen",
+    "Open central back with narrow straps only",
+    "Two compact forward-facing leaf pauldrons",
+    "Full-finger black leather gloves; metal ends before hands",
+    "Dark green skirt; no trousers",
+    "Bare knees; metal only on shins; leather feet",
+    "Original provisional helmet and swept black hair; proxy face explicitly unfinished"
+  ],
+  "scope": {
+    "body": "Pinned bounded neck-only derivative of minimal Robert6158; all other body vertices/UV/weights/bones/binds preserved",
+    "nativeDelivery": "Not implemented in this stage",
+    "installation": "No active profile, creature/NPC override or global replacement",
+    "credits": "Robert/Moranar-derived body and fitted glove/boot construction; separately authored Requiem armor"
+  },
+  "fitChecks": {
+    "chestROI": {
+      "z": [
+        99.5,
+        112
+      ],
+      "minY": 2,
+      "maxAbsX": 8.5
+    },
+    "backROI": {
+      "z": [
+        102,
+        112
+      ],
+      "maxY": 0,
+      "maxAbsX": 4
+    },
+    "abdomenROI": {
+      "z": [
+        88,
+        97.5
+      ],
+      "minY": 0,
+      "maxAbsX": 4
+    },
+    "sampleGridDenominator": 6,
+    "visibilityDepthToleranceNative": 0.015,
+    "rayEpsilonNative": 0.001,
+    "rayPadNative": 20,
+    "maxExamples": 20,
+    "minimumNormalAxisDot": 0.1,
+    "metalBoundToleranceNative": 0.001,
+    "skirtWarningClearanceNative": 0.2,
+    "poseRestMatrixTolerance": 1e-05,
+    "poseClothROIs": [
+      {
+        "name": "stride_upper_front_hip",
+        "pose": "stride",
+        "sourceParts": [
+          "Tri Groin 0",
+          "Tri Groin 1"
+        ],
+        "restZ": [
+          80,
+          84.5
+        ],
+        "restAbsX": [
+          0,
+          12
+        ],
+        "restY": [
+          3,
+          20
+        ],
+        "directions": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "seated_posterior_pelvis",
+        "pose": "sit",
+        "sourceParts": [
+          "Tri Groin 0",
+          "Tri Groin 1"
+        ],
+        "restZ": [
+          72,
+          81.5
+        ],
+        "restAbsX": [
+          0,
+          12
+        ],
+        "restY": [
+          -20,
+          -3
+        ],
+        "directions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      }
+    ],
+    "sourceClothWeightTolerance": 1e-05
+  },
+  "conceptTarget": "docs/assets/character_visuals/dark_seducer_robert_frame_v1/armor_turnaround.png",
+  "surfaceDetails": {
+    "Metal": {
+      "surfaceModel": "brushed_metal_v1",
+      "grainScale": 1.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.58,
+      "brushingVectorScale": [
+        1200.0,
+        1200.0,
+        24.0
+      ],
+      "roughnessRange": [
+        0.29,
+        0.42
+      ],
+      "bumpStrength": 0.1,
+      "bumpDistanceNative": 0.0025,
+      "colorFactorRange": [
+        0.9,
+        1.06
+      ],
+      "anisotropic": 0.4,
+      "specularIORLevel": 0.5
+    },
+    "Edge": {
+      "surfaceModel": "brushed_metal_v1",
+      "grainScale": 1.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.58,
+      "brushingVectorScale": [
+        1450.0,
+        1450.0,
+        32.0
+      ],
+      "roughnessRange": [
+        0.2,
+        0.3
+      ],
+      "bumpStrength": 0.08,
+      "bumpDistanceNative": 0.0015,
+      "colorFactorRange": [
+        0.94,
+        1.04
+      ],
+      "anisotropic": 0.35,
+      "specularIORLevel": 0.5
+    },
+    "Leather": {
+      "surfaceModel": "pebbled_leather_v1",
+      "grainScale": 650.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.6,
+      "roughnessScale": 220.0,
+      "microGrainScale": 1800.0,
+      "microGrainMix": 0.22,
+      "poreEdgeWidth": 0.11,
+      "roughnessRange": [
+        0.64,
+        0.84
+      ],
+      "bumpStrength": 0.42,
+      "bumpDistanceNative": 0.032,
+      "colorFactorRange": [
+        0.72,
+        1.18
+      ],
+      "anisotropic": 0.0,
+      "specularIORLevel": 0.32
+    },
+    "Skirt cloth": {
+      "surfaceModel": "woven_textile_v1",
+      "uvMap": "Garment weave",
+      "threadPitchNative": [
+        0.09,
+        0.105
+      ],
+      "threadCrownPower": 0.65,
+      "interlaceContrast": 0.48,
+      "slubVectorScale": [
+        1.0,
+        22.0,
+        1.0
+      ],
+      "slubScale": 180.0,
+      "slubReliefMix": 0.3,
+      "pigmentScale": 30.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.6,
+      "colorFactorRange": [
+        0.73,
+        1.3
+      ],
+      "roughnessRange": [
+        0.86,
+        0.98
+      ],
+      "bumpStrength": 0.38,
+      "bumpDistanceNative": 0.04,
+      "anisotropic": 0.12,
+      "specularIORLevel": 0.2,
+      "sheenWeight": 0.14,
+      "sheenRoughness": 0.88,
+      "sheenTint": [
+        0.14,
+        0.24,
+        0.16
+      ]
+    },
+    "Cloth facing": {
+      "surfaceModel": "woven_textile_v1",
+      "uvMap": "Garment weave",
+      "threadPitchNative": [
+        0.09,
+        0.105
+      ],
+      "threadCrownPower": 0.65,
+      "interlaceContrast": 0.48,
+      "slubVectorScale": [
+        1.0,
+        22.0,
+        1.0
+      ],
+      "slubScale": 180.0,
+      "slubReliefMix": 0.3,
+      "pigmentScale": 24.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.6,
+      "colorFactorRange": [
+        0.8,
+        1.25
+      ],
+      "roughnessRange": [
+        0.86,
+        0.98
+      ],
+      "bumpStrength": 0.38,
+      "bumpDistanceNative": 0.032,
+      "anisotropic": 0.12,
+      "specularIORLevel": 0.2,
+      "sheenWeight": 0.08,
+      "sheenRoughness": 0.88,
+      "sheenTint": [
+        0.14,
+        0.24,
+        0.16
+      ]
+    },
+    "Cloth seam": {
+      "surfaceModel": "woven_textile_v1",
+      "uvMap": "Garment weave",
+      "threadPitchNative": [
+        0.065,
+        0.075
+      ],
+      "threadCrownPower": 0.65,
+      "interlaceContrast": 0.48,
+      "slubVectorScale": [
+        1.0,
+        22.0,
+        1.0
+      ],
+      "slubScale": 180.0,
+      "slubReliefMix": 0.3,
+      "pigmentScale": 24.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.6,
+      "colorFactorRange": [
+        0.8,
+        1.25
+      ],
+      "roughnessRange": [
+        0.86,
+        0.98
+      ],
+      "bumpStrength": 0.38,
+      "bumpDistanceNative": 0.022,
+      "anisotropic": 0.12,
+      "specularIORLevel": 0.2,
+      "sheenWeight": 0.08,
+      "sheenRoughness": 0.88,
+      "sheenTint": [
+        0.14,
+        0.24,
+        0.16
+      ]
+    },
+    "Hip steel": {
+      "surfaceModel": "brushed_metal_v1",
+      "grainScale": 1.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.58,
+      "brushingVectorScale": [
+        800.0,
+        800.0,
+        480.0
+      ],
+      "roughnessRange": [
+        0.41,
+        0.56
+      ],
+      "bumpStrength": 0.1,
+      "bumpDistanceNative": 0.002,
+      "colorFactorRange": [
+        0.88,
+        1.08
+      ],
+      "anisotropic": 0.08,
+      "specularIORLevel": 0.5
+    },
+    "Hip inlay silver": {
+      "surfaceModel": "brushed_metal_v1",
+      "grainScale": 1.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.58,
+      "brushingVectorScale": [
+        560.0,
+        560.0,
+        160.0
+      ],
+      "roughnessRange": [
+        0.4,
+        0.55
+      ],
+      "bumpStrength": 0.1,
+      "bumpDistanceNative": 0.0015,
+      "colorFactorRange": [
+        0.95,
+        1.04
+      ],
+      "anisotropic": 0.1,
+      "specularIORLevel": 0.5
+    },
+    "Belt leather": {
+      "surfaceModel": "pebbled_leather_v1",
+      "grainScale": 1350.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.6,
+      "roughnessScale": 220.0,
+      "microGrainScale": 2600.0,
+      "microGrainMix": 0.22,
+      "poreEdgeWidth": 0.07,
+      "roughnessRange": [
+        0.58,
+        0.76
+      ],
+      "bumpStrength": 0.32,
+      "bumpDistanceNative": 0.009,
+      "colorFactorRange": [
+        0.84,
+        1.14
+      ],
+      "anisotropic": 0.0,
+      "specularIORLevel": 0.32
+    },
+    "Belt silver": {
+      "surfaceModel": "brushed_metal_v1",
+      "grainScale": 1.0,
+      "grainDetail": 2.0,
+      "noiseRoughness": 0.58,
+      "brushingVectorScale": [
+        560.0,
+        560.0,
+        160.0
+      ],
+      "roughnessRange": [
+        0.29,
+        0.42
+      ],
+      "bumpStrength": 0.1,
+      "bumpDistanceNative": 0.001,
+      "colorFactorRange": [
+        0.94,
+        1.04
+      ],
+      "anisotropic": 0.1,
+      "specularIORLevel": 0.5
+    }
+  },
+  "bodyDerivative": {
+    "kind": "neck-shortening-v1",
+    "baseBodyJson": "docs/assets/bodies/female_fit_v1/robert_frame_study_v1/body.json",
+    "baseBodyJsonSha256": "6158c3f53d06573b553e9cd43ef436eb8d1bc2f7c540f6c0cde895129dc61811",
+    "approvedParts": [
+      "Tri Neck",
+      "Tri Chest 0"
+    ],
+    "roi": {
+      "z": [
+        115.0,
+        122.67
+      ],
+      "maxAbsX": 5.5,
+      "y": [
+        -3.94,
+        6.07
+      ]
+    },
+    "maximumDownwardNative": 1.5,
+    "headTranslationNative": [
+      0,
+      0,
+      -1.5
+    ],
+    "referenceScene": "docs/assets/dark_seducer/frame_fit_v4/armor_t_pose.blend",
+    "referenceSceneSha256": "784f413ffec4d306ed9fca36fd3b79089acd2362193f94b422802476efb708e2",
+    "referenceProfile": "tools/body_assets/dark_seducer_frame_fit_v4.json",
+    "referenceProfileSha256": "25e9ecc3ef327e744254c0a9af4e5cdbd509d8195153aa9ef3eaaa2c2a3d5682"
+  },
+  "constructionChecks": {
+    "rigidEdgeToleranceNative": 0.0001,
+    "projectedFootprintToleranceNative": 0.0001,
+    "topologyWeldToleranceNative": 1e-05,
+    "crossingEpsilonNative": 1e-05,
+    "referenceHeadScene": "docs/assets/dark_seducer/frame_fit_v5/armor_t_pose.blend",
+    "hipAttachmentStatus": "IMPLEMENTED shared per-side constant full-palette DQ plate/trim/rivet attachment; native equivalence and full motion clearance are not certified",
+    "bootRevisionLowerBoundsMaxZNative": 6.0,
+    "bootFlexAnglesDegrees": [
+      -15.0,
+      15.0
+    ],
+    "bootFlexAngleToleranceDegrees": 0.001,
+    "heelCounterWallProbeZ": [
+      0.08,
+      1.1
+    ],
+    "heelCounterWallToleranceNative": 0.03,
+    "skirtRevisionFrozenPrefixes": [
+      "Boot",
+      "Shin",
+      "Glove",
+      "Forearm",
+      "Cuirass",
+      "Pauldron",
+      "Helmet",
+      "Hair"
+    ],
+    "skirtAttachments": {
+      "expectedTabsPerSide": 2,
+      "endpointBandFraction": 0.1,
+      "maximumBeltDistanceNative": 0.45,
+      "maximumLeafDistanceNative": 0.45,
+      "maximumRivetDistanceNative": 0.3,
+      "minimumRivetAxisNormalDot": 0.85,
+      "maximumOverlayToClothDistanceNative": 0.45,
+      "maximumOuterPanelToClothDistanceNative": 0.35
+    },
+    "waistFit": {
+      "maximumGapNative": 0.8,
+      "minimumClearanceNative": 0.04
+    },
+    "enforceMovingClothClearance": true,
+    "enforceMovingHipClearance": true,
+    "enforceRigidHipPlates": true,
+    "enforceRestBeltClothClearance": true
+  }
+}

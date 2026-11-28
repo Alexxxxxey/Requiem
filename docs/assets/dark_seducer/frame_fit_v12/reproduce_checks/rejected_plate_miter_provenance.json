@@ -1,0 +1,42 @@
+{
+  "status": "PASS compact actual rejected shell fixture preserves exact evaluated core arrays",
+  "originalSceneSha256": "0c9a1328200ba68c50b63845ac1d065b91844170bf264e6f942d36dc8f072fe0",
+  "originalProfileSha256": "9a341db922fabbe88d98f7b72fb6eb545490488a401f9ced03f82b193bbc2518",
+  "fixtureSha256": "a834609cb013c5fd5d6ddf7a7394b301488625eec1dabb39f1cf6179adab8b43",
+  "fixtureFile": "docs/assets/dark_seducer/frame_fit_v12/reproduce_checks/rejected_plate_miter.blend",
+  "retainedObjectNames": [
+    "Hip -1 / curved leaf 0",
+    "Hip -1 / curved leaf 1",
+    "Hip 1 / curved leaf 0",
+    "Hip 1 / curved leaf 1",
+    "Robert reference rig \u2014 authoring only"
+  ],
+  "fixtureBytes": 641223,
+  "exactRetainedMeshes": {
+    "Hip -1 / curved leaf 0": {
+      "vertices": 5586,
+      "triangles": 11168,
+      "evaluatedVerticesSha256": "ecf7f6406c24d7c8683125263ce994a99a37a59689be8ed70d527ca4425ae364",
+      "evaluatedFacesSha256": "576d9cde399f565093c5703380005c672d1cd198397b180b8c1eac02c082ad58"
+    },
+    "Hip -1 / curved leaf 1": {
+      "vertices": 5586,
+      "triangles": 11168,
+      "evaluatedVerticesSha256": "7a2b439403a80fa9355d60dcf465b17294357041f83cfa156d6ee49abedf842e",
+      "evaluatedFacesSha256": "04f206dc70fc41cb29c0f4abb339a10b852021560ba6d8e1f4547331e0cbff20"
+    },
+    "Hip 1 / curved leaf 0": {
+      "vertices": 5586,
+      "triangles": 11168,
+      "evaluatedVerticesSha256": "8306a304580b1d6cc9e58040d47fbc5f95eeef6df6049e7a2231f73c6d3e1e22",
+      "evaluatedFacesSha256": "b7ba5f09a8f900709de67115f2c928a875ee768ff2993f2477e5ad87e28caa26"
+    },
+    "Hip 1 / curved leaf 1": {
+      "vertices": 5586,
+      "triangles": 11168,
+      "evaluatedVerticesSha256": "3dcff9abb8aaa034d706aabed042d6b7ae95fa5163ceb7ecb378b587a4288686",
+      "evaluatedFacesSha256": "e925fe3c6731629a7bc72be3a629a704b5f5272f58882a0dbb8a9453d0d534c4"
+    }
+  },
+  "scope": "Rejected V12 9a miter-spike counterexample, not the current model. Original actual four core meshes/39-bone rig retained; unrelated objects/orphan data removed only in the new fixture. Exact evaluated coordinates and topology checked before/after cleanup and reopened save."
+}

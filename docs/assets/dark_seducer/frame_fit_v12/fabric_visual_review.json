@@ -1,0 +1,44 @@
+{
+  "status": "REVIEWED actual final Blender renders; user/native acceptance UNTESTED",
+  "profileSha256": "2c1c0526507d65357996024915c55d734f3c6955a86e91feadefd8bdd1ccfdb7",
+  "rendererSha256": "7723e43fff45856114c5f55ef917c1cf2ffcee29710f32e690b582907a105c43",
+  "sceneSha256": "c5e0cd7b1eda849af87b04ac05144d3e67748e1d9b3711436e069e99c7c76b07",
+  "method": "Actual final-render PNGs and composed C1/V11/V12 sheets opened and inspected. Root reviewed turnaround, C1 comparison, construction details and pose gallery; delegated art audit inspected all13 sheets. No painted or AI-generated substitute for the3D model.",
+  "imagesInspected": {
+    "skirt_turnaround.png": "127a13a41f2e887a510880fb07fad75dc0349b2eb1eb5bed8850408b5f124d26",
+    "skirt_concept_comparison.png": "680e298950bbac7f0e9acdd7847e9e90cb61bbaec6be941d44cf5bbf6c6ed5c9",
+    "skirt_construction_details.png": "f511e68c6dcecf2d2f2e15e3c290a34873d52a9bb1519b7be168020e9bf54210",
+    "armor_pose_gallery.png": "e39209c010a84f96940b35739c2609e20fe2bbfa734ade171314213e640aba93"
+  },
+  "references": {
+    "C1": {
+      "path": "docs/assets/dark_seducer/b4_construction_c1.png",
+      "sha256": "be42efd819814aca333cf4c015137a4f2d9ce157267fa2585993b194b240dbb1"
+    },
+    "colourDetails": {
+      "path": "docs/assets/character_visuals/body3_b4_reference_v1/color/armor_details.png",
+      "sha256": "9d852a87f5ae1d0dfd6ad2f2a9367eed3a1e8749e39174295f5b539009d2db07"
+    },
+    "V11Front": {
+      "path": "docs/assets/dark_seducer/frame_fit_v11/detail_armor_skirt_front.png",
+      "sha256": "335f32e7286688046bf0ae009767d930c153c90806a3da75e99daa7617c6cc6c"
+    }
+  },
+  "observedChanges": [
+    "Broad straight-sided front/rear tabards and sharp V cut replace the narrow rounded V11 tongue. Continuous mitered facing, broad pleat planes and angular layered hems are visible in actual front/back/profile.",
+    "The belt now reads as shaped worked leather: sewn bound edges, rounded raised frame/ring, short pin, dark hole groups and domed studs. Dense fitted tongue/attachment geometry removes the former dark triangular patch inside the ring.",
+    "Unequal swept leaves have convex crowns, broader bright flat borders and intentional branching curling inlay. Finer satin steel remains visibly distinct from woven textile and leather.",
+    "The acute-corner inward shell spike is removed without changing visible outer contours or inflating the armor; the whole actual garment now passes T/A/cast construction."
+  ],
+  "remainingArtObservations": [
+    "Cloth faces and pleats remain more regular/planar than the drawn fabric; ornament remains an interpretation rather than an exact traced motif.",
+    "The drawings are not calibrated projections of the frozen current Robert body; this is not a pixel-contour match."
+  ],
+  "motionReview": {
+    "neutral": "T/A/cast actual garment construction PASS. No claimed complete upper-equipment/native clearance outside the checker scope.",
+    "stride": "Stored-pose full cloth/Hip contact and waistband still FAIL.",
+    "sit": "Cloth visibly bunches/rises around thighs and buttocks; full cloth/contact and attachments remain FAIL.",
+    "native": "UNTESTED; no baked maps, NIF/KF rendering or complete native animation acceptance."
+  },
+  "scope": "Actual visual review only; source/frozen geometry/contact/thickness/QA precision claims are independently recorded in final receipts. No scene, profile or image was mutated for review."
+}

@@ -1,0 +1,42 @@
+{
+  "status": "REVIEWED actual final Blender renders; user/native acceptance UNTESTED",
+  "profileSha256": "af899670e110159a48cb643956b662af2fdeecf6e9039e445ffc227df552cccf",
+  "sceneSha256": "8329fe9b5a33bdd3a1f4d4aabfea4b7b8934b81fa4f51a5a6b0f2d602de6306d",
+  "method": "Actual rendered PNGs and composed sheets opened and inspected. Root inspected front/back/profile/attachment, construction and C1/V10 comparisons; delegated visual QA inspected all thirteen composed sheets and their stored poses. No image retouching or generated illustration substitutes for the model.",
+  "imagesInspected": {
+    "skirt_turnaround.png": "a1f1a000cf5b7eb02eda598cc0a489d1119d282f1cbcfe19180155c1834a7e4c",
+    "skirt_concept_comparison.png": "aef8c66708313cec131459c988a229a6043caf4916811567f5e9690e9dce61be",
+    "skirt_construction_details.png": "732784f0af35b55047d56c4f2e7eec3ddd9403bf62036fe317a2603cc6b00da6",
+    "detail_armor_waist_before_after.png": "4fbafd2eab9eba092f7c377e82dae5963ed1646a86cea954fe5bac4f92110114"
+  },
+  "references": {
+    "C1": {
+      "path": "docs/assets/dark_seducer/b4_construction_c1.png",
+      "sha256": "be42efd819814aca333cf4c015137a4f2d9ce157267fa2585993b194b240dbb1"
+    },
+    "colourDetails": {
+      "path": "docs/assets/character_visuals/body3_b4_reference_v1/color/armor_details.png",
+      "sha256": "9d852a87f5ae1d0dfd6ad2f2a9367eed3a1e8749e39174295f5b539009d2db07"
+    },
+    "V10Front": {
+      "path": "docs/assets/dark_seducer/frame_fit_v10/detail_armor_skirt_front.png",
+      "sha256": "1078f1e6654bddff4576003ec36a6a293b3c0bb1e9ab1589c8dd51ba35712d13"
+    }
+  },
+  "observedChanges": [
+    "The front cloth overlay is broader/longer and the lower skirt has separate overlapping cut edges. Higher hanging support removes the pronounced front crotch indentation.",
+    "The long diagonal suspension strips no longer cover the belt face; short attachments and plate fasteners remain visible below it. Bound edges/stitches and studs make the belt construction clearer.",
+    "The hip plates have a softer satin finish with flat bright edging and visible tapered silver ornament. Upper armor/boots retain their original finish."
+  ],
+  "remainingArtObservations": [
+    "The front overlay tip remains softer/rounder than the straight drawn V.",
+    "The rear apron retains a regular transverse shoulder.",
+    "The ornamental curves are simpler/sparser than the drawings.",
+    "This is a structural interpretation on the current body, not a calibrated pixel-contour match."
+  ],
+  "motionReview": {
+    "construction": "T/A/cast PASS; full stride/sit FAIL. Read skirt_construction_review.json for actual contacts.",
+    "native": "UNTESTED; no NIF/baked maps/game delivery or complete native animation acceptance."
+  },
+  "scope": "Visual review of the actual authoring result only; source/weights/frozen geometry/contact/thickness/material graph claims are separate final receipts. No scene/profile/image mutated for review."
+}

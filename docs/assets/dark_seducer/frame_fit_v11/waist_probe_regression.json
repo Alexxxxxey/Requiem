@@ -1,0 +1,1547 @@
+{
+  "status": "PASS actual curved-waist ROI, below-waist hole rejection and historical flat-waist regression",
+  "checkerSha256": "135ea93fb7bd6b2f929bb0f5ab6c2564080e91a952193e706c97285df8ee1f04",
+  "fitCheckerSha256": "13a2bcf5393888f05cd05f5b88c5296b74cff1ec5a37ca630329ee89e2977095",
+  "inputSha256": {
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v11.json": "af899670e110159a48cb643956b662af2fdeecf6e9039e445ffc227df552cccf",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v11/armor_t_pose.blend": "ab55ac2676ca5c22de2989f119f0005f2b8ab79746a9ed67c196f631dca89599",
+    "/Users/aleksey/Code/Requiem/Requiem/tools/body_assets/dark_seducer_frame_fit_v8.json": "72f7d6e6501da8b7aaf9885c5e45375be10cb544936774cffdbc9516d1660030",
+    "/Users/aleksey/Code/Requiem/Requiem/docs/assets/dark_seducer/frame_fit_v8/armor_t_pose.blend": "32ee1f2d89af7df61d483229bfc5c0d58c66ff253fc829e4be2dadfb818da65c"
+  },
+  "positiveCurrent": {
+    "status": "PASS",
+    "zNative": [
+      64.5,
+      87
+    ],
+    "warningClearanceNative": 0.2,
+    "samples": {
+      "node": {
+        "counts": {
+          "selected": 1023,
+          "visible": 945,
+          "hiddenOrInterior": 78,
+          "missingClothHits": 0,
+          "outsideCloth": 0,
+          "belowWarningClearance": 0,
+          "aboveActualWaistBoundary": 33
+        },
+        "minimumClothAheadNative": 0.2401123046875,
+        "maximumClothAheadNative": 9.893876075744629,
+        "examples": [],
+        "status": "PASS"
+      },
+      "triangleInterior": {
+        "counts": {
+          "selected": 16622,
+          "visible": 14474,
+          "hiddenOrInterior": 2148,
+          "missingClothHits": 0,
+          "outsideCloth": 0,
+          "belowWarningClearance": 0,
+          "aboveActualWaistBoundary": 640
+        },
+        "minimumClothAheadNative": 0.24624061584472656,
+        "maximumClothAheadNative": 11.193269729614258,
+        "examples": [],
+        "status": "PASS"
+      }
+    },
+    "scope": "Horizontal radial first hits on actual continuous cloth, testing visible source skin only. Explicitly hidden original underwear is replaced by the owned closed garment; original geometry/weights remain protected. No skin/thigh exclusion or signed body winding.; authorised curved-waist opening uses its actual measured upper boundary; selected covered nodes/interiors must remain nonempty",
+    "coveredOriginalUnderwear": [
+      "Tri Chest 1",
+      "Tri Groin 1"
+    ],
+    "actualWaistBoundary": {
+      "method": "Actual source quad-boundary upper loop with evaluated outer-face positions; cyclic radial interpolation, not the generator sag formula",
+      "measuredVertices": 288,
+      "minimumHeightNative": 85.60000419616699,
+      "maximumHeightNative": 86.99999809265137,
+      "measuredOriginXYNative": [
+        -1.3262338656422393e-14,
+        2.799436434708898
+      ]
+    }
+  },
+  "negativeActualHole": {
+    "status": "PASS rejected actual missing front cloth patch",
+    "removedTriangles": 3139,
+    "review": {
+      "status": "FAIL",
+      "zNative": [
+        64.5,
+        87
+      ],
+      "warningClearanceNative": 0.2,
+      "samples": {
+        "node": {
+          "counts": {
+            "selected": 1023,
+            "visible": 945,
+            "hiddenOrInterior": 78,
+            "missingClothHits": 0,
+            "outsideCloth": 11,
+            "belowWarningClearance": 11,
+            "aboveActualWaistBoundary": 33
+          },
+          "minimumClothAheadNative": -17.737503051757812,
+          "maximumClothAheadNative": 9.893876075744629,
+          "examples": [
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 23,
+              "pointNative": [
+                1.7027047276496887,
+                6.846358776092529,
+                74.25225257873535
+              ],
+              "clothAheadNative": -17.313739776611328,
+              "clothHit": {
+                "point": [
+                  -5.011783599853516,
+                  -9.11237907409668,
+                  74.25225067138672
+                ],
+                "distance": 37.31373977661133,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 104327
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 24,
+              "pointNative": [
+                0.8896289765834808,
+                7.302665114402771,
+                75.69822311401367
+              ],
+              "clothAheadNative": -15.978321075439453,
+              "clothHit": {
+                "point": [
+                  -2.207095146179199,
+                  -8.372699737548828,
+                  75.69822692871094
+                ],
+                "distance": 35.97832107543945,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 108465
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 25,
+              "pointNative": [
+                1.923607885837555,
+                7.1860671043396,
+                75.86303234100342
+              ],
+              "clothAheadNative": -17.737503051757812,
+              "clothHit": {
+                "point": [
+                  -5.199770927429199,
+                  -9.058216094970703,
+                  75.86302947998047
+                ],
+                "distance": 37.73750305175781,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 109009
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 34,
+              "pointNative": [
+                1.114683374762535,
+                7.513329982757568,
+                77.02118873596191
+              ],
+              "clothAheadNative": -15.998252868652344,
+              "clothHit": {
+                "point": [
+                  -2.566856861114502,
+                  -8.055566787719727,
+                  77.02118682861328
+                ],
+                "distance": 35.998252868652344,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 112109
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 224,
+              "pointNative": [
+                -2.563218526319133e-08,
+                7.357208728790283,
+                75.60219764709473
+              ],
+              "clothAheadNative": -16.62558364868164,
+              "clothHit": {
+                "point": [
+                  6.786740414099768e-08,
+                  -9.268375396728516,
+                  75.6021957397461
+                ],
+                "distance": 36.62558364868164,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 107921
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 225,
+              "pointNative": [
+                -3.279593929761404e-08,
+                7.526216506958008,
+                76.99714183807373
+              ],
+              "clothAheadNative": -15.83636474609375,
+              "clothHit": {
+                "point": [
+                  7.708186444688181e-08,
+                  -8.310148239135742,
+                  76.99713897705078
+                ],
+                "distance": 35.83636474609375,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 112081
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 253,
+              "pointNative": [
+                -2.083837991051496e-08,
+                7.070024013519287,
+                74.16214942932129
+              ],
+              "clothAheadNative": -16.386280059814453,
+              "clothHit": {
+                "point": [
+                  5.911859091156657e-08,
+                  -9.316255569458008,
+                  74.16214752197266
+                ],
+                "distance": 36.38628005981445,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 103761
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 276,
+              "pointNative": [
+                -1.7027047276496887,
+                6.846358776092529,
+                74.25225257873535
+              ],
+              "clothAheadNative": -17.242042541503906,
+              "clothHit": {
+                "point": [
+                  4.983978271484375,
+                  -9.046289443969727,
+                  74.25225067138672
+                ],
+                "distance": 37.242042541503906,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 104237
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 277,
+              "pointNative": [
+                -1.923607885837555,
+                7.1860671043396,
+                75.86303234100342
+              ],
+              "clothAheadNative": -17.66620635986328,
+              "clothHit": {
+                "point": [
+                  5.171137809753418,
+                  -8.992919921875,
+                  75.86302947998047
+                ],
+                "distance": 37.66620635986328,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 108915
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 278,
+              "pointNative": [
+                -0.8896290510892868,
+                7.302665114402771,
+                75.69822311401367
+              ],
+              "clothAheadNative": -15.972766876220703,
+              "clothHit": {
+                "point": [
+                  2.206019401550293,
+                  -8.367252349853516,
+                  75.69822692871094
+                ],
+                "distance": 35.9727668762207,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 108419
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "node",
+              "vertex": 288,
+              "pointNative": [
+                -1.114683374762535,
+                7.513329982757568,
+                77.02118873596191
+              ],
+              "clothAheadNative": -15.99288558959961,
+              "clothHit": {
+                "point": [
+                  2.565621852874756,
+                  -8.05034065246582,
+                  77.02118682861328
+                ],
+                "distance": 35.99288558959961,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 112054
+              }
+            }
+          ],
+          "status": "FAIL"
+        },
+        "triangleInterior": {
+          "counts": {
+            "selected": 16622,
+            "visible": 14474,
+            "hiddenOrInterior": 2148,
+            "missingClothHits": 0,
+            "outsideCloth": 213,
+            "belowWarningClearance": 213,
+            "aboveActualWaistBoundary": 640
+          },
+          "minimumClothAheadNative": -17.625110626220703,
+          "maximumClothAheadNative": 11.193269729614258,
+          "examples": [
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.16666666666666666,
+                0.16666666666666666,
+                0.6666666666666666
+              ],
+              "pointNative": [
+                1.7144608745972316,
+                7.148882051308949,
+                75.56710084279378
+              ],
+              "clothAheadNative": -17.391284942626953,
+              "clothHit": {
+                "point": [
+                  -4.663229942321777,
+                  -9.030792236328125,
+                  75.56710052490234
+                ],
+                "distance": 37.39128494262695,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 107965
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.16666666666666666,
+                0.3333333333333333,
+                0.5
+              ],
+              "pointNative": [
+                1.5421310563882191,
+                7.168315052986144,
+                75.53963263829549
+              ],
+              "clothAheadNative": -16.9237060546875,
+              "clothHit": {
+                "point": [
+                  -4.090984344482422,
+                  -8.79037857055664,
+                  75.53963470458984
+                ],
+                "distance": 36.9237060546875,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 107961
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.16666666666666666,
+                0.5,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                1.3698012381792068,
+                7.18774805466334,
+                75.5121644337972
+              ],
+              "clothAheadNative": -16.440216064453125,
+              "clothHit": {
+                "point": [
+                  -3.5288662910461426,
+                  -8.505680084228516,
+                  75.51216125488281
+                ],
+                "distance": 36.440216064453125,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 107957
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.16666666666666666,
+                0.6666666666666666,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                1.1974714199701944,
+                7.207181056340534,
+                75.4846962292989
+              ],
+              "clothAheadNative": -16.137165069580078,
+              "clothHit": {
+                "point": [
+                  -3.033236026763916,
+                  -8.365531921386719,
+                  75.48469543457031
+                ],
+                "distance": 36.13716506958008,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 107953
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.3333333333333333,
+                0.16666666666666666,
+                0.5
+              ],
+              "pointNative": [
+                1.6776436815659206,
+                7.092263996601105,
+                75.29863754908243
+              ],
+              "clothAheadNative": -17.31531524658203,
+              "clothHit": {
+                "point": [
+                  -4.62501335144043,
+                  -9.035249710083008,
+                  75.29863739013672
+                ],
+                "distance": 37.31531524658203,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 106924
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                1.505313863356908,
+                7.111696998278299,
+                75.27116934458414
+              ],
+              "clothAheadNative": -16.819805145263672,
+              "clothHit": {
+                "point": [
+                  -4.0380659103393555,
+                  -8.768381118774414,
+                  75.27117156982422
+                ],
+                "distance": 36.81980514526367,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 106920
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.3333333333333333,
+                0.5,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                1.3329840451478958,
+                7.131129999955495,
+                75.24370114008585
+              ],
+              "clothAheadNative": -16.35280990600586,
+              "clothHit": {
+                "point": [
+                  -3.4766592979431152,
+                  -8.498390197753906,
+                  75.24369812011719
+                ],
+                "distance": 36.35280990600586,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 106916
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.5,
+                0.16666666666666666,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                1.6408264885346096,
+                7.035645941893259,
+                75.0301742553711
+              ],
+              "clothAheadNative": -17.23162078857422,
+              "clothHit": {
+                "point": [
+                  -4.5829973220825195,
+                  -9.032733917236328,
+                  75.0301742553711
+                ],
+                "distance": 37.23162078857422,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 106404
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.5,
+                0.3333333333333333,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                1.468496670325597,
+                7.055078943570455,
+                75.0027060508728
+              ],
+              "clothAheadNative": -16.709487915039062,
+              "clothHit": {
+                "point": [
+                  -3.982069969177246,
+                  -8.740438461303711,
+                  75.0027084350586
+                ],
+                "distance": 36.70948791503906,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 106401
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 16,
+              "barycentric": [
+                0.6666666666666666,
+                0.16666666666666666,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                1.6040092955032985,
+                6.9790278871854134,
+                74.76171096165974
+              ],
+              "clothAheadNative": -17.144519805908203,
+              "clothHit": {
+                "point": [
+                  -4.538749694824219,
+                  -9.027254104614258,
+                  74.76171112060547
+                ],
+                "distance": 37.1445198059082,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 105364
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 24,
+              "barycentric": [
+                0.16666666666666666,
+                0.5,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                1.3627313449978828,
+                7.563515404860178,
+                77.72416671117146
+              ],
+              "clothAheadNative": -16.069644927978516,
+              "clothHit": {
+                "point": [
+                  -3.0566349029541016,
+                  -7.8864898681640625,
+                  77.72416687011719
+                ],
+                "distance": 36.069644927978516,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 114194
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 24,
+              "barycentric": [
+                0.16666666666666666,
+                0.6666666666666666,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                1.3274412353833516,
+                7.522791624069214,
+                77.39803075790405
+              ],
+              "clothAheadNative": -16.103267669677734,
+              "clothHit": {
+                "point": [
+                  -3.0293984413146973,
+                  -7.979892730712891,
+                  77.39803314208984
+                ],
+                "distance": 36.103267669677734,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 113154
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 24,
+              "barycentric": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                1.540199096004168,
+                7.532253265380859,
+                77.77487277984619
+              ],
+              "clothAheadNative": -16.415016174316406,
+              "clothHit": {
+                "point": [
+                  -3.539519786834717,
+                  -8.07701301574707,
+                  77.77487182617188
+                ],
+                "distance": 36.415016174316406,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 114198
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 24,
+              "barycentric": [
+                0.3333333333333333,
+                0.5,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                1.504908986389637,
+                7.491529484589894,
+                77.44873682657877
+              ],
+              "clothAheadNative": -16.433143615722656,
+              "clothHit": {
+                "point": [
+                  -3.5139169692993164,
+                  -8.156461715698242,
+                  77.44873809814453
+                ],
+                "distance": 36.433143615722656,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 113679
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 24,
+              "barycentric": [
+                0.5,
+                0.16666666666666666,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                1.7176668470104535,
+                7.50099112590154,
+                77.8255788485209
+              ],
+              "clothAheadNative": -16.91171646118164,
+              "clothHit": {
+                "point": [
+                  -4.085692405700684,
+                  -8.383817672729492,
+                  77.82557678222656
+                ],
+                "distance": 36.91171646118164,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 114722
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 24,
+              "barycentric": [
+                0.5,
+                0.3333333333333333,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                1.6823767373959224,
+                7.460267345110575,
+                77.4994428952535
+              ],
+              "clothAheadNative": -16.93297576904297,
+              "clothHit": {
+                "point": [
+                  -4.066694259643555,
+                  -8.466875076293945,
+                  77.49944305419922
+                ],
+                "distance": 36.93297576904297,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 113682
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 24,
+              "barycentric": [
+                0.6666666666666666,
+                0.16666666666666666,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                1.8598444884022076,
+                7.429005205631255,
+                77.55014896392822
+              ],
+              "clothAheadNative": -17.303714752197266,
+              "clothHit": {
+                "point": [
+                  -4.5905561447143555,
+                  -8.627485275268555,
+                  77.5501480102539
+                ],
+                "distance": 37.303714752197266,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 113686
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 25,
+              "barycentric": [
+                0.6666666666666666,
+                0.16666666666666666,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                2.073322609066963,
+                7.433853745460509,
+                77.90426890055339
+              ],
+              "clothAheadNative": -17.509845733642578,
+              "clothHit": {
+                "point": [
+                  -5.0771942138671875,
+                  -8.549415588378906,
+                  77.90426635742188
+                ],
+                "distance": 37.50984573364258,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 114729
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 304,
+              "barycentric": [
+                0.16666666666666666,
+                0.16666666666666666,
+                0.6666666666666666
+              ],
+              "pointNative": [
+                0.1482714699612564,
+                7.460789978504181,
+                76.54816468556722
+              ],
+              "clothAheadNative": -16.656597137451172,
+              "clothHit": {
+                "point": [
+                  -0.3812848925590515,
+                  -9.187385559082031,
+                  76.54816436767578
+                ],
+                "distance": 36.65659713745117,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 111045
+              }
+            },
+            {
+              "object": "Requiem Fit / Tri Groin 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 304,
+              "barycentric": [
+                0.16666666666666666,
+                0.3333333333333333,
+                0.5
+              ],
+              "pointNative": [
+                0.14827147115521538,
+                7.432622015476226,
+                76.31567398707071
+              ],
+              "clothAheadNative": -16.669239044189453,
+              "clothHit": {
+                "point": [
+                  -0.3849053978919983,
+                  -9.228090286254883,
+                  76.315673828125
+                ],
+                "distance": 36.66923904418945,
+                "object": "Skirt / continuous opaque cloth",
+                "evaluatedTriangle": 110005
+              }
+            }
+          ],
+          "status": "FAIL"
+        }
+      },
+      "scope": "Horizontal radial first hits on actual continuous cloth, testing visible source skin only. Explicitly hidden original underwear is replaced by the owned closed garment; original geometry/weights remain protected. No skin/thigh exclusion or signed body winding.; authorised curved-waist opening uses its actual measured upper boundary; selected covered nodes/interiors must remain nonempty",
+      "coveredOriginalUnderwear": [
+        "Tri Chest 1",
+        "Tri Groin 1"
+      ],
+      "actualWaistBoundary": {
+        "method": "Actual source quad-boundary upper loop with evaluated outer-face positions; cyclic radial interpolation, not the generator sag formula",
+        "measuredVertices": 288,
+        "minimumHeightNative": 85.60000419616699,
+        "maximumHeightNative": 86.99999809265137,
+        "measuredOriginXYNative": [
+          -1.3262338656422393e-14,
+          2.799436434708898
+        ]
+      }
+    }
+  },
+  "obsoleteFlatROINegative": {
+    "status": "PASS historical flat ROI distinguishes the authorised exposed curved waist",
+    "review": {
+      "status": "FAIL",
+      "zNative": [
+        64.5,
+        87
+      ],
+      "warningClearanceNative": 0.2,
+      "samples": {
+        "node": {
+          "counts": {
+            "selected": 1056,
+            "visible": 995,
+            "hiddenOrInterior": 61,
+            "missingClothHits": 33,
+            "outsideCloth": 0,
+            "belowWarningClearance": 0
+          },
+          "minimumClothAheadNative": 0.24878692626953125,
+          "maximumClothAheadNative": 7.5598955154418945,
+          "examples": [
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 10,
+              "pointNative": [
+                -4.900289202192099e-10,
+                -3.096267580986023,
+                86.05573654174805
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 11,
+              "pointNative": [
+                0.2932495251297951,
+                -3.1336313486099243,
+                86.06280326843262
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 15,
+              "pointNative": [
+                0.9513610601425171,
+                -3.172350227832794,
+                86.05935096740723
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 17,
+              "pointNative": [
+                3.993285894393921,
+                -2.4929414689540863,
+                86.20450019836426
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 20,
+              "pointNative": [
+                1.9149874150753021,
+                -2.9675129055976868,
+                86.11848831176758
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 22,
+              "pointNative": [
+                3.175591826438904,
+                -2.6572930812835693,
+                86.1811637878418
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 24,
+              "pointNative": [
+                5.426103472709656,
+                -1.8832600116729736,
+                86.54256820678711
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 25,
+              "pointNative": [
+                6.34177565574646,
+                -1.19278222322464,
+                86.95469856262207
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 128,
+              "pointNative": [
+                -4.960818561494662e-10,
+                9.259488582611084,
+                85.77609062194824
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 130,
+              "pointNative": [
+                1.1430928856134415,
+                9.37041163444519,
+                86.47114753723145
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 131,
+              "pointNative": [
+                1.9910374283790588,
+                9.215417504310608,
+                86.39768600463867
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 132,
+              "pointNative": [
+                3.0576616525650024,
+                8.636965155601501,
+                86.50555610656738
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 175,
+              "pointNative": [
+                5.586341023445129,
+                7.0259034633636475,
+                86.58376693725586
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 182,
+              "pointNative": [
+                0.5536283180117607,
+                9.246730208396912,
+                86.84000015258789
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 186,
+              "pointNative": [
+                0.49816686660051346,
+                9.327725768089294,
+                86.18710517883301
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 472,
+              "pointNative": [
+                2.544979155063629,
+                -2.803170680999756,
+                86.14995956420898
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 478,
+              "pointNative": [
+                4.057769775390625,
+                8.051771521568298,
+                86.94018363952637
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 920,
+              "pointNative": [
+                -4.900289202192099e-10,
+                -3.096267580986023,
+                86.05573654174805
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 922,
+              "pointNative": [
+                -0.2932495251297951,
+                -3.1336313486099243,
+                86.06280326843262
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "node",
+              "vertex": 925,
+              "pointNative": [
+                -0.9513610601425171,
+                -3.172350227832794,
+                86.05935096740723
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            }
+          ],
+          "status": "FAIL"
+        },
+        "triangleInterior": {
+          "counts": {
+            "selected": 17262,
+            "visible": 15348,
+            "hiddenOrInterior": 1914,
+            "missingClothHits": 640,
+            "outsideCloth": 0,
+            "belowWarningClearance": 0
+          },
+          "minimumClothAheadNative": 0.2702960968017578,
+          "maximumClothAheadNative": 9.020755767822266,
+          "examples": [
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 3,
+              "barycentric": [
+                0.16666666666666666,
+                0.16666666666666666,
+                0.6666666666666666
+              ],
+              "pointNative": [
+                4.780834416548411,
+                -2.082674329479535,
+                86.69901529947917
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 3,
+              "barycentric": [
+                0.16666666666666666,
+                0.3333333333333333,
+                0.5
+              ],
+              "pointNative": [
+                4.7695840398470555,
+                -2.005862394968669,
+                86.89684867858887
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 3,
+              "barycentric": [
+                0.3333333333333333,
+                0.16666666666666666,
+                0.5
+              ],
+              "pointNative": [
+                4.887837966283162,
+                -1.9364674141009648,
+                86.92791938781738
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.16666666666666666,
+                0.16666666666666666,
+                0.6666666666666666
+              ],
+              "pointNative": [
+                0.056518545574434746,
+                -2.959040453036626,
+                86.4243745803833
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.16666666666666666,
+                0.3333333333333333,
+                0.5
+              ],
+              "pointNative": [
+                0.05651854556207096,
+                -2.8880159060160318,
+                86.60806814829508
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.16666666666666666,
+                0.5,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                0.056518545549707186,
+                -2.8169913589954376,
+                86.79176171620686
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.16666666666666666,
+                0.6666666666666666,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                0.056518545537343395,
+                -2.745966811974843,
+                86.97545528411865
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.3333333333333333,
+                0.16666666666666666,
+                0.5
+              ],
+              "pointNative": [
+                0.1130370916512622,
+                -2.8928378721078234,
+                86.60931905110677
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                0.11303709163889841,
+                -2.8218133250872293,
+                86.79301261901855
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.3333333333333333,
+                0.5,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                0.11303709162653464,
+                -2.750788778066635,
+                86.97670618693033
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.5,
+                0.16666666666666666,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                0.16955563772808965,
+                -2.8266352911790213,
+                86.79426352183025
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.5,
+                0.3333333333333333,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                0.1695556377157259,
+                -2.755610744158427,
+                86.97795708974202
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 4,
+              "barycentric": [
+                0.6666666666666666,
+                0.16666666666666666,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                0.22607418380491712,
+                -2.7604327102502184,
+                86.97920799255371
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 5,
+              "barycentric": [
+                0.16666666666666666,
+                0.16666666666666666,
+                0.6666666666666666
+              ],
+              "pointNative": [
+                0.2749491047539182,
+                -2.837684551874796,
+                86.79669221242268
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 5,
+              "barycentric": [
+                0.16666666666666666,
+                0.3333333333333333,
+                0.5
+              ],
+              "pointNative": [
+                0.26730547961372814,
+                -2.9101144274075823,
+                86.61292552947998
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 5,
+              "barycentric": [
+                0.16666666666666666,
+                0.5,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                0.25966185447353796,
+                -2.9825443029403687,
+                86.42915884653726
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 5,
+              "barycentric": [
+                0.16666666666666666,
+                0.6666666666666666,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                0.25201822933334783,
+                -3.054974178473154,
+                86.24539216359456
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 5,
+              "barycentric": [
+                0.3333333333333333,
+                0.16666666666666666,
+                0.5
+              ],
+              "pointNative": [
+                0.21843055867709077,
+                -2.9038871328035984,
+                86.61174774169922
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 5,
+              "barycentric": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "pointNative": [
+                0.21078693353690064,
+                -2.976317008336385,
+                86.4279810587565
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            },
+            {
+              "object": "Requiem Fit / Tri Chest 0",
+              "kind": "triangleInterior",
+              "evaluatedTriangle": 5,
+              "barycentric": [
+                0.3333333333333333,
+                0.5,
+                0.16666666666666666
+              ],
+              "pointNative": [
+                0.20314330839671052,
+                -3.048746883869171,
+                86.24421437581381
+              ],
+              "clothAheadNative": null,
+              "clothHit": null
+            }
+          ],
+          "status": "FAIL"
+        }
+      },
+      "scope": "Horizontal radial first hits on actual continuous cloth, testing visible source skin only. Explicitly hidden original underwear is replaced by the owned closed garment; original geometry/weights remain protected. No skin/thigh exclusion or signed body winding.",
+      "coveredOriginalUnderwear": [
+        "Tri Chest 1",
+        "Tri Groin 1"
+      ]
+    }
+  },
+  "historicalV8": {
+    "status": "PASS",
+    "zNative": [
+      64.5,
+      87
+    ],
+    "warningClearanceNative": 0.2,
+    "samples": {
+      "node": {
+        "counts": {
+          "selected": 1379,
+          "visible": 1126,
+          "hiddenOrInterior": 253,
+          "missingClothHits": 0,
+          "outsideCloth": 0,
+          "belowWarningClearance": 0
+        },
+        "minimumClothAheadNative": 0.41939544677734375,
+        "maximumClothAheadNative": 9.362417221069336,
+        "examples": [],
+        "status": "PASS"
+      },
+      "triangleInterior": {
+        "counts": {
+          "selected": 22042,
+          "visible": 17840,
+          "hiddenOrInterior": 4202,
+          "missingClothHits": 0,
+          "outsideCloth": 0,
+          "belowWarningClearance": 0
+        },
+        "minimumClothAheadNative": 0.44806671142578125,
+        "maximumClothAheadNative": 10.60245132446289,
+        "examples": [],
+        "status": "PASS"
+      }
+    },
+    "scope": "Horizontal radial first hits on evaluated continuous cloth only; nodes and true interior samples on visible source-skin/retained-underwear union, excluding end hems; no signed body winding"
+  },
+  "inputFilesUnchanged": true,
+  "scope": "Actual saved neutral scenes and an in-memory removed surface patch; not full solid containment, animation, native or artistic acceptance"
+}
