@@ -679,7 +679,11 @@ local function shouldTrackAttack()
     if cfg.enabled == false or core.isWorldPaused() then return false end
     if not self.controls then return false end
     if Actor.getStance(self) ~= Actor.STANCE.Weapon then return false end
-    return self.controls.use ~= self.ATTACK_TYPE.NoAttack
+    if self.controls.use == self.ATTACK_TYPE.NoAttack then return false end
+    -- The engine can accept an unequip or a stagger instead of the requested
+    -- reverse. Start its stamina clock only when its actual windup begins.
+    local tempo = self.type==Player and I.RequiemAttackTempo
+    return not (tempo and tempo.isChopAwaitingWindup and tempo.isChopAwaitingWindup())
 end
 
 local function onUpdate(dt)

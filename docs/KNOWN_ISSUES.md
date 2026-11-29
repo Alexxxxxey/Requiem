@@ -1,10 +1,34 @@
 ## Airborne attacks and ground Chops — 2026-11-29
 
-TESTED in OpenMW 0.51 for the stock weapon groups. The Kimodo follow-through
+TESTED in OpenMW 0.51 for the stock weapon groups. The Mixamo follow-through
 was checked with consecutive inputs, a delayed input during the idle return
-and a complete return with no input. Unusual third-party
+and a complete return with no input. FIXED / TESTED for the reverse cut that
+froze even as its Hit key fired. The exported controller ranges and the
+rendered weapon hand were both checked. The physical forward step was checked
+on level ground in both camera views. Actual measured travel varies around the
+16-unit target with native walking acceleration. TESTED with the active mod list: three presses during the
+follow-through yielded one reverse, a press in the last frames of the return
+still reversed, and sheathing after a buffered tap spent stamina only for
+the opening swing. Contact on stairs and steep slopes remains UNTESTED. Unusual third-party
 attack animations with custom phase markers remain UNTESTED.
 [Conditions and native checks](DESIGN/COMBAT.md#airborne-weapon-input-and-alternating-one-hand-chops--2026-11-29).
+
+The one-handed Slash uses the shared standing right-foot step. For a Slash
+begun in motion, lower-body playback on stopping and strafing was compared
+with the original Slash in OpenMW 0.51. Separate moving Slash footwork is
+deferred. Contact of the standing step on stairs and steep slopes remains
+UNTESTED. [Standing step](DESIGN/COMBAT.md#standing-right-foot-step).
+[Slash checks](DESIGN/COMBAT.md#one-handed-slash).
+
+The first-person Chop and Slash now follow the same input windows as third
+person. The first-person wrist and blade trajectories were compared with the
+third-person banks for both rigs. Native playback covered the common and beast
+rigs at 60° vertical FOV. Custom first-person skeletons remain UNTESTED.
+[First-person checks](DESIGN/COMBAT.md#first-person-chop-and-slash).
+
+DEFERRED. A dedicated input for a deliberate grounded one-handed Thrust
+is still to be designed. The temporary presentation uses the alternating
+cuts in both views. [Current behavior](DESIGN/COMBAT.md#temporary-one-handed-thrust-presentation).
 
 ## One-handed standing stance — 2026-11-29
 
@@ -752,6 +776,13 @@ fit are UNTESTED. No old art or NPC/game changes.
 [Six sheets and exact prompts](assets/character_visuals/ashlander_ritual_travel_women_v1/README.md).
 
 ## Ashlander female camp clothing concepts — 2026-11-17
+
+2026-11-29 · FIXED / TESTED. The green Ahemmusa wrap showed pale dots
+across the hip and its binding. The Erabenimsun shirt had a central back
+groove, a sharp underbust crease and repeated painted bands above the
+sash. Checked both fixes on stock female Robert in OpenMW 0.51.
+[Green wrap](assets/character_visuals/ahemmusa_moranar_robert/sage_wrap_openmw.jpg) ·
+[Shirt folds](assets/character_visuals/erabenimsun_moranar_robert/waist_folds_openmw.jpg).
 
 2026-11-29 · FIXED / TESTED in OpenMW 0.51. Reduced the repeated grain
 and dye mottling in the remaining playable camp sets. Checked the material

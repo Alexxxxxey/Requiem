@@ -13,6 +13,12 @@ The right ankle is 14 game units ahead of the left, and the left toes point
 22° outward. Both knees stay soft. The feet remain planted through a quiet
 breathing cycle. The beast rig keeps its native raised heels.
 
+An upright standing opener advances the actor with the right foot. The left
+foot follows to re-establish the stance at the new position. A reverse cut
+uses the planted right foot; with one input the foot settles after the reverse
+window closes. A walk, run or crouch during the swing takes over the legs.
+[Standing right-foot step](COMBAT.md#standing-right-foot-step).
+
 TESTED in OpenMW 0.51 on a male and female Dunmer and a male Argonian.
 The pose returned after walking, attacking, and drawing the weapon again.
 Checked the dagger, longsword, one-handed axe and mace, and the separate

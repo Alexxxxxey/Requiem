@@ -85,7 +85,8 @@ function M.new()
         if (torso ~= native and torso ~= body) or (right ~= native and right ~= hand)
             or (idle and left ~= native and left ~= body) then stop(); return end
 
-        if gait:match('left$') or gait:match('right$') then
+        local lateral = gait:match('left$') or gait:match('right$')
+        if lateral then
             if not turnToMovement then gait=gait:gsub('left$','strafeleft'):gsub('right$','straferight') end
         elseif moving and turnToMovement and math.abs(s) > threshold and math.abs(s) >= .40*math.abs(f) then
             gait = gait .. (s < 0 and 'left' or 'right')
@@ -99,13 +100,14 @@ function M.new()
         local grip = 'requiemcarry'..gait
         stop()
         if not anim.hasGroup(self,wanted) or not anim.hasGroup(self,grip) then return end
-        local start = anim.getTextKeyTime(self,native..(idle and ': start' or ': loop start'))
+        local startKey = (idle or lateral) and 'start' or 'loop start'
+        local start = anim.getTextKeyTime(self,native..': '..startKey)
         local last = anim.getTextKeyTime(self,native..(idle and ': stop' or ': loop stop'))
         local time = anim.getCurrentTime(self,native)
         if not time or not start or not last or last <= start or time < start then return end
         local phase = (time-start)/(last-start) % 1
         local function play(name, priority, lanes)
-            controller.playBlendedAnimation(name,{priority=priority,blendMask=lanes,startKey='loop start',
+            controller.playBlendedAnimation(name,{priority=priority,blendMask=lanes,startKey=startKey,
                 stopKey='loop stop',startPoint=phase,loops=2147483647,forceLoop=true,autoDisable=true,speed=speed})
             return anim.isPlaying(self,name)
         end

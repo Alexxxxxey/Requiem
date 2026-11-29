@@ -11,18 +11,54 @@ existing player movement owner.
 python3 tools/build_ground_carry.py --check "$SWIM_SOURCE_DIR"
 python3 tools/test_ground_carry.py "$SWIM_SOURCE_DIR"
 python3 tools/build_ground_chops.py --check "$SWIM_SOURCE_DIR"
-python3 tools/test_ground_chops.py
+python3 tools/test_ground_chops.py "$SWIM_SOURCE_DIR"
 python3 tools/check_project.py --test tools/test_ground_chop_animation.lua
 ```
 
-The grounded Chop builder reads the 65-frame Kimodo upper-body take and fits
-its curves to both native rigs. The end of one follow and the start of its
-reverse use the same source samples. The test checks each exported joint
-across the overlap and the reversible idle path. To regenerate the motion,
+The first-person cut builder also reads the stock `xbase_anim.1st.kf`.
+Both first-person skeletons use its armed stance. The builder transfers
+each body rig's torso motion into the first-person clavicle, copies the arm
+rotation curves and keeps the first-person finger and hilt placement.
+Both views use the same cut and follow samples. The asset test compares
+the exported wrists, blade orientation and tip against the matching body
+bank in actor space.
+
+The third-person ground Chop source is `One Hand Sword Combo.fbx`. To sample it again:
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python tools/import_mixamo_motion.py -- \
+  --source "$HOME/Downloads/One Hand Sword Combo.fbx" --motion-kind melee \
+  --output docs/assets/mixamo_sword_combo_20261129
+```
+
+The [import receipt](assets/mixamo_sword_combo_20261129/import_receipt.json)
+records the FBX digest and frame rate. The builder uses zero-based source
+samples 25–35 and 55–63 for the two cuts and 35–55 for their continuous link.
+It closes the other link through the opening backswing, fits the elbow plane
+on each native rig and maps the palm to the native closed grip. The melee
+capture also retains the hips, knees, ankles and toe pads. Both views retain
+the recorded pelvis motion. The third-person builder fits fixed-length legs
+to the standing stance and right-foot arc on each rig. The runtime and the
+extracted Bip01 forward track share `combat.standingAttackStepDistance`.
+The ground-cut owner requests native forward walking for a stationary opener
+and uses the actor's measured horizontal displacement to brake. The extracted
+track supplies the stride with animation-driven movement enabled.
+Rebuild both third-person KFs after tuning it. The rear foot compensates for
+the advancing body until contact, then steps up to the new stance. During the first cut
+the foot stays forward through `carry`. The subsequent `home` segment
+returns it after a single cut. During a reverse cut the foot returns between
+`reach` and `poised`. A fresh opener can retrace a partial single-cut return.
+The `foot plant` marker identifies banks with lower-body tracks. Markers are
+written in chronological order so each controller extends through the final
+key. The asset tests sample the planted ankle and toe at 60 Hz and check the
+foot arc, contact, continuity into early and late reverses, and the idle pose.
+
+Passing `--source kimodo` to the same builder reproduces the previous pair.
+To regenerate the motion,
 run `tools/kimodo_motion_study.py` against the official SOMA-RP-v1.2 model
 with `--constraints-only --device cpu --duration 2.167 --steps 70 --seed 71`
 and the [saved constraints](assets/ground_chops_20261129/constraints.json).
-The build input contains the named upper-body joint positions and global
+The Kimodo build input contains the named upper-body joint positions and global
 rotations from the generated take. [Generation settings and source digest](assets/ground_chops_20261129/kimodo.json).
 
 ## Surface swimming animation assets — 2026-11-25

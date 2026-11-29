@@ -47,7 +47,15 @@ local Actor = types.Actor
 local Weapon = types.Weapon
 local swimMelee = require('scripts.Requiem.swim_melee').new()
 local airborne = require('scripts.Requiem.airborne_attack')
-local groundChop, savedChopSide
+local groundChop, resetGroundChopOnLoad
+local function groundChopOwner()
+    if not groundChop then groundChop=require('scripts.Requiem.ground_chop_animation').new(input.getRangeActionValue) end
+    if resetGroundChopOnLoad then
+        groundChop.reset()
+        resetGroundChopOnLoad=false
+    end
+    return groundChop
+end
 local physicalGroup, deniedGroup, airUseLatch
 
 local activeAttack = false
@@ -331,9 +339,11 @@ local function capturePowerCommitment()
     local threshold = number(moveCfg.movementInputThreshold, 0.05)
     local forward = number(controls.movement, 0.0)
     local side = number(controls.sideMovement, 0.0)
+    local standingStep = groundChop and groundChop.isSteppingFromRest()
+    if standingStep then forward,side=0,0 end
     local magnitude = math.sqrt(forward * forward + side * side)
     local subtype = currentWeaponSubtype()
-    local sprinting = sprintRequested()
+    local sprinting = not standingStep and sprintRequested()
     local charge = sprinting and chargeUnlocked(subtype)
 
     powerChargeActive = charge
@@ -830,9 +840,14 @@ local function suppressAirInput(held)
     return true
 end
 
+local function isChopAwaitingWindup()
+    return groundChop ~= nil and groundChop.awaitingWindup()
+end
+
 local function isMeleeAttackActive()
     if core.isWorldPaused() then return false end
     if self.controls.use == self.ATTACK_TYPE.NoAttack then return false end
+    if isChopAwaitingWindup() then return false end
     local profileName = getProfile()
     return profileName ~= nil and getProfileConfig(profileName) ~= nil
 end
@@ -1106,12 +1121,16 @@ local function onUpdate(dt)
     end
 end
 
-local function onFrame(_dt)
+local function onFrame(dt)
 
+    -- A save can restore a held visual before the player skeleton is available.
+    if resetGroundChopOnLoad and I.AnimationController and I.AnimationController.playBlendedAnimation
+        and animation.hasAnimation(self) then groundChopOwner() end
     local held = physicalUseHeld()
+    local pressed = held and not lastPhysicalUseHeld
     lastPhysicalUseHeld = held
     if suppressAirInput(held) then return end
-    if groundChop then groundChop.update(powerPostReleaseRemaining) end
+    if groundChop then groundChop.update(core.isWorldPaused() and 0 or dt*core.getSimulationTimeScale()) end
     if cfg.enabled == false then return end
 
     if (autoReleaseEnabled() or swimmingWindup) and powerAutoReleaseLatched then
@@ -1123,6 +1142,14 @@ local function onFrame(_dt)
                 if requiemDebugEnabled() then print('[Requiem:PowerAttackAuto] LATCH RELEASE | physical Use released | auto-release latch cleared') end
             end
         end
+        return
+    end
+
+    -- A released tap still gets a real windup after the complete follow-through.
+    -- An admitted reverse cut can end the previous Power recovery early.
+    local comboUse = groundChop and groundChop.comboInput(pressed, activeAttack)
+    if comboUse ~= nil then
+        self.controls.use = comboUse
         return
     end
 
@@ -1223,8 +1250,7 @@ local function getChargeStrikeState()
 end
 
 local function onLoad(data)
-    savedChopSide=data and data.nextChopSide
-    if groundChop then groundChop.load(savedChopSide) end
+    resetGroundChopOnLoad=true
     physicalGroup=nil
     deniedGroup=data and data.deniedGroup
     airUseLatch=data and data.airUseLatch==true
@@ -1288,11 +1314,12 @@ if I.AnimationController and I.AnimationController.addPlayBlendedAnimationHandle
                 options.blendMask, options.blendmask = 0, 0
             end
         elseif group=='weapononehand' and I.AnimationController.playBlendedAnimation then
-            if not groundChop then
-                groundChop=require('scripts.Requiem.ground_chop_animation').new()
-                groundChop.load(savedChopSide)
+            local chained = groundChopOwner().apply(group,options,powerPostReleaseRemaining)
+            if chained and powerPostReleaseRemaining > 0 then
+                powerPostReleaseRemaining, powerFinalStopRemaining = 0, 0
+                powerMovementPhase = 'NONE'
+                resetPowerCommitment()
             end
-            groundChop.apply(group,options)
         end
     end)
 end
@@ -1315,7 +1342,8 @@ if requiemDebugEnabled() then print('[Requiem:AttackTempo] v0.87b armed | CHARGE
 return {
     interfaceName = 'RequiemAttackTempo',
     interface = {
-        version = 11,
+        version = 12,
+        isChopAwaitingWindup = isChopAwaitingWindup,
         isPowerMovementLocked = isPowerMovementLocked,
         getPowerMovementLockState = movementLockState,
         isPowerCommitmentActive = isPowerCommitmentActive,
@@ -1328,8 +1356,7 @@ return {
     },
     engineHandlers = {
         onSave = function()
-            return {nextChopSide=groundChop and groundChop.save() or savedChopSide,
-                deniedGroup=deniedGroup,airUseLatch=airUseLatch or nil}
+            return {deniedGroup=deniedGroup,airUseLatch=airUseLatch or nil}
         end,
         onFrame = onFrame,
         onUpdate = onUpdate,

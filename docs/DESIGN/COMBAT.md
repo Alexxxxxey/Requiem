@@ -11,32 +11,171 @@ Swimming retains its Normal Thrust. Magical levitation uses its usual rules.
 On land in third person, a drawn one-handed melee weapon with the left hand
 empty alternates Chop from the character’s right and left. The weapon remains
 in the right hand. After crossing the body it rises on the side where it
-finished. A second Chop picks up the moving arm there. With no further input
-the hand lingers on that side and then settles into the low carry. An input
-during that return picks up the current pose. A Power Chop can keep the
-side pose through its longer input lock. Starting a Chop selects the side. Releasing it
-advances the sequence, including a miss. Slash, Thrust and interrupted
-windups leave the next side available. The current save stores the next side.
-The upper-body clips have silent pose markers. OpenMW’s original Chop supplies
+finished. During phase 4 (`reach` to `poised`) one or more fresh presses
+request exactly one reverse Chop. The arm completes that phase at its
+original speed. At `poised` the next windup begins even if the button was
+already released. During phase 5 (`relax` to `carry`) a fresh press interrupts
+the return immediately and the reverse windup picks up the current arm pose.
+These windows also apply after a miss or a Power Chop. An accepted reverse
+ends any remaining Power recovery commitment and starts its own Normal/Power
+clock. Holding through the previous swing alone does not request a reverse.
+Once the hand reaches low carry,
+the next Chop starts from the right. Direction is derived from the active
+follow-through. Interrupting the sequence or loading into the neutral stance
+clears the pending press and starts a fresh series.
+The visual clips have silent pose markers. OpenMW’s original Chop supplies
 the contact, damage direction, stamina and Normal/Power clocks.
+
+TESTED in OpenMW 0.51 with the active mod list. A 46 ms tap released during
+phase 4 and three separate taps during phase 4 both produced one reverse.
+Phase 5 presses began the opposite windup within 17–33 ms of the test input,
+including a press near low carry. Tests covered Power openers, a held reverse
+that reached Power, and right–left–right with a separate press for each cut.
+Sheathing after a buffered tap cancelled the reverse without a stamina charge.
 
 TESTED in OpenMW 0.51. Two Normal and two Power Chops from alternating
 sides each generated one contact on the same target. A Slash between two
 Chops preserved their order. Airborne clicks, holding through landing, jumping
 during preparation and an airborne bow shot produced no attack Hit or release.
 An airborne punch was also blocked, and two consecutive underwater attacks
-played as Normal Thrust. The next grounded bow shot fired. The standard shield, two-handed and
-first-person attack groups remained available. Export checks measure the
+played as Normal Thrust. The next grounded bow shot fired. The standard shield and two-handed
+attack groups remained available. Export checks measure the
 hand and blade crossing and descending on both common and beast skeletons.
-The two cuts and their connecting arcs come from a single constrained Kimodo
-take fitted to the native upper body. In the supplied Skyrim reference
-(`IMG_0963.MOV`, approximately 1.1–1.8 s), the right hand stays on the
-left as the blade rises into the reverse cut. The exported wrist stays on
-the corresponding side throughout both connecting arcs on both skeletons.
-In OpenMW 0.51 the reverse cut started from the side pose for both a Normal
-pair and a Power pair. A delayed input picked up the hand partway through
-the return. Three Normal and two Power cuts each produced one health loss on
-the target. [Continuous in-game recording](../assets/ground_chops_20261129/linked-chops.webp).
+The active trial uses the first two cuts from Mixamo's `One Hand Sword Combo.fbx`.
+In the raised right-hand pose the blade extends behind the opposite shoulder.
+The recorded arm sweeps down across the body and stays on the left to start
+the reverse cut. The [standing step](#standing-right-foot-step) uses the right
+foot to advance the player on the opening cut.
+Walk, run and sneak take the legs while the arms
+continue the cut. Each cut requires its own input. The previous upper-body
+Kimodo pair remains reproducible.
+
+TESTED in OpenMW 0.51 with the Mixamo assets. Three ordinary and two Power
+cuts gave five separate health decreases on the target. Immediate follow-ups
+and later inputs during the return selected the opposite clip.
+On the female rig a single cut settled to idle and a step begun during a
+subsequent Chop played the forward walk beneath the upper-body swing.
+The export check compares the recorded elbow, forearm and grip directions to
+both game rigs, and matches each bone across the two cuts and the idle return.
+[Same-camera comparison in OpenMW](../assets/mixamo_sword_combo_20261129/chop-comparison.webp).
+
+TESTED with the earlier footwork in OpenMW 0.51. Two standing cuts left the actor
+at the same world position. Starting or stopping a walk or run during a cut
+switched the active lower-body group; crouching selected the native sneak pose.
+On the Argonian, three Normal and two Power inputs each damaged the target
+once. The exported feet were checked on both rigs for support drift, toe
+clearance, placement at contact and continuity into the opposite cut.
+[Standing footwork in OpenMW](../assets/mixamo_sword_combo_20261129/chop-footwork.webp).
+
+FIXED / TESTED. The foot-plant marker previously shortened every KF bone
+controller to 7.0, the reverse windup. Its gameplay clock still reached Hit
+while the rendered arm stayed raised. Both banks extend to their respective
+final key. The Mixamo side pose flows straight into recovery. OpenMW playback
+with a marker on the weapon hand confirmed the reverse cut on a short tap.
+With the active mod list, a rapid pair alternated and two isolated cuts both
+opened from the right. Loading a save made during the first follow restored
+the low stance and the next press opened from the right.
+[Rendered wrist before and after](../assets/mixamo_sword_combo_20261129/reverse-chop-fix.webp).
+
+### Standing right-foot step
+
+DECIDED / IMPLEMENTED. An upright one-handed opening swing from rest, with the
+left hand empty, takes a real step forward on land. The distance target is
+16 game units. The right foot lifts 6.5 units and reaches another 12 units
+ahead of the advancing body. The rear foot supports the opening step and
+then lifts to catch up. The actor keeps the ground gained. Actual travel
+depends on native acceleration, available room and whether the player takes
+over movement.
+
+A single cut brings the right foot back to its ready stance after the reverse
+input window closes. A buffered or late left cut uses the planted right foot
+and returns it during its follow-through. It adds no second advance. A fresh
+right opener can retrace an unfinished return; only the remaining fraction
+of that step can add distance. Manual movement takes over the legs and the
+native collision system resolves the path. Both views use the standing
+advance for Chop, Slash and Thrust. Power from rest keeps its standing
+commitment.
+
+TESTED in OpenMW 0.51 with the active mod list. Back-to-back inputs gave two
+native hit keys and one forward advance in both views, with either value of
+`player movement ignores animation`. A sideways attack retained its lateral
+path. A strafe started during an opener took over the legs. The Argonian's
+held opener registered as standing Power. A tall obstacle limited the same
+advance to 5.1 units. In a three-cut series only the two right cuts advanced
+the player. The skeleton checks cover extracted
+root travel, the rear sole's world position during the authored advance, toe
+clearance, and continuity into the reverse and the ready stance.
+[Standing advance at game speed](../assets/mixamo_sword_combo_20261129/standing-advance.webp).
+
+### One-handed Slash
+
+DECIDED / IMPLEMENTED. A grounded third-person Slash with the left hand
+empty uses the same two Mixamo cuts for the arms and chest as Chop. The
+opening cut crosses from right to left. The next cut picks up the opposite
+side during the same follow-through and return windows described above.
+OpenMW selects the actual attack type for each swing. Slash keeps its native
+windup, Hit key and follow timing. A moving Slash keeps its native lower-body
+track or the current gait. A Slash begun at rest uses the standing step.
+
+TESTED in OpenMW 0.51. For a Slash begun in motion the legs kept the original weapon group after a
+sidestep stopped and the original left/right walk groups during strafing.
+The torso and both arms played the right then left cut. Two successive
+Slash hits on one target each dealt damage and paid stamina once. Releasing
+side movement between cuts let OpenMW select Chop, and moving forward
+selected Thrust. The active mod list also passed the direction and bone-group checks.
+[Two Slash attacks in OpenMW](../assets/mixamo_sword_combo_20261129/slash-arms.webp).
+
+### Temporary one-handed Thrust presentation
+
+DECIDED / IMPLEMENTED. A grounded player with a drawn one-handed melee
+weapon and a free left hand uses the alternating Chop arm motion when OpenMW
+selects Thrust, including attacks made while moving forward. Both camera
+views use the existing phase 4 buffer and phase 5 interruption. Returning
+to idle restores the right-side opener. Moving Thrusts keep the current gait
+or native lower-body track. A Thrust begun at rest uses the standing step.
+
+The underlying Thrust supplies its native Hit key, damage direction and
+Normal/Power handling. Swimming retains its dedicated Normal Thrust.
+A new player input for deliberate land thrusts is deferred.
+
+TESTED in OpenMW 0.51 with the active mod list, walking forward with a
+longsword in each view. Two taps during phase 4 produced one reverse cut.
+Both swings damaged the target as Thrust and paid stamina once each. After
+a Power opener, pressing during phase 5 started the reverse on the next
+frame. Changing from forward to sideways movement between attacks produced
+a right-hand opener with a Thrust hit and a reverse with a Slash hit.
+An isolated press after the return opened from the right in both views.
+Underwater, four inputs per view covered tapping at rest, holding while
+moving sideways, and tapping or holding while swimming forward. Each
+produced one Normal Thrust hit key and one stamina payment.
+
+### First-person Chop and Slash
+
+DECIDED / IMPLEMENTED. Grounded one-handed cuts with a free left hand use
+the same five phases in both views. The first-person weapon arm takes its
+windup, cut and follow-through from the corresponding third-person rig.
+The shoulder includes the body's turn, and the wrist and blade follow the
+recorded path in actor space, including the blade roll. Both can leave the
+screen. The first cut opens from the right and the reverse starts on the
+left. The active clip, native Hit and Requiem attack clock determine the
+transition in both views.
+
+During phase 4, a fresh press requests one reverse at `poised`. During
+phase 5 it starts the reverse from the current pose. Reaching `carry`
+restores the right-side opener. The common and beast first-person banks
+use the stock first-person grip in idle and the third-person phase markers.
+The attack animates only the weapon arm, fingers and weapon attachment.
+
+TESTED in OpenMW 0.51. Ten input sequences in the active mod profile produced
+the same 19 native Hit keys and stamina payments in each view. The set covered
+rapid taps during phase 4, immediate phase 5 reversals, Normal/Power cuts and
+sheathing with a reverse queued. The assigned windup and strike durations
+matched across views. The largest observed difference in the full follow
+duration was 13 ms. The exported wrist paths agree within 0.03 game units
+relative to each rig's resting neck through the cut and follow-through.
+Blade orientations agree within 0.05° in both directions. The two normal
+Chops were recorded from both cameras on the Dunmer, and the reverse Power
+Slash was played on the Argonian. [Both views at game speed](../assets/mixamo_sword_combo_20261129/first-person-cuts.webp).
 
 ## Melee while swimming — 2026-11-28
 

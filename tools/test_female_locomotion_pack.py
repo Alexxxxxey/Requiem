@@ -7,20 +7,23 @@ from build_kimodo_run_animation import ROOT
 from build_offhand_throw_animation import read_kf,tracks,animation_keys,boundary_value
 from test_kimodo_run_animation import world_pose,intersecting_triangles
 
-def check_skin(data,body,count=241):
-    channels=tracks(read_kf(data));keys=animation_keys(read_kf(data));rig=body['bones']
+def check_skin(data,body,count=241,time_range=None,reference_pose=None):
+    bank=read_kf(data);channels=tracks(bank);rig=body['bones']
+    if time_range is None:
+        keys=animation_keys(bank);time_range=(min(keys.values()),max(keys.values()))
     bind={n:np.array(b['world'])for n,b in rig.items()};inverse={n:np.linalg.inv(m)for n,m in bind.items()};meshes=[]
+    reference=bind if reference_pose is None else reference_pose
     for row in body['meshes']:
         if not any(k in row['name']for k in ['Upper Leg','Knee','Ankle','Foot']):continue
         v=np.array(row['vertices']);f=np.array(row['faces']);left=v[:,0]<0
         meshes.append((row,np.column_stack([v,np.ones(len(v))]),left,f[left[f].all(axis=1)],f[(~left[f]).all(axis=1)]))
     hits=[];exact=0;gaps=[]
-    for stamp in np.linspace(min(keys.values()),max(keys.values()),count):
+    for stamp in np.linspace(*time_range,count):
         world=world_pose(channels,stamp,rig,bind);le=[];re=[];lt=[];rt=[]
         for side in ['L','R']:
             for a,b in [('Thigh','Calf'),('Calf','Foot')]:
                 a,b='Bip01 '+side+' '+a,'Bip01 '+side+' '+b
-                assert abs(np.linalg.norm(world[a][:3,3]-world[b][:3,3])-np.linalg.norm(bind[a][:3,3]-bind[b][:3,3]))<1e-4
+                assert abs(np.linalg.norm(world[a][:3,3]-world[b][:3,3])-np.linalg.norm(reference[a][:3,3]-reference[b][:3,3]))<1e-4
         for row,v,left,lf,rf in meshes:
             p=np.zeros((len(v),3))
             for bone,entries in row['weights'].items():

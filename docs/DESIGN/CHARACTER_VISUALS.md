@@ -2291,6 +2291,11 @@ diffuse atlas as the runtime texture. Matched idle views in OpenMW 0.51
 cover the front, back and hem of the plain dress and both variants at
 full length. [Back detail before and after](../assets/character_visuals/ahemmusa_moranar_robert/linen_openmw.jpg).
 
+2026-11-29 · FIXED / TESTED. The sage hip wrap and its stepped binding now
+use fine, irregular yarns. The three diagonal folds keep their original
+shading. Verified the front, reverse and lower border on stock female Robert
+in OpenMW 0.51. [Hip wrap before and after](../assets/character_visuals/ahemmusa_moranar_robert/sage_wrap_openmw.jpg).
+
 #### Movement on stock Robert — 2026-11-28
 
 TESTED visually in OpenMW 0.51. Two female Dunmer wore the production
@@ -2465,6 +2470,14 @@ shirt, trousers and rust sash with short, irregular fibres. The binding,
 patch stitches and painted folds retain their original placement. Compared
 front, rear, waist, trousers and full-length idle views in OpenMW 0.51.
 [Matched workwear details](../assets/character_visuals/erabenimsun_moranar_robert/woven_cloth_openmw.jpg).
+
+2026-11-29 · FIXED / TESTED. The shirt back bridges the groove along the
+spine. The panel below the bust falls towards the sash with shallow local
+gathers. The diagonal facing follows the revised surface, and the torso
+atlas softens the former horizontal bands of shadow. Checked the changed
+area against the body, underwear, trousers and sash in eight Blender poses.
+OpenMW 0.51 checks cover the standing front, side and back and sampled
+walking and running poses. [Front and back comparison](../assets/character_visuals/erabenimsun_moranar_robert/waist_folds_openmw.jpg).
 
 ### Earlier V18 fitting
 

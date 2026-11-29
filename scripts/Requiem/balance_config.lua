@@ -9744,6 +9744,10 @@ local config = {
         -- Recovery = follow animation after the hit.
         -- The sums preserve the v0.55c post-release totals, but redistribute time
         -- toward a fast decisive strike and a slower/heavier recovery.
+        -- Forward travel of an upright one-handed opening cut (world units).
+        -- Rebuild the ground cut KFs after changing the distance.
+        standingAttackStepDistance = 16.0,
+        standingAttackStepSettleSeconds = 0.10, -- limit correction after the foot plants
         attackTempo = {
             enabled = true,
             debugLogging = true,

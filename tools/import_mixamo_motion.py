@@ -38,7 +38,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--motion-kind', choices=('locomotion', 'furniture', 'locomotion-set'), default='locomotion')
+    p.add_argument('--motion-kind', choices=('locomotion', 'furniture', 'locomotion-set', 'melee'), default='locomotion')
     args = p.parse_args(sys.argv[sys.argv.index('--')+1:])
     raw = args.source.read_bytes()
     source_hash = hashlib.sha256(raw).hexdigest()
@@ -72,6 +72,15 @@ def main():
     rest_points = np.array([matrix.translation[:] for matrix in bind])@basis.T
     assert rest_points[names.index('LeftUpLeg'), 0] > rest_points[names.index('RightUpLeg'), 0]
     assert rest_points[names.index('LeftToeBase'), 2] > rest_points[names.index('LeftFoot'), 2]
+    mapping = NATIVE_MAP
+    children = DIRECTION_CHILDREN
+    if args.motion_kind == 'melee':
+        wanted = set(mapping.values()) | {s+'Hand'+f+'1' for s in ('Right','Left') for f in ('Index','Pinky')}
+        indices = [i for i,n in enumerate(names) if n in wanted]
+        parents = [indices.index(parents[i]) if parents[i] in indices else -1 for i in indices]
+        names = [names[i] for i in indices]
+        bind = [bind[i] for i in indices]
+        positions, rotations = positions[:,indices], rotations[:,indices]
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out/'motion.npz', posed_joints=positions,
@@ -79,13 +88,13 @@ def main():
                         source_bind_world=np.array([np.array(m) for m in bind]))
     fps = bpy.context.scene.render.fps/bpy.context.scene.render.fps_base
     (out/'skeleton.json').write_text(json.dumps(dict(names=names, parents=parents, fps=fps,
-        native_bone_map=NATIVE_MAP, direction_children=DIRECTION_CHILDREN,
+        native_bone_map=mapping, direction_children=children,
         representation='Mixamo source bind-relative global rotation deltas; Y-up,+Z-forward; not SOMA'), indent=2)+'\n')
     receipt = dict(source_file=args.source.name, source_sha256=source_hash,
                    motion_kind=args.motion_kind,
                    source_modified=False, action=action.name, frame_range=[first, last],
                    frames=len(positions), fps=fps, duration_seconds=(last-first)/fps,
-                   root_forward_meters=forward, native_bone_map=NATIVE_MAP,
+                   root_forward_meters=forward, native_bone_map=mapping,
                    scope='Direct Mixamo-to-native authoring input; not Kimodo inference or SOMA retarget',
                    source_motion_sha256=hashlib.sha256((out/'motion.npz').read_bytes()).hexdigest())
     assert hashlib.sha256(args.source.read_bytes()).hexdigest() == source_hash

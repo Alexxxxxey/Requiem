@@ -8,6 +8,7 @@ import numpy as np
 from bake_furniture_contacts import rig_fk
 from build_ground_carry import ARM, CHAIN, DIRECTIONS, ROOT, bank_for, cycle
 from build_surface_swim import animation_keys, local_matrix, matrix_quaternion, sample, tracks, unit
+from test_female_locomotion_pack import check_skin
 
 
 def check_stance(bank, native, rig):
@@ -47,6 +48,41 @@ def check_stance(bank, native, rig):
     assert np.linalg.norm(wrists[0]-wrists[-1])<.02 and np.ptp(wrists,axis=0).max()>.4, (rig,'idle breathing')
 
 
+def check_crossover(fk, arm, stock, keys, cues, name, carrier, feet, running):
+    start, end = (keys[name+': loop '+k] for k in ('start','stop'))
+    base, last = (cues[carrier+': loop '+k] for k in ('start','stop'))
+    duration = end-start
+    assert abs((start-keys[name+': start'])-(base-cues[carrier+': start'])) < .00001
+    stride = np.asarray(sample(stock['Bip01'],last)[1])-sample(stock['Bip01'],base)[1]
+    stride[2] = 0
+    legs = {n:ch for n,ch in arm.items() if n in CHAIN[:3] or n.endswith(('Thigh','Calf','Foot','Toe0'))}
+
+    def feet_at(phase):
+        t = start+(phase%1)*duration
+        world = fk({n:sample(ch,t)[:2] for n,ch in legs.items()})
+        return np.array([[world['Bip01 '+side+' '+joint][:3,3] for joint in ('Foot','Toe0')]
+                         for side in ('L','R')]) + math.floor(phase)*stride
+
+    phases = np.arange(96)/96
+    poses = np.array([feet_at(p) for p in phases])
+    difference = poses[:,1,0]-poses[:,0,0]
+    crossed = difference[:,0]<0
+    assert difference[:,1].min()>24 and difference[:,0].min() < -12, (name,'right must cross in front')
+    assert difference[:,0].max()>20 and np.sum(crossed!=np.roll(crossed,1))==2, (name,'alternating crossover')
+    lift = np.ptp(poses[:,:,:,2],axis=0)
+    assert np.all(lift > (9 if running else 5)), (name,'foot lift',lift)
+    for i, side in enumerate(('left','right')):
+        contact = feet[side]
+        planted = feet_at(contact+.025)[i]
+        for elapsed in np.linspace(.015,.39 if running else .50,17):
+            drift = np.linalg.norm(feet_at(contact+elapsed)[i]-planted,axis=1)
+            assert drift.max()<.09, (name,side,'sliding support',drift)
+    for phase in phases:
+        xy = sample(arm['Bip01'],start+phase*duration)[1][:2]
+        stock_xy = sample(stock['Bip01'],base+phase*(last-base))[1][:2]
+        assert np.allclose(xy,stock_xy,atol=.06), (name,'root motion')
+
+
 def check(meshes, rig):
     folder = ROOT/'Animations'/rig
     shared = ROOT/'Animations/xbase_anim'
@@ -56,6 +92,14 @@ def check(meshes, rig):
     bank = bank_for(folder/'requiem_ground_carry.kf')
     check_stance(bank, native, rig)
     arm, keys = tracks(bank), animation_keys(bank)
+    bones = json.loads((ROOT/'docs/assets/sleep_motion_20261120/rigs'/
+                       (('xbase_animkna' if beast else 'xbase_anim')+'.json')).read_text())['bones']
+    fk = rig_fk(bones)
+    if not beast:
+        body_file = ('docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json'
+                     if rig=='xbase_anim_female' else 'docs/assets/run_baseline_robert_20261119/male_body.json')
+        body = json.loads((ROOT/body_file).read_text())
+        reference = fk({n:sample(ch,cues['idle: start'])[:2] for n,ch in stock.items()})
     neutral_hand = local_matrix(sample(stock[ARM[3]],cues['idle: start']))[:3,:3]
     original_grip = local_matrix(sample(stock['Weapon Bone'], cues['idle1h: start']))
     stock_elbow = local_matrix(sample(stock[ARM[2]],cues['weapontwowide: thrust max attack']))
@@ -73,18 +117,23 @@ def check(meshes, rig):
             cases.extend(('jog', direction) for direction in ('back','backleft','backright'))
         for prefix, direction in cases:
             source = mode+('back' if direction.startswith('back') else 'forward')
-            fixed = direction.startswith('strafe')
-            if fixed:
+            lateral = direction.removeprefix('strafe') in ('left','right')
+            if lateral:
                 source=mode+direction.removeprefix('strafe')
             donor = donors.get(source,native)
             group = 'requiemjogback' if source=='runback' else source
-            carrier = mode+direction+'1h' if direction in ('left','right') else source+'1h'
+            carrier = source+'1h'
             name = 'requiemground'+prefix+direction
             _,b,feet = cycle(donor,group) if prefix=='jog' else cycle(native,carrier)
             start,period,_ = cycle(bank,name)
-            assert abs(period-b)<.0001 and keys[name.replace('ground','carry')+': start']==start
-            # Resolve forward in the authored torso plane, including the rotated side gaits.
-            yaw = math.radians(DIRECTIONS[direction] * (.5 if direction in ('left','right') else .25))
+            assert abs(period-b)<.0001 and keys[name.replace('ground','carry')+': start']==keys[name+': start']
+            if lateral:
+                check_crossover(fk,arm,stock,keys,cues,name,carrier,feet,mode=='run')
+                if not beast and direction in ('left','right'):
+                    result = check_skin((folder/'requiem_ground_carry.kf').read_bytes(),body,97,
+                                        (keys[name+': start'],start+period),reference)
+                    assert not result['intersections'], (rig,name,result['intersections'])
+            yaw = math.radians(DIRECTIONS[direction] * .25)
             forward = np.array((-math.sin(yaw), math.cos(yaw), 0.))
             upper_angles, wrist_reach, elbow_angles = [], [], []
             for t in np.linspace(start,start+period,65):
@@ -123,7 +172,10 @@ def check(meshes, rig):
             original=tracks(donor)
             base,length,contacts=cycle(donor,group)
             for foot, phase in feet.items():
-                for bone in ('Bip01 L Thigh','Bip01 R Calf','Bip01 L UpperArm','Bip01 L Hand'):
+                donor_joints = ['Bip01 L UpperArm','Bip01 L Hand']
+                if not lateral:
+                    donor_joints.extend(('Bip01 L Thigh','Bip01 R Calf'))
+                for bone in donor_joints:
                     q=unit(sample(arm[bone],start+phase*period)[0])
                     q0=unit(sample(original[bone],base+contacts[foot]*length)[0])
                     assert abs(q@q0)>math.cos(math.radians(4)/2), (rig,name,foot,bone)
