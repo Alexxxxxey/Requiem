@@ -1111,7 +1111,7 @@ local function onFrame(_dt)
     local held = physicalUseHeld()
     lastPhysicalUseHeld = held
     if suppressAirInput(held) then return end
-    if groundChop then groundChop.update() end
+    if groundChop then groundChop.update(powerPostReleaseRemaining) end
     if cfg.enabled == false then return end
 
     if (autoReleaseEnabled() or swimmingWindup) and powerAutoReleaseLatched then

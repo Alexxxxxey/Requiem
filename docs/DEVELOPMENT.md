@@ -15,6 +15,16 @@ python3 tools/test_ground_chops.py
 python3 tools/check_project.py --test tools/test_ground_chop_animation.lua
 ```
 
+The grounded Chop builder reads the 65-frame Kimodo upper-body take and fits
+its curves to both native rigs. The end of one follow and the start of its
+reverse use the same source samples. The test checks each exported joint
+across the overlap and the reversible idle path. To regenerate the motion,
+run `tools/kimodo_motion_study.py` against the official SOMA-RP-v1.2 model
+with `--constraints-only --device cpu --duration 2.167 --steps 70 --seed 71`
+and the [saved constraints](assets/ground_chops_20261129/constraints.json).
+The build input contains the named upper-body joint positions and global
+rotations from the generated take. [Generation settings and source digest](assets/ground_chops_20261129/kimodo.json).
+
 ## Surface swimming animation assets — 2026-11-25
 
 Extract the original `xbase_anim.kf`, `xbase_anim.nif`, `xbase_animkna.kf`

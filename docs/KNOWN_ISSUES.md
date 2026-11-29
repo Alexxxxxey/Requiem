@@ -1,6 +1,8 @@
 ## Airborne attacks and ground Chops — 2026-11-29
 
-TESTED in OpenMW 0.51 for the stock weapon groups. Unusual third-party
+TESTED in OpenMW 0.51 for the stock weapon groups. The Kimodo follow-through
+was checked with consecutive inputs, a delayed input during the idle return
+and a complete return with no input. Unusual third-party
 attack animations with custom phase markers remain UNTESTED.
 [Conditions and native checks](DESIGN/COMBAT.md#airborne-weapon-input-and-alternating-one-hand-chops--2026-11-29).
 
@@ -750,6 +752,16 @@ fit are UNTESTED. No old art or NPC/game changes.
 [Six sheets and exact prompts](assets/character_visuals/ashlander_ritual_travel_women_v1/README.md).
 
 ## Ashlander female camp clothing concepts — 2026-11-17
+
+2026-11-29 · FIXED / TESTED in OpenMW 0.51. Reduced the repeated grain
+and dye mottling in the remaining playable camp sets. Checked the material
+on the dressed female Dunmer in matched idle views.
+[Erabenimsun](assets/character_visuals/erabenimsun_moranar_robert/woven_cloth_openmw.jpg) ·
+[Zainab](assets/character_visuals/zainab_moranar_robert/woven_cloth_openmw.jpg).
+
+2026-11-29 · FIXED / TESTED. The bright, repeated dots in the ivory
+Ahemmusa linen read as a print across the back and skirt. Both variants
+now use the revised flax weave. [Matched OpenMW detail](assets/character_visuals/ahemmusa_moranar_robert/linen_openmw.jpg).
 
 2026-11-29 · FIXED / TESTED in OpenMW 0.51. The Ahemmusa shoulder stripe
 stretched over one strap and ended before the other. The Erabenimsun

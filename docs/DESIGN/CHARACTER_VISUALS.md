@@ -2283,6 +2283,14 @@ magnitude below 0.001 excluded). All worn triangle positions, normals and
 bone influences match the approved standing cut, per corner.
 [Before and after in OpenMW](../assets/character_visuals/ahemmusa_moranar_robert/neckline_openmw.jpg).
 
+2026-11-29 · FIXED / TESTED. The shared ivory linen uses fine warp and weft
+of varied width with short, irregular fibre highlights. Regular bright dots
+in the previous base weave looked like a second motif. The neckline, facing
+and hem retain their authored designs. Both packed scenes use the same
+diffuse atlas as the runtime texture. Matched idle views in OpenMW 0.51
+cover the front, back and hem of the plain dress and both variants at
+full length. [Back detail before and after](../assets/character_visuals/ahemmusa_moranar_robert/linen_openmw.jpg).
+
 #### Movement on stock Robert — 2026-11-28
 
 TESTED visually in OpenMW 0.51. Two female Dunmer wore the production
@@ -2391,6 +2399,13 @@ room. In the fitted front-side region the shirt clears the body, underwear
 and tunic in standing and T-pose. Checked the front and both oblique views
 on the same idle frame in OpenMW. [Matched in-game close-up](../assets/character_visuals/zainab_moranar_robert/shirt_side_fit.jpg).
 
+2026-11-29 · FIXED / TESTED. The blouse, brick wrap tunic and teal skirt
+use short, irregular fibre highlights with yarn spacing fitted separately to
+each fabric panel and trim. The apron diamonds, sash and hem retain their
+drawn motifs. Both tops were worn with the skirt on stock Robert in OpenMW
+0.51. Compared the cloth at torso, waist and skirt height and at full length.
+[Matched fabric details](../assets/character_visuals/zainab_moranar_robert/woven_cloth_openmw.jpg).
+
 ## Erabenimsun camp work clothes — 2026-11-25
 
 ### Erabenimsun workwear on stock Robert
@@ -2444,6 +2459,12 @@ three-quarter shoulder and waist. The packed workwear scene includes the
 revised mapping. Native triangle positions, normals and weights match the
 prior fitting per corner.
 [Rear shoulder and sash comparison](../assets/character_visuals/erabenimsun_moranar_robert/shoulder_sash_openmw.jpg).
+
+2026-11-29 · FIXED / TESTED. Reworked the mottled surface of the work
+shirt, trousers and rust sash with short, irregular fibres. The binding,
+patch stitches and painted folds retain their original placement. Compared
+front, rear, waist, trousers and full-length idle views in OpenMW 0.51.
+[Matched workwear details](../assets/character_visuals/erabenimsun_moranar_robert/woven_cloth_openmw.jpg).
 
 ### Earlier V18 fitting
 

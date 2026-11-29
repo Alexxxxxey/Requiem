@@ -10,8 +10,11 @@ Swimming retains its Normal Thrust. Magical levitation uses its usual rules.
 
 On land in third person, a drawn one-handed melee weapon with the left hand
 empty alternates Chop from the character’s right and left. The weapon remains
-in the right hand. The shoulder leads the downward diagonal and the recovery
-returns to the low carry. Starting a Chop selects the side. Releasing it
+in the right hand. After crossing the body it rises on the side where it
+finished. A second Chop picks up the moving arm there. With no further input
+the hand lingers on that side and then settles into the low carry. An input
+during that return picks up the current pose. A Power Chop can keep the
+side pose through its longer input lock. Starting a Chop selects the side. Releasing it
 advances the sequence, including a miss. Slash, Thrust and interrupted
 windups leave the next side available. The current save stores the next side.
 The upper-body clips have silent pose markers. OpenMW’s original Chop supplies
@@ -25,7 +28,15 @@ An airborne punch was also blocked, and two consecutive underwater attacks
 played as Normal Thrust. The next grounded bow shot fired. The standard shield, two-handed and
 first-person attack groups remained available. Export checks measure the
 hand and blade crossing and descending on both common and beast skeletons.
-[Two consecutive Chops shown side by side](../assets/ground_chops_20261129/alternating-chops.webp).
+The two cuts and their connecting arcs come from a single constrained Kimodo
+take fitted to the native upper body. In the supplied Skyrim reference
+(`IMG_0963.MOV`, approximately 1.1–1.8 s), the right hand stays on the
+left as the blade rises into the reverse cut. The exported wrist stays on
+the corresponding side throughout both connecting arcs on both skeletons.
+In OpenMW 0.51 the reverse cut started from the side pose for both a Normal
+pair and a Power pair. A delayed input picked up the hand partway through
+the return. Three Normal and two Power cuts each produced one health loss on
+the target. [Continuous in-game recording](../assets/ground_chops_20261129/linked-chops.webp).
 
 ## Melee while swimming — 2026-11-28
 
