@@ -114,12 +114,14 @@ def right_hand(native, running):
     return fit
 
 
-def append_frame(rows, stamp, pose):
+def append_frame(rows, stamp, pose, start_idle=False):
     for bone, values in pose.items():
         channels = rows.setdefault(bone,[[],[],[]])
         for index,(channel,value) in enumerate(zip(channels,values)):
             value=tuple(value)
-            if index==0 and channel and np.dot(value,channel[-1][1])<0:
+            # The idle root is also the reference for separately baked attack KFs.
+            # Preserve its native sign at that clip boundary.
+            if index==0 and channel and not (start_idle and bone=='Bip01') and np.dot(value,channel[-1][1])<0:
                 value=tuple(-v for v in value)
             if len(channel)>=2 and channel[-2][1]==channel[-1][1]==value:
                 channel.pop()
@@ -336,7 +338,7 @@ def build(meshes, rig):
                         (-entry,'start'),(0,'loop start'),(length,'loop stop'),(length,'stop')))
                 offset += length+.25
     for dt, pose in idle:
-        append_frame(rows, offset+dt, pose)
+        append_frame(rows, offset+dt, pose, start_idle=(dt==0))
     for group in ('requiemgroundidle', 'requiemcarryidle'):
         for dt, key in ((0,'start'),(0,'loop start'),(idle[-1][0],'loop stop'),(idle[-1][0],'stop')):
             labels.append((offset+dt, group+': '+key))
