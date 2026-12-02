@@ -162,13 +162,14 @@ def encode_dds(image, *, pixel_format='DXT1'):
     raw = io.BytesIO()
     image.save(raw, format='DDS', pixel_format=pixel_format)
     header = bytearray(raw.getvalue()[:128])
-    count = image.width.bit_length()
+    count = max(image.size).bit_length()
     struct.pack_into('<I', header, 8, struct.unpack_from('<I', header, 8)[0] | 0x20000)
     struct.pack_into('<I', header, 28, count)
     struct.pack_into('<I', header, 108, 0x401008)
     chunks = []
     for index in range(count):
-        level = image.resize((max(1, image.width >> index),)*2, Image.Resampling.LANCZOS)
+        size = (max(1, image.width >> index), max(1, image.height >> index))
+        level = image.resize(size, Image.Resampling.LANCZOS)
         buf = io.BytesIO()
         level.save(buf, format='DDS', pixel_format=pixel_format)
         chunks.append(buf.getvalue()[128:])

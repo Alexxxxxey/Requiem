@@ -29,7 +29,7 @@ function M.new(cfg, inputThreshold, readRange)
     local diveCfg = cfg.dive
     local context, flight, witness, native, deferred
     local previousSample, velocity
-    local surfaceGroup
+    local surfaceGroup, armedGroup
     local groundSample, descent, impact
     local groundDirection, jumpDirection
     local dispatching, previousFirst = false, false
@@ -44,6 +44,7 @@ function M.new(cfg, inputThreshold, readRange)
         return ok and not options.skip and time and time>=0
     end
     local function cancel()
+        if armedGroup then anim.cancel(self,armedGroup);armedGroup=nil end
         anim.cancel(self, group)
         anim.cancel(self, cfg.backwardGroup)
         if cfg.standingGroup then anim.cancel(self,cfg.standingGroup) end
@@ -90,11 +91,12 @@ function M.new(cfg, inputThreshold, readRange)
     local function showImpact()
         local name=impact.group
         if not anim.hasGroup(self,name) then return end
-        local a=anim.getTextKeyTime(self,name..': start')
+        local startKey=impact.fromJump and 'land' or 'start'
+        local a=anim.getTextKeyTime(self,name..': '..startKey)
         local b=anim.getTextKeyTime(self,name..': stop')
         if not a or a<0 or not b or b<=a then return end
         play(name,{priority=anim.PRIORITY.Movement,blendMask=anim.BLEND_MASK.All,
-            startKey='start',stopKey='stop',startPoint=impact.elapsed/impact.duration,
+            startKey=startKey,stopKey='stop',startPoint=impact.elapsed/impact.duration,
             speed=(b-a)/impact.duration,loops=0,autoDisable=true})
     end
 
@@ -113,6 +115,15 @@ function M.new(cfg, inputThreshold, readRange)
         if not cell or not cell.hasWater or p.z>=cell.waterLevel then return false end
         local floor=floorBelow(p.x,p.y,p.z)
         return floor and floor<require('scripts.Requiem.water_dive_target').highestSwimmableFloor(self,diveCfg)
+    end
+
+    local function beginImpact(name,duration,settleZ,fromJump)
+        if flight then finish(false) end
+        local settling=settleZ and context.z>settleZ
+        impact={group=name,cell=context.cell,z=context.z,elapsed=0,duration=duration,
+            fromJump=fromJump,hidden=firstPerson() or settling,
+            settling=settling and cfg.impact.contactSettleSeconds,settleZ=settleZ}
+        if not impact.hidden then showImpact() end
     end
 
     local function updateImpact(dt,runJump)
@@ -158,7 +169,7 @@ function M.new(cfg, inputThreshold, readRange)
         descent=nil
         -- A saved running jump still knows its departure support, even when
         -- the ordinary ground sampler hasn't seen a frame before this contact.
-        if not fall and runJump then fall={cell=runJump.cell,time=runJump.time,z=runJump.runZ} end
+        if not fall and runJump and runJump.runZ then fall={cell=runJump.cell,time=runJump.time,z=runJump.runZ} end
         if not fall or fall.cell~=context.cell then return end
         local plant=fall.standing or runJump and runJump.releasedMovement
         if not plant and context.time-fall.time<rules.minimumAirSeconds then return end
@@ -186,15 +197,10 @@ function M.new(cfg, inputThreshold, readRange)
                 and not lane:match('^run') and not lane:match('^walk')
                 and lane~='requiemsprintforward' and lane~='requiemsprintforwarddress' then return end
         end
-        if flight then finish(false) end
         -- A running takeoff carries horizontal inertia until the interpolated
         -- actor actually reaches its support. Start the plant at that height.
         local settleZ=floor and (runJump and runJump.releasedMovement and landingZ or floor+rules.floorTolerance)
-        local settling=settleZ and context.z>settleZ
-        impact={group=groupName,cell=context.cell,z=context.z,elapsed=0,
-            duration=duration,
-            hidden=firstPerson() or settling,settling=settling and rules.contactSettleSeconds,settleZ=settleZ}
-        if not impact.hidden then showImpact() end
+        beginImpact(groupName,duration,settleZ)
     end
     local function finishSwim()
         local resume=flight and flight.resume
@@ -226,7 +232,7 @@ function M.new(cfg, inputThreshold, readRange)
     end
     local function present()
         if not flight or flight.kind=='native' or firstPerson() then return false end
-        local name=flight.kind=='swim' and flight.bridge or flight.kind=='dive' and diveCfg.group or flight.bodyGroup
+        local name=flight.kind=='swim' and flight.bridge or flight.kind=='dive' and diveCfg.group or flight.clip or flight.bodyGroup
         if not anim.hasGroup(self,name) then return false end
         local phase = flight.phase
         local startKey = phase=='dive' and 'start' or phase=='rise' and 'start' or phase=='fall' and 'apex' or 'land'
@@ -247,9 +253,10 @@ function M.new(cfg, inputThreshold, readRange)
         end
         local duration=flight.duration or b-a
         local progress = math.min(1, flight.elapsed/duration)
-        local mask = (flight.kind=='dive' or flight.kind=='swim') and anim.BLEND_MASK.All or native and native.mask or context.mask
+        local mask = (flight.kind=='dive' or flight.kind=='swim' or flight.clip) and anim.BLEND_MASK.All or native and native.mask or context.mask
         cancel()
         if flight.kind=='swim' then surfaceGroup=name end
+        if flight.kind=='body' and flight.clip then armedGroup=name end
         local ok = play(name, {priority=anim.PRIORITY.Movement, blendMask=mask,
             startKey=startKey, stopKey=stopKey, startPoint=progress,
             speed=progress>=1 and 0 or (b-a)/duration, loops=0, autoDisable=false})
@@ -258,6 +265,7 @@ function M.new(cfg, inputThreshold, readRange)
     end
     local function landing()
         if flight and flight.kind=='swim' then return end
+        if flight and flight.side and not context.ground then return end
         if jumpDirection and jumpDirection.releasedMovement and flight and flight.kind=='body' and not context.ground then return end
         if flight and (flight.kind=='native' or flight.kind=='dive') then finish(false);return end
         if flight and flight.phase~='land' then
@@ -357,6 +365,8 @@ function M.new(cfg, inputThreshold, readRange)
             and context and not context.blocked and not impact then
             local ground=groundDirection
             local runGroup=context.runGroup
+            local suffix=context.armedSuffix
+            local standing,walking=context.standing,context.walking
             if ground and ground.cell==context.cell and context.time-ground.time<=cfg.witnessWindowSeconds then
                 -- Native leg yaw uses the movement axes even with zero air control.
                 -- Capture the actual launch axes, including side/back and analog input.
@@ -365,16 +375,24 @@ function M.new(cfg, inputThreshold, readRange)
                 jumpDirection={forward=length>0 and f/length or 0,side=length>0 and s/length or 0,
                     cell=ground.cell,time=context.time,airborne=not context.ground}
                 runGroup=ground.runGroup
-                if context.landAllowed and ground.runZ then
+                suffix,standing,walking=ground.armedSuffix,ground.standing,ground.walking
+                if ground.runZ and (context.landAllowed or ground.landingFoot) then
                     jumpDirection.runZ=ground.runZ
                     jumpDirection.runAction=ground.runAction
                     jumpDirection.useAction=ground.useAction
+                    jumpDirection.landingFoot=ground.landingFoot
                 end
+            elseif standing and suffix then
+                jumpDirection={forward=0,side=0,cell=context.cell,time=context.time,airborne=not context.ground}
             end
-            if runGroup or context.standing or context.walking or diveCfg and diveCfg.enabled and context.diveEligible then
+            local base=runGroup or standing and cfg.standingGroup or walking and cfg.walkingGroup
+            if base or diveCfg and diveCfg.enabled and context.diveEligible then
                 witness = {time=context.time, cell=context.cell,z=context.z,
-                    bodyGroup=runGroup or context.standing and cfg.standingGroup or context.walking and cfg.walkingGroup,
+                    bodyGroup=base,clip=base and suffix and base..suffix,
                     dive=context.diveEligible==true}
+                if witness.clip and jumpDirection and (standing or jumpDirection.landingFoot) then
+                    jumpDirection.landingClip=witness.clip
+                end
             end
         end
     end)
@@ -441,7 +459,7 @@ function M.new(cfg, inputThreshold, readRange)
         update = function(nextContext, dt)
             context=nextContext
             if context.paused then previousSample,velocity=nil,nil;suspendImpact();return end
-            local landedRun
+            local landedJump, landingFoot
             if context.blocked or context.swimming then
                 groundDirection,jumpDirection=nil,nil
             else
@@ -449,7 +467,12 @@ function M.new(cfg, inputThreshold, readRange)
                     groundDirection=groundDirection or {}
                     groundDirection.time,groundDirection.cell=context.time,context.cell
                     groundDirection.runGroup=context.runGroup
-                    groundDirection.runZ=context.runGroup and context.landAllowed and context.z or nil
+                    groundDirection.armedSuffix=context.armedSuffix
+                    groundDirection.standing,groundDirection.walking=context.standing,context.walking
+                    local suffix=context.armedSuffix or ''
+                    groundDirection.landingFoot=(context.runGroup or context.walking)
+                        and (suffix:match('^(left)') or suffix:match('^(right)')) or nil
+                    groundDirection.runZ=(context.runGroup and context.landAllowed or groundDirection.landingFoot) and context.z or nil
                     if groundDirection.runZ then
                         -- Camera-relative movement can rotate the actor axes in flight.
                         -- Track the bound action when available, or native axes for AutoMove.
@@ -465,11 +488,12 @@ function M.new(cfg, inputThreshold, readRange)
                     groundDirection.side=context.moving and context.sideAxis or 0
                 end
                 if jumpDirection then
-                    if not context.landAllowed then
+                    if not context.landAllowed and not (jumpDirection.landingFoot and context.armedSuffix) then
                         jumpDirection.runZ,jumpDirection.runAction,jumpDirection.releasedMovement=nil,nil,nil
                     end
-                    if jumpDirection.runZ and jumpDirection.airborne and context.ground and jumpDirection.cell==context.cell then
-                        landedRun=jumpDirection
+                    if (jumpDirection.runZ or jumpDirection.landingClip) and jumpDirection.airborne
+                        and context.ground and jumpDirection.cell==context.cell then
+                        landedJump=jumpDirection
                     end
                     if jumpDirection.cell~=context.cell or context.ground and jumpDirection.airborne
                         or not jumpDirection.airborne and context.time-jumpDirection.time>cfg.witnessWindowSeconds then
@@ -492,7 +516,20 @@ function M.new(cfg, inputThreshold, readRange)
                 previousFirst=first
                 return
             end
-            updateImpact(math.max(0,dt),landedRun)
+            updateImpact(math.max(0,dt),landedJump)
+            if landedJump and landedJump.landingClip and not impact and context.armedSuffix then
+                -- A standing takeoff always finishes on planted feet. A held
+                -- lateral launch can hand off directly to its leading foot.
+                if not landedJump.landingFoot or not context.moving or landedJump.releasedMovement then
+                    local p=context.position
+                    local floor=p and floorBelow(p.x,p.y,p.z)
+                    local settleZ=floor and p.z-floor<=cfg.impact.maxContactGap and floor+cfg.impact.standingFloorOffset
+                    beginImpact(landedJump.landingClip,cfg.impact.lightSeconds,settleZ,true)
+                else
+                    landingFoot=landedJump.landingFoot
+                    finish(true)
+                end
+            end
             if flight and flight.kind=='swim' then
                 if context.cell~=flight.cell or not context.swimming or not context.swimAllowed then
                     finish(false)
@@ -517,7 +554,8 @@ function M.new(cfg, inputThreshold, readRange)
                     descent.standing=witness.bodyGroup==cfg.standingGroup
                     descent.walking=witness.bodyGroup==cfg.walkingGroup
                 end
-                flight={kind=witness.bodyGroup and 'body' or 'native',bodyGroup=witness.bodyGroup,phase='rise', elapsed=0,
+                flight={kind=witness.bodyGroup and 'body' or 'native',bodyGroup=witness.bodyGroup,clip=witness.clip,phase='rise', elapsed=0,
+                    side=jumpDirection and jumpDirection.landingFoot,
                     cell=witness.cell,z=context.z,presented=false,
                     diveUntil=witness.dive and context.time+diveCfg.maximumActivationSeconds or nil}
                 witness=nil
@@ -549,7 +587,7 @@ function M.new(cfg, inputThreshold, readRange)
                         local remaining=velocity.z/context.gravity
                         flight.duration=flight.elapsed+remaining
                         if flight.presented and not first then
-                            local name=flight.bodyGroup
+                            local name=flight.clip or flight.bodyGroup
                             local now=anim.getCurrentTime(self,name)
                             local apex=anim.getTextKeyTime(self,name..': apex')
                             if now and now>=0 and apex and apex>now then anim.setSpeed(self,name,(apex-now)/remaining) end
@@ -571,6 +609,7 @@ function M.new(cfg, inputThreshold, readRange)
                 end
             end
             previousFirst=first
+            return landingFoot
         end,
         reset = function()
             clearImpact(false)
@@ -582,6 +621,17 @@ function M.new(cfg, inputThreshold, readRange)
                 anim.cancel(self,cfg.impact.hard)
             end
             finish(false)
+            -- A restored engine animation can predate this Lua instance.
+            for _,base in ipairs({group,cfg.backwardGroup,cfg.standingGroup,cfg.walkingGroup}) do
+                for _,grip in ipairs({'armed','shield'}) do
+                    anim.cancel(self,base..grip)
+                    if base==group or base==cfg.walkingGroup then
+                        anim.cancel(self,base..'left'..grip)
+                        anim.cancel(self,base..'right'..grip)
+                    end
+                end
+            end
+            anim.cancel(self,cfg.walkingGroup..'backshield')
             if diveCfg then
                 for _,name in ipairs(swimGroups) do anim.cancel(self,diveCfg.swimTransitionPrefix..name) end
             end
@@ -591,7 +641,10 @@ function M.new(cfg, inputThreshold, readRange)
         suspendImpact=suspendImpact,
         isPlanted=function() return impact~=nil end,
         -- Arm the lock before physics accepts movement on its first ground tick.
-        holdsMovement=function() return impact~=nil or descent and descent.standing or jumpDirection and jumpDirection.releasedMovement end,
+        holdsMovement=function()
+            return impact~=nil or descent and descent.standing or jumpDirection and
+                (jumpDirection.releasedMovement or jumpDirection.landingClip~=nil and not jumpDirection.landingFoot)
+        end,
         applyJumpDirection=function(actor,rawInputThreshold)
             if not jumpDirection or require('openmw.core').isWorldPaused()
                 or not self.cell or self.cell.id~=jumpDirection.cell
@@ -616,11 +669,11 @@ function M.new(cfg, inputThreshold, readRange)
         saveJumpDirection=function() return jumpDirection and jumpDirection.airborne and copy(jumpDirection) or nil end,
         loadJumpDirection=function(saved) jumpDirection=saved and copy(saved) end,
         saveImpact=function()
-            if impact then return {group=impact.group,cell=impact.cell,z=impact.z,
+            if impact then return {group=impact.group,fromJump=impact.fromJump,cell=impact.cell,z=impact.z,
                 duration=impact.duration,elapsed=impact.elapsed} end
         end,
         loadImpact=function(saved)
-            if saved and cfg.impact and (saved.group==cfg.impact.soft or saved.group==cfg.impact.hard or saved.group==cfg.impact.light)
+            if saved and cfg.impact and (saved.fromJump or saved.group==cfg.impact.soft or saved.group==cfg.impact.hard or saved.group==cfg.impact.light)
                 and saved.elapsed>=0 and saved.elapsed<saved.duration then
                 impact=copy(saved)
                 impact.hidden=true
@@ -629,7 +682,7 @@ function M.new(cfg, inputThreshold, readRange)
         isActive = function() return flight~=nil or descent~=nil or impact~=nil or jumpDirection~=nil end,
         getPhase = function() return impact and (impact.settling and 'contact' or 'impact') or flight and (flight.kind=='native' and 'pendingDive' or flight.phase) end,
         getGroup = function() return impact and impact.group or flight and flight.kind~='native'
-            and (flight.kind=='swim' and flight.bridge or flight.kind=='dive' and diveCfg.group or flight.bodyGroup) or nil end,
+            and (flight.kind=='swim' and flight.bridge or flight.kind=='dive' and diveCfg.group or flight.clip or flight.bodyGroup) or nil end,
     }
 end
 return M

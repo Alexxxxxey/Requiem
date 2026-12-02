@@ -2,21 +2,30 @@
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
 
+import sword_strafe
+
 from build_surface_swim import (CHAIN, ROOT, animation_keys, direction_frame, encode_sequence,
-                                local_matrix, matrix_quaternion, read_kf, sample, tracks, unit)
+                                local_matrix, matrix_quaternion, read_kf, rotate_joint, sample, tracks, unit)
 from bake_furniture_contacts import fit_pose_targets, rig_fk
 from build_dive_swim_transition import interpolate
 from build_swim_thrust import axis_rotation, without_wrist_roll
+
+BODIES = {'xbase_anim': 'run_baseline_robert_20261119/male_body.json',
+          'xbase_anim_female': 'bodies/female_fit_v1/robert_frame_study_v1/source_body.json',
+          'xbase_animkna': 'sleep_motion_20261120/rigs/xbase_animkna.json'}
 
 ARM = ['Bip01 R ' + name for name in ('Clavicle', 'UpperArm', 'Forearm', 'Hand')]
 Z = np.array((0., 0., 1.))
 DIRECTIONS = {'forward': 0, 'forwardleft': 45, 'forwardright': -45,
               'left': 0, 'right': 0, 'back': 0, 'backleft': -45, 'backright': 45,
               'strafeleft': 0, 'straferight': 0}
+CARRY_SHOULDER_LEAD = math.radians(37)  # Midway between the two lateral run cycles.
+CARRY_SHOULDER_SWING = .45
 
 
 def cycle(bank, group):
@@ -42,8 +51,8 @@ def foot_phase(phase, source, target):
     return (target['left']+mapped) % 1
 
 
-def shoulder_swing(bank, group):
-    """Periodic fore/aft timing of the sheathed upper arm, in the donor's footstep clock."""
+def arm_cycle(bank, group):
+    """Shoulder swing on the donor's own footstep clock."""
     donor = tracks(bank)
     start, duration, feet = cycle(bank, group)
     phases = np.arange(64) / 64
@@ -53,7 +62,8 @@ def shoulder_swing(bank, group):
         rotation = np.eye(3)
         for joint in (*CHAIN[:-1], *ARM[:2]):
             rotation = rotation @ local_matrix(sample(donor[joint], stamp))[:3, :3]
-        upper = rotation @ sample(donor[ARM[2]], stamp)[1]
+        elbow = sample(donor[ARM[2]], stamp)
+        upper = rotation @ elbow[1]
         angles.append(math.atan2(upper[1], -upper[2]))
 
     # Retain the stride and its asymmetry. A nearly fixed strafe shoulder has
@@ -66,10 +76,12 @@ def shoulder_swing(bank, group):
         swing = np.cos(2*np.pi*(phases - feet['left']))
     else:
         swing = 2*(swing-swing.min())/np.ptp(swing) - 1
-    return lambda phase: np.interp(phase, phases, swing, period=1.0)
+    def swing_at(phase):
+        return np.interp(phase, phases, swing, period=1.0)
+    return swing_at
 
 
-def right_hand(native, running):
+def right_hand(native, running, *, shield_sprint=False):
     bones, keys = tracks(native), animation_keys(native)
     rest = {n: sample(ch, keys['idle1h: start']) for n,ch in bones.items()
             if n in ARM or n.startswith('Bip01 R Finger') or n == 'Weapon Bone'}
@@ -84,34 +96,63 @@ def right_hand(native, running):
     neutral = local_matrix(sample(bones[wrist], keys['idle: start']))[:3,:3]
     hand = without_wrist_roll(local_matrix(sample(bones[wrist], hit))[:3,:3], neutral, fore_axis)
     shaft = hand @ local_matrix(rest['Weapon Bone'])[:3,1]
-    wrist_axis = unit(np.cross(fore_axis, shaft))
     pitch_axis = np.array((1., 0., 0.))
 
-    arc = 28. if running else 19.
-    mean_flexion = 36. if running else 25.
-    base_bend = axis_rotation(hinge, math.radians(mean_flexion)) @ straight
+    # Fit the closed native grip once. After this the blade is a rigid
+    # passenger of the hand, including when the ribs turn into a sidestep.
+    bend, pitch, arc, follow_gain = (29, -.32, 14, 6) if running else (23, -.42, 10, 6)
+    if shield_sprint:
+        bend, pitch, arc, follow_gain = 19, -.44, 13, 4
+    bend_angle = math.radians(bend)
+    base_bend = axis_rotation(hinge,bend_angle) @ straight
     reach = rest[elbow][1] + base_bend @ rest[wrist][1]
-    carry = (direction_frame((.085, 1., .015), (.20, 0., -1.))
-             @ direction_frame(base_bend @ shaft, reach).T)
-
+    hanging, blade = unit((.44 if running else .31,-.08,-1.)), unit((.48,.78,pitch))
+    radial = base_bend.T @ unit(reach)
+    cant = math.acos(np.clip(shaft @ radial,-1,1)) - math.acos(hanging @ blade)
+    hand = without_wrist_roll(axis_rotation(unit(np.cross(shaft,radial)),cant) @ hand,neutral,fore_axis)
+    grip = hand @ local_matrix(rest['Weapon Bone'])[:3,1]
+    relaxed = direction_frame(hanging,blade) @ direction_frame(reach,base_bend @ grip).T
+    if running and not shield_sprint:
+        # Give the closing elbow room beside the ribs as the shoulder swings back.
+        outward = axis_rotation(np.array((0.,1.,0.)),math.radians(-5))
+        relaxed = outward @ axis_rotation(pitch_axis,math.radians(-6)) @ relaxed
+    idle_chest = np.eye(3)
+    for n in CHAIN[:5]:
+        idle_chest = idle_chest @ local_matrix(sample(bones[n],keys['idle: start']))[:3,:3]
     def fit(pose, shoulder, swing, follow):
-        # Swing the humerus freely from the shoulder. The elbow folds on the
-        # backswing and the forearm changes direction slightly after the upper arm.
-        upper_world = axis_rotation(pitch_axis, math.radians(arc*swing - 12.)) @ carry
-        flexion = mean_flexion + arc*(.30*follow - .73*swing)
-        bend = axis_rotation(hinge, math.radians(flexion)) @ straight
-        fore_world = upper_world @ bend
-
-        # Cushion the blade pitch in the hand without steering the arm by the
-        # weapon tip. Keep the native socket and the closed finger transforms.
-        pitch = math.asin(np.clip((fore_world @ shaft)[2], -1., 1.))
-        desired_pitch = math.radians(1. + 5.*follow)
-        hand_pose = without_wrist_roll(axis_rotation(wrist_axis, desired_pitch-pitch) @ hand, neutral, fore_axis)
+        chest = np.eye(3)
+        for n in CHAIN[:5]:
+            chest = chest @ local_matrix(pose[n])[:3,:3]
+        ribs = chest @ idle_chest.T
+        heading = math.atan2(ribs[1,0],ribs[0,0])
+        upper_world = axis_rotation(Z,heading) @ axis_rotation(pitch_axis,math.radians(arc)*swing) @ relaxed
+        # The elbow trails the shoulder slightly as the arm reverses.
+        bend = axis_rotation(hinge,bend_angle+math.radians(follow_gain*follow-2*swing)) @ straight
         pose.update(rest)
         pose[upper] = [matrix_quaternion((shoulder.T @ upper_world).ravel()), *rest[upper][1:]]
         pose[elbow] = [matrix_quaternion(bend.ravel()), *rest[elbow][1:]]
-        pose[wrist] = [matrix_quaternion(hand_pose.ravel()), *rest[wrist][1:]]
+        pose[wrist] = [matrix_quaternion(hand.ravel()), *rest[wrist][1:]]
     return fit
+
+
+def lead_sword_shoulder(pose, world, left_room=0, right_room=0):
+    """Carry the right shoulder forward while keeping the donor's stride rhythm."""
+    right = world[ARM[0]] @ local_matrix(pose[ARM[1]])
+    left_socket = world['Bip01 Neck'] @ local_matrix(pose['Bip01 L Clavicle'])
+    left = left_socket @ local_matrix(pose['Bip01 L UpperArm'])
+    across = right[:3, 3] - left[:3, 3]
+    forward = unit(np.cross(Z,across))
+    if left_room:
+        rotate_joint(pose['Bip01 L UpperArm'],left_socket,forward,math.radians(left_room))
+    if right_room:
+        rotate_joint(pose[ARM[1]],world[ARM[0]],forward,math.radians(-right_room))
+    donor_yaw = math.atan2(across[1], across[0])
+    correction = CARRY_SHOULDER_LEAD + CARRY_SHOULDER_SWING * donor_yaw - donor_yaw
+    # The thighs branch at Spine. Turn the two chest joints above it and
+    # compensate at Head. Neck also parents the shoulder sockets on this rig.
+    rotate_joint(pose['Bip01 Spine1'], world['Bip01 Spine'], Z, .5*correction)
+    rotate_joint(pose['Bip01 Spine2'], world['Bip01 Spine1'], Z, .5*correction)
+    rotate_joint(pose['Bip01 Head'], world['Bip01 Neck'], Z, -correction)
 
 
 def append_frame(rows, stamp, pose, start_idle=False):
@@ -163,8 +204,8 @@ def stance_legs(native, is_beast):
     return bones, fk, {n:planted[n] for n in fixed.intersection(planted)}, fk(planted)
 
 
-def stance_frames(native, stance):
-    _, _, planted, solved = stance
+def stance_frames(native, stance, *, turn_chest=False):
+    _, fk, planted, solved = stance
     channels, keys = tracks(native), animation_keys(native)
     rest_time = keys['idle: start']
     fit = right_hand(native, running=False)
@@ -182,19 +223,95 @@ def stance_frames(native, stance):
         shoulder = np.eye(3)
         for n in (*CHAIN[:-1], ARM[0]):
             shoulder = shoulder @ local_matrix(pose[n])[:3,:3]
-        fit(pose, shoulder, .06*breath, .06*math.sin(2*math.pi*(phase-.08)))
+        fit(pose, shoulder, .08*breath, .08*math.sin(2*math.pi*(phase-.08)))
+        if turn_chest:
+            lead_sword_shoulder(pose, fk({n:v[:2] for n,v in pose.items()}))
         yield phase*length, pose
 
 
-def strafe_entry(rows, offset, duration, ready, landing, root, native_start):
+def standing_turn(guard, ready, first):
+    """Pivot around the stationary actor. Each sole stays in world space until its step."""
+    bones,fk,_,_ = guard
+    rest = fk({n:v[:2] for n,v in ready.items()})
+    # Native turn speed is 1 at 180 degrees/s. Two steps cover 60 degrees.
+    angle = math.radians(-60 if first=='R' else 60)
+    period = abs(angle)/math.pi
+    for phase in np.linspace(0.,1.,61):
+        if phase==0 or phase==1:
+            yield phase*period,ready
+            continue
+        targets,poles,soles = {},{},{}
+        support = 0.
+        for side in ('L','R'):
+            u = np.clip(2*phase-(0 if side==first else 1),0.,1.)
+            progress = u*u*(3-2*u)
+            lift = math.sin(math.pi*u)**2
+            # Subtract the heading already supplied by the engine.
+            turn = axis_rotation(Z,angle*(progress-phase))
+            prefix = 'Bip01 '+side+' '
+            thigh,calf,foot = (prefix+n for n in ('Thigh','Calf','Foot'))
+            hip,knee,ankle = (rest[n][:3,3] for n in (thigh,calf,foot))
+            target = turn@ankle + Z*(4.5*lift)
+            pole = knee-hip-(ankle-hip)*((knee[2]-hip[2])/(ankle[2]-hip[2]))
+            targets[foot],poles[foot] = target,target+turn@pole
+            soles[foot] = turn@rest[foot][:3,:3]
+            support += lift*(1 if side=='L' else -1)
+        pose = {n:list(v) for n,v in ready.items()}
+        pelvis = 'Bip01 Pelvis'
+        shift = np.array([2.3*support,.6*support,.65*abs(support)])
+        pose[pelvis][1] = pose[pelvis][1]+rest['Bip01'][:3,:3].T@shift
+        rotate_joint(pose['Bip01 Spine1'],rest['Bip01 Spine'],np.array((0.,1.,0.)),math.radians(2*support))
+        rotate_joint(pose['Bip01 R UpperArm'],rest['Bip01 R Clavicle'],np.array((1.,0.,0.)),
+                     math.radians(3*support))
+        solved,limited = fit_pose_targets({n:v[:2] for n,v in pose.items()},bones,fk,targets,poles,anatomical=True)
+        assert not limited, (first,phase,'turn reach')
+        world = fk(solved)
+        for side in ('L','R'):
+            prefix = 'Bip01 '+side+' '
+            foot = prefix+'Foot'
+            parent = world[bones[foot]['parent']][:3,:3]
+            solved[foot][0] = matrix_quaternion((parent.T@soles[foot]).ravel())
+            for joint in ('Thigh','Calf','Foot'):
+                bone = prefix+joint
+                pose[bone][:2] = solved[bone]
+        yield phase*period,pose
+
+
+def strafe_entry(rows, offset, duration, guard, ready, landing, travel, native_start, *, lead_left_elbow=False,
+                 delay_left_shoulder=False, soles=None):
     # Use the stock entrance clock to settle from ready into the first footfall.
-    for phase in np.linspace(0., 1., round(duration*60)+1)[:-1]:
+    _,fk,_,standing = guard
+    toes = ('Bip01 L Toe0','Bip01 R Toe0')
+    if soles:
+        def floor(world):
+            return min(world[n][2,3]+min(points @ world[n][2,:3]) for n,points in soles.items())
+        low = floor(fk({n:v[:2] for n,v in ready.items()}))
+        high = floor(fk({n:v[:2] for n,v in landing.items()}))
+    for phase in np.linspace(0., 1., round(duration*(120 if soles else 60))+1)[:-1]:
         weight = phase**2 * (3 - 2*phase)
         pose = {bone: [interpolate(a, b, weight, quaternion=(i == 0))
                        for i, (a, b) in enumerate(zip(ready[bone], values))]
                 for bone, values in landing.items()}
-        xy = sample(root, native_start + phase*duration)[1][:2]
-        pose['Bip01'][1] = (*xy, pose['Bip01'][1][2])
+        if lead_left_elbow:
+            # Pick up the free hand before the pelvis moves over the right foot.
+            elbow = 'Bip01 L Forearm'
+            pose[elbow][0] = interpolate(ready[elbow][0],landing[elbow][0],
+                                        weight+.65*weight*(1-weight),quaternion=True)
+        if delay_left_shoulder:
+            # Allow the rear thigh to pass before the open hand swings inward.
+            arm = 'Bip01 L UpperArm'
+            pose[arm][0] = interpolate(ready[arm][0],landing[arm][0],weight**1.6,quaternion=True)
+        xy = travel(native_start + phase*duration)
+        # Blending flexed knees to the moving pose can drive the support toe
+        # through the floor between the two grounded endpoint poses.
+        world = fk({n:v[:2] for n,v in pose.items()})
+        if soles:
+            # The captured walk rolls onto the forefoot. Keep the actual sole
+            # on the floor as its contact moves away from the toe joint.
+            lift = low+(high-low)*weight-floor(world)
+        else:
+            lift = max(0.,*(standing[n][2,3]-world[n][2,3] for n in toes))
+        pose['Bip01'][1] = (*xy, pose['Bip01'][1][2]+lift)
         append_frame(rows, offset + phase*duration, pose)
 
 
@@ -202,63 +319,57 @@ def bank_for(path):
     return read_kf(path.read_bytes())
 
 
-def crossover(stance, root, start, length, contacts, running):
-    """Keep the support foot at its footprint while the other foot crosses."""
-    bones, fk, base, rest = stance
-    root_start = np.asarray(sample(root, start)[1])[:2]
-    stride = np.asarray(sample(root, start + length)[1])[:2] - root_start
+def mirrored_shield_walk(stance, ready, bank, opposite):
+    """Reflect the opposite shield walk at its actual feet, including pelvis travel."""
+    bones, fk, _, _ = stance
+    source = tracks(bank)
+    start, duration, plants = cycle(bank,'requiemgroundshieldwalk'+opposite)
+    lower = [n for n in ready if n in CHAIN[:3] or n.endswith((' Thigh',' Calf',' Foot',' Toe0'))]
+    flip = np.diag((-1.,1.,1.))
+    bind = {n:np.asarray(bones[n]['world'])[:3,:3] for n in lower}
+    other = {n:n.replace(' L ',' @ ').replace(' R ',' L ').replace(' @ ',' R ') for n in lower}
+    chest = 'Bip01 Spine1'
+    standing = fk({n:v[:2] for n,v in ready.items()})
+    stride = sample(source['Bip01'],start+duration)[1][0]-sample(source['Bip01'],start)[1][0]
 
-    def ground(phase):
-        turn = math.floor(phase)
-        xy = np.asarray(sample(root, start + (phase - turn) * length)[1])[:2]
-        return xy - root_start + turn * stride
-
-    support = .42 if running else .53
-    height = 10.5 if running else 6.5
-    footprints = {side: ground(contact + support / 2) for side, contact in contacts.items()}
-    pelvis = 'Bip01 Pelvis'
-    root_rot = rest['Bip01'][:3, :3]
-    hip_rot = root_rot.T @ axis_rotation(Z, math.radians(39)) @ rest[pelvis][:3, :3]
-    # The rear knee opens with the left toes. The front knee tracks forward.
-    knee_directions = {'left': np.array((-37., 6., 24.)), 'right': np.array((10., 45., 24.))}
-
+    motion = {n:source[n] for n in (*lower,chest) if n in source}
+    first = fk({n:sample(c,start)[:2] for n,c in motion.items()})[chest][:3,:3]
     def fit(pose, phase):
-        cycle_pos = (phase - contacts['right']) % 1
-        bob = math.cos(4 * math.pi * (cycle_pos - .12))
-        offset = np.array((1.6 * math.sin(2 * math.pi * cycle_pos), 0.,
-                           -13.2 + (2.2 if running else 1.4) * bob))
-        lower = dict(base)
-        lower[pelvis] = [matrix_quaternion(hip_rot.ravel()), base[pelvis][1] + root_rot.T @ offset]
-        targets, poles = {}, {}
-        current = ground(phase)
-        for foot, side, sign in (('Bip01 L Foot', 'left', -1), ('Bip01 R Foot', 'right', 1)):
-            elapsed = phase - contacts[side]
-            swing = np.clip((elapsed % 1 - support) / (1 - support), 0., 1.)
-            # Zero horizontal velocity and acceleration where the foot plants or lifts.
-            weight = swing**3 * (10 + swing * (-15 + 6 * swing))
-            target = rest[foot][:3, 3].copy()
-            target[0] = sign * 3
-            target[1] += sign * 11
-            target[:2] += footprints[side] + (math.floor(elapsed) + weight) * stride - current
-            target[2] += height * math.sin(math.pi * swing)**2
-            targets[foot] = target
-            poles[foot] = target + knee_directions[side]
-        solved, limited = fit_pose_targets(lower, bones, fk, targets, poles, anatomical=True)
-        assert not limited, ('crossover beyond leg reach', phase)
-        world = fk(solved)
-        for foot in targets:
-            rotation = world[bones[foot]['parent']][:3, :3].T @ rest[foot][:3, :3]
-            solved[foot][0] = matrix_quaternion(rotation.ravel())
-        # The thighs are children of Spine on the native rigs. Restore the
-        # donor chest orientation above that branch to preserve both foot plants.
-        chest = 'Bip01 Spine1'
-        chest_world = np.eye(3)
-        for n in CHAIN[:4]:
-            chest_world = chest_world @ local_matrix(pose[n])[:3, :3]
-        for n in base:
-            pose[n][:2] = solved[n]
-        pose[chest][0] = matrix_quaternion((world['Bip01 Spine'][:3, :3].T @ chest_world).ravel())
-    return fit
+        world = fk({n:sample(c,start+phase*duration)[:2] for n,c in motion.items()})
+        mirrored = {}
+        for n in lower:
+            donor = other[n]
+            transform = np.eye(4)
+            transform[:3,:3] = flip @ world[donor][:3,:3] @ bind[donor].T @ flip @ bind[n]
+            transform[:3,3] = flip @ world[donor][:3,3]
+            mirrored[n] = transform
+        # The reflection reverses the root heading by half a turn. Express the
+        # same world-space pelvis and feet under the standing root so OpenMW
+        # can blend either sidestep directly to idle at any footfall.
+        mirrored['Bip01'][:3,:3] = standing['Bip01'][:3,:3]
+        for n,transform in mirrored.items():
+            parent = bones[n]['parent']
+            local = np.linalg.solve(mirrored[parent],transform) if parent else transform
+            pose[n][:2] = [matrix_quaternion(local[:3,:3].ravel()),local[:3,3]]
+        # The capture uses the rig's bind lengths. The drawn stance has
+        # slightly different shin/thigh lengths. Fit those to the same soles.
+        targets = {}
+        for side in ('L','R'):
+            calf,foot = ('Bip01 '+side+' '+joint for joint in ('Calf','Foot'))
+            pose[calf][1],pose[foot][1] = ready[calf][1],ready[foot][1]
+            targets[foot] = mirrored[foot][:3,3]
+        legs,limited = fit_pose_targets({n:pose[n][:2] for n in lower},bones,fk,targets)
+        assert not limited, ('mirrored walk beyond reach',opposite,phase)
+        for n in legs:
+            pose[n][:2] = legs[n]
+        # Share the capture's weight shift above the hips with the weapon-only carry.
+        for n in (*CHAIN[3:], 'Bip01 L Clavicle','Bip01 R Clavicle'):
+            pose[n][:2] = ready[n][:2]
+        rock = flip @ world[chest][:3,:3] @ first.T @ flip
+        pose[chest][0] = matrix_quaternion((mirrored['Bip01 Spine'][:3,:3].T @ rock @ standing[chest][:3,:3]).ravel())
+        for n in ('Bip01 L UpperArm','Bip01 L Forearm','Bip01 L Hand'):
+            pose[n][0] = interpolate(ready[n][0],pose[n][0],.25,quaternion=True)
+    return fit, round(duration*60), -stride, {'left':plants['right'],'right':plants['left']}
 
 
 def build(meshes, rig):
@@ -267,8 +378,7 @@ def build(meshes, rig):
     native = bank_for(meshes/('xbase_animkna.kf' if is_beast else 'xbase_anim.kf'))
     native_tracks = tracks(native)
     stance = stance_legs(native,is_beast)
-    idle = list(stance_frames(native, stance))
-    native_keys = animation_keys(native)
+    gait_reference = next(stance_frames(native, stance))[1]
     donors = {'walkforward': native, 'walkback': native, 'runforward': native, 'runback': native}
     if not is_beast:
         donors.update(walkback=bank_for(shared/'zz_requiem_walkback.kf'),
@@ -276,7 +386,37 @@ def build(meshes, rig):
         if rig == 'xbase_anim_female':
             donors['walkforward'] = bank_for(ROOT/'Animations'/rig/'zz_requiem_walk.kf')
     donors['runback'] = bank_for(shared/'zz_requiem_directional_run.kf')
-    swings = {}
+    arm_cycles = {}
+    # Use the measured shoulder reversals from the existing Kimodo run take.
+    # Foot contacts below put that small pendulum on each actual gait clock.
+    kimodo = bank_for(ROOT/'docs/assets/mixamo_slow_run_20261119/comparison_reference_v4.kf')
+    run_swing = arm_cycle(kimodo,'runforward')
+    _,_,kimodo_feet = cycle(kimodo,'runforward')
+    sword_cycles = {}
+    config = (ROOT/'scripts/Requiem/balance_config.lua').read_text()
+    distances = {key:float(value) for key,value in
+                 re.findall(r'^\s*crossover(RunLeft|RunRight)Distance\s*=\s*([\d.]+)',config,re.M)}
+    run = donors['runforward']
+    run_start, run_length, run_feet = cycle(run,'runforward')
+    left_arm = {n:ch for n,ch in tracks(run).items()
+                if n.startswith('Bip01 L ') and n.split()[-1].startswith(('UpperArm','Forearm','Hand','Finger'))}
+    def free_arm(phase):
+        t = run_start + run_length*foot_phase(phase,sword_strafe.contacts(False),run_feet)
+        return {n:sample(ch,t) for n,ch in left_arm.items()}
+    for side in ('left','right'):
+        source = 'run'+side
+        _,length,_ = cycle(native,source+'1h')
+        sword_cycles[source] = sword_strafe.running_cycle(stance,gait_reference,free_arm,
+            right_hand(native,running=True),distances['Run'+side.title()],
+            max(48,round(length*60)),rightward=side=='right')
+    from standing_dodge_strafe import sole_points
+    body = json.loads((ROOT/'docs/assets'/BODIES[rig]).read_text())
+    soles = {'Bip01 '+s+' Foot':sole_points(body,'Bip01 '+s+' Foot','Bip01 '+s+' Toe0') for s in ('L','R')}
+    shield_walk = bank_for(ROOT/'Animations'/rig/'requiem_shield_strafe.kf')
+    walks = {side:mirrored_shield_walk(stance,gait_reference,shield_walk,opposite)
+             for side,opposite in (('left','right'),('right','left'))}
+    guard = sword_strafe.planted_guard(stance,gait_reference,sword_cycles['runright'])
+    idle = list(stance_frames(native,guard,turn_chest=True))
     rows, labels, offset = {}, [], 0.
     for mode in ('walk','run'):
         fit = right_hand(native, running=(mode == 'run'))
@@ -288,9 +428,13 @@ def build(meshes, rig):
                 source = mode+direction.removeprefix('strafe')
             bank = donors.get(source, native)
             group = 'requiemjogback' if source == 'runback' else source
-            if group not in swings:
-                swings[group] = shoulder_swing(bank, group)
-            swing = swings[group]
+            if mode=='run':
+                swing, swing_feet = run_swing, kimodo_feet
+            else:
+                if group not in arm_cycles:
+                    arm_cycles[group] = arm_cycle(bank,group)
+                swing = arm_cycles[group]
+                _,_,swing_feet = cycle(bank,group)
             carrier = source+'1h'
             variants = [('requiemground'+mode+direction, carrier)]
             if group == 'requiemjogback':
@@ -301,60 +445,121 @@ def build(meshes, rig):
                 a, duration, contacts = cycle(bank, group)
                 donor = tracks(bank)
                 clockroot = tracks(clockbank)['Bip01']
-                step = crossover(stance,clockroot,ca,length,feet,mode=='run') if lateral else None
-                entry = ca - native_keys[carrier+': start'] if lateral else 0.
-                base_start, base_length, _ = cycle(native, carrier)
+                entry = ca - animation_keys(clockbank)[clock+': start']
+                if offset < entry:
+                    offset = entry
                 count = max(48, round(length*60))
+                sword_run = lateral and mode=='run'
+                if lateral:
+                    reverse = direction.endswith('left')
+                    if sword_run:
+                        distance = -distances['RunLeft'] if reverse else distances['RunRight']
+                        feet = sword_strafe.contacts(reverse)
+                        sword_cycle = sword_cycles[source]
+                        assert len(sword_cycle)==count
+                    else:
+                        step, count, distance, feet = walks['left' if reverse else 'right']
+                    origin = np.asarray(sample(clockroot,ca)[1])[:2]
+                    stride = np.array([distance,0.])
+                    def travel(t):
+                        return origin+((t-ca)/length)*stride
+                base_start, base_length, _ = cycle(native, carrier)
                 for k in range(count+1):
                     phase = k/count
-                    donor_phase = foot_phase(phase,feet,contacts)
-                    t = a+donor_phase*duration
-                    pose = {n:sample(donor[n],t) if n in donor else sample(track,base_start+phase*base_length)
-                            for n,track in native_tracks.items()}
-                    if step:
-                        step(pose,phase)
-                    parent = np.eye(4)
-                    world = {}
-                    for bone in (*CHAIN[:-1], ARM[0]):
-                        parent = parent @ local_matrix(pose[bone])
-                        world[bone] = parent
-                    fit(pose, world[ARM[0]][:3,:3], swing(donor_phase), swing(donor_phase-.08))
-                    # The native armed torso applies one quarter of the diagonal yaw.
-                    yaw = math.radians(degrees)
-                    for bone, parent_name, delta in [('Bip01 Spine1','Bip01 Spine',.25*yaw),
-                                                     ('Bip01 Head','Bip01 Neck',-.25*yaw)]:
-                        if delta:
-                            parent_rot = world[parent_name][:3,:3]
-                            local = local_matrix(pose[bone])[:3,:3]
-                            pose[bone][0] = matrix_quaternion((parent_rot.T @ axis_rotation(Z,delta) @ parent_rot @ local).ravel())
+                    if sword_run:
+                        frame = sword_cycle[(-k if reverse else k) % count]
+                        pose = {n:list(v) for n,v in frame.items()}
+                    else:
+                        donor_phase = foot_phase(phase,feet,contacts)
+                        t = a+donor_phase*duration
+                        pose = {n:sample(donor[n],t) if n in donor else sample(track,base_start+phase*base_length)
+                                for n,track in native_tracks.items()}
+                        if lateral:
+                            step(pose,phase)
+                            # The free elbow follows the same-side running arm, at walking cadence.
+                            clock = run_start + run_length*foot_phase(phase,feet,run_feet)
+                            for n in ('Bip01 L UpperArm','Bip01 L Forearm','Bip01 L Hand'):
+                                pose[n][0] = interpolate(pose[n][0],sample(left_arm[n],clock)[0],.65,quaternion=True)
+                        parent = np.eye(4)
+                        world = {}
+                        for bone in (*CHAIN[:-1], ARM[0]):
+                            parent = parent @ local_matrix(pose[bone])
+                            world[bone] = parent
+                        arm_phase = foot_phase(phase,feet,swing_feet)
+                        fit(pose,world[ARM[0]][:3,:3],swing(arm_phase),swing(arm_phase-.08))
+                        # Leave room for the passing thigh as the ribs turn into the walk.
+                        walking = mode=='walk'
+                        lead_sword_shoulder(pose,world,left_room=5 if walking and backing else 0,
+                            right_room=(10 if lateral else 5) if walking and not backing else 0)
+                        # The native armed torso applies one quarter of the diagonal yaw.
+                        yaw = math.radians(degrees)
+                        for bone, parent_name, delta in [('Bip01 Spine1','Bip01 Spine',.25*yaw),
+                                                         ('Bip01 Head','Bip01 Neck',-.25*yaw)]:
+                            if delta:
+                                parent_rot = world[parent_name][:3,:3]
+                                local = local_matrix(pose[bone])[:3,:3]
+                                pose[bone][0] = matrix_quaternion((parent_rot.T @ axis_rotation(Z,delta) @ parent_rot @ local).ravel())
                     # Match the native movement accumulation on its original axes.
-                    xy = sample(clockroot, ca+phase*length)[1]
+                    xy = travel(ca+phase*length) if lateral else sample(clockroot, ca+phase*length)[1]
                     pose['Bip01'][1] = (*xy[:2],pose['Bip01'][1][2])
                     if entry and k == 0:
-                        strafe_entry(rows, offset-entry, entry, idle[0][1], pose, clockroot, ca-entry)
+                        if not lateral:
+                            def travel(t):
+                                return sample(clockroot,t)[1][:2]
+                        strafe_entry(rows, offset-entry, entry, guard,idle[0][1],
+                                     pose, travel, ca-entry,lead_left_elbow=sword_run and not reverse,
+                                     delay_left_shoulder=source=='walkleft',soles=soles if mode=='walk' else None)
                     append_frame(rows, offset+phase*length, pose)
                 for g in (name,name.replace('requiemground','requiemcarry')):
                     labels.extend((offset+dt,g+': '+key) for dt,key in (
                         (-entry,'start'),(0,'loop start'),(length,'loop stop'),(length,'stop')))
+                for side, contact in feet.items():
+                    stamp = offset+contact*length
+                    labels.append((stamp, name+': '+side+' plant'))
+                    if lateral:
+                        # Only the full-body crossover owns the audible footfalls.
+                        labels.append((stamp, 'soundgen: '+side))
                 offset += length+.25
     for dt, pose in idle:
         append_frame(rows, offset+dt, pose, start_idle=(dt==0))
     for group in ('requiemgroundidle', 'requiemcarryidle'):
         for dt, key in ((0,'start'),(0,'loop start'),(idle[-1][0],'loop stop'),(idle[-1][0],'stop')):
             labels.append((offset+dt, group+': '+key))
+    offset += idle[-1][0]+.25
+    for direction,first in (('left','L'),('right','R')):
+        for dt,pose in standing_turn(guard,idle[0][1],first):
+            append_frame(rows,offset+dt,pose)
+        for prefix in ('requiemground','requiemcarry'):
+            group = prefix+'turn'+direction
+            for time,key in ((0,'start'),(0,'loop start'),(dt,'loop stop'),(dt,'stop')):
+                labels.append((offset+time,group+': '+key))
+        offset += dt+.25
     return encode_sequence(rows,sorted(labels))
+
+
+def build_draw(meshes, rig):
+    from one_handed_draw import build_draw as fit_draw
+    return fit_draw(meshes,rig)
 
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('meshes',type=Path)
     parser.add_argument('--check',action='store_true')
+    parser.add_argument('--draw',action='store_true',help='fit the equip interval to the built one-handed stance')
     args=parser.parse_args()
     for rig in ('xbase_anim','xbase_anim_female','xbase_animkna'):
-        data=build(args.meshes,rig)
-        path=ROOT/'Animations'/rig/'requiem_ground_carry.kf'
-        if args.check:
-            assert path.read_bytes()==data,path
+        if args.draw:
+            from one_handed_draw import build_draw_belt
+            draw = build_draw(args.meshes,rig)
+            belt = build_draw_belt(rig,read_kf(draw))
+            outputs = [('requiem_sword_draw.kf',draw),('requiem_sword_draw_stride.kf',belt)]
         else:
-            path.write_bytes(data)
-        print(rig,len(data))
+            outputs = [('requiem_ground_carry.kf',build(args.meshes,rig))]
+        for name,data in outputs:
+            path=ROOT/'Animations'/rig/name
+            if args.check:
+                assert path.read_bytes()==data,path
+            else:
+                path.write_bytes(data)
+            print(rig,name,len(data))

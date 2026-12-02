@@ -163,7 +163,7 @@ report('PASS: actual controller Quick/Ready routes, no release/native executor, 
 -- Actual owned movement adapter branch, native flight math, no sprint multiplier.
 local moveSrc=read('scripts/Requiem/movement.lua')
 local moveChunk=assert(moveSrc:match('(local function applyMovementSpeed.-)\nlocal function snapshotTrainingPosition'))
-moveChunk=assert(moveSrc:match('(local function backwardRunMultiplier.-)\nlocal function npcBackwardRunMultiplier'))..'\n'..moveChunk
+moveChunk=assert(moveSrc:match('(local function runDirectionMultiplier.-)\nlocal function npcRunDirectionMultiplier'))..'\n'..moveChunk
 moveChunk=assert(moveSrc:match('(local function sprintDirectionAllowed.-)\nlocal function isPlayerSprintRequested'))..'\n'..moveChunk
 local assignedSpeed
 local ratio=.6

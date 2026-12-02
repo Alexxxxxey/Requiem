@@ -3975,7 +3975,7 @@ equipment rule. Full restart required.
 
 DECIDED / IMPLEMENTED. The two Ahemmusa garments have their own Dress / Платье
 subtype in Requiem's personal and exchange inventories. Their native skirt
-attachment preserves the cut on stock Robert. Putting on a dress replaces a
+attachment preserves the cut on stock Robert. For every item classified as Dress, putting it on replaces a
 shirt, pants, skirt, or robe. Choosing any of those garments afterwards takes
 the dress off. Displaced items stay in the inventory. A dress is ordinary
 clothing, compatible with armor and accessories. Its native enchantment
@@ -3988,6 +3988,15 @@ and robes, plus preservation of the belt, armor and inventory items. The
 inventory returned the localized Dress subtype for both IDs, and the common
 enchanting eligibility check rejected each. PLAYER/NPC model tests also cover
 loading during a pending replacement. [Dress and skirt in the game inventory](../assets/character_visuals/ahemmusa_moranar_robert/dress_inventory_ru.png).
+
+2026-12-02 · DECIDED / IMPLEMENTED / TESTED. Ordinary skirts and pants also
+replace each other on PLAYER and NPC. The last choice wins in either direction.
+Both allow a shirt or tunic. The shared equipment owner resolves these slots
+in the same deferred equipment write as dresses and armor. An initially
+ambiguous simultaneous assignment favors the skirt. The player inventory
+passed 20 equip steps in OpenMW 0.51, including base-game clothing, both
+camp skirts, work pants, the Mabrigash tunic and both dresses. The deferred
+PLAYER/NPC tests cover a pending replacement across save/load.
 
 ## Robes replace cuirass, pauldrons and greaves — 2026-10-20
 
@@ -6794,12 +6803,14 @@ no old-save migration. [Native checks](../KNOWN_ISSUES.md#sanguine-sureflight--n
 
 ## Devil and Fiend Longbows: shared binding — 2026-10-16
 
-DECIDED / IMPLEMENTED / focused integration models TESTED / native gameplay
-UNTESTED. The user requests the same
+DECIDED / IMPLEMENTED. Focused integration models and the player's cast through
+bound replacement in OpenMW 0.51 are TESTED. The user requests the same
 binding as [Demon Longbow](#demon-longbow-dedicated-button-binding--2026-10-14)
 for `devil longbow` and `fiend longbow`. Both explicitly join the existing
-`staff_profiles` registry; old entries retain their order. Weapon casting
-(default middle mouse) prepares for0.6s, holds READY until button-up and pays at
+`staff_profiles` registry; old entries retain their order. All three bows
+cast with the left arm as of 2026-12-01.
+[Bound bow casting hand](CASTING_ANIMATIONS.md#bound-bow-casting-hand--2026-12-01).
+The dedicated action (default middle mouse) prepares for 0.6s, holds READY until button-up and pays at
 the existing release marker. The ordinary Requiem Bound Heavy Bow replaces the
 source for a fixed60s, using the same animation, ammunition, recovery and
 conditional original weapon/ammo restoration. No Magicka, spell XP or additional

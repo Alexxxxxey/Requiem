@@ -1,3 +1,20 @@
+## 2026-12-02 — Skirts and pants replace each other — DECIDED
+
+Equipping any skirt takes off pants and equipping pants takes off the skirt.
+The most recently chosen item stays equipped. A shirt or tunic can be worn
+with either. Every item classified as Dress replaces shirt, skirt, pants and
+robe under the existing whole-outfit rule. Displaced items stay in the
+inventory. [Equipment rules](DESIGN/ITEMS.md#dresses--2026-11-28) ·
+[Mixed-set fitting](DESIGN/CHARACTER_VISUALS.md#mixed-clothing-sets).
+
+## 2026-12-01 — Normal maps for Requiem clothing — DECIDED
+
+Ship tangent-space normal maps with every new or reworked Requiem garment.
+Give the fabric, bindings and other owned textile surfaces relief appropriate
+to their construction. The soft Erabenimsun shirt fitting sets the reference
+strength for shallow folds. Review the worn garment in OpenMW at close range
+and at playing distance. [Material standard and examples](DESIGN/CHARACTER_VISUALS.md#normal-maps-for-worn-clothing).
+
 ## 2026-11-28 — Preserve the approved clothing silhouette in motion fitting — DECIDED
 
 Use the approved standing cut and proportions as the reference for clothing.
@@ -1525,6 +1542,17 @@ No third-party edit, numerical balance change or old-save migration.
 
 ## 2026-11-05 — Clearer fist and weapon Guard silhouettes — DECIDED / IMPLEMENTED
 
+2026-12-02 override for one-handed weapons. Bring the drawn hand in front
+of the ribs with a low shoulder and bent elbow. The forearm is level from
+elbow to wrist. The blade points steeply upward, slightly forward and inward.
+A third-person shield bash draws the plate toward the chest and across to the
+sword side before extension. The 2026-12-02 finish is centered in front of the
+head and upper chest. After the nearly straight contact, the elbow folds and
+the shield face turns toward the opponent on that line. First person follows
+the same arc with a smaller sword-side windup and keeps the right weapon
+aside from shield raise through held Guard and bash.
+[Current poses](DESIGN/COMBAT.md#one-handed-guard-and-diagonal-shield-bash).
+
 The user's subsequent fist review requires a thumb folded outside the other
 digits and closed finger spacing. Refine only the unarmed finger rotations:
 compact curl/adduction and an exterior thumb across the index/middle. Retain
@@ -1653,6 +1681,11 @@ start keys before SFP mistakes them for casts. Real cast/release keys and
 unprofiled spells pass through. [Implementation and checks](DESIGN/CASTING_ANIMATIONS.md#weapon-aside-and-readied-magic--2026-11-05).
 
 ## 2026-11-04 — Bound materialization uses right hand; quiet preparation — DECIDED / IMPLEMENTED
+
+2026-12-01 DECIDED / IMPLEMENTED. Bound Heavy Bow and the Demon, Devil and
+Fiend Longbow bindings cast with the left hand, where the bow materializes.
+Other Bound Weapons, including the heavy crossbow, keep the right-hand rule.
+[Spell and item routes](DESIGN/CASTING_ANIMATIONS.md#bound-bow-casting-hand--2026-12-01).
 
 User explicitly selects the hand in which a summoned weapon appears: Bound
 Weapons and their charged item bindings cast with the right hand. Preserve the
@@ -2636,9 +2669,10 @@ class/sign/seal permissions and both languages/PC-gamepad branches.
 the clothing currently under rework: `lua rqclothes` or `lua requiemclothes`.
 After character creation each request adds one of each fitting item. It has
 its own global event and does not enable the cumulative developer kit.
-The current kit contains seven items fitted to stock female Robert. It includes
-both Ahemmusa dresses, the Erabenimsun work shirt and trousers, and three Zainab
-items. The Zainab skirt pairs with either the light shirt or the same complete
+As of 2026-12-01 the kit contains ten items fitted to stock female Robert. It
+includes the two Ahemmusa dresses, the Erabenimsun work shirt and trousers,
+three Zainab items, the separate Urshilaku wrap tunic and skirt, and the
+Mabrigash wrap tunic. The Zainab skirt pairs with either the light shirt or the same complete
 shirt with a wrap tunic over it. Both tops occupy the ordinary Shirt slot.
 The Erabenimsun patterns are NioLiv's coat and tights adapted by Moranar.
 

@@ -46,7 +46,7 @@ local movementCfg = balance.movement or {}
 local Actor = types.Actor
 local Weapon = types.Weapon
 local swimMelee = require('scripts.Requiem.swim_melee').new()
-local airborne = require('scripts.Requiem.airborne_attack')
+local physicalAttack = require('scripts.Requiem.physical_attack_gate')
 local groundChop, resetGroundChopOnLoad
 local function groundChopOwner()
     if not groundChop then groundChop=require('scripts.Requiem.ground_chop_animation').new(input.getRangeActionValue) end
@@ -56,7 +56,7 @@ local function groundChopOwner()
     end
     return groundChop
 end
-local physicalGroup, deniedGroup, airUseLatch
+local physicalGroup, deniedGroup, blockedUseLatch
 
 local activeAttack = false
 local attackElapsed = 0.0
@@ -554,9 +554,9 @@ end
 
 local function getMeleeStrikeState()
     if not meleeStrike then return nil end
-    -- A physics step can take the actor off the ground immediately before Hit.
-    -- The contact owner reads this state again at the actual marker.
-    if meleeStrike.active and airborne.inJump(Actor,self) then
+    -- Movement can change immediately before Hit. Recheck at contact as
+    -- well as at input and when the native attack animation is requested.
+    if meleeStrike.active and physicalAttack.blocked(Actor,self,I.RequiemMovement) then
         meleeStrike.active,meleeStrike.cancelled=false,true
     end
     return {
@@ -813,16 +813,16 @@ local function modifyAttackAnimation(groupName, options)
     end
 end
 
-local function blockInJump()
-    return Actor.getStance(self)==Actor.STANCE.Weapon and airborne.inJump(Actor,self)
+local function physicalInputBlocked()
+    return Actor.getStance(self)==Actor.STANCE.Weapon and physicalAttack.blocked(Actor,self,I.RequiemMovement)
 end
 
-local function suppressAirInput(held)
-    if not blockInJump() then
-        if not held or Actor.getStance(self)~=Actor.STANCE.Weapon then airUseLatch=false end
-        if not airUseLatch then return false end
+local function suppressPhysicalInput(held)
+    if not physicalInputBlocked() then
+        if not held or Actor.getStance(self)~=Actor.STANCE.Weapon then blockedUseLatch=false end
+        if not blockedUseLatch then return false end
     else
-        airUseLatch=held
+        blockedUseLatch=held
         if physicalGroup then
             deniedGroup=physicalGroup
             if animation.isPlaying(self,physicalGroup) then animation.cancel(self,physicalGroup) end
@@ -930,7 +930,7 @@ local function onUpdate(dt)
         end
     end
 
-    local attacking = not suppressAirInput(physicalUseHeld()) and isMeleeAttackActive()
+    local attacking = not suppressPhysicalInput(physicalUseHeld()) and isMeleeAttackActive()
 
     if attacking then
         if not activeAttack then
@@ -1129,7 +1129,7 @@ local function onFrame(dt)
     local held = physicalUseHeld()
     local pressed = held and not lastPhysicalUseHeld
     lastPhysicalUseHeld = held
-    if suppressAirInput(held) then return end
+    if suppressPhysicalInput(held) then return end
     if groundChop then groundChop.update(core.isWorldPaused() and 0 or dt*core.getSimulationTimeScale()) end
     if cfg.enabled == false then return end
 
@@ -1253,7 +1253,7 @@ local function onLoad(data)
     resetGroundChopOnLoad=true
     physicalGroup=nil
     deniedGroup=data and data.deniedGroup
-    airUseLatch=data and data.airUseLatch==true
+    blockedUseLatch=data and data.airUseLatch==true
     swimMelee.reset()
     meleeStrike = nil
     activeAttack = false
@@ -1298,13 +1298,15 @@ if I.AnimationController and I.AnimationController.addPlayBlendedAnimationHandle
         local direction=first:match('^(%a+) ')
         if direction=='shoot' or direction=='throw' or direction=='chop' or direction=='slash' or direction=='thrust' then
             local windup=first==direction..' start'
-            if blockInJump() or airUseLatch or (not windup and deniedGroup==group) then
+            if physicalInputBlocked() or blockedUseLatch or (not windup and deniedGroup==group) then
                 options.skip=true
                 deniedGroup=group
                 return
             end
             if windup then deniedGroup=nil; physicalGroup=group end
-            if first:find('follow',1,true) then physicalGroup=nil end
+        elseif physicalGroup==group then
+            -- Drawing or putting away the same weapon supersedes its last attack.
+            physicalGroup=nil
         end
         local swim=modifyAttackAnimation(group, options)
         if options.skip then return end
@@ -1342,7 +1344,11 @@ if requiemDebugEnabled() then print('[Requiem:AttackTempo] v0.87b armed | CHARGE
 return {
     interfaceName = 'RequiemAttackTempo',
     interface = {
-        version = 12,
+        version = 13,
+        onPhysicalDodgeStarted = function()
+            powerChargeStrikeRemaining = 0
+            suppressPhysicalInput(physicalUseHeld())
+        end,
         isChopAwaitingWindup = isChopAwaitingWindup,
         isPowerMovementLocked = isPowerMovementLocked,
         getPowerMovementLockState = movementLockState,
@@ -1356,7 +1362,7 @@ return {
     },
     engineHandlers = {
         onSave = function()
-            return {deniedGroup=deniedGroup,airUseLatch=airUseLatch or nil}
+            return {deniedGroup=deniedGroup,airUseLatch=blockedUseLatch or nil}
         end,
         onFrame = onFrame,
         onUpdate = onUpdate,

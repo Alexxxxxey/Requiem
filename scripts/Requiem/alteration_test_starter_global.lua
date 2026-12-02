@@ -444,6 +444,8 @@ local fittingClothes = {
     'req_ahem_robert_wrap', 'req_ahem_robert_linen',
     'req_erab_work_shirt', 'req_erab_work_pants',
     'req_zainab_camp_skirt', 'req_zainab_linen_shirt', 'req_zainab_wrap_tunic',
+    'req_ursh_wrap_tunic', 'req_ursh_wrap_skirt',
+    'req_mab_wrap_tunic',
 }
 
 local function grantFittingClothes(data)

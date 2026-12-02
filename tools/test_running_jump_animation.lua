@@ -12,6 +12,8 @@ function anim.hasGroup(_,g)
 end
 function anim.getTextKeyTime(_,key)
  local g,k=key:match('^(.-): (.*)$')
+ g=g:gsub('leftarmed$',''):gsub('rightarmed$',''):gsub('armed$','')
+ g=g:gsub('leftshield$',''):gsub('rightshield$',''):gsub('walkbackshield$','walk'):gsub('shield$','')
  if g==cfg.group and (first or not available)then return nil end
  if g==cfg.impact.light or g==cfg.impact.soft or g==cfg.impact.hard then return k=='start' and 0 or k=='stop' and 1 or -1 end
  return g==cfg.standingGroup and standingMarkers[k] or (g==cfg.group or g==cfg.backwardGroup or g==cfg.walkingGroup) and markers[k] or k=='loop start' and .2 or k=='loop stop' and .8 or -1
@@ -54,7 +56,7 @@ local function update(ground,z,dt)
  c.ground,c.z=ground,z or c.z;c.time=c.time+(dt or .01)
  local running=ground and not c.walking
  sprint.update({forward=running,sprint=running,speed=balance.sprintAnimation.nativeVelocity})
- jump.update(c,dt or .01)
+ return jump.update(c,dt or .01)
 end
 local function witness(useType)
  local params={useType=useType or 0,skillGain=2}
@@ -136,6 +138,42 @@ end
 reset();first=true;witness();native('jump','start',4);update(false,3)
 native('runforward');update(true,1,.5);assert(not jump.isActive(),'first-person-only jump waited for absent body keys')
 -- Higher priority weapon/hit lanes stay above visual Movement5.
+for _,suffix in ipairs({'armed','leftarmed','rightarmed','shield','leftshield','rightshield'}) do
+ reset();c.armedSuffix=suffix;update(true,1)
+ local name=cfg.group..suffix
+ c.armedSuffix='armed';witness();native('jump1h','start',4);update(false,6)
+ assert(jump.getGroup()==name and states[name].mask==15 and states.jump1h)
+ update(false,10,.1);update(false,8)
+ assert(jump.getPhase()=='fall' and states[name])
+ native('runleft1h');update(true,1,.5)
+ assert(not states[name] and states.runleft1h and not jump.isActive())
+ states[name]={};jump.reset();assert(not states[name],'restored armed pose survived load reset')
+end
+for _,grip in ipairs({'armed','shield'}) do
+ for _,foot in ipairs({'left','right'}) do
+  for _,walk in ipairs({true,false}) do
+   for _,held in ipairs({true,false}) do
+    reset(); c.forwardAxis=0;c.sideAxis=foot=='left' and -1 or 1
+    c.walking=walk;if walk then c.runGroup=nil end
+    c.armedSuffix=foot..grip;update(true,1);witness();native('jump1h');update(false,8)
+    update(false,6);native((walk and 'walk' or 'run')..foot..'1h')
+    assert(jump.getPhase()=='fall','lateral landing began before contact')
+    c.moving=held
+    local nextFoot=update(true,1)
+    if held then
+     assert(nextFoot==foot and not jump.isActive(),'side stride did not resume on contact')
+    else
+     assert(jump.isPlanted() and jump.holdsMovement() and not nextFoot)
+     local name=(walk and cfg.walkingGroup or cfg.group)..foot..grip
+     assert(plays[#plays].group==name and plays[#plays].options.startKey=='land')
+     local saved=jump.saveImpact();jump.reset();jump.loadImpact(saved)
+     update(true,1);assert(jump.isPlanted() and states[name],'lost grounded recovery on load')
+     update(true,1,.25);assert(not jump.isPlanted())
+    end
+   end
+  end
+ end
+end
 reset();takeoff();native('weapon','start',7);assert(states.weapon and states[cfg.group])
 native('knockdown','start',9);assert(not jump.isActive()and states.knockdown)
 -- A natural fall has no skill-use event. Measure the two support levels.
@@ -183,6 +221,38 @@ for _,fp in ipairs({false,true}) do
  jump.reset();jump.loadImpact(saved)
  c.moving=false;update(true,20,saved.duration*.8);assert(jump.holdsMovement())
  update(true,20,saved.duration*.21);assert(not jump.holdsMovement() and not jump.isActive())
+end
+-- A direction pressed after a stationary armed takeoff waits for the feet
+-- to settle. The native gait must be free to start on the first unlocked tick.
+for _,grip in ipairs({'armed','shield'}) do
+ for _,fp in ipairs({false,true}) do
+  for _,dir in ipairs({'forward','back','left','right'}) do
+   reset();first=fp;c.runGroup=nil;c.standing=true;c.moving=false
+   c.forwardAxis,c.sideAxis=0,0;c.armedSuffix=grip
+   update(true,20);witness();native('jump1h','start',4);update(false,24)
+   local clip=cfg.standingGroup..grip
+   c.standing=false;c.moving=true;c.armedSuffix=dir=='left' and 'left'..grip or grip
+   update(false,45,.1);native('walk'..dir..'1h')
+   assert(jump.getGroup()==clip and jump.holdsMovement(),'late input escaped the armed standing jump')
+   if dir=='left' then
+    local saved=assert(jump.saveJumpDirection());jump.reset();jump.loadJumpDirection(saved)
+    update(false,30,.1);assert(jump.holdsMovement())
+   end
+   update(true,20)
+   assert(jump.isPlanted() and jump.getGroup()==clip)
+   assert(fp or plays[#plays].options.startKey=='land')
+   local saved=assert(jump.saveImpact())
+   assert(saved.duration==cfg.impact.lightSeconds)
+   jump.reset();jump.loadImpact(saved)
+   c.moving=false;update(true,20,saved.duration*.9);assert(jump.holdsMovement())
+   update(true,20,saved.duration*.11)
+   assert(not jump.isActive() and not jump.holdsMovement() and not states[clip])
+   local gait='walk'..dir..'1h'
+   local o={priority=5,blendMask=15,speed=1,startKey='loop start',stopKey='loop stop'}
+   controller.playBlendedAnimation(gait,o)
+   assert(not o.skip and states[gait].speed==1)
+  end
+ end
 end
 for _,name in ipairs({'walkforward','walkback','walkleft','walkright'}) do
  reset();c.landAllowed=true;c.runGroup=nil;c.walking=true

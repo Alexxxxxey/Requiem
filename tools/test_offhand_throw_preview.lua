@@ -277,6 +277,16 @@ local function fixture(initialHeld,setup)
 end
 
 local f,request,right,count
+do
+ local probe=fixture()
+ local dodge=true
+ probe.I.RequiemMovement={isDodging=function()return dodge end}
+ probe.press();assert(not probe.player.interface.isBusy())
+ dodge=false;probe.frame();assert(not probe.player.interface.isBusy(),'held throw crossed Dodge exit')
+ probe.press();probe.ready();probe.releaseInput()
+ dodge=true;probe.marker()
+ assert(not probe.player.interface.isBusy() and #probe.previews()==0,'Dodge allowed a pending knife release')
+end
 for _,hold in ipairs({1,5,30})do
  f=fixture();right=f.right;count=f.knife.count
  f.press();assert(f.player.interface.isBusy()and #f.plays==1 and f.vfx[cfg.vfxId])

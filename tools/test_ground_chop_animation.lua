@@ -19,7 +19,7 @@ local keys={['chop start']=0,['chop max attack']=.3,['chop hit']=.5,
     ['thrust medium follow start']=3.5,['thrust medium follow stop']=3.8}
 package.loaded['openmw.self']=self
 package.loaded['openmw.camera']={MODE={FirstPerson=1},getMode=function()return firstPerson and 1 or 2 end}
-package.loaded['openmw.types']={Player={CONTROL_SWITCH={Controls=1},getControlSwitch=function()return true end},Actor={
+package.loaded['openmw.types']={Armor={TYPE={Shield=1},objectIsInstance=function(v)return v.armor~=nil end,record=function(v)return {type=v.armor} end},Player={CONTROL_SWITCH={Controls=1},getControlSwitch=function()return true end},Actor={
     canMove=function()return true end,getWalkSpeed=function()return 160 end,
     EQUIPMENT_SLOT={CarriedLeft=1,CarriedRight=2},STANCE={Weapon=1},getStance=function()return 1 end,
     isOnGround=function()return true end,isSwimming=function()return swimming end,
@@ -33,7 +33,7 @@ package.loaded['openmw.animation']={
     getTextKeyTime=function(_,marker)
         local group,key=marker:match('^([^:]+): (.+)$')
         if group=='weapononehand' then return keys[key] end
-        return visual[key] and visual[key]+(group=='requiemgroundchopleft' and 6 or 0) or -1
+        return visual[key] and visual[key]+(group:match('chopleft$') and 6 or 0) or -1
     end,
 }
 package.loaded['openmw.interfaces']={AnimationController={playBlendedAnimation=function(name,o)
@@ -317,3 +317,27 @@ at=4.3
 owner.update(.016)
 assert(self.controls.movement>0)
 print('PASS: ground Chop, Slash and Thrust share alternating cuts and input windows in both views')
+
+-- A shield uses the matching two-hand visual in both views. The native
+-- swing still owns Hit and the existing standing step moves the actor.
+firstPerson=false
+owner.reset()
+shield={armor=1}
+self.controls.sneak=false
+self.controls.movement,self.controls.sideMovement,axis=0,0,0
+assert(windup()==1 and calls[#calls].name=='requiemshieldchopright' and calls[#calls].mask==15)
+assert(owner.isSteppingFromRest())
+at=visual.raised
+assert(release()==1 and follow()==1)
+at=visual.poised
+self.controls.use=use.Any
+assert(owner.comboInput(true)==use.Chop)
+assert(windup()==1 and calls[#calls].name=='requiemshieldchopleft')
+shield=nil
+owner.update(.01)
+assert(not next(live))
+firstPerson=true
+shield={armor=1}
+self.controls.sideMovement=1
+assert(windup()==1 and calls[#calls].mask==12 and not owner.isSteppingFromRest())
+print('PASS shield cut, reverse, standing step, view arms and off-hand change')

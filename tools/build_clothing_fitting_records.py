@@ -15,7 +15,15 @@ ZAINAB = (
     ('req_zainab_linen_shirt', 'blouse', 'Светлая рубаха Зайнаб', 'Zainab linen shirt'),
     ('req_zainab_wrap_tunic', 'layered', 'Рубаха с туникой Зайнаб', 'Zainab shirt with wrap tunic'),
 )
+URSHILAKU = (
+    ('req_ursh_wrap_tunic', 'tunic', 'Туника Уршилаку с запахом', 'Urshilaku wrap tunic'),
+    ('req_ursh_wrap_skirt', 'skirt', 'Запашная юбка Уршилаку', 'Urshilaku wrap skirt'),
+)
+MABRIGASH = (
+    ('req_mab_wrap_tunic', 'tunic', 'Запашная туника мабригаш', 'Mabrigash wrap tunic'),
+)
 CLOTHING_DATA = Struct('<IfHH')  # native type, weight, value, enchantment capacity
+SKIRT_PART = b'\x05'  # worn part; the attached BODY still uses the Groin mesh
 
 
 def edited(source, fields):
@@ -50,16 +58,28 @@ def fitting_records(english):
         r.kind: r for r in base
         if r.kind in (b'BODY', b'CLOT') and r.rid in ('req_erab_work_shirt', 'req_erab_work_shirt_f')
     }
-    for item_id, mesh, ru, en in ZAINAB:
-        pattern = templates if mesh == 'skirt' else shirt_records
-        body_id = (item_id + '_f').encode('ascii') + b'\0'
-        fittings.append(edited(pattern[b'BODY'], {
-            'NAME': body_id, 'MODL': f'Requiem\\Zainab\\{mesh}.nif'.encode('ascii') + b'\0',
-        }))
-        fittings.append(edited(pattern[b'CLOT'], {
-            'NAME': item_id.encode('ascii') + b'\0', 'CNAM': body_id,
-            'FNAM': (en if english else ru).encode('cp1251') + b'\0',
-        }))
+    for camp, garments in [('Zainab', ZAINAB), ('Urshilaku', URSHILAKU), ('Mabrigash', MABRIGASH)]:
+        for item_id, mesh, ru, en in garments:
+            pattern = templates if mesh == 'skirt' else shirt_records
+            body_id = (item_id + '_f').encode('ascii') + b'\0'
+            fittings.append(edited(pattern[b'BODY'], {
+                'NAME': body_id, 'MODL': f'Requiem\\{camp}\\{mesh}.nif'.encode('ascii') + b'\0',
+            }))
+            fields = {
+                'NAME': item_id.encode('ascii') + b'\0', 'CNAM': body_id,
+                'FNAM': (en if english else ru).encode('cp1251') + b'\0',
+            }
+            if mesh == 'skirt':
+                fields['INDX'] = SKIRT_PART
+            item = edited(pattern[b'CLOT'], fields)
+            if item_id == 'req_mab_wrap_tunic':
+                hem_id = b'req_mab_wrap_tunic_hem_f\0'
+                fittings.append(edited(templates[b'BODY'], {
+                    'NAME': hem_id, 'MODL': b'Requiem\\Mabrigash\\tunic.nif\0',
+                }))
+                item = Record(item.kind, item.payload + sub('INDX', SKIRT_PART)
+                              + sub('CNAM', hem_id), item.unknown, item.flags)
+            fittings.append(item)
     return fittings
 
 

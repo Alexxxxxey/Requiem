@@ -38,7 +38,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--motion-kind', choices=('locomotion', 'furniture', 'locomotion-set', 'melee'), default='locomotion')
+    p.add_argument('--motion-kind', choices=('locomotion', 'furniture', 'locomotion-set', 'melee', 'archery'), default='locomotion')
     args = p.parse_args(sys.argv[sys.argv.index('--')+1:])
     raw = args.source.read_bytes()
     source_hash = hashlib.sha256(raw).hexdigest()
@@ -74,8 +74,13 @@ def main():
     assert rest_points[names.index('LeftToeBase'), 2] > rest_points[names.index('LeftFoot'), 2]
     mapping = NATIVE_MAP
     children = DIRECTION_CHILDREN
-    if args.motion_kind == 'melee':
+    if args.motion_kind in ('melee', 'archery'):
         wanted = set(mapping.values()) | {s+'Hand'+f+'1' for s in ('Right','Left') for f in ('Index','Pinky')}
+        if args.motion_kind == 'archery':
+            wanted = {s + joint for s in ('Left', 'Right')
+                      for joint in ('Arm', 'ForeArm', 'Hand', 'UpLeg', 'Leg', 'Foot', 'ToeBase')}
+            mapping = {k: v for k, v in mapping.items() if v in wanted}
+            children = {k: v for k, v in children.items() if k in mapping and v in mapping}
         indices = [i for i,n in enumerate(names) if n in wanted]
         parents = [indices.index(parents[i]) if parents[i] in indices else -1 for i in indices]
         names = [names[i] for i in indices]

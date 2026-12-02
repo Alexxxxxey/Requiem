@@ -69,7 +69,7 @@ for _,row in ipairs({{nil,nil,0,'left'},{nil,sword,1,'left1h'},{{shield=true},sw
  {nil,{weapon=true,kind=kinds.LongBladeTwoHand},1,'left2c'},
  {nil,{weapon=true,kind=kinds.BluntTwoWide},1,'left2w'},
  {nil,{weapon=true,kind=kinds.MarksmanCrossbow},1,'leftcrossbow'},
- {nil,{weapon=true,kind=kinds.MarksmanBow},1,'left1h'},{{shield=true},sword,2,'left'}})do
+ {nil,{weapon=true,kind=kinds.MarksmanBow},1,'right'},{{shield=true},sword,2,'left'}})do
  s.left,s.right,s.stance=row[1],row[2],row[3]
  for _,fp in ipairs({true,false})do
   s.fp=fp;rays={};local rig=fp and 'xbase_anim.1st' or 'xbase_anim'

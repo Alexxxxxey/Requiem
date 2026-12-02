@@ -94,18 +94,22 @@ TURN_BLENDING_RULES = '''blending_rules:
 '''
 
 
-def blending_rules():
-    """Scoped idle/gait blends plus the existing turn-family rules."""
+def gait_blending_rules():
+    """Shared start and settle timings for both sheathed and armed Sneak."""
     art=json.loads((ROOT/'tools/animation_assets/crouch_kneeling_trial.json').read_text())
     rows=['blending_rules:']
     moving=['requiemcrouch'+suffix+'*' for suffix in ('forward','back','left','right','run')]
-    for source in ('requiemcrouchidle','idlesneak*','sneak*'):
+    for source in ('requiemcrouchidle*','idlesneak*','sneak*'):
         for target in moving:
             rows.extend([f'  - from: "{source}"',f'    to: "{target}"',
                 '    easing: sineInOut',f"    duration: {art['locomotionBlendSeconds']}"])
-    rows.extend(['  - from: "*"','    to: "requiemcrouchidle"',
+    rows.extend(['  - from: "*"','    to: "requiemcrouchidle*"',
         '    easing: sineInOut',f"    duration: {art['settleBlendSeconds']}"])
-    return '\n'.join(rows)+'\n'+TURN_BLENDING_RULES.removeprefix('blending_rules:\n')
+    return '\n'.join(rows)+'\n'
+
+
+def blending_rules():
+    return gait_blending_rules()+TURN_BLENDING_RULES.removeprefix('blending_rules:\n')
 
 
 

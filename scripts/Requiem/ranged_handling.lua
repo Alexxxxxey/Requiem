@@ -225,6 +225,11 @@ local function modifyAnimation(groupName, options)
         end
         return
     end
+    if lower(groupName) == 'bowandarrow' and record.type == Weapon.TYPE.MarksmanBow
+        and startKey == 'equip start' and stopKey == 'equip stop' then
+        if not options.skip then options.speed = number(options.speed, 1) * cfg.bowEquipSpeedMultiplier end
+        return
+    end
     local bonuses=pure.get(self, 'attackSpeedPercent', 'attackSlowMultiplier', 'bowDrawSpeedPercent') or {}
     local slowMultiplier=bonuses.attackSlowMultiplier or 1
     local weaponSpeedPercent = math.max(0.0, number(bonuses.attackSpeedPercent, 0.0))

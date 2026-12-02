@@ -5,6 +5,8 @@ function M.resolve(self,mode,profile)
     local types=require('openmw.types')
     if mode=='preparedEmpowered' or mode=='channelEmpowered' then return 'both',false end
     if profile and profile.animationHand=='both' then return 'both',false end
+    -- Bound bows materialize in the left hand, including a drawn bow's own binding.
+    if profile and profile.animationHand=='left' then return 'left',false end
     local requested=profile and profile.animationHand=='right' and 'right' or nil
     local actor=types.Actor
     if not actor or not actor.getEquipment or not actor.getStance then return requested or 'left',false end
@@ -15,12 +17,13 @@ function M.resolve(self,mode,profile)
     local left=slots.CarriedLeft and actor.getEquipment(self,slots.CarriedLeft)
     local weapon=right and types.Weapon and types.Weapon.objectIsInstance and types.Weapon.objectIsInstance(right)
     local kind=weapon and types.Weapon.record(right).type
-    if requested=='right' then return 'right',weapon==true and stance==actor.STANCE.Weapon end
     local kinds=types.Weapon and types.Weapon.TYPE or {}
+    if stance==actor.STANCE.Weapon and kind~=nil and kind==kinds.MarksmanBow then return 'right',false end
+    if requested=='right' then return 'right',weapon==true and stance==actor.STANCE.Weapon end
     if stance==actor.STANCE.Weapon and kind~=nil then
         if kind==kinds.LongBladeTwoHand or kind==kinds.BluntTwoClose or kind==kinds.BluntTwoWide
             or kind==kinds.SpearTwoWide or kind==kinds.AxeTwoHand
-            or kind==kinds.MarksmanBow or kind==kinds.MarksmanCrossbow then return 'left',false end
+            or kind==kinds.MarksmanCrossbow then return 'left',false end
     end
     if left then return 'right',weapon==true and stance==actor.STANCE.Weapon end
     return 'left',false
@@ -44,7 +47,7 @@ function M.variant(self,hands,grip)
         if kind==kinds.BluntTwoWide or kind==kinds.SpearTwoWide then return 'left2w' end
         if kind==kinds.MarksmanCrossbow then return 'leftcrossbow' end
     end
-    -- Bow and thrown idle animations use the engine's one-hand fallback.
+    -- Single-handed and thrown weapons use the one-hand gesture.
     return 'left1h'
 end
 return M

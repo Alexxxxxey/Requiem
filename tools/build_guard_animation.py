@@ -1,7 +1,7 @@
 """Author Requiem Guard and shield motions on the official humanoid rigs.
 
 Usage: python3 tools/build_guard_animation.py EXTRACTED_MESHES [--check]
-Uses hash-checked vanilla proportions, idle grips and attachment axes only.
+Uses hash-checked vanilla rigs and the shipped third-person ground carry.
 No N'Garde motion, resources, skeleton nodes, root or camera tracks are used.
 """
 import argparse
@@ -18,6 +18,14 @@ from build_casting_animation import RIGS, arm_pose, bone_parent, palm_rotation, 
 from check_project import library_runner
 
 FAMILIES = ('shield', 'unarmed', 'supported', 'sword', 'greatsword', 'axe', 'polearm')
+# Native Shield Bone's outward (+Z) and top (+Y) axes in the left hand.
+SHIELD_FACE = (-.0524583,-.9986228,-.0007440)
+SHIELD_TOP = (.033599,-.001020,-.999435)
+SHIELD_REACH = (6,27,-9)  # Third-person wrist target relative to the left shoulder.
+SHIELD_ELBOW_LEAD = 14  # Keep the braced upper arm forward in held Guard.
+# Middle of the forearm opening on the native iron, steel and tower shields,
+# transformed from Shield Bone (4.25, 0, .4) into the left wrist's frame.
+SHIELD_BRACE = unit((-9.32, .134, -1.42))
 BEAST_FP_FILE='xbase_animkna.1st.kf'
 BEAST_FP_SHA256='f86af81e1b2e11367056a4b1fb6bb1a02c8fc507065afd04a68bd49a27f981ba'
 def read_timing():
@@ -57,6 +65,36 @@ def qmix(a, b, t):
     return unit(mix(a, b, t))
 
 
+def braced_wrist(rotation, wrist_offset):
+    return mul(aim(turn(rotation,SHIELD_BRACE),scale(wrist_offset,-1)),rotation)
+
+
+def shield_transition(resting, raised):
+    """Keep the face between its two endpoint directions while the elbow bends."""
+    wrist = 'Bip01 L Hand'
+    def forearm(pose):
+        return mul(mul(pose['Bip01 L Clavicle'],pose['Bip01 L UpperArm']),pose['Bip01 L Forearm'])
+    held_hand = mul(forearm(raised),raised[wrist])
+    high, top = turn(held_hand,SHIELD_FACE), turn(held_hand,SHIELD_TOP)
+    low = turn(mul(forearm(resting),resting[wrist]),SHIELD_FACE)
+    # At the hip the carried plate faces slightly upward. Keep that opening
+    # angle until the arm brings the face level, including on a leaning gait.
+    horizontal = unit(sub(low,scale(top,dot(low,top))))
+    low_angle = math.radians(10)
+    low = add(scale(horizontal,math.cos(low_angle)),scale(top,math.sin(low_angle)))
+    def sample_pose(phase):
+        pose = {n:qmix(q,raised[n],phase) for n,q in resting.items()}
+        # Both wrists have the same brace axis in forearm space. Adjust the
+        # whole arm at the shoulder to steer the plate while it rises.
+        target = unit(mix(low,high,phase))
+        correction = aim(turn(mul(forearm(pose),pose[wrist]),SHIELD_FACE),target)
+        clav = pose['Bip01 L Clavicle']
+        upper = 'Bip01 L UpperArm'
+        pose[upper] = mul(mul(inverse(clav),mul(correction,clav)),pose[upper])
+        return pose
+    return sample_pose
+
+
 def slerp(a,b,t):
     cosine=dot(a,b)
     if cosine<0:
@@ -84,6 +122,36 @@ def guard_ease(t):
     return speed*(t-ramp/2)
 
 
+def one_hand_guard(idle, world, weapon_axis):
+    """Bring the closed grip in front of the ribs with the blade almost upright."""
+    upper, fore, hand = ('Bip01 R '+joint for joint in ('UpperArm','Forearm','Hand'))
+    shoulder, elbow, wrist = (world[n][0] for n in (upper,fore,hand))
+    blade = unit((-.095,.27,.96))
+    lift = aim(sub(elbow,shoulder),(.12,.48,-.87))
+    raised_upper = mul(lift,world[upper][1])
+    local_upper = mul(inverse(world['Bip01 R Clavicle'][1]),raised_upper)
+
+    # Align the shaft, then use the remaining rotation around it to bring
+    # the forearm forward before fitting its height to the elbow.
+    tip = aim(turn(world[hand][1],weapon_axis),blade)
+    reach = turn(tip,unit(sub(wrist,elbow)))
+    projected = unit(sub(reach,scale(blade,dot(reach,blade))))
+    forward = unit(sub((0,1,0),scale(blade,blade[1])))
+    tangent = turn(axis(blade,90),projected)
+    roll = math.degrees(math.atan2(dot(tangent,forward),dot(projected,forward)))
+    fore_world = mul(axis(blade,roll),mul(tip,world[fore][1]))
+    # Level the elbow-to-wrist segment and keep the already fitted weapon
+    # orientation in world space. Only the wrist pitch needs to follow up.
+    weapon_hand = mul(fore_world,idle[hand])
+    segment = turn(mul(fore_world,inverse(world[fore][1])),sub(wrist,elbow))
+    fore_world = mul(aim(segment,(0,1,0)),fore_world)
+    local_hand = mul(inverse(fore_world),weapon_hand)
+    local_fore = mul(inverse(raised_upper),fore_world)
+    return lambda phase: {**idle,upper:slerp(idle[upper],local_upper,phase),
+                          fore:slerp(idle[fore],local_fore,phase),
+                          hand:slerp(idle[hand],local_hand,phase)}
+
+
 def native_pose(native, time, names, positions=None):
     local = {n: (positions[n][0] if positions else boundary_value(native[n][1], time, None),
                  unit(boundary_value(native[n][0], time, None))) for n in names}
@@ -102,16 +170,15 @@ def native_pose(native, time, names, positions=None):
     return local, world
 
 
-def solve(rest, reference, side, position, rotation, pole=None, soft_reach=False):
+def solve(rest, reference, side, position, rotation, pole=None, align_brace=False):
     prefix = 'Bip01 '+side+' '
     offset = sub(position, reference[prefix+'UpperArm'][0])
-    if soft_reach:
-        maximum = length(rest[prefix+'Forearm'][0])+length(rest[prefix+'Hand'][0])-1.5
-        if length(offset)>maximum:
-            offset=scale(unit(offset),maximum)
     rotations = arm_pose(rest, reference, side,
         offset, 0, elbow_pole=pole)
     hand, forearm = prefix+'Hand', prefix+'Forearm'
+    if align_brace:
+        toward_elbow = scale(turn(rotations[forearm],rest[hand][0]),-1)
+        rotation = mul(aim(turn(rotation,SHIELD_BRACE),toward_elbow),rotation)
     rotations[hand] = rotation
     # Keep axial palm turn in forearm pronation for smooth body replacers.
     relative = mul(mul(inverse(rotations[forearm]), rotation), inverse(rest[hand][1]))
@@ -122,11 +189,84 @@ def solve(rest, reference, side, position, rotation, pole=None, soft_reach=False
     return rotations
 
 
-def weapon_rotation(hand,local_axis,direction,two_hands=False):
+def braced_joints(rest, reference, wrist_guide, grip, extension=0., down=(0,0,-1)):
+    shoulder = reference['Bip01 L UpperArm'][0]
+    upper, fore = (length(rest['Bip01 L '+part][0]) for part in ('Forearm','Hand'))
+    brace = turn(grip,SHIELD_BRACE)
+    arm = unit(sub(add(wrist_guide,scale(brace,fore)),shoulder))
+    if extension:
+        # Keep five degrees of bend at impact. Both links then swing with
+        # the plate and the elbow stays on its anatomical side of the joint.
+        bend = unit(sub(down,scale(brace,dot(down,brace))))
+        angle = math.radians(5)
+        straight = add(scale(brace,-math.cos(angle)),scale(bend,math.sin(angle)))
+        arm = unit(mix(arm,straight,extension))
+    elbow = add(shoulder,scale(arm,upper))
+    wrist = sub(elbow,scale(brace,fore))
+    return wrist,arm
+
+
+def braced_arm(rest, reference, wrist_guide, grip, extension=0., down=(0,0,-1)):
+    wrist,arm = braced_joints(rest,reference,wrist_guide,grip,extension,down)
+    return solve(rest,reference,'L',wrist,grip,pole=arm)
+
+
+def braced_bash(rest, reference, ready, grip, time, first_person):
+    forward, up = (unit(turn(grip,v)) for v in (SHIELD_FACE,SHIELD_TOP))
+    right = turn(axis(up,-90),forward)
+    windup, hit, follow = (TIMING['shieldBash'+k+'Seconds'] for k in ('Windup','Hit','Recovery'))
+    shoulder = reference['Bip01 L UpperArm'][0]
+    resting = sub(ready,shoulder)
+    held = ((0,0,0),(dot(resting,right),dot(resting,forward)+SHIELD_ELBOW_LEAD,dot(resting,up)),0)
+    # Both views gather toward the sword. Use a smaller, lower arc by the camera.
+    gathered = ((15,3,0),(22,18,-20),0) if first_person else ((24,4,0),(25.6,6.6,-6.7),0)
+    # The eye sits to one side of the shield shoulder. Correct the FP strike
+    # heading so the same finish reads near the reticle in both views.
+    strike_yaw = -56 if first_person else -72
+    finish_guide = (13,31,-1) if first_person else (4,34,-1)
+    keys = ((0.,held), (windup,gathered),
+            (hit,((strike_yaw,9,-7),(10,27,-9),1)),
+            (follow,((strike_yaw+26,8,-5),finish_guide,.25)),
+            (BASH_SECONDS,held))
+    for (start,a),(stop,b) in zip(keys,keys[1:]):
+        if time<=stop:
+            break
+    phase = guard_ease((time-start)/(stop-start))
+    def plate_rotation(angles):
+        yaw,pitch,roll = angles
+        return mul(axis(up,-yaw),mul(axis(right,pitch),mul(axis(forward,roll),grip)))
+    def joints(key):
+        angles,offset,extension = key
+        across,depth,height = offset
+        guide = add(shoulder,add(scale(right,across),add(scale(forward,depth),scale(up,height))))
+        return braced_joints(rest,reference,guide,plate_rotation(angles),extension,scale(up,-1))
+    rotation = plate_rotation(mix(a[0],b[0],phase))
+    first_wrist,first_arm = joints(a)
+    last_wrist,last_arm = joints(b)
+    if start==0.:
+        # Pull the hand back from the first frame. Turning the plate about a
+        # fixed elbow would push the hand forward before the wind-up.
+        wrist = mix(first_wrist,last_wrist,phase)
+        # Fold the elbow before carrying the grip across the chest.
+        arc = add(scale(right,-8.5),scale(up,6))
+        wrist = add(wrist,scale(arc,phase*(1-phase)))
+        fore = rest['Bip01 L Hand'][0]
+        brace = turn(rotation,SHIELD_BRACE)
+        pole = sub(add(wrist,scale(brace,length(fore))),reference['Bip01 L UpperArm'][0])
+        return solve(rest,reference,'L',wrist,rotation,pole=pole,align_brace=True)
+    # As the plate turns back toward the opponent, the elbow folds beneath
+    # it. Interpolate the upper arm so the rim stays on the contact line.
+    arm = unit(mix(first_arm,last_arm,phase))
+    elbow = add(shoulder,scale(arm,length(rest['Bip01 L Forearm'][0])))
+    wrist = sub(elbow,scale(turn(rotation,SHIELD_BRACE),length(rest['Bip01 L Hand'][0])))
+    return solve(rest,reference,'L',wrist,rotation,pole=arm)
+
+
+def weapon_rotation(hand,local_axis,direction):
     rotation=aim(turn(hand,local_axis),direction)
     fingers=turn(mul(rotation,hand),(1,0,0))
     fingers=unit(sub(fingers,scale(direction,dot(fingers,direction))))
-    forward=(0,math.cos(math.radians(35)),math.copysign(math.sin(math.radians(35)),direction[0])) if two_hands else (0,1,0)
+    forward=(0,math.cos(math.radians(35)),math.copysign(math.sin(math.radians(35)),direction[0]))
     forward=unit(sub(forward,scale(direction,dot(forward,direction))))
     cross=tuple(fingers[(i+1)%3]*forward[(i+2)%3]-fingers[(i+2)%3]*forward[(i+1)%3] for i in range(3))
     roll=math.degrees(math.atan2(dot(direction,cross),dot(fingers,forward)))
@@ -181,7 +321,7 @@ def targets(family, reference, idle_world, shield_world, first_person, weapon_ax
         # supporting grip roll around the shaft so its elbow can stay below it.
         center = scale(add(idle_world['Bip01 L Hand'][0], idle_world['Bip01 R Hand'][0]), .5)
         direction = unit((1 if family == 'polearm' else -1, .08, .15))
-        rotation = weapon_rotation(idle_world['Bip01 R Hand'][1],weapon_axis,direction,two_hands=True)
+        rotation = weapon_rotation(idle_world['Bip01 R Hand'][1],weapon_axis,direction)
         if family == 'polearm':
             rotation = mul(axis(direction,15),rotation)
         shoulders = scale(add(reference['Bip01 L UpperArm'][0],reference['Bip01 R UpperArm'][0]),.5)
@@ -228,16 +368,27 @@ def targets(family, reference, idle_world, shield_world, first_person, weapon_ax
                 for side,(p,q) in result.items():
                     result[side]=(add(chest_center,turn(facing,sub(p,old_center))),mul(facing,q))
         return result
-    # One-hand Guard changes only the armed side. Its free arm keeps the
-    # complete native idle1h pose instead of raising/re-aiming the idle wrist.
-    sides=('R',) if family in ('supported','sword') else ('L','R')
-    for side in sides:
+    for side in ('L','R'):
         prefix = 'Bip01 '+side+' '
         shoulder = reference[prefix+'UpperArm'][0]
         if family == 'shield':
-            offset = (-3, 24, -13) if first_person else (8, 23, -13)
-            position = add(shoulder, offset) if side == 'L' else idle_world[prefix+'Hand'][0]
-            rotation = shield_world[prefix+'Hand'][1] if side == 'L' else idle_world[prefix+'Hand'][1]
+            # Bring the plate out in front of the chest while keeping enough
+            # bend in the elbow for the forward stroke and its recoil.
+            position, rotation = idle_world[prefix+'Hand']
+            if side=='L':
+                rotation = shield_world[prefix+'Hand'][1]
+                if first_person:
+                    # The stock FP plate tilts up into the camera. Level its
+                    # face in the actual viewing stance, leaving sight over the rim.
+                    forward = turn(axis((0,0,1),12),(0,1,0))
+                    level = mul(aim(turn(rotation,SHIELD_FACE),forward),rotation)
+                    upright = mul(aim(turn(level,SHIELD_TOP),(0,0,1)),level)
+                    view_to_reference = mul(reference['Bip01 Neck'][1],inverse(idle_world['Bip01 Neck'][1]))
+                    rotation = mul(view_to_reference,upright)
+                forward, up = (turn(rotation,v) for v in (SHIELD_FACE,SHIELD_TOP))
+                right = turn(axis(up,-90),forward)
+                x,y,z = (6,27,-21) if first_person else SHIELD_REACH
+                position = add(shoulder,add(scale(right,x),add(scale(forward,y),scale(up,z))))
         elif family == 'unarmed':
             height = 6 if first_person else 8
             inset = 4.5 if first_person else 2
@@ -246,26 +397,11 @@ def targets(family, reference, idle_world, shield_world, first_person, weapon_ax
             # Raised fists protect the face with the palm sides toward the
             # actor. The lowered elbow is solved separately from palm facing.
             rotation = palm_rotation(-8,192 if side == 'L' else 168)
-        elif side == 'R':
-            # Lower the FP guard in view; lift TP protection toward the face.
-            height=5 if first_person else 3
-            position = add(shoulder, (-5 if family == 'supported' else -1, 25, height))
-            direction = unit((-1,.08,.15))
-            grip_rotation = weapon_rotation(idle_world[prefix+'Hand'][1],weapon_axis,direction)
-            if first_person:
-                # Roll around the unchanged blade axis so the armed elbow can
-                # remain below the hand instead of filling the camera view.
-                grip_rotation = mul(axis(direction,-60),grip_rotation)
-            else:
-                # Let the grip roll with the outward elbow without changing
-                # the blade's horizontal direction or folding the wrist.
-                grip_rotation = mul(axis(direction,-30),grip_rotation)
-            rotation = mul(grip_rotation,idle_world[prefix+'Hand'][1])
         result[side] = position, rotation
     return result
 
 
-def build(source, first_person, unarmed_source=None):
+def build(source, first_person, unarmed_source=None, carry_source=None):
     rest, reference, _ = reference_pose(source)
     native, keys = tracks(read_kf(source)), animation_keys(read_kf(source))
     default_native,default_keys=native,keys
@@ -276,7 +412,10 @@ def build(source, first_person, unarmed_source=None):
     rows, text_keys = {n: [[], [], []] for n in arms}, []
     _, shield_world = native_pose(native, keys['shield: block hit'], names, rest)
     profiles = {}
+    one_hand_path = None
     for family in FAMILIES:
+        if family in ('sword','supported') and one_hand_path is not None:
+            continue
         native,keys=(tracks(unarmed_blocks),animation_keys(unarmed_blocks)) if family=='unarmed' and unarmed_blocks else (default_native,default_keys)
         stance = 'idlehh' if family == 'unarmed' else 'idle2c' if family in ('greatsword', 'axe') else 'idle2w' if family == 'polearm' else 'idle1h'
         # All owned clips share static skeleton translations. In particular,
@@ -284,6 +423,22 @@ def build(source, first_person, unarmed_source=None):
         # the shipped translations for FK as well as encoding, or the paired
         # grips would drift despite a rigid target transformation.
         idle, idle_world = native_pose(native, keys[stance+': start'], names, rest)
+        if family=='shield':
+            p,q = idle['Bip01 L Hand']
+            idle['Bip01 L Hand'] = p,braced_wrist(q,p)
+        if family in ('sword','supported'):
+            rotations = {n:idle[n][1] for n in arms}
+            attachment = boundary_value(native['Weapon Bone'][0],keys[stance+': start'],None)
+            if not first_person:
+                # The actual ground idle has its own chest heading and lowered grip.
+                carry = read_kf(carry_source)
+                channels = tracks(carry)
+                start = animation_keys(carry)['requiemgroundidle: loop start']
+                carried,idle_world = native_pose(channels,start,[n for n in names if n in channels],rest)
+                rotations.update({n:carried[n][1] for n in arms if ' R ' in n})
+                attachment = boundary_value(channels['Weapon Bone'][0],start,None)
+            one_hand_path = one_hand_guard(rotations,idle_world,turn(attachment,(0,1,0)))
+            continue
         stance_world = dict(idle_world)
         actual_idle, actual_world = native_pose(native, keys[stance+': start'], names)
         if family in ('greatsword','axe','polearm') and any(
@@ -358,25 +513,22 @@ def build(source, first_person, unarmed_source=None):
                 right=unit((right[0],right[1],0))
                 sign=1 if side=='R' else -1
                 pole=(right[0]*1.2*sign,right[1]*1.2*sign-.1,-1)
-            if family in ('greatsword','axe','polearm') or (family in ('sword','supported') and side=='R'):
+            if family in ('greatsword','axe','polearm'):
                 prefix='Bip01 '+side+' '
                 neutral_forearm=mul(q,inverse(rest[prefix+'Hand'][1]))
                 direction=turn(neutral_forearm,unit(rest[prefix+'Hand'][0]))
                 elbow=sub(p,scale(direction,length(rest[prefix+'Hand'][0])))
                 pole=sub(elbow,pose_reference[prefix+'UpperArm'][0])
-                if side=='L' and family in ('greatsword','axe','polearm'):
+                if side=='L':
                     pole=(0,.3,-1)
                 if family in ('greatsword','axe') and not first_person:
                     right=sub(pose_reference['Bip01 R UpperArm'][0],pose_reference['Bip01 L UpperArm'][0])
                     right=unit((right[0],right[1],0));sign=1 if side=='R' else -1
                     pole=(right[0]*.6*sign,right[1]*.6*sign,-1)
-                if family in ('sword','supported') and not first_person:
-                    right=sub(pose_reference['Bip01 R UpperArm'][0],pose_reference['Bip01 L UpperArm'][0])
-                    right=unit((right[0],right[1],0))
-                    pole=(right[0],right[1],-1.1)
-            solved = solve(rest,pose_reference,side,p,q,
-                pole=pole,
-                soft_reach=family=='shield' and side=='L')
+            if family=='shield' and side=='L':
+                solved = braced_arm(rest,pose_reference,add(p,scale(turn(q,SHIELD_FACE),SHIELD_ELBOW_LEAD)),q)
+            else:
+                solved = solve(rest,pose_reference,side,p,q,pole=pole)
             if family=='unarmed' and not first_person:
                 # Let the fist follow the forearm instead of bending the wrist
                 # to force a vertical palm. Keep this alignment throughout our
@@ -415,31 +567,39 @@ def build(source, first_person, unarmed_source=None):
                 if not rows[n][1]:
                     rows[n][1].append((0, rest[n][0], ()))
 
-    for family, (idle, final, _) in profiles.items():
+    for family in FAMILIES:
         duration = RAISE_SECONDS[family]
-        blend=qmix if family=='shield' else slerp
         curve=ease if family=='shield' else guard_ease
+        if family in ('sword','supported'):
+            path = one_hand_path
+        else:
+            idle,final,_ = profiles[family]
+            path = shield_transition({n:idle[n][1] for n in arms},final) if family=='shield' else None
+        if path:
+            up = lambda t: path(curve(t/duration))
+            down = lambda t: path(1-curve(t/LOWER_SECONDS))
+        else:
+            blend=qmix if family=='shield' else slerp
+            up = lambda t: {n:blend(idle[n][1],final[n],curve(t/duration)) for n in arms}
+            down = lambda t: {n:blend(final[n],idle[n][1],curve(t/LOWER_SECONDS)) for n in arms}
         clip('requiemguard'+family, duration,
-             lambda t, idle=idle, final=final, d=duration, blend=blend, curve=curve: {n:blend(idle[n][1],final[n],curve(t/d)) for n in arms},
+             up,
              ((0, 'start'), (duration, 'stop')))
         clip('requiemguard'+family+'lower', LOWER_SECONDS,
-             lambda t, idle=idle, final=final, blend=blend, curve=curve: {n:blend(final[n],idle[n][1],curve(t/LOWER_SECONDS)) for n in arms},
+             down,
              ((0, 'start'), (LOWER_SECONDS, 'stop')))
 
     idle, shield, target = profiles['shield']
+    ready, grip = target['L']
     def shield_motion(t, bash):
-        # Horizontal travel is deliberate: the shield face drives forward,
-        # keeping the same height and facing, rather than rising beside us.
-        windup, hit, recovery = (TIMING['shieldBash'+key+'Seconds'] for key in ('Windup','Hit','Recovery'))
-        timeline = ((0,0),(windup,-4),(hit,13),(recovery,13),(BASH_SECONDS,0)) if bash else ((0,0),(HIT_SECONDS*.375,-4),(HIT_SECONDS,0))
-        for (a, left), (b, right) in zip(timeline, timeline[1:]):
-            if t <= b+1e-8:
-                travel = left+(right-left)*ease((t-a)/(b-a))
-                break
+        if bash:
+            solved = braced_bash(rest,reference,ready,grip,t,first_person)
         else:
-            travel = 0
-        p, q = target['L']
-        solved = solve(rest, reference, 'L', add(p, (0, travel, 0)), q, soft_reach=True)
+            recoil = HIT_SECONDS*.375
+            amount = ease(t/recoil) if t<=recoil else 1-ease((t-recoil)/(HIT_SECONDS-recoil))
+            position = add(ready,(0,-4*amount,0))
+            guide = add(position,scale(turn(grip,SHIELD_FACE),SHIELD_ELBOW_LEAD-12*amount))
+            solved = braced_arm(rest,reference,guide,grip)
         result = dict(shield)
         for n in arms:
             if ' L ' in n and 'Finger' not in n:
@@ -467,7 +627,8 @@ def main():
         if rig=='xbase_animkna.1st':
             unarmed_source=(args.meshes/BEAST_FP_FILE).read_bytes()
             assert hashlib.sha256(unarmed_source).hexdigest()==BEAST_FP_SHA256,BEAST_FP_FILE
-        data = build(source,rig.endswith('.1st'),unarmed_source)
+        fp = rig.endswith('.1st')
+        data = build(source,fp,unarmed_source,None if fp else (output/'requiem_ground_carry.kf').read_bytes())
         kf, blend = output/'requiem_guard.kf', output/'requiem_guard.yaml'
         if args.check:
             assert kf.read_bytes() == data, kf

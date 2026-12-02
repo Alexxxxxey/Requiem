@@ -51,6 +51,8 @@ local function fixture(kind)
     package.loaded['openmw.core']={isWorldPaused=function()return f.paused end,
         magic={ENCHANTMENT_TYPE={ConstantEffect=3},enchantments={records=enchantments}}}
     package.loaded['openmw.self']=self
+    package.loaded['openmw.camera']={MODE={ThirdPerson=2},getMode=function()return 2 end,
+        getYaw=function()return 0 end,getExtraYaw=function()return 0 end}
     package.loaded['openmw.types']={Actor=Actor,Player=Player,NPC=NPC,Creature=Creature,Weapon=Weapon,Armor=Armor}
     package.loaded['openmw.interfaces']=I
     package.loaded['openmw.nearby']={actors={}}

@@ -72,20 +72,21 @@ def check(rig):
         'requiemgroundchopright: replant ready','requiemgroundchopright: replant reach'}
 
 
-def check_footwork(rig):
+def check_footwork(rig, shield=False):
+    from build_ground_chops import standing_pose
     folder = ROOT/'Animations'/rig
-    carry = bank_for(folder/'requiem_ground_carry.kf')
-    start = animation_keys(carry)['requiemgroundidle: start']
-    idle = {n:sample(ch,start)[:2] for n,ch in tracks(carry).items()}
+    stance,_ = standing_pose(rig,shield)
+    idle = {n:v[:2] for n,v in stance.items()}
     bones = json.loads((ROOT/'docs/assets/sleep_motion_20261120/rigs'/(rig+'.json')).read_text())['bones']
     fk = rig_fk(bones)
     rest = fk(idle)
-    bank = bank_for(folder/'requiem_ground_chops.kf')
+    bank = bank_for(folder/('requiem_shield_chops.kf' if shield else 'requiem_ground_chops.kf'))
     marks = animation_keys(bank)
     channels=tracks(bank)
     legs = {n:ch for n,ch in channels.items() if n in CHAIN[1:3] or n.endswith(('Thigh','Calf','Foot','Toe0'))}
     for side in ('right','left'):
-        at = marks['requiemgroundchop'+side+': start']
+        prefix = 'requiemshieldchop' if shield else 'requiemgroundchop'
+        at = marks[prefix+side+': start']
         root=channels['Bip01']
         def travel(t):
             return local_matrix(sample(root,at+t))[:3,3]
@@ -105,6 +106,15 @@ def check_footwork(rig):
             assert points[:,0,2].min()>-.05, (rig,side,'toe below the floor')
             return points[:,:2]
         planted = np.array([0,12,0])
+        neutral = np.array([rest['Bip01 '+s+' '+part][:3,3] for s in ('R','L') for part in ('Toe0','Foot')])
+        for dt in (1.,1.5,2.,8.,8.5,9.):
+            feet = neutral+path(dt)
+            lead = feet[:2,1]-feet[2:,1]
+            if shield:
+                assert np.max(lead)<0,(rig,side,dt,'shield stance keeps left foot forward',feet)
+            else:
+                assert np.min(lead)>19,(rig,side,dt,'right foot must lead',feet)
+                assert (feet[0]-feet[1])[1]>.8*np.linalg.norm((feet[0]-feet[1])[:2]),(rig,side,dt,'right toes forward')
         for a,b in ((0,4 if side=='right' else 3.5),(7,9)):
             segment(a,b)
         if side=='right':
@@ -130,7 +140,8 @@ def check_footwork(rig):
             assert np.max(abs(segment(7,9)-planted))<.06
             assert segment(2,2.5)[:,0,2].max()>3
             assert np.max(abs(segment(2.5,3.5)))<.06
-        print(rig,side,'right toe placement at hit',path(2)[0].round(2))
+        feet = neutral+path(2)
+        print(rig,side,'right ankle ahead of left at contact',round(feet[1,1]-feet[3,1],1))
 
 
 def check_recorded_cuts(rig):
@@ -234,12 +245,62 @@ def check_first_person(rig, meshes):
                 assert np.linalg.norm(tip_delta-neck_offset)<1.5, (rig,side,t,'blade path')
 
 
+def check_shield_cuts(rig, meshes, sword, shield):
+    from build_ground_chops import standing_pose
+    from test_shield_strafe import check_forearm_in_brace, weapon_surface
+    from test_guard_skin_contact import read_mesh
+    from test_kimodo_run_animation import intersecting_triangles
+    folder = ROOT/'Animations'/rig
+    bones = json.loads((ROOT/'docs/assets/sleep_motion_20261120/rigs'/(rig+'.json')).read_text())['bones']
+    fk = rig_fk(bones)
+    stance,_ = standing_pose(rig,True)
+    rest = {n:v[:2] for n,v in stance.items()}
+    active = bank_for(folder/'requiem_shield_chops.kf')
+    stock = bank_for(folder/'requiem_ground_chops.kf')
+    keys,channel = animation_keys(active),tracks(active)
+    original,donor = animation_keys(stock),tracks(stock)
+    if shield:
+        plate,blade = weapon_surface(shield),weapon_surface(sword)
+        nodes = read_mesh(meshes/(rig[1:]+'.nif'))[0]
+        x = next(values for name,values in nodes.values() if name=='Shield Bone')
+        socket = np.eye(4)
+        socket[:3,3],socket[:3,:3] = x[:3],np.array(x[3:12]).reshape((3,3))
+    for side in ('right','left'):
+        name='requiemshieldchop'+side
+        start=keys[name+': start']
+        ref=original['requiemgroundchop'+side+': start']
+        for t in np.linspace(start,keys[name+': stop'],271):
+            pose={n:sample(c,t)[:2] for n,c in channel.items()}
+            w=fk({**rest,**pose})
+            arm=w['Bip01 L Hand'][:3,3]-w['Bip01 L UpperArm'][:3,3]
+            assert arm[2]<-22 and arm[0]<-8,(rig,side,t,'low shield beside body',arm)
+            if shield:
+                check_forearm_in_brace(w,socket)
+                m=w['Bip01 L Hand'] @ socket
+                grip=w[ARM[-1]] @ local_matrix(pose['Weapon Bone'])
+                assert not intersecting_triangles(blade@grip[:3,:3].T+grip[:3,3],
+                                                  plate@m[:3,:3].T+m[:3,3]),(rig,side,t,'shield rim')
+        # Both authored contacts and the forward strike keep the unshielded right arm.
+        for marker in ('ready','reach'):
+            t=keys[name+': '+marker]
+            for n in ARM[1:]+['Weapon Bone']:
+                assert np.allclose(local_matrix(sample(channel[n],t)),
+                                   local_matrix(sample(donor[n],ref+t-start)),atol=.002),(rig,side,marker,n)
+    print(rig,'shield carry during both attack arcs PASS')
+
+
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('meshes',nargs='?',type=Path,help='Extracted native banks for first-person grip and arc checks')
+    parser.add_argument('--sword',type=Path)
+    parser.add_argument('--shield',type=Path)
     args = parser.parse_args()
+    if bool(args.sword)!=bool(args.shield) or args.shield and not args.meshes:
+        parser.error('pass the native mesh directory and both weapon fixtures together')
     for rig in ('xbase_anim','xbase_animkna'):
         check(rig)
         check_recorded_cuts(rig)
         check_footwork(rig)
+        check_footwork(rig,shield=True)
+        check_shield_cuts(rig,args.meshes,args.sword,args.shield)
         check_first_person(rig+'.1st',args.meshes)

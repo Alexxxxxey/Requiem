@@ -22,7 +22,7 @@ local massCfg = cfg.mass or {}
 local requiredAddon = tostring(massCfg.languageAddon or 'Requiem_RU.omwaddon')
 local massActive = true
 if core.contentFiles and type(core.contentFiles.has) == 'function' then
-    massActive = core.contentFiles.has(requiredAddon)
+    massActive = core.contentFiles.has(requiredAddon) or core.contentFiles.has('Requiem_EN.omwaddon')
 end
 
 local resolved = {}

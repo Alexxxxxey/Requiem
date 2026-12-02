@@ -56,7 +56,7 @@ end
 local function accessories()
     local result = {}
     for _, name in ipairs({'Ammunition','Helmet','Boots','LeftGauntlet','RightGauntlet',
-        'Shirt','Pants','Skirt','Amulet','Belt','LeftRing','RightRing'}) do
+        'Shirt','Pants','Amulet','Belt','LeftRing','RightRing'}) do
         result[name] = item(name, 'clothing')
     end
     result.CarriedRight = item('sword','weapon')
@@ -155,8 +155,25 @@ local function assertNoBodyArmor(equipment)
     for slot in pairs(expectedArmorSlots) do assert(equipment[slot]==nil, 'robe retained '..slot) end
 end
 
+-- A new item registered as Dress must gain the whole-outfit rule immediately.
+local clothingCategories = require('scripts.Requiem.clothing_categories')
+clothingCategories.test_future_dress = 'Dress'
 for _,player in ipairs({true,false}) do
-    for _,id in ipairs({'req_ahem_robert_wrap','req_ahem_robert_linen'}) do
+    local h = harness(player)
+    h.equipment = accessories()
+    local pants, shirt = h.equipment.Pants, h.equipment.Shirt
+    local skirt = item('common_skirt_01', 'clothing')
+    h.update()
+    h.equipment.Skirt = skirt
+    h.update(); h.settle()
+    assert(h.equipment.Skirt == skirt and not h.equipment.Pants and h.equipment.Shirt == shirt)
+    h.equipment.Pants = pants
+    h.update()
+    local saved = h.owner.engineHandlers.onSave()
+    h.owner.engineHandlers.onLoad(saved)
+    h.queued = {}; h.update(); h.settle()
+    assert(h.equipment.Pants == pants and not h.equipment.Skirt and h.equipment.Shirt == shirt)
+    for _,id in ipairs({'req_ahem_robert_wrap','req_ahem_robert_linen','test_future_dress'}) do
         for _,slot in ipairs({'Shirt','Pants','Robe'}) do
             local h=harness(player)
             h.equipment=merge(fullArmor(),accessories())
@@ -179,6 +196,8 @@ for _,player in ipairs({true,false}) do
         end
     end
 end
+
+clothingCategories.test_future_dress = nil
 
 -- The existing paused-update path used by chargen removes the exact footwear
 -- instance while composing ordinary robe compatibility in the same native map.

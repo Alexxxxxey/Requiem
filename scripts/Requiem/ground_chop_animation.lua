@@ -30,9 +30,10 @@ local function stepCurve(t)
     return t*t*(3-2*t)
 end
 
-local function eligible()
+local function eligible(offHand)
     return Actor.isOnGround(self) and not Actor.isSwimming(self)
-        and Actor.getStance(self)==Actor.STANCE.Weapon and not Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedLeft)
+        and Actor.getStance(self)==Actor.STANCE.Weapon
+        and (not offHand or types.Armor.objectIsInstance(offHand) and types.Armor.record(offHand).type==types.Armor.TYPE.Shield)
 end
 
 local function keepNativeLegs(o)
@@ -45,7 +46,7 @@ local M = {}
 function M.new(readRange)
     local clip, weapon, phase, windupStart, attackType, standingStart
     local queued, requestedSide, startingWindup
-    local step, playing
+    local step, playing, swingSide, shieldItem
     local function stop()
         if requestedSide and self.controls.use==attackType then
             self.controls.use=self.ATTACK_TYPE.NoAttack
@@ -53,7 +54,7 @@ function M.new(readRange)
         if clip and anim.hasAnimation(self) then anim.cancel(self,clip) end
         clip,weapon,phase,windupStart,attackType,standingStart=nil,nil,nil,nil,nil,nil
         queued,requestedSide,startingWindup=nil,nil,nil
-        step,playing=nil,nil
+        step,playing,swingSide,shieldItem=nil,nil,nil,nil
     end
 
     local function entry(item)
@@ -63,13 +64,13 @@ function M.new(readRange)
         if not t or t<reach then return 'right','carry',0 end
         if t>=carry then
             local home=keyTime(clip,'home')
-            if cam.getMode()~=cam.MODE.FirstPerson and clip=='requiemgroundchopright' and home and home>carry and t<home then
+            if cam.getMode()~=cam.MODE.FirstPerson and swingSide=='right' and home and home>carry and t<home then
                 -- A fresh right opener retraces the unfinished step back.
                 return 'right','home',fraction(home-t,0,keyTime(clip,'replant ready')-home)
             end
             return 'right','carry',0
         end
-        local side=clip=='requiemgroundchopright' and 'left' or 'right'
+        local side=swingSide=='right' and 'left' or 'right'
         -- Half of the next windup duplicates this follow, down to each joint.
         if t<=relax then return side,'start',.5*fraction(t,reach,poised) end
         -- The first half of an idle entry reverses the outgoing idle return.
@@ -79,7 +80,9 @@ function M.new(readRange)
     local function apply(group,o,powerLockRemaining)
         if group~='weapononehand' then return end
         local first,last=o.startKey or o.startkey,o.stopKey or o.stopkey
-        if not first or not last or not eligible() then stop();return end
+        local offHand=Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedLeft)
+        if clip and offHand~=shieldItem then stop() end
+        if not first or not last or not eligible(offHand) then stop();return end
         local direction,firstKey=first:match('^(%a+) (.+)$')
         local lastDirection,lastKey=last:match('^(%a+) (.+)$')
         if not attackTypes[direction] or direction~=lastDirection then stop();return end
@@ -106,7 +109,7 @@ function M.new(readRange)
             local plantedOpener=standingStart
             requestedSide=nil
             stop()
-            local name='requiemgroundchop'..side
+            local name=(offHand and 'requiemshieldchop' or 'requiemgroundchop')..side
             if not item or not anim.hasGroup(self,name) then return end
             local forward,sideways=self.controls.movement or 0,self.controls.sideMovement or 0
             standingStart=not self.controls.sneak and forward*forward+sideways*sideways<=moveThreshold*moveThreshold
@@ -115,6 +118,7 @@ function M.new(readRange)
             -- getTextKeyTime can prefix-match "entryguard" in the view bank.
             if from=='carry' and cam.getMode()~=cam.MODE.FirstPerson and (keyTime(name,'entry') or -1)>=0 then from='entry' end
             clip,weapon,windupStart,attackType=name,item,from,nativeType
+            swingSide,shieldItem=side,offHand
             to=windupEnd[from]
             if standingStart and side=='right' and balance.combat.standingAttackStepDistance>0 then
                 local plant=keyTime(name,to)
@@ -148,18 +152,18 @@ function M.new(readRange)
         speed=speed or (keyTime(clip,to)-keyTime(clip,from))*(1-point)/duration
         local lanes=upper
         if cam.getMode()==cam.MODE.FirstPerson then
-            lanes=mask.RightArm
+            lanes=mask.RightArm+(shieldItem and mask.LeftArm or 0)
         elseif standingStart and not self.controls.sneak then
             local footPlant=keyTime(clip,'foot plant')
             if footPlant and footPlant>=0 then lanes=mask.All end
         end
         -- Keep the hand and combo on their original clock. The foot alone
         -- finishes returning after the right cut's input window has closed.
-        if follow and lanes==mask.All and clip=='requiemgroundchopright' and (keyTime(clip,'home') or -1)>=0 then
+        if follow and lanes==mask.All and swingSide=='right' and (keyTime(clip,'home') or -1)>=0 then
             to='home'
         end
         anim.cancel(self,clip)
-        local keepStepLegs=standingStart and clip=='requiemgroundchopright' and lanes==mask.All
+        local keepStepLegs=standingStart and swingSide=='right' and lanes==mask.All
         playing={startKey=from,stopKey=to,startPoint=point,priority=keepStepLegs and stepPriority or priority,
             blendMask=lanes,speed=speed,autoDisable=follow and true or false,loops=0}
         controller.playBlendedAnimation(clip,playing)
@@ -179,8 +183,13 @@ function M.new(readRange)
         return forward*forward+sideways*sideways>moveThreshold*moveThreshold
     end
     local function update(dt)
-        if clip and (not eligible() or Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedRight)~=weapon
-            or phase=='follow' and not anim.isPlaying(self,clip)) then stop() end
+        if not clip then return end
+        local offHand=Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedLeft)
+        if shieldItem~=offHand or not eligible(offHand) or Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedRight)~=weapon
+            or phase=='follow' and not anim.isPlaying(self,clip) then
+            stop()
+            return
+        end
         if not dt or dt<=0 or not playing or (not step and playing.priority~=stepPriority) then return end
         local c=self.controls
         local now=anim.getCurrentTime(self,clip)
@@ -249,7 +258,7 @@ function M.new(readRange)
     local function reset()
         stop()
         if anim.hasAnimation(self) then
-            for _,name in ipairs({'requiemgroundchopright','requiemgroundchopleft'}) do
+            for _,name in ipairs({'requiemgroundchopright','requiemgroundchopleft','requiemshieldchopright','requiemshieldchopleft'}) do
                 if anim.hasGroup(self,name) then anim.cancel(self,name) end
             end
         end

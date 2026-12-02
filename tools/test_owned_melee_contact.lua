@@ -411,6 +411,18 @@ end
 interrupted:key();assert(#interrupted.queue==0)
 report('PASS: physical AABB-ray surface gap/actual hit position; exterior nav default excluded; yaw/downward pitch/low bodies/slopes, visual-weapon radius ignored, separate eye LOS, exact source/key/cancel guards and actionable MISS reason')
 
+local evading=fixture({sprint=true,charge=true})
+evading.actor.controls.movement=1
+evading:target('in reach',0,40)
+assert(evading:strike('POWER','thrust').chargeWindowActive)
+evading:contactFrame(.01)
+evading.dodging=true
+evading.api.onPhysicalDodgeStarted()
+assert(evading.api.getMeleeStrikeState().cancelled and not evading.api.getChargeStrikeState().active)
+evading:key('thrust hit');evading:contactFrame(.1)
+evading.dodging=false;evading:key('thrust hit');evading:flush()
+assert(#evading.hits==0,'Dodge left a pending Power contact or swept Charge target')
+
 local charge=fixture({sprint=true,charge=true})
 charge.actor.controls.movement=1;charge.actor.controls.run=true
 local crossed=charge:target('crossed',0,40)

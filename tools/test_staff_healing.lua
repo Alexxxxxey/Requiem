@@ -34,7 +34,11 @@ end}
 local I={UI={getMode=function()return menu end},RequiemRestorationHealing=api,
  AnimationController={playBlendedAnimation=function(g,opts)
  assert(g:find('requiemcastaimed',1,true)==1 and not group)
- if profile.boundMarkerSpellId then assert(g=='requiemcastaimedrightweapon' and opts.blendMask==8,'bound item must form in the weapon hand')end
+ if profile.boundMarkerSpellId then
+  local bow=profile.weaponAnimationGroup=='bowandarrow'
+  assert(g==(bow and 'requiemcastaimedleft1h' or 'requiemcastaimedrightweapon')
+   and opts.blendMask==(bow and 4 or 8),'binding must use the hand that holds the summoned weapon')
+ end
  assert(opts.startKey=='start' and opts.stopKey=='stop' and not opts.autoDisable)
  group=g;animTime=keys.start;speed=opts.speed;plays=plays+1
  end},RequiemSpellNoise={emitCast=function(id,emp)

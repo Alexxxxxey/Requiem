@@ -504,6 +504,11 @@ def build_socket(source_animation, reference_skeleton, source_name, skeleton_has
     mirrored = tuple(position[i]*signs[i] for i in range(3))
     mirrored += tuple(rotation[i*3+j]*signs[i]*signs[j] for i in range(3) for j in range(3))
     mirrored += (scale,)
+    return skeleton_socket("RequiemOffhandSocketRoot", SOCKET_PARENT, SOCKET_NAME, mirrored)
+
+
+def skeleton_socket(root_name, parent_name, socket_name, transform):
+    """Write a BONE-tagged OpenMW attachment under an existing skeleton node."""
     identity = (0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1)
 
     def node(name, transform, children, extra=-1):
@@ -513,9 +518,9 @@ def build_socket(source_animation, reference_skeleton, source_name, skeleton_has
                      +b"".join(i32(child) for child in children)+u32(0))
 
     data = HEADER+u32(4)
-    data += node("RequiemOffhandSocketRoot", identity, (1,))
-    data += node(SOCKET_PARENT, identity, (2,))
-    data += node(SOCKET_NAME, mirrored, (), extra=3)
+    data += node(root_name, identity, (1,))
+    data += node(parent_name, identity, (2,))
+    data += node(socket_name, transform, (), extra=3)
     data += block("NiStringExtraData", i32(-1)+u32(8)+string("BONE"))
     return data+u32(1)+i32(0)
 

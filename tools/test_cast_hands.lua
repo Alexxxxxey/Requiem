@@ -28,9 +28,11 @@ stance=1;right={weapon=true,kind=weaponTypes.LongBladeOneHand};check('left1h')
 left={shield=true};check('rightweapon')
 left={torch=true};check('rightweapon')
 right=nil;check('right')
-for _,kind in ipairs({'LongBladeTwoHand','BluntTwoClose','BluntTwoWide','SpearTwoWide','AxeTwoHand','MarksmanBow','MarksmanCrossbow'})do
- right={weapon=true,kind=weaponTypes[kind]};check(kind=='MarksmanCrossbow' and 'leftcrossbow' or (kind=='BluntTwoWide' or kind=='SpearTwoWide') and 'left2w' or kind=='MarksmanBow' and 'left1h' or 'left2c')
+for _,kind in ipairs({'LongBladeTwoHand','BluntTwoClose','BluntTwoWide','SpearTwoWide','AxeTwoHand','MarksmanCrossbow'})do
+ right={weapon=true,kind=weaponTypes[kind]};check(kind=='MarksmanCrossbow' and 'leftcrossbow' or (kind=='BluntTwoWide' or kind=='SpearTwoWide') and 'left2w' or 'left2c')
 end
+right={weapon=true,kind=weaponTypes.MarksmanBow};check('right')
+assert(cast.resolve({animationHand='right'},'quick').group=='requiemcastselfright')
 stance=2;check('left') -- ready-magic has freed the casting hands
 local fire=balance.magicCasting.spells.requiem_fire_storm
 assert(fire.animationHand=='both' and fire.requireFreeHands)
@@ -46,9 +48,11 @@ for id,p in pairs(balance.magicCasting.spells)do
  local route=cast.resolve(p,'preparedEmpowered')
  assert((route.group:find('channel',1,true)~=nil)==(p.type=='channel'),id..' mixed release/channel choreography')
  if p.releaseExecutor=='bound-weapon-direct' then
-  assert(p.animationHand=='right',id)
+  local hand=id=='requiem_conj_bound_heavy_bow' and 'left' or 'right'
+  assert(p.animationHand==hand,id)
   local route=cast.resolve(p,'preparedNormal')
-  assert(route.group=='requiemcastboundright' and route.rightArmOnly and not route.leftArmOnly,id)
+  assert(route.group=='requiemcastbound'..hand and route.hands==hand,id)
+  assert(route.leftArmOnly==(hand=='left') and route.rightArmOnly==(hand=='right'),id)
  elseif p.releaseExecutor=='conjuration-direct' then
   for _,mode in ipairs({'quick','preparedNormal','preparedEmpowered'})do
    local route=cast.resolve(p,mode)
@@ -61,8 +65,13 @@ for _,p in ipairs(balance.staffTest.boundWeaponItems)do
  assert(p.animationHand=='right' and p.boundMarkerSpellId,p.recordId)
 end
 for _,name in ipairs({'demonLongbow','devilLongbow','fiendLongbow'})do
- assert(balance.staffTest[name].animationHand=='right',name)
+ local p=balance.staffTest[name]
+ assert(p.animationHand=='left',name)
+ stance=1;left=nil;right={weapon=true,kind=weaponTypes.MarksmanBow}
+ local route=cast.resolve({animationProfile=p.animation.profile,animationHand=p.animationHand},'staffPrepared')
+ assert(route.group=='requiemcastaimedleft1h' and route.leftArmOnly and not route.rightArmOnly,name)
 end
+stance=2
 local normalRitual=cast.resolve({masterRitual=true},'preparedNormal')
 assert(normalRitual.group=='requiemcastritualleft')
 local preparedOnly=cast.resolve({quickCast={enabled=false}},'preparedNormal')

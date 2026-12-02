@@ -140,6 +140,27 @@ end
 state.lover = false; state.silver = true
 report('PASS: Lover25/40 alone and Silver Tongue40/70 together, raw skill counted once, unchanged bribe discount')
 
+-- Exercise the shipped Sovor lookup on the English addon without the RU mass addon.
+package.loaded['openmw.core'].contentFiles.has = function(name) return name == 'Requiem_EN.omwaddon' end
+package.loaded['scripts.Requiem.speechcraft_mass_data'] = dofile('scripts/Requiem/speechcraft_mass_data.lua')
+local enChunk = assert(loadfile('scripts/Requiem/speechcraft.lua'))
+setfenv(enChunk, getfenv(chunk))
+local enResponse = enChunk().eventHandlers.DialogueResponse
+local function choose(suffix)
+    enResponse({ type = 'topic', infoId = 'rq9101771' .. suffix, actor = target })
+end
+choose('gt')
+local outcome = state.events[#state.events]
+assert(outcome.name == 'RequiemSpeechcraftOutcomes' and outcome.data.bribe and not outcome.data.intimidate)
+local before = #state.events
+choose('pn'); choose('bn'); choose('lv'); choose('po')
+assert(#state.events == before)
+choose('gt'); choose('bo')
+local paid = state.events[#state.events]
+assert(paid.name == 'RequiemSpeechcraftPayBribe' and paid.data.cost > 0 and paid.data.barrierId == 'b01771')
+assert(#state.events == before + 2)
+report('PASS: Sovor English gate and success IDs use the shared resolver and charge only the bribe')
+
 local source = read('scripts/Requiem/economy_barter_probe.lua')
 local merchant = assert(source:match('(local function oppositeSexMerchant%b().-)\nend')) .. '\nend'
 local prices = assert(source:match('(local function priceFor%b().-)\nend')) .. '\nend'

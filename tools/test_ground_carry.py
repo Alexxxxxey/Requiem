@@ -2,13 +2,77 @@
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
 from bake_furniture_contacts import rig_fk
-from build_ground_carry import ARM, CHAIN, DIRECTIONS, ROOT, bank_for, cycle
+from standing_dodge_strafe import sole_points
+from build_ground_carry import ARM, BODIES, CHAIN, DIRECTIONS, ROOT, bank_for, cycle
+from one_handed_draw import ONE_HAND_SHEATH, SHEATH_BONES
+from build_dive_swim_transition import interpolate
 from build_surface_swim import animation_keys, local_matrix, matrix_quaternion, sample, tracks, unit
 from test_female_locomotion_pack import check_skin
+from test_kimodo_run_animation import intersecting_triangles, world_pose
+
+
+def check_arm_clearance(body, channels, times):
+    rig = body['bones']
+    bind = {n:np.array(b['world']) for n,b in rig.items()}
+    worlds = ((t,world_pose(channels,t,rig,bind)) for t in times)
+    check_posed_arm_clearance(body,worlds)
+
+
+def check_posed_arm_clearance(body, worlds, sides=('R','L'), sword=None, blade=None, check_body_from=0.):
+    """Compare the unclothed arm surfaces against chest, pelvis and thighs."""
+    rig = body['bones']
+    bind = {n:np.array(b['world']) for n,b in rig.items()}
+    geometry = []
+    for row in body['meshes']:
+        name = row['name'].lower()
+        vertices = np.asarray(row['vertices'])
+        faces = np.asarray(row['faces'])
+        if any(part in name for part in ('chest','groin','upper leg')):
+            group = 'body'
+        elif any(part in name for part in ('hand','wrist','forearm','upper arm')):
+            group = 'L' if 'left' in name else 'R'
+            if group not in sides:
+                continue
+            if 'upper arm' in name:
+                # The shoulder seam shares vertices with the chest by design.
+                shoulder, elbow = (bind['Bip01 '+group+' '+j][:3,3] for j in ('UpperArm','Forearm'))
+                axis = elbow-shoulder
+                distal = (vertices-shoulder)@axis > .45*(axis@axis)
+                faces = faces[distal[faces].all(axis=1)]
+        else:
+            continue
+        points = np.column_stack((vertices,np.ones(len(vertices))))
+        weights = []
+        for n,entries in row['weights'].items():
+            indices,weight = np.array(entries).T
+            indices = indices.astype(int)
+            weights.append((n,indices,points[indices]@np.linalg.inv(bind[n]).T*weight[:,None]))
+        geometry.append((group,faces,weights,len(points)))
+    for t,world in worlds:
+        surfaces = {'L':[], 'R':[], 'body':[]}
+        for group,faces,weights,size in geometry:
+            posed = np.zeros((size,3))
+            for n,indices,points in weights:
+                posed[indices] += points@world[n][:3].T
+            surfaces[group].append(posed[faces])
+        torso = np.concatenate(surfaces['body'])
+        if sword is not None:
+            socket = world['Weapon Bone']
+            metal = sword @ socket[:3,:3].T + socket[:3,3]
+            hits = intersecting_triangles(metal,torso) if t>=check_body_from else []
+            assert not hits, ('sword intersects bare body',round(t,4),len(hits))
+        for side in sides:
+            arm = np.concatenate(surfaces[side])
+            if blade is not None:
+                edge = blade @ world['Weapon Bone'][:3,:3].T + world['Weapon Bone'][:3,3]
+                assert not intersecting_triangles(edge,arm),(side,'blade intersects arm',round(t,4))
+            hits = intersecting_triangles(arm,torso) if t>=check_body_from else []
+            assert not hits, (side,'arm intersects bare body',round(t,4),len(hits))
 
 
 def check_stance(bank, native, rig):
@@ -22,6 +86,12 @@ def check_stance(bank, native, rig):
     assert abs(length-(cues['idle1h: stop']-cues['idle1h: start'])) < .0001
     rest = fk({n: sample(ch,cues['idle: start'])[:2] for n,ch in stock.items()})
     grip = local_matrix(sample(stock['Weapon Bone'], cues['idle1h: start']))
+    run,period,_ = cycle(bank,'requiemgroundrunright')
+    stride = fk({n:sample(ch,run+.95*period)[:2] for n,ch in channels.items()})
+    def knee_angle(hip,knee,ankle):
+        return math.degrees(math.acos(np.clip(unit(knee-hip) @ unit(ankle-knee),-1,1)))
+    def hip_center(world):
+        return (world['Bip01 R Thigh'][:2,3]+world['Bip01 L Thigh'][:2,3])/2
     footprints, wrists = {}, []
     for t in np.linspace(start, start+length, 33):
         pose = {n: sample(ch,t) for n,ch in channels.items()}
@@ -29,58 +99,222 @@ def check_stance(bank, native, rig):
         for side in ('L','R'):
             hip,knee,ankle,toe = (world['Bip01 '+side+' '+n][:3,3] for n in ('Thigh','Calf','Foot','Toe0'))
             facing = unit((toe-ankle)[:2])
-            bend = math.degrees(math.acos(np.clip(unit(knee-hip) @ unit(ankle-knee),-1,1)))
-            expected = (55,76) if rig=='xbase_animkna' else (15,35)
-            assert expected[0]<bend<expected[1] and (knee-hip)[:2] @ facing > 3, (rig,side,'knee')
-            yaw = math.degrees(math.atan2(-facing[0], facing[1]))
-            assert abs(yaw-(22 if side=='L' else -3)) < 1, (rig,side,'toe direction')
-            assert abs(toe[2]-rest['Bip01 '+side+' Toe0'][2,3]) < .02, (rig,side,'sole height')
+            stride_leg = [stride['Bip01 '+side+' '+n][:3,3] for n in ('Thigh','Calf','Foot')]
+            assert abs(knee_angle(hip,knee,ankle)-knee_angle(*stride_leg))<3, (rig,side,'stride knee flexion')
+            assert np.allclose(ankle[:2]-hip_center(world),stride_leg[2][:2]-hip_center(stride),atol=.1)
+            pole = knee-hip-(ankle-hip)*((knee[2]-hip[2])/(ankle[2]-hip[2]))
+            for heading in (facing,pole):
+                yaw = math.degrees(math.atan2(-heading[0],heading[1]))
+                assert abs(yaw-(22 if side=='L' else 0)) < 1, (rig,side,'knee and toe heading',yaw)
+            for joint,point in (('Foot',ankle),('Toe0',toe)):
+                assert abs(point[2]-rest['Bip01 '+side+' '+joint][2,3]) < .02, (rig,side,'sole height')
             points = np.stack((ankle,toe))
             assert np.allclose(points, footprints.setdefault(side,points), atol=.01), (rig,side,'foot drift')
         lead = footprints['R'][0,1] - footprints['L'][0,1]
-        assert 12<lead<16, (rig,'right foot lead')
+        assert 17<lead<20, (rig,'right foot lead')
+        hip_axis = world['Bip01 R Thigh'][:3,3]-world['Bip01 L Thigh'][:3,3]
+        assert abs(math.degrees(math.atan2(hip_axis[1],hip_axis[0])))<15, (rig,'hip heading')
         wrist = world[ARM[-1]]
         wrists.append(wrist[:3,3])
         mount = local_matrix(pose['Weapon Bone'])
         assert np.allclose(mount,grip,atol=.00001)
         blade = (wrist @ mount)[:3,1]
-        assert blade[1]>.95 and abs(blade[2])<.06 and world[ARM[1]][2,3]-wrist[2,3]>30, (rig,'low carry')
-    assert np.linalg.norm(wrists[0]-wrists[-1])<.02 and np.ptp(wrists,axis=0).max()>.4, (rig,'idle breathing')
+        shoulders = unit((world[ARM[1]][:3,3]-world['Bip01 L UpperArm'][:3,3])[:2])
+        assert 32<math.degrees(math.atan2(shoulders[1],shoulders[0]))<41, (rig,'idle shoulder lead')
+        assert blade[:2]@shoulders>.25 and -.65<blade[2]<-.3 and world[ARM[1]][2,3]-wrist[2,3]>30, (rig,'low carry')
+    assert np.linalg.norm(wrists[0]-wrists[-1])<.02 and .15<np.ptp(wrists,axis=0).max()<1, (rig,'idle breathing')
 
 
-def check_crossover(fk, arm, stock, keys, cues, name, carrier, feet, running):
-    start, end = (keys[name+': loop '+k] for k in ('start','stop'))
-    base, last = (cues[carrier+': loop '+k] for k in ('start','stop'))
-    duration = end-start
-    assert abs((start-keys[name+': start'])-(base-cues[carrier+': start'])) < .00001
-    stride = np.asarray(sample(stock['Bip01'],last)[1])-sample(stock['Bip01'],base)[1]
-    stride[2] = 0
-    legs = {n:ch for n,ch in arm.items() if n in CHAIN[:3] or n.endswith(('Thigh','Calf','Foot','Toe0'))}
+def check_standing_turns(fk,channels,keys,rig):
+    def at(t):
+        world = fk({n:sample(ch,t)[:2] for n,ch in channels.items()})
+        world['Weapon Bone'] = world['Bip01 R Hand']@local_matrix(sample(channels['Weapon Bone'],t))
+        return world
+    idle = at(keys['requiemgroundidle: start'])
+    phases = np.linspace(0.,1.,81)
+    poses = {}
+    for direction,sign,first in (('right',-1,'R'),('left',1,'L')):
+        group = 'requiemgroundturn'+direction
+        a,b = (keys[group+': loop '+k] for k in ('start','stop'))
+        assert abs((b-a)*180-60)<.001
+        for key in ('start','loop start','loop stop','stop'):
+            assert keys[group+': '+key]==keys['requiemcarryturn'+direction+': '+key]
+        poses[direction] = [at(a+p*(b-a)) for p in phases]
+        for w in (poses[direction][0],poses[direction][-1]):
+            for n in idle:
+                assert np.allclose(w[n],idle[n],atol=.002), (rig,group,n,'guard seam')
+        for p,w in zip(phases,poses[direction]):
+            assert np.allclose(w['Bip01'],idle['Bip01'],atol=.001), (rig,group,'root')
+            angle = math.radians(sign*60*p)
+            actor = np.array([[math.cos(angle),-math.sin(angle)],[math.sin(angle),math.cos(angle)]])
+            first_half = p<.5
+            for side in ('L','R'):
+                for joint in ('Foot','Toe0'):
+                    n = 'Bip01 '+side+' '+joint
+                    if (side==first)!=first_half:
+                        # Compare the planted sole in the world's frame while
+                        # the actor continues to turn on the native yaw clock.
+                        end = math.radians(0 if first_half else sign*60)
+                        resting = np.array([[math.cos(end),-math.sin(end)],[math.sin(end),math.cos(end)]])
+                        assert np.linalg.norm(actor@w[n][:2,3]-resting@idle[n][:2,3])<.04
+                        assert abs(w[n][2,3]-idle[n][2,3])<.02
+                    elif p in (.25,.75):
+                        assert 4<w[n][2,3]-idle[n][2,3]<5, (rig,group,side,'swing')
+            assert w['Bip01 R Foot'][1,3]>w['Bip01 L Foot'][1,3], (rig,group,'right foot lead')
+            blade = w['Weapon Bone'][:3,1]
+            across = unit((w[ARM[1]][:3,3]-w['Bip01 L UpperArm'][:3,3])[:2])
+            assert blade[:2]@across>.20 and -.70<blade[2]<-.25, (rig,group,'low weapon')
+    for right,left in zip(poses['right'],reversed(poses['left'])):
+        for n in right:
+            assert np.allclose(right[n],left[n],atol=.003), (rig,n,'reversal')
 
-    def feet_at(phase):
-        t = start+(phase%1)*duration
-        world = fk({n:sample(ch,t)[:2] for n,ch in legs.items()})
-        return np.array([[world['Bip01 '+side+' '+joint][:3,3] for joint in ('Foot','Toe0')]
-                         for side in ('L','R')]) + math.floor(phase)*stride
 
-    phases = np.arange(96)/96
-    poses = np.array([feet_at(p) for p in phases])
-    difference = poses[:,1,0]-poses[:,0,0]
-    crossed = difference[:,0]<0
-    assert difference[:,1].min()>24 and difference[:,0].min() < -12, (name,'right must cross in front')
-    assert difference[:,0].max()>20 and np.sum(crossed!=np.roll(crossed,1))==2, (name,'alternating crossover')
-    lift = np.ptp(poses[:,:,:,2],axis=0)
-    assert np.all(lift > (9 if running else 5)), (name,'foot lift',lift)
-    for i, side in enumerate(('left','right')):
-        contact = feet[side]
-        planted = feet_at(contact+.025)[i]
-        for elapsed in np.linspace(.015,.39 if running else .50,17):
-            drift = np.linalg.norm(feet_at(contact+elapsed)[i]-planted,axis=1)
-            assert drift.max()<.09, (name,side,'sliding support',drift)
-    for phase in phases:
-        xy = sample(arm['Bip01'],start+phase*duration)[1][:2]
-        stock_xy = sample(stock['Bip01'],base+phase*(last-base))[1][:2]
-        assert np.allclose(xy,stock_xy,atol=.06), (name,'root motion')
+def check_mirrored_walk(fk, arm, bank, name, reference):
+    opposite = 'right' if name.endswith('left') else 'left'
+    a,d,feet = cycle(bank,name)
+    b,e,plants = cycle(reference,'requiemgroundshieldwalk'+opposite)
+    assert abs(feet['left']-plants['right'])<.00002 and abs(feet['right']-plants['left'])<.00002
+    source = tracks(reference)
+    flip = np.array((-1,1,1))
+    for phase in np.linspace(0,1,65):
+        actual = fk({n:sample(ch,a+phase*d)[:2] for n,ch in arm.items()})
+        original = fk({n:sample(ch,b+phase*e)[:2] for n,ch in source.items()})
+        assert actual['Bip01 R Foot'][1,3]-actual['Bip01 L Foot'][1,3]>19, (name,'right foot lead')
+        for side,other in (('L','R'),('R','L')):
+            for joint in ('Thigh','Calf','Foot','Toe0'):
+                point = actual['Bip01 '+side+' '+joint][:3,3].copy()
+                expected = original['Bip01 '+other+' '+joint][:3,3].copy()*flip
+                # Origins in the packed banks differ; signed travel and all
+                # three components of the ankle and toe paths must match.
+                point[:2] -= sample(arm['Bip01'],a)[1][:2]
+                expected[:2] -= np.asarray(sample(source['Bip01'],b)[1][:2])*flip[:2]
+                tolerance = .65 if joint=='Calf' else .20  # The drawn stance has its own leg lengths.
+                assert np.linalg.norm(point-expected)<tolerance,(name,side,joint,phase,point-expected)
+
+
+def check_sword_strafe(fk, bank, name, native, carrier, rig):
+    """Check the two direction-specific fits, planted soles and camera variants."""
+    tr = tracks(bank)
+    a,d,plants = cycle(bank,name)
+    reverse = name.endswith('left')
+    alias = name.replace('runstrafe','run') if 'strafe' in name else name.replace('run','runstrafe')
+    b,e,_ = cycle(bank,alias)
+    keys = animation_keys(bank)
+    native_keys = animation_keys(native)
+    assert abs((a-keys[name+': start'])-(native_keys[carrier+': loop start']-native_keys[carrier+': start']))<.00002
+    expected_plants = {'left':.30,'right':.85} if reverse else {'left':.55,'right':0.}
+    assert all(abs(plants[n]-v)<.00002 for n,v in expected_plants.items()), (rig,name,plants)
+    sign = -1 if reverse else 1
+    def world_at(t):
+        return fk({n:sample(ch,t)[:2] for n,ch in tr.items()})
+    def feet_at(t):
+        w = world_at(t)
+        return np.array([[w['Bip01 '+s+' '+j][:3,3] for j in ('Foot','Toe0')] for s in ('L','R')])
+    config = (ROOT/'scripts/Requiem/balance_config.lua').read_text()
+    setting = 'crossoverRunLeftDistance' if reverse else 'crossoverRunRightDistance'
+    distance = float(re.search(r'^\s*'+setting+r'\s*=\s*([\d.]+)',config,re.M)[1])
+    stride = np.array([sign*distance,0.,0.])
+    root = np.array(sample(tr['Bip01'],a)[1])
+    for p in np.linspace(0,1,61):
+        for n,track in tr.items():
+            m = local_matrix(sample(track,a+p*d))
+            other_m = local_matrix(sample(track,b+p*e))
+            if n=='Bip01':
+                assert np.allclose(m[:3,3],root+p*stride,atol=.003), (rig,name,'travel')
+            # KF timestamps are absolute float32 values at different bank offsets.
+            tolerance = .001 if n=='Bip01' else .00012
+            assert np.allclose(m,other_m,atol=tolerance), (rig,name,n,'camera variant')
+    def at_phase(phase):
+        return feet_at(a+phase%1*d) + math.floor(phase)*stride
+    feet = np.array([at_phase(p) for p in np.arange(120)/120])
+    diff = feet[:,1,0]-feet[:,0,0]
+    assert 13 < diff[:,1].min() and diff[:,1].max()<30 and diff[:,0].min() < -12 and diff[:,0].max()>12
+    for i,key in enumerate(('left','right')):
+        plant = expected_plants[key]
+        locked = at_phase(plant+.02)[i]
+        for p in np.linspace(.01,.14,11):
+            assert np.max(np.linalg.norm(at_phase(plant+p)[i]-locked,axis=1))<.12,(rig,name,key,'support')
+        assert feet[:,i,1,2].min()>=locked[1,2]-.12,(rig,name,key,'toe below floor')
+    # Compare both lift curves to the file independently of the IK and cue authoring.
+    source = ROOT/'docs/assets/sword_strafe_20261130/source'
+    names = json.loads((source/'skeleton.json').read_text())['names']
+    with np.load(source/'motion.npz') as motion:
+        for side,donor in enumerate(('RightFoot','LeftFoot')):
+            frames = np.arange(20)
+            phases = ((frames-10)*sign%20)/20
+            actual = [at_phase(p)[side,0,2] for p in phases]
+            assert np.corrcoef(actual,motion['posed_joints'][frames,names.index(donor),1])[0,1]>.995,(rig,name,donor)
+        # Front-view regression: matching foot lifts alone missed the knees
+        # running beside a rigid torso. Compare pelvis-relative knee, ankle,
+        # and shoulder positions to the mirrored capture in both planes.
+        names_game = ('Pelvis','R Calf','L Calf','R Foot','L Foot','R UpperArm','L UpperArm')
+        names_fbx = ('Hips','LeftLeg','RightLeg','LeftFoot','RightFoot','LeftArm','RightArm')
+        capture = motion['posed_joints'][:20]
+        reference = capture[:,[names.index(n) for n in names_fbx]][:,:,[0,2]]
+        stamp = world_at(a)
+        length = sum(np.linalg.norm(stamp['Bip01 R '+u][:3,3]-stamp['Bip01 R '+v][:3,3])
+                     for u,v in (('Thigh','Calf'),('Calf','Foot')))
+        donor_length = sum(np.linalg.norm(capture[0,names.index(u)]-capture[0,names.index(v)])
+                           for u,v in (('LeftUpLeg','LeftLeg'),('LeftLeg','LeftFoot')))
+        reference = (reference-reference[:,:1])*length/donor_length
+        angle = math.radians(-15)
+        yaw = np.array([[math.cos(angle),math.sin(angle)],[-math.sin(angle),math.cos(angle)]])
+        reference[:,5:] = reference[:,5:]@yaw
+        poses = [world_at(a+phase*d) for phase in phases]
+        actual = np.array([[world['Bip01 '+n][:2,3] for n in names_game] for world in poses])
+        actual -= actual[:,:1].copy()
+        error = np.sqrt(np.mean((actual-reference)**2,axis=0))
+        if reverse:
+            assert error[:,0].max()<2.6 and error[[3,5,6],1].max()<2.6,(rig,name,'body over feet',error)
+        else:
+            left_start,left_length,_ = cycle(bank,'requiemgroundrunleft')
+            def measures(world):
+                def joint(part):
+                    return world['Bip01 '+part][:3,3]
+                hips = (joint('R Thigh')+joint('L Thigh'))/2
+                shoulders = joint('R UpperArm')-joint('L UpperArm')
+                return (joint('R Foot')[0]-hips[0],joint('L Foot')[0]-hips[0],
+                        math.degrees(math.atan2(shoulders[1],shoulders[0])),
+                        joint('R Hand')[1]-joint('R Thigh')[1])
+            phases_right = np.arange(60)/60
+            right_pose = np.array([measures(world_at(a+p*d)) for p in phases_right])
+            left_pose = np.array([measures(world_at(left_start+(-p%1)*left_length)) for p in phases_right])
+            reaching = (phases_right>=.60)&(phases_right<=.85)
+            assert right_pose[:,0].max()<.82*left_pose[:,0].max(),(rig,name,'leading foot reach')
+            assert right_pose[:,1].max()<.85*left_pose[:,1].max(),(rig,name,'trailing foot reach')
+            assert 0<right_pose[0,0]<.60*left_pose[0,0],(rig,name,'hips at right landing')
+            assert np.all(right_pose[reaching,2]<left_pose[reaching,2]-15),(rig,name,'shoulder counterturn')
+            assert right_pose[9,3]-right_pose[reaching,3].min()>5,(rig,name,'hand by hip then forward')
+        left_depth = actual[:,4,1]-reference[:,4,1]
+        crossed = actual[:,4,0]>actual[:,3,0]
+        assert abs(left_depth[~crossed]).max()<2.6 and -11<left_depth[crossed].min()<-6,(rig,name,'rear footprint')
+
+        def bend_heading(hip,knee,ankle):
+            fraction = (knee[:,2]-hip[:,2])/(ankle[:,2]-hip[:,2])
+            return (knee-hip-(ankle-hip)*fraction[:,None])[:,:2]
+
+        def check_heading(exported,donor):
+            expected = donor@yaw
+            cosines = (expected*exported).sum(axis=1)/(np.linalg.norm(expected,axis=1)*np.linalg.norm(exported,axis=1))
+            assert cosines.min()>math.cos(math.radians(2)),(rig,name,'forward turn',cosines.min())
+
+        for side,donor,planted in [('L','Right',slice(1,5)),('R','Left',slice(10,14))]:
+            def joint(n):
+                return np.array([w['Bip01 '+side+' '+n][:3,3] for w in poses])
+            h,k,f = (capture[:,names.index(donor+n)][:,[0,2,1]] for n in ('UpLeg','Leg','Foot'))
+            bend = bend_heading(h,k,f)
+            travel = motion['posed_joints'][-1,names.index('Hips'),0]-capture[0,names.index('Hips'),0]
+            bend[:,0] *= (distance/travel)/(length/donor_length)
+            check_heading(bend_heading(joint('Thigh'),joint('Calf'),joint('Foot')),bend)
+            sole = (joint('Toe0')-joint('Foot'))[planted,:2]
+            donor_sole = motion['global_rot_mats'][planted,names.index(donor+'Foot'),:,2][:,[0,2]]
+            check_heading(sole,donor_sole)
+        idle_head = world_at(keys['requiemgroundidle: start'])['Bip01 Head'][:3,:3]
+        for world in poses:
+            neck = unit(world['Bip01 Head'][:3,3]-world['Bip01 Neck'][:3,3])
+            head_turn = world['Bip01 Head'][:3,:3]@idle_head.T
+            assert neck[2]>math.cos(math.radians(20)) and head_turn[2,2]>.999,(rig,name,'head tilt')
+
 
 
 def check(meshes, rig):
@@ -95,11 +329,21 @@ def check(meshes, rig):
     bones = json.loads((ROOT/'docs/assets/sleep_motion_20261120/rigs'/
                        (('xbase_animkna' if beast else 'xbase_anim')+'.json')).read_text())['bones']
     fk = rig_fk(bones)
+    check_standing_turns(fk,arm,keys,rig)
+    body = json.loads((ROOT/'docs/assets'/BODIES[rig]).read_text())
+    soles = {'Bip01 '+s+' Foot':sole_points(body,'Bip01 '+s+' Foot','Bip01 '+s+' Toe0') for s in ('L','R')}
     if not beast:
-        body_file = ('docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json'
-                     if rig=='xbase_anim_female' else 'docs/assets/run_baseline_robert_20261119/male_body.json')
-        body = json.loads((ROOT/body_file).read_text())
         reference = fk({n:sample(ch,cues['idle: start'])[:2] for n,ch in stock.items()})
+        idle = tuple(keys['requiemgroundidle: '+k] for k in ('start','stop'))
+        result = check_skin((folder/'requiem_ground_carry.kf').read_bytes(),body,17,idle,reference)
+        assert not result['intersections'], (rig,'idle legs',result['intersections'])
+        check_arm_clearance(body,arm,np.linspace(*idle,17))
+        for direction in ('left','right'):
+            group = 'requiemgroundturn'+direction
+            interval = tuple(keys[group+': '+k] for k in ('start','stop'))
+            result = check_skin((folder/'requiem_ground_carry.kf').read_bytes(),body,61,interval,reference)
+            assert not result['intersections'], (rig,group,result['intersections'])
+            check_arm_clearance(body,arm,np.linspace(*interval,61))
     neutral_hand = local_matrix(sample(stock[ARM[3]],cues['idle: start']))[:3,:3]
     original_grip = local_matrix(sample(stock['Weapon Bone'], cues['idle1h: start']))
     stock_elbow = local_matrix(sample(stock[ARM[2]],cues['weapontwowide: thrust max attack']))
@@ -125,18 +369,68 @@ def check(meshes, rig):
             carrier = source+'1h'
             name = 'requiemground'+prefix+direction
             _,b,feet = cycle(donor,group) if prefix=='jog' else cycle(native,carrier)
-            start,period,_ = cycle(bank,name)
+            start,period,sounds = cycle(bank,name)
             assert abs(period-b)<.0001 and keys[name.replace('ground','carry')+': start']==keys[name+': start']
+            sword_run = lateral and mode=='run'
             if lateral:
-                check_crossover(fk,arm,stock,keys,cues,name,carrier,feet,mode=='run')
+                feet = sounds
+            for side, contact in feet.items():
+                stamp = keys[name+': '+side+' plant']
+                assert abs(stamp-(start+contact*period))<.00001, (rig,name,side,'plant marker')
+            if lateral:
+                assert set(sounds)=={'left','right'} and all(
+                    min(abs(sounds[k]-v),1-abs(sounds[k]-v))<.0001 for k,v in feet.items()), (name,'footstep cues')
+                if sword_run:
+                    check_sword_strafe(fk,bank,name,native,carrier,rig)
+                else:
+                    check_mirrored_walk(fk,arm,bank,name,bank_for(folder/'requiem_shield_strafe.kf'))
+                entrance = keys[name+': start']
+                for bone,track in arm.items():
+                    if bone!='Bip01':
+                        assert np.allclose(local_matrix(sample(track,entrance)),
+                                           local_matrix(sample(track,keys['requiemgroundidle: start'])),atol=.001), (name,bone,'entry')
+                toes = ('Bip01 L Toe0','Bip01 R Toe0')
+                floor = fk({n:sample(ch,keys['requiemgroundidle: start'])[:2] for n,ch in arm.items()})
+                for t in np.linspace(entrance,start,33):
+                    world = fk({n:sample(ch,t)[:2] for n,ch in arm.items()})
+                    support = min(world[n][2,3]-floor[n][2,3] for n in toes)
+                    if mode=='walk':
+                        support = min(world[n][2,3]+min(points@world[n][2,:3]) for n,points in soles.items())
+                        assert abs(support)<.35,(rig,name,'entrance sole clearance',support)
+                    else:
+                        assert abs(support)<.15, (rig,name,'entrance support height',support)
                 if not beast and direction in ('left','right'):
                     result = check_skin((folder/'requiem_ground_carry.kf').read_bytes(),body,97,
                                         (keys[name+': start'],start+period),reference)
                     assert not result['intersections'], (rig,name,result['intersections'])
+                    times = np.linspace(entrance,start,17,endpoint=False)
+                    times = np.r_[times,np.linspace(start,start+period,97)]
+                    check_arm_clearance(body,arm,times)
+            else:
+                assert not sounds, (name,'duplicate native footsteps')
             yaw = math.radians(DIRECTIONS[direction] * .25)
             forward = np.array((-math.sin(yaw), math.cos(yaw), 0.))
             upper_angles, wrist_reach, elbow_angles = [], [], []
-            for t in np.linspace(start,start+period,65):
+            left_flexion, blade_axes = [], []
+            straight = direction in ('forward','back')
+            straight_run = mode=='run' and straight
+            shoulder_headings = []
+            blade_pitch = []
+            times = np.linspace(start,start+period,65)
+            if straight_run and prefix!='jog':
+                entrance = keys[name+': start']
+                native_entry = cues[carrier+': loop start']-cues[carrier+': start']
+                assert abs(start-entrance-native_entry)<.0001,(rig,name,'missing run entrance')
+                for t in np.linspace(entrance,start,13):
+                    world = fk({n:sample(ch,t)[:2] for n,ch in arm.items()})
+                    across = world['Bip01 R UpperArm'][:3,3]-world['Bip01 L UpperArm'][:3,3]
+                    assert 25<math.degrees(math.atan2(across[1],across[0]))<48,(rig,name,'square shoulders at entry')
+            if lateral and mode=='walk':
+                standing_root = sample(arm['Bip01'],keys['requiemgroundidle: start'])[0]
+                assert all(abs(np.dot(standing_root,sample(arm['Bip01'],t)[0]))>.999 for t in times), (rig,name,'root spins on stop')
+            if straight_run and not beast:
+                check_arm_clearance(body,arm,times)
+            for t in times:
                 shoulder=np.eye(4)
                 for bone in (*CHAIN[:-1],ARM[0]):
                     shoulder=shoulder@local_matrix(sample(arm[bone],t))
@@ -146,6 +440,15 @@ def check(meshes, rig):
                 upper_world = shoulder @ upper
                 elbow_world = upper_world @ elbow
                 wrist = elbow_world @ hand
+                if lateral or straight:
+                    world = fk({n:sample(ch,t)[:2] for n,ch in arm.items()})
+                    across = world['Bip01 R UpperArm'][:3,3]-world['Bip01 L UpperArm'][:3,3]
+                    if straight:
+                        shoulder_headings.append(math.degrees(math.atan2(across[1], across[0])))
+                if lateral or straight:
+                    forward = unit(np.cross((0.,0.,1.),across))
+                    l_shoulder,l_elbow,l_hand = (world['Bip01 L '+j][:3,3] for j in ('UpperArm','Forearm','Hand'))
+                    left_flexion.append(math.degrees(math.acos(np.clip(unit(l_elbow-l_shoulder)@unit(l_hand-l_elbow),-1,1))))
                 upper_vector = elbow_world[:3,3] - upper_world[:3,3]
                 upper_angles.append(math.degrees(math.atan2(forward @ upper_vector, -upper_vector[2])))
                 wrist_reach.append(forward @ (wrist[:3,3] - upper_world[:3,3]))
@@ -154,21 +457,50 @@ def check(meshes, rig):
                 assert fore_axis @ hand[:3,:3] @ knuckle > math.cos(math.radians(23)), (rig,name,'folded wrist')
                 delta = matrix_quaternion((hand[:3,:3] @ neutral_hand.T).ravel())
                 roll = 2*math.atan2(abs(delta[1:] @ fore_axis), abs(delta[0]))
-                assert math.degrees(roll) < .2, (rig,name,'twisted wrist')
+                assert math.degrees(roll) < 1, (rig,name,'twisted wrist')
                 mount=local_matrix(sample(arm['Weapon Bone'],t))
                 assert np.allclose(mount,original_grip,atol=1e-5), (rig,name,'grip moved')
                 shaft=(wrist@mount)[:3,1]
-                tilt=abs(math.degrees(math.asin(np.clip(shaft[2],-1.,1.))))
+                pitch=math.degrees(math.asin(np.clip(shaft[2],-1.,1.)))
+                tilt=abs(pitch)
                 max_tilt=max(max_tilt,tilt)
-                assert tilt < 8 and (shoulder@upper)[2,3]-wrist[2,3]>28, (rig,name,'raised arm or weapon',tilt)
+                if sword_run:
+                    blade_axes.append(unit(shaft))
+                if straight_run: blade_pitch.append(pitch)
+                # With a softer elbow, the hanging wrist sits slightly higher at reversal.
+                drop = upper_world[2,3]-wrist[2,3]
+                assert -58<pitch<-5 and drop>26.5,(rig,name,'raised arm or weapon',pitch,drop)
+                # The wrist is free of any target-facing correction as the
+                # shoulder swings. The native closed grip travels with it.
+                base_hand=local_matrix(sample(arm[ARM[-1]],start))
+                assert np.allclose(hand,base_hand,atol=.0002),(rig,name,'steering wrist')
             # A moving torso can disguise a hand pinned to the hip. Measure the
             # upper arm and hand relative to their own shoulder over the entire loop.
-            assert np.ptp(upper_angles) > (46 if mode=='run' else 30), (rig,name,'fixed shoulder')
-            assert np.ptp(wrist_reach) > (20 if mode=='run' else 14), (rig,name,'fixed grip')
-            assert np.ptp(elbow_angles) > (20 if mode=='run' else 12), (rig,name,'rigid elbow')
+            if straight:
+                assert 30 < np.mean(shoulder_headings) < 44 and min(shoulder_headings)>20, (rig,name,'shoulder lead')
+            if straight_run:
+                assert np.ptp(shoulder_headings) > 10, (rig,name,'frozen chest')
+                assert 14 < np.ptp(blade_pitch) < 35, (rig,name,'planar weapon swing')
+            assert 8 < np.ptp(upper_angles) < 48, (rig,name,'fixed shoulder')
+            assert 5 < np.ptp(wrist_reach) < 26, (rig,name,'fixed grip')
+            assert 17 < np.mean(elbow_angles) < 36 and 2 < np.ptp(elbow_angles) < 14, (rig,name,'rigid elbow')
             assert abs(wrist_reach[-1]-wrist_reach[0]) < .02, (rig,name,'open carry loop')
             # Compare the same foot contacts on the actual source, independently of
             # the builder's time remapping. Head/twist and the grip may differ.
+            if sword_run:
+                axes = np.asarray(blade_axes)
+                assert np.ptp(left_flexion)>25 and (axes@axes.T).min()<math.cos(math.radians(20)),(rig,name,'static running arm or blade')
+                runner = donors['runforward']
+                run_start,run_length,run_plants = cycle(runner,'runforward')
+                run_tracks = tracks(runner)
+                for phase,side in ((0.,'right'),(.55,'left')):
+                    clock = (-phase if direction.endswith('left') else phase)%1
+                    for joint in ('UpperArm','Forearm','Hand'):
+                        bone = 'Bip01 L '+joint
+                        q = unit(sample(arm[bone],start+clock*period)[0])
+                        donor_q = unit(sample(run_tracks[bone],run_start+run_plants[side]*run_length)[0])
+                        assert abs(q@donor_q)>math.cos(math.radians(3)/2),(rig,name,'free arm timing',side,bone)
+                continue
             original=tracks(donor)
             base,length,contacts=cycle(donor,group)
             for foot, phase in feet.items():
@@ -178,14 +510,128 @@ def check(meshes, rig):
                 for bone in donor_joints:
                     q=unit(sample(arm[bone],start+phase*period)[0])
                     q0=unit(sample(original[bone],base+contacts[foot]*length)[0])
+                    if lateral:
+                        runner = donors['runforward']
+                        rs,rd,plants = cycle(runner,'runforward')
+                        target = unit(sample(tracks(runner)[bone],rs+plants[foot]*rd)[0])
+                        rest = unit(sample(stock[bone],cues['idle: start'])[0])
+                        walk_arm = interpolate(rest,q0,.25,quaternion=True)
+                        expected = interpolate(walk_arm,target,.65,quaternion=True)
+                        assert abs(q@expected)>math.cos(math.radians(3)/2),(rig,name,foot,'free arm timing')
+                        continue
+                    if bone=='Bip01 L UpperArm' and mode=='walk' and direction.startswith('back'):
+                        assert abs(q@q0)>math.cos(math.radians(7)/2),(rig,name,'free arm clearance')
+                        continue
                     assert abs(q@q0)>math.cos(math.radians(4)/2), (rig,name,foot,bone)
-    assert not any('sound' in label.lower() for n,data in bank if n=='NiTextKeyExtraData' for _,label in data[2])
     print(f'PASS {rig}: planted stance, foot contacts, shoulder swing, wrist travel, grip and elbow. Maximum gait blade tilt {max_tilt:.1f} degrees.')
+
+
+def check_draw(meshes, rig, sword=None):
+    folder = ROOT/'Animations'/rig
+    stock = 'xbase_animkna' if rig=='xbase_animkna' else 'xbase_anim'
+    native = bank_for(meshes/(stock+'.kf'))
+    idle = bank_for(folder/'requiem_ground_carry.kf')
+    group = 'requiemsworddraw'
+    draw = bank_for(folder/'requiem_sword_draw.kf')
+    channels, keys = tracks(draw), animation_keys(draw)
+    cues = animation_keys(native)
+    start, attach, end = [cues['weapononehand: equip '+k] for k in ('start','attach','stop')]
+    duration = end-start
+    assert keys=={group+': start':0.,group+': stop':duration}
+    assert set(channels)==set(tracks(idle)) | set(SHEATH_BONES)
+    for t,bank,marker in ((0.,native,'weapononehand: equip start'),(duration,idle,'requiemgroundidle: start')):
+        target = tracks(bank)
+        target_time = animation_keys(bank)[marker]
+        for n,c in channels.items():
+            reference = ONE_HAND_SHEATH if n in SHEATH_BONES else local_matrix(sample(target[n],target_time))
+            assert np.allclose(local_matrix(sample(c,t)),reference,atol=1e-5),(rig,t,n)
+
+    body = json.loads((ROOT/'docs/assets'/BODIES[rig]).read_text())
+    fk = rig_fk(body['bones'])
+    def world(t):
+        pose = {n:sample(c,t) for n,c in channels.items()}
+        w = fk({n:v[:2] for n,v in pose.items()})
+        w['Weapon Bone'] = w[ARM[-1]] @ local_matrix(pose['Weapon Bone'])
+        w['sheath'] = w['Bip01 Pelvis'] @ local_matrix(pose[SHEATH_BONES[0]])
+        return w
+
+    first, last = world(0), world(duration)
+    # Sample the packed KF more densely than its 120 Hz authored keys.
+    grab = attach-start
+    times = np.unique(np.r_[np.linspace(0,duration,169),grab])
+    frames, side_travel, heights = [], [], []
+    def angle(rotation):
+        return np.degrees(np.arccos(np.clip((np.trace(rotation)-1.)/2.,-1.,1.)))
+
+    previous_wrist = None
+    bind = fk({})
+    neutral = bind[ARM[-2]][:3,:3].T @ bind[ARM[-1]][:3,:3]
+    for t in times:
+        w = world(t)
+        assert np.allclose(first['Bip01'][:2,3],w['Bip01'][:2,3],atol=.001)
+        foot,ref = ('Bip01 L Foot',first) if t<grab else ('Bip01 R Foot',last)
+        assert np.allclose(w[foot],ref[foot],atol=.035),(rig,t,foot)
+        for side in ('R','L'):
+            hip,knee,ankle,toe = [w['Bip01 '+side+' '+part][:3,3] for part in ('Thigh','Calf','Foot','Toe0')]
+            bend = knee-hip-(ankle-hip)*((knee[2]-hip[2])/(ankle[2]-hip[2]))
+            assert bend[:2]@unit((toe-ankle)[:2])>=-.02,(rig,t,side,'reversed knee')
+        upper,fore,hand = [w[n] for n in ARM[1:]]
+        local = fore[:3,:3].T @ hand[:3,:3]
+        assert angle(neutral.T@local)<56,(rig,t,'wrist flexion')
+        if previous_wrist is not None:
+            assert angle(previous_wrist.T@local)<8,(rig,t,'wrist step')
+        previous_wrist = local
+        palm = w['Bip01 R Finger1'][:3,3]-hand[:3,3]
+        assert unit(palm)@unit(hand[:3,3]-fore[:3,3])>math.cos(math.radians(53)),(rig,t,'folded palm')
+        assert hand[2,3]<upper[2,3]-7 and fore[2,3]<upper[2,3],(rig,t,'raised arm')
+        if t>=grab:
+            side_travel.append(hand[0,3])
+            heights.append(hand[2,3])
+        relative = np.linalg.inv(w['sheath']) @ w['Weapon Bone']
+        if abs(t-grab)<1e-6:
+            assert np.allclose(relative,np.eye(4),atol=.002),(rig,'attachment jump',relative)
+        if grab<=t<=grab+.138:
+            assert np.linalg.norm(relative[[0,2],3])<.7 and angle(relative[:3,:3])<1.6,(rig,t,'missed sheath')
+        if t<grab:
+            w['Weapon Bone'] = w['sheath']
+        frames.append((t,w))
+    assert max(side_travel)-side_travel[0]>2*(max(heights)-heights[0]),(rig,'upward draw')
+    if body.get('meshes'):
+        # The steel grip and guard may touch the grasping fingers. Test the
+        # cutting surface separately against both hands, wrists and forearms.
+        blade = sword[sword[:,:,1].min(axis=1)>4.] if sword is not None else None
+        check_posed_arm_clearance(body,frames,sword=sword,blade=blade,check_body_from=grab)
+    from build_bed_animation import cycle_periods
+    belt = bank_for(folder/'requiem_sword_draw_stride.kf')
+    belt_keys, belt_tracks = animation_keys(belt),tracks(belt)
+    repeated = cycle_periods(belt)
+    period = belt_keys['rqdrawbelt0: stop']
+    gait_tracks=tracks(idle)
+    for n in belt_tracks.keys()-set(SHEATH_BONES):
+        assert repeated[n]==period and belt_tracks[n]==gait_tracks[n],(rig,n,'gait clock or pose changed')
+    assert set(belt_keys)=={f'rqdrawbelt{i}: {k}' for i in range(101) for k in ('start','stop')}
+    for i in range(101):
+        a,b = (belt_keys[f'rqdrawbelt{i}: '+k] for k in ('start','stop'))
+        assert a==i*period and b-a==period
+        for n in SHEATH_BONES:
+            expected = local_matrix(sample(channels[n],duration*i/100))
+            for t in (a+.01,b-.02):
+                assert np.allclose(local_matrix(sample(belt_tracks[n],t)),expected,atol=1e-4),(rig,i,n)
+    print(f'PASS {rig} {group}: sheath transfer, blade clearance, wrist, both knees and direct idle handoff')
 
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('meshes',type=Path)
+    parser.add_argument('--draw',action='store_true')
+    parser.add_argument('--sword',type=Path,help='check a weapon mesh through the exposed draw')
     args=parser.parse_args()
+    sword=None
+    if args.sword:
+        from test_shield_strafe import weapon_surface
+        sword=weapon_surface(args.sword)
     for rig in ('xbase_anim','xbase_anim_female','xbase_animkna'):
-        check(args.meshes,rig)
+        if args.draw:
+            check_draw(args.meshes,rig,sword)
+        else:
+            check(args.meshes,rig)

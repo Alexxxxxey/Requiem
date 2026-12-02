@@ -8,6 +8,61 @@ use Robert’s own body and underwear in first and third person. The V18 frame
 and linen wrap remain available as an optional visual replacer. The separate
 Breton head preview can be enabled alongside stock Robert.
 
+## Mixed clothing sets
+
+2026-12-02 · DECIDED. Fit every new or revised top and bottom on the active
+body with the existing items that can share its coverage, including clothes
+from other camps. Check solo, both equip orders and removal in OpenMW.
+Inspect the waist, hips, free ends and hem from front, side and rear in idle,
+stride and a seated pose. Check the actual equipped slots as well as the
+visible result. Use the [equipment categories](ITEMS.md#dresses--2026-11-28)
+to identify valid combinations.
+
+For an ordinary skirt supporting long shirt panels, use native worn part
+`Skirt` (INDX 5) and a Groin BODY. Put a long top's replaceable panels and
+their dangling trim on that same worn part. Keep the bodice and waist fastening
+on Chest. Stock OpenMW then draws the skirt over those panels, and removing
+it restores them. Fit continuous short shirt hems and the top of each skirt
+to one another on Robert, with clearance along the entire waist and hips.
+Every new whole dress belongs to the shared Dress category.
+
+IMPLEMENTED / TESTED. All five camp tops were fitted with the Zainab and
+Urshilaku skirts in OpenMW 0.51 on a female Dunmer. The two skirts taper
+slightly inward only above the hem. The Mabrigash sash and clasp remain
+visible with a skirt, and the six hanging pieces return with trousers or
+bare legs. Inspected both skirts with each top standing and during a sampled
+step, plus the Mabrigash waist from behind, in profile and seated. Also checked
+the ordinary `common_skirt_01`. The shipped meshes, original material maps
+and all three language addon references are checked by
+`tools/test_clothing_layers.py` and `tools/test_clothing_normal_maps.py`.
+[Same character before and after](../assets/character_visuals/mabrigash_tunic/mixed_skirts_openmw.jpg).
+
+## Normal maps for worn clothing
+
+2026-12-01 · DECIDED / IMPLEMENTED. Each new or reworked Requiem garment ships
+with tangent-space normals for its owned textiles, including trim. Place
+`<base>_n.dds` beside the base texture and include the full mip chain.
+OpenMW loads the companion with `auto use object normal maps` enabled. Pack
+the corresponding non-colour tangent normals in the editable Blender material,
+using Blender's green-channel convention. Shape the height from the cut and
+the points where cloth gathers. Keep yarn relief fine and preserve dye and
+woven colour motifs in the base texture. The soft Erabenimsun shirt is the
+reference for a folded plain weave.
+
+The first seven camp items were TESTED in stock OpenMW 0.51 on a female Dunmer.
+The 25 shared material maps cover both Ahemmusa dresses and the sage wrap,
+the Zainab blouse, wrap tunic and skirt, and the Erabenimsun shirt and trousers.
+Compared paired daylight views close up and at playing distance. The four
+editable scenes were reopened and their packed normal inputs checked.
+`tools/test_clothing_normal_maps.py` follows clothing and body-part records
+to the worn meshes and checks the normal DDS companions for owned materials.
+[Matched in-game views](../assets/character_visuals/ashlander_camp_women_v1/normal_maps_openmw.jpg).
+
+The [Urshilaku tunic and skirt](#urshilaku-camp-tunic-and-wrap-skirt) add three
+normal atlases for the tunic body, the terracotta yoke and the skirt. The
+[Mabrigash wrap tunic](#mabrigash-wrap-tunic) shares one atlas across its wool,
+binding, sash and clasp. The ten fitting items use 29 textile normal maps.
+
 ## Optional ordinary Robert frame replacer, 2026-11-20
 
 DECIDED / IMPLEMENTED / INSTALLED: retain Requiem Visuals and extend the existing
@@ -1920,6 +1975,8 @@ opaque coverage, distinct role/travel silhouettes and footwear. Exact seams,
 headgear/goggles, sitting/walking/casting and native fit are UNTESTED. No armor
 models, body/native geometry, NPC wardrobe/equipment or installed-game changes.
 
+The practical М study subsequently became the [Mabrigash wrap tunic](#mabrigash-wrap-tunic).
+
 ## Ahemmusa camp dress fitting — 2026-11-25
 
 IMPLEMENTED / 3D DRAFT. The first Ashlander clothing trial follows the
@@ -2260,8 +2317,10 @@ Each is a non-enchantable Dress in the Requiem inventory and uses the native
 skirt slot for its mesh. Equipping one replaces a shirt, pants, skirt or robe.
 The fitting command adds one of each to the
 inventory. The player chooses which to equip. The same command now also
-supplies the [Erabenimsun workwear](#erabenimsun-workwear-on-stock-robert)
-and the [Zainab skirt and tops](#zainab-skirt-shirt-and-wrap-tunic).
+supplies the [Erabenimsun workwear](#erabenimsun-workwear-on-stock-robert),
+the [Zainab skirt and tops](#zainab-skirt-shirt-and-wrap-tunic), the
+[Urshilaku tunic and skirt](#urshilaku-camp-tunic-and-wrap-skirt), and the
+[Mabrigash wrap tunic](#mabrigash-wrap-tunic).
 
 TESTED in OpenMW 0.51. In isolated profiles, the short and full console
 commands each took the player's inventory from zero to one of each dress.
@@ -2295,6 +2354,13 @@ full length. [Back detail before and after](../assets/character_visuals/ahemmusa
 use fine, irregular yarns. The three diagonal folds keep their original
 shading. Verified the front, reverse and lower border on stock female Robert
 in OpenMW 0.51. [Hip wrap before and after](../assets/character_visuals/ahemmusa_moranar_robert/sage_wrap_openmw.jpg).
+
+2026-11-30 · IMPLEMENTED / TESTED in OpenMW 0.51. The ivory linen on both
+dresses gathers above the belt, pulls diagonally towards the hip knot and
+falls in softer folds below it. Short tucks meet the upper edge of the sage
+wrap near the knot. Compared both worn dresses from the front and rear and
+the wrapped dress at playing distance.
+[Belt and wrap comparison](../assets/character_visuals/ahemmusa_moranar_robert/cloth_drape_openmw.jpg).
 
 #### Movement on stock Robert — 2026-11-28
 
@@ -2374,17 +2440,158 @@ wrists and forearms cleared the lower linen and edging through frames 5–216
 at both heights. The sage wrap showed additional contact on frames 59–64
 and 170–171 at height 30. The standing handoff still brushes the hip cloth. [Hands before and after](../assets/character_visuals/ahemmusa_moranar_robert/cushion_hands.mp4).
 
+## Urshilaku camp tunic and wrap skirt
+
+2026-12-01 · DECIDED / IMPLEMENTED. The female Robert fitting follows the
+[Urshilaku camp drawing](../assets/character_visuals/ashlander_camp_women_v1/urshilaku.png).
+A grey wrap tunic has a terracotta yoke, a bound diagonal closure, an ochre
+sash and two short ends at the hip. The dark mid-calf skirt has a raised wrap
+edge and a continuous stepped hem. Both items can be worn separately in the
+ordinary Shirt and Skirt slots. The Robert cuts derive from NioLiv’s coat
+and second skirt in Moranar’s conversion.
+
+The yoke is a sewn panel with a thin modeled return along its lower edge.
+The two sides meet in a V at the lower edge of the stock Robert neck. A narrow
+facing follows the neck weights and leaves the actor's own skin visible. The ochre meander is
+woven into the panel and follows the length of the hem around both shoulders.
+The yoke and facing share a 1024² colour atlas and tangent-space normal map.
+The mesh also carries the overlap, knot and fullness above the belt. Short gathers
+rise from the sash and longer folds fall through the skirt. The two main 2048²
+colour atlases have matching tangent-space normal maps. All three use full mip chains.
+In bind pose the area-weighted 95th-percentile directional UV stretch was
+1.16 on the tunic and 1.15 on the skirt, with a maximum below 1.19 on each.
+The raster check covered all charts and their padding.
+
+TESTED in OpenMW 0.51 on a female Dunmer. Checked the front, back, shoulder,
+sash and hem in daylight, two phases of running and one of crouch-walking.
+The ordinary player console command granted all nine fitting items, including
+the two Urshilaku items. Switching the shirt with the skirt equipped and
+switching between a dress and the separates passed.
+[Original outfit fitting](../assets/character_visuals/urshilaku_camp/outfit_openmw.jpg) ·
+[Editable fitting with packed materials](../assets/character_visuals/urshilaku_camp/urshilaku_camp.blend).
+
+2026-12-01 · FIXED / TESTED in OpenMW 0.51. The original V exposed the inside of the tunic
+below the visible neck. The revised neckline stayed closed in front, above
+and below the collar and in two sampled phases each of running and sneaking.
+The turned hem showed a narrow edge in a low-angle view with normal mapping enabled.
+[Neckline before and after](../assets/character_visuals/urshilaku_camp/neckline_openmw.jpg).
+
+2026-12-02 · IMPLEMENTED / TESTED in OpenMW 0.51. Reopened the terracotta
+yoke to the actual neck on the female Robert body. Its point sits just above
+the bottom of the visible neck mesh. Checked the opening on a Dunmer and a
+Breton from the front and at oblique, high and low angles. The tunic sash
+now measures 55.05 units around the waist in bind pose, down from 60.50.
+The Erabenimsun shirt measures 54.27 at the same height.
+[Concept and worn necklines](../assets/character_visuals/urshilaku_camp/open_v_neckline.jpg).
+
+2026-12-02 · IMPLEMENTED / TESTED in OpenMW 0.51. One raised, folded edge
+runs from the wearer's left side of the V across the yoke and down the grey
+front to the sash. The terracotta changes to linen at the yoke hem, while
+the fold and stitching continue across the join. The skinned Chest strip has
+its own woven diffuse and tangent normal maps, also packed into the Blender
+scene. Checked the worn edge head-on and obliquely on a female Dunmer, then
+checked the tunic alone, with Erabenimsun trousers, with the Zainab skirt
+in idle, stride and sitting poses, and after removing and re-equipping it.
+[Concept and matched in-game views](../assets/character_visuals/urshilaku_camp/wrap_edge_openmw.jpg).
+
+## Mabrigash wrap tunic
+
+2026-12-01 · DECIDED / IMPLEMENTED. The practical Mabrigash tunic has a fitted
+wine-coloured upper, a short shoulder cape and two overlapping dark wool panels
+that reach the knees. The wine overwrap descends diagonally across the front
+from the hip fastening. The back is dark directly below the sash except at the
+side of the wrap. A short ochre tie and a longer embroidered wine end hang
+from the clasp. The stepped hem and stitched repair distinguish the panels
+from the separate brown trousers.
+[Original concept](../assets/character_visuals/ashlander_ritual_travel_women_v1/mabrigash_clothes.png)
+· [2D study without trousers](../assets/character_visuals/mabrigash_tunic/concept_without_trousers.png).
+
+2026-12-02 · IMPLEMENTED. The rear shoulder cape has an angular corner over
+each sleeve, a shallow centre hem and a plain strip over the centre-back seam.
+The ochre brocade ends on either side of this strip. Below the sash, the wool
+falls past the seat and forms two independent edges along a narrow back vent.
+This removes the inward pinch below the seat visible in the previous side
+fitting. The sash has crossing fabric turns, with gathers above it and diagonal
+pleats running from the clasp into the wine overwrap.
+[Shoulder and vent against the concept](../assets/character_visuals/mabrigash_tunic/rear_concept_before_after.jpg)
+· [Orthographic profile at frame 1](../assets/character_visuals/mabrigash_tunic/back_profile_blender.jpg)
+· [Belt folds in OpenMW](../assets/character_visuals/mabrigash_tunic/belt_folds_openmw.jpg).
+
+2026-12-02 · IMPLEMENTED / TESTED. The front and rear panels taper from the hips
+to the knees. Both equipment combinations use the same cut. The wine overwrap
+and folded sash sit closer to the abdomen, and the panel weights let the hem
+follow the thighs during a stride. In the standing orthographic view at
+knee height (Z = 48), the gap between the projected body and garment fell from
+7.64 to 4.18 model units behind the leg and from 5.64 to 3.79 in front.
+At the belt (Z = 88) the front gap fell from 2.32 to 1.14 units.
+[Matched profiles with the Robert body outline](../assets/character_visuals/mabrigash_tunic/body_clearance_profile.jpg).
+
+2026-12-02 · IMPLEMENTED / TESTED. The front cape ends over each sleeve with a
+stitched inner edge and a continuous band of brocade around the turn. The crown
+follows the shoulder. At X = ±8 in the standing front view, the vertical gap to
+the projected body fell from 1.64 to 0.62 model units. The cape and its turned
+hem clear the shirt in all eight fitting poses and the sampled native idle.
+[Concept and matched front views](../assets/character_visuals/mabrigash_tunic/shoulder_cut_comparison.jpg).
+
+The narrow leather belt runs level around the standing waist. The clasp and
+ties meet at this height. The wider cloth sash retains its diagonal wraps.
+The gathers above it and the ridges of the sash use a denser, smoothed mesh.
+The belt clears the sash in all eight reference poses and the sampled idle.
+[Waist before and after](../assets/character_visuals/mabrigash_tunic/waist_folds_and_strap.jpg)
+· [Worn shoulders, waist and sprint](../assets/character_visuals/mabrigash_tunic/shoulder_waist_openmw.jpg).
+
+`req_mab_wrap_tunic` occupies the ordinary Shirt slot. `lua rqclothes`
+grants the shirt and separate Erabenimsun trousers after character creation.
+The [editable Blender scene](../assets/character_visuals/mabrigash_tunic/mabrigash_tunic.blend)
+opens with the trousers hidden. Enable their fitting collection to view both.
+The scene has eight marked poses and eighteen garment pieces sharing a
+2048² colour atlas and tangent-space normal map with full mip chains.
+
+TESTED in OpenMW 0.51 on the same female Dunmer, with the Pants slot empty
+and with the Erabenimsun trousers equipped. In standing idle the new front
+overlap covers the underwear. The fitting also sampled walking, running,
+sprinting, crouching and sitting. The exported garment clears the trousers in
+seven of eight reference poses. Sitting cross-legged produces
+[intersections at the thighs and knees](../KNOWN_ISSUES.md#mabrigash-wrap-tunic).
+The lower panels and hip wrap also cleared the bare legs and underwear in
+the other seven poses. The shoulder cape clears the shirt in all eight. The
+exported hem also clears the trousers in the sampled native idle frame.
+The worn wool and belt relief were checked against a flat normal map under
+the same in-game light after the refit.
+[Concept and current outfit, front and back](../assets/character_visuals/mabrigash_tunic/fitted_outfit_openmw.jpg)
+· [Side views and seated poses](../assets/character_visuals/mabrigash_tunic/fitted_profile_motion_openmw.jpg).
+
+The [earlier short fitting](../assets/character_visuals/mabrigash_tunic/trousers_comparison_openmw.jpg)
+records the high front opening that prompted the recut.
+
 ## Zainab skirt, shirt and wrap tunic
 
 2026-11-28 · DECIDED / IMPLEMENTED for the stock female Robert 0.3 body.
 The three ordinary clothing items are a teal skirt, a short-sleeved linen shirt,
-and the same full shirt under a brick-red wrap tunic. The latter adds the ochre
-sash and ties, a diamond-patterned front panel and a plain rear panel. Both tops
+and the same full shirt under a brick-red wrap tunic. Both shirts have the ochre
+sash and hip ties. The wrap tunic adds a diamond-patterned front panel and a plain rear panel. Both tops
 use the Shirt slot and combine with the same Skirt. NioLiv’s coat and second
 skirt pattern from Moranar’s Robert conversion provide the base cuts.
 The two Blender view layers share the shirt and skirt objects. Switch between
 `Одна рубаха` and `Рубаха с туникой` to see the two outfits.
 [Editable Blender fitting](../assets/character_visuals/zainab_moranar_robert/zainab_camp.blend).
+
+2026-12-02 · IMPLEMENTED / TESTED in OpenMW 0.51. Both Zainab tops share the
+same fitted sash and ties in their worn meshes and Blender view layers.
+At bind-pose waist height 87.55, the sash circumference measures 54.94 units,
+down from 61.72 on the layered top. Checked the two Zainab tops and Urshilaku
+tunic with trousers and skirts in sampled poses.
+[Matched waistlines before and after](../assets/character_visuals/zainab_moranar_robert/camp_sash_fit.jpg).
+
+2026-12-02 · IMPLEMENTED / TESTED in OpenMW 0.51. The teal skirt has a
+diagonal front overlap. A narrow folded edge runs to the free corner,
+where the upper panel and its stepped border cover the lower panel. The
+fold has its own cloth normal map. Fitted on a female Dunmer with both
+Zainab tops and the Erabenimsun, Urshilaku and Mabrigash tops. Checked
+the skirt after removing the top, in three sampled strides and in a
+seated pose from the front, side and three-quarter views.
+[Concept and matched hems](../assets/character_visuals/zainab_moranar_robert/skirt_wrap_openmw.jpg)
+· [Walking and seated](../assets/character_visuals/zainab_moranar_robert/skirt_wrap_poses_openmw.jpg).
 
 TESTED in OpenMW 0.51. A female Dunmer received all seven fitting items through
 `lua rqclothes`, switched in both directions between the tops with the skirt
@@ -2410,6 +2617,39 @@ each fabric panel and trim. The apron diamonds, sash and hem retain their
 drawn motifs. Both tops were worn with the skirt on stock Robert in OpenMW
 0.51. Compared the cloth at torso, waist and skirt height and at full length.
 [Matched fabric details](../assets/character_visuals/zainab_moranar_robert/woven_cloth_openmw.jpg).
+
+2026-11-30 · IMPLEMENTED / TESTED in OpenMW 0.51. The loose linen shirt has
+long soft folds at the sides. Short gathers meet the sash of the brick tunic.
+Broader vertical folds taper at different heights on the teal skirt. Separate
+UV regions keep the original sleeve and waistband fabrics in both worn
+combinations. Compared each main fabric close up and both combinations at
+playing distance. [In-game comparison](../assets/character_visuals/zainab_moranar_robert/cloth_drape_openmw.jpg).
+
+2026-11-30 · FIXED / TESTED. The linen shirt and brick tunic have separate
+front and back UV panels from the upper chest to the collar. The weave follows
+the length of the shoulder surface. On the upper back above z=110 the
+90th-percentile directional stretch ratio fell from 7.56 to 1.14 on the linen
+and from 6.12 to 1.14 on the brick cloth. The shared blouse in both worn
+models has identical geometry, skin and UVs. Checked both tops from the
+rear and front in OpenMW 0.51 and reopened the packed Blender source.
+[Shoulders before and after](../assets/character_visuals/zainab_moranar_robert/shoulder_weave_openmw.jpg).
+
+2026-12-01 · FIXED / TESTED in OpenMW 0.51. The unbelted light shirt now
+has low, shallow folds at the sides and short folds near its hem. The broad
+vertical highlights reaching toward the armholes were replaced in the linen
+colour and normal maps shared by both tops. Compared the light shirt with
+the Erabenimsun shirt in the same daylight and pose and checked the result
+from both sides, the rear, in a walking pose and beneath the red tunic.
+[Matched linen folds](../assets/character_visuals/zainab_moranar_robert/low_folds_openmw.jpg).
+
+The front diamond panel is now a short woven inset cut into the wrap tunic
+immediately below the sash. It carries one complete lozenge with its selvedge.
+The inset meets the surrounding cloth along common positions with the same
+weights on either side. The original long, plain rear panel remains a free
+layer. Compared the old and new fronts in standing, crouch idle and four
+phases each of forward crouch-walking and running with bare legs, then with
+the skirt in one pose of each movement.
+[Front panel in motion](../assets/character_visuals/zainab_moranar_robert/front_facing_openmw.jpg).
 
 ## Erabenimsun camp work clothes — 2026-11-25
 
@@ -2478,6 +2718,33 @@ atlas softens the former horizontal bands of shadow. Checked the changed
 area against the body, underwear, trousers and sash in eight Blender poses.
 OpenMW 0.51 checks cover the standing front, side and back and sampled
 walking and running poses. [Front and back comparison](../assets/character_visuals/erabenimsun_moranar_robert/waist_folds_openmw.jpg).
+
+2026-11-30 · IMPLEMENTED / TESTED in OpenMW 0.51. The shirt's diffuse
+texture has two shallow gathers above the sash knot and one quieter fold
+on the opposite side. They taper across the front panel. The packed Blender
+texture matches the game texture before DDS compression. Compared both
+sides and the front in idle, the shirt at playing distance, and one frame
+of walking. [Before and after in OpenMW](../assets/character_visuals/erabenimsun_moranar_robert/painted_gathers_openmw.jpg).
+
+2026-11-30 · IMPLEMENTED / TESTED in OpenMW 0.51. Two asymmetric folds
+cross the lower back. The longer fold runs towards the knot. Short, mostly
+vertical gathers rise from the upper edge of the sash and fade across the
+waist. All are painted into the torso diffuse texture. Compared the standing
+front, back, three-quarter and knot-side views, the rear at playing distance
+and one walking pose. [Back and waist comparison](../assets/character_visuals/erabenimsun_moranar_robert/back_waist_gathers_openmw.jpg).
+
+2026-11-30 · IMPLEMENTED / TESTED in OpenMW 0.51. The work trousers have
+short gathers above the turned cuffs and shallow creases behind the knees.
+Compared front, rear and full-length standing views and one phase of walking.
+[Trouser cuff comparison](../assets/character_visuals/erabenimsun_moranar_robert/cloth_drape_openmw.jpg).
+
+2026-12-01 · FIXED / TESTED. The sleeve and upper back share the base
+cloth tone. A small recess directly under each arm retains up to 4.2%
+painted darkening in the source diffuse. The existing surface and vertex
+normals supply the broad change in lighting as the arm moves. Compared
+the same idle pose facing into and away from daylight in OpenMW 0.51,
+and checked rear, oblique, front, walking and arms-out views in the fitting room.
+[Armholes in daylight and in T-pose](../assets/character_visuals/erabenimsun_moranar_robert/armhole_tone_openmw.jpg).
 
 ### Earlier V18 fitting
 

@@ -694,7 +694,7 @@ local function onUpdate(dt)
     end
     dt = math.max(0.0, number(dt, 0.0))
     if self.type==Player and Actor.getStance(self)==Actor.STANCE.Weapon
-        and require('scripts.Requiem.airborne_attack').inJump(Actor,self) then
+        and require('scripts.Requiem.physical_attack_gate').blocked(Actor,self,I.RequiemMovement) then
         clearAttack()
         return
     end

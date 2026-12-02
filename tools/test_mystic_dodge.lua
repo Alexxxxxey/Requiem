@@ -38,7 +38,7 @@ local env=setmetatable({I=I,self=player,Player='player',Actor=Actor,core=package
 env.Player={isCharGenFinished=function()return true end};player.type=env.Player
 local paperReady=true
 env.chargenProgress={isGameplayReady=function()return paperReady end}
-local chunk=assert(loadstring(section..'\nreturn updateDodgeState,resolveDodgeMode,canStartDodge'));setfenv(chunk,env);local update;update,env.resolveDodgeMode,env.canStartDodge=chunk()
+local chunk=assert(loadstring(section..'\nreturn updateDodgeState,resolveDodgeMode,canStartDodge,stopPhysicalDodge'));setfenv(chunk,env);local update;update,env.resolveDodgeMode,env.canStartDodge,env.stopPhysicalDodge=chunk()
 paperReady=false;assert(not env.canStartDodge(env.resolveDodgeMode()))
 paperReady=true;assert(env.canStartDodge(env.resolveDodgeMode()),'paper-stage Dodge stayed blocked')
 player.position=setmetatable({}, {__sub=function()return {length=function()return 0 end}end})
@@ -50,6 +50,25 @@ package.loaded['scripts.Requiem.mystic_dodge_destination']=function(_,_,_,distan
  return player.position,'safe'
 end
 env.balance=balance;env.cfg=balance.movement
+package.loaded['openmw.util']={vector3=function(x,y,z)return {x=x,y=y,z=z} end}
+package.loaded['openmw.animation']={hasAnimation=function()return false end}
+package.loaded['scripts.Requiem.bed_motion']={actorScales=function()return 1,1 end}
+player.rotation={getYaw=function()return 0 end}
+env.nativeKnockout={isActive=function()return false end}
+do
+ local dodge=require('scripts.Requiem.standing_dodge')
+ local yaw=math.pi/2
+ local actor={cell=player.cell,position=player.position,rotation={getYaw=function()return yaw end},
+   controls={movement=1,sideMovement=-1}}
+ local step=dodge.start(actor,balance.movement.dodge)
+ assert(step.name=='forward' and step.duration==1)
+ local diagonal=math.sqrt(.5)
+ assert(math.abs(step.direction.x-diagonal)<1e-8 and math.abs(step.direction.y-diagonal)<1e-8)
+ yaw=0
+ actor.controls.movement,actor.controls.sideMovement=0,0
+ local f,x=dodge.axes(actor,step)
+ assert(math.abs(f-diagonal)<1e-8 and math.abs(x-diagonal)<1e-8,'turning or releasing input redirected the step')
+end
 local frameText=assert(src:match('(local function mysticDodgeFrame.-)\nreturn {'))
 local frameChunk=assert(loadstring(frameText..'\nreturn mysticDodgeFrame,mysticDodgeResult'));setfenv(frameChunk,env)
 local frame,result=frameChunk()
@@ -72,9 +91,14 @@ update(.2);assert(not env.dodgeActive and magicka.current==75 and I.RequiemSpati
 I.RequiemAbilities.activateById('mystic_dodge');update(2)
 assert(not env.dodgeActive and fatigue.current==100)
 physical=true;update(0);assert(not env.dodgeActive) -- heavy blocks only physical
-heavy=false;update(0);assert(env.dodgeActive and fatigue.current==85 and env.dodgeCooldownTimer==.35)
+heavy=false;update(0);assert(env.dodgeActive and fatigue.current==85 and env.dodgeCooldownTimer==29/30 and env.dodgeStep.name=='right')
 I.RequiemAbilities.activateById('mystic_dodge');I.RequiemAbilities.activateById('mystic_dodge')
-update(.2);assert(not env.dodgeActive and fatigue.current==85)
+update(.2);assert(env.dodgeActive and env.dodgeInvulnerabilityTimer==0 and fatigue.current==85)
+local remaining=env.dodgeTimer
+local edge=env.currentDodgeInputSource
+env.currentDodgeInputSource=function() return nil end
+update(remaining+.001);assert(not env.dodgeActive and not env.dodgeStep and fatigue.current==85)
+env.currentDodgeInputSource=edge
 -- Both perks, no fallback when Magicka fails; movement locks shared.
 I.RequiemAbilities.activateById('mystic_dodge');magicka.current=24;update(2)
 assert(not env.dodgeActive and fatigue.current==85 and magicka.current==24)
@@ -100,12 +124,58 @@ env.EPSILON=.0001;env.MOVEMENT_STATE_VERSION=8
 env.isNpcActor=function()return false end
 env.clearMovementControlOwnership=function()end;env.resetNpcAdapterCache=function()end
 env.migrateLegacyMovementState=function()error('No migration expected')end
-env.dodgeCooldownTimer=.22
+env.dodgeCooldownTimer=1.3
 local saveChunk=assert(loadstring(assert(src:match('(local function onSave.-)\nlocal function migrateLegacyMovementState'))..'\nreturn onSave'))
 setfenv(saveChunk,env);local movementSave=saveChunk()()
 local loadChunk=assert(loadstring(assert(src:match('(local function onLoad.-)\nreturn {'))..'\nreturn onLoad'))
 setfenv(loadChunk,env);local restore=loadChunk();restore(movementSave)
-assert(env.dodgeCooldownTimer==.22)
+assert(env.dodgeCooldownTimer==1.3)
 assert(not env.dodgeActive and env.dodgeInvulnerabilityTimer==0)
 movementSave.dodgeCooldownRemaining=-1;restore(movementSave);assert(env.dodgeCooldownTimer==0)
 print('PASS: movement save/load retains physical timer and ends transient iframe; shared teleport timer owned separately')
+
+-- The frame handler sees OpenMW's latest axes before the Dodge writes its own.
+local dodge=require('scripts.Requiem.standing_dodge')
+local controls=player.controls
+local function frameInput(forward,side,run,sneak)
+ controls.movement,controls.sideMovement,controls.run,controls.sneak=forward,side,run,sneak
+ dodge.inputFrame(player,env.dodgeStep,balance.movement.movementInputThreshold)
+end
+local function beginPhysical(forward,side)
+ controls.movement,controls.sideMovement,controls.run,controls.sneak=forward,side,true,false
+ heavy,ground,canMove,swimming=false,true,true,false
+ fatigue.current=100
+ env.dodgeCooldownTimer,env.runMomentum=0,nil
+ env.currentDodgeInputSource=edge
+ rawUpdate(0)
+ assert(env.dodgeActive and fatigue.current==85)
+ return env.dodgeStep
+end
+for _,axes in ipairs({{1,0},{-1,0},{0,-1},{0,1}}) do
+ local step=beginPhysical(unpack(axes))
+ frameInput(axes[1],axes[2],true)
+ rawUpdate(step.runResumeTime-.01)
+ assert(env.dodgeActive,'Run interrupted the airborne clip')
+ frameInput(.25,-.75,true)
+ rawUpdate(.011)
+ assert(not env.dodgeActive and env.runMomentum.run==1 and env.runMomentum.sprint==0)
+ assert(controls.movement==.25 and controls.sideMovement==-.75,'resumed the old heading')
+ assert(env.dodgeCooldownTimer>0 and env.dodgeInvulnerabilityTimer==0 and fatigue.current==85)
+end
+local step=beginPhysical(-1,0)
+frameInput(-1,0,true)
+rawUpdate(step.runResumeTime-.02)
+for _,axes in ipairs({{0,0,true},{.001,0,true},{-1,0,false},{-1,0,true,true}}) do
+ frameInput(unpack(axes))
+ rawUpdate(.03)
+ assert(env.dodgeActive and not env.runMomentum,'released input, Walk or Sneak started a run')
+end
+frameInput(0,1,true)
+rawUpdate(.01)
+assert(not env.dodgeActive and controls.sideMovement==1 and env.runMomentum.run==1)
+step=beginPhysical(1,0)
+frameInput(1,0,true)
+ground=false
+rawUpdate(step.runResumeTime)
+assert(not env.dodgeActive and not env.runMomentum,'lost ground started a run')
+print('PASS: held Run resumes at each landing on current axes; release, late input, original cooldown and interruption')

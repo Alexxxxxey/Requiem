@@ -4,14 +4,436 @@ During a player jump, the physical attack button becomes available again
 after landing and releasing any press held in the air.
 [Airborne weapon input](COMBAT.md#airborne-weapon-input-and-alternating-one-hand-chops--2026-11-29).
 
+## One-handed sprint carry — 2026-12-02
+
+DECIDED / IMPLEMENTED. In third-person forward Sprint the drawn one-handed
+weapon stays low. The free left hand keeps the Fast Run swing. With a shield
+the left elbow carries the plate slightly forward beside the hip, with room
+for the rising knee. The existing carry presenter follows the Sprint loop and
+its foot phase through acceleration and the return to Run. The standard and
+dress strides share this upper-body motion. Guard retains its action priority.
+
+TESTED in OpenMW 0.51 through Run → Sprint → Run with a steel longsword alone
+and with a steel tower shield, from the side and behind. Across 65 samples of
+the exported loop, front-to-back wrist travel relative to the pelvis fell from
+45 to 23–27 units on the weapon side and from 51 to 13–14 on the shield side.
+The free hand retained its 51-unit travel. The iron and steel tower shield
+meshes cleared both bare human bodies' thighs and pelvis throughout the samples,
+including the female dress stride. The beast skeleton passed the grip and motion
+checks. [Before and after in OpenMW](../assets/shield_ground_20261201/armed-sprint.webp).
+
+## One-handed footwork with a free left hand — 2026-12-02
+
+DECIDED / IMPLEMENTED. The sword-side foot leads during both lateral walks.
+The step to the left mirrors the shield walk to the right, and vice versa.
+The hips, knee bearings, rolling soles and left/right footfalls follow the
+mirrored capture on the character's own leg lengths. A full walking cycle
+covers 109 units to the left and 111 to the right. Cadence follows ground speed.
+The lowered sword arm has about 23° of elbow flexion at rest and at walking
+speed, and 29° in Run. The forearm trails the shoulder as the swing reverses.
+Both sidesteps use the standing root orientation through foot contact and release.
+The forward and backward Run entrances start from the turned standing pose
+and follow the engine clock through the first plant. The backward Jog can take
+over that clock once the direction settles.
+[Stopping after a sidestep in OpenMW](../assets/sword_strafe_20261130/one-hand-strafe-stop.webp).
+
+Idle and longitudinal Walk and Run carry
+the right shoulder forward by about 37°, between the two lateral Run headings.
+The chest follows the gait and the head still looks ahead. Side jumps land at
+the new walking footprints and the grounded cuts enter from the revised stance.
+
+TESTED in OpenMW 0.51 on a bare-torso Dunmer with a steel longsword.
+The player used the standing stance and all eight cardinal Walk and Run
+cycles. The three exported body rigs passed mirrored-footprint, stride and
+shoulder checks. The bare male and female meshes passed leg and arm clearance
+checks through both sidesteps. [Walk and Run in OpenMW](../assets/sword_strafe_20261130/one-hand-footwork.webp).
+
+## Sideways jump landings with a one-handed weapon — 2026-12-01
+
+DECIDED / IMPLEMENTED. At walking and running speeds, a lateral jump lands on the foot
+nearest the destination. On descent the lead ankle reaches the footprint of the
+matching ground gait. Holding movement through contact continues that gait at its
+left or right plant, at the current ground speed. Releasing the launch direction
+in flight uses the armed touchdown and a 0.24 s planted recovery at floor height.
+Both the lowered sword and the equipped shield keep their grips during recovery.
+
+TESTED in OpenMW 0.51 on level ground with a bare-torso Dunmer. The sixteen cases
+covered both directions and speeds, with and without a shield, holding or releasing
+the movement key. All eight held cases started the ground loop at the expected foot
+marker. The actor stayed at the same horizontal position during all eight planted
+recoveries. The exported landing ankle matches its gait footprint within 0.15 units
+on the common and beast sword rigs and all three shield rigs. Steep slopes are UNTESTED.
+[Sideways landings in OpenMW](../assets/shield_ground_20261201/side-jump-landings.webp).
+
+## Lowered shield carry
+
+DECIDED / IMPLEMENTED. In third person, with a drawn one-handed weapon,
+the player carries the shield beside the left thigh. The elbow hangs down
+at rest and the hand swings slightly with the stride. This applies when
+standing, walking and running, including backward and sideways. Guard
+raises the shield in front of the chest, facing the crosshair. Releasing Guard
+returns the arm to the current gait. Both transitions leave the leg cycle
+running. Running with Guard held requires Defensive Stance.
+
+The left hand holds the lower grip and the forearm passes between the upper
+strap and the back of the shield. The wrist follows this opening during
+ground movement, directional jumps and sword cuts. Guard keeps the same
+fit through raise, hold, recoil, bash and release.
+
+TESTED on the exported third-person rigs. The forearm crossed the opening on
+all 21 ground gait clocks per rig. On the male and female body meshes its
+surface cleared both the iron and steel tower shield fittings in the low
+stance and all 51 sampled Guard poses. In OpenMW 0.51 a female Dunmer
+carried the iron shield at rest and walking, raised it, struck with it and
+returned it to her hip. The steel tower shield was checked at rest and in Guard.
+[Forearm strap before and after in OpenMW](../assets/shield_ground_20261201/forearm-strap.jpg).
+
+IMPLEMENTED / TESTED. In first person, the equipped shield uses the lower
+grip and upper strap on the view skeleton. The left arm follows the native
+movement or weapon clock, including held attacks. Guard and alternating
+sword cuts carry the grip in their own clips. Both view rigs passed strap
+checks in 26 movement and reaction groups, two cuts and four Guard clips.
+OpenMW 0.51 confirmed the fit on a bare-armed female Dunmer at rest, walking,
+holding Guard, bashing and starting a sword cut. Removing the shield restored
+the native left-arm stance. The steel tower shield was also reviewed in Guard.
+An Argonian kept the shield Guard through a first-to-third-to-first-person
+camera switch and returned to the fitted carry on release.
+[First-person block and bash before and after](../assets/shield_ground_20261201/forearm-strap-first-person.jpg).
+
+With a drawn one-handed weapon the arm hangs beside the hip in both stances.
+The elbow stays soft and follows the shoulder's reversal with a slight delay.
+The fingers keep the native closed grip. The wrist keeps its resting angle
+as the weapon swings with the hand. A sidestep turns the whole swing plane
+with the chest. Raising Guard takes only the shield arm.
+[Ground movement and two cuts in OpenMW](../assets/shield_ground_20261201/relaxed-carry-and-cuts.webp).
+
+Forward and backward Walk and Run keep the chest and lead shoulder near
+their standing angle. They retain a quarter of the original stride's
+rotation about that angle, along with its lean and vertical movement.
+Pure sidesteps keep their own shoulder turn. The upper body follows the
+same gait clock with the shield at the hip or raised. Guard, recoil and
+bash take the left arm while the torso, gaze and sword continue the gait.
+[Shield facing and the crosshair](COMBAT.md#shield-facing-and-the-crosshair).
+
+The 2026-12-01 bare-torso review found counter-bending at the base of the
+neck and concentrated twists in the chest. On the 21 shield gait clocks the
+lower back, rib cage, neck and head now turn progressively. The head keeps
+a small natural tilt and the shoulders stay with the rib cage while Guard
+raises or releases the arm. Neck and head pivots stay at their authored
+local positions. A relaxed lateral crossover also clears the tower shield.
+
+Armed Sneak selects 12 shield-specific variants. They retain the low hip
+position and original foot contacts while distributing the lean along the
+spine. During sword actions, jumps, landings, Sprint, hit reactions and
+Dodges, a silent third-person torso clip follows the current action time,
+including held frames and jumps between follow-throughs. During Sprint the carry above supplies the arms. Other actions use their
+original arms. The source action owns contact, movement and sounds.
+
+TESTED in exported assets on all three rigs. The 21 ground gait clips and the
+34 additional action and Sneak groups were sampled through their ranges.
+On a male Dunmer running backward in Sneak, the peak head rotation relative
+to the neck dropped from 63.1° to 26.5° in anatomical rest axes.
+In the action banks the native sword orientation stayed within 0.35° and
+the wrist path within one model unit during the sword actions. The shield
+and gait checks cover raised and lowered carry, including the loop entrance.
+[Same phases in OpenMW with the torso uncovered](../assets/shield_ground_20261201/bare-torso-openmw.jpg).
+
+The bare-torso OpenMW review also covered surface swimming in four directions
+at both speeds, forward swimming at depth and an underwater sword thrust.
+The forward surface stroke lifts the face to breathe and uses its own posture.
+
+TESTED in OpenMW 0.51 with a sword and shield on male and female Dunmer
+and a male Argonian. Checks covered standing, turns, cardinal and diagonal
+walking/running, jumping, Sneak and an ordinary sword attack. The Argonian
+also drew the sword and dodged in all four directions. The three exported
+rigs passed joint-anchor, gaze, shoulder and shield-facing checks across
+all 21 ground clips, including their entrances.
+[Neck before and after in OpenMW](../assets/shield_ground_20261201/neck-openmw.jpg).
+
+TESTED in OpenMW 0.51 on male and female Dunmer and a male Argonian.
+At rest and in all four Walk and Run directions, raising Guard, holding
+READY and releasing it returned the expected left-arm poses. The male
+Dunmer also transitioned from Run to Walk under Guard and back to Run on
+release in all four directions without Defensive Stance. Removing the
+shield released the arm. The female Dunmer carried a steel tower shield,
+the other two carried a steel shield. On both humanoid body meshes, the
+two shield meshes cleared the torso and legs in 65 sampled poses per
+ground cycle, including the native backward run and Requiem jog.
+[Initial lowered-carry recording](../assets/shield_ground_20261201/lowered.webp).
+[Current shield facing during a sidestep](../assets/shield_ground_20261201/facing.webp).
+[Standing, walking and running through Guard in OpenMW](../assets/shield_ground_20261201/shoulders.webp).
+
+## Straight walk and trial run with a shield
+
+DECIDED / IMPLEMENTED. In third person, a player with a drawn one-handed
+melee weapon and an equipped shield uses the relaxed `idle (4)` stance from
+Sword and Shield Pack. Straight forward and backward Walk each use their
+own capture. The existing ground carry owner fits the two footfalls
+to the actor's current speed and matches the supporting leg when moving
+between a straight stride and a strafe. Both forward walking diagonals use
+the forward capture and both rear walking diagonals use the backward capture.
+OpenMW turns the stride to the direction of travel. Adding or releasing the
+side key during the same forward or backward step keeps its phase. A pure
+sidestep uses its lateral capture. Guard can raise the left arm during the stride.
+
+| Motion | Source FBX suffix | Cycle at 30 Hz | Travel in game units |
+|---|---|---:|---:|
+| Standing | idle (4) | 75 intervals | 0 |
+| Walk forward | walk | 33 | 130 |
+| Walk backward | walk (2) | 38 | 113 |
+| Run forward | run | 21 | 228 |
+| Run backward | run (2) | 16 | 184 |
+
+The author rejected the two straight Run captures after in-game review.
+`movement.shieldStraightRunEnabled = false` restores the previous forward
+and backward runs. The stance, straight Walk and four shield strafes remain
+enabled, with the shield arm following the carry and Guard poses above.
+
+TESTED in isolated OpenMW 0.51 with a steel longsword and steel shield on
+male and female Dunmer and a male Argonian. The five clips played through
+Walk/Run changes, straight/side transfers, reversal and stopping. Guard,
+a diagonal, first person and removing the shield selected the expected
+groups. On the male Dunmer, attacks from idle and Run, a jump and Sneak
+also handed off and returned. With animation-driven movement on a flat
+floor, the male Dunmer ran at approximately 269 units/s forward and 189
+backward with either run setting. Export checks covered loop seams, the
+two step cues, planted footprints and sole height on all three rigs,
+and intersections of the arms with the bare torso and thighs on both
+humanoid meshes. [Straight Run, previous and trial](../assets/shield_ground_20261201/run.webp).
+
+TESTED in OpenMW 0.51 with a steel longsword and shield on a male Dunmer.
+All four walking diagonals tracked the corresponding 45° path on a flat
+floor with the shield raised and lowered, both with and without animation-driven
+player movement. Checks covered straight-to-diagonal and strafe transitions,
+reversals, stopping, and the change from a diagonal run to a walk under Guard
+without Defensive Stance.
+
+## Lateral walk and run with a shield
+
+DECIDED / IMPLEMENTED. In third person, a drawn one-handed melee weapon
+and an equipped shield select four distinct lateral gaits. The legs, torso
+and weapon arm follow the corresponding sword-and-shield capture. The lateral root
+travel sets the cadence at the actor's current speed. Each cycle has one
+footfall per foot. Raising Guard takes over the shield arm. Returning from
+a lateral Dodge picks up the corresponding walk or run.
+
+| Supplied FBX suffix | Movement | Source cycle at 30 Hz | Travel in game units |
+|---|---|---:|---:|
+| (1) | Walk left | 39 intervals | 111 |
+| (4) | Walk right | 34 intervals | 109 |
+| (3) | Run left | 20 intervals | 182 |
+| (2) | Run right | 21 intervals | 187 |
+
+TESTED in OpenMW 0.51 with a steel longsword and steel shield on male
+and female Dunmer and a male Argonian. Checks included Walk/Run changes,
+Guard, lateral Dodge and its return, switching view, taking off the shield,
+and leaving the strafe for a diagonal. The three exported skeletons were
+checked for matching loop ends, foot plants and lateral travel. Both
+humanoid meshes were checked for arm intersections with the torso and thighs.
+[Four gaits in OpenMW](../assets/shield_strafe_20261130/strafe.webp).
+
+## Footwork during one-handed Guard
+
+DECIDED / IMPLEMENTED. In third person, raising, holding and lowering a
+one-handed melee weapon with the left hand empty keeps the ordinary armed
+footwork. At rest the right foot stays forward. On the move the existing
+walk, turn or run continues from its current phase underneath the two-arm
+Guard pose. Stopping while holding Guard settles into the same armed stance.
+The normal Guard movement rule applies on the input frame as well as the
+simulation update. A held Run key gives a walk until Defensive Stance is learned.
+
+TESTED in OpenMW 0.51 with a longsword at rest, both standing turns, eight
+walk and eight run directions, stopping with Guard up, armed sneak idle and
+forward sneak, and switching from first person back to third person while
+holding Guard. The dagger also retained its stance and lateral walk. The
+shield case retained its separate stance. [In-game sidestep](../assets/ground_carry_20261128/guard-footwork.webp).
+
+## One-handed jumps and running footwork — 2026-11-30
+
+DECIDED / IMPLEMENTED. In third person a drawn one-handed melee weapon and
+an empty left hand use the sheathed jump from a standstill, a walk or a run.
+Forward and rearward running diagonals use their respective forward and
+backward takes. The right hand grips the weapon through the same wrist path.
+Forearm and wrist rotation keep the blade outside the chest and face.
+Pure left and right jumps use the corresponding armed walk or run as the
+takeoff stance. The hips, knees and toes keep that stance's facing as the
+legs tuck. The foot on the destination side makes the first landing contact.
+The last grounded input selects the clip. Native physics sets the trajectory
+and ground contact. First person uses the native arm animation.
+
+With a shield, the same controller selects nine third-person clips per rig:
+a standing jump and four directions at each movement speed. Diagonals use
+the forward or backward take for that speed. Pure side jumps take off in
+the shield strafe stance and land on the foot nearest the destination.
+Forward and backward running launches use the normal one-handed run and
+backward jog as their ground poses. The shield stays beside the left hip.
+Both arms counterbalance the jump, with room for the bent knee beside the
+sword during landing.
+TESTED in OpenMW 0.51 on level ground with the torso uncovered. A male
+Dunmer jumped from rest and in all eight directions at both speeds.
+A female Dunmer and a male Argonian repeated seven launches, the latter
+with a steel tower shield. The exported landing poses were checked against
+the supporting foot and the actual steel sword and shield meshes.
+[Four running directions in OpenMW](../assets/shield_ground_20261201/shield-jumps.webp).
+
+DECIDED / IMPLEMENTED — 2026-12-02. A standing takeoff with a drawn one-handed
+weapon, with or without a shield, uses the same planted recovery clock as a
+sheathed standing jump. The last grounded input selects the jump. Pressing a
+direction in flight keeps the standing clip through contact. Its own
+`land`–`stop` segment plays over the shared 0.24 s recovery. Held input
+starts the current Walk or Run afterwards. Releasing it leaves the actor in
+the equipped idle. Both camera modes share the lock.
+
+TESTED in OpenMW 0.51 on level ground with a steel longsword, alone and
+with a steel shield. In all eight directions the lower-body Walk or Run clock
+advanced after landing with the direction held. Releasing input in flight
+returned to the equipped idle. Switching from first to third person during
+flight also resumed the stride. Midair and recovery save/load were checked
+in the Lua model.
+
+The armed run keeps its diagonal pose until the native movement direction
+changes to a sidestep. The return to a diagonal carries the supporting foot
+and the fraction of the step into both the visible gait and the native
+footstep clock. A moving weapon cut takes the arms and torso while the legs
+continue the current stride, including a direction change or a reverse cut
+during the swing.
+
+TESTED in OpenMW 0.51. A female Dunmer and a male Argonian performed all
+eight running launches, the standing jump and four walking directions.
+The forward-right/right and back-left/left transitions were checked in both
+orders. Moving attacks kept the same lower-body group and advancing playback
+clock through the native hit. A camera switch during a lateral jump restored
+the falling pose in third person. The KF checks compare the source joints,
+landing foot and the toe and knee bearings throughout each lateral clip.
+[In-game playback](../assets/armed_jump_20261130/footwork.webp).
+
+## Directional physical Dodge — 2026-11-30
+
+DECIDED / IMPLEMENTED. A physical Dodge commits to its direction at takeoff.
+The clip plays at its original 30 Hz cadence and the collision body follows
+the recorded hip displacement. The legs supply the visible lift while OpenMW
+handles floor contact and obstacles. From the first planted foot onward,
+holding Run and a movement direction hands control back to regular running
+at the current input heading, with the ordinary run ramp already complete.
+Walk or released movement lets the braking motion play to the end.
+A diagonal uses its actual heading and the closest of the four clips. Equal
+components select the forward or backward clip. Walking and running use
+the same timing at 1×. The ordinary forward and backward steps keep the
+right foot, knee and weapon hand ahead through takeoff, flight and landing.
+
+DECIDED / IMPLEMENTED — 2026-12-02. With a drawn one-handed melee weapon
+and an equipped shield, the two straight third-person steps lead with the left
+foot, including during retreat. The chest and shoulder line keep the heading
+of the grounded shield idle. The legs use the original left-leading captures
+and the arms follow the equipped stance with a reduced swing. Both variants
+share the ordinary travel and first-contact clock. First person uses the
+existing Dodge arms and shield grip.
+
+TESTED in OpenMW 0.51 with a steel longsword and shield. Both body clips played
+in the studio. Switching to first person during each step selected the ordinary
+view arms and returning to third person resumed the shield pose. On the
+common, female and beast KF banks sampled at 120 Hz,
+the left ankle, toes and knee stayed at least 9.4 units ahead. Chest and shoulder
+heading stayed within 2.8° of each rig’s equipped idle.
+[Stance, flight and first support in OpenMW](../assets/standing_dodge_20261130/shield-straight.jpg).
+
+| Direction | First planted foot / Run available | Full duration | Full travel at unit body width |
+| --- | ---: | ---: | ---: |
+| Forward | 0.733 s | 1.000 s | 169.30 units |
+| Backward | 0.767 s | 1.633 s | 171.86 units |
+| Left | 0.700 s | 0.967 s | 146.54 units |
+| Right | 0.633 s | 0.967 s | 150.60 units |
+
+The target scales with the character's horizontal model scale. The backward
+clip spends its final part settling onto the feet. The existing contact
+protection lasts 0.16 s from activation and the step costs 15 Fatigue.
+The next physical Dodge becomes available on its original cooldown, even
+when the player has already resumed running.
+Loading a current save restores the remaining cooldown and ends the step.
+Mystic Dodge uses its original teleport range reference of 0.18 s.
+
+Third person uses the common or beast body bank. First person plays the
+matching arms on the same clock. An accepted physical Dodge interrupts a
+pending weapon attack and consumes attack input until the step ends.
+A held button requires release and a fresh press. Returning to Run on the
+first planted foot ends the restriction immediately. A rejected Dodge leaves
+the current attack available. [Combat checks](COMBAT.md#physical-attacks-during-dodge).
+TESTED in OpenMW 0.51 on level ground with a male and female humanoid and
+an Argonian. Checks included a short direction tap, diagonal travel, a
+stacked obstacle, first person, and both settings of
+`player movement ignores animation` on the male humanoid. Native acceleration
+and contact account for small differences from the target.
+
+TESTED in OpenMW 0.51 with a drawn steel longsword in all four directions
+from established Walk and Run. Both speeds selected the same Dodge groups.
+Before the Run handoff was introduced, measured full-step travel in Balmora was 170.66 / 170.77 units
+forward and 172.10 / 172.09 backward (Walk / Run). The right ankle, toes,
+knee and wrist also stayed ahead of their left counterparts on the packed
+common and beast tracks sampled at 120 Hz. [Walk and Run, all four directions](../assets/standing_dodge_20261130/standing-dodges.webp).
+
+TESTED in OpenMW 0.51 on a level floor with a drawn longsword and both
+settings of `player movement ignores animation`. Held Run took the lower body
+on the landing update in all four directions. Tests also covered changing
+direction during flight, releasing movement, starting Run from Walk,
+pressing Run later during braking, and a backward exit in first person.
+
+### Armed side run into Dodge
+
+DECIDED / IMPLEMENTED. When a side run leads directly into a physical Dodge
+in the same direction, the pelvis, knees and toes retain the outgoing
+stride's bearing through push-off and landing. The sword crossover keeps the
+right foot ahead, whichever foot is on the ground when Dodge is pressed.
+The chest and head start in the running pose and follow the motion in the FBX
+relative to that pose. The arms use the existing Dodge tracks.
+
+The presenter reads the group and clock currently driving the lower body.
+The two side clips fit either the Requiem armed crossover or the current
+stock armed gait. A side walk uses the same takes. Between footfalls, the walk
+clock maps to the running take with the corresponding supporting foot.
+Each take starts on its first frame and uses the Run handoff above.
+Shield Walk and Run each use the actual outgoing shield stride as their
+pose source. Two-handed movement uses the stock gait fit.
+
+TESTED in OpenMW 0.51. A drawn longsword entered each Dodge from established
+sideways running on both halves of the stride. The check covered releasing
+the movement key and keeping it held on female humanoid and Argonian runs.
+The exported common and beast tracks also match the source pose at each
+sampled entry. [Both transitions in OpenMW](../assets/standing_dodge_20261130/strafe-to-dodge.webp).
+
+## Armed Sneak walk and run — 2026-11-30
+
+DECIDED / IMPLEMENTED. In third person the player uses the existing sheathed
+Sneak walk and fast Sneak run with a drawn weapon. The feet, torso, free arm
+and weapon-hand path follow the source gait. The right fingers close around
+the grip and the forearm and wrist share the rotation that keeps a long
+weapon close to horizontal. Two-handed melee weapons travel in the right hand.
+The one-knee idle, short stationary turning steps and the existing forward
+dress stride have matching grips. Diagonals follow the engine's forward or
+backward gait selection. Timing, footfalls and travel speed follow the
+corresponding sheathed cycle. Attacks can take over the upper body.
+
+TESTED in OpenMW 0.51. Walk and run in eight directions, sheathing and
+redrawing in motion, switching camera, an attack during the walk and
+returning to the carry were checked on a female Dunmer and a male Argonian.
+The equipment check included a longsword, claymore, spear, bow, crossbow,
+dart and sword with shield. The exported tracks were compared with the
+source for all twelve clips. The female Ahemmusa wrap was also checked
+with a drawn sword during the two stationary turns and the slow forward
+stride. [In-game comparison](../assets/armed_sneak_20261130/carry.webp).
+
 ## One-handed standing stance — 2026-11-29
 
 DECIDED / IMPLEMENTED. When the player stops on land with a drawn one-handed
 melee weapon and an empty left hand, the right hand settles beside the thigh.
 The grip matches the walk and the weapon points forward, close to horizontal.
-The right ankle is 14 game units ahead of the left, and the left toes point
-22° outward. Both knees stay soft. The feet remain planted through a quiet
-breathing cycle. The beast rig keeps its native raised heels.
+The 2026-11-30 stance takes its ankle spacing and knee flexion from the last
+source frame before the right foot lands in the rightward Run. The ankles
+are about 26 game units apart laterally, with the right 18 ahead of the left.
+The right toes and knee point straight ahead. The left toes and knee open
+22° outward, with about 11° of pelvic turn. Knee flexion is 61° right and
+56° left on the humanoid rigs, and 59°/56° on the beast rig. Both soles
+stay planted through the breathing cycle at the rig's native heel height.
+The lateral Walk and Run entrances start from this pose.
 
 An upright standing opener advances the actor with the right foot. The left
 foot follows to re-establish the stance at the new position. A reverse cut
@@ -23,9 +445,55 @@ TESTED in OpenMW 0.51 on a male and female Dunmer and a male Argonian.
 The pose returned after walking, attacking, and drawing the weapon again.
 Checked the dagger, longsword, one-handed axe and mace, and the separate
 poses for a shield, two-handed sword, sneak and first person. The asset
-test checks both foot plants, knee flexion, right-foot lead, left-foot
-angle, and weapon orientation across the entire idle loop on all three rigs.
+test checks the stance against the rightward stride, both knee and toe
+headings, planted soles and low weapon through the idle on all three rigs.
+Bare male and female arm and leg surfaces were checked in the planted pose
+and through the lateral entrances.
 [Front, three-quarter and side views](../assets/ground_carry_20261128/one-handed-stance.webp).
+
+### Drawing into the one-handed stance
+
+IMPLEMENTED / TESTED in OpenMW 0.51. When the standing player draws a
+one-handed melee weapon in third person with an empty off hand, the right
+foot steps forward during the reach. Both knees bend toward the toes.
+The fingers close around the sheathed grip before OpenMW transfers the
+weapon to the hand. At that instant the belt and hand sockets coincide in
+position and orientation. The hand draws outward under the shoulder, then
+settles beside the thigh in the first pose of the one-handed idle.
+
+`movement.oneHandedDrawSpeed` scales native equip playback to 0.70.
+At normal action speed OpenMW attaches the weapon to the hand at 0.29 s and the draw
+ends at 0.67 s. During movement the arms follow the equip clock. The belt
+follows the same extraction while the legs retain the current gait phase.
+
+OpenMW checks covered a steel longsword and iron dagger, a shield and first
+person. Walking checks included forward and sideways movement, changing
+direction, starting and stopping during the draw. Export checks on the male, female and
+beast rigs cover both knees, wrist flexion, lateral travel, the grip transfer
+and the final idle pose. Blade clearance was checked against the bare humanoid
+meshes. [In-game playback](../assets/ground_carry_20261128/one-hand-draw.webp)
+and [adjacent frames at attachment](../assets/ground_carry_20261128/one-hand-draw-contact.jpg).
+
+### Standing one-handed turns
+
+DECIDED / IMPLEMENTED. With a drawn one-handed melee weapon and an empty
+left hand, turning on the spot in third person starts from the planted guard.
+The foot on the turning side steps first, then the other foot catches up.
+Each pair covers 60° of actor heading. The toes point forward again at the
+front of the stance and the weapon stays low. Turning back mid-step retraces
+the lifted foot's arc. Native heading and camera input remain immediate.
+
+The ground carry owner follows the native armed turn group and its speed.
+The animation adds no planar travel. When the turn stops, the ordinary
+one-handed guard resumes. Walking, attacking, using a shield, and switching
+to first person keep their existing poses. Footstep sounds use the stock
+turn markers; the extra short steps have no individual sound cues.
+
+TESTED in OpenMW 0.51 on both humanoid rigs and the Argonian rig. Tests
+covered both directions, a rapid reversal, stopping, an attack, walking,
+a shield, a claymore and a first-person switch. The exported cycles were
+also checked for world-space foot contact and continuity on reversal.
+[Both directions in OpenMW](../assets/ground_carry_20261128/one-handed-turn.webp).
 
 ## One-handed ground walk and run — 2026-11-28
 
@@ -34,26 +502,155 @@ gait with drawn one-handed melee equipment and an empty left hand. The right
 arm swings from the shoulder in time with the stride. The elbow follows the
 change of direction with a slight delay, and the closed hand passes the hip
 on each swing. At a run the swing is wider and the elbow bends further.
-The weapon points forward, almost parallel to the ground. The left arm,
-legs and foot contacts follow the corresponding sheathed gait.
+The point hangs obliquely down and turns with the hand. The free arm
+follows the corresponding sheathed gait.
 [Side view of the walk and run in OpenMW](../assets/ground_carry_20261128/free-arm.webp).
 
-Forward and side travel use the existing forward gait in the project's
-turn-to-movement profile. Pure lateral travel reproduces the sheathed leg
-and torso turns. On the diagonals the fit accounts for the smaller native
-armed torso turn. The three rear running directions use Jog Backward.
-Native footstep events and movement accumulation stay on the engine clock.
-The runtime selects the authored body and right arm together, releases them
-for an attack, and resumes carry when the weapon action ends.
+Forward travel uses the existing forward gait. On the diagonals the fit
+accounts for the smaller native armed torso turn. The three rear running
+directions use Jog Backward. Those groups keep the engine movement clock
+and footstep events. The carry releases the required lanes during an attack.
 
-TESTED in isolated OpenMW 0.51. A male Dunmer was filmed from the side.
+Earlier carry test in isolated OpenMW 0.51. A male Dunmer was filmed from the side.
 A female Dunmer and a male Argonian played all eight directions at both speeds.
 A dagger, longsword, one-handed
 axe and mace selected the carry. A shield, claymore, sneak
 and the attack used their own poses. On all three rigs the wrist travels
 about 17 game units fore and aft relative to the shoulder during a forward
 walk and about 24 during a forward run. The weapon stays within 6° of
-horizontal across the sampled cycles.
+horizontal across the cycles measured in that initial fit.
+
+### Straight armed Run into Dodge — 2026-11-30
+
+DECIDED / IMPLEMENTED. On a straight forward or backward Run with one-handed
+melee equipment and a free left hand, the chest carries the right shoulder
+ahead throughout the stride. The original November fit used 15°. The current
+stance and longitudinal gaits share the lateral-run heading described above. Both chest joints share the rotation. The
+head keeps the runner's gaze and the feet keep their original contacts.
+
+The shoulder rhythm for longitudinal Run comes from the existing Kimodo
+running take, aligned to the actual left and right foot contacts. The small
+shoulder swing leads the elbow. Both backward clocks use this carry and
+the blade follows the hand through the stride.
+
+TESTED in OpenMW 0.51 with a drawn steel longsword on a bare-chested Dunmer.
+Forward and backward runs entered Dodge from opposite halves of the stride
+and resumed running on the first support. Across the three exported rigs the
+right shoulder leads by 7–24°. On both humanoid meshes the arms and the steel
+blade cleared the torso and thighs through each straight cycle.
+[Before and after in OpenMW](../assets/ground_carry_20261128/run-to-dodge.webp).
+
+### One-handed Mixamo strafe run — 2026-11-30
+
+DECIDED / IMPLEMENTED. With a drawn one-handed melee weapon and an empty
+left hand, pure lateral Run uses the 20-frame cycle from `Sword And Shield
+Strafe.fbx` (21 samples including the repeated endpoint). The original moves
+left with the left foot leading. The rig fit mirrors the motion once to put
+the right foot in front. Leftward Run plays the 15° fit in reverse.
+Rightward Run has its own shorter stride and arm swing. On reversal the
+incoming loop starts at the corresponding leg-lift phase and blends to
+the new pose.
+
+The base pelvis, chest and feet turn 15° toward the actor's forward direction from
+the previous mirrored fit. The knees bend in the same turned plane. The
+right foot lands slightly farther forward and the left passes behind it as
+the legs cross. Both soles keep their original lateral support intervals.
+[Frontal comparison at matched stride phases](../assets/sword_strafe_20261130/forward-turn.webp).
+The free arm follows the ordinary forward Run for the rig, phased to the two
+footfalls. The armed shoulder swings with the chest. The elbow carries the
+grip clear of the hip and the blade angles out from the chest's forward
+direction with a variable downward pitch. The neck rises from the shoulders
+and shares the turn with the head, which still looks mostly ahead. On a rightward
+stride the chest faces more toward travel as the right foot reaches out. The
+right elbow swings back and the grip passes the hip, then comes forward as
+the hips move over the planted foot. A complete cycle covers 152 game units
+to the right and 182 to the left. The movement owner fits cadence to the lateral
+ground speed. Both directions emit their own footfall at each landing. The
+mirrored shield capture supplies Walk. The compact crossover below describes
+the earlier version. [Shirtless playback from three angles in OpenMW](../assets/sword_strafe_20261130/run.webp).
+
+The original strafe and its transitions were TESTED in OpenMW 0.51 with
+male and female Dunmer and a male Argonian. The 15° adjustment was TESTED
+on all three exported rigs and filmed in OpenMW on a shirtless male Dunmer.
+The right ankle stays 14–28 game units ahead of the left across the three rigs.
+With a steel longsword the right ankle's maximum lateral reach from the hip
+center measures 28.5 units, previously 37.4. At right touchdown the gap is
+5.3 units, previously 12.2. The left clips match their previous exports on
+all three rigs. The separate right cycle was filmed shirtless on a male
+Dunmer at 208.96 units/s in both directions.
+[Previous and current rightward Run](../assets/sword_strafe_20261130/right-run.webp).
+Both support intervals, toe clearance, alternating footstep cues and the direct
+right–left–right reversal were checked. Backward-to-side transitions, the
+Walk variant, and the shield and claymore cases also passed with physical
+movement driven by the animation.
+
+The first fit compressed a full stride to 72 units and held the chest upright.
+In a frontal view it put the midpoint of the knees about 15 game units to one
+side of the shoulders on average. The source offset is 3. The first
+full-length fit reduced the offset to 2–3 units. The current asset check
+compares the lateral joint paths, turned shoulders, knee bend directions
+and planted toe headings against the 20 source poses.
+The revised human neck axis stays 12–13° from vertical, previously 38–43°.
+The male and female bare hand, wrist, forearm and distal upper arm meshes
+clear the chest, pelvis and thighs at 17 entrance and 97 loop samples per
+direction. The male Dunmer was also filmed without a shirt from three angles
+with a steel longsword. [Same phases before and after](../assets/sword_strafe_20261130/front-comparison.webp).
+
+### Compact armed sidestep — 2026-11-29
+
+Historical fit, superseded for both speeds. Pure left and right travel with a drawn one-handed
+melee weapon and an empty left hand uses a crossover at both speeds. The
+right foot passes in front and the left passes behind. The ankles remain
+about 20 game units apart fore and aft. At maximum crossover their lateral
+separation is 26–27 units when walking and about 29 when running. The chest
+faces forward while the hips turn enough for the knees to clear. An entrance
+connects the standing guard to the first footfall.
+
+The shorter cycle advances 64 units at a walk and 72 at a run. The player
+movement owner fits its cadence to the actor's ground speed. A single
+full-body clip plays both footstep cues. Releasing the movement input
+returns the player to the existing stance. Sideways Run uses the shared
+[armed directional speed rule](#armed-sideways-running--2026-11-29). Asset tests cover both strafe
+variants on all three skeletons, including support-foot drift, right-foot
+lead and the loop's travel. The male and female Robert leg meshes are also
+checked for intersections through the entrance and loop.
+
+TESTED in isolated OpenMW 0.51 on a male and female Dunmer and a male
+Argonian. Walking, running, reversal and stopping selected the expected
+groups. The alternating footstep events followed the compact cycle.
+An attack, shield, first-person camera and forward diagonal took over
+during held side input, with armed carry returning afterward. Both speeds
+also traversed the level in the correct direction with animation-driven
+player movement enabled. At 241 sampled poses per entrance and loop,
+the ordinary male and female leg meshes had zero opposite-leg intersections.
+[Front and side comparison](../assets/ground_carry_20261128/crossover-comparison.webp) ·
+[Walk and run in OpenMW](../assets/ground_carry_20261128/crossover.webp).
+
+IMPLEMENTED / TESTED in OpenMW 0.51. On a direct change from straight back
+to pure side input the armed Jog Backward continues until the engine selects
+the strafe. A moving one-handed carry enters the crossover between the same
+two foot plants, at the same fraction of the step. Starting from rest uses
+the stance entrance. When the player briefly releases both keys, recovery
+of the previous Run yields to the new sideways gait. A longsword, sword
+and shield, and claymore were checked to the left and right, both directly
+and after a pause. The longsword also passed with overlapping direction
+keys and when changing from backward Run to sideways Walk.
+[Before and after in Balmora](../assets/ground_carry_20261128/back-to-side.webp).
+
+The compact crossover was originally fitted to the shallower drawn-weapon
+stance. Its Walk cycle keeps that fit, an upright gaze and 2.5 units of
+swing-foot clearance. The current standing pose and Mixamo Run are described
+above.
+
+TESTED on all three exported rigs and filmed in OpenMW 0.51. In that earlier
+fit the humanoid knees bent 27–32° at rest. Across the two lateral directions
+the median was 27–29° and peak flexion at a run was 49°, down from 90°.
+The beast rig had 66° median knee flexion versus 67° at rest. With
+animation-driven movement enabled, the female Dunmer and male
+Argonian traversed the test floor in the requested direction through direct
+changes, a pause, overlapping inputs and a transition to Walk. The male and
+female Robert leg meshes cleared each other in 241 samples spanning each
+entrance and loop. [Standing, walking and running from two angles](../assets/ground_carry_20261128/crossover.webp).
 
 ## Submerged arms during the surface stroke — 2026-11-27
 
@@ -323,7 +920,7 @@ passed the ground/air/landing check.
 
 | Action with weapons put away | Presentation in the active humanoid profile |
 | --- | --- |
-| Standing still or turning slowly in place | Native idle and small turn. Quick turns have Requiem footwork when their thresholds are met. |
+| Standing still or turning slowly in place | A drawn one-handed melee weapon with an empty left hand uses the low guard and alternating turning steps. Sheathed turning keeps its native small turn and Requiem quick-turn thresholds. |
 | Ground Walk | Forward, sideways and forward-diagonal input select the forward gait. Male forward Walk is deliberately stock, female forward Walk is Requiem. Straight/rear-diagonal backward Walk uses the fitted backward gait for both. |
 | Ground Run | Straight forward, forward diagonals and pure sideways use the rotated Requiem Slow Run. Straight backward and both rear diagonals share Jog Backward. Steering between these three directions keeps the same stride. |
 | Jump and fall | Standing, walking and all eight running jump directions have Requiem poses. Pure sideways Run shares the forward jump. Unconfirmed ledge falls use the native airborne pose. The landing is selected independently. |
@@ -2141,6 +2738,23 @@ Run, documented by the author inspecting/changing those records in
 After this distinction was explained, the user explicitly chose allowed but
 slower backward Run. No external dependency or engine files changed.
 [Checks and pending gameplay](../KNOWN_ISSUES.md#backward-running--2026-11-14).
+
+### Armed sideways running — 2026-11-29
+
+2026-11-30 — DECIDED / IMPLEMENTED. Pure sideways Run with a drawn weapon
+uses ordinary OpenMW strafe speed. This supersedes the 2026-11-29 rule
+matching it to backward Run. The Requiem directional modifier depends on the
+backward share of the input for Player and NPC, including grounded fast Sneak.
+The engine applies its own 0.75 factor to an actor-facing strafe. With
+360° movement and a sheathed weapon the character can turn to run forward
+along the same path.
+[OpenMW 0.51 movement calculation](https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwclass/actor.cpp#L63-L69).
+
+TESTED in OpenMW 0.51 on level ground. A drawn longsword gave 208.96
+units/s in both lateral directions, 195.03 backward and 278.61 forward.
+A sword with a shield gave 202.06 lateral, 188.59 backward and 269.41
+forward. The speed probe also exercised a claymore, bow, sheathed sword
+and raised fists. NPC and grounded fast Sneak are covered by Lua models.
 
 ## Blinding Speed movement bonus — 2026-11-08
 

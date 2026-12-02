@@ -50,6 +50,7 @@ local recoveryRemaining = 0.0
 local raisedPriority = nil
 local raisedBlendMask = nil
 local shieldMotion = nil
+local shieldWeaponAside
 local attackWasPressed, consumedAttack = false, false
 local missingAnimationLogged = {}
 local ngardeConflictLogged = false
@@ -330,6 +331,7 @@ local function selectGuardTool()
             if condition > 0.0 then
                 return {
                     kind = 'shield',
+                    armed = rightRecord ~= nil,
                     item = left,
                     record = record,
                     weight = math.max(0.0, tonumber(record.weight) or 0.0),
@@ -875,6 +877,32 @@ local function cancelShieldMotion()
     end
 end
 
+local function nativeMovementPose(group)
+    return group == '' or group:match('^idle') or group:match('^walk')
+        or group:match('^run') or group:match('^turn') or group:match('^sneak')
+        or group:match('^swim') or group:match('^jump') or group:match('^land')
+end
+
+local function updateShieldWeaponAside(tool)
+    if self.type ~= Player then return end
+    local wanted = tool and tool.kind == 'shield' and tool.armed and Actor.getStance(self) == Actor.STANCE.Weapon
+    if wanted then
+        local camera = require('openmw.camera')
+        wanted = camera.getMode() == camera.MODE.FirstPerson
+    end
+    if shieldWeaponAside then
+        if wanted and shieldWeaponAside.owns() then return end
+        shieldWeaponAside.cancel()
+        shieldWeaponAside = nil
+    end
+    if wanted then
+        local right = anim.getActiveGroup(self, anim.BONE_GROUP.RightArm) or ''
+        if nativeMovementPose(right) then
+            shieldWeaponAside = require('scripts.Requiem.cast_animation').holdRightArm(true)
+        end
+    end
+end
+
 local function lowerGuard(reason, applyRecovery)
     if state == STATE_IDLE then
         return
@@ -887,6 +915,7 @@ local function lowerGuard(reason, applyRecovery)
         if ok and tonumber(completion) then startPoint = 1 - clamp(completion, 0, 1) end
     end
     cancelShieldMotion()
+    updateShieldWeaponAside(nil)
     if raisedPriority and raisedBlendMask and anim.hasAnimation(self) and lowerGroup
         and anim.hasGroup(self, lowerGroup)
     then
@@ -977,17 +1006,19 @@ canRestoreArmPose = function()
         -- Rebind after a rebuilt FP/TP skeleton or a native idle/movement.
         -- Other authored spells/reactions retain their own presentation lease.
         local heldTorch = lane == anim.BONE_GROUP.LeftArm and group == 'torch' and activeTool.kind ~= 'shield'
-        if not heldTorch and group ~= '' and not group:match('^requiemguard')
-            and not group:match('^idle') and not group:match('^walk')
-            and not group:match('^run') and not group:match('^turn')
-            and not group:match('^sneak') and not group:match('^swim')
-            and not group:match('^jump') and not group:match('^land')
-        then return false end
+        if not heldTorch and not group:match('^requiemguard') and not nativeMovementPose(group) then
+            local movement = I.RequiemMovement
+            local canCoverGait = activeTool.kind == 'shield'
+                or activeTool.kind == 'weapon' and not TWO_HANDED[activeTool.weaponType]
+            if not (canCoverGait and movement and movement.isCarryGaitGroup
+                and movement.isCarryGaitGroup(group)) then return false end
+        end
     end
     return true
 end
 
 local function playShieldMotion(kind, group, speed)
+    if kind=='bash' and require('scripts.Requiem.physical_attack_gate').dodging(I.RequiemMovement) then return false end
     if state ~= STATE_READY or not activeTool or activeTool.kind ~= 'shield'
         or (shieldMotion and (kind ~= 'bash' or shieldMotion.kind ~= 'hit'))
         or not isWardReady or not isWardReady()
@@ -1021,6 +1052,10 @@ end
 local function updateShieldMotion(dt)
     if not shieldMotion or core.isWorldPaused() then return end
     local motion = shieldMotion
+    if motion.kind=='bash' and require('scripts.Requiem.physical_attack_gate').dodging(I.RequiemMovement) then
+        restoreHeldGuard()
+        return
+    end
     motion.remaining = motion.remaining - dt
     if motion.remaining <= 0 then restoreHeldGuard(); return end
     if type(anim.isPlaying) ~= 'function' then return end
@@ -1055,7 +1090,8 @@ local function updateHeldPose()
     for _,lane in ipairs(lanes) do
         local owner = string.lower(tostring(anim.getActiveGroup(self,lane) or ''))
         local heldTorch = lane == anim.BONE_GROUP.LeftArm and owner == 'torch' and activeTool.kind ~= 'shield'
-        if not heldTorch and owner ~= activeTool.animation then
+        local gaitShield = activeTool.kind=='shield' and owner:match('^requiemguardshieldpose')
+        if not heldTorch and not gaitShield and owner ~= activeTool.animation then
             restoreHeldGuard()
             return
         end
@@ -1127,6 +1163,7 @@ local function raiseGuard()
 
     state = STATE_RAISING
     activeTool = tool
+    updateShieldWeaponAside(tool)
     lastToolSignature = toolSignature(tool)
     raisedPriority = tool.priority
     raisedBlendMask = tool.blendMask
@@ -1211,43 +1248,34 @@ local function guardActionRequested()
     return true
 end
 
-local function attackerInFront(attacker, arcDegrees)
-    if not attacker then
-        return false
+local function inGuardArc(point, tool)
+    local delta = point - self.position
+    local x, y = delta.x, delta.y
+    local forward
+    if tool.kind == 'shield' and self.type == Player then
+        local camera = require('openmw.camera')
+        local mode = camera.getMode()
+        if mode == camera.MODE.FirstPerson or mode == camera.MODE.ThirdPerson then
+            -- The reticle defines the horizontal sector even when looking up
+            -- or down. Orbiting a preview camera does not turn the shield.
+            local yaw = camera.getYaw() + camera.getExtraYaw()
+            forward = math.sin(yaw)*x + math.cos(yaw)*y
+        end
     end
-
-    local ok, result = pcall(function()
-        local relative = self.rotation:inverse() * (attacker.position - self.position)
-        local distanceSq = relative.x * relative.x + relative.y * relative.y
-        if distanceSq <= 0.000001 then
-            return true
-        end
-
-        local forward = relative.y
-        if forward <= 0.0 then
-            return false
-        end
-
-        local halfRadians = math.rad(clamp(arcDegrees, 0.0, 180.0) * 0.5)
-        local cosHalf = math.cos(halfRadians)
-        return forward * forward >= cosHalf * cosHalf * distanceSq
-    end)
-
-    return ok and result == true
+    if forward == nil then
+        local relative = self.rotation:inverse() * delta
+        x, y = relative.x, relative.y
+        forward = y
+    end
+    local distanceSq = x*x + y*y
+    if distanceSq <= 0.000001 then return true end
+    local cosine = math.cos(math.rad(clamp(tool.arcDegrees, 0, 180)*.5))
+    return forward > 0 and forward >= cosine*math.sqrt(distanceSq)
 end
 
-local function pointInFront(point, arcDegrees)
-    if not point then return false end
-    local ok, result = pcall(function()
-        local relative = self.rotation:inverse() * (point - self.position)
-        local distanceSq = relative.x * relative.x + relative.y * relative.y
-        if distanceSq <= 0.000001 then return true end
-        local forward = relative.y
-        if forward <= 0.0 then return false end
-        local halfRadians = math.rad(clamp(arcDegrees, 0.0, 180.0) * 0.5)
-        local cosHalf = math.cos(halfRadians)
-        return forward * forward >= cosHalf * cosHalf * distanceSq
-    end)
+local function attackerInFront(attacker, tool)
+    if not attacker then return false end
+    local ok, result = pcall(function() return inGuardArc(attacker.position, tool) end)
     return ok and result == true
 end
 
@@ -1354,7 +1382,7 @@ local function npcThreatEligible(threat, tool)
     then
         return false
     end
-    if not attackerInFront(threat.attacker, tool.arcDegrees) then
+    if not attackerInFront(threat.attacker, tool) then
         return false
     end
     local maxDistance = tonumber(threat.maxDistance)
@@ -1765,7 +1793,7 @@ local function applyToAttack(attack)
     end
     activeTool = freshTool
 
-    if not attackerInFront(attack.attacker, activeTool.arcDegrees) then
+    if not attackerInFront(attack.attacker, activeTool) then
         return nil
     end
 
@@ -2048,6 +2076,13 @@ local function onAttackerFatigue(data)
     end
 end
 
+local function canRunWhileGuarding()
+    local perks = I.RequiemPerks
+    if self.type ~= Player or not perks or type(perks.canRunWhileGuarding) ~= 'function' then return false end
+    local ok, allowed = pcall(perks.canRunWhileGuarding)
+    return ok and allowed == true
+end
+
 local function onUpdate(dt)
     dt = math.max(0.0, tonumber(dt) or 0.0)
     if not core.isWorldPaused() then blockingItemClock = blockingItemClock + dt end
@@ -2114,12 +2149,7 @@ local function onUpdate(dt)
         and wardActorRules.isEligible(self)
     then
         self.controls.use = self.ATTACK_TYPE.NoAttack
-        local perks = I.RequiemPerks
-        local canRun = false
-        if self.type == Player and perks and type(perks.canRunWhileGuarding) == 'function' then
-            local ok, value = pcall(perks.canRunWhileGuarding); canRun = ok and value == true
-        end
-        if not canRun then self.controls.run = false end
+        if not canRunWhileGuarding() then self.controls.run = false end
     end
 
     if state == STATE_READY and activeTool then
@@ -2172,10 +2202,15 @@ local function onUpdate(dt)
     end
     restoreBlockingItemResources(dt)
     updateHeldPose()
+    if activeTool then updateShieldWeaponAside(activeTool) end
 end
 
 local function onFrame()
     if self.type ~= Player then return end
+    -- Native player controls write Run on the input frame, after onUpdate.
+    if state ~= STATE_IDLE and self.controls and self.controls.run and not canRunWhileGuarding() then
+        self.controls.run = false
+    end
     local pressed = gameplayInput.booleanAction('Use')
     local rising = pressed and not attackWasPressed
     attackWasPressed = pressed
@@ -2241,6 +2276,25 @@ return {
             lowerGuard(reason or 'external', false)
         end,
         playShieldBash = function() return playShieldMotion('bash') end,
+        -- Visual sample for the moving third-person shoulder. Gameplay and
+        -- text keys continue on the original raise, recoil and bash clocks.
+        getGroundShieldPose = function()
+            local stage, progress
+            if state == STATE_IDLE then
+                if not anim.isPlaying(self,'requiemguardshieldlower') then return nil end
+                stage,progress = 'lift',1-(anim.getCompletion(self,'requiemguardshieldlower') or 0)
+            elseif not activeTool or activeTool.kind~='shield' then
+                return nil
+            elseif shieldMotion then
+                if shieldMotion.group~='requiemguardshield'..shieldMotion.kind then return nil end
+                stage,progress = shieldMotion.kind,shieldMotion.progress
+            elseif state == STATE_RAISING then
+                stage,progress = 'lift',anim.getCompletion(self,activeTool.animation)
+            else
+                return 'lift16'
+            end
+            return stage..math.floor(clamp(progress or 0,0,1)*16+.5)
+        end,
         getShieldMotion = function() return shieldMotion and shieldMotion.kind or nil end,
         getState = function()
             return state
@@ -2254,11 +2308,7 @@ return {
             return perfectWindowRemaining
         end,
         getToolKind = function() return activeTool and activeTool.kind or nil end,
-        canRunWhileGuarding = function()
-            if self.type ~= Player then return false end
-            local perks=I.RequiemPerks; if not perks or type(perks.canRunWhileGuarding)~='function' then return false end
-            local ok,v=pcall(perks.canRunWhileGuarding); return ok and v==true
-        end,
+        canRunWhileGuarding = canRunWhileGuarding,
         canSprintWhileGuarding = function()
             if self.type ~= Player or not activeTool or activeTool.kind~='shield' then return false end
             local perks=I.RequiemPerks; if not perks or type(perks.canSprintWhileGuarding)~='function' then return false end
@@ -2281,7 +2331,8 @@ return {
             if state ~= STATE_READY or not activeTool or activeTool.kind ~= 'shield' or not hitPos then return 1.0 end
             local perks=I.RequiemPerks
             if not perks or type(perks.elementalProtectionDamageTakenMultiplier)~='function' then return 1.0 end
-            if not pointInFront(hitPos, activeTool.arcDegrees) then return 1.0 end
+            local ok, covered = pcall(inGuardArc, hitPos, activeTool)
+            if not ok or not covered then return 1.0 end
             local ok,v=pcall(perks.elementalProtectionDamageTakenMultiplier)
             if not ok then return 1.0 end
             return clamp(tonumber(v) or 1.0,0.0,1.0)
@@ -2298,6 +2349,7 @@ return {
         end,
         onLoad = function(saved)
             cancelShieldMotion()
+            updateShieldWeaponAside(nil)
             attackWasPressed, consumedAttack = true, true
             local sequence = type(saved) == 'table' and tonumber(saved.blockingItemSequence) or nil
             if sequence and sequence == sequence and sequence >= 0
@@ -2324,6 +2376,7 @@ return {
         end,
         onInactive = function()
             cancelShieldMotion()
+            updateShieldWeaponAside(nil)
             attackWasPressed, consumedAttack = true, true
             pendingItemTransfers, itemTransferOrder = {}, {}
             -- An inactive actor receives no updates; never resume later in a

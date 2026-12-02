@@ -20,10 +20,17 @@ def ease(value):
     return value*value*(3-2*value)
 
 
-def standing_pose(rig):
-    carry = bank_for(ROOT/'Animations'/rig/'requiem_ground_carry.kf')
-    rest = animation_keys(carry)['requiemgroundidle: start']
-    all_bones = {n:sample(ch,rest) for n,ch in tracks(carry).items()}
+def standing_pose(rig, shield=False):
+    folder = ROOT/'Animations'/rig
+    def pose_at(file,group):
+        bank = bank_for(folder/file)
+        stamp = animation_keys(bank)[group+': loop start']
+        return {n:sample(c,stamp) for n,c in tracks(bank).items()}
+    if shield:
+        all_bones = pose_at('requiem_shield_ground.kf','requiemgroundshieldidle')
+        all_bones.update(pose_at('requiem_shield_front.kf','requiemshieldfrontidle'))
+    else:
+        all_bones = pose_at('requiem_ground_carry.kf','requiemgroundidle')
     joints = [n for n in all_bones if n in CHAIN[3:] or n.startswith(('Bip01 R ', 'Bip01 L ')) and
               any(part in n for part in ('Clavicle','UpperArm','Forearm','Hand','Finger')) or n=='Weapon Bone']
     return all_bones, joints
@@ -220,10 +227,10 @@ def combo_weight_shift(source, names, bones, idle):
     return [{**base,pelvis:[q,pos+basis.T @ delta,scale]} for delta in shifts]
 
 
-def standing_step(rig):
+def standing_step(rig, shield=False):
     """Fit both ankles against the actual pelvis at every exported sample."""
     bones = json.loads((ROOT/'docs/assets/sleep_motion_20261120/rigs'/(rig+'.json')).read_text())['bones']
-    stance, _ = standing_pose(rig)
+    stance, _ = standing_pose(rig,shield)
     base = {n:v[:2] for n,v in stance.items()}
     fk = rig_fk(bones)
     rest = fk(base)
@@ -287,9 +294,9 @@ def standing_step(rig):
     return fit
 
 
-def mixamo_sections(meshes, rig):
+def mixamo_sections(meshes, rig, shield=False):
     """Transfer the two recorded cuts and fit the feet to each native stance."""
-    idle,joints = standing_pose(rig)
+    idle,joints = standing_pose(rig,shield)
     body = {n:idle[n] for n in joints}
     bones = json.loads((ROOT/'docs/assets/sleep_motion_20261120/rigs'/(rig+'.json')).read_text())['bones']
     info = json.loads((MIXAMO/'skeleton.json').read_text())
@@ -366,16 +373,47 @@ def mixamo_sections(meshes, rig):
             world[n] = upstream @ local_matrix(pose[n])[:3,:3]
         frames.append({**pose,**pelvis[index]})
 
+    if shield:
+        # Keep the carried shield below the swing. The clavicle follows the
+        # chest while the hanging arm absorbs part of its turn.
+        left = [n for n in joints if n.startswith('Bip01 L ')]
+        fk = rig_fk(bones)
+        rest = fk({n:v[:2] for n,v in idle.items()})
+        upper = 'Bip01 L UpperArm'
+        outward = Rotation.from_euler('yx',[9,-12],degrees=True).as_matrix()
+        for index,frame in enumerate(frames):
+            frame.update({n:list(idle[n]) for n in left})
+            world = fk({n:v[:2] for n,v in {**idle,**frame}.items()})
+            ribs = world['Bip01 Spine2'][:3,:3] @ rest['Bip01 Spine2'][:3,:3].T
+            follow = Rotation.from_rotvec(.45*Rotation.from_matrix(ribs).as_rotvec()).as_matrix()
+            frame[upper][0] = matrix_quaternion((world['Bip01 L Clavicle'][:3,:3].T @ follow
+                                                @ outward @ rest[upper][:3,:3]).ravel())
+            # As the first cut rises into the reverse, pass the outside of
+            # the shield rim. Both cuts share these exact recovery frames.
+            settle = [21,29] if rig=='xbase_animkna' else [20,25]
+            lift = ease(np.interp(index,[12,15],[0,1])) * ease(np.interp(index,settle,[1,0]))
+            if lift:
+                joint = ARM[1]
+                frame[joint] = list(frame[joint])
+                rotate_joint(frame[joint],world[ARM[0]],Z,np.deg2rad(-32 if rig=='xbase_animkna' else -24)*lift)
     return {n:idle[n] for n in frames[0]}, {'right':(frames[44:65],frames[:13]), 'left':(frames[12:33],frames[32:45])}
 
 
-def first_person_sections(meshes, body_rig, sections):
+def first_person_sections(meshes, body_rig, sections, shield=False):
     """Bake the matching body rig's torso and shoulder motion into the view arm."""
     native = bank_for(meshes/'xbase_anim.1st.kf')
     time = animation_keys(native)['idle1h: start']
     view_rest = {n:sample(track,time) for n,track in tracks(native).items()}
-    body_rest, _ = standing_pose(body_rig)
-    idle = {n:v for n,v in view_rest.items() if n in ARM or n.startswith('Bip01 R Finger') or n=='Weapon Bone'}
+    body_rest, _ = standing_pose(body_rig,shield)
+    arms = [ARM]
+    if shield: arms.append([n.replace(' R ',' L ') for n in ARM])
+    idle = {n:v for n,v in view_rest.items() if n=='Weapon Bone' or
+            any(n in arm or n.startswith(arm[0].removesuffix('Clavicle')+'Finger') for arm in arms)}
+    if shield:
+        from build_guard_animation import braced_wrist
+        wrist = 'Bip01 L Hand'
+        q,p,size = idle[wrist]
+        idle[wrist] = [braced_wrist(q,p),p,size]
 
     def neck_world(pose):
         world = np.eye(4)
@@ -389,23 +427,24 @@ def first_person_sections(meshes, body_rig, sections):
     body_to_view = np.eye(4)
     body_to_view[:3,3] = view_neck[:3,3]-neck_world(body_rest)[:3,3]
     to_view_neck = np.linalg.solve(view_neck,body_to_view)
-    clavicle = ARM[0]
 
     def transfer(frame):
-        shoulder = to_view_neck @ neck_world({**body_rest, **frame}) @ local_matrix(frame[clavicle])
         result = dict(idle)
-        result[clavicle] = [matrix_quaternion(shoulder[:3,:3].ravel()),shoulder[:3,3],idle[clavicle][2]]
-        # Both skeletons share the arm axes. Keep the fingers, attachment
-        # and segment lengths of the native first-person grip.
-        for n in ARM[1:]:
-            result[n] = [frame[n][0], *idle[n][1:]]
+        parent = to_view_neck @ neck_world({**body_rest, **frame})
+        for clavicle, *links in arms:
+            shoulder = parent @ local_matrix(frame[clavicle])
+            result[clavicle] = [matrix_quaternion(shoulder[:3,:3].ravel()),shoulder[:3,3],idle[clavicle][2]]
+            for n in links:
+                result[n] = [frame[n][0], *idle[n][1:]]
+        if shield:
+            result[wrist][0] = braced_wrist(*result[wrist][:2])
         return result
 
     return idle, {side:([transfer(f) for f in approach], [transfer(f) for f in cut])
                   for side,(approach,cut) in sections.items()}
 
 
-def build(meshes, rig, source='mixamo'):
+def build(meshes, rig, source='mixamo', shield=False):
     first_person = rig.endswith('.1st')
     body_rig = rig.removesuffix('.1st')
     if source=='kimodo':
@@ -413,11 +452,11 @@ def build(meshes, rig, source='mixamo'):
         frames = retarget(body_rig,poses,trunk)
         sections = {'right':(frames[44:65],frames[0:13]), 'left':(frames[12:33],frames[32:45])}
     else:
-        idle, sections = mixamo_sections(meshes,body_rig)
+        idle, sections = mixamo_sections(meshes,body_rig,shield)
     if first_person:
-        idle, sections = first_person_sections(meshes,body_rig,sections)
+        idle, sections = first_person_sections(meshes,body_rig,sections,shield)
     continuous = source=='mixamo'
-    fit_step = standing_step(body_rig) if continuous and not first_person else None
+    fit_step = standing_step(body_rig,shield) if continuous and not first_person else None
     def carry_weights(first,last):
         u = np.linspace(first,last,25)
         return u*u*(2-u) if continuous else ease(u)
@@ -426,7 +465,7 @@ def build(meshes, rig, source='mixamo'):
     for side, other, offset in [('right','left',0.),('left','right',left_offset)]:
         approach, cut = sections[side]
         outgoing, _ = sections[other]
-        group = 'requiemgroundchop'+side
+        group = ('requiemshieldchop' if shield else 'requiemgroundchop')+side
         keys = {'start':0,'join':.5,'ready':1,'reach':2,'poised':2.5,'relax':2.875,
                 'carry':3.5,'entryguard':4,'raised':4.5,'stop':5.5}
         if continuous:
@@ -476,10 +515,11 @@ if __name__=='__main__':
     parser.add_argument('--check',action='store_true')
     args = parser.parse_args()
     for rig in ('xbase_anim','xbase_animkna','xbase_anim.1st','xbase_animkna.1st'):
-        data = build(args.meshes,rig,args.source)
-        path = ROOT/'Animations'/rig/'requiem_ground_chops.kf'
-        if args.check:
-            assert path.read_bytes()==data, path
-        else:
-            path.write_bytes(data)
-        print(rig,len(data))
+        for shield in ((False,True) if args.source=='mixamo' else (False,)):
+            data = build(args.meshes,rig,args.source,shield)
+            path = ROOT/'Animations'/rig/('requiem_shield_chops.kf' if shield else 'requiem_ground_chops.kf')
+            if args.check:
+                assert path.read_bytes()==data, path
+            else:
+                path.write_bytes(data)
+            print(rig,path.name,len(data),flush=True)

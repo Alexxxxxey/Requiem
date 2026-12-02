@@ -1220,7 +1220,7 @@ local config = {
             spellId='requiem_conj_bound_heavy_bow',targetSelf=true,
             enchantmentId='bound longbow_en',maxCharge=boundWeaponItemBalance.maxCharge,chargeCost=boundWeaponItemBalance.chargeCost,
             markerEffectId='requiem_demon_longbow_selector',markerTemplate='boundlongbow',
-            animationHand='right',boundMarkerSpellId='requiem_demon_longbow_binding',durationSeconds=boundWeaponItemBalance.durationSeconds,
+            animationHand='left',boundMarkerSpellId='requiem_demon_longbow_binding',durationSeconds=boundWeaponItemBalance.durationSeconds,
             school='conjuration',effectNameKey='SpellBoundHeavyBowName',
             descriptionKey='DemonLongbowEnchantDescription',releaseSound='conjuration hit',
             animation=staffSelfAnimation,weaponAnimationGroup='bowandarrow',
@@ -1232,7 +1232,7 @@ local config = {
             spellId='requiem_conj_bound_heavy_bow',targetSelf=true,
             enchantmentId='devil longbow_en',maxCharge=boundWeaponItemBalance.maxCharge,chargeCost=boundWeaponItemBalance.chargeCost,
             markerEffectId='requiem_devil_longbow_selector',markerTemplate='boundlongbow',
-            animationHand='right',boundMarkerSpellId='requiem_devil_longbow_binding',durationSeconds=boundWeaponItemBalance.durationSeconds,
+            animationHand='left',boundMarkerSpellId='requiem_devil_longbow_binding',durationSeconds=boundWeaponItemBalance.durationSeconds,
             school='conjuration',effectNameKey='SpellBoundHeavyBowName',
             descriptionKey='DemonLongbowEnchantDescription',releaseSound='conjuration hit',
             animation=staffSelfAnimation,weaponAnimationGroup='bowandarrow',
@@ -1243,7 +1243,7 @@ local config = {
             spellId='requiem_conj_bound_heavy_bow',targetSelf=true,
             enchantmentId='fiend_longbow_en',maxCharge=boundWeaponItemBalance.maxCharge,chargeCost=boundWeaponItemBalance.chargeCost,
             markerEffectId='requiem_fiend_longbow_selector',markerTemplate='boundlongbow',
-            animationHand='right',boundMarkerSpellId='requiem_fiend_longbow_binding',durationSeconds=boundWeaponItemBalance.durationSeconds,
+            animationHand='left',boundMarkerSpellId='requiem_fiend_longbow_binding',durationSeconds=boundWeaponItemBalance.durationSeconds,
             school='conjuration',effectNameKey='SpellBoundHeavyBowName',
             descriptionKey='DemonLongbowEnchantDescription',releaseSound='conjuration hit',
             animation=staffSelfAnimation,weaponAnimationGroup='bowandarrow',
@@ -7609,9 +7609,9 @@ local config = {
             enabled = true,
             startupTest = false,
             languageAddon = 'Requiem_RU.omwaddon',
-            generatedBarriers = 4822,
+            generatedBarriers = 4821,
             excludedRelationshipTierInfos = 88,
-            disabledByKnownOverrides = 55,
+            disabledByKnownOverrides = 56,
             excludedRelationshipTopics = 35,
         },
 
@@ -8987,6 +8987,16 @@ local config = {
             -- Align the left footfall: Slow31/48 -> Fast19/32 of a cycle.
             phaseOffset = -0.05208333333333333,
         },
+        -- Lateral ground travel per one-handed animation cycle, in world units.
+        crossoverRunLeftDistance = 182,
+        crossoverRunRightDistance = 152,
+        -- Playback rate of the native equip segment and its fitted third-person pose.
+        oneHandedDrawSpeed = .70,
+        -- Presentation trial for straight running with a shield; Walk and strafe are independent.
+        shieldStraightRunEnabled = false,
+        -- World units per captured stride. Cadence follows ground speed.
+        shieldStraightDistance = {walkforward=130, walkback=113, runforward=228, runback=184},
+        shieldStrafeDistance = {walkleft=111, walkright=109, runleft=182, runright=187},
         -- TEST: supplied Jog backward and settled +/-45 degree diagonal cycles.
         -- Presentation only; speed/backward penalty, controls and payment unchanged.
         -- Dedicated diagonal clips require native turn-to-movement and empty-hand stance.
@@ -9092,11 +9102,15 @@ local config = {
         dodge = {
             enabled = true,
             mysticDodgeMagickaCost = 25, -- TEST / NOT FINAL: fixed perk ability cost
-            mysticDodgeDistanceMultiplier = 1.30, -- TEST: relative to unarmored physical burst
+            mysticDodgeDistanceMultiplier = 1.30, -- Relative to the unarmored 0.18 s reference burst.
             mysticDodgeMinDistance = 40, -- TEST: reject negligible movement
             developerUnlocked = false,
             fatigueCost = 15.0,
-            durationSeconds = 0.18,
+            -- Native units at actor scale 1, from the four 30 Hz FBX hip tracks.
+            distance = { forward = 169.30, backward = 171.86, left = 146.54, right = 150.60 },
+            -- First planted foot after flight, in frames of the original 30 Hz clips.
+            runResumeFrame = { forward = 22, backward = 23, left = 21, right = 19 },
+            mysticReferenceSeconds = 0.18,
             invulnerabilitySeconds = 0.16,
             cooldownSeconds = 0.35,
             speedMultiplier = 1.85,
@@ -9641,6 +9655,8 @@ local config = {
         rangedHandling = {
             enabled = true,
             debugLogging = true,
+            -- Standing Equip Bow: play the 14-frame native equip window over 27/30 s.
+            bowEquipSpeedMultiplier = 14 / 27,
             -- Sanguine: passive draw-only bonus, TEST / NOT FINAL.
             sanguineBow = {recordId='shortbow of sanguine sureflight',templateId='steel longbow',
                 enchantmentId='requiem_sanguine_sureflight_en',drawSpeedPercent=25,testGrantCount=1},
@@ -12418,7 +12434,7 @@ local config = {
             requiem_conj_bound_warhammer      = { type='release', animationProfile='boundWeapon', preparedOnlyAnimationProfile='bound', animationHand='right', releaseExecutor='bound-weapon-direct', requireSpellStance=true, materializeInHeldPose=true, prepareTime=0.55, quickCast={enabled=false} },
             requiem_conj_bound_staff          = { type='release', animationProfile='boundWeapon', preparedOnlyAnimationProfile='bound', animationHand='right', releaseExecutor='bound-weapon-direct', requireSpellStance=true, materializeInHeldPose=true, prepareTime=0.55, quickCast={enabled=false} },
             requiem_conj_bound_spear          = { type='release', animationProfile='boundWeapon', preparedOnlyAnimationProfile='bound', animationHand='right', releaseExecutor='bound-weapon-direct', requireSpellStance=true, materializeInHeldPose=true, prepareTime=0.55, quickCast={enabled=false} },
-            requiem_conj_bound_heavy_bow      = { type='release', animationProfile='boundWeapon', preparedOnlyAnimationProfile='bound', animationHand='right', releaseExecutor='bound-weapon-direct', requireSpellStance=true, materializeInHeldPose=true, prepareTime=0.60, quickCast={enabled=false} },
+            requiem_conj_bound_heavy_bow      = { type='release', animationProfile='boundWeapon', preparedOnlyAnimationProfile='bound', animationHand='left', releaseExecutor='bound-weapon-direct', requireSpellStance=true, materializeInHeldPose=true, prepareTime=0.60, quickCast={enabled=false} },
             requiem_conj_bound_heavy_crossbow = { type='release', animationProfile='boundWeapon', preparedOnlyAnimationProfile='bound', animationHand='right', releaseExecutor='bound-weapon-direct', requireSpellStance=true, materializeInHeldPose=true, prepareTime=0.65, quickCast={enabled=false} },
             -- Defensive Bound equipment is intentionally Quick-Cast compatible.
             -- The own Self arm gesture does not force the current

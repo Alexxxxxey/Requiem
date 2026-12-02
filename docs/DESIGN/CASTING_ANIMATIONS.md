@@ -1,5 +1,21 @@
 # Casting animation policy
 
+## Bound bow casting hand — 2026-12-01
+
+DECIDED / IMPLEMENTED. The Bound Heavy Bow spell explicitly selects the left
+hand for preparation, READY and release. Its preparation particles follow the
+left palm. The Demon, Devil and Fiend Longbows use the left arm for their
+dedicated weapon-cast action while the original bow is still drawn. The
+spell uses the Bound gesture and the charged items use the aimed gesture.
+The shared hand resolver applies this choice ahead of the ordinary drawn-bow
+rule. An unrelated cast with a drawn bow uses the free right hand. Bound
+Heavy Crossbow and other Bound Weapon materializations also cast right.
+
+TESTED on the player in OpenMW 0.51. The dedicated action on each longbow
+played `requiemcastaimedleft1h`, held its left-arm READY group, and equipped
+the summoned bow on release. The learned spell played `requiemcastboundleft`
+and attached its preparation glow only to the left palm.
+
 ## Lightning Storm gather and backswing — 2026-11-07
 
 DECIDED / IMPLEMENTED: Lightning Storm is an explicit two-free-hand Master
@@ -360,8 +376,12 @@ user visual acceptance UNTESTED. The same left clip appeared closer to the
 centre with a drawn weapon because native weapon stances rotate the retained
 Neck/torso parents differently from Spell stance. Extend the existing builder
 and hand resolver with four derived left variants: `left1h`, `left2c`, `left2w`
-and `leftcrossbow`. One-hand weapons, bows and thrown weapons use1h; close
-two-hand melee uses2c, wide blunt/spear uses2w. This follows the native
+and `leftcrossbow`. One-hand and thrown weapons use `left1h`, close two-hand
+melee uses `left2c`, and wide blunt weapons and spears use `left2w`. Since
+2026-12-01 a drawn bow occupies the left hand and an ordinary cast uses the
+free right hand. The bow’s own binding is an explicit left-hand cast.
+[Left-hand bow animations](COMBAT.md#left-hand-bow-animations--2026-12-01).
+The other stance variants follow the native
 [OpenMW0.51 weapon groups](https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwmechanics/weapontype.cpp)
 and [idle fallback](https://github.com/OpenMW/openmw/blob/openmw-0.51.0/apps/openmw/mwmechanics/character.cpp#L558).
 
@@ -1055,10 +1075,9 @@ aiming owner rather than selecting an empty torso lane. Direct actor Ward
 holds follow the same arm-only rule. FP aimed wrists are lowered;
 Self preparation is moved forward/up into view. TP choreography is unchanged.
 
-Bound Weapon profiles explicitly set `animationHand='right'`; the common hand
-selector honors it for PLAYER/NPC and existing charged binding sources. Weapon
-items retain a held right-item grip until the established materialization
-handoff. This exception never follows the misleading `boundWeapon` aimed
+Bound Weapon profiles explicitly select their wielding hand. The bow spell
+and its three charged longbows use the left hand. Other weapons use the right
+hand until the established materialization handoff. This exception never follows the misleading `boundWeapon` aimed
 profile name: Knock, aimed Touch and unrelated items keep equipment selection.
 Ordinary Bound remains one-handed and cannot be empowered.
 
@@ -1081,7 +1100,7 @@ DECIDED / IMPLEMENTED. Scoped controller/asset models TESTED; isolated OpenMW
 normal and empowered Ward routes TESTED. Full equipment/race visual matrix UNTESTED.
 User selects an Oblivion-like equipment-aware hand rule for the own animation
 set. Every ordinary cast uses one casting hand. Bound Weapon materialization
-explicitly uses the right hand as specified above. Otherwise prefer the left when it
+uses the wielding hand as specified above. Otherwise prefer the left when it
 is free. If the left hand holds a shield, torch or another active item, use
 the right hand, including a right hand holding a weapon. A drawn two-handed
 weapon can release its supporting grip for the one-hand spell gesture and
@@ -1436,7 +1455,7 @@ The 2026-11-04 own set and shared hand selector define current runtime.
 | Mode | Body animation | Release authority |
 |---|---|---|
 | Quick | Explicit own family, equipment-selected arm | Existing quick controller; never empowered |
-| Prepared Normal | Explicit own family, one arm; Bound materialization explicitly right | Input release → resume → animation release key → one direct executor |
+| Prepared Normal | Explicit own family, one arm; Bound materialization uses the wielding hand | Input release → resume → animation release key → one direct executor |
 | Prepared Empowered | Same explicit own family, both arms | Same prepared sequence |
 | Channel | Own family held at READY, both arms only when empowered; retained Flight adapter | Existing concentration provider |
 

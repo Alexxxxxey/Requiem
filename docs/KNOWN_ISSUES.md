@@ -1,3 +1,207 @@
+<a id="sovor-nerano-key"></a>
+
+## Совор требовал вторую взятку за ключ Нерано — 2026-12-02
+
+ИСПРАВЛЕНО / TESTED в русском OpenMW 0.51. На стадии 30 Совор отдал один ключ
+после убеждения, все 1500 дрейков остались у персонажа. В отдельном прохождении
+со стадии 10 подкуп перевёл журнал на 50, у Совора осталось 0 ключей, у
+персонажа появился 1 ключ, а золото уменьшилось с 1500 до 1430.
+Записи RU/EN и обработчик подкупа проверены автоматически. Прохождение на
+английском мастере остаётся UNTESTED.
+
+## Camp skirts intersected the Mabrigash tunic — 2026-12-02
+
+FIXED / TESTED for the Zainab and Urshilaku skirts. The long panels yield to
+the worn skirt and the sash now clears its waist. The shared fitted skirts
+also clear the other four camp tops in the sampled standing and walking poses.
+The original Morrowind records `common_skirt_04_c` and `maras_skirt` only
+claim Groin (INDX 4). They do not request the replaceable Skirt part, so the
+same visual suppression is not guaranteed for them. Their fit and third-party
+skirt meshes are UNTESTED. The inventory rule applies to all ordinary skirts.
+[In-game comparison and scope](DESIGN/CHARACTER_VISUALS.md#mixed-clothing-sets).
+
+## Excessive arm swing in one-handed Sprint — 2026-12-02
+
+FIXED / TESTED in OpenMW 0.51 with a steel longsword and steel tower shield.
+The weapon and shield now follow a shorter arc during the fast stride.
+[Playback and mesh coverage](DESIGN/MOVEMENT.md#one-handed-sprint-carry--2026-12-02).
+
+## Forearm outside the shield strap — 2026-12-01
+
+FIXED / TESTED in both camera modes. The lowered stance and shield actions
+now keep the forearm inside the upper strap. Both first-person rigs passed exported
+pose checks. First-person gameplay was checked on a Dunmer and an Argonian. Third-party
+shields with different fittings are UNTESTED.
+[Checks and OpenMW comparison](DESIGN/MOVEMENT.md#lowered-shield-carry).
+
+## Bound bow cast used the right hand — 2026-12-01
+
+FIXED / TESTED in OpenMW 0.51 on the player for the learned spell and the
+Demon, Devil and Fiend Longbows. [Cast and release checks](DESIGN/CASTING_ANIMATIONS.md#bound-bow-casting-hand--2026-12-01).
+
+## Left-hand bow coverage — 2026-12-02
+
+FIXED / TESTED. The previous bow presentation was rejected in play. The new
+carry uses the shield gaits. During verification the reaching wrist could
+turn abruptly and the mixed walking shot pointed left of the standing aim.
+The fitted reach uses fixed endpoints. The gait and shot now share the same
+orientation where OpenMW splits the body. A separate crouch grip clears the
+raised knee in the lateral run. The female first-person skeleton had no bow
+socket and attached the mesh to the right wrist. Its own socket now carries
+the bow and arrow on the left in the sampled game scene.
+
+The revised standing equip, right-shoulder quiver and arrow pickup are TESTED
+on the common player body with a steel longbow and iron arrows. Female and
+beast pickup passed the asset checks. Visual fit on those bodies and with
+other bow/arrow meshes remains UNTESTED.
+[Current playback and checks](DESIGN/COMBAT.md#left-hand-bow-animations--2026-12-02).
+
+## Sword-only footwork and low block — 2026-12-02
+
+FIXED / TESTED in OpenMW 0.51 on a bare-torso Dunmer with a steel longsword.
+The right foot leads both lateral walks, and the forward and backward gaits
+share the standing shoulder angle from startup. The mirrored walking root previously
+caused a full-body spin during blending to idle. Both sidestep stops keep the
+actor facing forward. In held Guard the forearm is level and the blade leans inward. Beast and female rigs passed the exported-pose checks.
+Oversized replacement weapons and steep slopes remain UNTESTED.
+[Footwork](DESIGN/MOVEMENT.md#one-handed-footwork-with-a-free-left-hand--2026-12-02)
+· [Guard comparison](assets/sword_strafe_20261130/one-hand-guard-level.jpg).
+
+## Shield bash and one-handed Guard silhouettes — 2026-12-01
+
+FIXED / TESTED in OpenMW 0.51. The shield followed a straight line with the
+plate fixed. One-handed Guard lifted the elbow and held the blade vertically.
+The sword-side windup now leads into a centered finish in both views. The
+armed right hand stays aside in first-person Guard and bash. Extreme camera pitches and
+third-party weapon models remain UNTESTED for the edge of the first-person view.
+[Revised paths and playback](DESIGN/COMBAT.md#one-handed-guard-and-diagonal-shield-bash).
+
+## Frozen gait after a standing jump with a one-handed weapon — 2026-12-02
+
+FIXED / TESTED on level ground in OpenMW 0.51. Movement pressed in flight
+now starts the walk or run after both feet settle, with the left hand empty
+or holding a shield. Steep slopes and native midair save replay remain UNTESTED.
+[Armed jump checks](DESIGN/MOVEMENT.md#one-handed-jumps-and-running-footwork--2026-11-30).
+
+## Sliding after a sideways jump with a one-handed weapon — 2026-12-01
+
+FIXED / TESTED on level ground in OpenMW 0.51. The running jump played an in-place
+landing while the actor travelled sideways. Walking restarted from the ordinary gait
+entrance. Both speeds now transfer weight on the destination-side foot. Steep slopes
+remain UNTESTED. [Landing checks](DESIGN/MOVEMENT.md#sideways-jump-landings-with-a-one-handed-weapon--2026-12-01).
+
+## Shield jump directions — 2026-12-01
+
+FIXED / TESTED in OpenMW on level ground. The shield previously excluded
+directional jump clips. Shield jump landings on steep slopes remain UNTESTED.
+[Directional jumps](DESIGN/MOVEMENT.md#one-handed-jumps-and-running-footwork--2026-11-30).
+
+## Rigid sword carry and raised shield during sword attacks — 2026-12-01
+
+FIXED / TESTED. The wrist previously steered the blade back toward the
+crosshair. It now follows the shoulder and elbow in the relaxed carry.
+A grounded shield attack lowers the left arm, uses the right-foot opener
+from rest and hands the legs to the gait during moving cuts.
+[OpenMW comparison](assets/shield_ground_20261201/relaxed-carry-and-cuts.webp).
+
+## Localized twists with a drawn sword and shield — 2026-12-01
+
+FIXED / TESTED for third-person ground gaits and the shield action banks.
+A bare-torso comparison showed the chest turning sharply at one joint
+during Run and the head bending back against the neck in Sneak. The
+corrected poses distribute the turn and lean between vertebral joints.
+[Coverage and in-game comparison](DESIGN/MOVEMENT.md#lowered-shield-carry).
+
+## Crooked neck with a drawn sword and shield — 2026-12-01
+
+FIXED / TESTED in OpenMW 0.51. A shoulder correction pulled the neck
+sideways and stretched the collar, especially while running right. The
+correction now follows the shield arm. Checks covered raised and lowered
+shields and transitions to other actions on all three third-person rigs.
+[Before and after](assets/shield_ground_20261201/neck-openmw.jpg).
+
+## Shield held up during ordinary movement — 2026-12-01
+
+FIXED / TESTED. The sword hand also stayed raised when carrying a shield.
+Ground gaits now use the relaxed one-handed sword pose with the shield
+both lowered and raised. OpenMW checks covered switching Guard and making
+an attack while walking.
+[Poses with the torso uncovered](assets/shield_ground_20261201/lowered-sword-openmw.jpg).
+
+FIXED / TESTED. Forward and backward gaits used to square the shoulders,
+and raising the shield turned the torso again. Both walking and running
+now keep the standing angle with a small shoulder swing. Guard uses the
+same torso pose as relaxed carry throughout its raise, hold and release.
+[In-game comparison](assets/shield_ground_20261201/shoulders.webp).
+
+FIXED / TESTED. The shield now hangs beside the thigh until Guard raises
+it. OpenMW checks with steel and steel tower shields covered standing,
+walking, running and releasing Guard. The author rejected the two trial
+straight runs and the previous runs are active again.
+[Coverage and recording](DESIGN/MOVEMENT.md#lowered-shield-carry).
+
+FIXED / TESTED. A second issue turned the raised shield to the player's
+right during a sidestep or run. The shield now faces forward throughout
+the stride, and the player shield sector follows the crosshair in gameplay
+views. [Combat checks and comparison](DESIGN/COMBAT.md#shield-facing-and-the-crosshair).
+
+FIXED / TESTED. The raised shield also sat close to the chest and tipped
+toward the ground while stepping back. The new grip gives the plate room
+in front of the body and keeps its face level through the stride.
+[Side-view comparison](assets/shield_ground_20261201/upright.webp).
+
+FIXED / TESTED. Adding a sideways input previously dropped the forward or
+backward shield walk. Both diagonal pairs now keep the corresponding shield
+stride and return to the lateral walk when moving directly sideways.
+[Walking tests](DESIGN/MOVEMENT.md#straight-walk-and-trial-run-with-a-shield).
+
+## One-handed Guard interrupted the armed stance and stride — 2026-11-30
+
+FIXED / TESTED in OpenMW 0.51. Guard previously stopped the armed leg
+animation. Returning to third person could also drop the visible Guard pose
+while protection remained active. Both now follow the current stance and
+Guard state. [Playback and test coverage](DESIGN/MOVEMENT.md#footwork-during-one-handed-guard).
+
+## One-handed jumps and running footwork — 2026-11-30
+
+FIXED / TESTED in OpenMW 0.51. Running cuts previously switched the feet to
+the stock gait. The forward-right/right and back-left/left transitions also
+inserted an intermediate gait. Both now retain the supporting stride.
+Directional armed takeoffs and landings were checked on level ground.
+Lateral armed jump landings on steep slopes remain UNTESTED.
+[Scope and playback](DESIGN/MOVEMENT.md#one-handed-jumps-and-running-footwork--2026-11-30).
+
+## Directional physical Dodge — 2026-11-30
+
+FIXED / TESTED in OpenMW 0.51. Melee hits and arrow releases could previously
+occur during an active step. Dodge now interrupts the windup and consumes a
+held press through exit. [Attack checks](DESIGN/COMBAT.md#physical-attacks-during-dodge).
+
+TESTED on a flat floor and against a tall obstacle in OpenMW 0.51.
+FIXED / TESTED for the leg reversal on both transitions from armed side run.
+TESTED for the right-leading forward and backward steps and all four
+directions from established Walk and Run with a drawn longsword and an empty
+left hand. The shield-specific left-leading straight steps were checked in
+OpenMW 0.51 in the studio and on all three exported body rigs.
+TESTED with a steel shield on a female Dunmer and a male Argonian. Each
+lateral Dodge picked up its shield walk or run and returned to that gait.
+[Shield footwork](DESIGN/MOVEMENT.md#lateral-walk-and-run-with-a-shield).
+FIXED / TESTED on a flat floor: Run resumes on the first planted foot in
+all four directions. The backward recovery also accepts a fresh Run input
+and releases the legs into their running cycle.
+FIXED / TESTED for the trailing right shoulder and rigid weapon swing when
+entering a forward or backward Dodge from the one-handed Run. The stock
+steel longsword was checked in game. [Comparison](DESIGN/MOVEMENT.md#straight-armed-run-into-dodge--2026-11-30).
+Foot placement across steep slopes and stair edges remains UNTESTED.
+[Playback and measured scope](DESIGN/MOVEMENT.md#directional-physical-dodge--2026-11-30).
+
+## Armed Sneak movement — 2026-11-30
+
+TESTED with stock weapons in OpenMW 0.51, including the forward dress
+stride and short stationary turns with a sword. Clearance for unusually
+large third-party weapon models remains UNTESTED.
+[Scope and in-game comparison](DESIGN/MOVEMENT.md#armed-sneak-walk-and-run--2026-11-30).
+
 ## Airborne attacks and ground Chops — 2026-11-29
 
 TESTED in OpenMW 0.51 for the stock weapon groups. The Mixamo follow-through
@@ -32,10 +236,63 @@ cuts in both views. [Current behavior](DESIGN/COMBAT.md#temporary-one-handed-thr
 
 ## One-handed standing stance — 2026-11-29
 
-TESTED with standard weapons on all three player rigs. Clearance with oversized
-third-party weapons remains UNTESTED. [Pose and scope](DESIGN/MOVEMENT.md#one-handed-standing-stance--2026-11-29).
+FIXED / TESTED. The intermediate strafe-based guard turned the front knee
+and toes too far left. Both now face forward, with the rear knee and toes
+slightly outward. Checked the planted stance on all three rigs. Clearance
+with oversized equipment and foot placement on steep slopes remain UNTESTED.
+[Front and side comparisons](assets/ground_carry_20261128/one-handed-stance.webp).
+
+FIXED / TESTED in OpenMW 0.51. Drawing a one-handed weapon with an empty
+off hand reached the high stock guard before settling into the low stance.
+The draw now ends in the planted Requiem pose. [Draw comparison and test scope](DESIGN/MOVEMENT.md#drawing-into-the-one-handed-stance).
+
+FIXED. The sword jumped from the belt on attachment, the right knee briefly
+bent backwards and the wrist folded during the lift. The hand now closes on
+the hilt and draws sideways. Checked the standing draw frame by frame,
+the walking draw in OpenMW and both knee directions on all three exported
+rigs. Clearance with bulky gauntlets remains UNTESTED.
+[Grip transfer before and after](assets/ground_carry_20261128/one-hand-draw-contact.jpg).
+
+The one-handed standing turns were checked on level ground. Foot placement
+on steep slopes remains UNTESTED. The stock turn sound clock can land
+between the shorter visual footsteps. [Turn footage and scope](DESIGN/MOVEMENT.md#standing-one-handed-turns).
 
 ## One-handed ground carry — 2026-11-28
+
+FIXED / TESTED. During rightward Run the leading foot reached well ahead
+of the hips and the shoulders faced away from travel. The separate right
+cycle was checked shirtless with a steel longsword in OpenMW, including
+both direction changes. The left cycle was compared to its previous export.
+[Rightward comparison](assets/sword_strafe_20261130/right-run.webp).
+
+FIXED / TESTED. The sword hand crossed the body, the open arm hung beside
+the thigh and the neck leaned sideways in the one-handed Mixamo Run.
+Both arms cleared the sampled bare male and female surfaces through the
+entrance and both loops. Native shirtless playback used a male Dunmer with
+a steel longsword. Clearance with bulky equipment remains UNTESTED.
+[Shirtless playback](assets/sword_strafe_20261130/run.webp).
+
+FIXED / TESTED. Seen from the front, the knees moved off to one side of an
+upright torso throughout the first Mixamo fit. The current 15° forward turn
+preserves the lateral stride and right-foot lead. On both bare humanoid
+meshes the thighs cleared one another through the crossover. Steep slopes and bulky
+replacement boots remain UNTESTED. [Current Run and comparison](DESIGN/MOVEMENT.md#one-handed-mixamo-strafe-run--2026-11-30).
+
+FIXED / TESTED. The lateral one-handed carry inherited the forward head
+tilt of the stock strafe and lowered the hips throughout the cycle. The
+neck stays upright, and the walking support knee keeps the compact sidestep's
+shallower bend. [Angles and in-game footage](DESIGN/MOVEMENT.md#compact-armed-sidestep--2026-11-29).
+
+FIXED / TESTED in OpenMW 0.51. After a backward run, a brief input gap
+could leave the character playing forward Run throughout a held strafe.
+A direct change could also insert a rear-diagonal pose and replay the
+standing entrance mid-stride. Both directions now select the intended gait.
+[Playback and test cases](DESIGN/MOVEMENT.md#compact-armed-sidestep--2026-11-29).
+
+FIX IMPLEMENTED / TESTED on the exported crossover. The revised sidestep
+reduces the fore/aft gap and the excess lateral reach in both directions.
+Foot placement against steep slopes and clearance with bulky replacement
+boots remain UNTESTED. [Dimensions and playback](DESIGN/MOVEMENT.md#compact-armed-sidestep--2026-11-29).
 
 FIX IMPLEMENTED / TESTED. The weapon hand barely moved past the hip in the
 original carry. Shoulder-relative wrist travel and elbow flexion are now
@@ -145,7 +402,7 @@ and [the forward glide](DESIGN/MOVEMENT.md#glide-after-the-surface-breaststroke-
 
 2026-11-24 — Forward diagonal and rearward running jumps now use the requested
 body clips. Both ordinary Robert bodies passed native flat, soft and heavy
-contacts and camera handoff. Pure sideways running jumps now share the forward clip.
+contacts and camera handoff. Pure sideways sheathed running jumps share the forward clip.
 Both lateral trajectories and the return to Run passed on level ground on both
 bodies. Sideways landing feel on slopes remains UNTESTED.
 Subjective backward landing feel on uneven ground remains UNTESTED.
@@ -775,7 +1032,111 @@ Native construction, headgear/goggles, sitting/walking/casting clearance and
 fit are UNTESTED. No old art or NPC/game changes.
 [Six sheets and exact prompts](assets/character_visuals/ashlander_ritual_travel_women_v1/README.md).
 
+## Mabrigash wrap tunic
+
+2026-12-01 · FIXED / TESTED in OpenMW 0.51. In the standing idle the
+knee-length panels overlap over the stock Robert underwear. The stepped hem
+is visible against bare legs and against the Erabenimsun trousers.
+[Matched front and back views](assets/character_visuals/mabrigash_tunic/recut_comparison_openmw.jpg).
+
+2026-12-02 · FIXED / TESTED. In the standing fitting the rear cloth falls
+from the seat without pulling inward at the upper thigh. The vent has two
+separate edges above the knees. [Side profile](assets/character_visuals/mabrigash_tunic/back_profile_blender.jpg)
+· [Rear comparison](assets/character_visuals/mabrigash_tunic/rear_concept_before_after.jpg).
+
+2026-12-02 · FIXED / TESTED. The excess depth in front of and behind the
+thighs was reduced on the worn mesh. The hem retains room for the separate
+Erabenimsun trousers. The same cut was inspected in profile on bare legs and
+over the trousers in OpenMW.
+[Body outline, before and after](assets/character_visuals/mabrigash_tunic/body_clearance_profile.jpg).
+
+2026-12-02 · FIXED / TESTED. The front shoulder points and excess space above
+the clavicles were reduced. The leather belt sits level in the standing fitting,
+and folds above the sash have a rounded silhouette.
+[Shoulders against the concept](assets/character_visuals/mabrigash_tunic/shoulder_cut_comparison.jpg)
+· [Back and front of the waist](assets/character_visuals/mabrigash_tunic/waist_folds_and_strap.jpg).
+
+2026-12-02 · KNOWN ISSUE. When sitting cross-legged, the raised thighs and
+knees intersect the fitted panels. The hip wrap and sash ends also touch the
+trousers in this pose. The native mesh cleared the separate trousers in the
+standing, T-pose, walk, run, sprint, bench and legs-forward reference poses.
+Clearance throughout the full low-cushion transition remains UNTESTED.
+[Current in-game fitting](assets/character_visuals/mabrigash_tunic/fitted_profile_motion_openmw.jpg).
+
 ## Ashlander female camp clothing concepts — 2026-11-17
+
+2026-12-02 · KNOWN ISSUE / TESTED visually in OpenMW 0.51. Compared all ten
+wearable camp items in seven combinations, front and rear, on the same
+stock Robert female Dunmer in standing idle. Used the four everyday camp
+sheets and the Mabrigash study without trousers. The following differences
+affect how the construction reads on the worn figure.
+
+- **Zainab.** FIXED / TESTED for the teal skirt. Its diagonal wrap panel
+  now crosses the hem motif. [Concept and worn skirt before and after](assets/character_visuals/zainab_moranar_robert/skirt_wrap_openmw.jpg).
+  On the brick vest the binding around the V and armholes loses the light double stripe
+  that traces the edges in the drawing. The short one-diamond front inset
+  is an intentional earlier revision for crouching.
+- **Ahemmusa.** Both ivory bodices show a fine diagonal line. The broad
+  folded edge from the corner of the square neck to the opposite waist
+  is hard to distinguish at the same distance.
+- **Urshilaku.** The below-sash tunic overlap and skirt overlap are both
+  present in the worn NIFs. Their free corners are hard to distinguish
+  from the panels beneath. The round hip fastening lacks the curled
+  decoration seen in the drawing.
+- **Mabrigash.** The two hanging neck cords and tips are visible. The
+  two bow loops at their junction in the drawing are missing from the
+  worn view.
+- **Erabenimsun.** The rust sash and hip knot are present, but its folds
+  barely converge on the knot. The small bow at the shirt collar and the
+  trouser knee repair are present.
+
+This comparison covers appearance in idle. It does not establish how a
+revised cut would behave in motion.
+[Eight detail comparisons](assets/character_visuals/ashlander_camp_women_v1/concept_detail_audit_openmw.jpg)
+· [Five outfits, front and rear](assets/character_visuals/ashlander_camp_women_v1/concept_front_back_audit_openmw.jpg).
+
+2026-12-01 · FIXED / TESTED. The decorated Zainab front panel formerly
+stretched across both legs in crouch. The short sewn inset follows the tunic
+through the sampled crouch and running poses. The deeper crouch still exposes
+the long rear panel between the legs. Its clearance in deep sitting remains
+open. [Matched crouch and run](assets/character_visuals/zainab_moranar_robert/front_facing_openmw.jpg).
+
+2026-12-01 · FIXED / TESTED. The Urshilaku tunic’s front V exposed the inside
+of the back panel below the visible neck. The new cloth facing covered the opening
+on the female Dunmer from above and below, in stance and in sampled run and
+sneak poses. Full movement cycles, deep sitting and third-party PBR lighting
+for the outfit remain UNTESTED.
+[Matched neckline views](assets/character_visuals/urshilaku_camp/neckline_openmw.jpg).
+
+2026-12-02 · FIXED / TESTED. The broad facing obscured the Urshilaku
+neckline in the drawing. The revised V shows the stock female Robert neck
+on a Dunmer and a Breton. The background stayed covered from above and
+below in OpenMW 0.51. Other bodies and full animation cycles remain UNTESTED.
+[Concept and two worn examples](assets/character_visuals/urshilaku_camp/open_v_neckline.jpg).
+
+2026-12-02 · FIXED / TESTED. The embroidered yoke hem cut across the front
+closure, visually separating the V from the wrap below. The folded edge
+now crosses the hem and remains visible down to the sash in front and
+three-quarter views. [Matched OpenMW fitting](assets/character_visuals/urshilaku_camp/wrap_edge_openmw.jpg).
+
+2026-12-01 · TESTED. Normal maps for the first seven wearable camp items were
+checked in daylight using the stock OpenMW 0.51 object shader. Appearance
+under third-party PBR shaders is UNTESTED.
+[Worn material comparisons](assets/character_visuals/ashlander_camp_women_v1/normal_maps_openmw.jpg).
+
+2026-12-01 · FIXED / TESTED. The first painted contact shadow on the
+Erabenimsun shirt produced two dark bands on the upper back in daylight.
+The upper armholes now use the base fabric tone, with a faint tint
+directly underneath. Verified with the dressed actor in daylight and in
+the arms-out fitting pose. [Matched in-game views](assets/character_visuals/erabenimsun_moranar_robert/armhole_tone_openmw.jpg).
+
+2026-11-30 · FIXED / TESTED in OpenMW 0.51. The Zainab tops showed
+streaks from the collar across both shoulders. The Erabenimsun sleeve
+blended into the side of the shirt when viewed obliquely. Compared both
+Zainab tops from behind and checked the Erabenimsun armhole with the arm
+lowered, swinging and raised.
+[Zainab shoulders](assets/character_visuals/zainab_moranar_robert/shoulder_weave_openmw.jpg) ·
+[Erabenimsun sleeve](assets/character_visuals/erabenimsun_moranar_robert/sleeve_depth_openmw.jpg).
 
 2026-11-29 · FIXED / TESTED. The green Ahemmusa wrap showed pale dots
 across the hip and its binding. The Erabenimsun shirt had a central back
@@ -854,8 +1215,9 @@ curves gradually through the waist. [OpenMW before and after](assets/character_v
 
 2026-11-28 · Zainab outfit on stock female Robert. KNOWN ISSUE. With the arms
 down there is local contact between the body and the upper garments. The skirt
-clears both tops in standing and T-pose. The woven panels intersect the other
+clears both tops in standing and T-pose. The original hanging panels intersected other
 cloth in some strides, most visibly around the knees in sprint and crouch.
+The front was replaced by the short inset tested on 2026-12-01.
 Deep sitting also brings the skirt against the legs in the Blender fitting.
 [Garment construction and in-game views](DESIGN/CHARACTER_VISUALS.md#zainab-skirt-shirt-and-wrap-tunic).
 
@@ -2298,8 +2660,13 @@ then a decision on ordinary-Run cost versus separate speed tuning.
 
 ## Backward running — 2026-11-14
 
+2026-11-30 — TESTED in OpenMW 0.51 for ordinary Player Run. A drawn
+longsword now gives 208.96 units/s left or right and 195.03 backward on
+level ground. NPC armed sidesteps and grounded fast Sneak are covered by
+Lua models. Their native gameplay remains UNTESTED. [Current armed sideways rule](DESIGN/MOVEMENT.md#armed-sideways-running--2026-11-29).
+
 IMPLEMENTED / six focused Lua models, four Lua syntax targets and248 registered
-package paths TESTED / PASS; native gameplay UNTESTED. Player/NPC backward Run
+package paths TESTED / PASS in the original 2026-11-14 checks. Player/NPC backward Run
 uses the existing movement adapter instead of forcing Walk. Central TEST
 multiplier0.70; diagonals blend by direction. Models cover actual Player
 Run/native-Speed inversion, analog/diagonal inputs, NPC direction transitions

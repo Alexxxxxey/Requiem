@@ -9,6 +9,8 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+import sovor_dialogue
+
 ROOT = Path(__file__).resolve().parents[1]
 
 # ESM3 helpers ---------------------------------------------------------------
@@ -321,6 +323,10 @@ def generate(root: Path, source_path: Path, classification_path: Path, overrides
             continue
 
         ordinal += 1
+        # Reserve the retired held-key check's ordinal to keep all later INFO IDs stable.
+        if source_info_id == sovor_dialogue.KEY_HELD:
+            skipped_override += 1
+            continue
         context = ordinal
         base = f'rq91{ordinal:05d}'
         ids = {
@@ -332,6 +338,23 @@ def generate(root: Path, source_path: Path, classification_path: Path, overrides
         methods = policy['methods']
         category = cat_by_topic.get(topic_key, 'generic') if int(target['disposition']) > 30 else 'generic_disposition'
         categories[category] += 1
+
+        barriers.append({
+            'key': f'b{ordinal:05d}',
+            'context': context,
+            'topic': topic_name,
+            'sourceInfoId': source_info_id,
+            'requiredDisposition': int(target['disposition']),
+            'gateInfoId': ids['gate'],
+            'category': category,
+            'methods': methods,
+            'success': {m: ids[m + '_ok'] for m in ('persuade','bribe','intimidate') if methods[m]},
+        })
+
+        if source_info_id == sovor_dialogue.OFFER:
+            assert ids['gate'] == sovor_dialogue.PREFIX + 'gt' and not methods['intimidate']
+            generated_records.extend(row.raw for row in sovor_dialogue.dialogue(lang, RESET_SCRIPT))
+            continue
 
         generated_records.append(dial(topic_name, encoding))
 
@@ -404,18 +427,6 @@ def generate(root: Path, source_path: Path, classification_path: Path, overrides
                 conditions=conds, result=result,
             ))
             prev = iid
-
-        barriers.append({
-            'key': f'b{ordinal:05d}',
-            'context': context,
-            'topic': topic_name,
-            'sourceInfoId': source_info_id,
-            'requiredDisposition': int(target['disposition']),
-            'gateInfoId': ids['gate'],
-            'category': category,
-            'methods': methods,
-            'success': {m: ids[m + '_ok'] for m in ('persuade','bribe','intimidate') if methods[m]},
-        })
 
     addon = root / 'Requiem_RU.omwaddon'
     append_records(addon, generated_records)

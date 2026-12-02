@@ -52,7 +52,7 @@ local function held()
 end
 local function allowed()
     if not cfg.enabled or not gameplayInput.allowed() or types.Actor.isDead(self)
-        or not types.Actor.canMove(self) or require('scripts.Requiem.airborne_attack').inJump(types.Actor,self)
+        or not types.Actor.canMove(self) or require('scripts.Requiem.physical_attack_gate').blocked(types.Actor,self,I.RequiemMovement)
         or not types.Player.getControlSwitch(self,types.Player.CONTROL_SWITCH.Controls)
         or not types.Player.getControlSwitch(self,types.Player.CONTROL_SWITCH.Fighting)
         or not rules.canThrow(self) then return false end

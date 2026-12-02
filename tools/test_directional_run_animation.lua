@@ -74,6 +74,12 @@ for _,initialSide in ipairs({-1,1}) do
  assert(not presenter.isActive() and states.runback,'armed rear diagonal retained sheathed Jog Backward')
  ctx.unarmed=true
 end
+presenter.reset();states={};ctx.unarmed=false;direction(-1,0)
+controller.playBlendedAnimation('runback1h',copy(options))
+states.requiemgroundrunback={time=0,speed=1,priority=6,mask=15}
+step(30)
+assert(presenter.getGroup()==dir.profiles.back.group,'sword entrance masked the backward Jog clock')
+presenter.reset();states={};ctx.unarmed=true
 direction(1,0);ctx.sprint=true;controller.playBlendedAnimation('runforward',copy(options));step(20)
 assert(presenter.isSprinting() and presenter.getGroup()==sprint.group)
 direction(1,1);ctx.sprint=false;step(1);assert(not presenter.isActive()and states.runforward)
@@ -110,6 +116,24 @@ ctx.unarmed=false;step(30);assert(not presenter.isActive())
 direction(-1,0);local armed=copy(options);armed.blendMask=1
 controller.playBlendedAnimation('runback1h',armed);controller.playBlendedAnimation('weapon',{priority=7,blendMask=14});step(20)
 assert(presenter.getGroup()==dir.profiles.back.group and states.weapon and states[dir.profiles.back.group].mask==1)
+for _, side in ipairs({-1,1}) do
+ direction(-1,0);controller.playBlendedAnimation('runback1h',copy(armed));step(20)
+ local count=#plays
+ direction(0,side);step(8)
+ assert(states[dir.profiles.back.group] and #plays==count,'restored backward gait while awaiting the strafe')
+ local lateral=side<0 and 'runleft1h' or 'runright1h'
+ controller.playBlendedAnimation(lateral,copy(armed));step(8)
+ assert(not presenter.isActive() and states[lateral] and states.weapon,'backward jog displaced the armed strafe')
+ -- Real keyboard changes can include an idle tick. Test native delivery
+ -- both before and after the first update with side input.
+ direction(-1,0);controller.playBlendedAnimation('runback1h',copy(armed));step(20)
+ direction(0,0);ctx.moving=false;step(2)
+ direction(0,side);ctx.moving=true
+ local stopped=#plays
+ if side<0 then step(1) end
+ controller.playBlendedAnimation(lateral,copy(armed));step(8)
+ assert(#plays==stopped+1 and states[lateral] and states.weapon,'post-stop recovery overwrote the native strafe')
+end
 ctx.unarmed=true
 -- A straight Sprint hands back to the opt-in Jog when a diagonal is selected.
 direction(1,0);ctx.sprint=true;controller.playBlendedAnimation('runforward',copy(options));step(20)
@@ -149,6 +173,25 @@ presenter.releaseIfStopped(true,true)
 assert(not presenter.isActive()and states.idle and not states[dir.profiles.back.group])
 ctx.paused=true;count=#plays;presenter.update(ctx,2);assert(#plays==count)
 ctx.paused=false;step(30);assert(presenter.getGroup()==dir.profiles.back.group)
+-- Dodge has higher priority and can end without a new native Run event.
+-- Its slow braking samples must not dispose of the restored engine loop.
+controller.playBlendedAnimation('requiemdodgebackward',{priority=7,blendMask=15})
+ctx.dodging,ctx.directionEligible,ctx.moving=true,false,false
+direction(0,0);step(3)
+assert(states.runback and states.requiemdodgebackward and not presenter.isActive())
+local restoredCount=#plays
+presenter.releaseIfStopped(false,false)
+assert(states.runback and #plays==restoredCount,'slow Dodge cancelled or restarted the native Run')
+anim.cancel(actor,'requiemdodgebackward')
+ctx.dodging,ctx.directionEligible,ctx.moving=false,true,true
+direction(-1,0);step(20)
+assert(presenter.getGroup()==dir.profiles.back.group,'needed another native Run event after Dodge')
 presenter.reset();for _,p in pairs(dir.profiles)do states[p.group]={time=1,speed=0,priority=5,mask=15}end
 presenter.reset();for _,p in pairs(dir.profiles)do assert(not states[p.group])end
+ctx.unarmed=false
+direction(-1,0);controller.playBlendedAnimation('runbackbow',copy(options));step(20)
+assert(states.runbackbow and not presenter.isActive(),'Jog replaced the bow gait')
+direction(1,0);ctx.sprint=true
+controller.playBlendedAnimation('runforwardbow',copy(options));step(20)
+assert(states.runforwardbow and not presenter.isActive(),'Sprint replaced the bow grip')
 print('PASS shared Jog Backward, continuous rear direction changes, straight Sprint handoff to diagonal Run and opt-in directional lifecycle')

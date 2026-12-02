@@ -40,13 +40,20 @@ package.loaded['openmw.animation']=anim
 package.loaded['openmw.self']=self
 package.loaded['openmw.interfaces']={AnimationController=controller}
 package.loaded['openmw.camera']={MODE={FirstPerson=1},getMode=function()return first and 1 or 2 end}
-package.loaded['openmw.types']={Actor={STANCE={Nothing=0},getStance=function()return stance end,
+package.loaded['openmw.types']={Actor={STANCE={Nothing=0,Weapon=1},getStance=function()return stance end,
  canMove=function()return true end,isOnGround=function()return ground end,isSwimming=function()return swim end,
  getCurrentSpeed=function()return 100 end}}
-local outfit
+local outfit,carried,offHand
 local types=package.loaded['openmw.types']
-types.Actor.EQUIPMENT_SLOT={Skirt=8}
-types.Actor.getEquipment=function(_,slot)assert(slot==8);return outfit end
+types.Weapon={TYPE={MarksmanBow=9},record=function(item)return item end,objectIsInstance=function(item)return item==carried end}
+types.Armor={TYPE={Shield=1},objectIsInstance=function(item)return item==offHand end,
+ record=function(item)return item end}
+types.Actor.EQUIPMENT_SLOT={Skirt=8,CarriedRight=16,CarriedLeft=17}
+types.Actor.getEquipment=function(_,slot)
+ if slot==16 then return carried end
+ if slot==17 then return offHand end
+ assert(slot==8);return outfit
+end
 types.NPC={record=function()return {isMale=false}end}
 local presenter=require('scripts.Requiem.crouch_walk_animation').new(cfg,.05,nil,require('scripts.Requiem.dress_gait'))
 local function native(name,priority)
@@ -184,4 +191,42 @@ handlers[#handlers+1]=function(name,options)
 end
 begin(false);step(900,.2)
 assert(not states[quick.standingRight] and anim.getActiveGroup()=='idle','veto lost native idle')
+-- Real drawn equipment adopts the same stance and foot clock. Native carriers
+-- vary by grip and may ask for the legs alone (crossbow).
+for _,grip in ipairs({'1h','2c','2w'}) do
+ transitionFixture();carried={};stance=1;step(0,.1)
+ assert(anim.getActiveGroup()=='requiemcrouchidlearmed')
+ step(80,.4);assert(anim.getActiveGroup()==cfg.turn.right..'armed')
+ step(0,1);assert(anim.getActiveGroup()=='requiemcrouchidlearmed')
+ self.controls.sideMovement=-1
+ controller.playBlendedAnimation('sneakleft'..grip,{priority=5,blendMask=1})
+ step(0,.1);assert(anim.getActiveGroup()=='requiemcrouchleftarmed' and plays[#plays].options.blendMask==15)
+ local clock=states.requiemcrouchleftarmed.time
+ self.controls.run=true;presenter.update(false,1/60)
+ assert(anim.getActiveGroup()=='requiemcrouchrunleftarmed')
+ assert(math.abs(plays[#plays].options.startPoint-(clock/3.6+cfg.runPhaseOffset.left)%1)<1e-6)
+ self.controls.run=false;self.controls.sideMovement=0;self.controls.movement=1
+ native('sneakforward'..grip,5);step(0,.1)
+ assert(anim.getActiveGroup()=='requiemcrouchforwardarmed')
+ outfit={recordId='req_ahem_robert_wrap'};step(0,.1)
+ assert(anim.getActiveGroup()=='requiemcrouchforwarddressarmed')
+ if grip=='1h' then
+  offHand={type=types.Armor.TYPE.Shield};step(0,.1)
+  assert(anim.getActiveGroup()=='requiemcrouchforwarddressarmedshield')
+  offHand=nil;step(0,.1);assert(anim.getActiveGroup()=='requiemcrouchforwarddressarmed')
+ end
+ first=true;step(0,.1);assert(not states.requiemcrouchforwarddressarmed)
+ first=false;native('sneakforward'..grip,5);step(0,.1)
+ assert(states.requiemcrouchforwarddressarmed)
+ swim=true;step(0,.1);assert(not states.requiemcrouchforwarddressarmed)
+ swim=false;carried=nil;outfit=nil
+ native('sneakforwardhh',5);step(0,.1);assert(anim.getActiveGroup()=='sneakforwardhh')
+end
+transitionFixture();carried={type=types.Weapon.TYPE.MarksmanBow};stance=1;step(0,.1)
+assert(anim.getActiveGroup()=='requiemcrouchidlebow')
+self.controls.movement=1
+native('sneakforwardbow',5);step(0,.1)
+assert(anim.getActiveGroup()=='requiemcrouchforwardbow')
+self.controls.run=true;step(0,.1)
+assert(anim.getActiveGroup()=='requiemcrouchrunforwardbow')
 print('PASS idle/gait transitions: outgoing pose retained, distinct speed-scaled Walk/Run loops, direct settle and veto recovery; idle turns: small crouch steps, rapid standing/crouch recoveries, no spin replay/jitter, native lane arbitration and action/pause/camera/cell cleanup')

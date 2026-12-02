@@ -46,9 +46,10 @@ local rightCurse = {}
 local leftCurse = {}
 local previousRobeEquipment = nil
 local robeWinner = nil
-local previousDressEquipment, dressWinner
+local previousSkirtEquipment, skirtWinner
 local slots = Actor.EQUIPMENT_SLOT
 -- A dress already occupies Skirt natively. These layers use distinct engine slots.
+local skirtLayerSlots = {slots.Pants}
 local dressLayerSlots = {slots.Shirt, slots.Pants, slots.Robe}
 local pendingEquipment = nil
 local pendingElapsed = 0.0
@@ -243,15 +244,16 @@ local function reconcile(dt)
     end
 
     local skirt = equipment[slots.Skirt]
-    if skirt and clothingCategories[skirt.recordId] == 'Dress' then
+    if skirt then
+        local layers = clothingCategories[skirt.recordId] == 'Dress' and dressLayerSlots or skirtLayerSlots
         local snapshot = {[slots.Skirt] = itemId(skirt)}
-        for _, slot in ipairs(dressLayerSlots) do snapshot[slot] = itemId(equipment[slot]) end
-        dressWinner = resolveLayers(equipment, snapshot, previousDressEquipment, slots.Skirt,
-            dressLayerSlots, dressWinner, 'dress', 'clothing')
-        changed = changed or dressWinner ~= nil
-        previousDressEquipment = snapshot
+        for _, slot in ipairs(layers) do snapshot[slot] = itemId(equipment[slot]) end
+        skirtWinner = resolveLayers(equipment, snapshot, previousSkirtEquipment, slots.Skirt,
+            layers, skirtWinner, 'skirt', 'clothing')
+        changed = changed or skirtWinner ~= nil
+        previousSkirtEquipment = snapshot
     else
-        previousDressEquipment, dressWinner = nil, nil
+        previousSkirtEquipment, skirtWinner = nil, nil
     end
 
     if equipmentRules.robeReplacesArmor() then
@@ -377,15 +379,15 @@ return {
             local slots = {}
             for kind, id in pairs(selectedTools) do if getSelectedTool(kind) then slots[kind] = id end end
             return {curseElapsed = curseElapsed, robeWinner = robeWinner, shieldWeaponWinner = shieldWeaponWinner,
-                dressWinner = dressWinner, selectedTools = slots}
+                skirtWinner = skirtWinner, selectedTools = slots}
         end,
         onLoad = function(data)
             curseElapsed = math.max(0.0, tonumber(data and data.curseElapsed) or 0.0)
             previousRightId, previousLeftId = nil, nil
             initialized, reconciliationInProgress = false, false
             previousRobeEquipment, pendingEquipment, pendingElapsed = nil, nil, 0.0
-            previousDressEquipment = nil
-            dressWinner = data and (data.dressWinner == 'dress' or data.dressWinner == 'clothing') and data.dressWinner or nil
+            previousSkirtEquipment = nil
+            skirtWinner = data and (data.skirtWinner == 'skirt' or data.skirtWinner == 'clothing') and data.skirtWinner or nil
             observedEquipment = nil
             requestedUnequips = {}
             pendingUseUpdates = 0

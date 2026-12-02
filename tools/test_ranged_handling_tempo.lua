@@ -90,6 +90,12 @@ for _,row in ipairs(classes)do
             local legacy={speed=1,startkey='SHOOT START',stopkey='SHOOT MAX ATTACK',startpoint=.2}
             for _,index in ipairs(order)do f.hooks[index](row.group,legacy)end
             near(legacy.speed,row.multiplier*scenario[row.kind][1]);near(legacy.startpoint,.2)
+            for _,section in ipairs({'equip','unequip'}) do
+                local options={speed=.8,startKey=section..' start',stopKey=section..' stop'}
+                for _,index in ipairs(order) do f.hooks[index](row.group,options) end
+                local expected=row.kind=='bow' and section=='equip' and 14/27 or 1
+                near(options.speed,.8*expected,section..' tempo')
+            end
             for _,kind in ipairs({'idle','staff'})do
                 local options={speed=.7,startKey=kind=='idle'and'start'or'shoot start',
                     stopKey=kind=='idle'and'stop'or'shoot max attack',requiemStaffCast=kind=='staff'}

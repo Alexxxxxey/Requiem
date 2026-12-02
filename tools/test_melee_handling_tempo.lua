@@ -92,7 +92,7 @@ local function controller(equipped, bonuses)
             end,
             canSprintPowerAttack = function() return bonuses.charge == true end,
         },
-        RequiemMovement = { isSprinting = function() return bonuses.sprint == true end },
+        RequiemMovement = { isDodging = function() return f.dodging end, isSprinting = function() return bonuses.sprint == true end },
         RequiemAttackStamina = { canAffordPowerAttack = function() return bonuses.stamina ~= false end },
     }
     local modules = {
@@ -105,7 +105,7 @@ local function controller(equipped, bonuses)
         ['openmw.self'] = actor, ['openmw.types'] = { Actor = Actor, Weapon = Weapon },
         ['scripts.Requiem.balance_config'] = balance,
         ['scripts.Requiem.melee_handling_rules'] = handling,
-        ['scripts.Requiem.airborne_attack'] = require('scripts.Requiem.airborne_attack'),
+        ['scripts.Requiem.physical_attack_gate'] = require('scripts.Requiem.physical_attack_gate'),
         ['scripts.Requiem.swim_melee'] = require('scripts.Requiem.swim_melee'),
         ['scripts.Requiem.bow_enchantments'] = { ownsPhysicalContact = function() return false end },
         ['scripts.Requiem.pure_bonuses'] = { get = function(value)
@@ -320,4 +320,25 @@ assert(jumper.cancelled=='weapononehand' and jumper:play('chop max attack','chop
 jumper.held=false;jumper:frame();jumper.levitating=true
 assert(not jumper:play('chop start','chop max attack').skip,'magical flight incorrectly treated as a jump')
 report('PASS: airborne input, landing latch, interrupted windup and levitation')
+
+local dodger=controller(item(chosen))
+dodger:press(.08)
+assert(not dodger:play('chop start','chop max attack').skip)
+dodger.dodging=true
+dodger.api.onPhysicalDodgeStarted()
+assert(dodger.cancelled=='weapononehand' and dodger.actor.controls.use==0)
+for _,key in ipairs({'chop','slash','thrust','shoot','throw'}) do
+    assert(dodger:play(key..' start',key..' max attack').skip)
+    assert(dodger:play(key..' max attack',key..' hit').skip)
+end
+local dodgeSave=dodger.consumer.engineHandlers.onSave()
+dodger.consumer.engineHandlers.onLoad(dodgeSave)
+dodger.dodging=false
+dodger:press(.1)
+assert(dodger.actor.controls.use==0 and dodger:play('chop start','chop max attack').skip)
+dodger.held=false;dodger:frame()
+assert(dodger:play('chop max attack','chop hit').skip,'late release from interrupted windup')
+dodger:press(.1)
+assert(not dodger:play('chop start','chop max attack').skip,'first fresh press after Dodge')
+report('PASS: Dodge interrupts physical attacks on entry and consumes held input through exit/load')
 return { controller = controller, item = item, cases = cases, expected = expected }

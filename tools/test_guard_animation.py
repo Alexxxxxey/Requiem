@@ -149,6 +149,14 @@ for rig in RIGS:
                     source_world[name]=(p,q)
                 return source_world[name]
             parent_p,parent_q=source_frame('Bip01 Neck')
+            one_hand = family in ('sword','supported')
+            grip_track,grip_time = native,source_time
+            if one_hand and not rig.endswith('.1st'):
+                carry=read_kf((ROOT/'Animations'/rig/'requiem_ground_carry.kf').read_bytes())
+                grip_track,grip_time=tracks(carry),animation_keys(carry)['requiemgroundidle: loop start']
+                parent_q=(1,0,0,0)
+                for n in ('Bip01','Bip01 Pelvis','Bip01 Spine','Bip01 Spine1','Bip01 Spine2','Bip01 Neck'):
+                    parent_q=mul(parent_q,boundary_value(grip_track[n][0],grip_time,None))
             held=keys['requiemguard'+family+': stop'];owned={}
             for side in ('L','R'):
                 p,q=parent_p,parent_q
@@ -175,7 +183,7 @@ for rig in RIGS:
                     deviation=mul(local_hand,inverse(rest_hand));along=unit(bones[prefix+'Hand'][1][1][0][1])
                     assert dot(unit(turn(deviation,along)),along)>math.cos(math.radians(60)),(rig,side,'folded fist wrist')
             else:
-                attachment=boundary_value(native['Weapon Bone'][0],source_time,(1,0,0,0))
+                attachment=boundary_value(grip_track['Weapon Bone'][0],grip_time,(1,0,0,0))
                 if family in ('greatsword','axe','polearm'):
                     offset=boundary_value(native['Weapon Bone'][1],source_time,(0,0,0))
                     expected=shaft_contact(source_frame('Bip01 L Hand'),source_frame('Bip01 R Hand'),attachment,offset)
@@ -210,13 +218,27 @@ for rig in RIGS:
                                     clearance=(lateral/(half_width*.8+2))**2+(depth/12)**2+(height/14)**2
                                     assert clearance>1,(rig,family,side,'arm intersects the chest envelope',t,clearance)
                 direction=turn(mul(owned['Bip01 R Hand'][1],attachment),(0,1,0))
-                sign=1 if family=='polearm' else -1
-                transverse=-dot(direction,across) if family in ('greatsword','axe') and not rig.endswith('.1st') else direction[0]*sign
-                assert abs(direction[2])<.2 and transverse>.95,(rig,family,'weapon is not horizontal across its native stance',direction)
-                if family in ('sword','supported'):
-                    shoulder=owned['Bip01 R UpperArm'][0];wrist=owned['Bip01 R Hand'][0]
-                    height=wrist[2]-shoulder[2]
-                    assert 0<height<8,(rig,family,'guard hand misses the revised FP/TP height',height)
+                if not one_hand:
+                    sign=1 if family=='polearm' else -1
+                    transverse=-dot(direction,across) if family in ('greatsword','axe') and not rig.endswith('.1st') else direction[0]*sign
+                    assert abs(direction[2])<.2 and transverse>.95,(rig,family,'two-hand grip',direction)
+                else:
+                    assert .23<direction[1]<.32 and -.13<direction[0]<-.065 and .94<direction[2]<.98,(rig,family,'upright blade ahead of the body',direction)
+                    elbow_bone = 'Bip01 R Forearm'
+                    for g in ('requiemguard'+family,'requiemguard'+family+'lower'):
+                        start,end=(keys[g+': '+k] for k in ('start','stop'))
+                        samples=[t for t,_,_ in bones[elbow_bone][0][1] if start<=t<=end]
+                        for name in bones:
+                            if ' R ' not in name or name in (elbow_bone,'Bip01 R UpperArm','Bip01 R Hand'): continue
+                            original = boundary_value(grip_track[name][0],grip_time,None)
+                            assert all(abs(dot(boundary_value(bones[name][0],t,None),original))>.99999 for t in samples),(rig,g,name,'shoulder lift or change of grip')
+                        rest_time = end if g.endswith('lower') else start
+                        original = boundary_value(grip_track[elbow_bone][0],grip_time,None)
+                        assert abs(dot(boundary_value(bones[elbow_bone][0],rest_time,None),original))>.99999,(rig,g,'elbow does not meet carry')
+                    shoulder,elbow,wrist=(owned['Bip01 R '+n][0] for n in ('UpperArm','Forearm','Hand'))
+                    bend=math.degrees(math.acos(dot(unit(sub(shoulder,elbow)),unit(sub(wrist,elbow)))))
+                    assert 65<bend<135 and abs(elbow[2]-wrist[2])<.15 and wrist[2]<shoulder[2]-3,(rig,family,'bent guard',bend,wrist)
+                    assert wrist[1]-shoulder[1]>21 and abs(wrist[0]-shoulder[0])<6,(rig,family,'grip must be in front',wrist)
                     # Retain native rest rather than prescribing a universal
                     # height: the beast idle has its own hunched proportions.
                     for name,(rotation,position,scaling) in bones.items():
@@ -230,7 +252,9 @@ for rig in RIGS:
                         left=owned['Bip01 L UpperArm'][0];right=owned['Bip01 R UpperArm'][0]
                         across=sub(right,left);width=math.hypot(across[0],across[1]);across=(across[0]/width,across[1]/width,0)
                         center=tuple((a+b)*.5 for a,b in zip(left,right))
-                        for part,drop in (('Forearm',8),('Hand',10)):
+                        # The beast's native free wrist sits closer to shoulder height on the ground-carry torso.
+                        wrist_drop=5 if rig=='xbase_animkna' else 10
+                        for part,drop in (('Forearm',8),('Hand',wrist_drop)):
                             point=owned['Bip01 L '+part][0]
                             assert point[2]<left[2]-drop,(rig,family,part,'free arm is raised')
                             lateral=-dot(sub(point,center),across)
@@ -244,8 +268,6 @@ for rig in RIGS:
                         rest_hand=boundary_value(neutral_native[hand][0],neutral_keys['idle: start'],None)
                         deviation=mul(local_hand,inverse(rest_hand));along=unit(bones[hand][1][1][0][1])
                         assert dot(unit(turn(deviation,along)),along)>math.cos(math.radians(45)),(rig,family,'outward armed elbow folds the wrist')
-                if rig.endswith('.1st') and family in ('sword','supported'):
-                    assert owned['Bip01 R Forearm'][0][2]<owned['Bip01 R Hand'][0][2]-10,(rig,family,'FP armed elbow obscures the view')
                 for side in ('L','R') if family in ('greatsword','axe','polearm') else ('R',):
                     name='Bip01 '+side+' Hand'
                     local_hand=boundary_value(bones[name][0],held,None)
@@ -266,9 +288,38 @@ for rig in RIGS:
     assert abs(hit-start-TIMING['shieldBashHitSeconds'])<1e-5
     left_start,left_hit=frame(bones,'L',start),frame(bones,'L',hit)
     left_windup=frame(bones,'L',windup)
-    assert length(sub(left_hit[0],left_start[0]))>5,(rig,'no forward stroke')
-    assert dot(sub(left_hit[0],left_start[0]),sub(left_windup[0],left_start[0]))<0,(rig,'windup faces wrong direction')
-    assert abs(dot(left_start[1],left_hit[1]))>.99999,(rig,'shield turns edge-first')
+    a,b=(length(bones['Bip01 L '+part][1][1][0][1]) for part in ('Forearm','Hand'))
+    p,q=(0,0,0),(1,0,0,0)
+    for part in ('Clavicle','UpperArm'):
+        rot,pos,_=bones['Bip01 L '+part]
+        p=add(p,turn(q,pos[1][0][1]));q=mul(q,boundary_value(rot,hit,None))
+    distance=length(sub(left_hit[0],p))
+    angle=math.degrees(math.acos((a*a+b*b-distance*distance)/(2*a*b)))
+    assert 173<angle<177,(rig,'bash elbow angle at contact',angle)
+    face_local=(-.0524583,-.9986228,-.0007440)
+    top_local=(.033599,-.001020,-.999435)
+    facing,up = turn(left_start[1],face_local),turn(left_start[1],top_local)
+    across=(facing[1]*up[2]-facing[2]*up[1],facing[2]*up[0]-facing[0]*up[2],facing[0]*up[1]-facing[1]*up[0])
+    sweep = sub(left_hit[0],left_windup[0])
+    windup_face,hit_face = (turn(q,face_local) for _,q in (left_windup,left_hit))
+    gather = [frame(bones,'L',start+(windup-start)*i/12)[0] for i in range(13)]
+    gather_depth = [dot(hand,facing) for hand in gather]
+    assert all(b<=a+.03 for a,b in zip(gather_depth,gather_depth[1:])),(rig,'hand moved forward during windup')
+    assert min(length(sub(hand,p)) for hand in gather)<length(sub(gather[0],p))-.5,(rig,'elbow did not fold at entry')
+    if rig.endswith('.1st'):
+        assert 5<dot(sub(gather[-1],gather[0]),across)<10 and gather_depth[0]-gather_depth[-1]>5,(rig,'compact sword-side windup')
+        assert .19<dot(windup_face,across)<.32 and dot(hit_face,across)<-.75,(rig,'plate does not turn across the view')
+        assert dot(sweep,facing)>16 and dot(sweep,up)>9,(rig,'missing forward rise')
+    else:
+        assert dot(sub(gather[-1],gather[0]),across)>12 and gather_depth[0]-gather_depth[-1]>9,(rig,'missing sword-side windup')
+        assert .36<dot(windup_face,across)<.46 and dot(hit_face,across)<0,(rig,'plate angle in overhead view')
+        assert dot(sweep,facing)>22 and dot(sweep,up)>4 and dot(sweep,across)<-10,(rig,'missing forward return from the sword side',sweep)
+    mid=frame(bones,'L',(windup+hit)/2)[0]
+    assert length(sub(sub(mid,left_windup[0]),tuple(.5*v for v in sweep)))>2,(rig,'straight-line wrist path')
+    follow=frame(bones,'L',recovery)
+    assert -4<dot(sub(follow[0],left_hit[0]),across)<0,(rig,'follow-through drifted off the contact line')
+    assert dot(turn(follow[1],face_local),facing)>dot(hit_face,facing)+.25,(rig,'plate stayed edge-on')
+    assert dot(sub(follow[0],left_start[0]),facing)>8,(rig,'shield already retracted at the finish')
     for t,q,_ in bones['Bip01 R Hand'][0][1]:
         if start<=t<=stop:
             for name,(rotation,_,_) in bones.items():
@@ -284,6 +335,6 @@ for row in sources['files']:
     version,channels,rate=struct.unpack_from('<IBI',data,offset)
     assert version==0 and 1<=channels<=2 and rate==44100
     assert struct.unpack_from('<Q',data,data.rfind(b'OggS')+6)[0]>0
-print('PASS: five own Guard rigs, compact fists with exterior folded thumbs, exact raise/lower/hold boundaries, face-forward bash, isolated arms, and five licensed CC0 sounds.')
+print('PASS: five own Guard rigs, compact fists with exterior folded thumbs, exact raise/lower/hold boundaries, diagonal shield bash, isolated arms, and five licensed CC0 sounds.')
 if args.meshes:
-    print('PASS: native-stance palms, both lowered elbows, TP chest clearance, horizontal weapons, shaft contact and bounded wrists on all five rigs.')
+    print('PASS: upright one-handed Guard with level forearm, inward blade lean and forward reach, horizontal two-handed grips and nearly extended bash on all five rigs.')

@@ -1,6 +1,7 @@
 """Independent native compressed-pixel boundary checks for the local repaint."""
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import struct
@@ -8,6 +9,8 @@ import unittest
 
 import numpy as np
 from PIL import Image, ImageDraw
+
+from requiem_robert_texture_detail import encode_dds
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,6 +40,24 @@ def boundaries(before, after, regions):
 
 
 class LocalTextureChecks(unittest.TestCase):
+    def test_rectangular_atlas_mips(self):
+        for size in [(16, 32), (32, 16)]:
+            with self.subTest(size=size):
+                pixels = np.arange(16 * 32 * 3, dtype=np.uint8).reshape(size[1], size[0], 3)
+                image = Image.fromarray(pixels)
+                raw = encode_dds(image)
+                self.assertEqual(struct.unpack_from('<II', raw, 12), size[::-1])
+                self.assertEqual(struct.unpack_from('<I', raw, 28)[0], 6)
+                offset = 128
+                for level in range(6):
+                    w, h = (max(1, axis >> level) for axis in size)
+                    reference = io.BytesIO()
+                    image.resize((w, h), Image.Resampling.LANCZOS).save(reference, 'DDS', pixel_format='DXT1')
+                    blocks = reference.getvalue()[128:]
+                    self.assertEqual(raw[offset:offset + len(blocks)], blocks)
+                    offset += len(blocks)
+                self.assertEqual(offset, len(raw))
+
     def test_only_hand_and_foot_compression_blocks_change(self):
         body = json.loads((ROOT/CFG['bodyJson']).read_text())
         region, protected = (Image.new('L', (2048, 2048)) for _ in range(2))

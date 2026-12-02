@@ -12384,19 +12384,12 @@ local barriers = {
         methods = { persuade = true, bribe = true, intimidate = true },
         success = { persuade = "rq9101769po", bribe = "rq9101769bo", intimidate = "rq9101769io" },
     },
-    ["rq9101770gt"] = {
-        key = "b01770", context = 1770,
-        topic = "Поместье Нерано", sourceInfoId = "16858177242171622480",
-        category = "authored_social_check", requiredDisposition = 70,
-        methods = { persuade = true, bribe = true, intimidate = true },
-        success = { persuade = "rq9101770po", bribe = "rq9101770bo", intimidate = "rq9101770io" },
-    },
     ["rq9101771gt"] = {
         key = "b01771", context = 1771,
         topic = "Поместье Нерано", sourceInfoId = "2113329412389429573",
         category = "authored_social_check", requiredDisposition = 70,
-        methods = { persuade = true, bribe = true, intimidate = true },
-        success = { persuade = "rq9101771po", bribe = "rq9101771bo", intimidate = "rq9101771io" },
+        methods = { persuade = true, bribe = true, intimidate = false },
+        success = { persuade = "rq9101771po", bribe = "rq9101771bo" },
     },
     ["rq9101772gt"] = {
         key = "b01772", context = 1772,

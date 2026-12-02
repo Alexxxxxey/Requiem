@@ -408,7 +408,8 @@ def build(motion, skeleton, rig, vanilla, first=None, last=None, art=None):
     jumping = art.get('motionKind') == 'jump'
     furniture = art.get('motionKind') == 'furniture'
     locomotion_set = art.get('motionKind') == 'locomotion-set'
-    noncyclic = jumping or furniture
+    dodge = art.get('motionKind') == 'dodge'
+    noncyclic = jumping or furniture or dodge
     first = art['firstFrame'] if first is None else first
     last = art['lastFrame'] if last is None else last
     target_rig=art.get('targetRig','xbase_anim')
@@ -649,6 +650,25 @@ def build(motion, skeleton, rig, vanilla, first=None, last=None, art=None):
             visual_ground_support=support,
             foot_plant=foot_plant,
             validation={'native_kf_roundtrip':'PASS'},scope='Own native locomotion group; source cadence scaled by native movement speed')
+    if dodge:
+        # Partition the capture into native horizontal accumulation, visual
+        # cross-axis sway and sole clearance. Keep the full one-shot clock.
+        path = resample((motion['root_positions'][first:last+1] - motion['root_positions'][first]) @ CHANGE.T, phase)*scale
+        axis = art['travelAxis']
+        travel = path[:,axis]/path[-1,axis]*art['signedDistance']
+        toe_indices = [names.index(source_map['Bip01 '+side+' Toe0']) for side in ('L','R')]
+        pads = points[first:last+1, toe_indices, 1].min(axis=1)
+        clearance = np.maximum(0, resample(pads-pads[0],phase))*scale
+        floor = row_foot_floor(rig,rows,times) if rig.get('meshes') else lowest-ground_offset
+        for i,t in enumerate(times):
+            xy = [0.,0.]
+            xy[axis] = travel[i]
+            z = rows['Bip01'][1][i][1][2] + clearance[i]-floor[i]
+            rows['Bip01'][1][i] = (float(t), (*xy,z), ())
+            residual = np.zeros(3)
+            residual[1-axis] = path[i,1-axis]
+            rows['Bip01 Pelvis'][1][i] = (float(t),tuple(root_rotation.T @ residual),())
+        return encode_sequence(rows,[(0.,group+': start'),(duration,group+': stop')]), dict(duration=duration,source_to_native_scale=float(scale))
     if furniture:
         text=[(0.,group+': start'),(duration,group+': stop')]
         output=encode_sequence(rows,text)

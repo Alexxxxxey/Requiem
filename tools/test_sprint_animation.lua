@@ -325,9 +325,33 @@ actor.controls.movement,actor.controls.sideMovement=env.cfg.movementInputThresho
 jumpGate()
 assert(jumpSeen.runGroup==env.cfg.runningJumpAnimation.group)
 env.Actor.getStance=function() return 1 end
+env.Actor.STANCE.Weapon=1
+local jumpCarry
+env.require=function(name)
+ if name=='scripts.Requiem.ground_carry_animation' then return {jumpCarry=function()return jumpCarry end} end
+ return require(name)
+end
 for _,side in ipairs({-1,1}) do
  actor.controls.movement,actor.controls.sideMovement=0,side
  jumpGate();assert(not jumpSeen.runGroup and not jumpSeen.diveEligible)
+end
+for _,grip in ipairs({'armed','shield'}) do
+ jumpCarry=grip
+ for _,run in ipairs({false,true}) do
+  actor.controls.run=run
+  for forward=-1,1 do for side=-1,1 do
+   actor.controls.movement,actor.controls.sideMovement=forward,side
+   jumpGate()
+   local moving=side~=0 or forward~=0
+   local cfg=env.cfg.runningJumpAnimation
+   assert(jumpSeen.runGroup==(run and moving and (forward<0 and cfg.backwardGroup or cfg.group) or nil))
+   assert(jumpSeen.standing==not moving and jumpSeen.walking==(moving and not run))
+   local dir=forward==0 and side~=0 and (side<0 and 'left' or 'right')
+       or grip=='shield' and not run and forward<0 and 'back' or ''
+   assert(jumpSeen.armedSuffix==dir..grip)
+   assert(not jumpSeen.diveEligible and not jumpSeen.landAllowed)
+  end end
+ end
 end
 assert(not code:find('usesFemaleLocomotionBank',1,true))
 assert(env.cfg.sprintAnimation.femalePhaseOffset==nil and env.cfg.runningJumpAnimation.femaleGroup==nil)

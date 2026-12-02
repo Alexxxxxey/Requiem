@@ -1,5 +1,147 @@
 # Combat
 
+<a id="left-hand-bow-animations--2026-12-01"></a>
+
+## Left-hand bow animations — 2026-12-02
+
+DECIDED / IMPLEMENTED. The archer carries the bow in the left hand and draws
+the string with the right. Standing equip uses all 28 frames of
+`Standing Equip Bow.fbx` at its original 0.90 s duration. The shared ranged
+handler scales playback of the native 0.467 s equip segment by 14/27. The left hand meets the
+worn grip at the equip-attach key. The last FBX pose supplies the standing idle
+and the return from a shot. The view rig fits the same arm motion into the camera.
+Walking and running use the corresponding Requiem shield gaits.
+The hand closes around the actual bow socket and the empty hand relaxes.
+Turns, jump and crouch use the shield variants. A crouched archer carries the
+bow outside the raised knee. The view rig lifts the resting grip into frame.
+The player keeps the bow's running cycle during backward Run and forward Sprint.
+
+The shot uses the Mixamo captures `Standing Draw Arrow`,
+`Standing Aim Idle 01` and `Standing Aim Recoil`. Their arm paths fit each rig's own limb lengths.
+The arrow attaches during the reach. The native bow and animated string constrain
+the two wrists through the draw and release. Recovery starts at the held pose
+and ends in the standing bow pose. On the spot the feet remain planted. For a
+moving shot OpenMW takes the lower body through `Bip01 Spine` from the gait and
+the upper body from the shot. Each bow gait supplies the same orientation at
+this joint. Its chest, legs and tail are expressed in that frame to preserve
+their movement and keep the held arrow directed along the line of aim.
+
+The third-person bow holster attaches to `Bip01 Spine2`. The quiver crosses the
+back from the left waist to the right shoulder, both sheathed and drawn. OpenMW
+shows the equipped ammunition in the worn sheath when weapon sheathing is enabled.
+At pickup the right fingers meet the feathers and the arrow follows the quiver
+axis. The transfer is fitted to the steel longbow's animated `ArrowBone` and
+the iron arrow. OpenMW owns the attached arrow, its inventory count and release.
+
+TESTED in OpenMW 0.51 on the common player body with the steel longbow and iron
+arrows, from the front, back and in first person. All five KF banks passed the
+asset checks. In the three third-person banks the maximum sampled distance
+between the feather reference and the midpoint of the thumb and index pads was under
+0.7 game units (160 samples per rig). Revised pickup on female and beast bodies
+and other bow/arrow models awaits visual review.
+OpenMW 0.51 playback reached standing idle in 0.90 s in both player views.
+[Equip tempo comparison](../assets/bow_20261202/standing-equip-tempo.webp) ·
+[Earlier equip and right-hand pickup](../assets/bow_20261202/equip-and-quiver.webp).
+
+The native `bowandarrow` keys drive equip, shot and unequip in both views.
+OpenMW attaches the bow at `Weapon Bone Left` while the equipment record uses
+`CarriedRight`. The female first-person skeleton reads its socket from
+`Animations/base_anim_female.1st` and plays the shared first-person KF. Ordinary casting with a drawn bow uses the free right hand.
+The Bound Heavy Bow and Demon, Devil and Fiend Longbow bindings cast left.
+[Casting routes](CASTING_ANIMATIONS.md#bound-bow-casting-hand--2026-12-01).
+
+Earlier gait and firing checks in OpenMW 0.51 used a steel longbow. Male, female and beast characters
+fired standing, walking and in first person, then switched to a crossbow and
+fired a bolt. An NPC fired a chitin short bow through native combat AI. In
+Balmora the player also fired from a kneeling stance. The lower body kept its
+crouch while the arms played the shot. The five KF banks passed marker, string
+contact, stance transition and arm continuity checks. The third-person banks
+also passed the mixed gait/shot orientation and crouched bow clearance checks.
+In the common-body scene dump the full-draw arrow was 0.75° left of forward
+both standing and walking. The first moving-shot build had pointed 42° left.
+The female first-person scene placed `ArrowBone` under `Weapon Bone Left`
+and `Bip01 L Hand` at full draw. Third-party replacement meshes are UNTESTED.
+[Four shots in OpenMW](../assets/bow_20261202/shield-gait-and-shots.webp) ·
+[Strafe, backward run, crouch and jump](../assets/bow_20261202/footwork.webp).
+
+<a id="low-one-handed-guard-and-diagonal-shield-bash--2026-12-01"></a>
+
+## One-handed Guard and diagonal shield bash
+
+2026-12-02 — DECIDED / IMPLEMENTED. With a drawn one-handed weapon and
+a free left hand, the right upper arm swings forward from a low shoulder.
+The bent elbow and wrist are at the same height, with the forearm reaching
+forward in front of the ribs. The blade rises about 73° above horizontal.
+Seen from the front its point leans about 6° toward the center of the chest.
+The wrist pitches as the elbow bends and the fingers keep their closed grip.
+First person starts from the view rig's own weapon stance.
+
+TESTED in OpenMW 0.51 with a steel longsword, side-on and in first person.
+All five exported rigs passed the guard geometry and raise/return checks.
+The two views use the same held forearm and blade directions.
+[Front and side views of the held Guard](../assets/sword_strafe_20261130/one-hand-guard-level.jpg).
+
+In third person the shield bash starts with a bend at the left elbow. The
+shield moves back toward the chest and across toward the sword. At the end
+of the windup (0.12 s) its face has turned about 24° to the character's
+right. The shield sweeps forward toward the line of aim, with the elbow
+opening to 175° at contact (0.28 s). At the end of the stroke (0.37 s) the
+plate stays in front of the head and upper chest. The elbow starts to fold
+as the face turns back toward the opponent. The return to held Guard ends
+at 0.68 s. First person follows the same arc with a shorter windup on the
+sword side and a heading fitted to the eye position. In both views the
+forearm stays inside the upper strap.
+
+In first person, raising a shield with a weapon drawn moves the right hand
+out toward the edge of the view using the same pose as a left-hand throw.
+The right hand holds that pose through Guard, recoil and bash. Lowering the
+shield returns the weapon to its stance. The pose follows camera changes
+while Guard is held and releases on interruption or removal of the weapon.
+
+TESTED in OpenMW 0.51 on a bare-torso Dunmer in both camera modes. In the
+December 1 third-person scene the earlier low guard pointed 11° right of forward. At full reach the
+shield-side elbow measured 175°. The five Guard rigs and the fitted bash on all
+21 ground gaits per third-person rig passed geometry checks.
+[Guard and bash in OpenMW](../assets/shield_ground_20261201/diagonal-bash-and-low-guard.webp).
+
+TESTED in OpenMW 0.51 with a bare-torso Dunmer. Overhead and side recordings
+show the new windup with an iron shield. First-person playback with a steel
+longsword shows the right hand moving aside, staying there through contact
+and returning on release. Held Guard was also checked with a steel tower
+shield. An Argonian switched views during bash and held Guard, then resumed
+the normal weapon stance on release.
+[Windup from above and from the side](../assets/shield_ground_20261201/sword-side-windup.webp)
+· [First-person weapon during Guard](../assets/shield_ground_20261201/shield-weapon-aside-first-person.jpg).
+
+2026-12-02 — TESTED in OpenMW 0.51 with a bare-torso Dunmer and iron shield.
+Rear-view and first-person playback cover the windup, contact, finish and
+return. From behind, the iron shield finishes about a third of its width
+farther left than before. First-person playback on an Argonian with a steel
+tower shield showed the same sweep with the sword held aside. Exported-pose
+checks cover all five Guard rigs and 21 ground gaits on each third-person
+rig. The gait overlays sample the authored windup, contact and recovery
+keys so the fully extended pose survives playback.
+[Before and after, both views at half speed](../assets/shield_ground_20261201/centered-shield-bash.webp).
+
+## Physical attacks during Dodge
+
+DECIDED / IMPLEMENTED. The player's physical Dodge interrupts a prepared
+strike or draw and blocks further physical attacks while the step is active.
+This covers Normal and Power melee, fists, bows, crossbows, native thrown
+weapons, the left-hand throw and the shield bash. An attack button held
+through the end of the step requires a fresh press. A projectile already
+released continues its flight. The first-person and third-person views use
+the same rule. Attack permission returns at the actual exit, including an
+early return to Run, independently of the remaining Dodge cooldown.
+
+TESTED in OpenMW 0.51. Simultaneous sword and Dodge input, an interrupted
+claymore windup and a drawn bow produced no hit or projectile release during
+the step. A held attack produced no strike at exit. Fresh presses succeeded
+with sword, fists, bow, crossbow and throwing knife. Tests also covered an
+early Run exit and an attempted Dodge from rest. Lua tests cover the
+off-hand release marker, shield bash, cancelled Charge contact and the held
+input across save/load.
+
 ## Airborne weapon input and alternating one-hand Chops — 2026-11-29
 
 DECIDED / IMPLEMENTED. Physical attack input from the player is blocked on
@@ -9,7 +151,7 @@ The same rule applies to fists, ranged weapons and the off-hand throw.
 Swimming retains its Normal Thrust. Magical levitation uses its usual rules.
 
 On land in third person, a drawn one-handed melee weapon with the left hand
-empty alternates Chop from the character’s right and left. The weapon remains
+empty or holding a shield alternates Chop from the character’s right and left. The weapon remains
 in the right hand. After crossing the body it rises on the side where it
 finished. During phase 4 (`reach` to `poised`) one or more fresh presses
 request exactly one reverse Chop. The arm completes that phase at its
@@ -50,6 +192,14 @@ Walk, run and sneak take the legs while the arms
 continue the cut. Each cut requires its own input. The previous upper-body
 Kimodo pair remains reproducible.
 
+IMPLEMENTED / TESTED 2026-11-30. During a one-handed running attack with an
+empty left hand, the lower body continues the same armed gait through the
+windup, hit and return. In OpenMW a rightward run changed to a forward-right
+diagonal during the first Slash and back to a sidestep during the reverse
+cut. Both cuts kept their native combat keys. Control runs with a shield
+and a claymore retained their normal lateral gait beneath the weapon swing.
+[Running footwork](MOVEMENT.md#one-handed-jumps-and-running-footwork--2026-11-30).
+
 TESTED in OpenMW 0.51 with the Mixamo assets. Three ordinary and two Power
 cuts gave five separate health decreases on the target. Immediate follow-ups
 and later inputs during the return selected the opposite clip.
@@ -77,19 +227,42 @@ opened from the right. Loading a save made during the first follow restored
 the low stance and the next press opened from the right.
 [Rendered wrist before and after](../assets/mixamo_sword_combo_20261129/reverse-chop-fix.webp).
 
+### One-handed attacks with a shield
+
+DECIDED / IMPLEMENTED. The same right and reverse cuts serve Chop, Slash and
+the current ground Thrust presentation. The shield drops beside the left hip
+and follows part of the chest turn. During the link into the reverse cut the
+sword passes outside its rim. An opener from rest takes the right-foot step
+described below. An attack begun while walking or running keeps the current
+leg cycle. Both first-person arms follow the strike. Attack from READY Guard
+uses the existing shield bash.
+
+TESTED in OpenMW 0.51 with the torso uncovered. A standing pair moved the
+actor about 16 units and produced two distinct native contacts. During a
+rightward run the shield gait continued under both cuts. The first-person
+view played the shield attack on both arms. A female Dunmer with an iron
+shield and a male Argonian with a steel tower shield also completed the
+standing pair. Export tests check the low shield, foot plant, native grip
+and blade clearance through both cuts with iron and steel tower shields.
+[Movement and attack comparison](../assets/shield_ground_20261201/relaxed-carry-and-cuts.webp).
+
 ### Standing right-foot step
 
 DECIDED / IMPLEMENTED. An upright one-handed opening swing from rest, with the
-left hand empty, takes a real step forward on land. The distance target is
-16 game units. The right foot lifts 6.5 units and reaches another 12 units
-ahead of the advancing body. The rear foot supports the opening step and
-then lifts to catch up. The actor keeps the ground gained. Actual travel
+left hand empty or carrying a shield, takes a real step forward on land. The distance target is
+16 game units. In both stances the right foot lifts 6.5 units and advances
+12 relative to the body. With a shield the left foot stays in front through
+both cuts. It supports the opening step and then lifts to catch up.
+The actor keeps the ground gained. Actual travel
 depends on native acceleration, available room and whether the player takes
 over movement.
 
 A single cut brings the right foot back to its ready stance after the reverse
 input window closes. A buffered or late left cut uses the planted right foot
-and returns it during its follow-through. It adds no second advance. A fresh
+and returns it during its follow-through. With an empty left hand the
+right knee and toes point forward at the start and end of the sequence in the
+[standing stance](MOVEMENT.md#one-handed-standing-stance--2026-11-29).
+The reverse cut adds no second advance. A fresh
 right opener can retrace an unfinished return; only the remaining fraction
 of that step can add distance. Manual movement takes over the legs and the
 native collision system resolves the path. Both views use the standing
@@ -106,16 +279,17 @@ the player. The skeleton checks cover extracted
 root travel, the rear sole's world position during the authored advance, toe
 clearance, and continuity into the reverse and the ready stance.
 [Standing advance at game speed](../assets/mixamo_sword_combo_20261129/standing-advance.webp).
+[Short step with a shield in OpenMW](../assets/shield_ground_20261201/relaxed-carry-and-cuts.webp).
 
 ### One-handed Slash
 
 DECIDED / IMPLEMENTED. A grounded third-person Slash with the left hand
-empty uses the same two Mixamo cuts for the arms and chest as Chop. The
+empty or carrying a shield uses the same two Mixamo cuts for the arms and chest as Chop. The
 opening cut crosses from right to left. The next cut picks up the opposite
 side during the same follow-through and return windows described above.
 OpenMW selects the actual attack type for each swing. Slash keeps its native
-windup, Hit key and follow timing. A moving Slash keeps its native lower-body
-track or the current gait. A Slash begun at rest uses the standing step.
+windup, Hit key and follow timing. A running Slash keeps the current armed
+gait. A Slash begun at rest uses the standing step.
 
 TESTED in OpenMW 0.51. For a Slash begun in motion the legs kept the original weapon group after a
 sidestep stopped and the original left/right walk groups during strafing.
@@ -128,11 +302,11 @@ selected Thrust. The active mod list also passed the direction and bone-group ch
 ### Temporary one-handed Thrust presentation
 
 DECIDED / IMPLEMENTED. A grounded player with a drawn one-handed melee
-weapon and a free left hand uses the alternating Chop arm motion when OpenMW
+weapon and the left hand free or holding a shield uses the alternating Chop arm motion when OpenMW
 selects Thrust, including attacks made while moving forward. Both camera
 views use the existing phase 4 buffer and phase 5 interruption. Returning
-to idle restores the right-side opener. Moving Thrusts keep the current gait
-or native lower-body track. A Thrust begun at rest uses the standing step.
+to idle restores the right-side opener. A running Thrust keeps the current
+armed gait. A Thrust begun at rest uses the standing step.
 
 The underlying Thrust supplies its native Hit key, damage direction and
 Normal/Power handling. Swimming retains its dedicated Normal Thrust.
@@ -465,6 +639,12 @@ UNTESTED. Fully restart OpenMW to reload KFs.
 
 ## Outward armed elbow in one-hand Guard — 2026-11-06
 
+The December [one-handed Guard](#one-handed-guard-and-diagonal-shield-bash)
+supersedes the horizontal one-handed poses and wrist roll described below.
+
+For the armed stance, turning steps and gait under the raised arms, see
+[Footwork during one-handed Guard](MOVEMENT.md#footwork-during-one-handed-guard).
+
 DECIDED / IMPLEMENTED. The user clarifies that the right elbow holding the
 weapon, not the lowered free left arm, is pressed into the torso at an unnatural
 angle. TP sword/supported Guard now opens that elbow outward along the native
@@ -645,6 +825,8 @@ native scope and pending user acceptance are in
 
 ## Clearer fist and weapon Guard poses — 2026-11-05
 
+For current one-handed poses see [one-handed Guard](#one-handed-guard-and-diagonal-shield-bash).
+
 The fist's finger shape and its captures here are superseded by the closed-fist
 correction above; its arm/elbow placement is retained.
 
@@ -685,6 +867,42 @@ User acceptance and the complete body/equipment/movement matrix remain UNTESTED.
 | [Sword](../assets/guard/horizontal_sword_fp.jpg) / [dagger](../assets/guard/horizontal_supported_fp.jpg) | FP, Robert's, corrected armed-elbow clearance |
 | [Beast fists](../assets/guard/beast_fist_inward_fp.jpg) / [beast greatsword](../assets/guard/beast_horizontal_greatsword_tp.jpg) | FP / TP, female Khajiit |
 | [Stock fists](../assets/guard/stock_fist_side_tp.jpg) / [female greatsword](../assets/guard/female_horizontal_greatsword_tp.jpg) | TP, stock male dark elf / Robert's female high elf |
+
+## Shield facing and the crosshair
+
+DECIDED / IMPLEMENTED. In first and third person, a player's readied shield
+covers the horizontal sector centred on the aiming camera. Moving sideways or
+backward keeps the threat in front of the crosshair covered. The existing
+shield arc is 160° wide. A preview, vanity or static camera uses the actor's
+facing for protection. NPCs use their own facing.
+
+In third person with a drawn one-handed weapon, the shield stands upright
+in front of the chest with a visible gap. The left elbow stays bent. The
+ground gait sets the chest and shoulder angle independently of Guard.
+Raising and lowering the shield moves the left arm while the torso and
+sword continue the current stride. The face stays level through a step
+or run. On raise and release the shoulder and elbow turn the plate together
+while the forearm stays inside its strap. Letting go returns the
+shield to the hip. The ground animation fits the shield arm to the current
+shoulder at each phase of the step. The physical Guard still supplies the
+gesture timing and hit markers. The neck and head follow the gait through
+raise, bash, impact recoil and release.
+[In-game comparison](../assets/shield_ground_20261201/neck-openmw.jpg).
+
+TESTED. A male Dunmer with an iron shield, a female Dunmer with a steel
+tower shield and a male Argonian with a steel shield kept their ground gait
+through raise, hold and release in all four Walk and Run directions.
+Controlled melee and ranged contacts in OpenMW 0.51 in first and third person reduced damage
+from sources straight ahead and on either side inside the sector. Contacts
+outside the sector and behind the player retained full damage. Lua regression
+checks cover both edges at 79° and 81° and turning the preview camera. The
+exported shield socket faced level and forward across all 21 source clips
+on each third-person rig. Raise, release, hit recoil and bash were sampled
+through each gait to check for a downward dip. On the two humanoid body
+meshes the iron, steel and steel tower shield meshes cleared the front of
+the chest through the sampled standing, walking and running cycles.
+[Shield facing](../assets/shield_ground_20261201/facing.webp).
+[Current spacing and tilt in OpenMW](../assets/shield_ground_20261201/upright.webp).
 
 ## Own Guard resources and shield bash — 2026-11-05
 

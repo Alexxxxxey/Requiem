@@ -34,6 +34,8 @@ def test_zainab_clothing():
     shirt = _native_surface_blocks((directory / 'blouse.nif').read_bytes())
     layered = _native_surface_blocks((directory / 'layered.nif').read_bytes())
     assert shirt['shapes'] and shirt['shapes'].keys() < layered['shapes'].keys()
+    sash_and_ties = {'Tri Chest 1 Requiem Zainab 08', 'Tri Chest 1 Requiem Zainab 11'}
+    assert sash_and_ties <= shirt['shapes'].keys(), 'The linen shirt must include its sash and ties'
     for name in shirt['shapes']:
         assert shirt_surface(shirt, name) == shirt_surface(layered, name), name
 
@@ -49,7 +51,7 @@ def test_zainab_clothing():
             body = parts[item + '_f']
             is_skirt = mesh == 'skirt'
             assert CLOTHING_DATA.unpack(clothing['CTDT'])[0] == (7 if is_skirt else 2)
-            assert clothing['INDX'] == bytes([4 if is_skirt else 3])
+            assert clothing['INDX'] == bytes([5 if is_skirt else 3])
             assert clothing['CNAM'] == body['NAME']
             assert clothing['FNAM'].rstrip(b'\0').decode('cp1251') == (en if addon == 'Requiem_EN.omwaddon' else ru)
             path = Path(body['MODL'].rstrip(b'\0').decode('ascii').replace('\\', '/'))

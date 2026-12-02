@@ -342,7 +342,8 @@ for _,meta in ipairs(catalog.implemented())do
  local profile=profiles.get(meta.id)
  if catalog.hasTag(meta,'boundWeapon')then
   assert(not profiles.quickCastEnabled(profile) and not profiles.empoweredDefinition(profile))
-  assert(router.resolve(profile,'preparedNormal').group=='requiemcastboundright')
+  local hand=meta.id=='requiem_conj_bound_heavy_bow' and 'left' or 'right'
+  assert(router.resolve(profile,'preparedNormal').group=='requiemcastbound'..hand,meta.id)
   weapons=weapons+1
  end
 end

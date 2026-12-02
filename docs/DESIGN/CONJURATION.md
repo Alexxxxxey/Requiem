@@ -278,8 +278,9 @@ TESTED / PASS; native handoff remains UNTESTED.
 ## Bound Weapon casting hand — 2026-11-04
 
 DECIDED / IMPLEMENTED. Ordinary Bound Weapon spells and charged item bindings
-explicitly cast with the right hand, where the weapon materializes. The shared
-resolver reads `animationHand='right'` independently from gesture family. This
+use the hand in which the weapon materializes. Bound Heavy Bow and the Demon,
+Devil and Fiend Longbow bindings cast left. Other Bound Weapons cast right.
+The shared resolver reads `animationHand` independently from gesture family. This
 is not a right-hand override for Knock or every `boundWeapon` aimed profile.
 Existing preparation, payment, equipment confirmation before drawing, duration
 and restored-item/source ownership remain unchanged. Bound spells keep Quick

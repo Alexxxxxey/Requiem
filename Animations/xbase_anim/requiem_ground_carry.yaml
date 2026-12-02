@@ -1,4 +1,62 @@
 blending_rules:
+  # The incoming legs already match the gait. Blending each belt sample would
+  # delay the scabbard behind the grip during extraction.
+  - from: "*"
+    to: "rqdrawbelt*"
+    easing: linear
+    duration: 0
+  - from: "rqdrawbelt*"
+    to: "*"
+    easing: linear
+    duration: 0
+  - from: "requiemgroundrunforwardleft"
+    to: "requiemgroundrunleft"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundrunleft"
+    to: "requiemgroundrunforwardleft"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundrunbackleft"
+    to: "requiemgroundrunleft"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundrunleft"
+    to: "requiemgroundrunbackleft"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundjogbackleft"
+    to: "requiemgroundrunleft"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundrunleft"
+    to: "requiemgroundjogbackleft"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundrunforwardright"
+    to: "requiemgroundrunright"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundrunright"
+    to: "requiemgroundrunforwardright"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundrunbackright"
+    to: "requiemgroundrunright"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundrunright"
+    to: "requiemgroundrunbackright"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundjogbackright"
+    to: "requiemgroundrunright"
+    easing: sineInOut
+    duration: 0.24
+  - from: "requiemgroundrunright"
+    to: "requiemgroundjogbackright"
+    easing: sineInOut
+    duration: 0.24
   - from: "*"
     to: "requiemground*"
     easing: sineInOut

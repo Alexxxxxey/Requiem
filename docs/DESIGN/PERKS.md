@@ -154,6 +154,15 @@ readiness; open-menu guards remain.
 [Paper-stage gameplay contract](UI.md#gameplay-begins-at-paper-pickup--2026-10-31).
 [UI](UI.md#startup-presentation-and-paper-stage-perks--2026-10-30).
 
+## Ключ от поместья Нерано
+
+DECIDED / IMPLEMENTED. Пока поручение Хабаси активно (`TG_ManorKey` от 10 до 49)
+и у персонажа нет ключа, Совор Трандел в теме «Поместье Нерано» предлагает
+убеждение, подкуп и выход. Обе проверки ведёт общий обработчик Красноречия.
+Успех сразу передаёт ключ от верхнего этажа и записывает стадию 50. Подкуп
+оплачивается один раз по обычной цене Requiem. Уже добытый ключ можно сразу
+отнести Хабаси. [Проверка у Совора](../KNOWN_ISSUES.md#sovor-nerano-key).
+
 ## Silver Tongue social checks — 2026-10-28
 
 DECIDED / IMPLEMENTED; focused Lua models TESTED; native acceptance UNTESTED.

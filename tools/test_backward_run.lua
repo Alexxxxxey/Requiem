@@ -4,6 +4,12 @@ local function read(path)local f=assert(io.open(path));local s=f:read('*a');f:cl
 local suite=assert(loadstring(read('tools/test_mobility_magic.lua')..'\n'..[=[
 local ty=package.loaded['openmw.types']
 local core=package.loaded['openmw.core']
+local stance, rightHand='sheathed',nil
+ty.Actor.STANCE={Nothing='sheathed',Weapon='weapon',Spell='spell'}
+ty.Actor.EQUIPMENT_SLOT.CarriedRight=16
+ty.Actor.getStance=function()return stance end
+ty.Actor.getEquipment=function(_,slot)if slot==ty.Actor.EQUIPMENT_SLOT.CarriedRight then return rightHand end end
+ty.Weapon={objectIsInstance=function(item)return item.type=='weapon' end}
 local mult=b.movement.backwardRunSpeedMultiplier
 assert(mult>0 and mult<1)
 local gmst={fMinWalkSpeed=0,fMaxWalkSpeed=200,fBaseRunMultiplier=1.6}
@@ -35,11 +41,28 @@ target.controls.run=false;owner.engineHandlers.onUpdate(.25);near(speed.modified
 target.controls.run=true;target.controls.sneak=true;owner.engineHandlers.onUpdate(.25);near(speed.modified,normal)
 target.controls.sneak=false;swimming=true;owner.engineHandlers.onUpdate(.25);near(speed.modified,normal)
 swimming=false;owner.engineHandlers.onUpdate(.25);near(speed.modified,normal*mult)
+-- Drawing a weapon during a strafe leaves the ordinary NPC speed in place.
+target.controls.movement=0;target.controls.sideMovement=-1
+rightHand={type='weapon'};owner.engineHandlers.onUpdate(.25);near(speed.modified,normal)
+stance='weapon';owner.engineHandlers.onUpdate(.25);near(speed.modified,normal)
+local armedRevision=owner.interface.getBreakdown().npcSpeedAdapterRevision
+owner.engineHandlers.onUpdate(.25);assert(owner.interface.getBreakdown().npcSpeedAdapterRevision==armedRevision)
+target.controls.movement=-1;target.controls.sideMovement=0
+owner.engineHandlers.onUpdate(.25);near(speed.modified,normal*mult)
+target.controls.movement=0;target.controls.sideMovement=1
+owner.engineHandlers.onUpdate(.25);near(speed.modified,normal)
+stance='sheathed';owner.engineHandlers.onUpdate(.25);near(speed.modified,normal)
+rightHand=nil;target.controls.movement=-1;target.controls.sideMovement=0
 owner.engineHandlers.onInactive();near(speed.damage,5);near(speed.modifier,0)
 -- Preserve the existing native minimum Speed/Walk floor, including on NPCs.
 gmst.fMinWalkSpeed=100
 owner=dofile('scripts/Requiem/movement.lua');owner.engineHandlers.onActive();owner.engineHandlers.onUpdate(1)
 near(speed.modified,0);assert(target.controls.run)
+stance='weapon';rightHand={type='weapon'}
+target.controls.movement=0;target.controls.sideMovement=-1
+owner.engineHandlers.onUpdate(.25);local equippedSide=speed.modified
+stance='sheathed';owner.engineHandlers.onUpdate(.25);near(speed.modified,equippedSide)
+stance='sheathed';rightHand=nil;target.controls.movement=-1;target.controls.sideMovement=0
 owner.engineHandlers.onInactive();near(speed.damage,5)
 -- Direction is not a new creature rule.
 target.type=ty.Creature;gmst.fMinWalkSpeedCreature=0;gmst.fMaxWalkSpeedCreature=200
@@ -52,7 +75,7 @@ owner.engineHandlers.onInactive()
 gmst.fMinWalkSpeed=100;gmst.fMinFlySpeed=100;gmst.fMaxFlySpeed=500;gmst.fEncumberedMoveEffect=0
 local source=read('scripts/Requiem/movement.lua')
 local chunk=assert(source:match('(local function sprintDirectionAllowed.-)\nlocal function isPlayerSprintRequested'))
- ..'\n'..assert(source:match('(local function backwardRunMultiplier.-)\nlocal function npcBackwardRunMultiplier'))
+ ..'\n'..assert(source:match('(local function runDirectionMultiplier.-)\nlocal function npcRunDirectionMultiplier'))
  ..'\n'..assert(source:match('(local function desiredModifiedSpeedForWalk.-)\nlocal function npcMagicInputsChanged'))
  ..'\n'..assert(source:match('(local function applyMovementSpeed.-)\nlocal function snapshotTrainingPosition'))
 local controls={movement=1,sideMovement=0,run=true}
@@ -60,7 +83,8 @@ local assigned,flight,nativeLevitate
 local grounded=true
 local env=setmetatable({self={type=ty.Player,controls=controls},types=ty,Player=ty.Player,I={},
  cfg=b.movement,dodgeCfg=b.movement.dodge,core=core,number=number,clamp=clamp,EPSILON=.0001,
- Actor={canMove=function()return true end,isOnGround=function()return grounded end,
+ Actor={STANCE=ty.Actor.STANCE,EQUIPMENT_SLOT=ty.Actor.EQUIPMENT_SLOT,getStance=ty.Actor.getStance,
+  getEquipment=ty.Actor.getEquipment,canMove=function()return true end,isOnGround=function()return grounded end,
   activeEffects=function()return {getEffect=function()return {magnitude=(flight or nativeLevitate) and 1 or 0}end}end,
   getCapacity=function()return 500 end,getEncumbrance=function()return 0 end},
  isNpcActor=function()return false end,calculateMovementTarget=function()return 1,0,1,1,130,130 end,
@@ -94,6 +118,24 @@ for _,side in ipairs({-1,1}) do
 end
 near(run(-1,0,false,false,false,false,true),130)
 near(run(-1,0,true,false,false,true,true),130)
+rightHand={type='weapon'};stance='weapon'
+for _,side in ipairs({-1,1}) do
+ near(run(0,side,true),normalRun)
+ near(run(0,side*.5,true),normalRun)
+ near(run(.015,side,true),normalRun)
+ near(run(1,side,true),normalRun)
+ near(run(-1,side,true),normalRun*(1-(1-mult)/math.sqrt(2)))
+ near(run(0,side,true,false,false,false,true),sneakRun)
+ near(run(0,side,false),130)
+ near(run(0,side,true,false,true),referenceRun*b.movement.dodge.speedMultiplier)
+ near(run(0,side,true,false,false,true),130)
+end
+nativeLevitate=true;near(run(0,1,true),referenceRun);nativeLevitate=false
+stance='spell';near(run(0,1,true),normalRun)
+stance='sheathed';near(run(0,1,true),normalRun)
+stance='weapon';rightHand=nil;near(run(0,1,true),normalRun)
+rightHand={type='lockpick'};near(run(0,-1,true),normalRun)
+stance='sheathed';rightHand=nil
 grounded=false;near(run(-1,0,true,false,false,false,true),referenceRun);grounded=true
 nativeLevitate=true;near(run(-1,0,true,false,false,false,true),referenceRun);nativeLevitate=false
 near(run(-1,0,true,true),normalRun*mult)
@@ -196,6 +238,6 @@ controls.movement=1;apply(30,0,false,false,false,0);near((100+assigned)*1.6,160)
 assert(controls.movement==1 and controls.sideMovement==0 and controls.run)
 local registration=read('Requiem.omwscripts')
 assert(not registration:find('backpedal_',1,true),'obsolete force-Walk controller remains registered')
-report('PASS backward Run and forward-only Sprint: both bindings, analog and camera-relative input, diagonal/side/rear tail loss, Fatigue/training and Charge permission')
+report('PASS backward Run, armed lateral Run, NPC stance changes and forward-only Sprint')
 ]=]))
 suite()

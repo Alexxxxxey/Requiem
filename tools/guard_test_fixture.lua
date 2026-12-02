@@ -8,7 +8,7 @@ balance.blockingWards.profiles.guardFixtureShield={sourceType='shield',recordId=
 balance.blockingWards.profiles.guardFixtureRing={sourceType='ring',recordId='fixture_ring',enchantmentId='fixture_en',ward={}}
 local function fixture(kind)
     local f={paused=false,held=false,menu=nil,movable=true,dead=false,chargen=true,
-        stance=1,knockout=false,fleeing=false,missingAnimation=false,plays={},playing={},activeGroups={},progress={},cancelled={},use=false,sounds=0,sparks=0,biped=kind=='creature'}
+        stance=1,knockout=false,fleeing=false,missingAnimation=false,plays={},playing={},activeGroups={},progress={},speeds={},cancelled={},use=false,sounds=0,sparks=0,biped=kind=='creature'}
     local Actor={STANCE={Weapon=1,Spell=2},EQUIPMENT_SLOT={CarriedRight=1,CarriedLeft=2}}
     local Player,NPC,Creature={},{},{}
     local W={ShortBladeOneHand=0,LongBladeOneHand=1,LongBladeTwoHand=2,BluntOneHand=3,
@@ -46,11 +46,15 @@ local function fixture(kind)
             if f.errorGroup==name then error('fixture animation failure') end
             if f.vetoGroup==name then options.skip=true;return end
             f.plays[#f.plays+1]={name=name,options=options};f.playing[name]=true
+            f.speeds[name]=options.speed or 1
             if (options.blendMask==1 or options.blendMask==3) and f.activeGroups[1]~='torch' then f.activeGroups[1]=name end
             if options.blendMask==2 or options.blendMask==3 then f.activeGroups[2]=name end
         end}
     package.loaded['openmw.core']={isWorldPaused=function()return f.paused end,sound={playSoundFile3d=function()f.sounds=f.sounds+1 end}}
     package.loaded['openmw.self']=self
+    package.loaded['openmw.camera']={MODE={FirstPerson=1,ThirdPerson=2,Preview=3},
+        getMode=function()return f.cameraMode or 2 end,
+        getYaw=function()return f.yaw or 0 end,getExtraYaw=function()return f.extraYaw or 0 end}
     package.loaded['openmw.types']={Actor=Actor,Player=Player,NPC=NPC,Creature=Creature,Weapon=Weapon,Armor=Armor}
     package.loaded['openmw.interfaces']=I
     package.loaded['openmw.nearby']={actors={}}
@@ -65,6 +69,7 @@ local function fixture(kind)
         getActiveGroup=function(_,lane)return f.activeGroups[lane] or 'idle1h' end,
         getTextKeyTime=function(_,key)return key:match(': stop$') and 1 or 0 end,
         getCurrentTime=function(_,name)return f.playing[name] and (f.progress[name] or 0) or -1 end,
+        getSpeed=function(_,name)return f.speeds[name] end,
         getCompletion=function()return f.completion or 1 end,
         addVfx=function()f.sparks=f.sparks+1 end}
     package.loaded['scripts.Requiem.debug_log']={enabled=function()return false end,print=function()end}
@@ -72,6 +77,7 @@ local function fixture(kind)
     package.loaded['scripts.Requiem.derived_attributes']={}
     package.loaded['scripts.Requiem.pure_bonuses']={get=function()return {}end}
     package.loaded['scripts.Requiem.guard']=nil
+    package.loaded['scripts.Requiem.cast_animation']=nil
     package.loaded['scripts.Requiem.gameplay_input']=nil
     package.loaded['scripts.Requiem.chargen_progress']=nil
     package.loaded['scripts.Requiem.ward_actor_rules']=nil
@@ -84,9 +90,10 @@ local function fixture(kind)
     function f.shield(id)return {id=id,kind='shield',record={health=100,weight=10}}end
     function f.ready()
         f.held=true
+        local raise=#f.plays+1
         assert(f.api.raiseGuard())
         assert(f.api.getState()=='RAISING' and not f.api.isWardReady())
-        local group=f.plays[#f.plays].name
+        local group=f.plays[raise].name
         textKey('wrong-group','stop');assert(f.api.getState()=='RAISING')
         textKey(group,'stop');assert(f.api.isReady())
         return group

@@ -57,6 +57,14 @@ assert(not vfx.start('missing','preparedNormal',{preparing=true})and not vfx.isA
 -- Real profiles suppress the school body burst at both entry points, while
 -- retaining hand/center particles and the existing channel handoff.
 local balance=require('scripts.Requiem.balance_config')
+do
+ local spell='requiem_conj_bound_heavy_bow'
+ package.loaded['openmw.core'].magic.spells.records[spell]={effects={{id='boundlongbow'}}}
+ package.loaded['openmw.core'].magic.effects.records.boundlongbow={particle='bound.dds'}
+ assert(vfx.start(spell,'preparedNormal',{preparing=true,profile=balance.magicCasting.spells[spell]}))
+ assert(live[leftId] and live[leftId].options.boneName=='Bip01 L Hand' and not live[rightId])
+ vfx.stop('release')
+end
 local native=package.loaded['openmw.core'].magic.effects.records
 native.firedamage=effect;native.frostshield=effect;native.shockdamage=effect
 native.absorbmagicka=effect

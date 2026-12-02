@@ -1,19 +1,196 @@
+## Left-hand bow assets
+
+The bow builder reads the three retail KF banks in the source meshes directory
+and the built Requiem shield banks for each rig. Extract the retail
+`meshes/w/w_longbow_steel.nif` into the same source directory as the KFs.
+Its internal controllers supply the arrow trajectory during transfer. Rebuild the bow after changing
+the shield ground, strafe, front, jump, crouch or first-person action poses.
+The female body uses the shared crouch bank. Its first-person NIF uses
+`Animations/base_anim_female.1st/requiem_bow_socket.nif` with the common
+`xbase_anim.1st` KF. Verify that the arrow is below the left wrist in the
+first-person scene graph. The engine resolves skeleton extensions from the
+actual model path. [OpenMW skeleton extensions](https://openmw.readthedocs.io/en/openmw-0.51.0/reference/modding/extended.html#skeleton-extensions).
+
+The shot takes and FBX digests
+are in `docs/assets/bow_20261201/Standing_{Draw_Arrow,Aim_Idle_01,Aim_Recoil}`.
+To resample a shot, run Blender with
+`--python tools/import_mixamo_motion.py -- --motion-kind archery --source <FBX> --output <take-directory>`.
+
+The full-body equip source, bow-bone tracks and receipt are in
+`docs/assets/bow_20261202/Standing_Equip_Bow`. Resample with the same importer
+using `--motion-kind locomotion-set` to include the prop and full skeleton.
+The non-cyclic retarget retains both endpoints and grounds the human foot skin.
+
+Omit `--check` to regenerate the five bow banks, left-wrist sockets and the
+three third-person holster sockets. Checks cover the equip donor, holstered
+grip, quiver angle and moving feather contact.
+The asset test compares world-space shield foot and hand paths, the native
+shot clock and string contact, the blended upper/lower-body aim, short-frame
+rotation changes and bow clearance near the legs in crouch.
+
+```sh
+python3 tools/build_bow_animation.py "$SWIM_SOURCE_DIR" --check
+python3 tools/test_bow_animation.py "$SWIM_SOURCE_DIR"
+python3 tools/check_project.py --syntax scripts/Requiem/crouch_walk_animation.lua scripts/Requiem/sprint_animation.lua --test tools/test_crouch_idle_turn.lua tools/test_directional_run_animation.lua tools/test_sprint_animation.lua tools/test_running_jump_animation.lua tools/test_bow_shot_charge.lua
+```
+
+## Standing Dodge assets
+
+The four `Standing Dodge <direction>.fbx` files were sampled with Blender and
+`tools/import_mixamo_motion.py --motion-kind locomotion-set` into the matching
+lowercase subdirectories of `docs/assets/standing_dodge_20261130/`. Each
+subdirectory contains the sampled motion, skeleton and source digest.
+
+Pass the directory containing stock `xbase_anim.kf`, `xbase_animkna.kf` and
+`xbase_anim.1st.kf` to the builder. It writes the common and beast body and
+first-person KFs, the third-person lateral transitions and the normalized
+30 Hz hip curves used by movement Lua. The forward and backward poses use
+the shared source mirror. A fixed-length leg solve adjusts airborne foot
+spacing when the rear toes would overtake the leading foot. Rebuild after changing
+`movement.dodge.distance` or the armed side-run pose banks. Each lateral
+fit reads the outgoing run at 64 phases and eight entry intervals. Walk
+markers reuse these takes at the matching footfall phase. If a
+future weapon gait changes, feed its actual lower-body group and clock to
+the same fitter. The asset test checks root travel, the four source clocks,
+sole clearance, right-foot and right-hand lead, first-person arm placement,
+Walk/Run marker equivalence and lateral leg headings through landing. It also checks
+`movement.dodge.runResumeFrame` against the first grounded sole sample after the
+apex in each packed common-body clip. Pass the stock KFs to include the native armed gait.
+
+```sh
+python3 tools/build_standing_dodge.py --check "$SWIM_SOURCE_DIR"
+python3 tools/test_standing_dodge.py "$SWIM_SOURCE_DIR"
+python3 tools/build_standing_dodge.py --shield --check "$SWIM_SOURCE_DIR"
+python3 tools/test_standing_dodge.py --shield
+python3 tools/check_project.py --test tools/test_standing_dodge_strafe.lua tools/test_mystic_dodge.lua
+```
+
+The shield bake reads the same forward/backward sources before mirroring,
+plus each rig’s built shield ground and front idle banks. After changing
+those inputs, run the shield builder without `--check` to regenerate the
+three third-person banks. Its asset test measures the left foot, toes and
+knee, chest and shoulder heading, root travel and the humanoid contact clock.
+
+## Armed Sneak assets
+
+Build the shared carry after the current Sneak KF and its forward dress
+variant. The stock common KF supplies the one-handed finger pose and weapon
+attachment. The asset test compares footfall cues, gait transforms, the
+wrist path, weapon pitch and the distance between the hands.
+
+```sh
+python3 tools/build_armed_crouch.py --check "$SWIM_SOURCE_DIR"
+python3 tools/test_armed_crouch.py "$SWIM_SOURCE_DIR"
+python3 tools/check_project.py --test tools/test_crouch_idle_turn.lua
+```
+
 ## One-handed ground gait assets
+
+For shield strafing, sample each supplied FBX with
+`tools/import_mixamo_motion.py --motion-kind locomotion-set`. The four
+sample directories in `docs/assets/shield_strafe_20261130/` share one
+skeleton. After building the physical Dodge, run
+`python3 tools/build_shield_strafe.py "$SWIM_SOURCE_DIR"` to build the
+three gait banks and their common/beast Dodge transitions. Rebuild these
+when the shield strides, their configured distances or the base Dodge change.
+Check with the same command plus `--check`, then run
+`python3 tools/test_shield_strafe.py`.
+
+The shield stance, forward/backward Walk, archived trial runs and lowered
+shield arm use the same builder with `--straight`. The five 30 Hz captures are in
+`docs/assets/shield_ground_20261201/` and use the shield strafe skeleton.
+Run `python3 tools/build_shield_strafe.py "$SWIM_SOURCE_DIR" --straight --check`
+and `python3 tools/test_shield_strafe.py --straight`. This also checks the
+three left-arm-only carry loops on each rig. The project uses its previous
+straight runs with `movement.shieldStraightRunEnabled = false`.
+
+After changing the shield gaits, lowered carry, one-handed ground carry or Guard pose, build the matching upper-body
+clips with `python3 tools/build_shield_strafe.py "$SWIM_SOURCE_DIR" --guard-facing`.
+Use the same command with `--check` to verify the shipped banks. Run
+`python3 tools/test_shield_strafe.py --guard-facing "$SWIM_SOURCE_DIR"`
+with the three official `base_anim*.nif` skeletons in that directory. The
+test checks the standing chest and shoulder angles, head direction, shoulder
+pivot, neck/head anchors and actual shield socket through the supported gait
+entrances and loops. It also compares the sword grip and arm swing relative
+to the chest against the unshielded donor on the same footfall and checks the
+right arm against both bare human body meshes. Pass the extracted retail steel
+longsword with `--sword /path/to/w_broadsword_leafblade.nif` to check the
+blade and crossguard as well. Add `--shield /path/to/shield_iron.nif` to
+check clearance against the raised and lowered shield on all three rigs.
+The builder writes both the gait posture and its left-arm
+Guard samples. Each arm clip follows the gait clock for one point of the
+raise, bash or recoil. Release traverses the raise samples in reverse. The
+17 samples per gesture match the visual index in `guard.lua`.
+
+Build the sword-and-shield action and crouch poses with
+`python3 tools/build_shield_actions.py "$SWIM_SOURCE_DIR"`. The same command
+with `--check` compares the installed KF files. Run
+`python3 tools/test_shield_actions.py "$SWIM_SOURCE_DIR"` to check the neck,
+spinal twist, planted feet, sword orientation and action markers on all three
+rigs. If the extracted view skeletons and their KF bank are available,
+add `--view-skeletons /path/to/meshes` to verify the forearm passes through
+the shield fitting on both first-person rigs during carry, cuts and Guard.
+For visual review use an uncovered torso and compare the same gait
+phase, equipment and camera angle on both versions.
+
+Build the one-handed sprint carry after the lowered shield arm and the
+shield action bank with `python3 tools/build_armed_sprint.py "$SWIM_SOURCE_DIR"`.
+Add `--check` to compare all three exported banks. Both sprint outfits share
+the same upper-body source and footfall times.
+
+The pure lateral Run reads the Blender sampler output in
+`docs/assets/sword_strafe_20261130/source/`. To resample a replacement FBX,
+use `tools/import_mixamo_motion.py` with `--motion-kind locomotion-set`.
+`tools/sword_strafe.py` fits the captured feet and hips separately for each
+direction. The ground carry builder bakes both camera variants of each fit.
+The asset test checks the camera variants across all bones, each support interval,
+both source foot-lift curves and the right foot's lead on all three rigs.
+It checks the left fit against the mirrored FBX and the right fit for a
+shorter reach, earlier transfer onto the right foot, shoulder counterturn
+and weapon-hand recovery. The knee bend plane and planted toe
+headings are checked against the 15° turn. The neck and head are tested against
+upright references, the free arm against each rig's ordinary Run. Both arm
+surfaces are checked against the bare male and female torso, pelvis and
+thighs through entry and both playback directions.
 
 Build against the extracted stock common and beast KFs after the Requiem
 walking and running banks. The ordinary female forward walk has its own
-source. The standing stance shares the walking grip and uses the furniture
-toolchain's fixed-length knee solve (NumPy and SciPy). Its asset checks cover
-the planted feet throughout the native idle clock. The component follows the
-existing player movement owner.
+source. The standing stance takes its footprint and bend from the rightward
+Run before touchdown. The fixed-length knee solve plants both feet with the
+front knee pointing ahead. Build the carry banks before the ground chops,
+which read this standing pose for their entry and return. Build the base shield strafe bank before the ground carry. The sword-only
+walk mirrors the opposite shield walk, including its stride and plants.
+Run reads `movement.crossoverRunLeftDistance` and `crossoverRunRightDistance`.
+Rebuild all three carry banks when tuning these strides. The ground carry test measures both views of the stance,
+foot plants and exact leg-mesh intersections during the crossover.
+
+The longitudinal one-handed Run samples the shoulder rhythm of the archived
+Kimodo take in `docs/assets/mixamo_slow_run_20261119/comparison_reference_v4.kf`.
+Sample both backward clocks when editing the chest or weapon arm. The carry
+test checks the shoulder lead, the wrist's lateral travel, the blade's pitch
+range and arm clearance against the bare humanoid meshes.
 
 ```sh
 python3 tools/build_ground_carry.py --check "$SWIM_SOURCE_DIR"
 python3 tools/test_ground_carry.py "$SWIM_SOURCE_DIR"
+# Rebuild both draw banks after changing the standing pose or ground gait curves.
+# Supply the blade mesh to include skin clearance in the grip and wrist checks.
+python3 tools/build_ground_carry.py --draw --check "$SWIM_SOURCE_DIR"
+python3 tools/test_ground_carry.py --draw "$SWIM_SOURCE_DIR" --sword "$SWIM_SOURCE_DIR/w_broadsword_leafblade.nif"
+python3 tools/check_project.py --test tools/test_ground_turn.lua
+python3 tools/build_armed_jump.py --check "$SWIM_SOURCE_DIR"
+python3 tools/build_armed_jump.py --shield --check "$SWIM_SOURCE_DIR"
+python3 tools/test_armed_jump.py
+python3 tools/check_project.py --test tools/test_running_jump_animation.lua tools/test_sprint_animation.lua
 python3 tools/build_ground_chops.py --check "$SWIM_SOURCE_DIR"
 python3 tools/test_ground_chops.py "$SWIM_SOURCE_DIR"
 python3 tools/check_project.py --test tools/test_ground_chop_animation.lua
 ```
+
+Build the shield gait posture before the ground cuts. The cut builder writes
+`requiem_ground_chops.kf` and `requiem_shield_chops.kf` for both views.
+Pass the same `--sword` and `--shield` meshes to `test_ground_chops.py`
+to check the blade against the shield rim throughout both cuts.
 
 The first-person cut builder also reads the stock `xbase_anim.1st.kf`.
 Both first-person skeletons use its armed stance. The builder transfers
@@ -3127,30 +3304,26 @@ python3 tools/test_guard_animation.py --meshes /path/to/extracted/meshes
 ```
 
 The builder reads baked clip timing from `combat.guard.animation`; rebuild after
-changing it. Official inputs/hash checks use the casting builder's three KF
+changing it. For one-handed Guard it also reads the corresponding third-person
+`requiem_ground_carry.kf`. Build the ground carry before Guard. Shield gait samples use their own approved
+arm reference under `docs/assets/shield_ground_20261201/sword_arm_reference`.
+After changing a shield gesture, rebuild the shield gait samples with `tools/build_shield_strafe.py --guard-facing`
+and the same extracted meshes directory. The one-hand check follows the grip
+and upper arm from the drawn stance through Guard and measures the blade in the
+actor’s forward frame. The bash checks measure extension, diagonal travel and
+shield facing from windup through follow-through on the source and gait poses.
+Official inputs/hash checks use the casting builder's three KF
 sources plus `xbase_animkna.1st.kf` for native beast FP unarmed stance geometry.
 Sword/supported one-hand checks require native `idle1h` left-chain rotations at
 every raise/hold/lower key. TP left elbow and wrist must stay below the shoulder
 and outside its lateral plane; inspect both side views and an intermediate
 raise on smooth male/female and beast bodies. Preserve the beast's native
-hunched stance instead of imposing the human wrist height. Retain all right-arm
-and other-family keys in a pre-task snapshot comparison. Original N'Garde may
-be inspected read-only in an isolated profile (sword mask12, supported mask14);
-do not restore its dependency or import its resources into the own set.
-The subsequent right-elbow correction supersedes right-arm retention only
-for TP sword/supported raise/lower: check an outward elbow below its shoulder
-and wrist swing below45 degrees, then reject the preceding inward-elbow pose.
-Retain the free left chain/fingers, other families and both FP files byte for
-byte. Inspect front/both sides and a frozen intermediate raise on Robert's,
-plus selected female/beast front/side views. Hand position and horizontal
-weapon direction remain; grip roll about the blade axis is allowed.
-For the following FP-lower/TP-higher refinement, both FP files intentionally
-change. Height outcome checks must reject the preceding poses while retaining
-the outward-elbow/wrist bounds. Independent native-parent FK comparison should
-confirm minus5 FP / plus5 TP vertical wrist movement, unchanged horizontal
-position and world grip. Retain left arms, fingers, other families and all
-markers/static transforms. Native-check sword/dagger in FP and TP front/right
-on smooth/beast bodies, plus selected female TP views.
+hunched stance instead of imposing the human wrist height. For the upright
+one-handed Guard, measure forward wrist reach and elbow height relative to the shoulder. Check the right wrist's local rotation against the drawn grip on
+every key, and the blade angle against the standing ground torso in TP and the
+native stance in FP. Inspect raising, holding and lowering from the front and
+side on bare bodies with a longsword and a dagger.
+
 FP greatsword/axe support couples the palm to authored enclosing finger curves:
 shaft along negative Hand Z at radial(5.72,2.12,0), whole left grasp rolled-35
 degrees about it, native axial station retained. Greatsword fingers curl more
@@ -4964,7 +5137,9 @@ Lua gameplay test run or ZIP is needed for these text-only changes.
 
 For a wardrobe fitting after character creation, open the ordinary console,
 enter `lua rqclothes` (also `lua requiemclothes`) and close the console.
-Each use adds one wrapped Ahemmusa dress and one plain linen Ahemmusa dress.
+Each use grants ten garments, including two Ahemmusa dresses, the Erabenimsun
+shirt and trousers, the Zainab skirt and two tops, the Urshilaku tunic and
+skirt, and the Mabrigash wrap tunic.
 The clothing list is
 `fittingClothes` in `scripts/Requiem/alteration_test_starter_global.lua`.
 The shared player hook sends a dedicated grant event and leaves the cumulative

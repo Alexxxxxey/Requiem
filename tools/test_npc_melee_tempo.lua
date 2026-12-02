@@ -123,6 +123,7 @@ near(f:play('chop start','chop max attack').speed,fallback,'armed creature remai
 f.actor.type=f.NPC;f.item=nil
 near(f:play('chop start','chop max attack',nil,'handtohand').speed,4*.75,'unarmed unchanged')
 f=fixture('straightSword1H');f.item.record.type=9;f.haste=20;f.slow=.75
+near(f:play('equip start','equip stop',nil,'bowandarrow').speed,4*14/27,'NPC bow equip')
 near(f:play('shoot start','shoot max attack',nil,'weaponbow').speed,
     4*balance.combat.rangedHandling.animationSpeedMultiplier.bow.heavy*1.2*.75,'ranged unchanged')
 f=fixture('straightSword1H')

@@ -33,8 +33,10 @@ function M.new(cfg, directional, selectGait)
     local idleSources = {}
     local previousPosition, previousCell, observedForward, observedSide
 
+    -- Bow gaits include the grip and the upper-body basis used by moving shots.
+    local bowGait = {runbackbow=true, runforwardbow=true}
     local function nativeMatches(name, profile)
-        return name and name:match('^'..(profile and profile.nativePrefix or 'runforward')) ~= nil
+        return name and not bowGait[name] and name:match('^'..(profile and profile.nativePrefix or 'runforward')) ~= nil
     end
 
     local function moving()
@@ -61,6 +63,11 @@ function M.new(cfg, directional, selectGait)
             return nil
         end
         local forward, side = context.forwardAxis or 0, context.sideAxis or 0
+        -- With smooth movement the armed backward carrier survives until the
+        -- engine commits to the strafe. Let the native side event take this loop.
+        if active and activeProfile == directional.profiles.back and not context.unarmed
+            and math.abs(forward) <= directional.inputThreshold and math.abs(side) > directional.inputThreshold
+            and anim.isPlaying(self,group) then return activeProfile end
         local key
         -- With dedicated diagonal clips off, sheathed rear diagonals share
         -- the straight Jog clock, including the analog arc between them.
@@ -286,6 +293,7 @@ function M.new(cfg, directional, selectGait)
     controller.addPlayBlendedAnimationHandler(function(name, options)
         if dispatching or options.skip or name == group then return end
         if name:match('^runforward') or directional and directional.enabled and name:match('^runback') then
+            if bowGait[name] then stop(false) end
             source = {group=name, options=copy(options)}
             viewSources[camera.getMode() == camera.MODE.FirstPerson] = source
             if pivotGroup and nativeMatches(name) and anim.isPlaying(self, pivotGroup) and moving()
@@ -377,6 +385,13 @@ function M.new(cfg, directional, selectGait)
     return {
         update = function(nextContext, dt)
             context = nextContext
+            if context.dodging and active then
+                -- The Dodge plays above Movement. Give the engine its original
+                -- Run loop back underneath, even if it keeps the same gait
+                -- through landing and never sends another playback request.
+                stop(true)
+                restoredGroup=nil
+            end
             if context.paused or not moving() then
                 releaseIfStopped(context.paused,false,true)
                 return
@@ -418,7 +433,14 @@ function M.new(cfg, directional, selectGait)
             if previousFirstPerson == true and not firstPerson then refreshThirdPerson = true end
             previousFirstPerson = firstPerson
             if firstPerson then stopPivot(); stop(false); return end
-            if refreshThirdPerson and not eligible then refreshThirdPerson = false end
+            local lower = anim.getActiveGroup(self, anim.BONE_GROUP.LowerBody)
+            if refreshThirdPerson then
+                -- Forward/back recovery must not replace a freshly submitted
+                -- native gait, or invent a forward carrier for pure side input.
+                local longitudinal = context.forward or wanted or context.nativePrefix == 'runback'
+                local nativeGait = lower and (lower:match('^run') or lower:match('^walk'))
+                if not eligible or not longitudinal or nativeGait then refreshThirdPerson = false end
+            end
             if refreshThirdPerson and anim.hasGroup(self, cfg.group) then
                 -- A view switch rebuilds the animation object without always
                 -- refreshing native logical movement. Re-submit movement once
@@ -436,8 +458,8 @@ function M.new(cfg, directional, selectGait)
                         blendMask=anim.BLEND_MASK.All, loops=LOOP_FOREVER, autoDisable=true}}
                 end
                 resumeNative(lastNativePhase or 0)
+                lower = anim.getActiveGroup(self, anim.BONE_GROUP.LowerBody)
             end
-            local lower = anim.getActiveGroup(self, anim.BONE_GROUP.LowerBody)
             local wasPivoting = pivotGroup ~= nil
             if updatePivot(dt, lower) then return end
             if wasPivoting then lower = anim.getActiveGroup(self, anim.BONE_GROUP.LowerBody) end
@@ -465,7 +487,14 @@ function M.new(cfg, directional, selectGait)
             -- Higher action lanes and first-person ownership remain untouched.
             if context.sprint and (not lower or lower=='' or lower=='idle'
                 or lower=='turnleft' or lower=='turnright') then
-                lower=context.nativePrefix or 'runforward'
+                lower=source and bowGait[source.group] and source.group or context.nativePrefix or 'runforward'
+            end
+            -- The sword carry can already own the legs during the native Run
+            -- entrance. Its underlying footstep clock still drives the handoff.
+            if source and (source.group=='runback1h' or source.group=='runforward1h')
+                and lower and lower:match('^requiemground'..source.group:sub(1,-3))
+                and anim.isPlaying(self,source.group) then
+                lower=source.group
             end
             if nativeMatches(lower,wanted) then
                 local options = source and source.group == lower and source.options
