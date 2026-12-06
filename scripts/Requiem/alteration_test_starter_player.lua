@@ -20,6 +20,7 @@ local allSkillsPending = false
 -- Explicit developer activation is saved only for continuing owned test effects
 -- (notably carry headroom). Loading never issues items or repeats stat setup.
 local testsActive = false
+local fittingCarryActive = false
 
 local function number(v, fallback)
     v = tonumber(v)
@@ -140,6 +141,7 @@ local function onConsoleCommand(_, command)
         return
     end
     if clothes then
+        fittingCarryActive = true
         core.sendGlobalEvent('RequiemClothingTestGrant', {actor=self.object})
         return
     end
@@ -150,13 +152,17 @@ end
 
 return {
     interfaceName='RequiemDeveloperTests',
-    interface={isActive=function()return testsActive end},
+    interface={
+        isActive=function()return testsActive end,
+        isCarryBonusActive=function()return testsActive or fittingCarryActive end,
+    },
     engineHandlers = {
         onUpdate = onUpdate,
         onConsoleCommand=onConsoleCommand,
-        onSave=function()return {testsActive=testsActive}end,
+        onSave=function()return {testsActive=testsActive, fittingCarryActive=fittingCarryActive}end,
         onLoad=function(data)
             testsActive=type(data)=='table' and data.testsActive==true
+            fittingCarryActive=type(data)=='table' and data.fittingCarryActive==true
             applied=false;refillDelay=nil;chargeSkillsPending=false;allSkillsPending=false
         end,
     },

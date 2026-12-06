@@ -474,7 +474,16 @@ local function grantFittingClothes(data)
     for _, id in ipairs(fittingClothes) do
         world.createObject(id, 1):moveInto(inventory)
     end
-    actor:sendEvent('RequiemClothingTestResult', {count=#fittingClothes})
+    local count = #fittingClothes
+    -- Authored jewelry has its own record IDs. Replacers keep their original IDs.
+    for _, record in pairs(types.Clothing.records) do
+        if (record.type == types.Clothing.TYPE.Ring and record.id:match('^rq_ring_'))
+            or (record.type == types.Clothing.TYPE.Amulet and record.id:match('^rq_amulet_')) then
+            world.createObject(record.id, 1):moveInto(inventory)
+            count = count + 1
+        end
+    end
+    actor:sendEvent('RequiemClothingTestResult', {count=count})
 end
 
 return {

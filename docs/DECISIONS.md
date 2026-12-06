@@ -2677,6 +2677,11 @@ class/sign/seal permissions and both languages/PC-gamepad branches.
 
 ## 2026-10-30 — Test kit only by console command — DECIDED / IMPLEMENTED
 
+2026-12-07 · DECIDED / IMPLEMENTED. The fitting command includes each original
+Requiem ring and amulet and activates the cumulative kit's configured carry
+allowance. The two commands share one allowance. The fitting command keeps
+its own grant event. [Test provisioning](DESIGN/ITEMS.md#console-only-test-provisioning--2026-10-30).
+
 2026-11-28 · DECIDED / IMPLEMENTED. Use a separate console command for
 the clothing currently under rework: `lua rqclothes` or `lua requiemclothes`.
 After character creation each request adds one of each fitting item. It has

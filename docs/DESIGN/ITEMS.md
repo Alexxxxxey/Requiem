@@ -250,6 +250,13 @@ highlights. [Remaining checks](../KNOWN_ISSUES.md#enchanted-item-sheen).
 
 ## Console-only test provisioning — 2026-10-30
 
+2026-12-07 · IMPLEMENTED / TESTED in OpenMW 0.51.0. After character creation,
+`lua rqclothes` grants the fitting wardrobe and one of every Requiem-authored
+ring and amulet. The current language addons supply 15 rings and six amulets.
+Vanilla jewelry with replacement models retains its original ID and stays outside
+the kit. The command activates the same saved carry allowance as `lua rqtest`.
+Both commands share one bonus. Only the full kit activates skill and spell setup.
+
 DECIDED / IMPLEMENTED; scoped console/consumer models and registration audit
 TESTED / PASS; native acceptance UNTESTED. The user moves all active
 test item/spell/skill provisioning behind lua requiemtest (alias lua rqtest)

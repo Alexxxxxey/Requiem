@@ -5159,7 +5159,9 @@ For a wardrobe fitting after character creation, open the ordinary console,
 enter `lua rqclothes` (also `lua requiemclothes`) and close the console.
 Each use grants the camp wardrobe, the wise woman's and Mabrigash seer's robes, and all ten pieces from the Grazelands,
 Ashlands and coastal travel outfits. The Grazelands and coastal mantles are built into their shirts.
-The clothing list is
+It also grants each original Requiem ring (`rq_ring_*`) and amulet
+(`rq_amulet_*`) from the active language addon and enables the shared +50,000
+carry allowance. The clothing list is
 `fittingClothes` in `scripts/Requiem/alteration_test_starter_global.lua`.
 The shared player hook sends a dedicated grant event and leaves the cumulative
 developer kit inactive. The BODY and CLOT records ship in all three Requiem

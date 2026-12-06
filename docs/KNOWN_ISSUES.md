@@ -8966,6 +8966,12 @@ done flags remain; no forced replay/reset or old-save migration.
 
 ## Console-only test kit — 2026-10-30
 
+2026-12-07 · TESTED in isolated OpenMW 0.51.0 with the RU addon. The fitting
+command handler granted 47 wardrobe pieces and 21 original jewelry items.
+Reported carry capacity rose from 150 to 50,150 while the full kit stayed
+inactive. The focused Lua test also covers restoring the allowance on load
+and using both commands together.
+
 IMPLEMENTED; scoped console/consumer models and registration audit TESTED / PASS;
 native acceptance UNTESTED. Full restart/new game without any test
 command must preserve normal starting skills/resources/encumbrance, ordinary

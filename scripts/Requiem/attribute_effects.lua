@@ -915,16 +915,16 @@ local function collectBonuses()
         local starterTestCfg = (((balance.magic or {}).alteration or {}).testBootstrap or {})
         local debugCarryWeight = 0.0
         local developer=I.RequiemDeveloperTests
-        local testsActive=developer and developer.isActive and developer.isActive()==true
-        if testsActive and starterTestCfg.enabled == true then
+        local carryActive = developer and developer.isCarryBonusActive()
+        if carryActive and starterTestCfg.enabled == true then
             debugCarryWeight = debugCarryWeight
                 + math.max(0.0, number(starterTestCfg.debugCarryWeightBonus, 0.0))
         end
-        if testsActive and testCfg.enabled == true then
+        if carryActive and testCfg.enabled == true then
             debugCarryWeight = debugCarryWeight
                 + math.max(0.0, number(testCfg.debugCarryWeightBonus, 0.0))
         end
-        if testsActive and marksmanTestCfg.enabled == true then
+        if carryActive and marksmanTestCfg.enabled == true then
             debugCarryWeight = debugCarryWeight
                 + math.max(0.0, number(marksmanTestCfg.debugCarryWeightBonus, 0.0))
         end

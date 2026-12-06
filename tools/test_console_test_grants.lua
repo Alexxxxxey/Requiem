@@ -63,13 +63,14 @@ assert(not api.interface.isActive() and #events==2 and skillCalls==4,
 finished=false
 api.engineHandlers.onConsoleCommand('', 'lua rqclothes')
 assert(#events==2 and printed[#printed]=='DeveloperTestGrantFinishChargen')
+assert(not api.interface.isCarryBonusActive())
 finished=true
 for _, name in ipairs({'lua RequiemClothes', 'rqclothes'}) do
     api.engineHandlers.onConsoleCommand('', name)
     local request=events[#events]
     assert(request.name=='RequiemClothingTestGrant' and request.data.actor==player.object)
     api.engineHandlers.onUpdate(1)
-    assert(not api.interface.isActive() and skillCalls==4 and spellsAdded==2)
+    assert(api.interface.isCarryBonusActive() and not api.interface.isActive() and skillCalls==4 and spellsAdded==2)
 end
 assert(#events==4, 'Each explicit wardrobe command requests only the fitting clothes')
 
@@ -84,9 +85,16 @@ setmetatable(env,{__index=_G})
 local chunk=assert(loadstring('return function()\n'..body..'\n    end\n    return bonuses\nend'))
 setfenv(chunk,env);local collect=chunk()
 assert(collect().carryWeight==nil,'Fresh normal gameplay cannot receive test carry weight')
-env.I.RequiemDeveloperTests={isActive=function()return false end}
+env.I.RequiemDeveloperTests=api.interface
+local fittingSave=api.engineHandlers.onSave()
+api.engineHandlers.onLoad(nil)
 assert(collect().carryWeight==nil)
-env.I.RequiemDeveloperTests.isActive=function()return true end
+api.engineHandlers.onLoad(fittingSave)
+assert(not api.interface.isActive() and #events==4)
+assert(collect().carryWeight==50000 and collect().debugCarryWeight==50000)
+api.engineHandlers.onConsoleCommand('lua','rqtest')
+assert(api.interface.isActive() and collect().carryWeight==50000, 'Both commands share a single carry allowance')
+api.engineHandlers.onLoad(saved)
 assert(collect().carryWeight==50000 and collect().debugCarryWeight==50000)
 env.self.type='npc';assert(collect().carryWeight==nil,'NPCs never inherit developer player headroom')
 
