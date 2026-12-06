@@ -3,6 +3,7 @@ local categories = {
     req_ahem_robert_wrap = 'Dress',
     req_ahem_robert_linen = 'Dress',
     req_tel_n3_gown = 'Dress',
+    req_redoran_n3_gown = 'Dress',
     req_ash_road_headwrap = 'Headwear',
     -- Pants entries use the native outer slot to cover detachable shirt panels.
     req_coast_road_trousers = 'Pants',

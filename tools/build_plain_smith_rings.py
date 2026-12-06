@@ -23,8 +23,8 @@ TEXTURE = ROOT / 'textures/Requiem/smith_rings'
 METALS = {
     'copper': ((169, 91, 62), .36, .12),
     'iron': ((90, 86, 82), .41, .105),
-    'silver': ((187, 194, 198), .17, .135),
-    'steel': ((143, 151, 155), .21, .15),
+    'silver': ((187, 194, 198), .28, .135),
+    'steel': ((143, 151, 155), .26, .15),
     'gold': ((185, 149, 96), .40, .12),
     'ebony': ((49, 47, 54), .49, .15),
 }
@@ -36,6 +36,13 @@ FP_RADII = (
     (.690,.691,.735,.750,.749,.760,.824,.780,.700,.638,.590,.609,.681,.690,.740,.698),
     (.680,.669,.718,.713,.726,.733,.786,.746,.655,.630,.584,.601,.704,.705,.745,.695),
     (.658,.631,.665,.652,.674,.691,.752,.710,.636,.645,.598,.614,.711,.701,.732,.692),
+)
+# Third-person Robert index fingers, sampled at the same angles on both bodies.
+TP_SECTION_X = (1.32, 1.60, 1.88)
+TP_RADII = (
+    (.685,.647,.696,.664,.698,.719,.820,.782,.687,.691,.594,.597,.674,.665,.744,.698),
+    (.682,.649,.675,.641,.674,.697,.776,.741,.680,.701,.605,.609,.685,.675,.746,.706),
+    (.663,.631,.642,.611,.641,.651,.755,.689,.673,.691,.614,.620,.696,.680,.749,.710),
 )
 
 
@@ -107,18 +114,20 @@ def fitted(points, view, side):
     px, py, axial = points.T
     sign = 1 if side == 'r' else -1
     if view == 'tp':
-        return np.column_stack((1.60+axial, -.333-py*.810/.84, sign*.109+px*.834/.84))
+        stations, radii, cy, cz = TP_SECTION_X, TP_RADII, -.333, .109
+    else:
+        stations, radii, cy, cz = FP_SECTION_X, FP_RADII, -.15, -.015
 
     distance = np.hypot(px, py)
     angle = np.arctan2(py, sign*px)
-    samples = np.arange(len(FP_RADII[0])) * math.tau / len(FP_RADII[0])
-    near, middle, far = [np.interp(angle, samples, row, period=math.tau) for row in FP_RADII]
-    x = FP_SECTION_X[1] + axial
-    fraction = (x-FP_SECTION_X[1])/(FP_SECTION_X[2]-FP_SECTION_X[1])
+    samples = np.arange(len(radii[0])) * math.tau / len(radii[0])
+    near, middle, far = [np.interp(angle, samples, row, period=math.tau) for row in radii]
+    x = stations[1] + axial
+    fraction = (x-stations[1])/(stations[2]-stations[1])
     bore = middle + np.where(fraction < 0, middle-near, far-middle)*fraction
     # Change the inside contour while preserving the thickness and relief.
     scale = (bore + distance - .84)/distance
-    return np.column_stack((x, -.15-py*scale, -sign*.015+px*scale))
+    return np.column_stack((x, cy-py*scale, sign*cz+px*scale))
 
 
 def model(metal, points, faces, uv):

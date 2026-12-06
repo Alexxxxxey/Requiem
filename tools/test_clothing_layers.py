@@ -211,6 +211,7 @@ def test_clothing_layers():
             ('Hlaalu', 'hlaalu', 'gala_shoes', 'Парадные туфли Хлаалу', 'Hlaalu gala shoes'),
             ('RedoranTown', 'redoran', 'gala_shoes', 'Парадные туфли Редорана', 'Redoran gala shoes'),
             ('TelvanniTown', 'tel', 'gala_shoes', 'Парадные туфли Телванни', 'Telvanni gala shoes'),
+            ('TelvanniTown', 'tel', 'court_slippers', 'Парчовые туфли Телванни', 'Telvanni brocade slippers'),
             ('RedoranTown', 'redoran', 'artisan_boots', 'Рабочие ботинки Редорана', 'Redoran artisan boots'),
             ('RedoranTown', 'redoran', 'everyday_boots', 'Повседневные ботинки Редорана', 'Redoran everyday boots'),
             ('RedoranTown', 'redoran', 'n1_noble_shoes', 'Туфли Редорана с продольным швом', 'Redoran centre-seam shoes'),
@@ -243,10 +244,11 @@ def test_clothing_layers():
                         'fore strap', 'instep strap', 'heel sling', 'strap rivets')
                 assert set(names) == {f'Tri Left Foot 1 Requiem Hlaalu {side} {cut}'
                                       for side in ('Right', 'Left') for cut in cuts}
-            elif mesh in ('gala_shoes', 'dress_shoes', 'reception_shoes', 'ceremony_shoes', 'daily_shoes', 'everyday_boots', 'artisan_boots', 't1_shoes', 't2_work_shoes', 't3_dress_shoes', 'n1_daily_shoes', 'n2_reception', 'n3_ceremony', 'n1_noble_shoes'):
+            elif mesh in ('court_slippers', 'gala_shoes', 'dress_shoes', 'reception_shoes', 'ceremony_shoes', 'daily_shoes', 'everyday_boots', 'artisan_boots', 't1_shoes', 't2_work_shoes', 't3_dress_shoes', 'n1_daily_shoes', 'n2_reception', 'n3_ceremony', 'n1_noble_shoes'):
                 details = {
                     'req_hlaalu_gala_shoes': ('ornamental facing', 'inner facing', 'clasp and setting'),
                     'req_redoran_gala_shoes': ('ornamental facing', 'inner facing', 'clasp and setting'),
+                    'req_tel_court_slippers': ('low-cut upper', 'ornamental facing', 'clasp and setting'),
                     'req_tel_gala_shoes': ('ornamental facing', 'inner facing', 'clasp and setting'),
                     'req_hlaalu_dress_shoes': ('split vamp',),
                     'req_redoran_dress_shoes': ('dress vamp', 'stitched toe cap'),
@@ -339,7 +341,7 @@ def test_clothing_layers():
 
     for mesh in ('gala_shoes', 'work_shoes', 'dress_shoes', 'sandals', 'reception_shoes', 'ceremony_shoes', 'daily_shoes'):
         check_footwear_outsoles(ROOT / f'meshes/Requiem/Hlaalu/{mesh}.nif')
-    for mesh in ('gala_shoes', 't1_shoes', 't2_work_shoes', 't3_dress_shoes', 'n1_daily_shoes', 'n2_reception', 'n3_ceremony'):
+    for mesh in ('court_slippers', 'gala_shoes', 't1_shoes', 't2_work_shoes', 't3_dress_shoes', 'n1_daily_shoes', 'n2_reception', 'n3_ceremony'):
         check_footwear_outsoles(ROOT / f'meshes/Requiem/TelvanniTown/{mesh}.nif')
     for mesh in ('gala_shoes', 'everyday_boots', 'dress_shoes', 'artisan_boots', 'n1_noble_shoes', 'n2_reception', 'n3_ceremony'):
         check_footwear_outsoles(ROOT / f'meshes/Requiem/RedoranTown/{mesh}.nif')

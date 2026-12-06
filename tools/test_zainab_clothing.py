@@ -57,6 +57,37 @@ def test_linen_binding_weave():
     assert checked >= 1, 'No linen binding in the standalone Zainab shirt'
 
 
+def test_linen_front_uv_continuity():
+    mesh = ROOT / 'meshes/Requiem/Zainab/blouse.nif'
+    linen, = (vertices for name, vertices, _ in surfaces(mesh)
+              if Path(name.replace('\\', '/')).name == 'linen.dds')
+    # The shirt front and its extension to the collar are one piece of linen.
+    # UV splits at the sleeves or on the separate collar binding are intentional.
+    front = linen[(abs(linen[:, 0]) < 7) & (linen[:, 1] > 3) & (linen[:, 2] > 108)]
+    assert len(front) > 0
+    positions = np.unique(front[:, :3], axis=0)
+    samples = np.unique(front[:, [0, 1, 2, 6, 7]], axis=0)
+    assert len(samples) == len(positions), 'The linen weave breaks below the collar'
+
+
+def test_wrap_neckline_cut():
+    mesh = ROOT / 'meshes/Requiem/Zainab/layered.nif'
+    trim = np.vstack([vertices for name, vertices, _ in surfaces(mesh)
+                      if Path(name.replace('\\', '/')).name == 'vest_binding.dds'])
+    x, y, z = trim[:, :3].T
+    # Follow the inner gold edge from the upper chest to the shoulder turn.
+    front = (y > 2.9) & (z > 112) & (abs(x) < 8) & (abs(trim[:, 6] - .0275) < .004)
+    slopes = []
+    for side in (-1, 1):
+        points = np.unique(trim[front & (side * x > 0), :3], axis=0)
+        assert len(points) >= 3 and np.ptp(points[:, 2]) > 3
+        slope, intercept = np.polyfit(points[:, 2], points[:, 0], 1)
+        deviation = points[:, 0] - (slope * points[:, 2] + intercept)
+        assert abs(deviation).max() < .08, 'Wavy edge on the red wrap neckline'
+        slopes.append(side * slope)
+    assert min(slopes) > 0 and abs(slopes[0] - slopes[1]) < .05
+
+
 def test_neckline_coverage():
     # Equipping the shirt removes Robert's Chest. Only the Neck can cover the
     # opening between the head and the linen in a view from above.
@@ -117,5 +148,7 @@ def test_zainab_clothing():
 if __name__ == '__main__':
     test_zainab_clothing()
     test_linen_binding_weave()
+    test_linen_front_uv_continuity()
+    test_wrap_neckline_cut()
     test_neckline_coverage()
-    print('PASS: neck coverage, linen weave, shared shirt geometry, skin and materials, and three localized items.')
+    print('PASS: neck coverage, straight wrap neckline, linen weave, shared shirt geometry, skin and materials, and three localized items.')

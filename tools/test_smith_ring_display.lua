@@ -40,13 +40,53 @@ handlers=dofile('scripts/Requiem/smith_rings_actor.lua').engineHandlers
 handlers.onUpdate(1);assert(effects[l][1]:match('gold_tp_l%.nif$'))
 print('PASS: player/NPC ring meshes, two slots, camera, gloves, stable display and cleanup')
 
+-- Quest and museum copies use the same presentation while retaining separate item IDs.
+for _,pair in ipairs({
+    {'moon_and_star','c_ring_moonnstar'}, {'bm_ring_hircine','c_ring_hircine'},
+    {'blood ring','artifact_bloodring_01'}, {'artifact_blood_ring','artifact_bloodring_01'},
+    {'soul ring','artifact_ring_soul_01'}, {'artifact_soul_ring','artifact_ring_soul_01'},
+    {'heart ring','artifact_amulet_hring_01'}, {'artifact_heart_ring','artifact_amulet_hring_01'},
+    {'ring_phynaster_unique_x','c_art_ring_phynaster'}, {'ring_vampiric_unique_x','c_art_ring_vampiric'},
+    {'ring_warlock_unique_x','c_art_ring_warlock'},
+}) do
+    equipment[1]={recordId=pair[1]}
+    handlers.onUpdate(1)
+    assert(effects[l][1]=='meshes/Requiem/smith_rings/artifacts/' .. pair[2] .. '_tp_l.nif')
+end
+equipment[1]={recordId='mazed_band'}
+handlers.onUpdate(1)
+assert(not effects[l])
+
+
+
+-- Each craftsman's setting can replace a plain ring without clearing the other hand.
+for _, design in ipairs({'copper_garnet','silver_moonstone','gold_onyx','copper_jade',
+                         'silver_garnet','copper_onyx','gold_diamond','silver_sapphire','ebony_garnet'}) do
+    equipment[1]={recordId='rq_ring_' .. design}
+    equipment[2]={recordId='rq_ring_gold_diamond'}
+    handlers.onUpdate(1)
+    assert(effects[l][1]:match(design .. '_tp_l%.nif$'))
+    assert(effects[r][1]:match('gold_diamond_tp_r%.nif$'))
+end
+handlers.onInactive()
+isPlayer=true
+handlers=dofile('scripts/Requiem/smith_rings_actor.lua').engineHandlers
+handlers.onUpdate(1)
+assert(effects[l][1]:match('ebony_garnet_fp_l%.nif$') and effects[r][1]:match('gold_diamond_fp_r%.nif$'))
+equipment[4]={}
+handlers.onUpdate(1)
+assert(effects[l] and not effects[r])
+equipment[4], equipment[1], equipment[2]=nil,nil,nil
+handlers.onInactive()
+isPlayer=false
+handlers=dofile('scripts/Requiem/smith_rings_actor.lua').engineHandlers
 
 local crescent = 'RqSmithAmulet'
 equipment[5] = {recordId='rq_amulet_copper_crescent'}
-local function expectFit(key)
+local function expectFit(key, pendant)
     handlers.onUpdate(1)
     if not key then assert(not effects[crescent]) return end
-    assert(effects[crescent][1] == 'meshes/Requiem/smith_amulets/crescent/' .. key .. '.nif')
+    assert(effects[crescent][1] == 'meshes/Requiem/smith_amulets/' .. (pendant or 'crescent') .. '/' .. key .. '.nif')
     assert(effects[crescent][2] == 'Bip01 Spine2')
 end
 expectFit('bare_f')
@@ -57,6 +97,13 @@ expectFit('req_zainab_linen_shirt')
 equipment[8]={recordId='req_ahem_robert_linen'}
 expectFit('req_ahem_robert_linen')
 equipment[7]={recordId='req_ash_wise_robe'}
+expectFit('req_ash_wise_robe')
+for _, pendant in ipairs({'iron_link','silver_feather','copper_tube','steel_fork','ebony_drop'}) do
+    equipment[5]={recordId='rq_amulet_' .. pendant}
+    expectFit('req_ash_wise_robe', pendant)
+    expectFit('req_ash_wise_robe', pendant)
+end
+equipment[5]={recordId='rq_amulet_copper_crescent'}
 expectFit('req_ash_wise_robe')
 local count=calls
 expectFit('req_ash_wise_robe')

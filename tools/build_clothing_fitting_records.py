@@ -8,6 +8,7 @@ from build_ingredient_harvest_patch import ADDONS, Record, header_count, records
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'docs/assets/character_visuals'
 DRESSES = (
+    ('req_redoran_n3_gown', 'RedoranCourt/ceremonial_gown.nif', 'Торжественное платье Редорана', 'Redoran ceremonial gown'),
     ('req_tel_n3_gown', 'TelvanniCourt/ceremonial_gown.nif', 'Торжественное платье Телванни', 'Telvanni ceremonial gown'),
     ('req_ahem_robert_wrap', 'Ahemmusa/wrapped.nif', 'Платье Ахеммуза с обмоткой', 'Ahemmusa dress with hip wrap'),
     ('req_ahem_robert_linen', 'Ahemmusa/plain.nif', 'Льняное платье Ахеммуза', 'Ahemmusa linen dress'),
@@ -165,6 +166,7 @@ def fitting_records(english):
         ('Hlaalu', 'hlaalu', 'gala_shoes', 'Парадные туфли Хлаалу', 'Hlaalu gala shoes'),
         ('RedoranTown', 'redoran', 'gala_shoes', 'Парадные туфли Редорана', 'Redoran gala shoes'),
         ('TelvanniTown', 'tel', 'gala_shoes', 'Парадные туфли Телванни', 'Telvanni gala shoes'),
+        ('TelvanniTown', 'tel', 'court_slippers', 'Парчовые туфли Телванни', 'Telvanni brocade slippers'),
         ('RedoranTown', 'redoran', 'artisan_boots', 'Рабочие ботинки Редорана', 'Redoran artisan boots'),
         ('RedoranTown', 'redoran', 'everyday_boots', 'Повседневные ботинки Редорана', 'Redoran everyday boots'),
         ('RedoranTown', 'redoran', 'n1_noble_shoes', 'Туфли Редорана с продольным швом', 'Redoran centre-seam shoes'),

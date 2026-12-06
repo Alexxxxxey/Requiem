@@ -5,13 +5,43 @@ local anim = require('openmw.animation')
 local camera = types.Player.objectIsInstance(self) and require('openmw.camera')
 local Actor = types.Actor
 local slot = Actor.EQUIPMENT_SLOT
-local metals = {copper=true, iron=true, silver=true, steel=true, gold=true, ebony=true}
+local ringModels = {
+    rq_ring_plain_copper='copper', rq_ring_plain_iron='iron', rq_ring_plain_silver='silver',
+    rq_ring_plain_steel='steel', rq_ring_plain_gold='gold', rq_ring_plain_ebony='ebony',
+    rq_ring_copper_garnet='copper_garnet', rq_ring_silver_moonstone='silver_moonstone',
+    rq_ring_gold_onyx='gold_onyx', rq_ring_copper_jade='copper_jade',
+    rq_ring_silver_garnet='silver_garnet', rq_ring_copper_onyx='copper_onyx',
+    rq_ring_gold_diamond='gold_diamond', rq_ring_silver_sapphire='silver_sapphire',
+    rq_ring_ebony_garnet='ebony_garnet',
+    moon_and_star='artifacts/c_ring_moonnstar', bm_ring_hircine='artifacts/c_ring_hircine',
+    ['blood ring']='artifacts/artifact_bloodring_01', artifact_blood_ring='artifacts/artifact_bloodring_01',
+    ['soul ring']='artifacts/artifact_ring_soul_01', artifact_soul_ring='artifacts/artifact_ring_soul_01',
+    ['heart ring']='artifacts/artifact_amulet_hring_01', artifact_heart_ring='artifacts/artifact_amulet_hring_01',
+    ring_denstagmer_unique='artifacts/c_art_ring_denstagmer',
+    ring_khajiit_unique='artifacts/c_art_ring_khajiit',
+    ring_mentor_unique='artifacts/c_art_ring_mentor',
+    ring_phynaster_unique='artifacts/c_art_ring_phynaster',
+    ring_phynaster_unique_x='artifacts/c_art_ring_phynaster',
+    ring_surrounding_unique='artifacts/c_art_ring_surrounding',
+    ring_vampiric_unique='artifacts/c_art_ring_vampiric',
+    ring_vampiric_unique_x='artifacts/c_art_ring_vampiric',
+    ring_warlock_unique='artifacts/c_art_ring_warlock',
+    ring_warlock_unique_x='artifacts/c_art_ring_warlock',
+    ring_wind_unique='artifacts/c_art_ring_wind',
+}
 local hands = {
     {ring=slot.LeftRing, glove=slot.LeftGauntlet, bone='Bip01 L Finger1', side='l', id='RqSmithRingLeft'},
     {ring=slot.RightRing, glove=slot.RightGauntlet, bone='Bip01 R Finger1', side='r', id='RqSmithRingRight'},
 }
 local amuletId = 'RqSmithAmulet'
-local pendants = {rq_amulet_copper_crescent='crescent'}
+local pendants = {
+    rq_amulet_copper_crescent='crescent',
+    rq_amulet_iron_link='iron_link',
+    rq_amulet_silver_feather='silver_feather',
+    rq_amulet_copper_tube='copper_tube',
+    rq_amulet_steel_fork='steel_fork',
+    rq_amulet_ebony_drop='ebony_drop',
+}
 local amuletBone = 'Bip01 Spine2'
 local garmentSlots = {slot.Robe, slot.Skirt, slot.Shirt}
 local garmentFits = {
@@ -70,10 +100,10 @@ local function update(dt)
     local view = camera and camera.getMode() == camera.MODE.FirstPerson and 'fp' or 'tp'
     for _, hand in ipairs(hands) do
         local ring = Actor.getEquipment(self, hand.ring)
-        local metal = ring and ring.recordId:match('^rq_ring_plain_([a-z]+)$')
+        local design = ringModels[sourceId(ring)]
         local model
-        if metals[metal] and not Actor.getEquipment(self, hand.glove) then
-            model = 'meshes/Requiem/smith_rings/' .. metal .. '_' .. view .. '_' .. hand.side .. '.nif'
+        if design and not Actor.getEquipment(self, hand.glove) then
+            model = 'meshes/Requiem/smith_rings/' .. design .. '_' .. view .. '_' .. hand.side .. '.nif'
         end
         if hand.shown and (model ~= hand.shown or cell ~= lastCell) then
             anim.removeVfx(self, hand.id)
