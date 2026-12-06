@@ -1,12 +1,14 @@
 -- Two occupied slots, camera switches, a single covered hand and load cleanup.
 local equipment, effects = {}, {}
 local cell = {cell='exterior'}
-local mode, isPlayer = 1, true
+local mode, isPlayer, isMale = 1, true, false
 local calls = 0
 package.loaded['openmw.self'] = cell
 package.loaded['openmw.types'] = {
     Player={objectIsInstance=function() return isPlayer end},
-    Actor={EQUIPMENT_SLOT={LeftRing=1, RightRing=2, LeftGauntlet=3, RightGauntlet=4},
+    NPC={record=function() return {isMale=isMale} end},
+    Actor={EQUIPMENT_SLOT={LeftRing=1, RightRing=2, LeftGauntlet=3, RightGauntlet=4,
+        Amulet=5, Cuirass=6, Robe=7, Skirt=8, Shirt=9},
         getEquipment=function(_,s) return equipment[s] end},
 }
 package.loaded['openmw.camera'] = {MODE={FirstPerson=1}, getMode=function() return mode end}
@@ -37,3 +39,46 @@ mode=1;isPlayer=false
 handlers=dofile('scripts/Requiem/smith_rings_actor.lua').engineHandlers
 handlers.onUpdate(1);assert(effects[l][1]:match('gold_tp_l%.nif$'))
 print('PASS: player/NPC ring meshes, two slots, camera, gloves, stable display and cleanup')
+
+
+local crescent = 'RqSmithAmulet'
+equipment[5] = {recordId='rq_amulet_copper_crescent'}
+local function expectFit(key)
+    handlers.onUpdate(1)
+    if not key then assert(not effects[crescent]) return end
+    assert(effects[crescent][1] == 'meshes/Requiem/smith_amulets/crescent/' .. key .. '.nif')
+    assert(effects[crescent][2] == 'Bip01 Spine2')
+end
+expectFit('bare_f')
+equipment[9]={recordId='req_zainab_linen_shirt'}
+expectFit('req_zainab_linen_shirt')
+equipment[7]={recordId='req_ash_road_trousers'}
+expectFit('req_zainab_linen_shirt')
+equipment[8]={recordId='req_ahem_robert_linen'}
+expectFit('req_ahem_robert_linen')
+equipment[7]={recordId='req_ash_wise_robe'}
+expectFit('req_ash_wise_robe')
+local count=calls
+expectFit('req_ash_wise_robe')
+assert(calls==count)
+cell.cell='interior'
+expectFit('req_ash_wise_robe')
+assert(calls>count)
+equipment[6]={recordId='iron_cuirass'}
+expectFit(nil)
+equipment[6],equipment[7],equipment[8],equipment[9]=nil,nil,nil,nil
+isMale=true
+expectFit('bare_m')
+handlers.onInactive()
+assert(not next(effects))
+isPlayer=true
+handlers=dofile('scripts/Requiem/smith_rings_actor.lua').engineHandlers
+expectFit(nil)
+mode=2
+expectFit('bare_m')
+handlers.onLoad()
+assert(not next(effects))
+expectFit('bare_m')
+equipment[5]=nil
+expectFit(nil)
+print('PASS: amulet slot, outfit changes, sex, camera, cuirass, cell and reload')

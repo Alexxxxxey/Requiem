@@ -1,8 +1,9 @@
-"""Check that adding the Zainab tunic preserves the complete wearable shirt."""
+"""Check the worn Zainab shirts, their shared linen and the visible neck opening."""
+import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from build_clothing_fitting_records import ADDONS, CLOTHING_DATA, ROOT, ZAINAB
 from build_ingredient_harvest_patch import records
@@ -56,6 +57,33 @@ def test_linen_binding_weave():
     assert checked >= 1, 'No linen binding in the standalone Zainab shirt'
 
 
+def test_neckline_coverage():
+    # Equipping the shirt removes Robert's Chest. Only the Neck can cover the
+    # opening between the head and the linen in a view from above.
+    reference = ROOT / 'docs/assets/bodies/female_fit_v1/robert_frame_study_v1/source_body.json'
+    neck = next(m for m in json.loads(reference.read_text())['meshes'] if m['name'] == 'Tri Neck')
+    mask = Image.new('1', (320, 320))
+    draw = ImageDraw.Draw(mask)
+    centre = np.array([0, 1.3])
+    scale = 20  # pixels per model unit
+
+    def cover(vertices, faces):
+        pixels = np.rint((vertices[:, :2] - centre) * scale + 160).astype(int)
+        for face in faces:
+            draw.polygon([tuple(pixels[index]) for index in face], fill=1)
+
+    cover(np.asarray(neck['vertices']), neck['faces'])
+    for _, vertices, faces in surfaces(ROOT / 'meshes/Requiem/Zainab/blouse.nif'):
+        # Exclude fabric lower on the chest that would hide the hole in projection.
+        upper = (vertices[faces, 2].min(axis=1) > 109) & (abs(vertices[faces, 0]).max(axis=1) < 11)
+        cover(vertices, faces[upper])
+
+    y, x = np.indices(mask.size)
+    radius = np.hypot(x - 160, y - 160) / scale
+    # Sample the collar around the neck, outside the opening for the head.
+    assert np.asarray(mask)[(radius >= 4) & (radius <= 6.5)].all(), 'Gap between the shirt and Robert neck'
+
+
 def test_zainab_clothing():
     directory = ROOT / 'meshes/Requiem/Zainab'
     shirt = _native_surface_blocks((directory / 'blouse.nif').read_bytes())
@@ -89,4 +117,5 @@ def test_zainab_clothing():
 if __name__ == '__main__':
     test_zainab_clothing()
     test_linen_binding_weave()
-    print('PASS: linen binding weave; common Zainab shirt geometry, UVs, skin and materials; three localized items.')
+    test_neckline_coverage()
+    print('PASS: neck coverage, linen weave, shared shirt geometry, skin and materials, and three localized items.')

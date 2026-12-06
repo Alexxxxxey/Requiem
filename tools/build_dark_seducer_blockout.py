@@ -33,8 +33,9 @@ def export_body(source, expected_mesh_count=17):
         reader.pos = match.start()
         kind = reader.string()
         if kind == 'NiStencilProperty':
-            end = matches[index + 1].start()
-            stencil_modes[index] = struct.unpack_from('<I', data, end - 4)[0]
+            reader.string()
+            reader.take('iiHBIiIIII')
+            stencil_modes[index] = reader.take('I')
             continue
         if kind not in ('NiNode', 'NiTriShape'):
             continue
