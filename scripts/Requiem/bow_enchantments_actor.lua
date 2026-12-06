@@ -210,7 +210,8 @@ function M.prepared(target,data)
     elseif not profile.generic then row.custom=data.custom;queueCustom(target,row) end
 end
 function M.update(target,dt)
-    if core.isWorldPaused() or not dt or dt<=0 then return end
+    if not next(pending) and not next(shieldOutbox) then return end
+    if not dt or dt<=0 or core.isWorldPaused() then return end
     for _,row in pairs(shieldOutbox)do
         if row.restart then row.restart=nil;sendShield(row.data)end
     end

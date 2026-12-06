@@ -45,7 +45,7 @@ package.loaded['openmw.types']={Actor={STANCE={Nothing=0,Weapon=1},getStance=fun
  getCurrentSpeed=function()return 100 end}}
 local outfit,carried,offHand
 local types=package.loaded['openmw.types']
-types.Weapon={TYPE={MarksmanBow=9},record=function(item)return item end,objectIsInstance=function(item)return item==carried end}
+types.Weapon={TYPE={MarksmanBow=9,LongBladeOneHand=1},record=function(item)return item end,objectIsInstance=function(item)return item==carried end}
 types.Armor={TYPE={Shield=1},objectIsInstance=function(item)return item==offHand end,
  record=function(item)return item end}
 types.Actor.EQUIPMENT_SLOT={Skirt=8,CarriedRight=16,CarriedLeft=17}
@@ -55,7 +55,8 @@ types.Actor.getEquipment=function(_,slot)
  assert(slot==8);return outfit
 end
 types.NPC={record=function()return {isMale=false}end}
-local presenter=require('scripts.Requiem.crouch_walk_animation').new(cfg,.05,nil,require('scripts.Requiem.dress_gait'))
+local transfer=false
+local presenter=require('scripts.Requiem.crouch_walk_animation').new(cfg,.05,nil,require('scripts.Requiem.dress_gait'),function() return transfer end)
 local function native(name,priority)
  controller.playBlendedAnimation(name,{priority=priority,blendMask=15,startKey='start',stopKey='stop',loops=999})
 end
@@ -129,6 +130,30 @@ local function transitionFixture()
  native('idlesneak',2);step(0,.1)
  assert(states.requiemcrouchidle)
 end
+-- Input can precede the engine's idle change. Keep the kneel visible until
+-- the native request arrives, without replaying idle or holding a stale pose.
+transitionFixture()
+self.controls.sneak=false
+step(0,1/60)
+assert(anim.getActiveGroup()=='requiemcrouchidle')
+native('idle',2)
+assert(plays[#plays].departing.idle)
+step(0,1/60)
+assert(anim.getActiveGroup()=='idle' and count('idle')==1)
+transitionFixture()
+self.controls.sneak=false
+step(0,1/60)
+self.controls.sneak=true
+step(0,1/60)
+assert(count('requiemcrouchidle')==1 and states.requiemcrouchidle)
+self.controls.sneak=false
+step(0,2/60)
+assert(not states.requiemcrouchidle,'missing standing idle stranded the kneel')
+transitionFixture()
+self.controls.sneak=false
+self.controls.movement=1
+step(0,1/60)
+assert(not states.requiemcrouchidle,'waiting for standing idle delayed movement')
 for _,running in ipairs({false,true})do
  for _,direction in ipairs({'forward','back','left','right'})do
  transitionFixture();self.controls.run=running
@@ -194,34 +219,97 @@ assert(not states[quick.standingRight] and anim.getActiveGroup()=='idle','veto l
 -- Real drawn equipment adopts the same stance and foot clock. Native carriers
 -- vary by grip and may ask for the legs alone (crossbow).
 for _,grip in ipairs({'1h','2c','2w'}) do
- transitionFixture();carried={};stance=1;step(0,.1)
- assert(anim.getActiveGroup()=='requiemcrouchidlearmed')
- step(80,.4);assert(anim.getActiveGroup()==cfg.turn.right..'armed')
- step(0,1);assert(anim.getActiveGroup()=='requiemcrouchidlearmed')
+ local suffix=grip=='1h' and 'sword' or 'armed'
+ transitionFixture();carried={type=grip=='1h' and 1 or 2};stance=1;step(0,.1)
+ assert(anim.getActiveGroup()==('requiemcrouchidle'..suffix))
+ step(80,.4);assert(anim.getActiveGroup()==cfg.turn.right..suffix)
+ step(0,1);assert(anim.getActiveGroup()==('requiemcrouchidle'..suffix))
  self.controls.sideMovement=-1
  controller.playBlendedAnimation('sneakleft'..grip,{priority=5,blendMask=1})
- step(0,.1);assert(anim.getActiveGroup()=='requiemcrouchleftarmed' and plays[#plays].options.blendMask==15)
- local clock=states.requiemcrouchleftarmed.time
+ step(0,.1);assert(anim.getActiveGroup()==('requiemcrouchleft'..suffix) and plays[#plays].options.blendMask==15)
+ local clock=states['requiemcrouchleft'..suffix].time
  self.controls.run=true;presenter.update(false,1/60)
- assert(anim.getActiveGroup()=='requiemcrouchrunleftarmed')
+ assert(anim.getActiveGroup()==('requiemcrouchrunleft'..suffix))
  assert(math.abs(plays[#plays].options.startPoint-(clock/3.6+cfg.runPhaseOffset.left)%1)<1e-6)
  self.controls.run=false;self.controls.sideMovement=0;self.controls.movement=1
  native('sneakforward'..grip,5);step(0,.1)
- assert(anim.getActiveGroup()=='requiemcrouchforwardarmed')
+ assert(anim.getActiveGroup()==('requiemcrouchforward'..suffix))
  outfit={recordId='req_ahem_robert_wrap'};step(0,.1)
- assert(anim.getActiveGroup()=='requiemcrouchforwarddressarmed')
+ assert(anim.getActiveGroup()==('requiemcrouchforwarddress'..suffix))
  if grip=='1h' then
   offHand={type=types.Armor.TYPE.Shield};step(0,.1)
   assert(anim.getActiveGroup()=='requiemcrouchforwarddressarmedshield')
-  offHand=nil;step(0,.1);assert(anim.getActiveGroup()=='requiemcrouchforwarddressarmed')
+  offHand=nil;step(0,.1);assert(anim.getActiveGroup()==('requiemcrouchforwarddress'..suffix))
  end
- first=true;step(0,.1);assert(not states.requiemcrouchforwarddressarmed)
+ first=true;step(0,.1);assert(not states['requiemcrouchforwarddress'..suffix])
  first=false;native('sneakforward'..grip,5);step(0,.1)
- assert(states.requiemcrouchforwarddressarmed)
- swim=true;step(0,.1);assert(not states.requiemcrouchforwarddressarmed)
+ assert(states['requiemcrouchforwarddress'..suffix])
+ swim=true;step(0,.1);assert(not states['requiemcrouchforwarddress'..suffix])
  swim=false;carried=nil;outfit=nil
- native('sneakforwardhh',5);step(0,.1);assert(anim.getActiveGroup()=='sneakforwardhh')
+ native('sneakforwardhh',5);step(0,.1);assert(anim.getActiveGroup()=='requiemcrouchforwardhh')
 end
+-- Raised fists follow the same slow and fast Sneak in every input direction.
+for _,axes in ipairs({{1,0},{-1,0},{0,-1},{0,1},{1,-1},{1,1},{-1,-1},{-1,1}}) do
+ transitionFixture();stance=1
+ local f,s=axes[1],axes[2]
+ local dir=f>0 and 'forward' or f<0 and 'back' or s>0 and 'right' or 'left'
+ self.controls.movement,self.controls.sideMovement=f,s
+ controller.playBlendedAnimation('sneak'..dir..'hh',{priority=5,blendMask=1})
+ for _,run in ipairs({false,true,false}) do
+  self.controls.run=run;step(0,.1)
+  local gait=(run and 'requiemcrouchrun' or 'requiemcrouch')..dir..'hh'
+  assert(states[gait] and plays[#plays].options.blendMask==15,gait)
+ end
+ self.controls.movement,self.controls.sideMovement=0,0
+ native('idlesneak',2);step(0,.1)
+ assert(anim.getActiveGroup()=='requiemcrouchidlehh','fist stop kept a moving Sneak gait')
+end
+-- Drawing during an established stride can evict the outgoing group before
+-- the Lua update. The belt then hides the lower lane until native equip ends.
+transitionFixture();self.controls.movement=1;native('sneakforward',5);step(0,.45)
+local outgoingTime=states.requiemcrouchforward.time
+assert(outgoingTime>.3)
+states.requiemcrouchforward=nil
+carried={type=1};stance=1;transfer=true
+native('weapononehand',8);presenter.update(false,1/60)
+assert(presenter.activeGait()=='requiemcrouchforwardsword')
+assert(math.abs(plays[#plays].options.startPoint-outgoingTime/3.6)<1e-6,'equip restarted the supporting foot')
+states.weapononehand=nil;native('rqcrouchbelt40',6)
+local requests=count('requiemcrouchforwardsword')
+step(0,.2)
+assert(count('requiemcrouchforwardsword')==requests and states.requiemcrouchforwardsword.time>0)
+self.controls.movement=0;self.controls.sideMovement=-1;step(0,.1)
+assert(presenter.activeGait()=='requiemcrouchleftsword')
+self.controls.movement=-1;self.controls.sideMovement=0;self.controls.run=true;step(0,.1)
+assert(presenter.activeGait()=='requiemcrouchrunbacksword')
+transfer=false;states.rqcrouchbelt40=nil;native('idlesneak',6);step(0,.1)
+assert(presenter.activeGait()=='requiemcrouchrunbacksword','native equip end stopped the stride')
+self.controls.movement=0;self.controls.run=false;step(0,.1)
+assert(presenter.activeGait()=='requiemcrouchidlesword')
+print('PASS Sneak draw retains an evicted foot phase, repeated belt updates, direction, Run and finish')
+-- Turn to movement changes the engine's sideways carrier at the start of
+-- unequip. With it disabled the native rightward carrier remains in place.
+for _,carrier in ipairs({'forward','right','back'}) do
+ transitionFixture();carried={type=1};stance=1;self.controls.sideMovement=1
+ native('sneakright1h',5);step(0,.35)
+ local saved=states.requiemcrouchrightsword.time
+ transfer=true;stance=0;native('weapononehand',8);native('sneak'..carrier..'1h',5)
+ presenter.update(false,1/60)
+ local gait='requiemcrouchright'..(carrier=='right' and '' or carrier)
+ assert(presenter.activeGait()==gait,carrier)
+ assert(math.abs(plays[#plays].options.startPoint-saved/3.6)<1e-6,'stow lost the armed plant')
+ states.weapononehand=nil;native('rqcrouchbelt30',6);step(0,.2)
+ saved=states[gait].time
+ native('sneak'..carrier,5);native('idlesneak',2);presenter.update(false,1/60)
+ assert(presenter.activeGait()==gait,'background idlesneak changed the carrier at unequip end')
+ assert(math.abs(plays[#plays].options.startPoint-saved/3.6)<1e-6,'stow release reset the leg clock')
+ local resumed=count(gait)
+ transfer=false;states.rqcrouchbelt30=nil
+ presenter.update(false,1/60)
+ assert(presenter.activeGait()==gait and count(gait)==resumed,'belt release restarted the gait')
+end
+print('PASS rightward Sneak stow uses native turn and retains phase across both handoffs')
+
 transitionFixture();carried={type=types.Weapon.TYPE.MarksmanBow};stance=1;step(0,.1)
 assert(anim.getActiveGroup()=='requiemcrouchidlebow')
 self.controls.movement=1

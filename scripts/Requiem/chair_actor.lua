@@ -105,10 +105,16 @@ end
 local function diningEntry(fit)
     return motion.canEnter(self,fit,landing)
 end
+-- These native robes share the Ahemmusa skirt cut used for the side-sitting pose.
+local sideSittingRobes = {req_ash_wise_robe=true, req_mab_seer_robe=true}
 local function dressCushionGroup(fit)
     if fit.kind~='cushion' then return end
-    local layer=types.Actor.getEquipment(self,types.Actor.EQUIPMENT_SLOT.Skirt)
-    if not layer or clothingCategories[layer.recordId]~='Dress' then return end
+    local slots=types.Actor.EQUIPMENT_SLOT
+    local robe=types.Actor.getEquipment(self,slots.Robe)
+    if not (robe and sideSittingRobes[robe.recordId]) then
+        local skirt=types.Actor.getEquipment(self,slots.Skirt)
+        if not skirt or clothingCategories[skirt.recordId]~='Dress' then return end
+    end
     local actor=types.NPC.record(self)
     if actor.isMale or types.NPC.races.records[actor.race].isBeast then return end
     local group=motion.dressCushionGroup(fit)

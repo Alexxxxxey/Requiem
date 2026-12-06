@@ -51,5 +51,31 @@
     }
   ],
   "referenceSha256": "ce103d90fda8e202abe05fe88f9fd76a7c204af215e3e06eca61f515195c20a2",
-  "scope": "New female Body3 civilian clothing drawings only: ordinary everyday, work and modest best dress. No armor or robes. No existing art/body/native/NPC/equipment/game/balance/dependency/save changes."
+  "scope": "New female Body3 civilian clothing drawings only: ordinary everyday, work and modest best dress. No armor or robes. No existing art/body/native/NPC/equipment/game/balance/dependency/save changes.",
+  "constructionStudies": {
+    "date": "2026-12-05",
+    "sharedPrompt": "Create ONE landscape technical costume-construction concept plate for a 3D garment modeller based strictly on the single attached FRONT/BACK sheet. Draw fresh angles of exactly that one outfit, same adult figure proportions, color, fabrics, handedness, lengths, fastening count and motif spacing. The reference always wins over brief. Clean light parchment field, detailed muted color, clear fine ink and soft textile shading like the original. Left half: two complete small but legible standing figures, head to sole, true side profile and opposite rear three-quarter, in a relaxed stance with the arm a little clear of the seam. Right half: four LARGE distinct close-up studies as a regular two by two grid: neck and shoulder from HIGH rear oblique showing the collar stand/fold and connection, sleeve END from below/oblique showing the real wrist opening and turned material thickness, the important layered fastening/waist/side construction, and garment BOTTOM from a low oblique angle showing the hem turn-under, pleat return and overlap order. For the last two studies use isolated fabric on invisible support if needed, just enough fabric turned back to read outside/inside; avoid upskirt view of body. Garment on figure should look worn normally in the side views. Preserve asymmetric chirality using the original front/back. Keep details localizable to the full garment; no redesign or extra closures, armor, straps, contrasting linings, unattached strips or unrelated garment pieces. No textual annotations needed, no invented text. This is a working plate, large clean fabric details are the main feature. ",
+    "suffix": " Match original sleeve length exactly, whether short, elbow, forearm or full. Never elongate it for the close-up. Costume ID {id}.",
+    "variants": [
+      {
+        "id": "Р1",
+        "reference": "redoran_everyday.png",
+        "output": "redoran_everyday_construction.png",
+        "detail": "Show rust red sewn yoke merging flush with grey jacket around shoulder and collar; actual cuff, centre-front toggles, jacket tails above dark pleated skirt and binding turning under hem.",
+        "correctionPrompt": "Correct the first construction reference sheet using image 2 as exact design authority. Preserve the same layout, side and rear three-quarter figures, closeups of nape and garment cuff and skirt lower edge. In all depictions of the front (especially the lower middle cropped chest panel), exactly THREE evenly spaced small horizontal brown toggle fastenings in a single vertical line. Top toggle sits on the seam between the rust yoke and grey body, one halfway down and the third above the plain leather belt. Remove the additional fourth. Do not bend/lift a loose flap of cloth over the chest. The red yoke is sewn flush into shoulders and grey jacket body. Preserve the shallow central inset pleat at front AND back of the skirt with its narrow rust woven stripe. Small side slit in straight lower edge of the jacket; shirt cuff peeks at wrist. Retain all six useful views. No text."
+      },
+      {
+        "id": "Р2",
+        "reference": "redoran_artisan.png",
+        "output": "redoran_artisan_construction.png",
+        "detail": "Show pale shirt and small red neck facing from above and side/back, rolled cuff opening, straight apron edge, patched or pocketed area according to source, apron side above trousers and trouser hem at boot."
+      },
+      {
+        "id": "Р3",
+        "reference": "redoran_good_dress.png",
+        "output": "redoran_good_dress_construction.png",
+        "detail": "Show grey sewn upper yoke around shoulder and nape, centre buttons, actual cuff opening with border, and red-brown pleats with their narrow hem finish from below."
+      }
+    ]
+  }
 }

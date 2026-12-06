@@ -335,7 +335,7 @@ for _,side in ipairs({-1,1}) do
  actor.controls.movement,actor.controls.sideMovement=0,side
  jumpGate();assert(not jumpSeen.runGroup and not jumpSeen.diveEligible)
 end
-for _,grip in ipairs({'armed','shield'}) do
+for _,grip in ipairs({'armed','shield','bow'}) do
  jumpCarry=grip
  for _,run in ipairs({false,true}) do
   actor.controls.run=run
@@ -344,11 +344,17 @@ for _,grip in ipairs({'armed','shield'}) do
    jumpGate()
    local moving=side~=0 or forward~=0
    local cfg=env.cfg.runningJumpAnimation
-   assert(jumpSeen.runGroup==(run and moving and (forward<0 and cfg.backwardGroup or cfg.group) or nil))
-   assert(jumpSeen.standing==not moving and jumpSeen.walking==(moving and not run))
+   local fitted=grip~='bow' or forward<=0 or side~=0
+   local expectedRun=run and moving and (fitted or forward>0 and side==0)
+   assert(jumpSeen.runGroup==(expectedRun and (forward<0 and cfg.backwardGroup or cfg.group) or nil))
+   assert((not not jumpSeen.standing)==(fitted and not moving))
+   assert((not not jumpSeen.walking)==(fitted and moving and not run))
    local dir=forward==0 and side~=0 and (side<0 and 'left' or 'right')
-       or grip=='shield' and not run and forward<0 and 'back' or ''
-   assert(jumpSeen.armedSuffix==dir..grip)
+       or grip~='armed' and not run and forward<0 and 'back' or ''
+   if grip=='bow' and side~=0 and forward~=0 then
+    dir=dir..'diagonal'..(side<0 and 'left' or 'right')
+   end
+   assert(jumpSeen.armedSuffix==(fitted and dir..grip or nil))
    assert(not jumpSeen.diveEligible and not jumpSeen.landAllowed)
   end end
  end

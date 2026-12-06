@@ -48,6 +48,7 @@ local function smeltingRecipes()
         }
     end
     add('iron', M.ironIngot, 'iron', {ing('ironOre',2)})
+    add('copper', M.copperIngot, 'copper', {ing('copperOre',2)})
     add('silver', M.silverIngot, 'silver', {ing('silverOre',2)})
     add('gold', M.goldIngot, 'gold', {ing('goldOre',2)})
     add('orichalcum', M.orichalcumIngot, 'orcish', {ing('orichalcumOre',2)})
@@ -66,6 +67,11 @@ local function smeltingRecipes()
                 { recordId=powder.inputId, count=1 },
             }, yield, time)
             out[#out].operation = 'gemGrinding'
+            add('powder|'..powder.key..'|flawless', powder.resultId, 'gemstone', {
+                { recordId=powder.flawlessId, count=1 },
+            }, yield, time)
+            out[#out].operation = 'gemGrinding'
+            out[#out].flawlessInput = powder.flawlessId
         end
     end
     return out

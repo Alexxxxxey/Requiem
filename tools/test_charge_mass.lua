@@ -27,6 +27,17 @@ local function actor(armor,shield,size,bonus)
  return a
 end
 local a=actor(81.4,15);local t=actor(114,nil)
+do
+ local head=a.equipment[slots.Helmet]
+ a.equipment[slots.Helmet]=a.equipment[slots.Cuirass]
+ local previous=I.RequiemPerks.armorWeightMultiplier
+ local perkReads=0
+ I.RequiemPerks.armorWeightMultiplier=function()perkReads=perkReads+1;return .5 end
+ near(weight.getEquippedRawWeight(a),96.4)
+ assert(perkReads==0,'raw weight requested an armor perk')
+ I.RequiemPerks.armorWeightMultiplier=previous
+ a.equipment[slots.Helmet]=head
+end
 local am=impact.chargeMass(a);near(am.mass,156.4);near(am.rawShieldWeight,15)
 local body=impact.calculateChargeKnockdown(t,a,'armorRush')
 local shield=impact.calculateChargeKnockdown(t,a,'shieldCharge')

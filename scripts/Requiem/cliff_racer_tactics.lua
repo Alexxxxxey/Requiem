@@ -15,6 +15,7 @@ function M.new(self,util,core,cfg,runner,attacks,log,types)
     for i=1,#tostring(self.id)do hash=hash+string.byte(tostring(self.id),i)end
     local side=hash%2==0 and 1 or -1
     local function now()return core.getSimulationTime()end
+    local function canEvade()return not (attacks and attacks.isActive())end
     local function copy(p)return util.vector3(p.x,p.y,p.z)end
     local function flat(p)return util.vector3(p.x,p.y,0)end
     local function change(value)
@@ -163,7 +164,7 @@ function M.new(self,util,core,cfg,runner,attacks,log,types)
                 evasion.observe(sight and type(sample.facing)=='number'and context or nil)
                 observedSerial=sample.serial
             end
-            local handled,finished=evasion.update(context,dt,not(attacks and attacks.isActive()))
+            local handled,finished=evasion.update(context,dt,canEvade)
             if handled then
                 if phase~='evade'then change('evade')end
                 return true

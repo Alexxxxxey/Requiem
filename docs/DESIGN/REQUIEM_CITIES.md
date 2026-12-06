@@ -1,5 +1,27 @@
 # Requiem Cities
 
+## Requiem Cities Lite
+
+2026-12-03 · DECIDED / IMPLEMENTED. Further work on the full Balmora overhaul is deferred. The active optional edition starts with the [north-road guar yard](#balmora-north-guar-yard), Velas Oran and his furnished cottage, a herd guar and the [purchasable pack guar](#velas-orans-pack-guar). The yard uses the original placements and terrain grading. The shared settlement planner loads only the keeper’s schedule for this edition. The full edition and its tools remain available in the repository.
+
+Use one Cities edition per game. Add `optional/requiem_cities_lite` to OpenMW after the Requiem data directory. Enable `Requiem_Cities_Lite.omwaddon` after Morrowind, Tribunal, Tamriel Data and OAAB Data. For Russian, add `Requiem_Cities_Lite_RU.omwaddon` immediately after the world addon. Both languages use `Requiem_Cities_Lite.omwscripts` after Requiem. Start a fresh game when switching from full Cities. To find Velas, follow the north road below the Balmora temple terrace. Ask him about the pack guar. After purchase, activation opens the packs, F gives the aimed wait/follow order and H whistles by default.
+
+TESTED in a fresh Russian OpenMW 0.51 session with full Cities disabled. The two animals and keeper resolved in the yard. The schedule selected Velas’s own cottage bed at 23:00. Setting the native sale flag delivered the animal and exposed its Russian pack controls in follow mode. Binary checks cover the 31 exterior and 13 interior placements, terrain, RU/EN sale branches and Russian cell translation. Lua regressions cover the original town routes, keeper schedule, cargo, whistle, orders and current save state. [Remaining gameplay checks](../KNOWN_ISSUES.md#cities-lite-guar-gameplay)
+
+Build the native files with `python3 tools/build_requiem_cities_lite.py`. The current package includes the Lite world files, script manifest, keeper bindings, both localizations, whistle sound and five animation files.
+
+### Personal enchanting tables
+
+2026-12-03 · DECIDED / IMPLEMENTED. Each of the [15 paid enchanters](CRAFTING.md#paid-enchanters--2026-11-12) has a working surface for personal enchanting. Six use existing tables. Nine have separate tables, including Galbedir, whose original desk holds quest items. In Ald-ruhn’s Mages Guild, Tanar’s long Redoran table takes the place of the forge, anvil, fire and tools. Candles light one end, with a quill and inkwell at the other. Folms has a Common wooden table against the wall in Caldera’s guild, leaving the dining table for meals. Hlendrisa’s table stands level at the edge of the rug. The OAAB enchanting mat identifies the usable surface. The new tables also accept activation on the furniture itself. In Seleth’s house, the table and mat use the vanilla Strong1_Complete script, matching Hlendrisa’s availability from Stronghold stage 2. Elbert Nermarc’s workshop in Mournhold requires Tribunal.esm.
+
+At the table the common personal menu uses the character’s own Enchant skill, perks, known effects, item and soul. Selecting the enchanting service during dialogue opens a commission with the current speaker’s repertoire, soul limit, access conditions and service fee. RU and EN use the same placements and menu handlers. [Placement source](../../tools/requiem_cities_lite_enchanters.py).
+
+TESTED in Russian OpenMW 0.51. At all 15 shops a ray from a standing approach hit the mat, activation opened personal enchanting, and the menu remained open until the test closed it. At Galbedir, entering the enchanting service from dialogue opened paid mode with Galbedir as the provider. Both parts of Seleth’s station followed the stronghold stage. Two OpenMW views per room and render-mesh checks covered tabletop support, the feet of the nine added tables and nearby furnishings. [Per-shop results and build hash](../assets/requiem_cities_lite/enchanting_tables.json).
+
+[Ald-ruhn before and after](../assets/requiem_cities_lite/workshop_review/ald-ruhn-before-after.jpg) · [Workshops 1–5](../assets/requiem_cities_lite/workshop_review/workshops-1.jpg) · [Workshops 6–10](../assets/requiem_cities_lite/workshop_review/workshops-2.jpg) · [Workshops 11–15](../assets/requiem_cities_lite/workshop_review/workshops-3.jpg).
+
+## Original Requiem Cities (deferred)
+
 DECIDED / IMPLEMENTED. Requiem Cities owns optional authored changes to Vvardenfell settlements. The native world plugin, its Russian translation and its residents' schedule bindings live in `optional/requiem_cities`. The shared Requiem planner supplies package priorities, movement, doors and furniture. It reads the Cities bindings when the world plugin is active. A new home for an existing resident can be assigned in the same town data hook. Original settlement exports continue to describe the base game.
 
 ## Interior stairs and circulation
@@ -665,9 +687,9 @@ metadata is refreshed. TESTED byte-identical standard rebuild and native
 Balmora bed/bunk captures; full circulation remains deferred by the user.
 [Shared design, complete scope and limits](NPC_AI.md#shared-bed-movements-and-player-rest).
 
-## Installation and inspection
+## Installation and inspection of the original Cities edition
 
-Add `optional/requiem_cities` as an OpenMW data directory. Enable `Requiem_Cities.omwaddon` after Morrowind, Tamriel Data and OAAB Data. For Russian, also enable `Requiem_Cities_RU.omwaddon` after it. Its accompanying CEL translates the new interior names. Enable `Requiem_Cities.omwscripts` after the Cities content and the Requiem runtime for pack-guar commands. Both languages share the world plugin and its placed references. The optional directory is included by the project package manifest.
+Add `optional/requiem_cities` as an OpenMW data directory. Enable `Requiem_Cities.omwaddon` after Morrowind, Tamriel Data and OAAB Data. For Russian, also enable `Requiem_Cities_RU.omwaddon` after it. Its accompanying CEL translates the new interior names. Enable `Requiem_Cities.omwscripts` after the Cities content and the Requiem runtime for pack-guar commands. Both languages share the world plugin and its placed references. The original edition is retained in the checkout. The current package ships Cities Lite.
 
 Take the north road from Balmora and turn towards the lower slope on the left. From an exterior cell use `player->Position -19810 -9030 280 0`. The interior console ID is `Balmora, Guar Keeper's Cottage`.
 

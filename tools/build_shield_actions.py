@@ -9,7 +9,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation, Slerp
 
 from build_armed_crouch import crop
-from build_ground_carry import append_frame, bank_for
+from build_ground_carry import append_frame, bank_for, cycle
 from build_guard_animation import braced_wrist
 from build_female_locomotion_pack import compose
 from build_offhand_throw_animation import boundary_value
@@ -105,7 +105,38 @@ def quaternion_keys(times,rotation):
     return [(t,tuple(q),()) for t,q in zip(times,np.roll(quats,1,axis=1))]
 
 
-def build(source, groups, bind, crouch=False):
+def fit_crouch_shield(clip, source, name, carry, bind, times):
+    channels, keys = carry
+    gait = 'idle' if 'idle' in name or 'turn' in name else 'run' if 'run' in name else 'walk'
+    rest = keys['requiemshieldcarryidle: start']
+    stamps = np.full(times.shape, rest)
+    if gait != 'idle':
+        loop, period, feet = cycle(source,name)
+        start = keys['requiemshieldcarry'+gait+': loop start']
+        stamps = start + ((times-loop)/period-feet['left'])%1
+    local = times-times[0]
+    neck,ribs = CHAIN[-2],CHAIN[-3]
+    clav,upper = 'Bip01 L Clavicle','Bip01 L UpperArm'
+    # Attach the relaxed shoulder to the fitted rib cage. Turning the head
+    # independently must not pull the grip around with the neck.
+    neck_local = rotations([(1,clip[neck][0])],local)
+    shoulder = neck_local.inv()*bind[ribs].inv()*bind[neck]
+    for bone,track in channels.items():
+        q,p,s = sample(track,rest)
+        clip[bone] = [[(t,v,()) for t in (0.,local[-1])] for v in (q,p,s)]
+    cq,cp,_ = sample(channels[clav],rest)
+    clip[clav][0] = quaternion_keys(local,shoulder*Rotation.from_quat(np.roll(cq,-1)))
+    clip[clav][1] = [(t,tuple(p),()) for t,p in zip(local,shoulder.apply(cp))]
+    arm = rotations(channels[upper],stamps)
+    if gait!='idle' and loop>times[0]:
+        # Enter the lateral stride smoothly from its kneeling carry.
+        blend = np.clip((times-times[0])/(loop-times[0]),0,1)
+        arm = arc(rotations(channels[upper],[rest]),arm,(blend*blend*(3-2*blend))[:,None])
+    clip[upper][0] = quaternion_keys(local,arm)
+
+
+def build(source, groups, bind, carry=None):
+    crouch = carry is not None
     keys,channels=animation_keys(source),tracks(source)
     events=next(block[2] for kind,block in source if kind=='NiTextKeyExtraData')
     rows,labels,offset={},[],0.
@@ -113,7 +144,7 @@ def build(source, groups, bind, crouch=False):
         native=name=='weapononehand'
         start=keys[name+(': equip start' if native else ': start')]
         end=keys[name+(': unequip stop' if native else ': stop')]
-        dest=name+'shield' if crouch else 'requiemshieldalign'+name
+        dest=name.removesuffix('sword')+'armedshield' if crouch else 'requiemshieldalign'+name
         # Include source knots and exact segment boundaries as well as mid-stride poses.
         controls = list(CHAIN)
         if crouch:
@@ -137,6 +168,8 @@ def build(source, groups, bind, crouch=False):
                     clip[n][1]=[(t,tuple(points[0]),()) for t in (0.,end-start)]
                 else:
                     clip[n][1]=[(t,tuple(v),()) for t,v in zip(local,points)]
+        if crouch:
+            fit_crouch_shield(clip,source,name,carry,bind,times)
         for n,track in clip.items():
             out=rows.setdefault(n,[[],[],[]])
             for lane,entries in zip(out,track):
@@ -206,9 +239,11 @@ def variants(meshes,rig):
     ):
         actions.append(build(bank_for(shared/(filename+'.kf')),groups,bind))
     yield 'requiem_shield_actions.kf',compose(actions,.125)
-    crouch=bank_for(shared/'requiem_crouch_armed.kf')
+    # Keep the forward one-handed grip when replacing the free arm with the shield.
+    crouch=bank_for(shared/'requiem_crouch_sword.kf')
     groups=[k.split(':')[0] for k in animation_keys(crouch) if k.endswith(': start')]
-    yield 'requiem_shield_crouch.kf',build(crouch,groups,bind,True)
+    carry=bank_for(folder/'requiem_shield_carry.kf')
+    yield 'requiem_shield_crouch.kf',build(crouch,groups,bind,(tracks(carry),animation_keys(carry)))
     base=bank_for(ROOT/'Animations'/stock/'requiem_dodge.kf')
     groups=[k.split(':')[0] for k in animation_keys(base) if k.endswith(': start')]
     yield 'requiem_shield_dodge.kf',build(base,groups,bind)

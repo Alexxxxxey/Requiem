@@ -12,13 +12,14 @@
 
 - [Character visuals — optional Requiem Visuals, shared female body and Б4 references](DESIGN/CHARACTER_VISUALS.md)
 
-- [Requiem Cities — Balmora guilds, guar yard and shop prototype](DESIGN/REQUIEM_CITIES.md)
+- [Requiem Cities Lite — Balmora guar yard, pack guar and enchanting workshops](DESIGN/REQUIEM_CITIES.md)
 - [Аудит зданий всего Морровинда — отчёты по 47 поселениям и 29 загородным группам](audits/MORROWIND_BUILDING_FIT.md)
 - [Аудит зданий Балморы — 43 интерьера текущей сборки, исходные здания и сравнение с BCOM](audits/BALMORA_BUILDINGS.md)
 
 - [Attributes](DESIGN/ATTRIBUTES.md)
 - [Birthsigns — all13 implemented, native acceptance pending](DESIGN/BIRTHSIGNS.md)
 - [Combat](DESIGN/COMBAT.md)
+- [Производительность уличного боя в Пелагиаде](audits/OUTDOOR_COMBAT_PERFORMANCE.md)
 - [Механики игрока и NPC — аудит общих правил и недостающих переносов](audits/NPC_MECHANIC_PARITY.md)
 - [Quest combat challenges — fist duels and Fork-only Netch](DESIGN/QUEST_DUELS.md)
 - [Movement](DESIGN/MOVEMENT.md)

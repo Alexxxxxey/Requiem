@@ -65,5 +65,30 @@
     "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/telvanni_townswomen_v1/telvanni_good_dress.png": "85e37b06a31e39ad468d05cb1b1122f861e20648bc8c20e7a77a74000018bc78",
     "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/telvanni_townswomen_v1/telvanni_everyday.png": "6fdeb8bd4f287cc59d7987166e6242a8e813d861a8e4d752ba691f39a0deec26"
   },
-  "scope": "New female Body3 Telvanni noble costume drawings only. Richer woven fabric, asymmetric layered drape, organic borders and resin/metal fittings proposed for three occasions, not a canonical rank ladder. No existing art/body/native/NPC/equipment/item-type/game/balance/dependency/save changes."
+  "scope": "New female Body3 Telvanni noble costume drawings only. Richer woven fabric, asymmetric layered drape, organic borders and resin/metal fittings proposed for three occasions, not a canonical rank ladder. No existing art/body/native/NPC/equipment/item-type/game/balance/dependency/save changes.",
+  "constructionStudies": {
+    "date": "2026-12-05",
+    "sharedPrompt": "Create ONE landscape technical costume-construction concept plate for a 3D garment modeller based strictly on the single attached FRONT/BACK sheet. Draw fresh angles of exactly that one outfit, same adult figure proportions, color, fabrics, handedness, lengths, fastening count and motif spacing. The reference always wins over brief. Clean light parchment field, detailed muted color, clear fine ink and soft textile shading like the original. Left half: two complete small but legible standing figures, head to sole, true side profile and opposite rear three-quarter, in a relaxed stance with the arm a little clear of the seam. Right half: four LARGE distinct close-up studies as a regular two by two grid: neck and shoulder from HIGH rear oblique showing the collar stand/fold and connection, sleeve END from below/oblique showing the real wrist opening and turned material thickness, the important layered fastening/waist/side construction, and garment BOTTOM from a low oblique angle showing the hem turn-under, pleat return and overlap order. For the last two studies use isolated fabric on invisible support if needed, just enough fabric turned back to read outside/inside; avoid upskirt view of body. Garment on figure should look worn normally in the side views. Preserve asymmetric chirality using the original front/back. Keep details localizable to the full garment; no redesign or extra closures, armor, straps, contrasting linings, unattached strips or unrelated garment pieces. No textual annotations needed, no invented text. This is a working plate, large clean fabric details are the main feature. ",
+    "suffix": " Match original sleeve length exactly, whether short, elbow, forearm or full. Never elongate it for the close-up. Costume ID {id}.",
+    "variants": [
+      {
+        "id": "ТЗ1",
+        "reference": "telvanni_noble_daily.png",
+        "output": "telvanni_noble_daily_construction.png",
+        "detail": "Show shaped teal collar from above behind, real cuff opening, oval offset closures at overlap, the rounded jacket tails over brown skirt, outer and inner hem edges in original order."
+      },
+      {
+        "id": "ТЗ2",
+        "reference": "telvanni_noble_reception.png",
+        "output": "telvanni_noble_reception_construction.png",
+        "detail": "Show plum collar and asymmetric brown drape passing at shoulder and to side/back; actual wrist trim and opening; show skirt hem, pale edge and how brown drape lies above plum dress."
+      },
+      {
+        "id": "ТЗ3",
+        "reference": "telvanni_noble_ceremonial.png",
+        "output": "telvanni_noble_ceremonial_construction.png",
+        "detail": "Show correct handedness of the shoulder drape, crossing/attachment and continuity toward the back, sleeve opening and nested panels of copper-umber overgown over teal dress from side and underneath."
+      }
+    ]
+  }
 }

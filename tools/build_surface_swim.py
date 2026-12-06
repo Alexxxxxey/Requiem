@@ -474,6 +474,7 @@ def build(source, skeleton, surface=True, groups=None):
 
 def build_carry(source, deep):
     """Seat the native closed grip beside the swimmer, relative to the moving neck."""
+    from build_kimodo_run_animation import straight_wrist
     bank = read_kf(source)
     markers, native = animation_keys(bank), tracks(bank)
     swim = tracks(read_kf(deep))
@@ -502,10 +503,19 @@ def build_carry(source, deep):
     upper_rotation = bend_frame @ direction_frame(arm, forearm).T @ upper[:3, :3]
     pose[joints[1]][0] = matrix_quaternion((shoulder[:3, :3].T @ upper_rotation).ravel())
     pose[joints[2]][0] = matrix_quaternion((upper_rotation.T @ grip_turn @ elbow[:3, :3]).ravel())
-    rows = {name: [[(0., value, ()), (1., value, ())] for value in channels] for name, channels in pose.items()}
-    group = 'requiemswimcarry: '
-    return encode_sequence(rows, [(0., group+'start'), (0., group+'loop start'),
-                                  (1., group+'loop stop'), (1., group+'stop')])
+    knuckles = np.mean([pose[prefix+'Finger'+i][1] for i in ('1','2')],axis=0)
+    hand = pose[joints[3]]
+    straight = straight_wrist(local_matrix(hand)[:3,:3],hand[1],knuckles)
+    sword_hand = [matrix_quaternion(straight.ravel()),*hand[1:]]
+    rows = {}
+    labels = []
+    for group,start,poses in [('requiemswimcarry',0.,pose),('requiemswimswordcarry',1.25,pose|{joints[3]:sword_hand})]:
+        for n,values in poses.items():
+            curves = rows.setdefault(n,[[],[],[]])
+            for lane,v in zip(curves,values):
+                lane.extend([(start,v,()),(start+1,v,())])
+        labels.extend((start+t,group+': '+key) for t,key in ((0,'start'),(0,'loop start'),(1,'loop stop'),(1,'stop')))
+    return encode_sequence(rows,labels)
 
 
 if __name__ == '__main__':

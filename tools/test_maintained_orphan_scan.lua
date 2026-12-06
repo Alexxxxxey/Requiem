@@ -6,7 +6,7 @@ end
 local fixture = assert(read('tools/test_maintained_self_buff.lua'):match('^(.-)\nfor _, fps in ipairs'))
 local run = assert(loadstring(fixture .. '\n' .. [=[
 local conceal = 'requiem_illusion_invisibility'
-cfg.spells[conceal] = {effectId='chameleon',normalMagnitude=74,concealment=true}
+cfg.spells[conceal] = {effectId='chameleon',normalMagnitude=74,concealment=true,capNativeMagnitude=true}
 for i=1,200 do
     cfg.spells['unused_'..i] = {effectId='unused_effect_'..i,normalMagnitude=1}
 end
@@ -72,6 +72,16 @@ assert(not active[21] and active[13] and active[18] and xp==0)
 active[22]=row('weapon_conceal',22,actor.object)
 cfg.enabled=true;dead=true;calls=0;provider.engineHandlers.onUpdate(.1)
 assert(not active[22] and calls==1 and xp==0)
+local owners={}
+for i=1,8 do owners[i]=fresh() end
+local effectReads=0
+Actor.activeEffects=function() effectReads=effectReads+1;return effects end
+effects.getEffect=function() return {magnitude=0} end
+calls=0
+for _=1,60 do
+    for _,owner in ipairs(owners) do owner.engineHandlers.onUpdate(1/60) end
+end
+assert(calls==480 and effectReads==0, 'idle NPC ownership must scan orphans only')
 report('PASS: one live orphan enumeration across 200 unused definitions, exact ordinary/scroll/weapon ownership, queued arrival, independent retries, pause/disabled/load/death')
 ]=]))
 run()

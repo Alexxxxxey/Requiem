@@ -119,6 +119,7 @@ local function outputs(stats,value)
 end
 
 record('iron longsword',Weapon,Weapon.TYPE.LongBladeOneHand)
+record('steel spear',Weapon,Weapon.TYPE.SpearTwoWide)
 record('steel longbow',Weapon,Weapon.TYPE.MarksmanBow)
 record('chitin cuirass',Armor,Armor.TYPE.Cuirass)
 record('katana_goldbrand_unique',Weapon,Weapon.TYPE.LongBladeOneHand)
@@ -240,6 +241,98 @@ for _,kind in ipairs({'NPC','GLOBAL'}) do
     cold(a);cold(b)
 end
 
+-- Contact events cross actor containers by value. Exercise the same resolver
+-- and directional consumer that the victim's synchronous Combat callback uses.
+local function testMeleeContactMetadata()
+    local function victim()
+        local creature=container('CREATURE')
+        local provider=publish(creature)
+        local scope=sandbox(creature)
+        return scope.require(prefix..'equipment_stats'),scope.require(prefix..'directional_melee'),provider,scope
+    end
+    local function contactResult(resolver,directional,rec)
+        local material,explicit=resolver.materialKey(rec)
+        local multipliers,profile=directional.multipliers(rec)
+        return {weapon=resolver.getWeaponStats(rec),entry=resolver.getEntry(rec),
+            material=material,explicit=explicit,multipliers=multipliers,profile=profile}
+    end
+    local function assertCanonicalImport(provider)
+        for _,name in ipairs(layers) do
+            assert(provider.counts[prefix..name]==1,'expected canonical fallback for '..name)
+        end
+    end
+    local sword,spear=records['iron longsword'],records['steel spear']
+    local directional=first.require(prefix..'directional_melee')
+    local receipts,expected={},{}
+    for _,rec in ipairs({sword,spear}) do
+        local weapon=stats.getWeaponStats(rec)
+        local snapshot=assert(stats.meleeContactSnapshot(weapon,rec.id))
+        assert(snapshot.recordId==rec.id)
+        equal(snapshot.entry,weapon.entry)
+        receipts[rec.id]=copy(snapshot)
+        expected[rec.id]=contactResult(stats,directional,rec)
+    end
+
+    local target,directions,provider,consumer=victim()
+    for _,rec in ipairs({sword,spear}) do
+        local ok,result=target.tryMeleeContact(rec,receipts[rec.id],contactResult,target,directions,rec)
+        assert(ok,result)
+        equal(expected[rec.id],result)
+        cold(provider)
+        cold(consumer)
+    end
+    -- An ordinary lookup after a completed contact must use the victim's own cache.
+    equal(expected[sword.id],contactResult(target,directions,sword))
+    assertCanonicalImport(provider)
+
+    target,directions,provider,consumer=victim()
+    local ok,message=target.tryMeleeContact(sword,receipts[sword.id],function()
+        local nestedOk,nestedResult=target.tryMeleeContact(spear,receipts[spear.id],
+            contactResult,target,directions,spear)
+        assert(nestedOk,nestedResult)
+        equal(expected[spear.id],nestedResult)
+        equal(expected[sword.id],contactResult(target,directions,sword))
+        cold(provider)
+        cold(consumer)
+        local nestedMessage
+        nestedOk,nestedMessage=target.tryMeleeContact(spear,receipts[spear.id],function()
+            equal(expected[spear.id],contactResult(target,directions,spear))
+            error('inner contact failed',0)
+        end)
+        assert(not nestedOk and nestedMessage=='inner contact failed',nestedMessage)
+        equal(expected[sword.id],contactResult(target,directions,sword))
+        error('outer contact failed',0)
+    end)
+    assert(not ok and message=='outer contact failed',message)
+    cold(provider)
+    cold(consumer)
+    equal(expected[sword.id],contactResult(target,directions,sword))
+    assertCanonicalImport(provider)
+
+    assert(stats.meleeContactSnapshot(stats.getWeaponStats(sword),spear.id)==nil)
+    target,directions,provider=victim()
+    ok,message=target.tryMeleeContact(spear,receipts[sword.id],function()
+        -- Query the ID named by the receipt, so an incorrectly accepted
+        -- mismatched receipt cannot hide behind an ordinary spear lookup.
+        equal(expected[sword.id],contactResult(target,directions,sword))
+    end)
+    assert(ok,message)
+    assertCanonicalImport(provider)
+
+    for _,id in ipairs({'Generated:tempered','Generated:poison','Generated:bound',
+        'katana_goldbrand_unique','unlisted fixture'}) do
+        local rec=records[id]
+        assert(stats.meleeContactSnapshot(stats.getWeaponStats(rec),id)==nil,
+            'runtime, artifact or unknown equipment produced a contact snapshot: '..id)
+    end
+    local enchanted=record('steel longsword',Weapon,Weapon.TYPE.LongBladeOneHand,{enchant='fixture enchant'})
+    local enchantedStats=stats.getWeaponStats(enchanted)
+    assert(enchantedStats.entry.craftable and enchantedStats.entry.supported)
+    assert(stats.meleeContactSnapshot(enchantedStats,enchanted.id)==nil,
+        'an enchanted native record produced a contact snapshot')
+end
+testMeleeContactMetadata()
+
 -- Current-version reinitialization constructs a fresh owner, with lazy metadata
 -- and independent resolver caches. No saved metadata or gameplay state is used.
 actor.interfaces={}
@@ -250,4 +343,4 @@ equal(outputs(canonical,'iron longsword'),outputs(newStats,'iron longsword'))
 assert(newApi.getEquipmentMetadata()~=metadata and newStats.getEntry('iron longsword')~=entry)
 equal(before,metadata)
 for _,name in ipairs(layers) do assert(owner.counts[prefix..name]==1) end
-print('PASS: static layer construction purity, cold/default/first-use bounds, resolver/storage cache isolation, actor/GLOBAL isolation, generated/poison/Bound parity and current reinitialization')
+print('PASS: static layer construction and isolation, contact metadata and directional parity, fallback and nested callback cleanup, generated/poison/Bound parity and current reinitialization')

@@ -4,7 +4,11 @@ local rawPrint=print
 local messages,pulses,profileRequests={},{},0
 package.loaded['scripts.Requiem.debug_log']={enabled=function() return true end,
     print=function(message) messages[#messages+1]=message end}
-package.loaded['scripts.Requiem.stealth_noise']={}
+local rawWeightReads=0
+package.loaded['scripts.Requiem.armor_weight']={getEquippedRawWeight=function()
+    rawWeightReads=rawWeightReads+1
+    return 25
+end}
 local cfg=require('scripts.Requiem.balance_config').stealthPrototype
 local fixture={distance=500,front=true,los=true,light=.30,fight=30,move=0,dead=false,sameSpace=true}
 local self={id='observer',recordId='bolyn elval',enabled=true,type='NPC',position={x=0,y=0,z=0},
@@ -30,7 +34,11 @@ end,getSimulationTime=function() return 0 end,
 getGMST=function(id) assert(id=='iGreetDistanceMultiplier');return 10 end}
 package.loaded['openmw.self']=self
 package.loaded['openmw.types']=types
-package.loaded['openmw.nearby']={actors={self,player}}
+local nearby={players={player}}
+setmetatable(nearby,{__index=function(_,key)
+    if key=='actors' then error('observer looked up the player by scanning the actor list') end
+end})
+package.loaded['openmw.nearby']=nearby
 package.loaded['openmw.util']={}
 package.loaded['openmw.interfaces']={RequiemPropertyWatch={getAttentionSnapshot=function()
     if fixture.attentionFault then error('injected unavailable attention getter') end
@@ -47,7 +55,29 @@ local function upvalue(fn,wanted)
 end
 local update=upvalue(observer.engineHandlers.onUpdate,'updateObserver')
 local deps=upvalue(update,'UPDATE')
-deps.findPlayer=function() return player end
+local equipmentNoise=deps.playerNoiseProfile(player)
+assert(rawWeightReads==1 and equipmentNoise.armorWeight==25 and equipmentNoise.baseMultiplier>1)
+for poll=1,28 do
+    local withoutSnapshot=deps.playerNoiseProfile(player)
+    assert(withoutSnapshot.baseMultiplier==equipmentNoise.baseMultiplier)
+end
+assert(rawWeightReads==29)
+observer.eventHandlers.RequiemPlayerStealthProfileSnapshot({version=1,wornArmorWeight=25})
+for poll=1,28 do
+    local withSnapshot=deps.playerNoiseProfile(player)
+    assert(withSnapshot.armorWeight==25 and withSnapshot.baseMultiplier==equipmentNoise.baseMultiplier)
+end
+assert(rawWeightReads==29,'28 observer samples used the player snapshot without visiting equipment')
+observer.eventHandlers.RequiemPlayerStealthProfileSnapshot({version=1,wornArmorWeight=0})
+assert(deps.playerNoiseProfile(player).armorWeight==0 and rawWeightReads==29)
+observer.engineHandlers.onInactive()
+assert(deps.playerNoiseProfile(player).armorWeight==25 and rawWeightReads==30,'stale inactive snapshot')
+observer.eventHandlers.RequiemPlayerStealthProfileSnapshot({version=1})
+assert(deps.playerNoiseProfile(player).armorWeight==25 and rawWeightReads==31,'snapshot without a weight')
+assert(deps.findPlayer()==player)
+nearby.players={}
+assert(deps.findPlayer()==nil)
+nearby.players={player}
 deps.sameSpace=function() return fixture.sameSpace end
 deps.distanceTo=function() return fixture.distance end
 deps.playerFovFactor=function() return fixture.front,fixture.front and 1.7 or 0 end
@@ -215,6 +245,7 @@ cfg.enabled=true;player.position=originalPosition
 -- The unchanged PLAYER relay must carry the actual neutral pulse to the exact
 -- resident, without consuming it before the existing eye HUD receives it.
 local delivered
+nearby.actors={self,player}
 function self:sendEvent(event,data) assert(event=='RequiemPropertyWatchPerception');delivered=data end
 package.loaded['openmw.self']=player
 local relay=dofile('scripts/Requiem/property_watch_player.lua')

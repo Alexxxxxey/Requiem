@@ -1,4 +1,5 @@
 -- Shared physical equipment qualification for both Mage Armor specializations.
+local clothingCategories = require('scripts.Requiem.clothing_categories')
 local types = require('openmw.types')
 local M = {}
 local slots = types.Actor.EQUIPMENT_SLOT
@@ -19,7 +20,7 @@ function M.armored(actor, equipment)
     for _, entry in ipairs(M.slots) do
         local item = equipment[entry.slot]
         if item then
-            local ok, armor = pcall(types.Armor.objectIsInstance, item)
+            local ok, armor = pcall(clothingCategories.isArmor, item)
             if ok and armor then return true end
         end
     end

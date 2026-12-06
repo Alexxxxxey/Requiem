@@ -10,6 +10,9 @@ package.loaded['scripts.Requiem.debug_log'] = {print=function()end,enabled=funct
 local controller = dofile('scripts/Requiem/power_attack_walk_player.lua')
 local function step() controller.engineHandlers.onFrame(.016);return actor.controls end
 local c=step();assert(c.movement==1 and c.sideMovement==0 and c.run==true and c.yawChange==0)
+state.forwardLungeSpeed=180;c=step();assert(c.movement==1 and c.sideMovement==0 and not c.run)
+state.forwardLungeSpeed=0;c=step();assert(c.movement==0 and not c.run)
+state.forwardLungeSpeed=nil
 -- Burst expiry restores the existing committed walk, without extending it.
 state.runBurstActive=false;c=step();assert(c.movement==.7 and c.sideMovement==.3 and c.run==false)
 -- Native Recovery boundary wins even if a burst timer has time left.

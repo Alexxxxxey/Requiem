@@ -16,7 +16,7 @@ def worn_meshes(addon):
         if record.kind == b'BODY':
             model = dict(record.fields).get('MODL', b'').rstrip(b'\0')
             models[record.rid] = Path(model.decode('cp1251').replace('\\', '/'))
-        elif record.kind == b'CLOT':
+        elif record.kind == b'CLOT' or (record.kind == b'ARMO' and record.rid == 'req_ash_road_headwrap'):
             for tag, value in record.fields:
                 if tag in ('BNAM', 'CNAM'):
                     equipped_parts.add(value.rstrip(b'\0').decode('cp1251').lower())

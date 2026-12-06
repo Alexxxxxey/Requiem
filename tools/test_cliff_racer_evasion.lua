@@ -59,7 +59,7 @@ local function scenario()
     function s.step(dt,visible,canStart)
         s.time=s.time+dt
         if visible~=false then s.action.observe(s.context)end
-        local handled,finished=s.action.update(s.context,dt,canStart~=false)
+        local handled,finished=s.action.update(s.context,dt,function()return canStart~=false end)
         local c=a.controls
         assert((c.movement or 0)>=0 and (c.movement or 0)<=1 and (c.sideMovement or 0)==0,
             'flying dodge used backward/sideways controls')

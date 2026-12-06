@@ -122,11 +122,11 @@ test configuration only. See [pending checks](../KNOWN_ISSUES.md) and
 
 ## Catalog and dependencies
 
-`mining_catalog.lua` has 103 explicit supported container IDs: 102 independently
+`mining_catalog.lua` has 110 explicit supported container IDs: 109 independently
 verified Morrowind/Tribunal/Bloodmoon/Tamriel_Data sources and one own coal vein.
-Outputs use the nine existing raw IDs in `crafting_records.materials`: iron,
+Outputs use ten raw IDs in `crafting_records.materials`: iron, copper,
 coal, silver, gold, orichalcum, adamantium, ebony, glass and diamond.
-No copper, steel vein, stalhrim or generic ID/name/model substring matching.
+Seven Tamriel Data copper containers pay out `t_ingmine_orecopper_01`. The placement map includes 25 copper veins in 12 dungeons across eight regions. Matching uses explicit record IDs.
 The source audit files supplied by the user were checked against the current
 independent records and canonical raw-material registry; the local facts are
 preserved in `tools/mining_sources.json`. The separate fixed placement pass is implemented in main; see [Crafting](CRAFTING.md#fixed-ore-placement--2026-10-12).
@@ -202,7 +202,7 @@ If startup finds no ground, move to clear ground and request `lua rqmining`.
 Disable this developer fixture setting before production deployment; it does
 not delete already created fixtures. Fixed world placement is implemented separately in main; see [Crafting](CRAFTING.md#fixed-ore-placement--2026-10-12).
 
-## Bonus gemstone finds — 2026-10-12
+## Bonus gemstone finds — updated 2026-12-06
 
 DECIDED / IMPLEMENTED; four changed Lua syntax targets and seven focused mocked
 models TESTED. This is the initial balance profile, not final economy tuning.
@@ -213,14 +213,14 @@ placement network, resource price, powder potency or regeneration.
 
 | Vein material | Chance per ore payout | At least one find in six payouts | Stone pool and relative weights |
 |---|---:|---:|---|
-| Iron | 1% | 5.9% | garnet50, black tourmaline30, tourmaline20 |
-| Coal | 1% | 5.9% | amber100 |
+| Iron, copper | 1% | 5.9% | garnet50, onyx30, jade20 |
+| Coal | 1% | 5.9% | onyx100 |
 | Silver | 2% | 11.4% | amethyst30, sapphire30, topaz25, emerald15 |
 | Gold | 3% | 16.7% | emerald20, sapphire25, topaz25, ruby20, diamond10 |
-| Orichalcum | 3% | 16.7% | peridot40, topaz25, tourmaline25, ruby10 |
-| Glass | 4% | 21.7% | emerald25, sapphire25, fire jade25, ruby20, blue diamond5 |
-| Ebony | 5% | 26.5% | amethyst30, diamond25, ruby25, red diamond10, blue diamond10 |
-| Adamantium | 5% | 26.5% | diamond35, red diamond25, blue diamond25, fire jade15 |
+| Orichalcum | 3% | 16.7% | jade40, topaz25, onyx25, ruby10 |
+| Glass | 4% | 21.7% | emerald25, sapphire25, jade25, ruby20, moonstone5 |
+| Ebony | 5% | 26.5% | amethyst30, diamond25, ruby25, onyx10, moonstone10 |
+| Adamantium | 5% | 26.5% | diamond35, ruby25, moonstone25, jade15 |
 
 All weights sum to100. Chance applies once per successful raw payout, currently
 every two accepted hits. Six independent opportunities before permanent
@@ -230,13 +230,10 @@ never roll; previous exhausted veins remain exhausted and do not grant stones
 retroactively. Original source containers and the 197 authored refs use the
 same material-key table.
 
-Fourteen ordinary inputs from the shared gem_powder_catalog are used: three
-base gemstones plus eleven OAAB stones. All current source IDs were independently
-checked as scriptless INGR records with the catalog's values. Pearls, black
-pearls and gold pearls are excluded from ore pools; the current shell patch
-provides ordinary and black pearls. No TD-only or cursed gems.
-Diamond deposits already pay diamonds and receive no bonus pool. Copper and
-stalhrim remain outside this mining catalog. Gold is now authored in Mannammu
+Ten grindable gemstones are available in ore pools: three from Morrowind,
+four from OAAB and three from Tamriel Data. Ordinary and black pearls come
+from shells. Jade, onyx and moonstone use their ordinary TD ingredient IDs.
+Diamond deposits pay one diamond on each payout. Its quality uses the same roll as a bonus gem. The provisional flawless share is 10% within each species, preserving both ore yields and species weights. Stalhrim uses its separate mining route. Gold is now authored in Mannammu
 (3 veins), Nallit (2) and Mallapi (2), replacing seven silver veins. It uses the
 existing gold raw payout and3% gemstone table; no mining tuning was changed.
 
@@ -250,7 +247,7 @@ retains the owned item at the player; load never replays that already-issued
 payout. No automatic refill or test chance override is installed.
 
 Statistical expectation for the new197 placement set at six payouts each is
-21.84 bonus stones, including about1.31 rubies and0.19 blue diamonds; this is an
+21.84 bonus stones across all types; this is an
 expectation, not a guaranteed allotment. A fully mined ebony vein still has a
 73.5% chance to give no extra gem. User-reported occasional drops, native
 physical swing timing and real economic balance require gameplay confirmation.
@@ -259,7 +256,7 @@ GLOBAL transaction models, and the current gameplay checks in KNOWN_ISSUES.
 
 Pending native checks live in [KNOWN_ISSUES](../KNOWN_ISSUES.md).
 
-Native gemstone transaction TESTED in a private full configured profile:
+Historical native gemstone transaction (October pool) TESTED in a private full configured profile:
 all14 real inputs exist, missing Ingredient.records returns nil, and two
 synthetic authoritative hits with a real equipped pick/stance and raycast
 contact give primary ore plus one existing garnet. Private save/load preserves

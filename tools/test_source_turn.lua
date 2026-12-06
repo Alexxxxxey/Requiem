@@ -55,7 +55,7 @@ package.loaded['openmw.self']=self
 package.loaded['openmw.interfaces']={AnimationController=controller}
 package.loaded['openmw.camera']={MODE={FirstPerson=1},getMode=function()return first and 1 or 2 end}
 local owner,speedMultiplier,travelAngle
-package.loaded['openmw.types']={NPC={record=function()return {isMale=true}end},Actor={STANCE={Nothing=0},getStance=function()return stance end,
+package.loaded['openmw.types']={NPC={record=function()return {isMale=true}end},Actor={STANCE={Nothing=0,Weapon=2},EQUIPMENT_SLOT={CarriedRight=16},getEquipment=function()return nil end,getStance=function()return stance end,
  canMove=function()return true end,isOnGround=function()return ground end,isSwimming=function()return swim end,getCurrentSpeed=function()
   if self.controls.sneak and owner then
    return (self.controls.run and cfg.runVelocity.forward or cfg.nativeVelocity.forward)*owner.turnSpeedScale()*(speedMultiplier or 1)
@@ -86,6 +86,13 @@ local function begin(mode)
 end
 local function ours()return clip(anim.getActiveGroup()or'')end
 local function sourceMode(mode)return (cfg.sourceTurn[mode]or{}).sourceMode or mode end
+for _,case in ipairs({{'walking','walkforwardhh'},{'running','runforwardhh'},{'sneakRunning','sneakforwardhh'}}) do
+ begin(case[1]);stance=2;native(case[2]);step(0,.1);step(900,.2)
+ assert(not ours(),'sheathed turn displaced the shield footwork for '..case[1])
+ step(0,2)
+ local expected=case[1]=='sneakRunning' and 'requiemcrouchrunforwardhh' or case[2]
+ assert(states[expected] and not ours(),'armed turn lost '..expected)
+end
 -- Production policy: slow Sneak never interrupts its gait for a turn;
 -- ordinary Run ignores partial fast arcs and gradual half-turns.
 for _,rate in ipairs({900,-900})do

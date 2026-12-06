@@ -8,6 +8,7 @@
 -- casting perks remove only the tier penalty; physical weight-reduction perks
 -- continue to mitigate the universal Mass Effect.
 
+local clothingCategories = require('scripts.Requiem.clothing_categories')
 local core = require('openmw.core')
 local self = require('openmw.self')
 local types = require('openmw.types')
@@ -21,7 +22,6 @@ local pure = require('scripts.Requiem.pure_bonuses')
 
 local M = {}
 local Actor = types.Actor
-local Armor = types.Armor
 local cfg = balance.magic or {}
 local armorCfg = cfg.armorCasting or {}
 local conjPerkCfg = ((balance.perks or {}).conjuration or {})
@@ -166,7 +166,7 @@ local function armorCastingProfile(meta)
     local seen = {}
     local armoredBodySlots = {}
     for slot, item in pairs(equipment) do
-        if item and not seen[item] and Armor.objectIsInstance(item) then
+        if item and not seen[item] and clothingCategories.isArmor(item) then
             seen[item] = true
             local b = armorWeight.getItemBreakdown(self, item, false)
             local weight = math.max(0.0, number(b and b.effectiveWeight, 0.0))

@@ -509,6 +509,11 @@ def build_socket(source_animation, reference_skeleton, source_name, skeleton_has
 
 def skeleton_socket(root_name, parent_name, socket_name, transform):
     """Write a BONE-tagged OpenMW attachment under an existing skeleton node."""
+    return skeleton_sockets(root_name, parent_name, [(socket_name, transform)])
+
+
+def skeleton_sockets(root_name, parent_name, sockets):
+    """Attach independent BONE-tagged sockets directly to the same parent."""
     identity = (0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1)
 
     def node(name, transform, children, extra=-1):
@@ -517,11 +522,12 @@ def skeleton_socket(root_name, parent_name, socket_name, transform):
                      +u32(0)+u32(0)+u32(len(children))
                      +b"".join(i32(child) for child in children)+u32(0))
 
-    data = HEADER+u32(4)
+    data = HEADER+u32(2+2*len(sockets))
     data += node(root_name, identity, (1,))
-    data += node(parent_name, identity, (2,))
-    data += node(socket_name, transform, (), extra=3)
-    data += block("NiStringExtraData", i32(-1)+u32(8)+string("BONE"))
+    data += node(parent_name, identity, range(2, 2+2*len(sockets), 2))
+    for index, (socket_name, transform) in enumerate(sockets):
+        data += node(socket_name, transform, (), extra=3+2*index)
+        data += block("NiStringExtraData", i32(-1)+u32(8)+string("BONE"))
     return data+u32(1)+i32(0)
 
 

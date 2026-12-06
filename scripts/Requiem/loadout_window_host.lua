@@ -15,7 +15,10 @@ function M.new(permission, view, preview)
     local owns, opening = false, false
     local held = {}
     local menuKeys = {'W','A','S','D','E','H','Backspace'}
-    if permission=='Inventory' then menuKeys[#menuKeys+1]='R' end
+    if permission=='Inventory' then
+        menuKeys[#menuKeys+1]='R'
+        menuKeys[#menuKeys+1]='C'
+    end
     local polledCodes = {}
     for _, name in ipairs(menuKeys) do
         local code=input.KEY[name]
@@ -34,7 +37,10 @@ function M.new(permission, view, preview)
     local function favoritePressed()
         local binding = favoriteBinding()
         if not binding or not binding.button then return false end
-        if binding.device == 'keyboard' then return input.isKeyPressed(binding.button) end
+        if binding.device == 'keyboard' then
+            if permission=='Inventory' and binding.button==input.KEY.C then return false end
+            return input.isKeyPressed(binding.button)
+        end
         -- A left click belongs to its row. Polling it here would mark a second
         -- time on release, or mark an item while dragging the title or a tab.
         if binding.device == 'mouse' then return binding.button~=1 and input.isMouseButtonPressed(binding.button) end
@@ -61,8 +67,8 @@ function M.new(permission, view, preview)
         local remove = mode ~= 'Interface' or focused()
         owns = false
         held = {}
-        if preview then preview.close() end
         view.hide()
+        if preview then preview.close() end
         picker.unregisterKeyboardMenu(key)
         if remove then I.UI.removeMode('Interface') end
     end
@@ -78,7 +84,7 @@ function M.new(permission, view, preview)
         favoriteDown = favoritePressed()
         -- The picker may open this pane in the very same Enter/WASD input
         -- batch. Its confirmation must never use the first inventory item.
-        for _, name in ipairs({'E','R','H','Backspace','Enter','NP_Enter','Escape','UpArrow','DownArrow','LeftArrow','RightArrow','W','A','S','D'}) do
+        for _, name in ipairs({'E','R','H','Backspace','Enter','NP_Enter','Escape','UpArrow','DownArrow','LeftArrow','RightArrow','W','A','S','D','C'}) do
             local code=input.KEY[name]
             if code and input.isKeyPressed(code) then held[code]=true end
         end
@@ -118,7 +124,9 @@ function M.new(permission, view, preview)
         if opening or polledCodes[event.code] then held[event.code]=true end
         if opening then return end
         local binding = favoriteBinding()
-        if binding and binding.device == 'keyboard' and binding.button == event.code then
+        if permission=='Inventory' and event.code==input.KEY.C then
+            view.onKeyPress(event)
+        elseif binding and binding.device == 'keyboard' and binding.button == event.code then
             if not favoriteDown then
                 favoriteDown = true
                 view.onFavoriteShortcut()

@@ -4,7 +4,7 @@ local report = print
 local balance = require('scripts.Requiem.balance_config')
 local powders = require('scripts.Requiem.gem_powder_catalog').powders
 local cfg = assert(balance.crafting.gemPowders)
-assert(cfg.enabled == true and cfg.yield == 4 and #powders == 17)
+assert(cfg.enabled == true and cfg.yield == 4 and #powders == 12)
 local catalog = require('scripts.Requiem.crafting_recipe_catalog')
 local powderRecipes, infos = {}, {}
 local function info(id)
@@ -17,16 +17,16 @@ for _, recipe in ipairs(catalog.smelting) do
     info(recipe.resultId)
     for _, ingredient in ipairs(recipe.ingredients) do info(ingredient.recordId) end
     if recipe.operation == 'gemGrinding' then
-        assert(not powderRecipes[recipe.resultId])
-        powderRecipes[recipe.resultId] = recipe
+        assert(not powderRecipes[recipe.ingredients[1].recordId])
+        powderRecipes[recipe.ingredients[1].recordId] = recipe
     end
 end
 for _, powder in ipairs(powders) do
-    local recipe = assert(powderRecipes[powder.resultId])
+    local recipe = assert(powderRecipes[powder.inputId])
     assert(recipe.resultCount == cfg.yield and recipe.craftingTime == cfg.craftingTime)
     assert(#recipe.ingredients == 1 and recipe.ingredients[1].recordId == powder.inputId)
     assert(recipe.ingredients[1].count == 1 and recipe.knowledge == nil and recipe.perkKey == nil)
-    assert(not powder.inputId:find('t_ing',1,true) and not powder.inputId:find('cursed',1,true))
+    assert(powder.inputId ~= 't_ingmine_moonstonedae_01' and not powder.inputId:find('cursed',1,true))
 end
 for _, recipe in ipairs(catalog.smithing) do
     info(recipe.resultId)
@@ -104,10 +104,12 @@ local function visit(value, predicate)
         if found then return found end
     end
 end
-local function button(label)
-    return visit(F.layout,function(node)
-        return node.props and node.props.text==label and node.events and node.events.mouseClick
-    end)
+-- The workbench publishes craft/close actions to the screen-level action strip.
+local actions = {}
+local function action(label)
+    for _, entry in ipairs(actions) do
+        if entry.label == label and entry.enabled ~= false then return entry.run end
+    end
 end
 local keyboardMenus={}
 local function registerKeyboardMenu(owner,isOpen,expectedMode)
@@ -121,7 +123,7 @@ local function unregisterKeyboardMenu(owner)
         if keyboardMenus[index].owner==owner then table.remove(keyboardMenus,index) end
     end
 end
-local itemPicker = {disabledTextColor='gray',hideTooltip=function() end,
+local itemPicker = {readingHeight=function(_,_,height) return height end,disabledTextColor='gray',hideTooltip=function() end,
     cleanDisplayText=tostring,
     rightToolLayout=function(viewport) return {viewport=viewport,mainWidth=706,sideWidth=360,mainX=300,sideX=1200,availableHeight=viewport.y-32} end,
     sectionTabs=function(opts) return {tabs=opts} end,
@@ -179,6 +181,10 @@ local modules={['openmw.core']=core,['openmw.interfaces']=I,['openmw.self']=play
     ['openmw.util']={color={rgb=function()end},vector2=function(x,y) return {x=x,y=y} end},
     ['openmw.storage']={globalSection=function() return section end,playerSection=function() return section end},
     ['scripts.Requiem.debug_log']={enabled=function() return false end,print=function() end},
+    ['scripts.Requiem.loadout_action_hints']={newMenu=function()
+        return {update=function(_,entries) actions=entries; return 0 end,
+            destroy=function() actions={} end,onFrame=function() end}
+    end},
     ['scripts.Requiem.item_picker_ui']=itemPicker,
     ['scripts.Requiem.smithing_tools']=smithingTools,
     ['scripts.Requiem.equipment_stats']={materialKey=function() return 'basic' end},
@@ -204,17 +210,25 @@ local function flush()
 end
 local function clickCraft()
     processingUi.update(0);processingUi.update(0)
-    local craft=assert(button('SmithingCraftButton'),'no actionable craft button')
-    craft.events.mouseClick()
+    local craft=assert(action('SmithingCraftButton'),'no actionable craft button')
+    craft()
     return craft
 end
+local grindingCases = {}
 for _, powder in ipairs(powders) do
+    for _, inputId in ipairs({powder.inputId, powder.flawlessId}) do
+        local title = powder.resultId
+        if inputId == powder.flawlessId then title = title .. ' (' .. inputId .. ')' end
+        table.insert(grindingCases, {inputId=inputId, resultId=powder.resultId, title=title})
+    end
+end
+for _, powder in ipairs(grindingCases) do
     reset();seed(powder.inputId,1)
     local xp=F.xp
     processingUi.open('Requiem Smelting');processingUi.update(0);processingUi.update(0)
     assert(visit(F.layout,function(node)
         return node.row and node.row.selected and node.row.rightText=='x4'
-            and node.row.title==powder.resultId and node.row.available==true
+            and node.row.title==powder.title and node.row.available==true
     end),'powder count missing from selected UI row')
     assert(visit(F.layout,function(node)
         return node.name=='smithingResultPreview' and node.result.title==powder.resultId..' ×4'
@@ -224,7 +238,7 @@ for _, powder in ipairs(powders) do
         return node.row and node.row.detail and node.row.detail:find('SmithingProcessingRequirements',1,true)
     end),'processing UI displays a skill requirement')
     local craft=clickCraft()
-    craft.events.mouseClick() -- rapid second click before GLOBAL acknowledgment
+    craft() -- rapid second click before GLOBAL acknowledgment
     assert(#F.requests==1,'pending UI sent duplicate material requests')
     assert(F.requests[1].data.resultCount==4 and #F.requests[1].data.ingredients==1)
     assert(visit(F.layout,function(node)
@@ -251,7 +265,7 @@ for _, powder in ipairs(powders) do
     assert(#F.messages==1,'Duplicate ACK repeated the result notification')
     assert(F.xp==xp and player.inv:countOf(powder.resultId)==4)
     processingUi.close();processingUi.open('smelting');processingUi.update(0);processingUi.update(0)
-    assert(not button('SmithingCraftButton'),'consumed final gem still actionable')
+    assert(not action('SmithingCraftButton'),'consumed final gem still actionable')
     assert(visit(F.layout,function(node)
         return node.row and node.row.selected and node.row.available==false
     end),'selected recipe stayed visually available after consuming its final gem')
@@ -262,10 +276,10 @@ for _, powder in ipairs(powders) do
     authority.engineHandlers.onLoad(saved)
     assert(player.inv:countOf(powder.resultId)==4,'current load replayed processing output')
 end
-report('PASS: all17 actual catalog/UI→GLOBAL recipes at Armorer0/no perks/no hammer; consume1→4, UI×4, pending/lateACK dedup, finalcopy/reopen and current-load no replay; zero Smithing XP')
+report('PASS: all 24 actual catalog/UI→GLOBAL recipes at Armorer0/no perks/no hammer; consume1→4, UI×4, pending/lateACK dedup, finalcopy/reopen and current-load no replay; zero Smithing XP')
 
 local powder=powders[1]
-local recipe=powderRecipes[powder.resultId]
+local recipe=powderRecipes[powder.inputId]
 for _, failure in ipairs({'missing','create','move'}) do
     reset()
     local xp=F.xp
@@ -343,6 +357,13 @@ local beforeSmelt=F.xp
 processingUi.open('smelting');clickCraft();flush()
 assert(player.inv:countOf(smelt.resultId)==smelt.resultCount and F.xp==beforeSmelt
     and F.hammerChecks==0,'ordinary smelting must also be ungated and grant no XP')
+reset()
+seed('t_ingmine_orecopper_01',2)
+local copperXP=F.xp
+processingUi.open('smelting');clickCraft();flush()
+assert(player.inv:countOf('t_ingmine_orecopper_01')==0 and player.inv:countOf('rq_ingot_copper_01')==1)
+assert(F.xp==copperXP and F.hammerChecks==0)
+report('PASS: copper ore to ingot via forge UI and GLOBAL')
 report('PASS: actual existing ore→ingot recipe at Armorer0 with no perk/tool or XP')
 
 reset();F.skill=1000;F.allowSmithing=true
@@ -383,14 +404,14 @@ assert(processingUi.saveState().pendingRecipe==nil and not processingUi.isOpen()
 report('PASS: current crafting receipt survives UI close/load and awards output/XP once without reopening windows')
 reset();F.skill=1000
 processingUi.open('smithing')
-assert(not button('SmithingCraftButton'),'ordinary crafting bypassed perk/book gate')
+assert(not action('SmithingCraftButton'),'ordinary crafting bypassed perk/book gate')
 reset();F.allowSmithing=true
 assert(smith.skillRequirement>0)
 selectSmithing()
-assert(not button('SmithingCraftButton'),'ordinary crafting bypassed skill gate')
+assert(not action('SmithingCraftButton'),'ordinary crafting bypassed skill gate')
 reset();F.allowSmithing=true;F.skill=1000;F.hammerAllowed=false
 selectSmithing()
-assert(not button('SmithingCraftButton'),'ordinary crafting bypassed hammer gate')
+assert(not action('SmithingCraftButton'),'ordinary crafting bypassed hammer gate')
 report('PASS: actual ordinary smithing UI/GLOBAL retains skill/perk/tool gates and unchanged positive XP')
 
 -- Optional OAAB absence must hide only missing powder recipes, preserving the
@@ -402,6 +423,9 @@ for _, missing in ipairs({'input','result'}) do
         if row.inputId:sub(1,3)=='ab_' then
             local id=missing=='input' and row.inputId or row.resultId
             absent[id]=infos[id];infos[id]=nil
+            if missing=='input' then
+                absent[row.flawlessId]=infos[row.flawlessId];infos[row.flawlessId]=nil
+            end
         end
     end
     processingUi.open('smelting')
@@ -423,13 +447,13 @@ for _, missing in ipairs({'input','result'}) do
             if row.inputId:sub(1,3)=='ab_' then oaab=oaab+1 else base=base+1 end
         end
     end
-    assert(base==4 and oaab==0,'missing optional '..missing..' must hide exactly13 OAAB powder recipes')
+    assert(base==7 and oaab==0,'missing optional '..missing..' must hide exactly 5 OAAB powder recipes')
     for _, row in ipairs(catalog.smelting) do
         if row.operation~='gemGrinding' then assert(shown[row.resultId],'ordinary processing recipe disappeared') end
     end
     for id,record in pairs(absent) do infos[id]=record end
 end
-report('PASS: actual native UI hides13 OAAB recipes when input or output absent, preserves4 base powders and original ore recipes')
+report('PASS: actual native UI hides 5 OAAB recipes when input or output absent, preserves the seven Morrowind/TD powders and original ore recipes')
 
 local preview,finalize,professions
 professions={}
@@ -441,16 +465,16 @@ I.CraftingFramework={registerProfession=function(p) professions[p.name]=p end,
 local cfRecipes=dofile('CF_recipes/requiem_vertical_slice.lua')
 local cfPowders=0
 for _, row in ipairs(cfRecipes) do
-    local native=powderRecipes[row.id:sub(2)]
+    local native=powderRecipes[row.ingredients[1].id]
     if native then
         cfPowders=cfPowders+1
-        assert(row.profession=='Requiem Smelting' and row.count==native.resultCount)
+        assert(row.id=='!'..native.resultId and row.profession=='Requiem Smelting' and row.count==native.resultCount)
         assert(row.experience==0 and #row.ingredients==1
             and row.ingredients[1].id==native.ingredients[1].recordId and row.ingredients[1].count==1)
         assert(row.hidden==nil and row.level==1,'CF minimum1 must have no perk/book gate')
     end
 end
-assert(cfPowders==17 and professions['Requiem Smelting'])
+assert(cfPowders==24 and professions['Requiem Smelting'])
 for _, key in ipairs({'openmw.camera','openmw.input','openmw.nearby',
     'scripts.Requiem.context_ui','scripts.Requiem.smithing_upgrade_rules',
     'scripts.Requiem.smithing_upgrade_cache','scripts.Requiem.guard_common'}) do package.loaded[key]={} end
@@ -480,12 +504,12 @@ assert(F.xp>xp and context.requiemSmithingXpAwarded==true and next(context.modif
 local awarded=F.xp
 finalize(ordinary,context)
 assert(F.xp==awarded,'optional CF ordinary smithing double-awarded XP')
-report('PASS: actual optional CF17 shared powder recipes, zero processing preview/finalize XP, ordinary Smithing positive XP and finalize dedup')
+report('PASS: actual optional CF 24 shared powder recipes, zero processing preview/finalize XP, ordinary Smithing positive XP and finalize dedup')
 
 cfg.enabled=false
 package.loaded['scripts.Requiem.crafting_recipe_catalog']=nil
 local disabled=require('scripts.Requiem.crafting_recipe_catalog')
-assert(#disabled.smelting==9,'disabled powders altered the original9 processing recipes')
+assert(#disabled.smelting==10,'disabled powders altered the 10 resource processing recipes')
 cfg.enabled=true
 package.loaded['scripts.Requiem.crafting_recipe_catalog']=nil
-report('PASS: centralized enabled switch excludes17 powders and retains9 original smelting recipes')
+report('PASS: centralized enabled switch excludes 24 grinding recipes and retains 10 resource processing recipes')

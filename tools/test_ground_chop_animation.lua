@@ -8,8 +8,13 @@ local function position(x,y)
     return setmetatable({x=x,y=y},{__sub=function(a,b)return {x=a.x-b.x,y=a.y-b.y} end})
 end
 self.position=position(0,0)
-package.loaded['scripts.Requiem.gameplay_input']={allowed=function()return gameplay end}
+local menuChecks,walkSpeedReads,shieldRecordReads=0,0,0
+package.loaded['scripts.Requiem.gameplay_input']={allowed=function()
+    menuChecks=menuChecks+1
+    return gameplay
+end}
 local at=0
+local markerReads=0
 local visual={start=0,join=.5,ready=1,['foot plant']=1,reach=2,poised=2.5,relax=2.5,carry=3.5,entryguard=4,raised=4.5,stop=5.5}
 local keys={['chop start']=0,['chop max attack']=.3,['chop hit']=.5,
     ['chop medium follow start']=.6,['chop medium follow stop']=1,
@@ -19,8 +24,8 @@ local keys={['chop start']=0,['chop max attack']=.3,['chop hit']=.5,
     ['thrust medium follow start']=3.5,['thrust medium follow stop']=3.8}
 package.loaded['openmw.self']=self
 package.loaded['openmw.camera']={MODE={FirstPerson=1},getMode=function()return firstPerson and 1 or 2 end}
-package.loaded['openmw.types']={Armor={TYPE={Shield=1},objectIsInstance=function(v)return v.armor~=nil end,record=function(v)return {type=v.armor} end},Player={CONTROL_SWITCH={Controls=1},getControlSwitch=function()return true end},Actor={
-    canMove=function()return true end,getWalkSpeed=function()return 160 end,
+package.loaded['openmw.types']={Armor={TYPE={Shield=1},objectIsInstance=function(v)return v.armor~=nil end,record=function(v)shieldRecordReads=shieldRecordReads+1;return {type=v.armor} end},Player={CONTROL_SWITCH={Controls=1},getControlSwitch=function()return true end},Actor={
+    canMove=function()return true end,getWalkSpeed=function()walkSpeedReads=walkSpeedReads+1;return 160 end,
     EQUIPMENT_SLOT={CarriedLeft=1,CarriedRight=2},STANCE={Weapon=1},getStance=function()return 1 end,
     isOnGround=function()return true end,isSwimming=function()return swimming end,
     getEquipment=function(_,slot)if slot==1 then return shield else return sword end end,
@@ -31,8 +36,15 @@ package.loaded['openmw.animation']={
     isPlaying=function(_,name)return live[name] end,cancel=function(_,name)live[name]=nil end,
     getCurrentTime=function()return at end,
     getTextKeyTime=function(_,marker)
+        markerReads=markerReads+1
         local group,key=marker:match('^([^:]+): (.+)$')
-        if group=='weapononehand' then return keys[key] end
+        if group=='weapononehand' or group=='handtohand' then return keys[key] end
+        if group:match('^requiemfistpunch') then
+            local fist={start=0,ready=1,reach=2,poised=2.5,relax=2.5,carry=3.5,raised=4.5,
+                ['power contact']=5.5,['quick combo']=6,['short combo end']=7.5,
+                ['quick carry']=8,['short opener end']=9.5,['quick charged']=10,['short charged end']=11.5}
+            return fist[key] and fist[key]+(group:match('left$') and 16 or 0) or -1
+        end
         return visual[key] and visual[key]+(group:match('chopleft$') and 6 or 0) or -1
     end,
 }
@@ -41,7 +53,12 @@ package.loaded['openmw.interfaces']={AnimationController={playBlendedAnimation=f
     calls[#calls+1]={name=name,phase=o.startKey,mask=o.blendMask,priority=o.priority,rate=o.speed,point=o.startPoint,to=o.stopKey}
 end}}
 local factory=require('scripts.Requiem.ground_chop_animation')
-local owner=factory.new(function(action)return action=='MoveLeft' and axis or 0 end)
+local playerRecord={race='dunmer',isMale=false,model=''}
+local form=false
+local readKey,clearKeys=require('scripts.Requiem.attack_animation_keys')(
+    require('openmw.animation'),require('openmw.camera'),
+    {record=function()return playerRecord end,isWerewolf=function()return form end},self)
+local owner=factory.new(function(action)return action=='MoveLeft' and axis or 0 end,readKey)
 local function play(first,last,lock)
     local o={startKey=first,stopKey=last,blendMask=15,speed=1}
     owner.apply('weapononehand',o,lock)
@@ -58,6 +75,7 @@ self.controls.sneak=true
 assert(windup()==1 and calls[#calls].mask==14)
 self.controls.sneak=false
 owner.stop()
+clearKeys()
 visual['foot plant']=-1
 assert(windup()==1 and calls[#calls].mask==14)
 visual['foot plant']=1
@@ -119,6 +137,12 @@ local function beginFollow()
     at=visual.reach
 end
 beginFollow()
+owner.comboInput(false)
+local followReads=markerReads
+local idleMenuChecks=menuChecks
+for frame=1,60 do assert(owner.comboInput(false)==use.NoAttack) end
+assert(markerReads==followReads,'unchanged follow markers queried every frame')
+assert(menuChecks==idleMenuChecks,'idle combo window queried all menus without a new or queued press')
 for _,t in ipairs({2.01,2.22,2.49}) do
     at=t
     assert(owner.comboInput(true)==use.NoAttack and live.weapononehand)
@@ -295,8 +319,10 @@ owner.update(.016)
 assert(self.controls.movement>0 and self.controls.movement<=1 and self.controls.run==false)
 self.controls.movement=0
 self.position=position(0,16)
+local walkReads=walkSpeedReads
 owner.update(.016)
 assert(self.controls.movement==0)
+assert(walkSpeedReads==walkReads,'sampled walk speed without forward displacement to request')
 axis=1
 assert(not owner.isSteppingFromRest())
 owner.update(.016)
@@ -327,6 +353,9 @@ self.controls.sneak=false
 self.controls.movement,self.controls.sideMovement,axis=0,0,0
 assert(windup()==1 and calls[#calls].name=='requiemshieldchopright' and calls[#calls].mask==15)
 assert(owner.isSteppingFromRest())
+local shieldReads=shieldRecordReads
+for _=1,60 do owner.update(0) end
+assert(shieldRecordReads==shieldReads,'re-read immutable armor type while the same shield is equipped')
 at=visual.raised
 assert(release()==1 and follow()==1)
 at=visual.poised
@@ -341,3 +370,144 @@ shield={armor=1}
 self.controls.sideMovement=1
 assert(windup()==1 and calls[#calls].mask==12 and not owner.isSteppingFromRest())
 print('PASS shield cut, reverse, standing step, view arms and off-hand change')
+
+-- Both native and authored times are fixed while this animation bank is active.
+-- Use a complete third-person bank, including its optional entry and home keys.
+firstPerson,shield=false,nil
+self.controls.sideMovement,self.controls.movement=0,0
+visual.entry,visual.raised,visual.stop=7,8,9
+clearKeys()
+local function isolatedCut()
+    owner.stop()
+    assert(windup()==1)
+    at=visual.raised
+    assert(release()==1 and follow()==1)
+end
+local before=markerReads
+isolatedCut()
+local coldReads=markerReads-before
+isolatedCut()
+assert(coldReads>0 and markerReads==before+coldReads)
+print(('PASS two standing cuts: %d cold marker lookups, 0 on repeat'):format(coldReads))
+
+local animation=require('openmw.animation')
+local marker='chop start'
+for _,change in ipairs({
+    function()firstPerson=true end,
+    function()form=true end,
+    function()playerRecord.model='custom.nif' end,
+    function()playerRecord.race='argonian' end,
+    function()playerRecord.isMale=true end,
+    clearKeys,
+}) do
+    change()
+    keys[marker]=keys[marker]+1
+    assert(readKey('weapononehand',marker)==keys[marker])
+end
+animation.hasAnimation=function()return false end
+assert(readKey('weapononehand',marker)==nil)
+animation.hasAnimation=function()return true end
+keys[marker]=-1
+assert(readKey('weapononehand',marker)==nil)
+keys[marker]=40
+assert(readKey('weapononehand',marker)==40)
+
+
+-- Fists reuse the native input/hit clock and leave both legs to locomotion.
+local function punch(first,last,mode,expectedMask)
+    local o={startKey='thrust '..first,stopKey='thrust '..last,speed=1,blendMask=15}
+    owner.apply('handtohand',o,0,mode)
+    assert(o.blendMask==(expectedMask or 0) and o.startKey=='thrust '..first and o.stopKey=='thrust '..last)
+    return calls[#calls]
+end
+sword=nil
+for _,view in ipairs({false,true}) do
+    firstPerson=view
+    for _,scenario in ipairs({{.2,'NORMAL','quick carry',.2/1.5},
+                              {.86,'NORMAL','quick charged',.14/1.5},
+                              {1,'POWER','carry',.5}}) do
+        owner.reset()
+        local draw=punch('start','max attack')
+        assert(draw.name=='requiemfistpunchright' and draw.mask==(view and 12 or 14))
+        assert(not owner.isSteppingFromRest())
+        at=3.5+scenario[1]
+        local strike=punch('max attack','hit',scenario[2])
+        assert(strike.phase==scenario[3]);near(strike.point,scenario[4])
+        local recover=punch('medium follow start','medium follow stop')
+        assert(recover.phase=='reach' and recover.to=='carry')
+        live.handtohand=true
+        at=2.1
+        self.controls.use=use.Any
+        assert(owner.comboInput(true)==use.NoAttack and live.handtohand)
+        at=2.5
+        assert(owner.comboInput(false)==use.Thrust and not live.handtohand)
+        local reverse=punch('start','max attack')
+        assert(reverse.phase=='start' and reverse.name=='requiemfistpunchleft')
+        near(reverse.point,.5)
+        at=16.5
+        strike=punch('max attack','hit',scenario[2])
+        assert(strike.phase==(scenario[2]=='POWER' and 'start' or 'quick combo'))
+        punch('medium follow start','medium follow stop')
+        at=19.5
+        assert(punch('start','max attack').name=='requiemfistpunchright')
+    end
+end
+swimming=true
+punch('start','max attack',nil,15)
+swimming=false;shield={armor=1}
+punch('start','max attack',nil,15)
+shield=nil;sword={}
+punch('start','max attack',nil,15)
+assert(not next(live))
+print('PASS fists: both views, Normal/Power, native contact clock, buffered left, neutral reset and exclusions')
+
+keys[marker]=0
+clearKeys()
+for _,view in ipairs({false,true}) do
+    for _,guard in ipairs({false,true}) do
+        owner.reset()
+        firstPerson=view
+        shield=guard and {armor=1} or nil
+        local group=guard and 'requiemforwardlungeshield' or 'requiemforwardlunge'
+        self.controls.movement=1
+        self.position=position(0,0)
+        windup()
+        local options={startKey='chop max attack',stopKey='chop hit',speed=2,blendMask=15}
+        owner.apply('weapononehand',options,0,'POWER',true)
+        assert(options.blendMask==(view and 1 or 0))
+        near(owner.forwardLungeSpeed(),280)
+        if not view then
+            local leg=calls[#calls]
+            assert(leg.name==group and leg.mask==1 and leg.phase=='start' and leg.to=='plant')
+            near(leg.rate,10)
+        end
+        local count=#calls
+        owner.apply('weapononehand',options,0,'POWER',true)
+        assert(#calls==count)
+        self.position=position(0,28)
+        assert(owner.forwardLungeSpeed()==0)
+        follow(.9)
+        assert(owner.forwardLungeSpeed()==nil)
+        if not view then
+            local leg=calls[#calls]
+            assert(leg.name==group and leg.phase=='plant' and leg.to=='stop')
+            near(leg.rate,2.5)
+        end
+        owner.reset()
+        assert(not next(live))
+    end
+end
+print('PASS one forward Power stride in both views, with and without shield, plant and recovery clocks')
+
+owner.reset()
+firstPerson=false
+shield={torch=true}
+assert(windup()==15)
+local torchStrike={startKey='chop max attack',stopKey='chop hit',speed=1,blendMask=15}
+owner.apply('weapononehand',torchStrike,0,'POWER',true)
+assert(torchStrike.blendMask==14 and calls[#calls].name=='requiemforwardlunge' and calls[#calls].mask==1)
+near(owner.forwardLungeSpeed(),140)
+assert(follow()==14 and calls[#calls].phase=='plant' and owner.forwardLungeSpeed()==nil)
+shield=nil;owner.update(.016)
+assert(not next(live))
+print('PASS torch retains native upper-body lanes during its forward lunge')

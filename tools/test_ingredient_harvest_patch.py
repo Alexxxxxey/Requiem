@@ -23,7 +23,7 @@ def make_balance(root, values):
            'pearls': {'ordinaryChance': values['pearl.ordinary'], 'blackChance': values['pearl.black']}}
     path = root / 'scripts/Requiem/balance_config.lua'
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text('return {alchemyMvp={harvesting=' + lua(cfg) + '}}\n')
+    path.write_text('return {crafting={gemstoneQuality={flawlessPercent=' + str(values['flawlessPercent']) + '}},alchemyMvp={harvesting=' + lua(cfg) + '}}\n')
 
 
 def header(count):
@@ -222,9 +222,9 @@ class HarvestPatchTest(unittest.TestCase):
             records = list(patch.records(self.root / name))
             pearls = [rec for rec in records if rec.kind == b'LEVI' and rec.rid == patch.PEARL_LIST]
             self.assertEqual(len(pearls), 1)
-            self.assertEqual(distribution(pearls[0]), {'empty': Fraction(13, 20), patch.PEARL: Fraction(3, 10), patch.BLACK_PEARL: Fraction(1, 20)})
+            self.assertEqual(distribution(pearls[0]), {'empty': Fraction(13, 20), patch.PEARL: Fraction(27, 100), 'requiem_gem_pearl_flawless': Fraction(3, 100), patch.BLACK_PEARL: Fraction(9, 200), 'requiem_gem_blackpearl_flawless': Fraction(1, 200)})
             entries = [value for tag, value in pearls[0].fields if tag == 'INAM']
-            self.assertEqual(len(entries), 7)
+            self.assertEqual(len(entries), 70)
             self.assertEqual([value for tag, value in records[0].fields if tag == 'MAST'], [b'OAAB_Data.esm\0'])
 
     def test_master_append_preserves_indices_sizes_and_existing_oaab(self):
@@ -248,7 +248,7 @@ class HarvestPatchTest(unittest.TestCase):
         self.assertEqual(distribution(native['req_harvest_wickwheat'])['ingred_wickwheat_01'], Fraction(17, 100))
         for name in patch.ADDONS:
             pearls = by_id(patch.records(self.root / name), b'LEVI')[patch.PEARL_LIST]
-            self.assertEqual(distribution(pearls), {'empty': Fraction(4, 5), patch.PEARL: Fraction(9, 50), patch.BLACK_PEARL: Fraction(1, 50)})
+            self.assertEqual(distribution(pearls), {'empty': Fraction(4, 5), patch.PEARL: Fraction(81, 500), 'requiem_gem_pearl_flawless': Fraction(9, 500), patch.BLACK_PEARL: Fraction(9, 500), 'requiem_gem_blackpearl_flawless': Fraction(1, 500)})
 
     def test_quest_empty_rare_ore_supply_and_original_lists_are_excluded(self):
         self.generate()

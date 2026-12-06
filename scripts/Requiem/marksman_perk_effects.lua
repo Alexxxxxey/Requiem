@@ -25,10 +25,10 @@ local NPC = types.NPC
 local Player = types.Player
 local Weapon = types.Weapon
 
-local elapsed = 0.0
 local bridgeElapsed = 0.0
-local lastSignature = nil
+local lastSnapshot
 local lastMoveSignature = nil
+local lastWeapon, lastWeaponRecord
 local npcPerks = {}
 
 local function number(v, fallback)
@@ -162,7 +162,6 @@ local function resolveFromFlags(flags, skill, source)
 end
 
 local function status()
-    local skill = getMarksmanSkill()
     if self.type == Player then
         local raw = rawPlayerStatus()
         if raw then
@@ -171,7 +170,7 @@ local function status()
             return {
                 version = 2,
                 source = 'player-framework',
-                skill = number(raw.skill, skill),
+                skill = tonumber(raw.skill) or getMarksmanSkill(),
                 damageMultiplier = math.max(0.0, number(raw.damageMultiplier, 1.0)),
                 rangedFatigueMultiplier = math.max(0.0, number(raw.rangedFatigueMultiplier, 1.0)),
                 rangedFatigueReduction = math.max(0.0, number(raw.rangedFatigueReduction, 0.0)),
@@ -191,82 +190,74 @@ local function status()
                 stunningPrecision = raw.stunningPrecision == true,
             }
         end
-        return resolveFromFlags({}, skill, 'player-framework-pending')
+        return resolveFromFlags({}, getMarksmanSkill(), 'player-framework-pending')
     end
-    return resolveFromFlags(npcPerks, skill, 'npc-profile')
+    return resolveFromFlags(npcPerks, getMarksmanSkill(), 'npc-profile')
 end
 
 local function equippedRanged()
     local ok, item = pcall(Actor.getEquipment, self, Actor.EQUIPMENT_SLOT.CarriedRight)
-    if not ok or not item or not Weapon.objectIsInstance(item) then return nil, nil end
+    if not ok or not item then
+        lastWeapon, lastWeaponRecord = nil, nil
+        return nil, nil
+    end
+    -- A weapon object's base record is immutable. Always read the current slot
+    -- first; replacing even a tempered/poisoned weapon changes that object.
+    if item == lastWeapon then return item, lastWeaponRecord end
+    if not Weapon.objectIsInstance(item) then return nil, nil end
     local okRec, rec = pcall(Weapon.record, item)
     if not okRec or not rec then return nil, nil end
-    if rec.type ~= Weapon.TYPE.MarksmanBow and rec.type ~= Weapon.TYPE.MarksmanCrossbow then
-        return item, rec
-    end
+    lastWeapon, lastWeaponRecord = item, rec
     return item, rec
 end
 
 local function buildSnapshot()
-    local s = status()
+    local snapshot = status()
     local item, rec = equippedRanged()
-    local class, recordId, classReason = nil, '-', '-'
     if rec and (rec.type == Weapon.TYPE.MarksmanBow or rec.type == Weapon.TYPE.MarksmanCrossbow) then
-        class, recordId, classReason = rangedClass.classify(item or rec)
+        snapshot.equippedClass, snapshot.equippedRecordId, snapshot.equippedClassReason = rangedClass.classify(item)
+    else
+        snapshot.equippedRecordId, snapshot.equippedClassReason = '-', '-'
     end
-    local snapshot = {
-        version = 2,
-        source = s.source,
-        skill = number(s.skill, 0.0),
-        damageMultiplier = math.max(0.0, number(s.damageMultiplier, 1.0)),
-        rangedFatigueMultiplier = math.max(0.0, number(s.rangedFatigueMultiplier, 1.0)),
-        rangedFatigueReduction = math.max(0.0, number(s.rangedFatigueReduction, 0.0)),
-        ammoArmorPenetrationMultiplier = math.max(0.0, number(s.ammoArmorPenetrationMultiplier, 0.0)),
-        rangedCombatTraining = s.rangedCombatTraining == true,
-        ranger = s.ranger == true,
-        eagleEye = self.type == Player and s.eagleEye == true,
-        marksmanFocus = self.type == Player and s.marksmanFocus == true,
-        preciseAim = s.preciseAim == true,
-        piercingShot = s.piercingShot == true,
-        penetratingShot = s.penetratingShot == true,
-        quickShot = s.quickShot == true,
-        rapidReload = s.rapidReload == true,
-        powerShot = s.powerShot == true,
-        staggeringThrow = s.staggeringThrow == true,
-        thrownStaggerForceMultiplier = math.max(0.0, number(s.thrownStaggerForceMultiplier, 1.0)),
-        stunningPrecision = s.stunningPrecision == true,
-        equippedClass = class,
-        equippedRecordId = recordId,
-        equippedClassReason = classReason,
-    }
-    local signature = string.format(
-        '%s skill=%.0f dmg=%.4f fatigue=x%.3f apx=%.2f RCT=%s Ranger=%s Quick=%s Reload=%s Power=%s Throw=%s/x%.3f Precise=%s Pierce=%s Pen=%s Stun=%s class=%s/%s',
+    return snapshot
+end
+
+local function description(snapshot)
+    return string.format(
+        '%s skill=%.0f dmg=%.4f fatigue=x%.3f (-%.1f%%) apx=%.2f RCT=%s Ranger=%s Eagle=%s Focus=%s Quick=%s Reload=%s Power=%s Throw=%s/x%.3f Precise=%s Pierce=%s Pen=%s Stun=%s class=%s/%s',
         tostring(snapshot.source), snapshot.skill, snapshot.damageMultiplier, snapshot.rangedFatigueMultiplier,
-        snapshot.ammoArmorPenetrationMultiplier,
+        snapshot.rangedFatigueReduction * 100.0, snapshot.ammoArmorPenetrationMultiplier,
         tostring(snapshot.rangedCombatTraining), tostring(snapshot.ranger),
+        tostring(snapshot.eagleEye), tostring(snapshot.marksmanFocus),
         tostring(snapshot.quickShot), tostring(snapshot.rapidReload), tostring(snapshot.powerShot),
         tostring(snapshot.staggeringThrow), snapshot.thrownStaggerForceMultiplier,
         tostring(snapshot.preciseAim), tostring(snapshot.piercingShot), tostring(snapshot.penetratingShot),
         tostring(snapshot.stunningPrecision), tostring(snapshot.equippedClass or '-'), tostring(snapshot.equippedRecordId or '-'))
-    return snapshot, signature
 end
 
 local function publish(force)
-    local snapshot, signature = buildSnapshot()
-    if force ~= true and signature == lastSignature then return end
-    lastSignature = signature
+    local snapshot = buildSnapshot()
+    -- Only equippedClass may disappear from the otherwise fixed status fields.
+    if not force and lastSnapshot and snapshot.equippedClass == lastSnapshot.equippedClass then
+        local changed = false
+        for key, value in pairs(snapshot) do
+            if value ~= lastSnapshot[key] then changed = true; break end
+        end
+        if not changed then return end
+    end
+    lastSnapshot = snapshot
     core.sendGlobalEvent('RequiemMarksmanActorOffenseUpdate', {
         version = 2,
         actor = self,
         status = snapshot,
     })
     if self.type == Player then
-        if requiemDebugEnabled() then print('[Requiem:MarksmanBridge] PUBLISH | actor=PLAYER | ' .. signature) end
+        if requiemDebugEnabled() then print('[Requiem:MarksmanBridge] PUBLISH | actor=PLAYER | ' .. description(snapshot)) end
     elseif force == true or snapshot.rangedCombatTraining or snapshot.ranger or snapshot.quickShot
         or snapshot.rapidReload or snapshot.powerShot or snapshot.staggeringThrow or snapshot.preciseAim
         or snapshot.piercingShot or snapshot.penetratingShot or snapshot.stunningPrecision
     then
-        if requiemDebugEnabled() then print('[Requiem:MarksmanBridgeNPC] PUBLISH | actor=' .. actorLabel() .. ' | ' .. signature) end
+        if requiemDebugEnabled() then print('[Requiem:MarksmanBridgeNPC] PUBLISH | actor=' .. actorLabel() .. ' | ' .. description(snapshot)) end
     end
 end
 
@@ -276,8 +267,8 @@ local function enforceRangerMovement()
     local cfg = (((balance.perks or {}).marksman or {}).movement or {})
     if cfg.restrictWhileAttacking == false then return end
 
-    local attacking = Actor.getStance(self) == Actor.STANCE.Weapon
-        and controls.use ~= self.ATTACK_TYPE.NoAttack
+    local attacking = controls.use ~= self.ATTACK_TYPE.NoAttack
+        and Actor.getStance(self) == Actor.STANCE.Weapon
     if not attacking then
         if lastMoveSignature ~= nil and self.type == Player then
             if requiemDebugEnabled() then print('[Requiem:MarksmanRanger] RELEASE | ranged attack movement gate inactive') end
@@ -311,10 +302,6 @@ local function enforceRangerMovement()
 end
 
 local function onUpdate(dt)
-    local delta = math.max(0.0, number(dt, 0.0))
-    elapsed = elapsed + delta
-    bridgeElapsed = bridgeElapsed + delta
-
     -- onUpdate is supported by both Player and NPC local scripts in OpenMW 0.51.
     -- Use one path for Ranger movement parity; NPC scripts do not support onFrame.
     enforceRangerMovement()
@@ -322,27 +309,17 @@ local function onUpdate(dt)
     -- Player perk ownership can change through the perk UI, so poll its bridge.
     -- NPC profile changes publish immediately from RequiemMarksmanSetActorPerks
     -- and therefore need no perpetual cross-object polling.
-    if self.type == Player and bridgeElapsed >= 0.10 then
+    if self.type ~= Player then return end
+    bridgeElapsed = bridgeElapsed + math.max(0.0, number(dt, 0.0))
+    if bridgeElapsed >= 0.10 then
         bridgeElapsed = 0.0
         publish(false)
-    end
-    if self.type == Player and elapsed >= 0.75 then
-        elapsed = 0.0
-        local s = status()
-        if requiemDebugEnabled() then print(string.format(
-            '[Requiem:Marksman] STATE | skill=%.0f damage=x%.3f fatigue=x%.3f (-%.1f%%) ammoAP=x%.2f | RCT=%s Ranger=%s Eagle=%s Focus=%s Quick=%s Reload=%s Power=%s Throw=%s/x%.3f Precise=%s Piercing=%s Penetrating=%s Stunning=%s',
-            number(s.skill, 0.0), number(s.damageMultiplier, 1.0), number(s.rangedFatigueMultiplier, 1.0),
-            number(s.rangedFatigueReduction, 0.0) * 100.0, number(s.ammoArmorPenetrationMultiplier, 0.0), tostring(s.rangedCombatTraining == true),
-            tostring(s.ranger == true), tostring(s.eagleEye == true), tostring(s.marksmanFocus == true), tostring(s.quickShot == true), tostring(s.rapidReload == true), tostring(s.powerShot == true),
-            tostring(s.staggeringThrow == true), number(s.thrownStaggerForceMultiplier, 1.0),
-            tostring(s.preciseAim == true), tostring(s.piercingShot == true), tostring(s.penetratingShot == true), tostring(s.stunningPrecision == true))) end
     end
 end
 
 local function reset()
-    elapsed = 0.0
+    lastWeapon, lastWeaponRecord = nil, nil
     bridgeElapsed = 0.0
-    lastSignature = nil
     lastMoveSignature = nil
     publish(true)
 end
@@ -357,7 +334,6 @@ local function setActorPerks(data)
     else
         npcPerks = sanitizeNpcPerks(data)
     end
-    lastSignature = nil
     publish(true)
 end
 

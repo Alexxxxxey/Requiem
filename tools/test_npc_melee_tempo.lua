@@ -15,6 +15,8 @@ local function fixture(profileId)
     local f={haste=0,slow=1,shortHaste=0,missing=false,statsReads=0}
     local Player,NPC,Creature={},{},{}
     local self={type=NPC}
+    NPC.record=function()return self end
+    NPC.isWerewolf=function()return false end
     local target=profileId and handling.get(profileId)
     local item={weapon=true,record={type=target and familyTypes[target.tempoProfile] or 1,speed=4},
         stats={handlingProfile=profileId}}
@@ -28,7 +30,7 @@ local function fixture(profileId)
         ['medium follow start']=1.5,['medium follow stop']=2.1,['large follow start']=1.5,['large follow stop']=2.4}
     local modules={
         ['openmw.self']=self,['openmw.types']=types,
-        ['openmw.animation']={getTextKeyTime=function(a,key)
+        ['openmw.animation']={hasAnimation=function()return true end,getTextKeyTime=function(a,key)
             assert(a==self)
             if f.missing then return -1 end
             return keys[key:match(': %a+ (.*)$')] or -1
@@ -37,6 +39,7 @@ local function fixture(profileId)
         ['scripts.Requiem.balance_config']=balance,
         ['scripts.Requiem.melee_handling_rules']=handling,
         ['scripts.Requiem.swim_melee']=require('scripts.Requiem.swim_melee'),
+        ['scripts.Requiem.attack_animation_keys']=require('scripts.Requiem.attack_animation_keys'),
         ['scripts.Requiem.equipment_stats']={getWeaponStats=function(v)f.statsReads=f.statsReads+1;return v.stats end},
         ['scripts.Requiem.pure_bonuses']={get=function()return {attackSpeedPercent=f.haste,attackSlowMultiplier=f.slow}end,
             effectMagnitude=function()return f.shortHaste end},
@@ -77,7 +80,7 @@ for id in pairs(balance.combat.meleeHandling.profiles) do
             end
         end
     end
-    assert(next(f.consumer)==nil,'no parallel controller or transient saved attack state')
+    assert(not f.consumer.interface and not f.consumer.engineHandlers.onSave,'tempo-only route saves no attack state')
 end
 assert(count==19)
 report('PASS: 19 managed NPC subtypes, three directions, remaining Strike offsets, every Follow size, swim groups and haste/typed haste/slow compose once')
@@ -108,6 +111,7 @@ local fallback=4*1.2*.75
 f.missing=true
 near(f:play('chop start','chop max attack').speed,fallback,'missing installed keys')
 f.missing=false
+near(f:play('chop start','chop max attack').speed,1.2/p.powerWindupSeconds*1.2*.75,'retry after missing installed keys')
 near(f:play('chop max attack','chop hit',{startPoint=1}).speed,fallback,'empty segment')
 npc.enabled=false
 near(f:play('chop start','chop max attack').speed,fallback,'disabled feature')

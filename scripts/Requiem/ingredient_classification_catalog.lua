@@ -4,7 +4,7 @@
 -- Engine record type remains INGR. Classified records are non-alchemical and
 -- have their ingredient effects cleared at LOAD time.
 
-return {
+local catalog = {
     version = 1,
     enabled = true,
     counts = {
@@ -759,3 +759,12 @@ return {
         't_ingmine_charcoal_01',
     },
 }
+
+for _, gem in ipairs(require('scripts.Requiem.gem_powder_catalog').powders) do
+    catalog.items[gem.flawlessId] = { category = 'gemstone', source = 'Requiem', sourceGroup = 'requiem' }
+    table.insert(catalog.order, gem.flawlessId)
+    catalog.counts.gemstone = catalog.counts.gemstone + 1
+    catalog.counts.total = catalog.counts.total + 1
+end
+
+return catalog

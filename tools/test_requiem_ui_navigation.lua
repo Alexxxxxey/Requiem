@@ -39,7 +39,7 @@ local function fixture(options)
         for _,callback in ipairs(section.subscribers) do callback(sectionName,key) end
     end
     local keys={}
-    for index,name in ipairs({'Escape','Enter','NP_Enter','UpArrow','DownArrow','LeftArrow','RightArrow','W','A','S','D','Tab','I','E','R','H','Backspace'}) do
+    for index,name in ipairs({'Escape','Enter','NP_Enter','UpArrow','DownArrow','LeftArrow','RightArrow','W','A','S','D','Tab','I','E','R','H','Backspace','C'}) do
         keys[name]=index
     end
     setmetatable(keys,{__index=function(_,name) error('Invalid native KEY: '..name) end})
@@ -206,7 +206,7 @@ local function fixture(options)
         end}
         for _,name in ipairs({'ingredient_database','consumable_database','spell_presentation','spell_catalog','equipment_stats',
             'spell_buying_description','magic_active_effects','potion_icon',
-            'carried_item','inventory_catalog','inventory_enchantment_presentation','channel_scroll_rules','channel_item_profiles'}) do
+            'book_read_rules','item_inspection','carried_item','inventory_catalog','inventory_enchantment_presentation','channel_scroll_rules','channel_item_profiles'}) do
             modules['scripts.Requiem.'..name]={}
         end
         modules['scripts.Requiem.balance_config']={offhandThrowTest={enabled=true}}

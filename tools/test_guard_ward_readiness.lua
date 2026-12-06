@@ -49,6 +49,19 @@ f.self.equipment[1]=f.weapon('sword',f.W.LongBladeOneHand);f.missingAnimation=tr
 assert(not f.api.raiseGuard() and not f.api.isWardReady())
 -- NPC observes its own actual Guard, never the player's input bridge.
 local n=fixture('npc');n.self.equipment[1]=n.weapon('npc-sword',n.W.LongBladeOneHand)
+local gearReads,targetReads=0,0
+local gear=n.Actor.getEquipment
+n.Actor.getEquipment=function(...) gearReads=gearReads+1;return gear(...) end
+local attacker={id='other',position={x=0,y=200,z=0},isValid=function()return true end}
+n.I.AI.getTargets=function()targetReads=targetReads+1;return{attacker}end
+local threat=n.guard.eventHandlers[require('scripts.Requiem.guard_common').threatEvent]
+threat({attacker=attacker,sourceType=1,maxDistance=150})
+for frame=1,60 do n.guard.engineHandlers.onUpdate(.016) end
+assert(gearReads==0 and targetReads==0 and n.api.getState()=='IDLE')
+attacker.position.y=150
+threat({attacker=attacker,sourceType=1,maxDistance=150})
+assert(gearReads>0 and targetReads==1)
+n.guard.engineHandlers.onLoad()
 n.ready();n.held=false
 assert(n.api.isWardReady())
 n.fleeing=true;assert(not n.api.isWardReady());n.fleeing=false

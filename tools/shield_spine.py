@@ -46,20 +46,24 @@ def write_joint(pose, name, child_frame, parent_rotation, bind):
     return world
 
 
-def fit_gait(pose, world, bind, chest_yaw):
+def fit_gait(pose, world, bind, chest_yaw, *, stance_ribs=None):
     """Use a continuous arc from the lower spine to the sternum, then to the gaze."""
     spine, thorax, sternum, neck, head = SPINE
     base = world[spine][:3,:3] @ bind[spine].T
     rib = world[sternum][:3,:3] @ bind[sternum].T
     gaze = world[head][:3,:3] @ bind[head].T
     base_yaw = heading(base)
-    rib_yaw = base_yaw+limited(wrapped(chest_yaw-base_yaw),24,40)
-    ribs = upright(rib,rib_yaw,10,19)
+    if stance_ribs is None:
+        rib_yaw = base_yaw+limited(wrapped(chest_yaw-base_yaw),24,40)
+        ribs = upright(rib,rib_yaw,10,19)
+    else:
+        ribs = stance_ribs
+        rib_yaw = heading(ribs)
     head_yaw = rib_yaw+limited(wrapped(heading(gaze)-rib_yaw),24,37)
     eyes = upright(gaze,head_yaw,4,9)
     cervical = between(ribs,eyes,.52)
     parent = world[spine][:3,:3]
-    for joint, frame in ((thorax,between(base,ribs,.48)),(sternum,ribs),
+    for joint, frame in ((thorax,between(base,ribs,.50 if stance_ribs is not None else .48)),(sternum,ribs),
                          (neck,cervical),(head,eyes)):
         parent = write_joint(pose,joint,frame,parent,bind)
     return ribs, cervical @ bind[neck]

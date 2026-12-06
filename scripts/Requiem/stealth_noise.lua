@@ -73,13 +73,13 @@ function M.movementProfile(actor, cfg, modeOverride)
     }
 end
 
-function M.armorProfile(actor, cfg)
+function M.armorProfile(actor, cfg, wornWeight)
     cfg = cfg or {}
-    local rawWeight = 0.0
-    local ok, totals = pcall(armorWeightModel.getEquippedTotals, actor)
-    if ok and type(totals) == 'table' then
-        rawWeight = math.max(0.0, number(totals.rawWeight, 0.0))
+    if wornWeight == nil then
+        local ok, raw = pcall(armorWeightModel.getEquippedRawWeight, actor)
+        wornWeight = ok and raw or 0
     end
+    local rawWeight = math.max(0.0, number(wornWeight, 0.0))
     local reference = math.max(1.0, number(cfg.noiseArmorWeightReference, 60.0))
     local maximum = math.max(1.0, number(cfg.noiseArmorMaxMultiplier, 1.75))
     local t = clamp(rawWeight / reference, 0.0, 1.0)
@@ -91,18 +91,20 @@ function M.armorProfile(actor, cfg)
     }
 end
 
-function M.baseNoiseProfile(actor, cfg, stealthProfile)
+function M.baseNoiseProfile(actor, cfg, stealthProfile, profileReady)
     cfg = cfg or {}
-    local armor = M.armorProfile(actor, cfg)
     -- Player-side RequiemStealth resolves perks/armor restrictions and sends the
     -- resulting emission multiplier to NPC observers.  Non-player callers keep
     -- the neutral 1.0 fallback.
     local stealthMultiplier = 1.0
     local displayNoiseModifier = 1.0
+    local wornWeight
     if type(stealthProfile) == 'table' then
+        if profileReady ~= false then wornWeight = stealthProfile.wornArmorWeight end
         stealthMultiplier = math.max(0.0, number(stealthProfile.emittedNoiseMultiplier, 1.0))
         displayNoiseModifier = math.max(0.0, number(stealthProfile.displayNoiseModifier, 1.0))
     end
+    local armor = M.armorProfile(actor, cfg, wornWeight)
     local baseMultiplier = armor.multiplier * stealthMultiplier
     local displayBaseMultiplier = armor.multiplier * displayNoiseModifier
     return {

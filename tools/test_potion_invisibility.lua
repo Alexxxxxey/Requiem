@@ -144,13 +144,14 @@ local function createScripts(saved)
 end
 local function fresh(returnId)
     F={rows={},queue={},deltas={},serial=0,magicka={current=0},flags={},skill=0,
-        paused=false,dead=false,switches={},input={},triggers={},snapshots={},
+        paused=false,dead=false,switches={},input={},triggers={},snapshots={},activeScans=0,
         adds=0,removes=0,modifies=0,xp=0,xpCalls=0,skillUses=0,skillReads=0,perkReads=0,cures=0,
         -- Installed OpenMW0.51 add() is void. Returned-ID support is exercised
         -- only by the explicit supplemental scenarios below.
         returnId=returnId==true}
     actor.controls={sneak=true,movement=0,sideMovement=0};actor.stance=0;actor.selectedSpell=nil
     F.active=setmetatable({}, {__pairs=function()
+        F.activeScans=F.activeScans+1
         if not F.iterationOrder then return next,F.rows,nil end
         local ids={};for id in builtinPairs(F.rows)do ids[#ids+1]=id end
         table.sort(ids,function(a,b)
@@ -404,6 +405,31 @@ assert(F.rows[resist] and managed('resistFire').activeSpellId==resist)
 for i,id in ipairs({eyeId,muffleId,blurId})do assert(F.provider.interface.isActive(id));near(magnitude(balance.illusion.spells[id].effectId),before[i])end
 near(magnitude('chameleon'),0)
 report('PASS: real Use/frame/Activate trigger/hostile-cast interrupts both sources including misses, friendly successful casts reveal, own casts and input gates retain concealment, unrelated potions/masks preserved')
+
+-- A single press can reach both input handlers. The render loop must not
+-- renormalize native sources or broadcast unchanged stealth on a held swing.
+fresh()
+actor.stance=Actor.STANCE.Weapon
+F.input.use=true
+local publications=#F.snapshots
+F.provider.engineHandlers.onInputAction('use')
+local scansAfterPress=F.activeScans
+for _=1,120 do F.provider.engineHandlers.onFrame() end
+assert(F.activeScans==scansAfterPress and #F.snapshots==publications)
+-- A newly acquired source still reveals while the same input is down.
+potion()
+F.provider.engineHandlers.onFrame()
+assert(not F.provider.interface.isConcealed())
+assert(not F.snapshots[#F.snapshots].invisibilityActive)
+-- Release and press again via gamepad with a raw, unnormalized mixture.
+F.input.use=false
+F.provider.engineHandlers.onFrame()
+consume(mix)
+F.input.use=true
+F.provider.engineHandlers.onFrame()
+settle()
+assert(not managed('invisibility') and managedSource('resistFire'))
+report('PASS: 120 held Use frames with zero repeat active-spell scans or stealth publications; a new source during hold and the next gamepad press both reveal')
 
 -- Interrupt before queued managed add can be iterated, in both native ID modes.
 for _,returnsId in ipairs({true,false})do

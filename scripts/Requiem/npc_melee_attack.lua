@@ -12,10 +12,6 @@ local Actor=types.Actor
 local M={}
 local serial,state=0,nil
 local function clamp(value) return math.max(0,math.min(1,tonumber(value) or 0)) end
-local function keyTime(group,key)
-    local ok,value=pcall(animation.getTextKeyTime,self,group..': '..key)
-    return ok and type(value)=='number' and value>=0 and value or nil
-end
 local function option(options,key,alias,value)
     if value==nil then return options[key]~=nil and options[key] or options[alias] end
     options[key]=value;if options[alias]~=nil then options[alias]=value end
@@ -24,7 +20,7 @@ local function equipped()
     return Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedRight)
 end
 local function validState()
-    return state and not state.cancelled and state.weapon:isValid()
+    return state and state.weapon:isValid()
         and equipped()==state.weapon and not Actor.isDead(self)
 end
 local function cancel()
@@ -32,7 +28,7 @@ local function cancel()
         if I.RequiemAttackStamina and I.RequiemAttackStamina.cancelNpcMelee then
             I.RequiemAttackStamina.cancelNpcMelee(state.serial)
         end
-        state.active=false;state.cancelled=true;state.pending=nil
+        state=nil
     end
 end
 local function release(options)
@@ -56,10 +52,11 @@ end
 -- Park the original release at its start until the queued Windup-ended event
 -- supplies the exact time. Skipping it would make native AI enter Follow and
 -- clear its pending Hit before Lua receives that ended event.
-function M.play(group,options,item,record,first,last,nativeFirst,waterAttack)
+function M.play(group,options,item,record,first,last,nativeFirst,waterAttack,keyTime)
     if options.skip then cancel();return false end
     group=group:lower()
     local direction=first:match('^(chop) ') or first:match('^(slash) ') or first:match('^(thrust) ')
+    if not direction and not state then return false end
     if not rules.ownsNpcContact(self,item) then cancel();return false end
     if direction and first==direction..' start' and last==direction..' max attack' then
         cancel();serial=serial+1
@@ -96,6 +93,7 @@ function M.play(group,options,item,record,first,last,nativeFirst,waterAttack)
         return true
     elseif direction and first:find(' follow start',1,true) and validState() and state.mode
         and state.group==group and state.attackType:lower()==direction then
+        state.phase='follow'
         local size=state.mode=='POWER' and 'large' or 'medium'
         local newFirst,newLast=direction..' '..size..' follow start',direction..' '..size..' follow stop'
         local a,b=keyTime(group,newFirst),keyTime(group,newLast)
@@ -111,8 +109,8 @@ function M.play(group,options,item,record,first,last,nativeFirst,waterAttack)
     return false
 end
 
-function M.ended(group,info)
-    if not state or state.cancelled or group:lower()~=state.group then return end
+function M.ended(group,info,keyTime)
+    if not state or group:lower()~=state.group then return end
     local first=tostring(info.startKey or info.startkey or ''):lower()
     local last=tostring(info.stopKey or info.stopkey or ''):lower()
     local direction=state.direction
@@ -129,11 +127,14 @@ function M.ended(group,info)
     elseif first==state.attackType:lower()..' max attack' and last==state.attackType:lower()..' hit' then
         state.active=false
         if (tonumber(info.completion) or 0)<1 then cancel() end
+    elseif state.phase=='follow' and first:find(' follow start',1,true)
+        and last:find(' follow stop',1,true) then
+        cancel()
     end
 end
 function M.hit(group,key)
-    if not validState() or not state.active or state.hit or group:lower()~=state.group
-        or tostring(key):lower():gsub('^.-:%s*','')~=state.attackType:lower()..' hit' then return end
+    if not state or not state.active or state.hit or group:lower()~=state.group
+        or tostring(key):lower():gsub('^.-:%s*','')~=state.attackType:lower()..' hit' or not validState() then return end
     state.hit=true
     I.RequiemAttackStamina.settleNpcMelee(state.serial,state.nativeStrength)
 end

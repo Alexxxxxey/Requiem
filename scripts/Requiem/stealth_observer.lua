@@ -367,12 +367,8 @@ local function sendClearPulse(player, reason)
 end
 
 local function findPlayer()
-    for _, actor in pairs(nearby.actors) do
-        if actor and actor.type == Player and objectValid(actor) then
-            return actor
-        end
-    end
-    return nil
+    local player = nearby.players[1]
+    if objectValid(player) then return player end
 end
 
 local function sameSpace(player)
@@ -564,7 +560,7 @@ local function movementNoiseProfile(player)
 end
 
 local function playerNoiseProfile(player)
-    return stealthNoise.baseNoiseProfile(player, cfg, playerStealthProfile)
+    return stealthNoise.baseNoiseProfile(player, cfg, playerStealthProfile, playerStealthProfileReady)
 end
 
 local function soundOcclusionFactor(player)

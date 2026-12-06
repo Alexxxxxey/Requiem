@@ -8,7 +8,7 @@ local configuredBonuses=cfg.bonuses
 cfg.bonuses={enabled=false,byMaterial=configuredBonuses.byMaterial}
 assert(rules.pickaxe("miner's pick") and rules.pickaxe('bm nordic pick'))
 assert(not rules.pickaxe('t_com_iron_warpick_01') and not rules.pickaxe('fake_pickaxe'))
-assert(not rules.material('contain_bm_stalhrim_01') and not rules.material('t_cyr_mine_orechcopp02'))
+assert(not rules.material('contain_bm_stalhrim_01') and rules.material('t_cyr_mine_orechcopp02')=='copperOre')
 assert(rules.hitKey('weapononehand','chop hit'))
 assert(rules.hitKey('weapontwohand','thrust hit'))
 for _,key in ipairs({'chop min hit','chop max hit','chop start','self hit','hit'}) do
@@ -24,8 +24,8 @@ assert(not rules.available({contentFiles={list={'SimplyMining.omwaddon'}}},cfg))
 assert(rules.available({contentFiles={list={'Tamriel_Data.esm'}}},cfg))
 assert(rules.bonus('ironOre',cfg,function()error('disabled bonus rolls')end)==nil)
 local old=cfg.bonuses
-cfg.bonuses={enabled=true,byMaterial={ironOre={chance=0.5,items={{id='ruby',weight=1,count=1},{id='diamond',weight=3,count=2}}}}}
-local rolls={0.1,0.5};local index=0
+cfg.bonuses={enabled=true,flawlessPercent=0,byMaterial={ironOre={chance=0.5,items={{id='ruby',weight=1,count=1},{id='diamond',weight=3,count=2}}}}}
+local rolls={0.1,0.5,0.5};local index=0
 local id,amount=rules.bonus('ironOre',cfg,function()index=index+1;return rolls[index]end)
 assert(id=='diamond' and amount==2)
 assert(rules.bonus('rawGlass',cfg,function()error('no table')end)==nil)
@@ -72,6 +72,7 @@ package.loaded['openmw.interfaces']={Activation={
     addHandlerForObject=function(o,h)objectHandlers[o.id]=h end,
     addHandlerForType=function(_,h)handlers[#handlers+1]=h end}}
 local types={Ingredient={records={[materials.rawEbony]={id=materials.rawEbony,name='Raw Ebony'}}}}
+types.Ingredient.records[materials.copperOre]={id=materials.copperOre,name='Copper Ore'}
 for key,kind in pairs({Container='container',Player='player',Weapon='weapon'})do
     types[key]={objectIsInstance=function(o)return o.kind==kind end}
 end
@@ -97,9 +98,9 @@ end
 runtime.engineHandlers.onObjectActive(a);runtime.engineHandlers.onObjectActive(b)
 assert(a.inv.resolved and #a.inv:getAll()==1 and a.inv:getAll()[1].recordId==materials.rawEbony)
 assert(handlers[1](a,actor)==false and objectHandlers[a.id](a,actor)==false and #pickups==0)
-assert(handlers[1](unrelated,actor)==nil and handlers[1](copper,actor)==nil)
+assert(handlers[1](unrelated,actor)==nil and handlers[1](copper,actor)==false)
 local wrong={kind='weapon',recordId='iron_sword',isValid=function()return true end}
-hit(a,wrong);hit(a,weapon,vector(cfg.hitReach+1));hit(unrelated);hit(copper)
+hit(a,wrong);hit(a,weapon,vector(cfg.hitReach+1));hit(unrelated)
 assert(runtime.engineHandlers.onSave().states[a.id].hits==0 and #pickups==0)
 hit(a);assert(#pickups==0)
 hit(a);assert(#pickups==1 and pickups[1].item.count==1)
@@ -121,6 +122,10 @@ runtime.engineHandlers.onObjectActive(a)
 assert(a.inv.resolved and #a.inv:getAll()==0 and saved.states[a.id].exhausted)
 runtime.engineHandlers.onLoad(runtime.engineHandlers.onSave());runtime.engineHandlers.onUpdate();hit(a)
 assert(#pickups==6 and #a.inv:getAll()==0)
+-- Copper uses the same saved per-vein progression and native pickup route.
+for n=1,12 do hit(copper) end
+assert(#pickups==12 and runtime.engineHandlers.onSave().states[copper.id].exhausted)
+for n=7,12 do assert(pickups[n].item.recordId==materials.copperOre) end
 -- Only one fixture is placed; both startup and console share its saved guard.
 local priorCoal=object('requiem_coal_vein',1,'container')
 runtime.engineHandlers.onObjectActive(priorCoal)
@@ -139,6 +144,6 @@ assert(runtime.engineHandlers.onSave().testEbonyVein==test)
 assert(#actor.inv:getAll()==1 and actor.inv:getAll()[1].recordId=="miner's pick" and actor.inv:getAll()[1].count==1)
 activeContent[2]='SimplyMining.omwscripts'
 local new=object('rock_ebony_03',1,'container');runtime.engineHandlers.onObjectActive(new);hit(new)
-assert(not new.inv.resolved and handlers[1](new,actor)==nil and #pickups==6)
+assert(not new.inv.resolved and handlers[1](new,actor)==nil and #pickups==12)
 cfg.bonuses=configuredBonuses
 print('mining rules/global: PASS (mocked OpenMW; native gameplay untested)')

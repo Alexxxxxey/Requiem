@@ -72,6 +72,25 @@ package.loaded['scripts.Requiem.consumable_database'] = {
 }
 package.loaded['openmw.self'] = { id = 'player' }
 
+local tasteRecords, magicRecords = {}, {}
+for key, def in pairs(effectCatalog.effects) do magicRecords[def.magicEffectId]={name=key} end
+package.loaded['openmw.content'] = {RANGE={Self=0},potions={records=records},magicEffects={records=magicRecords},
+    spells={TYPE={Spell=0},records=tasteRecords}}
+package.loaded['openmw.core'].magic = {spells={records=tasteRecords}}
+dofile('scripts/Requiem/ingredient_taste_content.lua').engineHandlers.onContentFilesLoaded()
+local ingredients = require('scripts.Requiem.alchemy_mvp_data')
+for _, row in pairs(ingredients.ingredients) do
+    local key = row.effects[1].key
+    local spell = assert(tasteRecords[catalog.tasteSpellId(key)],key)
+    local src = records[catalog.recordId(key,'bargain')].effects[1]
+    local first = spell.effects[1]
+    assert(first.id == effectCatalog.get(key).magicEffectId and first.range == 0)
+    if effectCatalog.get(key).noMagnitude then
+        assert(first.duration == math.ceil(src.duration / 2))
+    else
+        assert(first.duration == src.duration and first.magnitudeMin + first.magnitudeMax == src.magnitudeMin)
+    end
+end
 local function scenario(returnAddedId)
     local rows, removals, additions = {}, {}, {}
     local sequence, calls, cureExecutions = 0, {}, 0
@@ -81,7 +100,7 @@ local function scenario(returnAddedId)
         enabled = function() return true end,
     }
     local function makeRow(recordId, activeId)
-        local rec = assert(records[recordId])
+        local rec = assert(records[recordId] or tasteRecords[recordId])
         local row = { id = recordId, name = rec.name, activeSpellId = activeId, temporary = true, effects = {} }
         for index, effect in ipairs(rec.effects) do
             row.effects[#row.effects + 1] = {
@@ -99,12 +118,14 @@ local function scenario(returnAddedId)
     native.getByActiveSpellId = function(_, id) return rows[id] end
     native.remove = function(_, id) removals[#removals + 1] = id end
     native.add = function(_, options)
-        assert(options.stackable == true)
+        assert(options.stackable == true or tasteRecords[options.id])
         assert(options.ignoreReflect == true and options.ignoreSpellAbsorption == true)
         local adverse=options.id:find('requiem_drink_',1,true)==1
+            or options.id==catalog.tasteSpellId('damageHealth') or options.id==catalog.tasteSpellId('paralysis')
+            or options.id==catalog.tasteSpellId('lingeringDamageHealth')
         assert(options.ignoreResistances==(not adverse),
             'Already-applied positive effects skip rerolls; fresh adverse effects must resolve native Poison resistance')
-        local record=assert(records[options.id])
+        local record=assert(records[options.id] or tasteRecords[options.id])
         assert(#options.effects==(adverse and #record.effects or 1))
         for index,value in ipairs(options.effects) do assert(value==index-1,'Apply each requested native payload index once') end
         attempts[options.id]=(attempts[options.id] or 0)+1
@@ -124,7 +145,7 @@ local function scenario(returnAddedId)
                 if effect.id==id then magnitude=magnitude+effect.magnitudeThisFrame end
             end end
             return {magnitude=magnitude}
-        end}end,activeSpells = function() return native end }, Potion = { records = records } }
+        end}end,activeSpells = function() return native end }, Potion = { records = records }, Ingredient={record=function(id) return {name=id} end} }
     local script = assert(loadfile('scripts/Requiem/potion_effect_priority_player.lua'))()
     local api = {}
     function api.consume(recordId)
@@ -145,6 +166,7 @@ local function scenario(returnAddedId)
         script = assert(loadfile('scripts/Requiem/potion_effect_priority_player.lua'))()
         script.engineHandlers.onLoad(data)
     end
+    function api.taste(id) script.eventHandlers.RequiemAlchemyIngredientTasted({recordId=id}) end
     function api.save() return script.engineHandlers.onSave() end
     function api.calls() return calls end
     function api.cures() return cureExecutions end
@@ -427,6 +449,23 @@ do
     balance.alchemyMvp.potionEffectPriority.enabled=true
 end
 
+local tasted=scenario(false)
+local healthId=catalog.tasteSpellId('restoreHealth')
+tasted.taste('ingred_resin_01');tasted.update(3)
+assert(tasted.save().managed.restoreHealth.recordId==healthId)
+tasted.reload(tasted.save()); tasted.update(3)
+assert(tasted.attempts(healthId)==1)
+tasted.taste('ingred_resin_01'); tasted.update(3)
+assert(tasted.attempts(healthId)==2)
+local bargainHealth=catalog.recordId('restoreHealth','bargain')
+tasted.consume(bargainHealth); tasted.update(3)
+tasted.taste('ingred_resin_01'); tasted.update(3)
+assert(tasted.save().managed.restoreHealth.recordId==bargainHealth and tasted.attempts(healthId)==2)
+tasted.taste('ingred_scrib_jelly_02'); tasted.update(3)
+assert(tasted.cures()==1)
+tasted.taste('ingred_scathecraw_01'); tasted.taste('ingred_racer_plumes_01'); tasted.update(3)
+assert(tasted.attempts(catalog.tasteSpellId('paralysis'))==1 and tasted.attempts(catalog.tasteSpellId('damageHealth'))==1)
+rawPrint('PASS tasting: all first-slot payloads, repeat doses, priority, save/load, instant cure and adverse effects')
 print = rawPrint
 rawPrint('PASS potion effect priority: exact priced mixtures, native queue, instant/mixed cures, strengths, batching, save rebind, exclusions')
 rawPrint('PASS mixed drinking: unchanged positive priority, every adverse component per bottle, native resistance flags and paralysis witness, nil-return queue, batch receipts, failed-payload retry/current-save no replay, pure-poison exclusion and disabled-priority harm')

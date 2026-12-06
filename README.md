@@ -16,12 +16,14 @@ content=Requiem_RU.omwaddon
 
 Restart OpenMW after changing data directories or content files.
 
+Requiem animates the player eating, drinking potions and beverages, and applying Telvanni Bug Musk. To use them in a profile with Consuming Animated, disable `Consuming Animated.omwscripts` in **Content Files** and restart OpenMW.
+
 ## Optional components
 
 - **Requiem HUD** shows health, magicka, fatigue, a compass and timed effects. [HUD setup](optional/requiem_hud/README.md)
 - **Requiem UI** adds Favorites, a window picker, configurable menu shortcuts and a window theme. The main mod provides the inventory, magic and perk windows. [UI setup and compatibility](optional/requiem_ui/README.md)
 - **Requiem Visuals** provides a Robert-based female body replacer for the eight non-beast races. [Visuals setup](optional/requiem_visuals/README.md)
-- **Requiem Cities** adds locations in Balmora, including the north guar yard. Add `optional/requiem_cities` as a data directory and enable `Requiem_Cities.omwaddon`. For Russian, load `Requiem_Cities_RU.omwaddon` immediately after it. Enable `Requiem_Cities.omwscripts` for the pack guar. [Locations and controls](docs/DESIGN/REQUIEM_CITIES.md)
+- **Requiem Cities Lite** adds the north Balmora guar yard, its keeper Velas Oran, his purchasable pack guar and personal enchanting tables at all 15 paid enchanters. Add `optional/requiem_cities_lite` as a data directory. Enable `Requiem_Cities_Lite.omwaddon`, then `Requiem_Cities_Lite_RU.omwaddon` for Russian, and `Requiem_Cities_Lite.omwscripts` for either language. When switching editions, disable the old Cities data directory and all its content entries. [Location and controls](docs/DESIGN/REQUIEM_CITIES.md#requiem-cities-lite)
 - **Sun's Dusk compatibility patch** connects Requiem food and cooking to Sun's Dusk. [Patch setup](optional/requiem_suns_dusk/README.md)
 
 ## Compatibility

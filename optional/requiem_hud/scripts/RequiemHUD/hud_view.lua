@@ -79,8 +79,25 @@ function M.meter(size,id,visible,value,maximum,selection)
     end
     local filled=maximum>0 and floor((w-10)*math.max(0,math.min(1,value/maximum))+.5) or 0
     local caption=('%d / %d'):format(value<0 and math.ceil(value) or floor(value),floor(maximum))
-    local key=table.concat({x,y,w,h,filled,caption},':')
-    if keys[id]==key then return end
+    local previous=keys[id]
+    if previous and previous.x==x and previous.y==y and previous.w==w and previous.h==h
+        and (previous.filled>0)==(filled>0) then
+        if previous.filled==filled and previous.caption==caption then return end
+        local node=elements[id]
+        local children=node.layout.content
+        if previous.filled~=filled then
+            -- The shared skin places fill and highlight after its three frame layers.
+            for index=4,5 do
+                local props=children[index].props
+                props.size=v2(filled,props.size.y)
+            end
+        end
+        children[#children].props.text=caption
+        previous.filled,previous.caption=filled,caption
+        node:update()
+        return
+    end
+    local key={x=x,y=y,w=w,h=h,filled=filled,caption=caption}
     local color=meters[id]
     local children=meterStyle.content{width=w,height=h,filled=filled,color=color.color,light=color.light}
     children[#children+1]=text(caption,0,0,w,h,math.max(14,h-5))

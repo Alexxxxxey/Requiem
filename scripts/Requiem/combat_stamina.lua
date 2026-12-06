@@ -688,10 +688,6 @@ end
 
 local function onUpdate(dt)
     if npcLoadedPayment then npcLoadedPayment=false;cancelNpcMelee(npcPayment.serial) end
-    if self.type==NPC and require('scripts.Requiem.bow_enchantments').ownsNpcContact(self,getRightHandWeapon()) then
-        activeAttack=false;attackProfile=nil;attackElapsed=0;attackFullDrawSeconds=nil
-        return
-    end
     dt = math.max(0.0, number(dt, 0.0))
     if self.type==Player and Actor.getStance(self)==Actor.STANCE.Weapon
         and require('scripts.Requiem.physical_attack_gate').blocked(Actor,self,I.RequiemMovement) then
@@ -699,6 +695,11 @@ local function onUpdate(dt)
         return
     end
     local attacking = shouldTrackAttack()
+    if not attacking and not activeAttack then return end
+    if self.type==NPC and require('scripts.Requiem.bow_enchantments').ownsNpcContact(self,getRightHandWeapon()) then
+        activeAttack=false;attackProfile=nil;attackElapsed=0;attackFullDrawSeconds=nil
+        return
+    end
     if attacking then
         if not activeAttack then
             activeAttack = true

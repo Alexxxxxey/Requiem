@@ -140,6 +140,9 @@ for _,role in ipairs({Player,NPC})do actor.type=role
  clear();effect('unarmoredArmor',15);actor.effects.shield=20
  near(env.getArmorRating(actor),75)
  actor.equipment[slots.Cuirass]={clothing=true};near(env.getArmorRating(actor),75)
+ actor.equipment[slots.Helmet]={armor=true,recordId='req_ash_road_headwrap',rating=0,class='unarmored'}
+ assert(not armorState.armored(actor))
+ near(env.getArmorRating(actor),75)
  actor.equipment[slots.CarriedLeft]={armor=true,class='lightarmor',rating=0};near(env.getArmorRating(actor),60)
  actor.equipment[slots.CarriedLeft]=nil;near(env.getArmorRating(actor),75)
  effect('unarmoredArmor',0);near(env.getArmorRating(actor),60)

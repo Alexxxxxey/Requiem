@@ -2,6 +2,7 @@
 -- Morrowind Requiem v0.96z75a
 -- Weapon/attack-data-inspired stagger model + armor/training Impact Resistance.
 
+local clothingCategories = require('scripts.Requiem.clothing_categories')
 local types = require('openmw.types')
 local I = require('openmw.interfaces')
 local balance = require('scripts.Requiem.balance_config')
@@ -491,7 +492,7 @@ function M.chargeMass(actor)
     local equippedOK,equipment=pcall(Actor.getEquipment,actor)
     if equippedOK and type(equipment)=='table' then
         for slot,item in pairs(equipment) do
-            if item and not seen[item] and Armor.objectIsInstance(item) then
+            if item and not seen[item] and clothingCategories.isArmor(item) then
                 local record=Armor.record(item)
                 local raw=armorWeightModel.getRawWeight(item)
                 if record.type==Armor.TYPE.Shield then

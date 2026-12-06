@@ -8,14 +8,15 @@ local bonuses=cfg.bonuses
 assert(bonuses.enabled==true and cfg.hitsPerYield==2 and cfg.hitsToExhaust==12)
 
 local expected={
-    ironOre={chance=0.01,{'garnet',50},{'blacktourmaline',30},{'tourmaline',20}},
-    coal={chance=0.01,{'amber',100}},
+    copperOre={chance=0.01,{'garnet',50},{'onyx',30},{'jade',20}},
+    ironOre={chance=0.01,{'garnet',50},{'onyx',30},{'jade',20}},
+    coal={chance=0.01,{'onyx',100}},
     silverOre={chance=0.02,{'amethyst',30},{'sapphire',30},{'topaz',25},{'emerald',15}},
     goldOre={chance=0.03,{'emerald',20},{'sapphire',25},{'topaz',25},{'ruby',20},{'diamond',10}},
-    orichalcumOre={chance=0.03,{'peridot',40},{'topaz',25},{'tourmaline',25},{'ruby',10}},
-    rawGlass={chance=0.04,{'emerald',25},{'sapphire',25},{'firejade',25},{'ruby',20},{'bluediamond',5}},
-    rawEbony={chance=0.05,{'amethyst',30},{'diamond',25},{'ruby',25},{'reddiamond',10},{'bluediamond',10}},
-    adamantiumOre={chance=0.05,{'diamond',35},{'reddiamond',25},{'bluediamond',25},{'firejade',15}},
+    orichalcumOre={chance=0.03,{'jade',40},{'topaz',25},{'onyx',25},{'ruby',10}},
+    rawGlass={chance=0.04,{'emerald',25},{'sapphire',25},{'jade',25},{'ruby',20},{'moonstone',5}},
+    rawEbony={chance=0.05,{'amethyst',30},{'diamond',25},{'ruby',25},{'onyx',10},{'moonstone',10}},
+    adamantiumOre={chance=0.05,{'diamond',35},{'ruby',25},{'moonstone',25},{'jade',15}},
 }
 local byKey,byId={},{}
 for _,gem in ipairs(powders)do byKey[gem.key]=gem;byId[gem.inputId]=gem end
@@ -40,7 +41,7 @@ for material,row in pairs(bonuses.byMaterial)do
         local key,weight=specification[index][1],specification[index][2]
         local source=assert(byId[item.id],'gem must already have a grinding recipe')
         assert(source.key==key and item.id==byKey[key].inputId)
-        assert(not forbidden[key] and (source.source=='Morrowind' or source.source=='OAAB Data'))
+        assert(not forbidden[key] and (source.source=='Morrowind' or source.source=='OAAB Data' or source.source=='Tamriel Data'))
         assert(not item.id:find('cursed') and item.weight==weight and item.count==1)
         selectedKeys[key]=true;total=total+weight
     end
@@ -48,13 +49,14 @@ for material,row in pairs(bonuses.byMaterial)do
     -- Each interval's centre and its lower boundary select the intended stone.
     local cumulative=0
     for index,item in ipairs(row.items)do
-        local id,count=roll(material,{0,(cumulative+item.weight/2)/total})
+        local id,count=roll(material,{0,(cumulative+item.weight/2)/total,0.1})
         assert(id==item.id and count==1)
-        local boundaryId=roll(material,{0,cumulative/total})
+        assert(roll(material,{0,(cumulative+item.weight/2)/total,0.0999})==byId[item.id].flawlessId)
+        local boundaryId=roll(material,{0,cumulative/total,0.5})
         assert(boundaryId==item.id,'weighted boundary must select the next interval')
         cumulative=cumulative+item.weight
     end
-    local lastId=roll(material,{row.chance-0.000000001,0.999999999})
+    local lastId=roll(material,{row.chance-0.000000001,0.999999999,0.5})
     assert(lastId==row.items[#row.items].id)
     assert(roll(material,{row.chance})==nil,'chance boundary is exclusive')
     assert(roll(material,{0.999999999})==nil)
@@ -62,7 +64,7 @@ end
 local materialCount,keyCount=0,0
 for material in pairs(expected)do assert(bonuses.byMaterial[material]);materialCount=materialCount+1 end
 for _ in pairs(selectedKeys)do keyCount=keyCount+1 end
-assert(materialCount==8 and keyCount==14)
+assert(materialCount==9 and keyCount==10)
 assert(roll('diamond',{})==nil and roll('unconfigured',{})==nil)
 bonuses.enabled=false
 assert(roll('rawEbony',{})==nil)
@@ -129,7 +131,10 @@ local function harness()
     h.weapon={kind='weapon',recordId="miner's pick",isValid=function()return true end}
     h.actor.weapon=h.weapon
     local types={Ingredient={records={}}}
-    for id,gem in pairs(byId)do types.Ingredient.records[id]={id=id,name=gem.key} end
+    for id,gem in pairs(byId)do
+        types.Ingredient.records[id]={id=id,name=gem.key}
+        types.Ingredient.records[gem.flawlessId]={id=gem.flawlessId,name='Flawless '..gem.key}
+    end
     types.Ingredient.records[materials.rawEbony]={id=materials.rawEbony,name='Raw Ebony'}
     for key,kind in pairs({Container='container',Player='player',Weapon='weapon'})do
         types[key]={objectIsInstance=function(o)return o.kind==kind end}
@@ -151,8 +156,8 @@ local function harness()
     end}
     package.loaded['scripts.Requiem.mining_global']=nil
     h.runtime=require('scripts.Requiem.mining_global')
-    function h:vein()
-        local vein=self:object('rock_ebony_03',1,'container')
+    function h:vein(recordId)
+        local vein=self:object(recordId or 'rock_ebony_03',1,'container')
         vein.owner={recordId='mine_owner',factionId='hlaalu',factionRank=2}
         self.runtime.engineHandlers.onObjectActive(vein)
         return vein
@@ -185,20 +190,26 @@ local function ownedPickup(pickup,h,vein)
 end
 
 local ok,err=pcall(function()
+    local diamonds=harness()
+    local deposit=diamonds:vein('rock_diamond_03')
+    nextRolls();diamonds:hit(deposit)
+    nextRolls(0);diamonds:hit(deposit)
+    assert(#diamonds.pickups==1 and diamonds.pickups[1].item.recordId==byKey.diamond.flawlessId)
+    ownedPickup(diamonds.pickups[1],diamonds,deposit)
     -- Rolls happen only on payouts. Every payout can find a stone; no hidden cap.
     local h=harness();local vein=h:vein()
     nextRolls();h:hit(vein)
     assert(#h.pickups==0 and randomIndex==0 and h:state(vein).hits==1)
-    nextRolls(0,0);h:hit(vein)
+    nextRolls(0,0,0.5);h:hit(vein)
     assert(#h.pickups==2 and h.pickups[1].item.recordId==materials.rawEbony
         and h.pickups[2].item.recordId==byKey.amethyst.inputId)
     ownedPickup(h.pickups[1],h,vein);ownedPickup(h.pickups[2],h,vein)
     h:hit(vein,h.sequence)
-    assert(#h.pickups==2 and h:state(vein).hits==2 and randomIndex==2)
+    assert(#h.pickups==2 and h:state(vein).hits==2 and randomIndex==3)
     h:reload()
-    assert(#h.pickups==2 and randomIndex==2 and h:state(vein).hits==2)
+    assert(#h.pickups==2 and randomIndex==3 and h:state(vein).hits==2)
     for n=3,12 do
-        if n%2==0 then nextRolls(0,0)else nextRolls()end
+        if n%2==0 then nextRolls(0,0,0.5)else nextRolls()end
         h:hit(vein)
     end
     assert(#h.pickups==12 and h:state(vein).exhausted and #vein.inv:getAll()==0)
@@ -222,17 +233,17 @@ local ok,err=pcall(function()
     h=harness();vein=h:vein()
     h.types.Ingredient.records[byKey.amethyst.inputId]=nil
     nextRolls();h:hit(vein)
-    nextRolls(0,0);h:hit(vein)
+    nextRolls(0,0,0.5);h:hit(vein)
     assert(#h.pickups==1 and h.pickups[1].item.recordId==materials.rawEbony)
-    assert(h:state(vein).hits==2 and randomIndex==2)
+    assert(h:state(vein).hits==2 and randomIndex==3)
     nextRolls();h:hit(vein)
-    nextRolls(0,0.4);h:hit(vein)
+    nextRolls(0,0.4,0.5);h:hit(vein)
     assert(#h.pickups==3 and h.pickups[3].item.recordId==byKey.diamond.inputId)
 
     -- Rejected native pickup leaves the correctly owned gem at the player.
     h=harness();vein=h:vein();h.rejectPickupId=byKey.amethyst.inputId
     nextRolls();h:hit(vein)
-    nextRolls(0,0);h:hit(vein)
+    nextRolls(0,0,0.5);h:hit(vein)
     local rejected=h.pickups[2].item
     assert(rejected:isValid() and not rejected.parentContainer and #h.actor.inv:getAll()==1)
     ownedPickup(h.pickups[2],h,vein)
@@ -243,21 +254,21 @@ local ok,err=pcall(function()
     h=harness();vein=h:vein()
     nextRolls();h:hit(vein)
     h.failCreateId=byKey.amethyst.inputId
-    nextRolls(0,0);h:hit(vein)
+    nextRolls(0,0,0.5);h:hit(vein)
     assert(#h.pickups==0 and h:state(vein).hits==1 and not h:state(vein).exhausted)
     assert(#vein.inv:getAll()==1 and vein.inv:getAll()[1].recordId==materials.rawEbony)
     assert(h.objects[#h.objects].recordId==materials.rawEbony and h.objects[#h.objects].removed)
     h:hit(vein,h.sequence)
-    assert(randomIndex==2 and #h.pickups==0)
+    assert(randomIndex==3 and #h.pickups==0)
     h.failCreateId=nil
-    nextRolls(0,0);h:hit(vein)
+    nextRolls(0,0,0.5);h:hit(vein)
     assert(#h.pickups==2 and h:state(vein).hits==2)
 
     -- Failure after constructing the gem must remove both staged rewards.
     h=harness();vein=h:vein()
     nextRolls();h:hit(vein)
     h.failTeleportId=byKey.amethyst.inputId
-    nextRolls(0,0);h:hit(vein)
+    nextRolls(0,0,0.5);h:hit(vein)
     assert(#h.pickups==0 and h:state(vein).hits==1)
     assert(h.objects[#h.objects].removed and h.objects[#h.objects-1].removed)
     assert(#vein.inv:getAll()==1)

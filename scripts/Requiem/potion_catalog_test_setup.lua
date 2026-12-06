@@ -66,11 +66,13 @@ function M.setup(player)
         for _, powder in ipairs(gemPowders.powders) do
             local inputOk, input = pcall(types.Ingredient.record, powder.inputId)
             local outputOk, output = pcall(types.Ingredient.record, powder.resultId)
-            -- Optional OAAB inputs have no powder record when absent. Do not
+            -- Missing gemstone inputs have no matching powder record. Do not
             -- abort other grants or record an unavailable pair as provisioned.
             if inputOk and input and outputOk and output then
                 grant(powder.inputId, gems.gemCount, craftingProvisioned)
                 grant(powder.resultId, gems.powderCount, craftingProvisioned)
+                local fineOk, fine = pcall(types.Ingredient.record, powder.flawlessId)
+                if fineOk and fine then grant(powder.flawlessId, gems.flawlessCount, craftingProvisioned) end
             end
         end
     end

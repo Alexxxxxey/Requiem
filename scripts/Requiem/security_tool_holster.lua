@@ -1,4 +1,4 @@
--- Shared native weapon-sheath gate for probe inspection and lockpick entry.
+-- Shared native weapon-sheath gate for equipment changes and security tools.
 -- Keep the real weapon equipped until its unequip motion has finished.
 local animation = require('openmw.animation')
 local core = require('openmw.core')
@@ -53,9 +53,9 @@ function M.release(state)
     if state and (state.owned or state.failed) then pcall(animation.cancel, self, state.group) end
 end
 
-function M.begin()
+function M.begin(simulationClock, alreadyStowing)
     local weapon = Actor.getEquipment(self, Actor.EQUIPMENT_SLOT.CarriedRight)
-    if Actor.getStance(self) ~= Actor.STANCE.Weapon or not weapon
+    if (not alreadyStowing and Actor.getStance(self) ~= Actor.STANCE.Weapon) or not weapon
         or not Weapon.objectIsInstance(weapon) then return nil end
     local record = Weapon.record(weapon)
     local group = record and groups[record.type]
@@ -66,29 +66,38 @@ function M.begin()
     local speed = group and animation.getSpeed(self, group)
     local duration = first and last and last > first and (last-first)/(speed and speed>0 and speed or 1)
         or cfg.holsterFallbackSeconds
-    local now = core.getRealTime()
+    local now = simulationClock and core.getSimulationTime() or core.getRealTime()
     local state = {group=group, first=first, last=last, readyAt=now+duration+cfg.holsterEndGraceSeconds,
-        deadline=now+cfg.holsterTimeoutSeconds, seen=false}
-    if not pcall(Actor.setStance, self, Actor.STANCE.Nothing) then state.failed=true end
+        deadline=now+cfg.holsterTimeoutSeconds, seen=false, simulationClock=simulationClock, allowTimedSettle=alreadyStowing}
+    if not alreadyStowing and not pcall(Actor.setStance, self, Actor.STANCE.Nothing) then state.failed=true end
     return state
 end
 
 function M.waiting(state)
     if not state or state.failed then return false end
-    local now = core.getRealTime()
+    local now = state.simulationClock and core.getSimulationTime() or core.getRealTime()
     local time = state.group and animation.getCurrentTime(self, state.group)
     local playing = state.group and animation.isPlaying(self, state.group)
     if playing and time and state.first and state.last and time >= state.first and time < state.last then
         if time ~= state.lastTime then state.progressAt, state.lastTime = now, time end
         if state.tool and now-(state.progressAt or now)>=cfg.holsterTimeoutSeconds then state.failed=true;return false end
+        if state.simulationClock then
+            state.deadline = state.progressAt + cfg.holsterTimeoutSeconds
+        end
         if not state.tool and now>=state.deadline then state.failed=true;return false end
         state.seen=true
         return true
     end
-    if state.seen then return false end
+    if state.seen and (not state.simulationClock or state.allowTimedSettle or (time and time >= state.last)) then
+        return false
+    end
     if state.tool and state.owned and time and state.last and time >= state.last and now >= state.readyAt then return false end
     if now >= state.deadline then state.failed=true; return false end
     if Actor.getStance(self) ~= Actor.STANCE.Nothing then return true end
+    -- A drawn-weapon swap with authored keys waits for playback or its stop
+    -- event. The stance can change well before a busy actor begins the clip.
+    if state.simulationClock and not state.allowTimedSettle and state.first and state.first >= 0
+        and state.last and state.last > state.first then return true end
     -- A low frame rate can skip the entire clip; missing keys use the shared
     -- fallback. Neither case replaces the weapon on the stance-change frame.
     return now < state.readyAt

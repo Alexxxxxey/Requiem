@@ -41,6 +41,11 @@ local Armor = types.Armor
 local NPC = types.NPC
 local Player = types.Player
 local cfg = balance.movement
+local resourceGestures
+if self.type ~= types.Creature and cfg.resourceGestures and I.AnimationController
+    and I.AnimationController.playBlendedAnimation then
+    resourceGestures = require('scripts.Requiem.resource_gestures')
+end
 local dodgeCfg = cfg.dodge or {}
 local speedCfg = balance.derivedAttributes.speed
 local trainingCfg = cfg.training or {}
@@ -50,9 +55,14 @@ local powerMoveCfg = ((balance.combat or {}).powerAttackMovement or {})
 -- attached to NPCs, so load it only for the player instance.
 local input = nil
 local sprintSettings = nil
+local groundCarryPose, restoreGroundCarry
+local groundCarryAnimation
 if self.type == Player then
+    groundCarryAnimation = require('scripts.Requiem.ground_carry_animation')
     if I.AnimationController and I.AnimationController.addPlayBlendedAnimationHandler then
-        I.AnimationController.addPlayBlendedAnimationHandler(require('scripts.Requiem.ground_carry_animation').onWeaponEquip)
+        I.AnimationController.addPlayBlendedAnimationHandler(function(group, options)
+            groundCarryAnimation.onWeaponEquip(group, options, groundCarryPose)
+        end)
     end
     input = require('openmw.input')
     local storage = require('openmw.storage')
@@ -68,7 +78,6 @@ local lastControlScale = 1.0
 local runMomentum = nil
 local sprintPose = nil
 local crouchWalkPose
-local groundCarryPose
 local surfaceSwimPose, pendingSwimLook
 local runningJumpPose = nil
 local pendingImpact
@@ -106,10 +115,10 @@ local npcCachedSlowMultiplier = nil
 local npcCachedMovementBonus = nil
 local npcCachedSwimBonus = nil
 local npcCachedRunDirectionMultiplier = nil
-local npcCachedTargetWalk = nil
+local npcCachedWalk = {}
 local npcAdapterRevision = 0
 local npcLastApplyReason = 'NONE'
-local npcNativeModeSpeed = 0.0
+local npcLastStatusLine
 -- PLAYER raw-control ownership state. NPC ActorControls are read-only in
 -- v0.47j because OpenMW post-processes their movement axes through mSpeedFactor.
 local lastRawMovement = nil
@@ -119,6 +128,7 @@ local lastAppliedSideMovement = nil
 local lastAppliedMagnitude = 1.0
 local lastAppliedControlScale = 1.0
 local sprintActive = false
+local sprintExhausted = false
 local sprintInputSource = 'NONE'
 local dodgeStep
 local dodgeActive = false
@@ -695,6 +705,15 @@ local function isPlayerSprintRequested()
     if self.type ~= Player or not input then
         return false, 'NONE'
     end
+    local sprintInput = I.RequiemSprintInput
+    local source
+    if sprintInput and sprintInput.isCustomPressed and sprintInput.isCustomPressed() then
+        source = 'CUSTOM'
+    elseif sprintInput and sprintInput.isRunPressed and sprintInput.isRunPressed() then
+        local fallback = sprintSettings and sprintSettings:get(common.sprintRunFallbackSettingKey)
+        if fallback ~= false then source = 'RUN' end
+    end
+    if not source then sprintExhausted = false end
     if dodgeActive or dodgeSuppressSprintUntilRelease then
         return false, 'DODGE'
     end
@@ -712,37 +731,19 @@ local function isPlayerSprintRequested()
     -- optional native Run-action fallback may promote a walking actor.
     if not self.controls or self.controls.run~=true then return false, 'WALK' end
 
+    if not source then return false, 'NONE' end
     local fatigue = Actor.stats.dynamic.fatigue(self)
-    if not fatigue or number(fatigue.current, 0.0) <= number(cfg.sprintMinimumFatigue, 0.10) then
-        return false, 'NONE'
+    local current = fatigue and number(fatigue.current, 0) or 0
+    if current <= cfg.sprintMinimumFatigue then
+        sprintExhausted = true
+        return false, 'EXHAUSTED'
     end
-
-    -- Prefer the Requiem-specific bindable action. OpenMW resolves Actions
-    -- once per frame and explicitly recommends them over direct physical-key
-    -- polling for mod controls.
-    local sprintInput = I.RequiemSprintInput
-    local customPressed = sprintInput and sprintInput.isCustomPressed and sprintInput.isCustomPressed()
-    if customPressed then
-        return true, 'CUSTOM'
+    if sprintExhausted then
+        local maximum = number(fatigue.base, cfg.sprintResumeFatigue) + number(fatigue.modifier, 0)
+        if current < math.min(cfg.sprintResumeFatigue, maximum) then return false, 'EXHAUSTED' end
+        sprintExhausted = false
     end
-
-    -- Compatibility fallback: the built-in Run action is the reliable source
-    -- for the user's ordinary run key (Left Shift in the usual setup). This
-    -- also survives a user changing the vanilla Run binding. The fallback can
-    -- be disabled in Requiem settings if Sprint should use only its own bind.
-    local useRunFallback = true
-    if sprintSettings then
-        local configured = sprintSettings:get(common.sprintRunFallbackSettingKey)
-        if configured ~= nil then
-            useRunFallback = configured == true
-        end
-    end
-
-    local runPressed = sprintInput and sprintInput.isRunPressed and sprintInput.isRunPressed()
-    if useRunFallback and runPressed then
-        return true, 'RUN'
-    end
-    return false, 'NONE'
+    return true, source
 end
 
 local function intoxicationMovementMultipliers(sprinting)
@@ -788,7 +789,7 @@ local function npcRunDirectionMultiplier(swimming)
         number(controls and controls.sideMovement, 0.0), swimming, false)
 end
 
-local function calculateMovementTarget(sourceSpeed, armorWeight, sprinting, swimming, runDirectionMultiplier)
+local function calculateMovementTarget(sourceSpeed, armorWeight, sprinting, swimming, runDirectionMultiplier, sampledBonuses)
     local minWalk = number(core.getGMST(self.type == types.Creature and 'fMinWalkSpeedCreature' or 'fMinWalkSpeed'), 100.0)
     local maxWalk = number(core.getGMST(self.type == types.Creature and 'fMaxWalkSpeedCreature' or 'fMaxWalkSpeed'), 200.0)
     local range = maxWalk - minWalk
@@ -822,7 +823,7 @@ local function calculateMovementTarget(sourceSpeed, armorWeight, sprinting, swim
         end
         -- Creature baseline was native-only. Apply just the change caused by
         -- mobility magic around that baseline, not a new armor rebalance.
-        local bonuses=pure.get(self,'movementSpeedPercent','swimSpeedPercent','movementSlowMultiplier')
+        local bonuses=sampledBonuses or pure.get(self,'movementSpeedPercent','swimSpeedPercent','movementSlowMultiplier')
         local bonus=actorRules.isEligible(self) and number(bonuses.movementSpeedPercent,0) or 0
         if swimming and actorRules.isEligible(self) then
             bonus=bonus+math.max(0,number(bonuses.swimSpeedPercent,0))
@@ -853,7 +854,7 @@ local function calculateMovementTarget(sourceSpeed, armorWeight, sprinting, swim
     local neutralSpeed = number(speedCfg.neutralSpeed, 30.0)
     local neutralWalk = minWalk + 0.01 * neutralSpeed * range
     local attributeSpeedBonus = derived.speedMovementBonusPercent(sourceSpeed)
-    local pureBonuses = pure.get(self, 'movementSpeedPercent', 'swimSpeedPercent', 'movementSlowMultiplier')
+    local pureBonuses = sampledBonuses or pure.get(self, 'movementSpeedPercent', 'swimSpeedPercent', 'movementSlowMultiplier')
     local pureSpeedBonus = pureBonuses.movementSpeedPercent
     local swimSpeedBonus = swimming and math.max(0.0, number(pureBonuses.swimSpeedPercent, 0.0)) or 0.0
     local evasionSpeedBonus = evasionMovementSpeedBonusPercent()
@@ -988,8 +989,7 @@ local function desiredModifiedSpeedForWalk(desiredWalk)
     return (number(desiredWalk, minWalk) - minWalk) * 100.0 / range
 end
 
-local function npcMagicInputsChanged()
-    local bonuses=pure.get(self,'movementSlowMultiplier','movementSpeedPercent','swimSpeedPercent')
+local function npcMagicInputsChanged(bonuses)
     return (bonuses.movementSlowMultiplier or 1)~=npcCachedSlowMultiplier
         or number(bonuses.movementSpeedPercent,0)~=npcCachedMovementBonus
         or number(bonuses.swimSpeedPercent,0)~=npcCachedSwimBonus
@@ -1010,18 +1010,17 @@ local function npcInputDeltaExceeded(sourceSpeed, rawArmorWeight, armorWeight, s
     then
         return true
     end
-    return swimming ~= npcCachedSwimming or npcMagicInputsChanged()
+    return swimming ~= npcCachedSwimming
 end
 
-local function applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming, reason)
+local function applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming, directionMultiplier, bonuses, reason)
     if not isNpcActor() or not snapshot then
         return nil, nil
     end
 
     local sourceSpeed = snapshot.sourceSpeed
-    local directionMultiplier = npcRunDirectionMultiplier(swimming)
-    local _, _, _, _, targetWalk, sourceWalk =
-        calculateMovementTarget(sourceSpeed, armorWeight, false, swimming, directionMultiplier)
+    local _, _, armorMultiplier, _, targetWalk, sourceWalk =
+        calculateMovementTarget(sourceSpeed, armorWeight, false, swimming, directionMultiplier, bonuses)
     local desiredModifiedSpeed = desiredModifiedSpeedForWalk(targetWalk)
     setNpcSpeedAdapter(sourceSpeed, desiredModifiedSpeed)
 
@@ -1030,11 +1029,11 @@ local function applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeig
     npcCachedArmorWeight = armorWeight
     npcCachedSwimming = swimming
     npcCachedRunDirectionMultiplier = directionMultiplier
-    local bonuses=pure.get(self,'movementSlowMultiplier','movementSpeedPercent','swimSpeedPercent')
     npcCachedSlowMultiplier = bonuses.movementSlowMultiplier or 1
     npcCachedMovementBonus = number(bonuses.movementSpeedPercent,0)
     npcCachedSwimBonus = number(bonuses.swimSpeedPercent,0)
-    npcCachedTargetWalk = targetWalk
+    npcCachedWalk.target, npcCachedWalk.source = targetWalk, sourceWalk
+    npcCachedWalk.desiredSpeed, npcCachedWalk.armorMultiplier = desiredModifiedSpeed, armorMultiplier
     npcAdapterInitialized = true
     npcAdapterPendingApply = false
     npcRefreshElapsed = 0.0
@@ -1064,8 +1063,10 @@ local function refreshNpcSpeedAdapter(dt, snapshot, rawArmorWeight, armorWeight,
     end
 
     npcRefreshElapsed = npcRefreshElapsed + math.max(0.0, number(dt, 0.0))
+    local bonuses = pure.get(self,'movementSlowMultiplier','movementSpeedPercent','swimSpeedPercent')
+    local directionMultiplier = npcRunDirectionMultiplier(swimming)
     if npcAdapterPendingApply or not npcAdapterInitialized then
-        applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming,
+        applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming, directionMultiplier, bonuses,
             npcAdapterInitialized and 'REACTIVATE' or 'ACTIVE')
         return true
     end
@@ -1073,13 +1074,12 @@ local function refreshNpcSpeedAdapter(dt, snapshot, rawArmorWeight, armorWeight,
     local interval = math.max(0.05, number(cfg.npcSpeedRefreshIntervalSeconds, 0.75))
     -- AI axes and Run remain read-only. Reconsider direction on the existing
     -- coarse NPC tick, without waiting for the slower source-stat poll.
-    local directionMultiplier = npcRunDirectionMultiplier(swimming)
     if math.abs(directionMultiplier - (npcCachedRunDirectionMultiplier or 1.0)) > EPSILON then
-        applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming, 'RUN_DIRECTION_CHANGED')
+        applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming, directionMultiplier, bonuses, 'RUN_DIRECTION_CHANGED')
         return true
     end
-    if npcMagicInputsChanged() then
-        applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming, 'MAGIC_CHANGED')
+    if npcMagicInputsChanged(bonuses) then
+        applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming, directionMultiplier, bonuses, 'MAGIC_CHANGED')
         return true
     end
     if npcRefreshElapsed < interval then
@@ -1088,7 +1088,7 @@ local function refreshNpcSpeedAdapter(dt, snapshot, rawArmorWeight, armorWeight,
     npcRefreshElapsed = 0.0
 
     if npcInputDeltaExceeded(snapshot.sourceSpeed, rawArmorWeight, armorWeight, swimming) then
-        applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming, 'INPUT_CHANGED')
+        applyNpcSpeedAdapterForInputs(snapshot, rawArmorWeight, armorWeight, swimming, directionMultiplier, bonuses, 'INPUT_CHANGED')
         return true
     end
 
@@ -1165,33 +1165,22 @@ local function applyMovementSpeed(sourceSpeed, armorWeight, sprinting, dodging, 
     local observedSide = controls and number(controls.sideMovement, 0.0) or 0.0
     local observedMagnitude = math.sqrt(observedForward * observedForward + observedSide * observedSide)
 
+    if isNpcActor() then
+        -- refreshNpcSpeedAdapter has already resolved this actor's target.
+        -- Its cached result remains authoritative until the next input change.
+        virtualSpeedModifier = npcCachedWalk.desiredSpeed - sourceSpeed
+        lastControlScale = 1.0
+        clearMovementControlOwnership()
+        return npcCachedWalk.armorMultiplier, 1.0, npcCachedWalk.target, npcCachedWalk.source, 1.0,
+            observedMagnitude, observedMagnitude, 'UNTOUCHED'
+    end
+
     local baseScale, baseVirtualModifier, armorMult, _, baseTargetWalk, sourceWalk =
         calculateMovementTarget(sourceSpeed, armorWeight, false, swimming)
     local sprintMult = sprinting and number(cfg.sprintSpeedMultiplier, 1.35) or 1.0
     local dodgeMult = dodging and number(dodgeCfg.speedMultiplier, 1.85) or 1.0
     local targetWalk = baseTargetWalk * sprintMult * dodgeMult
     local virtualModifier = baseVirtualModifier
-
-    if isNpcActor() then
-        -- v0.47j: NPC ActorControls are entirely vanilla-owned. No writes to
-        -- movement, sideMovement, or run happen anywhere in Requiem. The Speed
-        -- adapter itself is refreshed outside this function only when the slow
-        -- fingerprint poll detects a real source change.
-        targetWalk = npcCachedTargetWalk or baseTargetWalk
-        npcNativeModeSpeed = 0.0
-        local running = controls and controls.run == true and not swimming
-        local getter = running and Actor.getRunSpeed or Actor.getWalkSpeed
-        if getter then
-            local ok, value = pcall(getter, self)
-            npcNativeModeSpeed = ok and number(value, 0.0) or 0.0
-        end
-
-        virtualSpeedModifier = desiredModifiedSpeedForWalk(targetWalk) - sourceSpeed
-        lastControlScale = 1.0
-        clearMovementControlOwnership()
-        return armorMult, 1.0, targetWalk, sourceWalk, 1.0,
-            observedMagnitude, observedMagnitude, 'UNTOUCHED'
-    end
 
     local elemental=I.RequiemElementalControl
     local actionLocked=elemental and ((elemental.isFrozen and elemental.isFrozen())
@@ -1231,10 +1220,16 @@ local function applyMovementSpeed(sourceSpeed, armorWeight, sprinting, dodging, 
     -- or granting its invulnerability, payment, cooldown or Sprint permissions.
     local tempo = I.RequiemAttackTempo
     local powerState = self.type == Player and tempo and tempo.getPowerMovementLockState
-        and tempo.getPowerMovementLockState() or nil
+        and tempo.getPowerMovementLockState(true) or nil
     local powerBurst = powerState and powerState.locked and powerState.runBurstActive
         and not swimming and Actor.isOnGround(self) and not dodging and not sprinting
-    if powerBurst then
+    local lungeSpeed
+    if powerState and powerState.forwardLungeSpeed ~= nil and not dodging and not swimming and Actor.isOnGround(self) then
+        lungeSpeed = powerState.forwardLungeSpeed
+        rawForward, rawSide = lungeSpeed > 0 and 1 or 0, 0
+        rawMagnitude = rawForward
+        controls.movement, controls.sideMovement, controls.run = rawForward, 0, false
+    elseif powerBurst then
         rawForward, rawSide, rawMagnitude = 1.0, 0.0, 1.0
         controls.movement, controls.sideMovement = rawForward, rawSide
     end
@@ -1334,6 +1329,9 @@ local function applyMovementSpeed(sourceSpeed, armorWeight, sprinting, dodging, 
         desiredEngineWalk=desiredEngineWalk*sprintPose.pivotSpeedScale()
     end
 
+    if lungeSpeed ~= nil then
+        desiredEngineWalk = lungeSpeed
+    end
     local desiredEffectiveSpeed = desiredModifiedSpeedForWalk(desiredEngineWalk)
     local flight = concentrationMovement()
     if flight and flight.mode == 'levitation' then
@@ -1579,8 +1577,9 @@ local function drainMovementFatigue(dt, athletics, armorWeight, sprinting, dodgi
         end
         return rate
     end
-    fatigue.current = math.max(0.0, number(fatigue.current, 0.0) - rate * dt)
-    return rate
+    local remaining = math.max(0.0, number(fatigue.current, 0.0) - rate * dt)
+    fatigue.current = remaining
+    return rate, remaining
 end
 
 local function logNpcState(dt, snapshot, rawArmorWeight, armorWeight, athletics, fatigueRate, targetWalk, sourceWalk, controlScale, observedMagnitude, rawMagnitude, recoveryMode, swimming)
@@ -1588,6 +1587,10 @@ local function logNpcState(dt, snapshot, rawArmorWeight, armorWeight, athletics,
         return
     end
 
+    if not requiemDebugEnabled() then
+        npcLastStatusLine = nil
+        return
+    end
     npcDebugElapsed = npcDebugElapsed + math.max(0.0, number(dt, 0.0))
     local interval = speedSafetyCfg('npcMovementDebugInterval', 1.0)
     if npcDebugElapsed < interval then
@@ -1604,7 +1607,13 @@ local function logNpcState(dt, snapshot, rawArmorWeight, armorWeight, athletics,
     end
 
     local aiRun = self.controls and self.controls.run == true and not swimming
-    if requiemDebugEnabled() then print(string.format(
+    local getter = aiRun and Actor.getRunSpeed or Actor.getWalkSpeed
+    local nativeModeSpeed = 0.0
+    if getter then
+        local ok, value = pcall(getter, self)
+        if ok then nativeModeSpeed = number(value, 0.0) end
+    end
+    local line = string.format(
         '[Requiem:MovementNPC] %s | source base %.1f damage %.1f modifier %.2f speed %.1f | adapter rev %d %s damage +%.2f modifier +%.2f | moving %s AIrun %s | input %.3f [UNTOUCHED] | nativeWalk %.1f -> target %.1f | nativeMode %.1f currentSpeed %.1f | armor raw %.1f -> MobilityLoad %.1f %s -%.1f%% | AthleticsDiag %.1f effect x%.2f | fatigue drain %.2f/s',
         tostring(self)..string.format(' | EAW %.1f Feather -%.0f%% Burden +%.1f',mobility.eaw,mobility.featherReduction*100,mobility.burdenAmount),
         snapshot.base,
@@ -1620,7 +1629,7 @@ local function logNpcState(dt, snapshot, rawArmorWeight, armorWeight, athletics,
         number(observedMagnitude, 0.0),
         number(sourceWalk, targetWalk or 0.0),
         number(targetWalk, 0.0),
-        npcNativeModeSpeed,
+        nativeModeSpeed,
         currentSpeed,
         rawArmorWeight,
         armorWeight,
@@ -1629,11 +1638,15 @@ local function logNpcState(dt, snapshot, rawArmorWeight, armorWeight, athletics,
         athletics,
         athleticsFatigueMultiplier(athletics),
         fatigueRate
-    )) end
+    )
+    if line ~= npcLastStatusLine then
+        print(line)
+        npcLastStatusLine = line
+    end
 end
 
 local function logPlayerState(sourceSpeed, rawArmorWeight, armorWeight, athletics, fatigueRate, targetWalk, swimming)
-    if self.type ~= Player then
+    if self.type ~= Player or not requiemDebugEnabled() then
         return
     end
 
@@ -1768,7 +1781,7 @@ local function updateMovement(dt)
     local sourceSpeed = snapshot.sourceSpeed
     cachedSourceSpeed = sourceSpeed
     local rawArmorWeight, armorWeight = getEquippedArmorWeights()
-    logMobilityEffects()
+    if requiemDebugEnabled() then logMobilityEffects() end
     local athletics = getAthletics()
     local swimming = Actor.isSwimming(self)
 
@@ -1840,7 +1853,14 @@ local function updateMovement(dt)
         dodge.apply(self,dodgeStep)
     end
     updateMovementSkillTraining(swimming, sprintActive)
-    local fatigueRate = drainMovementFatigue(dt, athletics, armorWeight, sprintActive, dodgeActive)
+    local fatigueRate, remaining = drainMovementFatigue(dt, athletics, armorWeight, sprintActive, dodgeActive)
+    -- All movement layers see the same decision on the payment tick, even
+    -- when OpenMW has not yet exposed the queued stat write to other scripts.
+    if remaining and remaining <= cfg.sprintMinimumFatigue
+        and (sprintInputSource == 'CUSTOM' or sprintInputSource == 'RUN') then
+        sprintExhausted, sprintActive, sprintInputSource = true, false, 'EXHAUSTED'
+        if runMomentum then runMomentum.sprint = 0 end
+    end
 
     cachedArmorWeight = armorWeight
     cachedArmorPenaltyPercent = armorSpeedPenaltyPercent(armorWeight, swimming)
@@ -1886,6 +1906,9 @@ local function updateSprintPose(dt)
         and number(fatigue.current, 0) > number(cfg.sprintMinimumFatigue, 0.10)
     local sprint = allowed and resourcesAllowSprint and freeMovement
         and (sprintActive or runMomentum and runMomentum.sprint > 0)
+    local stance = Actor.getStance and Actor.getStance(self)
+    local fists = Actor.STANCE and stance == Actor.STANCE.Weapon
+        and not Actor.getEquipment(self, Actor.EQUIPMENT_SLOT.CarriedRight)
     sprintPose.update({paused=core.isWorldPaused(), forward=allowed == true,
         moving=moving, dodging=dodgeActive,
         inputThreshold=cfg.movementInputThreshold,
@@ -1893,7 +1916,7 @@ local function updateSprintPose(dt)
         directionEligible=freeMovement and controls.run,
         stopEligible=freeMovement and not controls.jump and (not moving or straightForward),
         forwardAxis=forward,sideAxis=side,nativePrefix=forward<0 and 'runback' or 'runforward',
-        unarmed=Actor.getStance and Actor.STANCE and Actor.getStance(self)==Actor.STANCE.Nothing},dt)
+        unarmed=Actor.STANCE and stance==Actor.STANCE.Nothing, fists=fists},dt)
 end
 
 local function holdLandingControls()
@@ -1937,12 +1960,16 @@ local function updateRunningJumpPose(dt)
         or powerAttackMovementLocked() or chargePowerAttackActive()
     local stance=Actor.getStance(self)
     local sheathed=stance==Actor.STANCE.Nothing
-    local armed=stance==Actor.STANCE.Weapon
+    local carry=stance==Actor.STANCE.Weapon
         and require('scripts.Requiem.ground_carry_animation').jumpCarry()
     local forward=number(controls.movement,0)
     local side=number(controls.sideMovement,0)
     local moving=math.abs(forward)>threshold or math.abs(side)>threshold
+    local sideways=math.abs(forward)<=threshold and math.abs(side)>threshold
+    local bowDiagonal=carry=='bow' and math.abs(forward)>threshold and math.abs(side)>threshold
     local straightForward=forward>threshold and math.abs(side)<=threshold
+    local armed=carry
+    if carry=='bow' and straightForward then armed=nil end
     local runGroup
     if controls.run and not controls.sneak and Actor.getCurrentSpeed(self)>threshold then
         if (sheathed or armed) and forward < -threshold then
@@ -1962,9 +1989,12 @@ local function updateRunningJumpPose(dt)
     local armedSuffix
     if armed then
         local direction=''
-        if math.abs(forward)<=threshold and math.abs(side)>threshold then
+        if bowDiagonal then
+            local prefix=forward < -threshold and not controls.run and 'backdiagonal' or 'diagonal'
+            direction=prefix..(side<0 and 'left' or 'right')
+        elseif sideways then
             direction=side<0 and 'left' or 'right'
-        elseif armed=='shield' and not controls.run and forward < -threshold then
+        elseif (armed=='shield' or armed=='bow') and not controls.run and forward < -threshold then
             direction='back'
         end
         armedSuffix=direction..armed
@@ -1976,7 +2006,7 @@ local function updateRunningJumpPose(dt)
             and not (slowfall and number(slowfall.magnitude,0)>0),
         runGroup=runGroup,ground=Actor.isOnGround(self),time=core.getSimulationTime(),
         moving=moving,standing=ordinaryJump and not moving,walking=ordinaryJump and moving and not controls.run,
-        armedSuffix=armedSuffix,
+        armedSuffix=armedSuffix,bowEquipped=carry=='bow',
         forwardAxis=controls.movement,sideAxis=controls.sideMovement,
         z=self.position.z,cell=self.cell and self.cell.id,
         position=self.position,diveEligible=diveEligible==true,diveAllowed=diveAllowed==true,
@@ -2073,7 +2103,7 @@ local function onUpdate(dt)
                 cfg.crouchWalkAnimation, cfg.movementInputThreshold, function()
                     return isPlayerSprintRequested() or sprintActive
                         or runMomentum and runMomentum.sprint>0
-                end, require('scripts.Requiem.dress_gait'))
+                end, require('scripts.Requiem.dress_gait'), require('scripts.Requiem.ground_carry_animation').crouchTransferActive)
         end
         if crouchWalkPose then crouchWalkPose.update(core.isWorldPaused(),dt) end
         local guard = I.RequiemGuard
@@ -2098,6 +2128,7 @@ local function onUpdate(dt)
         end
     end
 
+    if resourceGestures and actorRelevant() then resourceGestures.update(dt) end
     updateMovement(dt)
     local guard = I.RequiemGuard
     if guard and type(guard.getState)=='function' and guard.getState() ~= 'IDLE' and self.controls then
@@ -2117,19 +2148,22 @@ local function onUpdate(dt)
             surfaceSwimPose = require('scripts.Requiem.surface_swim_animation').new(cfg.surfaceSwimAnimation)
         end
         if surfaceSwimPose then surfaceSwimPose.update() end
-        if not groundCarryPose and Actor.getStance and Actor.STANCE and Actor.getStance(self)==Actor.STANCE.Weapon
+        if not groundCarryPose and Actor.getStance and Actor.STANCE
+            and (restoreGroundCarry or Actor.getStance(self)==Actor.STANCE.Weapon or groundCarryAnimation.hipWeaponEquipped())
             and I.AnimationController and I.AnimationController.playBlendedAnimation then
-            groundCarryPose = require('scripts.Requiem.ground_carry_animation').new()
+            groundCarryPose = groundCarryAnimation.new()
             groundCarryPose.reset()
+            restoreGroundCarry=nil
         end
         if groundCarryPose then
-            if sprintActive or dodgeActive or nativeKnockout.isActive() or concentrationMovement()
+            groundCarryPose.updateHipMount()
+            if (sprintPose and sprintPose.isSprinting()) or dodgeActive or nativeKnockout.isActive() or concentrationMovement()
                 or ritualMovementLocked() or powerAttackMovementLocked() or chargePowerAttackActive() then
                 groundCarryPose.stop()
             else
                 groundCarryPose.update(cfg.movementInputThreshold, cfg.directionalRunAnimation.nativeTurnToMovement,landingFoot)
             end
-            groundCarryPose.updateAction()
+            groundCarryPose.updateAction(crouchWalkPose and crouchWalkPose.activeGait())
         end
     end
     holdLandingControls()
@@ -2149,8 +2183,8 @@ local function resetNpcAdapterCache()
     npcCachedSlowMultiplier = nil
     npcCachedMovementBonus = nil
     npcCachedSwimBonus = nil
-    npcCachedTargetWalk = nil
-    npcNativeModeSpeed = 0.0
+    npcCachedWalk = {}
+    npcLastStatusLine = nil
 end
 
 local function onActive()
@@ -2169,6 +2203,8 @@ local function onActive()
 end
 
 local function onInactive()
+    if resourceGestures then resourceGestures.reset() end
+    sprintExhausted = false
     pendingImpact,pendingJumpDirection=nil,nil
     if groundCarryPose then groundCarryPose.reset() end
     if surfaceSwimPose then surfaceSwimPose.stop(); surfaceSwimPose.resetLook() end
@@ -2277,6 +2313,10 @@ local function migrateLegacyMovementState(data)
 end
 
 local function onLoad(data)
+    if resourceGestures then resourceGestures.reset() end
+    sprintExhausted = false
+    -- A saved sheathing action already reports the unarmed stance.
+    restoreGroundCarry=not groundCarryPose
     pendingSwimLook = data and data.swimLook
     pendingImpact=data and data.landingRecovery
     pendingJumpDirection=data and data.jumpDirection
@@ -2441,7 +2481,15 @@ return {
     eventHandlers = { RequiemMysticDodgeRequestResult=mysticDodgeResult },
     interfaceName = 'RequiemMovement',
     interface = {
-        version = 18,
+        version = 20,
+        isWeaponTransferActive = function()
+            if I.RequiemShieldEquipment and I.RequiemShieldEquipment.isTransferring() then return true end
+            return groundCarryAnimation and groundCarryAnimation.weaponTransferActive(groundCarryPose) or false
+        end,
+        isShieldTransferActive = function()
+            if I.RequiemShieldEquipment and I.RequiemShieldEquipment.isTransferring() then return true end
+            return groundCarryAnimation and groundCarryAnimation.weaponTransferActive(groundCarryPose,true) or false
+        end,
         isCarryGaitGroup = function(group)
             return (groundCarryPose and groundCarryPose.ownsGroup(group))
                 or (crouchWalkPose and crouchWalkPose.ownsGroup(group)) or false

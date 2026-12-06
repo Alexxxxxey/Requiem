@@ -143,6 +143,18 @@ near(run(-1,1,true,true),normalRun*(1-(1-mult)/math.sqrt(2)))
 near(run(-1,-1,true,true),normalRun*(1-(1-mult)/math.sqrt(2)))
 near(run(-1,0,true,false,true),referenceRun*b.movement.dodge.speedMultiplier)
 near(run(-1,0,true,false,false,true),130)
+-- Committed lunge speed comes from the current strike clock, including when
+-- entering from Run. Reaching the travel limit releases the Speed adapter.
+local lunge={locked=true,forwardLungeSpeed=28/.18}
+env.I.RequiemAttackTempo={getPowerMovementLockState=function()return lunge end}
+controls.movement,controls.sideMovement,controls.run=1,.25,true
+apply(30,0,false,false,false,.016)
+near(100+assigned,28/.18)
+assert(controls.movement==1 and controls.sideMovement==0 and not controls.run)
+lunge.forwardLungeSpeed=0
+apply(30,0,false,false,false,.016)
+assert(controls.movement==0 and assigned==nil)
+env.I.RequiemAttackTempo=nil
 -- Native flight owns the final target independently of Run and its direction.
 flight={mode='levitation',multiplier=.6};run(-1,0,true)
 near(100+(assigned+1)*4,referenceRun*.6)
@@ -216,6 +228,41 @@ for _,override in ipairs({false,true})do
 end
 charged=false;controls.movement=1;controls.sideMovement=0;update(.2)
 assert(env.sprintActive and paid and trained,'straight forward Sprint did not resume')
+-- A last payable Sprint tick can reach zero before the animation owners run.
+-- Model a queued stat write, native regeneration pulses and both input binds.
+local fatigue = {current=1}
+env.Actor.stats.dynamic.fatigue = function() return fatigue end
+for _,binding in ipairs({'custom','run'}) do
+ held.custom,held.run = binding=='custom',binding=='run'
+ env.sprintExhausted=false
+ env.drainMovementFatigue=function(_,_,_,sprinting) paid=sprinting;return 0,0 end
+ fatigue.current=1
+ update(.05)
+ assert(paid and not env.sprintActive and env.sprintInputSource=='EXHAUSTED')
+ assert(env.runMomentum.sprint==0,'spent tick retained Sprint braking momentum')
+ env.drainMovementFatigue=function(_,_,_,sprinting) paid=sprinting;return 0,fatigue.current end
+ for i=1,90 do
+  fatigue.current=({0,.05,.11,.34})[(i-1)%4+1]
+  update(1/60)
+  assert(not paid and not trained and not env.sprintActive and env.runMomentum.sprint==0)
+ end
+ fatigue.current=b.movement.sprintResumeFatigue
+ update(.016)
+ assert(paid and trained and env.sprintActive,'held Sprint did not resume after recovery')
+ fatigue.base,fatigue.modifier=3,-1.5
+ fatigue.current=0;update(.016)
+ fatigue.current=1.49;update(.016)
+ assert(not env.sprintActive,'held Sprint resumed before refilling the reduced pool')
+ fatigue.current=1.5;update(.016)
+ assert(env.sprintActive,'held Sprint never recovered at reduced maximum')
+ fatigue.base,fatigue.modifier=nil,nil
+ fatigue.current=0;update(.016)
+ held.custom,held.run=false,false;update(.016)
+ held.custom,held.run=binding=='custom',binding=='run'
+ fatigue.current=b.movement.sprintMinimumFatigue+.02;update(.016)
+ assert(env.sprintActive,'fresh press did not use ordinary minimum')
+end
+held.custom,held.run=true,false;fatigue.current=100
 -- After a 360° camera turn the axes may be straight while strafe is held.
 for _,action in ipairs({'MoveLeft','MoveRight','MoveBackward'}) do
  env.input.getRangeActionValue=function(name)return name==action and 1 or 0 end

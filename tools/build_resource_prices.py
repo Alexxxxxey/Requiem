@@ -24,9 +24,9 @@ ADDON = 'Requiem.omwaddon'
 LOCALIZATIONS = ('Requiem_RU.omwaddon', 'Requiem_EN.omwaddon')
 OWN_ADDONS = {name.lower() for name in (ADDON, *LOCALIZATIONS)}
 # Identity/type metadata only; every numeric value comes from balance_config.
-ORE_KEYS = ('ironOre', 'coal', 'silverOre', 'goldOre', 'orichalcumOre',
+ORE_KEYS = ('copperOre', 'ironOre', 'coal', 'silverOre', 'goldOre', 'orichalcumOre',
             'adamantiumOre', 'rawEbony', 'rawGlass', 'rawStalhrim')
-INGOT_KEYS = ('ironIngot', 'steelIngot', 'silverIngot', 'goldIngot',
+INGOT_KEYS = ('copperIngot', 'ironIngot', 'steelIngot', 'silverIngot', 'goldIngot',
               'orichalcumIngot', 'adamantiumIngot', 'ebonyIngot', 'dwarvenIngot')
 VARIANTS = {'silverIngot': 'silverIngots', 'goldIngot': 'goldIngots'}
 SOURCE_MASTERS = {'morrowind.esm', 'tribunal.esm', 'bloodmoon.esm', 'tamriel_data.esm'}

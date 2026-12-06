@@ -20,13 +20,14 @@ local guardJustPressed = false
 local customJustPressed = false
 local runJustPressed = false
 local dodgeJustPressed = false
+local sampledActions = {}
 
 local function onFrame()
-    gameplayInput.sample()
-    local nextGuard = gameplayInput.booleanAction(common.guardActionKey)
-    local nextCustom = gameplayInput.booleanAction(common.sprintActionKey)
-    local nextRun = gameplayInput.booleanAction('Run')
-    local nextDodge = gameplayInput.booleanAction(common.dodgeActionKey)
+    gameplayInput.sample(sampledActions)
+    local nextGuard = sampledActions[common.guardActionKey]
+    local nextCustom = sampledActions[common.sprintActionKey]
+    local nextRun = sampledActions.Run
+    local nextDodge = sampledActions[common.dodgeActionKey]
 
     guardJustPressed = nextGuard and not guardPressed
     customJustPressed = nextCustom and not customPressed

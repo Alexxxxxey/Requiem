@@ -8,7 +8,7 @@ from build_bed_animation import (add, animation_keys, boundary_value, dot, inver
 from build_casting_animation import RIGS, bone_parent, reference_pose
 from build_pack_guar_whistle import PAD_POINTS, closed_fingers
 
-ROOT = Path(__file__).resolve().parents[1]/'optional/requiem_cities/Animations'
+ROOT = Path(__file__).resolve().parents[1]/'optional/requiem_cities_lite/Animations'
 
 
 def skin_pad_points(path, detailed):

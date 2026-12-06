@@ -24,6 +24,7 @@ local Player={objectIsInstance=function(a)return a and a.player==true end}
 local NPC={objectIsInstance=function(a)return a and not a.creature end,stats={skills={}}}
 local Creature={objectIsInstance=function(a)return a and a.creature==true end}
 local Actor={EQUIPMENT_SLOT=slot,getEquipment=function(a)return a.equipment end,
+    isSwimming=function()return false end,
     getPathfindingAgentBounds=function()return {halfExtents={x=1,y=1,z=55454}}end,
     activeEffects=function()return {getEffect=function()return {magnitude=0}end}end,
     stats={dynamic={fatigue=function()return {base=100,current=100,modifier=0}end}}}
@@ -57,7 +58,7 @@ local impact=require('scripts.Requiem.impact_model')
 local smithing=require('scripts.Requiem.smithing_upgrade_cache')
 local victim={equipment={},type=NPC}
 local source=read('scripts/Requiem/combat.lua')
-local env=setmetatable({Weapon=Weapon,I=I,balance=balance,Player=Player,self=victim,
+local env=setmetatable({Actor=Actor,types=types,Weapon=Weapon,I=I,balance=balance,Player=Player,self=victim,
     rescuedAttacks={},glancingAttacks={},damageInfoByAttack={},playerMeleeOffenseSnapshot={},
     clamp=function(value,low,high)return math.max(low,math.min(high,value))end,
     equipmentRuntime={detectWeaponMaterial=function()return 'test',1 end,

@@ -296,7 +296,8 @@ local function resolvedRowWeight(row, total)
     local count = rowCount(row)
 
     if types.Weapon.objectIsInstance(row.item)
-        or (types.Clothing and types.Clothing.objectIsInstance(row.item)) then
+        or (types.Clothing and types.Clothing.objectIsInstance(row.item))
+        or require('scripts.Requiem.clothing_categories').forId(row.item.recordId) == 'Headwear' then
         local raw = math.max(0.0, number(equipmentStats.getLogicalWeight(row.item), 0.0))
         return round2(total and raw * count or raw), true
     end
@@ -844,7 +845,8 @@ end
 local function resolvedTooltipWeight(item)
     if not item then return nil end
     if types.Weapon.objectIsInstance(item)
-        or (types.Clothing and types.Clothing.objectIsInstance(item)) then
+        or (types.Clothing and types.Clothing.objectIsInstance(item))
+        or require('scripts.Requiem.clothing_categories').forId(item.recordId) == 'Headwear' then
         return math.max(0.0, number(equipmentStats.getLogicalWeight(item), 0.0))
     end
     if types.Armor.objectIsInstance(item) then
@@ -998,7 +1000,7 @@ local function patchEquipmentSmithingDebug(item, layout)
     if equipmentDebugCfg.enabled ~= true then return layout end
 
     local isWeapon = types.Weapon.objectIsInstance(item)
-    local isArmor = types.Armor.objectIsInstance(item)
+    local isArmor = require('scripts.Requiem.clothing_categories').isArmor(item)
     if not isWeapon and not isArmor then return layout end
 
     local inner = tooltipInner(layout)
@@ -1070,7 +1072,7 @@ local function patchEquipmentTooltipMetadata(item, layout)
         return layout
     end
     local isWeapon = types.Weapon.objectIsInstance(item)
-    local isArmor = types.Armor.objectIsInstance(item)
+    local isArmor = require('scripts.Requiem.clothing_categories').isArmor(item)
     if not isWeapon and not isArmor then return layout end
 
     local inner = tooltipInner(layout)

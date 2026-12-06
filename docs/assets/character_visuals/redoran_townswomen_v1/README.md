@@ -34,3 +34,13 @@ distinct civilian everyday/work/best-dress silhouettes. Exact pleat/seam/yoke,
 fastener/apron construction and sitting/walking/native fit are UNTESTED. No
 existing body/underwear/armor or other costume art, native models, NPC wardrobe,
 equipment distribution, installed game, balance, dependency or save changes.
+
+## Ракурсы для моделирования
+
+| Комплект | Дополнительные ракурсы | Детали для моделирования |
+|---|---|---|
+| [Р1 · анфас и спинка](redoran_everyday.png) | [Профиль и детали](redoran_everyday_construction.png) | Стык вшитой кокетки с плечом, отделка манжеты и нижний край куртки поверх складчатой юбки. |
+| [Р2 · анфас и спинка](redoran_artisan.png) | [Профиль и детали](redoran_artisan_construction.png) | Обтачка горловины, подкат рукава, бок фартука и его нижняя кромка поверх брюк. |
+| [Р3 · анфас и спинка](redoran_good_dress.png) | [Профиль и детали](redoran_good_dress_construction.png) | Шов серой кокетки, манжета и продолжение узкой каймы через складки красно-коричневой юбки. |
+
+Исходный лист задаёт силуэт, положение застёжек и рисунок отделки. На дополнительных листах показан предлагаемый способ завернуть кромку и соединить слои в местах, скрытых на исходнике.

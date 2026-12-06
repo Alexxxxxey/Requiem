@@ -13,6 +13,7 @@ from build_surface_swim import (CHAIN, ROOT, animation_keys, direction_frame, en
                                 local_matrix, matrix_quaternion, read_kf, rotate_joint, sample, tracks, unit)
 from bake_furniture_contacts import fit_pose_targets, rig_fk
 from build_dive_swim_transition import interpolate
+from build_kimodo_run_animation import align, straight_wrist
 from build_swim_thrust import axis_rotation, without_wrist_roll
 
 BODIES = {'xbase_anim': 'run_baseline_robert_20261119/male_body.json',
@@ -24,6 +25,7 @@ Z = np.array((0., 0., 1.))
 DIRECTIONS = {'forward': 0, 'forwardleft': 45, 'forwardright': -45,
               'left': 0, 'right': 0, 'back': 0, 'backleft': -45, 'backright': 45,
               'strafeleft': 0, 'straferight': 0}
+STRAIGHT_GAITS = ('walkforward', 'walkback', 'runforward', 'runback', 'jogback')
 CARRY_SHOULDER_LEAD = math.radians(37)  # Midway between the two lateral run cycles.
 CARRY_SHOULDER_SWING = .45
 
@@ -116,6 +118,9 @@ def right_hand(native, running, *, shield_sprint=False):
         # Give the closing elbow room beside the ribs as the shoulder swings back.
         outward = axis_rotation(np.array((0.,1.,0.)),math.radians(-5))
         relaxed = outward @ axis_rotation(pitch_axis,math.radians(-6)) @ relaxed
+    if not shield_sprint:
+        knuckles = np.mean([rest['Bip01 R Finger'+i][1] for i in ('1','2')],axis=0)
+        hand = straight_wrist(neutral, fore_axis, knuckles)
     idle_chest = np.eye(3)
     for n in CHAIN[:5]:
         idle_chest = idle_chest @ local_matrix(sample(bones[n],keys['idle: start']))[:3,:3]
@@ -153,6 +158,55 @@ def lead_sword_shoulder(pose, world, left_room=0, right_room=0):
     rotate_joint(pose['Bip01 Spine1'], world['Bip01 Spine'], Z, .5*correction)
     rotate_joint(pose['Bip01 Spine2'], world['Bip01 Spine1'], Z, .5*correction)
     rotate_joint(pose['Bip01 Head'], world['Bip01 Neck'], Z, -correction)
+
+
+def lower_carry_shoulder(pose, reference_height):
+    # Compare socket heights to the neck so root bob and spine lean remain free.
+    neck = np.eye(4)
+    for n in CHAIN[:-1]:
+        neck = neck @ local_matrix(pose[n])
+    clav,upper = ARM[:2]
+    joint = neck @ local_matrix(pose[clav])
+    offset = joint[:3,:3] @ pose[upper][1]
+    height = joint[2,3] + offset[2] - neck[2,3]
+    if height <= reference_height:
+        return
+    target_z = reference_height - (joint[2,3] - neck[2,3])
+    target = np.r_[unit(offset[:2])*math.sqrt(offset@offset-target_z**2),target_z]
+    lowered = align(offset,target) @ joint[:3,:3]
+    pose[clav][0] = matrix_quaternion((neck[:3,:3].T @ lowered).ravel())
+    pose[upper][0] = matrix_quaternion((lowered.T @ joint[:3,:3] @ local_matrix(pose[upper])[:3,:3]).ravel())
+
+
+def steady_forward_run(pose, fk):
+    world = fk({n: v[:2] for n, v in pose.items()})
+    neck, head = CHAIN[-2:]
+    neck_basis = world[neck][:3, :3]
+    segment = world[head][:3, 3] - world[neck][:3, 3]
+    # In a rear view retain a quarter of the donor's lateral neck swing.
+    # Rotate about travel so the forward reach of the head stays intact.
+    roll = -.75 * math.atan2(segment[0], segment[2])
+    upright = axis_rotation(np.array([0., 1., 0.]), roll)
+    rotate_joint(pose[neck], world[CHAIN[-3]], np.array([0., 1., 0.]), roll)
+    new_neck = upright @ neck_basis
+    pose[head][0] = matrix_quaternion((new_neck.T @ world[head][:3, :3]).ravel())
+
+    # Both clavicles branch from Neck. Fit their slope independently so a
+    # steadier head does not push the weapon shoulder down on the backswing.
+    across = world[ARM[1]][:3, 3] - world['Bip01 L UpperArm'][:3, 3]
+    axis = unit(np.cross(Z, across))
+    level = axis_rotation(axis, .65 * math.atan2(across[2], np.linalg.norm(across[:2])))
+    for side in ('L', 'R'):
+        clavicle = 'Bip01 ' + side + ' Clavicle'
+        upper = 'Bip01 ' + side + ' UpperArm'
+        # Level the socket about the neck, keeping each arm's swing plane.
+        # This leaves the free elbow room to pass the ribs on the backswing.
+        rotation = new_neck.T @ world[clavicle][:3, :3]
+        offset = world[upper][:3, 3] - world[neck][:3, 3]
+        anchor = new_neck.T @ level @ offset - rotation @ pose[upper][1]
+        pose[clavicle][:2] = [matrix_quaternion(rotation.ravel()), anchor]
+        if side == 'L':
+            rotate_joint(pose[upper], world[clavicle], axis, math.radians(3))
 
 
 def append_frame(rows, stamp, pose, start_idle=False):
@@ -229,9 +283,8 @@ def stance_frames(native, stance, *, turn_chest=False):
         yield phase*length, pose
 
 
-def standing_turn(guard, ready, first):
+def standing_turn(bones, fk, ready, first, *, anatomical=True):
     """Pivot around the stationary actor. Each sole stays in world space until its step."""
-    bones,fk,_,_ = guard
     rest = fk({n:v[:2] for n,v in ready.items()})
     # Native turn speed is 1 at 180 degrees/s. Two steps cover 60 degrees.
     angle = math.radians(-60 if first=='R' else 60)
@@ -263,7 +316,7 @@ def standing_turn(guard, ready, first):
         rotate_joint(pose['Bip01 Spine1'],rest['Bip01 Spine'],np.array((0.,1.,0.)),math.radians(2*support))
         rotate_joint(pose['Bip01 R UpperArm'],rest['Bip01 R Clavicle'],np.array((1.,0.,0.)),
                      math.radians(3*support))
-        solved,limited = fit_pose_targets({n:v[:2] for n,v in pose.items()},bones,fk,targets,poles,anatomical=True)
+        solved,limited = fit_pose_targets({n:v[:2] for n,v in pose.items()},bones,fk,targets,poles,anatomical=anatomical)
         assert not limited, (first,phase,'turn reach')
         world = fk(solved)
         for side in ('L','R'):
@@ -275,6 +328,18 @@ def standing_turn(guard, ready, first):
                 bone = prefix+joint
                 pose[bone][:2] = solved[bone]
         yield phase*period,pose
+
+
+def append_standing_turn(rows, labels, offset, bones, fk, ready, direction, *groups, footsteps=False, anatomical=True):
+    first = 'R' if direction == 'right' else 'L'
+    for elapsed, pose in standing_turn(bones, fk, ready, first, anatomical=anatomical):
+        append_frame(rows, offset + elapsed, pose)
+    for time, key in ((0, 'start'), (0, 'loop start'), (elapsed, 'loop stop'), (elapsed, 'stop')):
+        labels.extend((offset + time, group + ': ' + key) for group in groups)
+    if footsteps:
+        other = 'left' if direction == 'right' else 'right'
+        labels.extend(((offset + elapsed / 2, 'soundgen: ' + direction), (offset + elapsed, 'soundgen: ' + other)))
+    return elapsed
 
 
 def strafe_entry(rows, offset, duration, guard, ready, landing, travel, native_start, *, lead_left_elbow=False,
@@ -409,6 +474,16 @@ def build(meshes, rig):
         sword_cycles[source] = sword_strafe.running_cycle(stance,gait_reference,free_arm,
             right_hand(native,running=True),distances['Run'+side.title()],
             max(48,round(length*60)),rightward=side=='right')
+    # Retain the little vertical motion present in the two lateral captures.
+    lateral_heights = []
+    for frames in sword_cycles.values():
+        heights = []
+        for frame in frames:
+            world = stance[1]({n:v[:2] for n,v in frame.items()})
+            heights.append(world[ARM[1]][2,3]-world['Bip01 Neck'][2,3])
+        lateral_heights.append(heights)
+    relaxed_height = np.mean([np.mean(h) for h in lateral_heights])
+    shoulder_range = np.mean([np.ptp(h) for h in lateral_heights]) / 2
     from standing_dodge_strafe import sole_points
     body = json.loads((ROOT/'docs/assets'/BODIES[rig]).read_text())
     soles = {'Bip01 '+s+' Foot':sole_points(body,'Bip01 '+s+' Foot','Bip01 '+s+' Toe0') for s in ('L','R')}
@@ -499,6 +574,10 @@ def build(meshes, rig):
                                 parent_rot = world[parent_name][:3,:3]
                                 local = local_matrix(pose[bone])[:3,:3]
                                 pose[bone][0] = matrix_quaternion((parent_rot.T @ axis_rotation(Z,delta) @ parent_rot @ local).ravel())
+                        if not lateral:
+                            lower_carry_shoulder(pose, relaxed_height+shoulder_range*swing(arm_phase))
+                        if source == 'runforward':
+                            steady_forward_run(pose, stance[1])
                     # Match the native movement accumulation on its original axes.
                     xy = travel(ca+phase*length) if lateral else sample(clockroot, ca+phase*length)[1]
                     pose['Bip01'][1] = (*xy[:2],pose['Bip01'][1][2])
@@ -526,14 +605,15 @@ def build(meshes, rig):
         for dt, key in ((0,'start'),(0,'loop start'),(idle[-1][0],'loop stop'),(idle[-1][0],'stop')):
             labels.append((offset+dt, group+': '+key))
     offset += idle[-1][0]+.25
-    for direction,first in (('left','L'),('right','R')):
-        for dt,pose in standing_turn(guard,idle[0][1],first):
-            append_frame(rows,offset+dt,pose)
-        for prefix in ('requiemground','requiemcarry'):
-            group = prefix+'turn'+direction
-            for time,key in ((0,'start'),(0,'loop start'),(dt,'loop stop'),(dt,'stop')):
-                labels.append((offset+time,group+': '+key))
-        offset += dt+.25
+    for direction in ('left', 'right'):
+        length = append_standing_turn(rows, labels, offset, guard[0], guard[1], idle[0][1], direction,
+                                      'requiemgroundturn'+direction, 'requiemcarryturn'+direction)
+        offset += length + .25
+    # Shield and bare-sword legs share these keys, including the entrance
+    # and both plant markers. Each equipment pose has its own runtime owner.
+    shared = {'requiemground'+gait for gait in STRAIGHT_GAITS}
+    labels += [(t,label.replace('requiemground','requiemgroundshield',1))
+               for t,label in labels if label.partition(':')[0] in shared]
     return encode_sequence(rows,sorted(labels))
 
 
@@ -550,10 +630,31 @@ if __name__ == '__main__':
     args=parser.parse_args()
     for rig in ('xbase_anim','xbase_anim_female','xbase_animkna'):
         if args.draw:
-            from one_handed_draw import build_draw_belt
+            from one_handed_draw import build_draw_belt, build_sheath, crouch_transfer
+            from build_female_locomotion_pack import compose
             draw = build_draw(args.meshes,rig)
-            belt = build_draw_belt(rig,read_kf(draw))
-            outputs = [('requiem_sword_draw.kf',draw),('requiem_sword_draw_stride.kf',belt)]
+            fitted = read_kf(draw)
+            native = bank_for(args.meshes/('xbase_animkna.kf' if rig=='xbase_animkna' else 'xbase_anim.kf'))
+            sheath = build_sheath(fitted,native)
+            keys = animation_keys(native)
+            start,attach,end = [keys['weapononehand: equip '+k] for k in ('start','attach','stop')]
+            kneeling_draw = compose([crouch_transfer(fitted,group,attach-start,end-start,drawing=True,grip=grip)
+                                    for group,grip in [('rqcrouchdraw','sword'),('rqcrouchdrawarmed','armed')]],.1)
+            returning = read_kf(sheath)
+            marks = animation_keys(returning)
+            kneeling_sheath = compose([crouch_transfer(returning,'rqcrouchsheath'+suffix,
+                                       marks['requiemswordsheath: seated'],marks['requiemswordsheath: stop'],
+                                       drawing=False,turn=turn)
+                                      for suffix,turn in [('',0),('right',-90),('left',90)]],.1)
+            belt = build_draw_belt(rig,fitted)
+            outputs = [('requiem_sword_draw.kf',draw),('requiem_sword_draw_stride.kf',belt),
+                       ('requiem_sword_sheath.kf',sheath),
+                       ('requiem_crouch_sheath.kf',kneeling_sheath),('requiem_crouch_draw.kf',kneeling_draw),
+                       ('requiem_crouch_sheath_stride.kf',build_draw_belt(rig,fitted,crouched=True))]
+            # OpenMW reads blend rules from the incoming KF's companion file.
+            # Interpolating between belt samples leaves the casing behind the hilt.
+            rule = b'blending_rules:\n  - from: "*"\n    to: "*"\n    easing: linear\n    duration: 0\n'
+            outputs.extend((Path(name).with_suffix('.yaml').name,rule) for name,_ in outputs.copy())
         else:
             outputs = [('requiem_ground_carry.kf',build(args.meshes,rig))]
         for name,data in outputs:

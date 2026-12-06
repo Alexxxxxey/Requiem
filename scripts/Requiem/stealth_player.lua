@@ -11,6 +11,7 @@
 print = require('scripts.Requiem.debug_log').print
 requiemDebugEnabled = require('scripts.Requiem.debug_log').enabled
 
+local clothingCategories = require('scripts.Requiem.clothing_categories')
 local core = require('openmw.core')
 local nearby = require('openmw.nearby')
 local self = require('openmw.self')
@@ -19,6 +20,7 @@ local util = require('openmw.util')
 local I = require('openmw.interfaces')
 local balance = require('scripts.Requiem.balance_config')
 local armorClass = require('scripts.Requiem.armor_class')
+local armorWeight = require('scripts.Requiem.armor_weight')
 
 local Actor = types.Actor
 local Armor = types.Armor
@@ -135,13 +137,21 @@ local function customEffectMagnitude(effectId)
     return math.max(0.0, number(effect.magnitude, 0.0))
 end
 
-local function heavyArmorProfile()
+local function equippedArmorProfile()
     local count = 0
     local ok, equipment = pcall(Actor.getEquipment, self)
     if not ok or type(equipment) ~= 'table' then return false, 0 end
     local includeShield = cfg.sneakHeavyArmorIncludesShield == true
+    local rawWeight, weighed = 0.0, {}
     for _, item in pairs(equipment) do
-        if item and Armor.objectIsInstance(item) then
+        if item and clothingCategories.isArmor(item) then
+            -- Hearing counts each worn piece once, including shields, independently
+            -- of the heavy-armor restriction and effective encumbrance perks.
+            if rawWeight ~= nil and not weighed[item] then
+                weighed[item] = true
+                local okWeight, weight = pcall(armorWeight.getRawWeight, item)
+                rawWeight = okWeight and (rawWeight + weight) or nil
+            end
             local isShield = false
             local okRec, rec = pcall(Armor.record, item)
             if okRec and rec then isShield = rec.type == Armor.TYPE.Shield end
@@ -151,7 +161,7 @@ local function heavyArmorProfile()
             end
         end
     end
-    return count > 0, count
+    return count > 0, count, rawWeight
 end
 
 -- Lighting -------------------------------------------------------------------
@@ -418,7 +428,7 @@ local function buildProfile(assumeSneaking)
     local invisibilitySource = requiemInvisible and (nativeHidden and 'requiem+native' or 'requiem')
         or (nativeHidden and 'native' or 'none')
     local invisibilityCombatCompatible = requiemInvisible and not nativeHidden
-    local heavy, heavyPieces = heavyArmorProfile()
+    local heavy, heavyPieces, wornArmorWeight = equippedArmorProfile()
     local stealth1 = perkActive('requiem.sneak.stealth_1')
     local stealth2 = perkActive('requiem.sneak.stealth_2')
     local muffled = perkActive('requiem.sneak.muffled_movement')
@@ -617,6 +627,7 @@ local function buildProfile(assumeSneaking)
         movementNoiseMode = resolvedNoiseMovementMode(),
         heavyArmorWorn = heavy == true,
         heavyArmorPieces = heavyPieces,
+        wornArmorWeight = wornArmorWeight,
         lightingVisibilityMultiplier = number(lighting.visibilityMultiplier, 1.0),
         lighting = lighting,
         perks = {
@@ -635,12 +646,12 @@ end
 local function signature(p)
     local lighting = p.lighting or {}
     return string.format(
-        'sneak=%s invis=%s(%.1f/%s safe=%s) skill=%.0f eff=%.0f bonus=%.0f det=%.3f stance=%.3f skillx=%.3f skillPer=%.3f%% skillGate=%s penalty=%.2f emit=%.3f sneakNoise=%.2f displayNoise=%.3f muffleMagic=%.0f%%(active=%.0f%%) spellNoise=%.2f(%s/%s) weaponNoise=%.2f(%s/%s) acroKDForce=%.2f moveMode=%s heavy=%s/%d light=%.3f(%s amb=%.2f local=%.2f/%d carried=%s) perks=%s%s%s%s%s%s%s%s',
+        'sneak=%s invis=%s(%.1f/%s safe=%s) skill=%.0f eff=%.0f bonus=%.0f det=%.3f stance=%.3f skillx=%.3f skillPer=%.3f%% skillGate=%s penalty=%.2f emit=%.3f sneakNoise=%.2f displayNoise=%.3f muffleMagic=%.0f%%(active=%.0f%%) spellNoise=%.2f(%s/%s) weaponNoise=%.2f(%s/%s) acroKDForce=%.2f moveMode=%s heavy=%s/%d armorWeight=%.17g light=%.3f(%s amb=%.2f local=%.2f/%d carried=%s) perks=%s%s%s%s%s%s%s%s',
         tostring(p.sneaking), tostring(p.invisibilityActive == true), number(p.invisibilityMagnitude, 0.0),
         tostring(p.invisibilitySource or 'none'), tostring(p.invisibilityCombatCompatible == true),
         p.baseSkill, p.effectiveSkill, p.rankBonus,
         p.visualDetectionMultiplier, p.stanceDetectionMultiplier, p.skillDetectionMultiplier, number(p.skillReductionPerPoint, 0.0) * 100.0, p.skillScalingBlockedByHeavyArmor and 'heavy' or 'active', p.unperkedPenaltyMultiplier,
-        p.emittedNoiseMultiplier, number(p.sneakNoiseMultiplier, 1.0), number(p.displayNoiseModifier, 1.0), number(p.muffleMagicPercent, 0.0), number(p.muffleMagicActivePercent, 0.0), number(p.spellNoiseMultiplier, 0.0), tostring(p.spellNoiseSpellId or '-'), tostring(p.spellNoiseSchool or '-'), number(p.weaponNoiseMultiplier, 0.0), tostring(p.weaponNoiseClass or '-'), tostring(p.weaponNoiseRecordId or '-'), number(p.acrobaticsKnockdownForceMultiplier, 1.0), tostring(p.movementNoiseMode or 'still'), tostring(p.heavyArmorWorn), p.heavyArmorPieces,
+        p.emittedNoiseMultiplier, number(p.sneakNoiseMultiplier, 1.0), number(p.displayNoiseModifier, 1.0), number(p.muffleMagicPercent, 0.0), number(p.muffleMagicActivePercent, 0.0), number(p.spellNoiseMultiplier, 0.0), tostring(p.spellNoiseSpellId or '-'), tostring(p.spellNoiseSchool or '-'), number(p.weaponNoiseMultiplier, 0.0), tostring(p.weaponNoiseClass or '-'), tostring(p.weaponNoiseRecordId or '-'), number(p.acrobaticsKnockdownForceMultiplier, 1.0), tostring(p.movementNoiseMode or 'still'), tostring(p.heavyArmorWorn), p.heavyArmorPieces, number(p.wornArmorWeight, -1),
         number(p.lightingVisibilityMultiplier, 1.0), tostring(lighting.source or '?'),
         number(lighting.ambient, 0.0), number(lighting.localLightContribution, 0.0),
         math.floor(number(lighting.localLightCount, 0.0)), tostring(lighting.carriedLight == true),

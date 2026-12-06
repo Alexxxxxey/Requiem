@@ -1,6 +1,7 @@
 ---@omw-context player
 local async = require('openmw.async')
 local core = require('openmw.core')
+local I = require('openmw.interfaces')
 local input = require('openmw.input')
 local ui = require('openmw.ui')
 local util = require('openmw.util')
@@ -15,7 +16,7 @@ local pollKeys = require('scripts.Requiem.poll_menu_keys')
 local L = core.l10n('RequiemLoadout')
 local v2 = util.vector2
 local M = {}
-local confirmKeys={'W','A','S','D','E','Enter','NP_Enter','R','H'}
+local confirmKeys={'W','A','S','D','C','E','Enter','NP_Enter','R','H'}
 
 local function nextCategory(tabs, available, start, step)
     for n=start,step>0 and #tabs or 1,step do
@@ -69,11 +70,14 @@ function M.new(spec)
     local footer
     local sides,pointerSide,availableTabs
     local inventory
+    local canInspect=spec.characterPreview or spec.panes~=nil
+    local inspecting=false
     local quantity=require('scripts.Requiem.stack_quantity').new()
     local menuKeys = {'W','A','S','D','E'}
     local held = {}
     if spec.panes then
         inventory=require('scripts.Requiem.inventory_catalog')
+        menuKeys[#menuKeys+1]='C'
         if spec.offerActions then menuKeys[#menuKeys+1]='R' end
         sides={}
         for i,pane in ipairs(spec.panes) do
@@ -109,13 +113,15 @@ function M.new(spec)
     local overDetail, detailStep, detailSteps, detailSelection = false, 0, 1, nil
     local activeCheck = spec.active or function() return true end
     local placement = windowPlacement.new(spec.name, function() return element end, function()
-        return activeCheck() and not quantity.isOpen()
+        return activeCheck() and not inspecting and not quantity.isOpen()
     end)
+    local inventoryW, inventoryH
     local rebuild, scrollDetail
     function view.setActiveCheck(check) activeCheck = check end
+    function view.isInspecting() return inspecting end
     function view.isOpen() return element ~= nil end
     function view.bounds()
-        if not element then return end
+        if not element or inspecting then return end
         local screen=windowPlacement.viewport()
         local props=element.layout.props
         local position=props.position or v2(0,0)
@@ -123,7 +129,7 @@ function M.new(spec)
             w=props.size.x,h=props.size.y}
     end
     local function active(token)
-        return element ~= nil and (not token or generation == token) and activeCheck() and not quantity.isOpen()
+        return element ~= nil and (not token or generation == token) and activeCheck() and not inspecting and not quantity.isOpen()
     end
     local function shortcutKey(name)
         if not sides and hintFactory and hintFactory.favoriteKeyConflict and hintFactory.favoriteKeyConflict(name) then
@@ -323,7 +329,37 @@ function M.new(spec)
         end)
         if hints then hints.visible(not quantity.isOpen()) end
     end
-    local function updateHints(actions,commands)
+    local function inspect()
+        if not canInspect or not active() then return end
+        local row=rows[selectedIndex()]
+        if not row or not row.item then return end
+        if I.RequiemInventoryWindow.beginInspection(spec.name,row.item) then
+            inspecting=true
+            generation=generation+1
+            rowGeneration=rowGeneration+1
+            pointerRow,pointerSide,overDetail=nil,nil,false
+            placement.finish()
+            element.layout.props.visible=false
+            element:update()
+            hints.visible(false)
+        end
+    end
+    local function leaveInspection()
+        if not inspecting then return end
+        I.RequiemInventoryWindow.endInspection(spec.name)
+        inspecting=false
+    end
+    local function returnToList()
+        leaveInspection()
+        for _,name in ipairs(menuKeys) do
+            local code=input.KEY[name]
+            if code and input.isKeyPressed(code) then held[code]=true end
+        end
+        loadRows()
+        rebuild(true)
+        hints.visible(active())
+    end
+    local function updateHints(row,actions,commands)
         if not hints then return end
         local token=generation
         local items={}
@@ -336,7 +372,8 @@ function M.new(spec)
         for i,action in ipairs(actions) do
             local key
             if action.hintBinding=='favorite' then
-                if hintFactory.favoriteHintLabel then key=hintFactory.favoriteHintLabel()
+                if canInspect and hintFactory.favoriteKeyConflict and hintFactory.favoriteKeyConflict('C') then key=false
+                elseif hintFactory.favoriteHintLabel then key=hintFactory.favoriteHintLabel()
                 else key=hintFactory.favoriteLabel() end
             else
                 key=action.hintKey and hintFactory.keyLabel(shortcutKey(action.hintKey))
@@ -347,6 +384,9 @@ function M.new(spec)
             -- key. Alternate shortcuts are real input routes, not mouse-click
             -- placeholders: Enter for use, Backspace for drop/hide/close.
             add('action'..i,action,key)
+        end
+        if canInspect and row and row.item then
+            add('inspect',{label=L('InspectItem'),run=inspect},hintFactory.keyLabel('C'))
         end
         if sides and commands[1] then
             add('offerAction1',commands[1],hintFactory.keyLabel('R'))
@@ -376,12 +416,19 @@ function M.new(spec)
     local function render(row, detail, actions, status, index, commands, offer, charge)
         local token = generation
         local defaultW,defaultH=math.min(936,math.max(100,width-20)),math.min(614,math.max(130,height-20))
-        if spec.columns then defaultH=math.min(840,math.max(130,height-hintStrip-20)) end
+        if spec.columns or sides then defaultH=math.min(840,math.max(130,height-hintStrip-20)) end
+        local maxW
+        if spec.characterPreview or sides then
+            defaultW=math.min(defaultW,math.max(300,math.floor(width*.65)))
+            maxW=math.max(300,math.floor(width-math.min(width*.25,height*.42)))
+        end
         if sides then
-            local w,h=placement.size(v2(width,height),math.min(1700,width*.95),math.min(860,height*.84),660,360,nil,height-hintStrip)
+            local paneW=inventoryW or defaultW
+            local pairW=math.min(2*paneW+exchangePanes.gap,width-20)
+            local w,h=placement.size(v2(width,height),pairW,inventoryH or defaultH,2*300+exchangePanes.gap,220,nil,height-hintStrip)
             local rowToken=rowGeneration
             rememberSide()
-            local layout,grips,nextPage=exchangePanes{
+            local layout,grips,nextPage=exchangePanes.build{
                 name=spec.name,title=type(spec.title)=="function" and spec.title() or spec.title,status=status,empty=L('Empty'),closeCaption=L('Close'),close=spec.close,
                 width=w,height=h,sides=sides,focus=tab,row=row,actions=actions,commands=commands,offer=offer,bottomHints=bottomHints,
                 text=text,panel=panel,button=button,run=run,update=function() element:update() end,
@@ -436,11 +483,6 @@ function M.new(spec)
             page,offset=nextPage,sides[tab].offset
             return placement.attach(layout,grips[1],v2(width,height),{secondTitle=grips[2],bottomInset=hintStrip,resize=function() rebuild(true) end})
         end
-        local maxW
-        if spec.characterPreview then
-            defaultW=math.min(defaultW,math.max(300,math.floor(width*.65)))
-            maxW=math.max(300,math.floor(width-math.min(width*.25,height*.42)))
-        end
         local panelW,panelH = placement.size(v2(width,height),defaultW,defaultH,math.min(defaultW,300),math.min(defaultH,220),maxW,height-hintStrip)
         local tableMode=spec.columns~=nil
         local scale=tableMode and math.min(1,panelW/300,panelH/220) or 1
@@ -472,9 +514,8 @@ function M.new(spec)
             listW=w-2*pad
             local available=h-top-pad-statsH
             actionColumn=not bottomHints and #actions>0 and math.min(220,math.floor(listW*.40)) or 0
-            detailPanelH=math.min(math.max((bottomHints and 0 or #actions)*(compact and 24 or 32)+4,
-                picker.readingHeight(available,headH+3*rowH+spacing,compact and 80 or 120,math.max(240,math.floor(available*.32)))),
-                math.max(1,available-headH-3*rowH-spacing))
+            detailPanelH=catalog.detailHeight(available,headH+3*rowH+spacing,compact,
+                (bottomHints and 0 or #actions)*(compact and 24 or 32)+4)
             bodyH=math.max(1,available-detailPanelH-spacing)
             detailX,detailTop,detailPanelW=pad,top+bodyH+spacing,listW
             rightW=listW-actionColumn
@@ -673,7 +714,7 @@ function M.new(spec)
         if hints then
             parts[#parts+1]='favoriteHint:'..hintFactory.favoriteLabel()
             if not sides and hintFactory.favoriteKeyConflict then
-                for _,key in ipairs({'E','R','H','Escape'}) do
+                for _,key in ipairs({'C','E','R','H','Escape'}) do
                     parts[#parts+1]=key..':'..tostring(hintFactory.favoriteKeyConflict(key))
                 end
             end
@@ -716,11 +757,12 @@ function M.new(spec)
         signature=snapshot
         generation=generation+1
         if not hoverOnly then rowGeneration=rowGeneration+1 end
-        updateHints(actions,commands)
+        updateHints(row,actions,commands)
         local layout=render(row,detail,actions,status,idx,commands,offer,charge)
         if element then element.layout=layout; element:update() else element=ui.create(layout) end
     end
     function view.show()
+        if sides then inventoryW,inventoryH=windowPlacement.savedSize('RequiemInventory') end
         selected,offset,pointerRow=nil,0,nil
         -- Personal windows can retain their category in this view instance.
         -- No storage/save data: fresh instances still start at the first tab.
@@ -739,6 +781,7 @@ function M.new(spec)
         rebuild(true)
     end
     function view.hide()
+        leaveInspection()
         quantity.close()
         held={}
         placement.finish()
@@ -766,12 +809,21 @@ function M.new(spec)
         return opened
     end
     function view.refresh()
-        if not element or quantity.isOpen() then return end
+        if not element or inspecting or quantity.isOpen() then return end
         loadRows()
         rebuild(false)
     end
     function view.onFrame()
         if not element then return end
+        if inspecting then
+            if not activeCheck() or not I.RequiemInventoryWindow.updateInspection(spec.name) then
+                returnToList()
+                return
+            end
+            if sides then pollKeys({'C'},held,view.onKeyPress,view.isOpen) end
+            for code in pairs(held) do if not input.isKeyPressed(code) then held[code]=nil end end
+            return
+        end
         if hints then hints.visible(active()) end
         if quantity.isOpen() then
             if not activeCheck() then quantity.close();return end
@@ -813,6 +865,13 @@ function M.new(spec)
         else scroll(picker.wheelOffset(offset,math.max(0,#rows-page),delta)) end
     end
     function view.onKeyPress(event)
+        if inspecting then
+            if event and event.code==input.KEY.C and not held[event.code] and activeCheck() then
+                held[event.code]=true
+                returnToList()
+            end
+            return
+        end
         if quantity.isOpen() then
             if event and event.code then held[event.code]=true end
             quantity.onKeyPress(event)
@@ -821,6 +880,11 @@ function M.new(spec)
         if not active() or not event or not event.code then return end
         if held[event.code] then return end
         local k=input.KEY
+        if canInspect and event.code==k.C and not (event.withAlt or event.withCtrl or event.withSuper or event.withShift) then
+            held[event.code]=true
+            inspect()
+            return
+        end
         if sides then
             local enter=event.code==k.Enter or event.code==k.NP_Enter
             if event.code==k.W or event.code==k.A or event.code==k.S or event.code==k.D or event.code==k.E

@@ -34,6 +34,7 @@ local function fixture(case)
     local gameplayInput=module('scripts/Requiem/gameplay_input.lua')
     state.sample=gameplayInput.sample
     local env={enabled=true,gameplayInput=gameplayInput,common=common,I=I,core=core,
+        hubHints={onFrame=function()end},windows={onFrame=function()end},
         craftingUi={},logicalViewport=function()return {x=800,y=600} end,layoutViewportWidth=800,layoutViewportHeight=600,
         staffProfilesReady=true,applyWeaponChargeEfficiency=function()end,
         keyWasDown=false,enchantKeyWasDown=false,portablePressedLastFrame=false,wasPressed=false,

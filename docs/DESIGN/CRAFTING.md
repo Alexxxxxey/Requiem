@@ -4,6 +4,8 @@
 
 DECIDED / IMPLEMENTED. В игре 15 платных зачарователей. Основы, опытный зачарователь и эксперт работают с душами до 60, 120 и 180 соответственно. У каждого есть общие чары своей и предыдущих ступеней плюс личная специализация. После запрета 13 ноября трое мастеров знают все 53 чары с подтверждёнными предметами для разбора и работают с душами до 600. На совместимом предмете мастер накладывает один эффект полной силы или два по 60% каждый. Посохи и чары при использовании принимают один эффект. Перезарядка принимает подходящую душу любой силы.
 
+С 3 декабря в Cities Lite у каждого из этих 15 зачарователей есть рабочий стол. Активация поверхности открывает личное зачарование, перезарядку и изучение чар. Доступные действия, сила и известные эффекты берутся у самого персонажа. Пункт зачарования в разговоре открывает платный заказ у собеседника с его набором чар, пределом души, ценой и условиями доступа. [Расстановка и проверка](REQUIEM_CITIES.md#personal-enchanting-tables).
+
 ### Мастера и доступные зачарования
 
 | Мастер | Где найти | Условие для зачарования и перезарядки |
@@ -452,6 +454,7 @@ buy/sell multipliers. One owner: `balance.crafting.resourceValues`; native
 | Material | Raw resource | Ingot |
 |---|---:|---:|
 | Iron | 2 | 7 |
+| Copper (provisional, 2026-12-06) | 5 | 10 |
 | Steel | — | 20 |
 | Silver | 25 | 50 |
 | Gold | 100 | 200 |
@@ -463,8 +466,7 @@ buy/sell multipliers. One owner: `balance.crafting.resourceValues`; native
 | Stalhrim | 200 | — |
 | Coal | 5 | — |
 
-All four silver ingots share50; all three gold ingots share200. Copper,
-diamonds, other gems, powders and ordinary alchemy ingredient prices are
+All four silver ingots share50; all three gold ingots share200. Diamonds, other gems, powders and ordinary alchemy ingredient prices are
 unchanged. Raw glass is used directly as the finished crafting material;
 its100 follows refined malachite rather than raw malachite. Adamantium50/125
 is our own tier between orichalcum and ebony. Coal5 uses charcoal as the price
@@ -504,12 +506,32 @@ migration, fixture cleanup, ore placement, yield, regeneration or XP change.
 Не добавлять новый ресурс только потому,
 что можно было бы сделать отдельную модель.
 
+## Примерка простых колец — 2026-12-06
+
+IMPLEMENTED для примерки. По одному кольцу без камней из меди, железа, серебра, стали, золота и эбонита. На каждый металл приходится один предмет CLOT в выбранном языковом аддоне, одна модель лежащего кольца и одна иконка. Для получения в игре используется `player->additem "rq_ring_plain_copper" 1`. Для остальных металлов суффиксы `iron`, `silver`, `steel`, `gold`, `ebony`. Рецепты и стоимость будут определены после выбора моделей. Тестовые кольца весят 0,1, имеют нулевую цену и ёмкость зачарования.
+
+Визуальная модель следует за костью указательного пальца соответствующей руки. Посадка рассчитана по сечениям мужской и женской кисти данмеров Robert для двух камер. Закрытая ячейка перчатки скрывает кольцо на этой руке. Игрок и NPC используют штатные ячейки колец. TESTED: загрузка NIF, чтение записей RU/EN, логика двух рук, переключение камеры, перчатка и восстановление после загрузки в Lua-тесте. UNTESTED: вид в самом OpenMW в движении, при сжатии кисти и на других типах рук.
+
+Для вида от первого лица внутренний контур всех шести колец подогнан по трём сечениям согнутого указательного пальца, с зеркальной посадкой для второй руки. На кистях Robert в позе кулачной стойки максимальный измеренный зазор у золотого кольца уменьшился с 0,40 до 0,065 единицы NIF. Проверены обе руки, поза заклинания и кадры удара вне игрового окна. Золотой металл имеет более приглушённую основу RGB 185, 149, 96. [До и после на одном кадре анимации](../assets/smith_rings/fist_comparison.jpg).
+
+[Шесть моделей](../assets/smith_rings/plain_rings.jpg) · [Посадка на кисть Robert](../assets/smith_rings/hand_fit.jpg) · [Модели для Blender, GLB](../assets/smith_rings/Smith_Rings.glb).
+
+## Ювелирные камни — 2026-12-06
+
+У всех 12 видов есть обычная и безупречная форма. Основной мод заменяет модель и иконку обычного камня по прежнему ID. У безупречного варианта своя запись ингредиента `requiem_gem_<вид>_flawless`, вес исходного камня и двойная базовая цена. Оба качества видны в категории драгоценностей. Безупречный вариант узнаваем по огранке, силуэту или, у жемчуга, округлости и перламутру. [Сравнение моделей](../../optional/requiem_gem_preview/README.md).
+
+У лежащих камней обоих качеств одинаковая максимальная ширина для каждого вида. Диаметр обычного септима по мешу `gold_001` составляет 4,48 игровых единицы. Белая и чёрная жемчужины занимают 1,70 и 1,80 единицы, алмаз — 2,20, гранат — 2,60, нефрит — 3,15, лунный камень — 3,25. Меши используют направленный блик от источников света и приглушённую сферическую карту отражения. У безупречных камней блик ярче и уже. [Сравнение в масштабе с септимом](../assets/gem_studies/loose_gem_polish.webp).
+
+Для игровой дистанции при свете свечей карта отражения получила две широкие светлые полосы и дополнительный узкий блик. Алмаз и топаз сильнее всего пропускают фон. У аметиста, рубина, сапфира, изумруда и граната прозрачность слабее, у лунного камня почти незаметна. У безупречного варианта каждого из восьми видов прозрачность выше. Обе жемчужины, оникс и нефрит непрозрачны. [Модели в тёплом освещении на двух фонах](../assets/gem_studies/loose_gem_clarity.webp).
+
+В кузнице можно явно выбрать, какой камень измельчать. Одна штука любого качества даёт четыре порции одного и того же порошка. Для осмотра комплект разработчика выдаёт по одному безупречному камню каждого доступного вида. Рецепты украшений отложены.
+
 ## Gem grinding — 2026-10-11
 
-The forge menu is now “Resource processing” / «Обработка ресурсов» and contains
-existing smelting plus17 gem-powder recipes. One ordinary gem yields4 portions;
-no skill/perk/hammer and no Smithing XP. Base 4 + OAAB 13 inputs only; TD is used for
-visuals, not recipe inputs. Native UI and optional CF adapter share
+The forge menu “Resource processing” / «Обработка ресурсов» includes smelting and
+24 grinding recipes for 12 species (4 Morrowind, 5 OAAB, 3 Tamriel Data).
+One gem yields four portions. Grinding has no skill, perk or hammer requirement
+and awards no Smithing XP. Native UI and the optional CF adapter share
 [gem_powder_catalog.lua](../../scripts/Requiem/gem_powder_catalog.lua);
 `crafting.gemPowders` centralizes yield/weight/CF time. Outputs are stable alchemy
 INGR records; the initial common placeholder is superseded by the coloured
@@ -592,9 +614,10 @@ Preserve all 210 original Morrowind natural deposits and their 20 interiors;
 exclude their entire connected dungeon groups from new placement. New adamantium
 remains restricted to Tribunal/Mournhold; its original twenty Tribunal deposits
 are unchanged. Ashirbadon has glass. Stalhrim keeps its existing Solstheim route.
+Copper replaces 12 iron, 6 coal and 7 silver veins in 12 dungeons. The forge processes two units of copper ore (`t_ingmine_orecopper_01`) into one ingot (`rq_ingot_copper_01`) with no perk, hammer or Smithing XP. See the [placement maps](ORE_PLACEMENT_MAPS.md).
 Gold now replaces seven silver veins in Mannammu (3), Nallit (2) and Mallapi (2).
 New diamond deposits and material prices remain deferred. Bonus gemstones
-are now implemented separately; see [Mining](MINING.md#bonus-gemstone-finds--2026-10-12).
+are now implemented separately; see [Mining](MINING.md#bonus-gemstone-finds--updated-2026-12-06).
 
 The unchanged Sun’s Dusk classifier is only a discovery aid: 185 qualifying
 interiors, 154 door-connected groups, 18 groups with existing deposits and 136

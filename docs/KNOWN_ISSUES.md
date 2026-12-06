@@ -1,3 +1,223 @@
+## Посадка торжественного платья Телванни ТЗ3
+
+### 2026-12-06 — Примерка простых колец
+
+На скриншоте пользователя в кулачной стойке от первого лица был заметен зазор. После подгонки нового контура проверены позы обеих кистей Robert с кулаками и при колдовстве вне игрового окна. Ещё предстоит осмотреть результат в OpenMW при смене позы и камеры, хвате оружия и на зверорасах. В сеансе проверки SDL не смог создать окно OpenGL. [Модели и команда примерки](DESIGN/CRAFTING.md#примерка-простых-колец--2026-12-06).
+
+
+KNOWN ISSUE. На модели ТЗ3 остаются контакты в области пройм, у кистей с полотнищами и в сидячей позе у бедра с юбкой. TESTED вне игры после подгонки талии и рукавов. В стойке, шаге и сидя у манжет, пояса и двух проверенных пар обуви пересечений с соответствующими поверхностями нет. В OpenMW остаётся проверить ворот при поворотах головы, профиль под грудью и ход заднего подола от бедра до щиколотки при движении, видимость контактов на одетом теле, посадку задней броши и выход бокового отворота из-под пояса, рельеф рукава, силуэт плеча и читаемость тонких золотых ветвей при движении, блики кабошонов, силу нормалей и снятие платья. UNTESTED в игре: при попытке загрузить примерочную не удалось создать окно OpenGL. [Модель и концепт](DESIGN/CHARACTER_VISUALS.md#торжественное-платье-телванни-тз3).
+
+## Снятая одежда в мире — 2026-12-06
+
+Пользователь показал в игровом окне осмотра рябь на кайме и у пояса дорожной туники Грейзленда. IMPLEMENTED исправление для 21 сложенной вещи. Проверить в OpenMW после перезапуска: повернуть тунику изнанкой к камере, осмотреть узор на правом краю и охристый пояс у нижнего сгиба. Ещё ожидают проверки выбрасывание на пол и стол и обратный подбор. UNTESTED в игре после исправления: изолированный запуск остановился при создании окна OpenGL. [Сравнение в том же ракурсе](assets/character_visuals/clothing_review/ground_tunic_layers.jpg).
+
+## Действие первого свойства ингредиента — проверка в игре
+
+UNTESTED в OpenMW. Изолированный запуск не дошёл до загрузки сцены, внеэкранный запуск остановился при создании окна OpenGL. Проверить комунику из инвентаря и с клавиши «Избранного» при уже известном первом свойстве. Ожидается +5 к максимуму магии на 300 с, повторная порция обновляет время. Отдельно проверить урон и излечение яда. [Правило пробы](DESIGN/ALCHEMY.md#действие-съеденного-ингредиента).
+
+## 2026-12-06 — Последовательное употребление в интерфейсе Requiem
+
+UNTESTED в игре. Проверить чередование зелья из инвентаря и ингредиента с клавиши «Избранного» в обоих порядках, в том числе с последней единицей в стопке и после закрытия меню. До конца первого жеста должны сохраниться количество второго предмета и его эффекты. После окончания требуется новое нажатие. [Правило и длительности](DESIGN/FOOD_AND_ALCOHOL.md#анимации-еды-выпивки-и-духов).
+
+## Еда, выпивка и духи — игровая проверка
+
+На скриншотах прежней версии хлеб отображался странно, а кисть при использовании духов скрывалась в груди. IMPLEMENTED исправления масштаба, креплений и траектории. UNTESTED в OpenMW после исправлений. Оконный запуск прервался до появления сцены, внеэкранный запуск остановился на инициализации OpenGL. Сравнить хлеб и кружку мёда в руке и рядом в мире, проверить мягкую еду, разные бутылки и оба касания мускусом в стойке и движении. Повторить от первого лица и с занятыми руками. У заменённых моделей с другим положением горлышка или края посадка требует отдельной проверки. [Внеигровая проверка и движения](DESIGN/FOOD_AND_ALCOHOL.md#анимации-еды-выпивки-и-духов).
+
+## Употребление зелий — проверка в OpenMW
+
+UNTESTED в игре. В изолированном запуске без Consuming Animated окно OpenGL не создалось. Проверить использование из инвентаря с паузой и без неё, быстрый слот, обе перспективы, зверорасы, движение, одноручное оружие со щитом и возврат из сохранения во время жеста. На кисти должен появиться один флакон, а горлышко должно оставаться у губ при наклоне. [Реализация и внеигровой предпросмотр](DESIGN/ALCHEMY.md#анимация-употребления-зелий).
+
+## 2026-12-06 — Игровая проверка выпада с одноручным оружием
+
+UNTESTED в OpenMW. После входа с шага и с бега проверить постановку стоп к удару и возврат в обычный шаг при удержании движения. Сравнить со щитом и без него на ровном месте, у стены и на склоне. Перемещение по коллизии и переходы со штатной походки требуют проверки непосредственно в игре. [Описание](DESIGN/COMBAT.md#выпад-с-одноручным-оружием).
+
+## 2026-12-06 — Опора в стойке усталости
+
+На игровом снимке прежнего клипа персонаж заваливался целиком от стоп. Исправленная стойка проверена на экспортированных клипах. UNTESTED в OpenMW: стойка в профиль на ровной земле и склоне, контакт ладоней поверх одежды, переход в шаг. Тестовое окно завершилось до загрузки сцены, внеэкранный запуск остановился на инициализации OpenGL. [Стойка и проверка](DESIGN/MOVEMENT.md#стойка-при-низком-запасе-сил).
+
+## 2026-12-06 — Кулачная серия в OpenMW
+
+UNTESTED в игровом окне. На прежних клипах заметили неполное разгибание. На игровом снимке также видно пересечение левого предплечья с грудью. Его удалось воспроизвести на старом клипе при ударе правой и в переходе к левой. После коррекции проверить в игре этот переход спереди и в три четверти, а разгибание локтя — сбоку, на коротком нажатии и удержании. Проверить в игровом темпе, виден ли увеличенный поворот плеч при силовом замахе с обеих сторон. Проверить правую и левую руку при обычном и силовом ударе от обоих лиц, в стойке и на ходу, в том числе при промахе и переходе в блок. В третьем лице открыть плечи. Оконный запуск прервался до сцены, внеэкранный запуск остановился при создании контекста OpenGL. [Поведение и превью](DESIGN/COMBAT.md#удары-кулаками).
+
+## 2026-12-06 — Поза при критическом здоровье в OpenMW
+
+На игровом снимке в прежней позе виден излом левого запястья. Исправленная кисть и глубокое дыхание проверены на моделях Robert офлайн. UNTESTED в игровом окне: вид спереди и сбоку, в стойке, на ходу и при резком развороте на месте в обе стороны, посадка ладони поверх одежды и переход после лечения на вдохе. Запуск тестовой сцены остановился на инициализации OpenGL. [Офлайн-проверка](DESIGN/MOVEMENT.md#поза-при-критическом-здоровье).
+
+## 2026-12-06 — Жест при нехватке магии в OpenMW
+
+UNTESTED в игровом окне. Проверить длительное удержание руки у виска в стойке и на ходу, плавное опускание при восстановлении магии, переход к оружию и заклинаниям, а также контакт пальцев с виском у разных лиц, причёсок и шлемов. В среде проверки графический OpenMW завершился до загрузки сцены, внеэкранный запуск остановился при инициализации OpenGL. [Офлайн-проверка и превью](DESIGN/MOVEMENT.md#жест-при-нехватке-магии).
+
+## 2026-12-06 — Примерка парадной обуви трёх домов в OpenMW
+
+Парадная пара Хлаалу проверена в OpenMW на женском Robert. Мужская посадка и производительность полной сетки на нескольких NPC остаются UNTESTED. [Сцена и ракурсы](DESIGN/CHARACTER_VISUALS.md#черновая-форма-парадных-туфель-хлаалу).
+
+После сужения боковин и подгонки язычка туфель Редорана требуется повторная примерка в OpenMW на женском Robert в стойке, шаге и сидя. Осмотреть просвет вдоль обеих сторон стопы, силуэт укороченного щитка на стопе и при осмотре предмета и серебряную вышивку при боковом свете. После исправления стыка проверить в игре видимость серебряного канта под застёжкой при шаге. После утоньшения ступенчатой накладки проверить боковой силуэт и тень от среза при повороте предмета в OpenMW. Мужская посадка остаётся UNTESTED. [Игровые ракурсы Редорана](DESIGN/CHARACTER_VISUALS.md#парадные-туфли-редорана-на-robert).
+
+Парадные туфли Телванни с угловым вырезом остаются UNTESTED в графическом OpenMW. Проверить, как читаются стык двух кромок над подъёмом, кромки наружной вставки, окончание голубого листа у ранта с внутренней стороны, два оттенка коричневой кожи и тиснение в игровом свете. Осмотреть сглаженный край выреза снаружи и изнутри, профиль мыска и оправу при шаге и сидя. [Внеигровая проверка и запуск примерки](DESIGN/CHARACTER_VISUALS.md#парадные-туфли-телванни-на-robert).
+
+## 2026-12-05 — Стойка с кулаками и переход в блок
+
+UNTESTED в графическом OpenMW. С открытыми плечами проверить стойку с пустыми
+руками спереди и сбоку, вход в неё из мирной позы и на ходу, новый блок у подбородка, короткое нажатие, возврат и переходы
+в шаг, присед и удар. На зверорасах отдельно проверить постановку стоп.
+Офлайн сверены движение с одноручной стойкой на трёх скелетах и зазоры между
+руками и телом на обеих моделях Robert. [Стойка и проверка](DESIGN/MOVEMENT.md#стойка-на-месте-с-кулаками).
+
+## 2026-12-06 — Одноручные движения с пустыми руками
+
+При игре замечено скольжение с застывшими ногами. В модели Lua воспроизведено вытеснение исходного цикла при входе на диагональ и проверено исправление. Повторная визуальная проверка в OpenMW — UNTESTED, SDL не смог создать контекст OpenGL. Проверить
+на персонаже с открытыми плечами мах правой руки и сгиб локтя в одноручной стойке без оружия, переходы с диагонали в боковой бег и обратно,
+смену направления, возврат из спринта, подъём блока в приседе, приземление
+на боковой шаг и гребок у поверхности воды.
+[Офлайн-проверки и запись движений](DESIGN/MOVEMENT.md#шаг-и-бег-в-рукопашной-стойке).
+
+## 2026-12-05 — Проймы и ворот Зайнаб
+
+На первом кадре примерки исправлены выступы на плечах и острые заломы спереди у пройм. Верх плеч и горловина свободны от пересечений с телом в 12 позах Robert. KNOWN ISSUE при опущенных руках: под проймой сохраняются пересечения рукава с телом и с боком красной туники. Сидя подол рубахи местами пересекается со штанами на бёдрах. UNTESTED в графическом OpenMW после изменения рукавов и складок у кушака. SDL не смог создать контекст OpenGL. Проверить внутренние стороны рукавов в движении, ворот при повороте головы и освещение ткани при дневном свете. [Светлая рубаха и кушак](assets/character_visuals/zainab_moranar_robert/light_shirt_sleeves_and_gathers.jpg) · [Рубаха под туникой](assets/character_visuals/zainab_moranar_robert/tunic_seams_and_weave.jpg).
+
+## 2026-12-05 — Дорожные штаны под пальто и светлой рубахой
+
+UNTESTED в графическом OpenMW после подгонки талии трёх дорожных штанов. В стойке, шаге, беге и сидя на Robert пересечений в исправленной зоне пояса нет. KNOWN ISSUE в офлайн-примерке сидя: ниже пояса подол светлой рубахи Зайнаб пересекал штанины на бёдрах и до правки. Графический запуск остановился до загрузки локации, автономный SDL не смог создать контекст OpenGL. Проверить обе вещи в игре с надетыми штанами и после снятия верха. [Примерка пояса](assets/character_visuals/road_outfits/trouser_waist_fit.jpg).
+
+<a id="item-inspection"></a>
+## 2026-12-05 — Осмотр предмета в 3D
+
+TESTED в моделях Lua. Проверены открытие и закрытие клавишей C, прокрутка обеих панелей обмена в обоих направлениях, выбор с обеих сторон, скрытие таблиц и прежних команд, восстановление выделения, центр вращения для предмета в контейнере и в мире, отмена при исчезновении предмета и ошибка загрузки модели. Проверены сохранение ракурса, центр предмета при смещённой проекции, поворот модели без повторного создания, изменение FOV и размера окна, очистка при загрузке. NIF точки крепления прочитан OpenMW niftest.
+
+Центр вращения оружия — IMPLEMENTED. TESTED в Lua: на асимметричных моделях центр наземной позы остаётся на месте при полном обороте и наклоне, включая заранее повёрнутый товар и разные масштабы. Проверены задержка размещения, ввод мышью и повторное открытие во время измерения. UNTESTED в графическом OpenMW: сравнить центр лука и длинного меча при горизонтальном и вертикальном перетаскивании. Отдельный запуск остановился до загрузки сцены.
+
+IMPLEMENTED по сообщению пользователя о стреляющих луках. В NIF стального длинного лука (включая «Дьявольский длинный лук»), обычного и даэдрического длинных луков и хитинового короткого лука из Morrowind.bsa обнаружены контроллеры деформации и ключевых кадров. TESTED в Lua: оружие создаётся из выбранной записи через штатный мировой экземпляр, обходя VFX. Проверены повторное открытие, вращение, блокировка подбора и удаление после загрузки. UNTESTED в графическом OpenMW после исправления: сравнить осматриваемый и выложенный на землю лук, в том числе при снятой паузе. Отдельный графический запуск завершился до загрузки локации.
+
+На скриншоте пользователя видны наземная модель одежды и персонаж на фоне. TESTED в Lua: открытие и удаление панели подсказок, её обновление при смене размера интерфейса. UNTESTED в игре: прокрутка физическим колесом после изменения привязки и читаемость нового оформления на светлом и тёмном фоне. В личном инвентаре проверить длинный лук и кольцо на фоне персонажа. В парных окнах проверить масштаб и освещение наземной модели, вид вблизи сундука или стены, поворот мышью и возврат при включённой паузе. [Управление и компоновка](DESIGN/UI.md#осмотр-модели-предмета--2026-12-05).
+
+<a id="exchange-window-size"></a>
+## 2026-12-05 — Размер парных окон инвентаря
+
+TESTED в модели Lua. При сохранённом размере личного инвентаря 884 × 954 и экране 1960 × 1117 обе панели получили этот размер. Проверены границы списка, карточки и текста, повторное открытие после изменения размера и доступность нижних команд на узком экране. UNTESTED в OpenMW после правки. Отдельный графический запуск завершился до загрузки локации, а SDL в автономном режиме не смог создать контекст OpenGL. Осталось визуально сверить торговлю, карманы, сундук, тело и обмен со спутником.
+
+## 2026-12-05 — Проверка категории головных уборов
+
+UNTESTED в запущенной игре после переноса платка в слот головы. Проверить обе перчатки вместе с платком, смену шлема в обоих направлениях и восстановление волос при снятии на женской и мужской модели. Графический запуск завершился до загрузки персонажа, в автономном режиме SDL не создал контекст OpenGL. [Тип и слот платка](DESIGN/ITEMS.md#cloth-headwear).
+
+## 2026-12-04 — Уличный бой в Пелагиаде превышает бюджет 60 FPS
+
+TESTED. При фиксированной цели и двух кусающих фланговых гончих доставка восьми ударов дала 64,8 FPS, подавление тех же восьми контактов после выбора цели — 67,5. После устранения повторной загрузки каталога у жертвы в свободном бою с тремя гончими получено 52,7 FPS, 206 из 421 кадра дольше 16,67 мс. Стабильные 60 FPS остаются открытой задачей. [Условия и проверка первого попадания](audits/OUTDOOR_COMBAT_PERFORMANCE.md#controlled-sword-hits).
+
+TESTED на обычных никс-гончих. В двух парах на исходном сохранении замена их восприятия и боевой тактики на штатный ИИ при включённом Requiem дала от +2,2 до +12,8 среднего FPS при ответных взмахах. Во всех четырёх боях большинство кадров превысили 16,67 мс. Дополнительный бой с восприятием Requiem и штатными атаками дал 39,0 FPS. [Проверка отключения ИИ, попаданий и длинных кадров](audits/OUTDOOR_COMBAT_PERFORMANCE.md#nix-hound-ai-comparison).
+
+KNOWN ISSUE, воспроизведено в OpenMW 0.51.0 на Apple M4 Pro при 3456 × 2168. На дальности 20 ячеек бой с тремя гончими дал 42,4 FPS при атаках, с тремя вооружёнными стражниками — 32,4–33,2 FPS. На дальности 4 ячейки с гончими среднее выше 70 FPS, а 12–15% кадров выходят за бюджет. Со стражей среднее осталось ниже 50 FPS. Открытая проверка — разбивка длинных кадров по этапам движка в бою с NPC, другие локации и магия. [Замеры до и после](audits/OUTDOOR_COMBAT_PERFORMANCE.md).
+
+Парный контроль на новом персонаже дал при ответных атаках с Requiem и без него 44,3 и 75,3 FPS с гончими, 35,5 и 44,8 FPS со стражей. [Условия и длительность медленных кадров](audits/OUTDOOR_COMBAT_PERFORMANCE.md#парное-сравнение-с-отключённым-requiem).
+
+## 2026-12-04 — Падение FPS при атаке в помещении
+
+TESTED в доме Джунал-лея на новом персонаже после повторной оптимизации. Восемь коротких взмахов дали 188,9 FPS в среднем. Худший кадр занял 32,24 мс, 17 из 1511 кадров превысили 16,67 мс. Снаружи при ответных ударах на том же профиле получено 50,2 FPS с тремя гончими и 34,4 со стражей. Стабильные 60 FPS в бою остаются KNOWN ISSUE. [Замеры и оставшиеся источники нагрузки](audits/OUTDOOR_COMBAT_PERFORMANCE.md#combat-second-pass).
+
+Пользователь наблюдал около 30 FPS с одноручным оружием без щита. В игровом
+журнале обнаружена повторная рассылка профиля скрытности. IMPLEMENTED исправления
+обработки удержания атаки, расчёта темпа и чтения маркеров. TESTED в модели Lua.
+В OpenMW 0.51 в доме Джунал-лея после исправления короткие серии из восьми взмахов дали в двух итоговых прогонах 143,7 и 145,1 FPS. p99 составил 23,8 и 21,1 мс. Пять взмахов с удержанием по 1,2 с дали 152,9 FPS и p99 21,0 мс. Среднее и единичные длинные кадры различаются. Сравнение FPS с исходным кодом в этом интерьере отсутствует. В дополнительных тестах воспроизведены и на исходном
+коде ошибки `test_owned_melee_native_gate.lua` (Actor),
+`test_weapon_attack_speed.lua` (disenchantPlan) и
+`test_gauntlet_passives_content.lua` (openmw.animation). [Что проверено](DESIGN/COMBAT.md#attack-frame-cost).
+
+В парной проверке на новом персонаже восемь коротких взмахов дали 180,8 FPS с Requiem и 223,7 без него. Самый длинный кадр занял соответственно 39,23 и 8,64 мс. [Три фазы в одном интерьере](audits/OUTDOOR_COMBAT_PERFORMANCE.md#парный-тест-в-доме-джунал-лея).
+
+## 2026-12-04 — Экипированный щит зависал рядом с опущенной рукой
+
+IMPLEMENTED. Исправлен конфликт переноса одного щита с возвратом креплений после переноса оружия и щита. Автоматические проверки охватывают прерывание, повторный вход в третье лицо и загрузку с убранным мечом. Точная последовательность ввода со скриншота неизвестна. UNTESTED в игре для этого случая.
+
+## 2026-12-04 — Зазор между топором и правым бедром
+
+IMPLEMENTED. Подвес подведён ближе к поясу и визуально сверён на женской модели Robert с железным топором. Положение захвата и поворот плеч проверены на трёх скелетах. В OpenMW остаётся проверить обновлённый подвес в одежде, с крупными моделями топоров и при боковом беге. [Сравнение анимаций](assets/ground_carry_20261128/axe-hip-transfer-comparison.gif).
+
+## Ложная силовая атака при извлечении оружия — 2026-12-03
+
+IMPLEMENTED / TESTED в третьем лице на месте и на прямом беге, с одноручным мечом и щитом либо со свободной левой рукой. При удержании через конец анимации журнал не зарегистрировал ни удара, ни списания за него, ни принудительного рывка. Покадровая постановка стоп при боковом беге в этом сценарии остаётся UNTESTED. [Проверка](DESIGN/MOVEMENT.md#one-handed-weapon-and-shield-transfer).
+
+## Щит оставался за поднятой рукой при нажатии блока — 2026-12-03
+
+Исправлено и проверено в OpenMW с железным щитом и стальным мечом стоя и в приседе. Башенный щит и нажатие блока при боковом беге остаются UNTESTED в игре. [Проверка передачи](DESIGN/MOVEMENT.md#one-handed-weapon-and-shield-transfer).
+
+## Краткий возврат щита к кисти — 2026-12-03
+
+FIXED в клипах. В крайних кадрах крепление на запястье возвращалось к кисти,
+пока видимая модель ещё могла использовать это крепление. Обе точки теперь
+следуют одному щиту до конца движения. На трёх скелетах проверены крайние
+кадры и поза выхода всех семи клипов. В игре отдельно остаются UNTESTED
+эта правка с башенным щитом и принудительная смена предмета во время переноса.
+[Темп и передача щита](DESIGN/MOVEMENT.md#one-handed-weapon-and-shield-transfer).
+
+## Положение щита при смене стойки оружия — 2026-12-03
+
+IMPLEMENTED / TESTED с железным щитом и стальным мечом. По сообщению персонаж
+иногда опускал руку, оставляя щит висеть сбоку. Исправлен возврат обоих
+креплений, в том числе при прерывании. В игровом прогоне проверены ходьба,
+остановка, бег, стойка на колене и прерывание прыжком. UNTESTED в игре с
+точным сочетанием тела, щита и одежды с пользовательского снимка, а также
+с башенными щитами. [Кадры и охват проверки](DESIGN/MOVEMENT.md#one-handed-weapon-and-shield-transfer).
+
+## Дорожная одежда Грейзленда, Пепельных земель и Побережья — 2026-12-03
+
+2026-12-05 · UNTESTED в игре после исправления масштаба ткани на груди и рукавах туники Грейзленда и пальто Пепельных земель. Офлайн-примерки с картами нормалей и замеры UV выполнены. Остаётся проверить плетение на персонаже при повороте в уличном свете. [Сравнения и результаты](DESIGN/CHARACTER_VISUALS.md#grazelands-tunic-and-ashlands-coat-weave-2026-12-05).
+
+
+2026-12-05 · UNTESTED в OpenMW после последней подгонки Грейзленда. Проверить передний стык и ткань капюшона при дневном свете, форму рукавов и кайму при подъёме рук, а также снятие туники. [Проверка рукавов в Т-позе и движении](DESIGN/CHARACTER_VISUALS.md#grazelands-sleeve-fit-with-outstretched-arms-2026-12-05). [Нынешняя посадка и офлайн-проверка](DESIGN/CHARACTER_VISUALS.md#grazelands-front-join-and-fitted-mantle-2026-12-05).
+
+2026-12-05 · После выравнивания задней каймы Д1 и Д3 остаётся проверить в OpenMW задний силуэт и плетение на свету при повороте камеры. У туники Грейзленда после правки профиля полотно и кайма прошли 46 поз без самопересечений. После правки переднего среза и UV остаётся проверить боковой и передний края, плетение и рельеф орнамента в игровом освещении. [Передний край и замеры](DESIGN/CHARACTER_VISUALS.md#grazelands-front-hem-and-cloth-grain-2026-12-05). [Исправленный профиль Грейзленда](DESIGN/CHARACTER_VISUALS.md#grazelands-mantle-in-profile-2026-12-05). У синей накидки Побережья сохраняются пересечения складок в четырёх пробах. [Сравнение и результаты](DESIGN/CHARACTER_VISUALS.md#rear-drape-and-woven-edges-of-both-road-mantles-2026-12-05).
+
+2026-12-05 · UNTESTED в OpenMW после укорачивания накидки Побережья. Проверить посадку на плечах и край запаха в движении, отделку при дневном свете и снятие рубашки. В той же примерке сверить плетение груди, рукавов и нижней полы при дневном свете. В 4 из 46 офлайн-проб у проймы есть локальные пересечения соседних складок самой накидки. [Текущая модель и результаты проверки](DESIGN/CHARACTER_VISUALS.md#short-coastal-wrap-mantle-2026-12-05).
+
+2026-12-05 · UNTESTED в OpenMW после перекроя обеих дорожных накидок. На одетой данмерке проверить раскрытие капюшонов сбоку и сверху, спинку прибрежной рубахи при движении рук, рельеф отделки при дневном свете и снятие рубахи в смешанном комплекте. Предыдущие пересечения нижней каймы Грейзленда с рубашкой больше не воспроизводятся в офлайн-проверке на 38 позах. [Модели и охват проверки](DESIGN/CHARACTER_VISUALS.md#road-mantles-and-hood-openings-2026-12-05).
+
+IMPLEMENTED / TESTED на данмерке Robert 0.3 в OpenMW 0.51. Удалены сумки
+и крепления, подогнаны обе накидки, манжеты пепельных штанов и верх обуви.
+Проверены открытые щиколотки, штаны с обувью, смешанные комплекты, снятие
+рубашки, отдельные фазы шага и посадки. Для каждой пары обуви сняты восемь
+ракурсов. KNOWN ISSUE предыдущей примерки сохраняется для передних пол при
+сильном сгибании бёдер. Полные циклы бега и посадки с этой правкой остаются
+UNTESTED. [Примерки и сравнение обуви](DESIGN/CHARACTER_VISUALS.md#road-outfits-on-robert-after-the-concept-review).
+
+## 2026-12-03 — Визуальная проверка отпускания призванного оружия
+
+IMPLEMENTED / native gameplay UNTESTED. Отдельный OpenMW 0.51 не смог создать графическое окно в среде проверки, внеэкранный запуск завершился при инициализации OpenGL. В игре требуется проверить совпадение исчезновения с раскрытием кисти для одноручного оружия (также со щитом), двуручного оружия и лука, вид от первого лица, движение и быструю смену оружия. При включённых ножнах проверить, появляется ли модель на поясе или спине в момент отпускания. [Контракт](DESIGN/CONJURATION.md#отпускание-призванного-оружия).
+
+## Столы зачарования Cities Lite — 2026-12-03
+
+TESTED в русском OpenMW 0.51: вид всех 15 мастерских с двух ракурсов, доступ к рабочей поверхности, открытие личного меню, стадия дома Селет и переход из диалога Гальбедир в платное меню. По геометрии проверены опора ковриков и посадка девяти добавленных столов. UNTESTED в обычном прохождении: пути к столам от дверей при живом трафике, ручная оплата и английский интерфейс. [Результаты по мастерским](assets/requiem_cities_lite/enchanting_tables.json).
+
+## Дорожная туника Грейзленда — 2026-12-03
+
+TESTED на женской Robert в OpenMW 0.51 со штанами и юбками Зайнаб и Уршилаку. Проверены
+рельеф льна, кайма, завязки рукавов и возврат пол после снятия юбки.
+Полный цикл движения остаётся UNTESTED.
+[Игровая примерка](DESIGN/CHARACTER_VISUALS.md#road-outfits-on-robert-after-the-concept-review).
+
+## Дорожные штаны Грейзленда — 2026-12-03
+
+TESTED в OpenMW 0.51 со своей обувью, дорожной туникой и рубахой Эрабенимсун.
+Манжеты и сборки проверены крупно и на всей фигуре. KNOWN ISSUE в примерке
+с длинными полами мабригаш — бёдра местами видны сквозь ткань в позе на стуле.
+Это сочетание также проверено на кадре посадки в OpenMW 0.51.
+[Игровые сочетания](DESIGN/CHARACTER_VISUALS.md#road-outfits-on-robert-after-the-concept-review).
+
+## Смена обнажённого меча и Devil Longbow — 2026-12-03
+
+KNOWN ISSUE по игровой сессии. При смене железного меча на Devil Longbow
+контроллер фиксировал завершение через 26 мс. После ошибки `ActionEquip can't
+find item` он каждые полсекунды снова запрашивал тот же экземпляр лука.
+Исправление IMPLEMENTED, модели Lua прошли. UNTESTED в игре после правки:
+переход в обе стороны из инвентаря, избранного и нативной быстрой клавиши
+в первом и третьем лице. При прямой записи слота отдельно проверить, виден ли
+новый предмет в кадре до восстановления старого.
+[Правило смены оружия](DESIGN/COMBAT.md#drawn-weapon-switch).
+
+<a id="cities-lite-guar-gameplay"></a>
+
+## Requiem Cities Lite — проверка гуара в обычной игре, 2026-12-03
+
+UNTESTED в новой редакции: покупка через окно диалога на RU/EN, физический ночной обход смотрителя до постели и обратно, свист с клавиатуры и загрузка игрового сохранения после покупки. В русской новой игре проверены обе особи, хозяин лежанки, ночное назначение и передача гуара по флагу покупки. Ветки диалога, свист и сохранение режима проверены отдельно на записях и Lua. Совместное размещение загона с Beautiful Cities of Morrowind требует осмотра рельефа. [Состав и установка](DESIGN/REQUIEM_CITIES.md#requiem-cities-lite).
+
 <a id="sovor-nerano-key"></a>
 
 ## Совор требовал вторую взятку за ключ Нерано — 2026-12-02
@@ -41,18 +261,43 @@ Demon, Devil and Fiend Longbows. [Cast and release checks](DESIGN/CASTING_ANIMAT
 
 ## Left-hand bow coverage — 2026-12-02
 
-FIXED / TESTED. The previous bow presentation was rejected in play. The new
-carry uses the shield gaits. During verification the reaching wrist could
+IMPLEMENTED / pending art pass. Sneak travel with a bow now uses the sheathed
+step and run. The bow follows the original left wrist. Its carry angle and
+clearance during travel will be fitted in a later pass.
+[Current bow movement](DESIGN/MOVEMENT.md#crouched-bow-travel).
+
+FIXED / TESTED on a female Dunmer in OpenMW 0.51. The previous standing bow jump froze at the apex during descent
+and returned from a wider stance. It now bends both knees and settles on the
+idle footprints. Geometry checks passed on all three body rigs.
+[Standing jump](assets/bow_20261202/standing-bow-hop.webp).
+
+FIXED / TESTED. Starting to walk used to turn the torso and drop the bow
+into the shield carry. Movement now keeps the standing bow pose with slight
+stride motion. During verification of the shot the reaching wrist could
 turn abruptly and the mixed walking shot pointed left of the standing aim.
 The fitted reach uses fixed endpoints. The gait and shot now share the same
-orientation where OpenMW splits the body. A separate crouch grip clears the
+orientation where OpenMW splits the body. An outward wrist offset clears the
 raised knee in the lateral run. The female first-person skeleton had no bow
 socket and attached the mesh to the right wrist. Its own socket now carries
 the bow and arrow on the left in the sampled game scene.
 
-The revised standing equip, right-shoulder quiver and arrow pickup are TESTED
+FIXED / TESTED in OpenMW 0.51. Jumping backward or to either side with a
+drawn bow used the standing take in all six walk/run cases. Each direction
+now uses its shield counterpart’s leg motion. All six were played on the
+common body. Female and beast feet, jump timing and steel longbow clearance
+passed offline checks. Visual fit on those bodies in game remains UNTESTED.
+[Before and after](assets/bow_20261202/directional-jumps.webp).
+
+FIXED / TESTED on a female Dunmer in OpenMW 0.51. Forward diagonal jumps
+previously used the standing bow clip; rear diagonals repeated straight back.
+The game now selects eight fitted takes. A separate torso fit reduced the
+visible waist pinch during diagonal Run. The other body rigs passed asset
+checks; their diagonal playback in game remains UNTESTED.
+[Movement checks and playback](DESIGN/MOVEMENT.md#diagonal-bow-movement--2026-12-03).
+
+The revised standing equip, holstering, right-shoulder quiver and arrow pickup are TESTED
 on the common player body with a steel longbow and iron arrows. Female and
-beast pickup passed the asset checks. Visual fit on those bodies and with
+beast movement, pickup and holstering passed the asset checks. Visual fit on those bodies and with
 other bow/arrow meshes remains UNTESTED.
 [Current playback and checks](DESIGN/COMBAT.md#left-hand-bow-animations--2026-12-02).
 
@@ -136,8 +381,10 @@ same torso pose as relaxed carry throughout its raise, hold and release.
 
 FIXED / TESTED. The shield now hangs beside the thigh until Guard raises
 it. OpenMW checks with steel and steel tower shields covered standing,
-walking, running and releasing Guard. The author rejected the two trial
-straight runs and the previous runs are active again.
+walking, running and releasing Guard. Forward and backward movement now shares
+the sword-only legs and the shield retains its own upper-body fit. The common
+body was checked in game. The revised straight steps on the female and beast
+bodies passed the asset checks and await visual review in OpenMW.
 [Coverage and recording](DESIGN/MOVEMENT.md#lowered-shield-carry).
 
 FIXED / TESTED. A second issue turned the raised shield to the player's
@@ -167,7 +414,9 @@ Guard state. [Playback and test coverage](DESIGN/MOVEMENT.md#footwork-during-one
 FIXED / TESTED in OpenMW 0.51. Running cuts previously switched the feet to
 the stock gait. The forward-right/right and back-left/left transitions also
 inserted an intermediate gait. Both now retain the supporting stride.
-Directional armed takeoffs and landings were checked on level ground.
+The empty-offhand jump clips also twisted the right forearm to level the
+weapon. FIXED / TESTED 2026-12-03. All eight clips now use the low-guard
+elbow hinge. Checked the shirtless player with a steel longsword on level ground.
 Lateral armed jump landings on steep slopes remain UNTESTED.
 [Scope and playback](DESIGN/MOVEMENT.md#one-handed-jumps-and-running-footwork--2026-11-30).
 
@@ -195,7 +444,41 @@ steel longsword was checked in game. [Comparison](DESIGN/MOVEMENT.md#straight-ar
 Foot placement across steep slopes and stair edges remains UNTESTED.
 [Playback and measured scope](DESIGN/MOVEMENT.md#directional-physical-dodge--2026-11-30).
 
+## Standing up from Sneak — 2026-12-03
+
+IMPLEMENTED / OpenMW visual check UNTESTED. The user observed an abrupt rise.
+The standing idle recipients now use the same blend as kneeling entry. The
+private OpenMW 0.51 fixture could not open a graphics window in this session.
+Compare entry and exit on a stationary shirtless character, then repeat with
+a sword, shield and bow. Watch the pelvis, rear knee and shoulders through
+the handoff. Also tap Sneak again and start walking partway through the rise.
+[Implementation](DESIGN/MOVEMENT.md#standing-up-from-sneak).
+
 ## Armed Sneak movement — 2026-11-30
+
+FIXED / TESTED in OpenMW 0.51. The shield could lie across an open hand
+and clip the forearm. The shield now uses the ground carry grip. A rebuild
+that also turned the sword backwards was corrected before the final in-game
+review. Checked eight directions at both speeds. The exported iron shield
+cleared the male and female forearm meshes. All three rigs passed the strap
+alignment and sword direction checks. [In-game views](DESIGN/MOVEMENT.md#armed-sneak-walk-and-run--2026-11-30).
+
+FIXED / TESTED in OpenMW 0.51. Sheathing a one-handed sword while holding
+right could twist the player sideways or stop travel while the feet kept
+stepping. Checked the handoff to the unarmed step at both Sneak speeds,
+with turn-to-movement enabled, and checked displacement with animation-driven
+movement. [In-game comparison](assets/armed_sneak_20261130/rightward-stow.webp).
+
+FIXED / TESTED in OpenMW 0.51. Drawing a one-handed weapon mid-stride could
+leave the legs in the stationary kneel while movement continued. The outgoing
+stride now carries its supporting-foot phase through equip. Checked forward
+walking, changing from a left step to a backward run, and stopping from a
+right step. [Before and after](assets/armed_sneak_20261130/draw-stride-comparison.webp).
+
+FIXED / TESTED 2026-12-03. The one-handed sword pointed across the player
+and the right elbow twisted in the kneeling pose. Reviewed the revised grip
+shirtless from behind and from the side in OpenMW. The sword now returns to
+the hip from standing and kneeling, also during a step. Drawing in Sneak also uses the fitted hip transfer and ends in the crouched grip. [Grip and sheathing](DESIGN/MOVEMENT.md#returning-a-one-handed-weapon-to-its-sheath).
 
 TESTED with stock weapons in OpenMW 0.51, including the forward dress
 stride and short stationary turns with a sword. Clearance for unusually
@@ -253,11 +536,49 @@ the walking draw in OpenMW and both knee directions on all three exported
 rigs. Clearance with bulky gauntlets remains UNTESTED.
 [Grip transfer before and after](assets/ground_carry_20261128/one-hand-draw-contact.jpg).
 
+FIXED / TESTED in OpenMW 0.51. The palm faced outward as the fingers closed
+on the sheathed sword. The grip now faces the waist. The original wrist-angle
+check allowed either palm orientation. The draw test now checks the direction
+of the palm across the attachment cue on all three rigs.
+
+FIXED. A second frame review found that the right wrist still folded at the
+belt, reversed during the pull, and the hilt rotated in the closed hand.
+The exported draw now keeps the equipped grip and finger pose fixed from
+attachment to idle. A fixed pelvis-relative suspension point prevents the casing
+from following the sword. The draw preserves the grounded lower spine and opens
+the wrist gradually. Foot contact, trunk lean, wrist motion and the belt anchor
+were checked on three rigs. The shirtless player was reviewed frame by frame. [Wrist frames](assets/ground_carry_20261128/one-hand-draw-wrist-frames.jpg).
+
+FIXED / TESTED. At frame 19 the right shoulder rose toward the ear and the
+forearm pointed down at the hilt. The shoulder now drops into the reach and
+the elbow stays beside the ribs until the fingers take the grip. The exported
+draw test measures shoulder height relative to the neck and the angles of both
+arm segments at attachment on all three rigs. The shirtless male draw was
+checked in OpenMW standing and walking. [Frame 19 before and after](assets/ground_carry_20261128/one-hand-draw-shoulder.jpg).
+
 The one-handed standing turns were checked on level ground. Foot placement
 on steep slopes remains UNTESTED. The stock turn sound clock can land
 between the shorter visual footsteps. [Turn footage and scope](DESIGN/MOVEMENT.md#standing-one-handed-turns).
 
+2026-12-05 — UNTESTED в графическом OpenMW. Для поворотов со щитом и
+луком остаётся проверить резкую смену направления мышью и остановку
+в середине шага, в том числе с поднятым щитом и при натяжении лука.
+Тестовый процесс OpenMW завершился до загрузки сцены.
+[Повороты и офлайн-превью](DESIGN/MOVEMENT.md#повороты-на-месте-со-щитом-и-луком).
+
 ## One-handed ground carry — 2026-11-28
+
+2026-12-04. The revised free-hand forward Run and the shield gait torso fits
+have been reviewed on the exported rigs. In-game verification of the new poses
+and blending on changes of direction remains open.
+
+FIXED / TESTED 2026-12-03. The empty-offhand stance bent the right wrist and
+pointed the blade down. Forward and backward gaits also lifted the right shoulder
+above the lateral run. The new stance, both straight walks and runs, the lateral
+run and the draw were reviewed shirtless in OpenMW. Wrist alignment in other
+movement clips was checked on the exported assets. The draw with bulky gauntlets
+remains UNTESTED. [Stance comparison](assets/ground_carry_20261128/one-hand-grip-comparison.jpg)
+and [movement footage](assets/ground_carry_20261128/one-hand-grip-and-shoulder.webp).
 
 FIXED / TESTED. During rightward Run the leading foot reached well ahead
 of the hips and the shoulders faced away from travel. The separate right
@@ -973,6 +1294,10 @@ Other tiers/beasts retain prior assets. Rear bench overstep remains shelved.
 Full restart required; no legacy migration or dependency edits.
 [Current trial and evidence](assets/furniture_motion_sources_20261119/kimodo_side_table_v3/README.md).
 
+## Ракурсы одежды Великих Домов — 2026-12-05
+
+Для всех шести серий Хлаалу, Телванни и Редоран доступны [новые ракурсы и крупные планы кромок](DESIGN/CHARACTER_VISUALS.md#great-house-clothing-construction-sheets). Изнанка и подгибка в скрытых местах остаются эскизными решениями. Открытые проверки посадки Х1, Т1 и Р1 перечислены у соответствующих комплектов.
+
 ## Hlaalu noblewomen concepts — 2026-11-17
 
 IMPLEMENTED / 2D DRAFT: everyday noble, golden reception and blue/ivory layered
@@ -982,7 +1307,27 @@ textile/jewelry response and native sitting/walking fit are UNTESTED. No prior
 art or game wardrobe changes.
 [Three sheets and exact prompts](assets/character_visuals/hlaalu_noblewomen_v1/README.md).
 
+2026-12-05 · UNTESTED в OpenMW. Для ХЗ1 остаётся проверить надевание и снятие, шов мыска при дневном свете и посадку туфель в движении под юбкой и штанами. Игра завершилась до первого кадра, а внеэкранный запуск остановился при создании контекста OpenGL. [Офлайн-примерки ХЗ1](assets/character_visuals/hlaalu_noblewomen_v1/daily_shoes_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. Для туфель ХЗ2 остаётся проверить надевание и снятие, швы кожи при дневном свете и посадку под юбкой и штанами в движении. Обычный запуск завершился до первого кадра, а внеэкранный запуск остановился при создании контекста OpenGL. [Офлайн-примерки ХЗ2](assets/character_visuals/hlaalu_noblewomen_v1/reception_shoes_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. Для ХЗ3 остаётся проверить надевание и снятие, прочитать строчку перемычки при дневном свете и осмотреть подъём при шаге и сидя с совместимой одеждой. Игра завершилась до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки ХЗ3](assets/character_visuals/hlaalu_noblewomen_v1/ceremony_shoes_fitting.jpg).
+
 ## Hlaalu ordinary townswomen concepts — 2026-11-17
+
+2026-12-05 · UNTESTED in live OpenMW. Equip and remove the Х1 sandals on two humanoid races, including an NPC. Inspect both feet between the straps in daylight, the side pivots during a step and the fit below the Х1 skirt. The local OpenMW launch stopped before the first frame and the offscreen driver could not create an OpenGL context. [Х1 concept and sandals](assets/character_visuals/hlaalu_everyday/sandals.jpg).
+
+2026-12-05 · UNTESTED in live OpenMW. Equip and remove the Х3 dress shoes on both sexes. Confirm that both shoes and both bare insteps appear together, including on an NPC of a second race. Inspect the continuous leather grain and stitch line at both tongue crowns in daylight, the heel from below and the lining in inventory inspection. The local fitting session stopped before the first frame and the offscreen driver could not create an OpenGL context. [Х3 reference and model](assets/character_visuals/hlaalu_good_dress/dress_shoes.jpg).
+
+2026-12-05 · RESOLVED offline: the previously visible foot in front of the Х2 heel is covered in the full-body Blender fitting geometry. [Underside comparison](assets/character_visuals/hlaalu_workwear/heel_clearance.jpg). UNTESTED in OpenMW after lowering the heel and drawing in both ankle quarters. Check both worn slots and removal, the topline at the ankle with trousers in motion and seated, daylight leather relief and the lined pair in inventory inspection. The isolated OpenMW 0.51 session stopped during graphics initialization. [Offline fittings](assets/character_visuals/hlaalu_workwear/work_shoes_fitting.jpg).
+
+2026-12-03 · Х1 skirt fitting: the buckle peeks through the Zainab shirt and
+the seated shirt/skirt junction has visible intersections. These were observed
+on sampled animation poses outside the game. Check both equip orders, layer
+removal, the entire walked and seated transition, and normal intensity in
+OpenMW on the stock Robert female. The isolated game failed to initialize
+its OpenGL window during this pass.
+[Pose comparison](assets/character_visuals/hlaalu_everyday/skirt_fitting.jpg).
 
 IMPLEMENTED / 2D DRAFT: initial Hlaalu everyday, work and modest best-dress
 front/rear proposals. No garment/palette/NPC or item assignment approved.
@@ -999,6 +1344,12 @@ hair-pin placement, material response and native sitting/walking fit are
 UNTESTED. No prior art or game wardrobe changes.
 [Three sheets and exact prompts](assets/character_visuals/telvanni_noblewomen_v1/README.md).
 
+2026-12-05 · UNTESTED в OpenMW. Для туфель знати Телванни ТЗ1 остаётся проверить боковые швы и рельеф кожи при игровом свете, надевание и снятие, а также движение с юбкой и штанами. Игра завершилась до первого кадра, а внеэкранный запуск остановился при создании контекста OpenGL. [Офлайн-примерки](assets/character_visuals/telvanni_noblewomen_v1/n1_daily_shoes_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. Туфли для приёмов ТЗ2 требуют игровой примерки с юбкой и штанами и осмотра тиснения в боковом свете. OpenMW завершился до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки ТЗ2](assets/character_visuals/telvanni_noblewomen_v1/n2_reception_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. Для торжественных туфель Телванни ТЗ3 осталось проверить надевание и снятие, две косые складки при боковом освещении и посадку с юбкой и штанами в движении. Игра завершилась до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки ТЗ3](assets/character_visuals/telvanni_noblewomen_v1/n3_ceremony_fitting.jpg).
+
 ## Redoran noblewomen concepts — 2026-11-17
 
 IMPLEMENTED / 2D DRAFT: related everyday noble, reception and ceremonial
@@ -1006,6 +1357,12 @@ front/rear proposals. No garment/palette/symbol/NPC or item assignment approved;
 occasion differences do not establish ranks. Exact pleat/yoke/mantle/fastener
 construction and native sitting/walking fit are UNTESTED. No previous art or
 game wardrobe changes. [Three sheets and exact prompts](assets/character_visuals/redoran_noblewomen_v1/README.md).
+
+2026-12-05 · UNTESTED в OpenMW. Для туфель знати Редорана РЗ1 остаётся проверить надевание и снятие, шов мыска при игровом освещении и посадку в движении под юбкой и штанами. Игра завершилась до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки](assets/character_visuals/redoran_noblewomen_v1/n1_noble_shoes_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. Для туфель Редорана РЗ2 остаётся проверить надевание и снятие, шов перемычки при боковом свете и посадку с юбкой и штанами в движении. Игра завершилась до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки](assets/character_visuals/redoran_noblewomen_v1/n2_reception_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. Для торжественных туфель Редорана РЗ3 остаётся проверить надевание и снятие, вид двойной строчки и тонких дуг при игровом свете, движение с юбкой и штанами. Игра завершилась до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки](assets/character_visuals/redoran_noblewomen_v1/n3_ceremony_fitting.jpg).
 
 ## Redoran ordinary townswomen concepts — 2026-11-17
 
@@ -1015,6 +1372,17 @@ approved. Exact seam/pleat/yoke/fastener/apron construction and native
 sitting/walking fit are UNTESTED. No existing art or NPC/game wardrobe changes.
 [Three sheets and exact prompts](assets/character_visuals/redoran_townswomen_v1/README.md).
 
+2026-12-03 · Р1 has an editable 3D fitting. Verify the lower jacket against the moving skirt,
+the seat and hem in a chair, and the normal maps on the dressed actor after native export.
+Check the two pieces separately with existing skirts and shirts, including layer removal.
+The fitting uses existing road shoes. Р2 and Р3 remain concepts.
+
+2026-12-05 · UNTESTED в OpenMW. Для ботинок Р1 остаётся проверить надевание и снятие, швы и складки в дневном свете, голенище под штанинами в шаге и сидя. Обычный запуск завершился до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки с другими комплектами](assets/character_visuals/redoran_townswomen_v1/everyday_boots_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. Для туфель Р3 остаётся проверить надевание и снятие, вид родной стопы в вырезе и читаемость двойной строчки на мыске при дневном свете. Обычный запуск завершился до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки Р3](assets/character_visuals/redoran_townswomen_v1/dress_shoes_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. После правки боковин ботинок Р2 предстоит проверить надевание и снятие, вид голенища под брюками в шаге и сидя, блик на боковом шве и зерно кожи при игровом освещении. OpenMW завершился до первого кадра, при внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки Р2](assets/character_visuals/redoran_townswomen_v1/artisan_boots_fitting.jpg).
+
 ## Telvanni ordinary townswomen concepts — 2026-11-17
 
 IMPLEMENTED / 2D DRAFT: everyday, work/apron/trousers and modest best-dress
@@ -1023,7 +1391,89 @@ assignment approved. Exact seam/fastener/pocket construction and native
 sitting/walking fit are UNTESTED. No old art or game wardrobe changes.
 [Three sheets and exact prompts](assets/character_visuals/telvanni_townswomen_v1/README.md).
 
+2026-12-03 · T1 skirt now has a weighted mesh and a localized fitting item.
+The offline seated pose shows a tight junction with the Zainab shirt at the
+outside hip. Inspect this area, the front binding and the hem in OpenMW in
+idle, walking and sitting, including both equip orders and upper-layer removal.
+Check the strength of both normal maps at close and play distance. The local
+offscreen OpenMW run stopped during graphics initialization before rendering.
+
+2026-12-05 · UNTESTED в OpenMW. Для повседневных туфель Телванни Т1 предстоит проверить надевание и снятие, шов и зерно кожи на игровом расстоянии и посадку с юбкой Т1 в движении. При обычном запуске движок завершился до первого кадра, при внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки](assets/character_visuals/telvanni_townswomen_v1/t1_shoes_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. На рабочих башмаках Телванни Т2 предстоит осмотреть фигурный шов в игровом свете и проверить голенище под штаниной при ходьбе и сидя. Обычный запуск завершился до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки Т2](assets/character_visuals/telvanni_townswomen_v1/t2_work_shoes_fitting.jpg).
+
+2026-12-05 · UNTESTED в OpenMW. Для выходных туфель Телванни Т3 осталось осмотреть кант, рельеф кожи и видимую стопу при игровом освещении, а также проверить смену юбки и штанов в игре. Обычный запуск завершился до первого кадра. При внеэкранном запуске не удалось создать контекст OpenGL. [Офлайн-примерки Т3](assets/character_visuals/telvanni_townswomen_v1/t3_dress_shoes_fitting.jpg).
+
 ## Ashlander female role and road clothes — 2026-11-17
+
+2026-12-05 · UNTESTED in OpenMW after the constant-width robe facing refit. Both joins stayed closed in 79 offline poses. The known skirt crossing in deep flexion and the seer embroidery contact while seated persist. The isolated session could not create an OpenGL window. [Current fitting](assets/character_visuals/ashlander_ritual_robes/robe_facing_width.jpg).
+
+2026-12-05 · KNOWN ISSUE / UNTESTED in OpenMW. After refitting the two ritual robes with Robert’s body and underwear, frame 7 at deep hip flexion still exposes a small body area at oblique angles and produces a local panel crossing in both robes. The Mabrigash embroidered front also contacts the skirt in ordinary sitting and in frame 7. The reported opening directly below the sash is closed in frame 1 and ordinary sitting. Check the corrected worn models and both seated positions in OpenMW. [Hip fitting](assets/character_visuals/ashlander_ritual_robes/robe_hip_clearance.jpg).
+
+2026-12-05 · UNTESTED in OpenMW after the skirt-overlap revision on both ritual robes and both Ahemmusa dresses. Check the turned edge from the belt to the hem and the opposite hem from both oblique angles in idle, walking and sitting. Include compatible footwear and check the outfit after removal. The isolated OpenMW 0.51 session could not create an SDL/OpenGL window. [Offline fittings](assets/character_visuals/ashlander_ritual_robes/skirt_wrap_fitting.jpg).
+
+2026-12-05 · IMPLEMENTED / UNTESTED in OpenMW. Check the fitted seer neckline from above, behind the neck and during a head turn and run. The continuous front facing was checked offline with the cape hidden and restored. [Standalone robe fitting](assets/character_visuals/ashlander_ritual_robes/seer_robe_without_cape.jpg). Check the seer’s right cape hem from front and rear as the arm swings, and the diagonal facing below the clasps in motion. [Sleeve and chest in frame 1](assets/character_visuals/ashlander_ritual_robes/seer_cape_drape_and_overlap.jpg). Check the revised plum weave and serpent hem at the shoulder clasps in outdoor light, at normal distance, during movement and in the mixed outfit. The garment and checker comparisons use the worn NIF outside the engine. SDL could not create an OpenGL context for the live fitting. [Concept and fitted cape](assets/character_visuals/ashlander_ritual_robes/seer_cape_weave.jpg).
+
+2026-12-05 · UNTESTED in OpenMW. Check the revised charcoal and teal wool in outdoor light at third-person distance. Inspect the new gathers immediately below the back and sides of each sash during walking and sitting. [Waist gathers on the worn meshes](assets/character_visuals/ashlander_ritual_robes/robe_waist_gathers.jpg). The offline comparison covers diffuse and UV appearance. The OpenMW fitting stopped before the first frame during graphics initialization, so the strength of the new normal maps in play remains unverified. [Rear view comparison](assets/character_visuals/ashlander_ritual_robes/robe_wool_before_after.jpg).
+
+2026-12-05 · IMPLEMENTED / UNTESTED in OpenMW. Check the wise woman's rear stand for the former dark line and follow the diagonal chest edge under the stole into the waist sash in motion. [First fitting pose and hidden edge](assets/character_visuals/ashlander_ritual_robes/wise_lapel_at_waist.jpg). Inspect the centred shoulder seam in profile, the back collar against the moving neck and the front overlap under the chin. Check the woven cape hem, sleeves and skirt at normal camera distance in outdoor light, and the underarm with the arm lowered and bent. Repeat with compatible boots/gloves in standing, walking, sitting and robe removal. The updated NIF and packed scene were checked offline. SDL stopped before the first OpenMW frame at OpenGL context creation. [Shoulder and neckline fitting](assets/character_visuals/ashlander_ritual_robes/wise_shoulder_collar_and_cloth.jpg) · [Whole robe and fabric edges](assets/character_visuals/ashlander_ritual_robes/wise_robe_textile_fitting.jpg).
+
+2026-12-05 · UNTESTED in OpenMW after fitting the upper Ashlands coat lapel under the collar. Inspect from above and in profile with and without the headwrap. The OpenMW fitting stopped at graphics context creation. [Shoulder comparison on Robert](assets/character_visuals/ashlands_road/coat_shoulder.jpg).
+
+2026-12-05 · UNTESTED in OpenMW after the Ashlands coat side closure refit. Check that the bound edge and both pairs of ties remain visible at play distance, including with mixed trousers, while walking, seated and after removing the coat. The local OpenMW fitting could not create an OpenGL context. [Closure fitting on Robert](assets/character_visuals/ashlands_road/coat_side_ties.jpg).
+
+2026-12-05 · UNTESTED in live OpenMW after the Grazelands shoe leather and heel-counter revision. Check the grain, tangent normals, heel seam and welt in daylight, in motion with road trousers and after removing the shoes. The isolated fitting could not create an OpenGL context. [Offline comparison](assets/character_visuals/grazelands_road/road_shoes_leather_details.jpg).
+
+<a id="road-boot-mixed-fittings"></a>
+2026-12-05 · UNTESTED in live OpenMW after the ankle adjustment on all three road pairs. Check the side contours with exposed ankles, then the trouser hems and skirt during movement. The Ashlands contacts below were reproduced before and after the edit. The engine stopped at OpenGL initialization before the first capture. [Offline ankle comparison](assets/character_visuals/road_outfits/road_ankle_fit.jpg).
+
+2026-12-05 · KNOWN ISSUE, Ashlands boots. With the broad outer wraps restored, the opposite leg contacts the inside of the left boot in running sample 17. The right boot meets the opposite traveller trouser leg in samples 17 and 18. The mixed-set contacts with the Grazelands trouser bindings and Zainab skirt also persist. The seam between the collar and its new inward fold stayed closed in all 43 offline poses. UNTESTED in live OpenMW. Inspect the bare calf and tucked trouser hem in motion and in daylight. The isolated engine stopped at OpenGL initialization. [Wrap comparison](assets/character_visuals/ashlands_road/ash_wrap_return.jpg).
+
+2026-12-04 · UNTESTED in OpenMW after the Mabrigash clasp revision. Inspect the three clasp faces from the oblique angle in the reported screenshot during idle and running. [Clasp angles](assets/character_visuals/ashlander_ritual_robes/seer_clasp_angles.jpg).
+
+2026-12-04 · The seer's hanging front facing and cutaway shoulder were reproduced in profile and from underneath. Both fixes were verified on the Robert rig. UNTESTED in OpenMW after this change. Check the facing in profile and the shoulder from below while alternating between standing, running and raising the arms. The engine quit before the first capture. [Matched angles](assets/character_visuals/ashlander_ritual_robes/seer_bodice_under_mantle.jpg).
+
+2026-12-04 · UNTESTED in OpenMW after the seer's neckline and clasp revision. Check the dark collar, overlap under the three clasps and shoulder coverage at normal play distance during a continuous run and arm raise. The fitting process exited before its first capture. [Revised collar against the concept](assets/character_visuals/ashlander_ritual_robes/seer_clasp_concept.jpg).
+
+2026-12-04 · UNTESTED in OpenMW after the sash and seer shoulder refit. Both bands cleared the body, skirt and bodice on the sampled Robert run cycle outside the engine. Check an uninterrupted ordinary run from the front, side and back, the transitions into sprint and sitting, and the seer's shoulder seam and three clasps while raising the arms. The OpenMW fitting process exited with signal 6 before the first capture. [Sash comparison](assets/character_visuals/ashlander_ritual_robes/robe_sashes_motion.jpg) · [Seer shoulder](assets/character_visuals/ashlander_ritual_robes/seer_shoulder_fit.jpg).
+
+2026-12-04 · Both robe foundations were brought in to match the plain Ahemmusa dress at the bust, waist and upper hips. Repeat the OpenMW fitting with compatible footwear and accessories around the bust, sash and hips, including walking, sitting and robe removal. On the wise woman's robe, check the revised side panels between the armholes and the sash in front and three-quarter views. Also check the ochre shoulder cloth against the teal bodice and collar while raising and lowering the arms. The engine quit before the first capture of the revised pair. [Revised fit on Robert](assets/character_visuals/ashlander_ritual_robes/robe_bodice_fit.jpg).
+
+2026-12-05 · UNTESTED in OpenMW after lowering the Erabenimsun work shirt collar. Check the throat and tie from below during idle head movement and in a mixed outfit while walking and sitting. The offscreen launch could not initialise OpenGL. [Collar fitting](assets/character_visuals/erabenimsun_moranar_robert/workshirt_collar_fit.jpg).
+
+2026-12-04 · UNTESTED in OpenMW after changing the front of the wise woman's robe, Erabenimsun shirt, Ashlands coat and coastal mantle. Check the collar and skin at the throat, placket-to-shoulder join, coat lapel at the sash, and overlap immediately below the coastal toggle. Check the trim and fabric normal maps at play distance and repeat the mixed-outfit standing, walking, sitting and upper-layer removal checks. [Comparison of the revised meshes](assets/character_visuals/ashlander_front_details_20261204.jpg).
+
+2026-12-04 · RESOLVED in the female Robert fittings. The three road pairs had
+a broad heel and waist and a high toe box. Their revised outlines were checked
+with bare shins and trousers. Full locomotion cycles on uneven terrain remain
+UNTESTED. [Fitting and scope](DESIGN/CHARACTER_VISUALS.md#road-footwear-refit-2026-12-04).
+
+
+2026-12-03 · KNOWN ISSUE, visual comparison with the Ш/П studies:
+
+- Both hems have a sudden height change at the centre back, carrying the stepped
+  trim with it. The studies have a smooth rear edge and a visible overlap at the
+  front. The geometric trim in OpenMW is coarser, with less plain cloth visible
+  below it. The waist sashes also show fewer diagonal folds.
+- On the wise woman's robe the skirt and outer sleeves flare less. The ochre
+  back piece is shallower, with an angular centre and a thinner motif.
+  In the December 3 fitting the stole had fine edge lines. Its front shoulder trim was widened in the December 4 mesh. The narrow decorative finish at the wrists is missing.
+  [Wise woman, front, back and edges](assets/character_visuals/ashlander_ritual_robes/wise_edges_openmw.jpg).
+- On the seer the two sides of the mantle meet in a smooth arch at the clasps.
+  The study shows one edge overlapping another and folds gathering at the
+  shoulder and neck. The rear point is rounded off, and the wave pinches
+  locally toward the low side. The two embroidered skirt panels end mid-motif
+  without the transverse binding visible in the study. The long sleeves lack
+  distinct cuffs. [Seer, front, back and edges](assets/character_visuals/ashlander_ritual_robes/seer_edges_openmw.jpg).
+
+2026-12-03 · Both ritual robes are IMPLEMENTED. The ordinary cross-legged
+cushion pose pulls their hems around the shoes. The shared side-sitting pose
+covers the knees in the sampled height-15 frame. Full entry and rise at
+heights 15 and 30 and complete locomotion and casting cycles remain UNTESTED
+for these two cuts. On the forward
+arm swing in sprint, a short section of the seer's mantle border passes
+behind the raised sleeve. The shoulder cap and sleeve overlap at that point.
+[Worn comparisons and scope](DESIGN/CHARACTER_VISUALS.md#wise-woman-and-mabrigash-seer-robes).
 
 IMPLEMENTED / 2D DRAFT: wise-woman robe, practical Mabrigash and proposed seer
 robe, plus three civilian road outfits. No costume or new canonical hierarchy
@@ -1033,6 +1483,8 @@ fit are UNTESTED. No old art or NPC/game changes.
 [Six sheets and exact prompts](assets/character_visuals/ashlander_ritual_travel_women_v1/README.md).
 
 ## Mabrigash wrap tunic
+
+2026-12-05 · UNTESTED in OpenMW after assigning both wide road trousers to the Skirt slot. The revised records and offline fitting show the short tunic over each pair. A live test of both equip orders, removal, walking and sitting is pending because the fitting instance could not initialise OpenGL. The interaction with greaves remains an open design question. [Fitting](assets/character_visuals/mabrigash_tunic/wide_trousers_fit.jpg).
 
 2026-12-01 · FIXED / TESTED in OpenMW 0.51. In the standing idle the
 knee-length panels overlap over the stock Robert underwear. The stepped hem
@@ -1063,37 +1515,41 @@ standing, T-pose, walk, run, sprint, bench and legs-forward reference poses.
 Clearance throughout the full low-cushion transition remains UNTESTED.
 [Current in-game fitting](assets/character_visuals/mabrigash_tunic/fitted_profile_motion_openmw.jpg).
 
+## Erabenimsun work shirt overlap — 2026-12-05
+
+IMPLEMENTED / TESTED offline. The revised chest lap cleared the underlying front at the exposed fold and the waist sash in 79 sampled Robert poses. It also cleared three mixed bottoms in the standing, stride and chair samples. The thigh contacts described below persist on the lower shirt. UNTESTED in OpenMW with the new cut. The offscreen launch stopped before the scene opened because SDL could not initialise OpenGL. Check the fold at the collar and sash in motion and the strength of the embroidery normals in daylight. [Comparison with and without embroidery](assets/character_visuals/erabenimsun_moranar_robert/workshirt_wrap_front.jpg).
+
+IMPLEMENTED / TESTED offline. The rust sash and its border clear the shirt front and hem in 79 sampled Robert poses. They also clear the Erabenimsun trousers, Grazelands road trousers and Zainab skirt in the standing, walking and chair samples. The main shirt still intersects the mixed bottoms at the thighs in the chair sample. Some contact also remains in stride with the Grazelands trousers and the Zainab skirt. The earlier shirt shows contact in those same combinations. UNTESTED in OpenMW after the refit. The offscreen launch could not initialise OpenGL. Check the folded margins from below, the normal maps in daylight and the same combinations after removing the shirt. [Close-ups of the changes](assets/character_visuals/erabenimsun_moranar_robert/workshirt_overlap_fit.jpg).
+
 ## Ashlander female camp clothing concepts — 2026-11-17
 
-2026-12-02 · KNOWN ISSUE / TESTED visually in OpenMW 0.51. Compared all ten
-wearable camp items in seven combinations, front and rear, on the same
-stock Robert female Dunmer in standing idle. Used the four everyday camp
-sheets and the Mabrigash study without trousers. The following differences
-affect how the construction reads on the worn figure.
+2026-12-03 · FIXED / TESTED on the Robert female Dunmer in OpenMW 0.51.
+The floating tip at the Ahemmusa square neckline and the break across the
+bust came from a separate strip. Both dresses now carry this fold in the linen
+material. A foldback in the Mabrigash mantle near the collar produced a row
+of dark facets. The repaired shoulder was checked from both sides in idle,
+and in sampled walking and chair poses. The Zainab skirt and Erabenimsun
+trousers were also checked individually after removing the tunic.
+[Matched close-ups](assets/character_visuals/ashlander_camp_women_v1/bodice_shoulder_openmw.jpg).
 
-- **Zainab.** FIXED / TESTED for the teal skirt. Its diagonal wrap panel
-  now crosses the hem motif. [Concept and worn skirt before and after](assets/character_visuals/zainab_moranar_robert/skirt_wrap_openmw.jpg).
-  On the brick vest the binding around the V and armholes loses the light double stripe
-  that traces the edges in the drawing. The short one-diamond front inset
-  is an intentional earlier revision for crouching.
-- **Ahemmusa.** Both ivory bodices show a fine diagonal line. The broad
-  folded edge from the corner of the square neck to the opposite waist
-  is hard to distinguish at the same distance.
-- **Urshilaku.** The below-sash tunic overlap and skirt overlap are both
-  present in the worn NIFs. Their free corners are hard to distinguish
-  from the panels beneath. The round hip fastening lacks the curled
-  decoration seen in the drawing.
-- **Mabrigash.** The two hanging neck cords and tips are visible. The
-  two bow loops at their junction in the drawing are missing from the
-  worn view.
-- **Erabenimsun.** The rust sash and hip knot are present, but its folds
-  barely converge on the knot. The small bow at the shirt collar and the
-  trouser knee repair are present.
+2026-12-03 · FIXED / TESTED in OpenMW 0.51 for all eight construction details
+from the standing audit. The Zainab skirt overlap was completed first. The
+vest now shows double binding, both Ahemmusa bodices have a folded diagonal
+facing, and the Urshilaku pieces have distinct overlap edges and a carved
+hip clasp. The Mabrigash neck bow and the Erabenimsun sash gathers are
+visible on the worn figure. The short Zainab diamond inset remains the
+approved crouching revision.
+[Initial eight findings](assets/character_visuals/ashlander_camp_women_v1/concept_detail_audit_openmw.jpg)
+· [Initial front and rear views](assets/character_visuals/ashlander_camp_women_v1/concept_front_back_audit_openmw.jpg)
+· [Zainab skirt correction](assets/character_visuals/zainab_moranar_robert/skirt_wrap_openmw.jpg)
+· [Seven remaining details, before and after](assets/character_visuals/ashlander_camp_women_v1/camp_details_openmw.jpg).
 
-This comparison covers appearance in idle. It does not establish how a
-revised cut would behave in motion.
-[Eight detail comparisons](assets/character_visuals/ashlander_camp_women_v1/concept_detail_audit_openmw.jpg)
-· [Five outfits, front and rear](assets/character_visuals/ashlander_camp_women_v1/concept_front_back_audit_openmw.jpg).
+2026-12-03 · KNOWN ISSUE / TESTED. In the sampled chair pose the Urshilaku
+skirt covers the front hem of the Zainab, Urshilaku and Erabenimsun tops
+while the side of each top stays visible at the hip. The same overlap was
+reproduced with the meshes from before this detail pass. Full animation
+transitions remain UNTESTED.
+[Mixed fitting in OpenMW](assets/character_visuals/ashlander_camp_women_v1/camp_details_mixed_openmw.jpg).
 
 2026-12-01 · FIXED / TESTED. The decorated Zainab front panel formerly
 stretched across both legs in crouch. The short sewn inset follows the tunic
@@ -2493,6 +2949,11 @@ release to Run and stop to idle. Six scoped suites and camera cases PASS;
 old code is rejected by the regression. Full-profile/equipped visual approval
 remains pending; no balance, resources, input/payment or save changes.
 [Evidence](assets/mixamo_fast_run_20261119/camera_fix/validation.json).
+
+2026-12-04. Held Sprint through depletion and regeneration is covered for both
+input bindings in the movement model. The six packed bow Dodge clips were
+sampled through landing for left-foot lead. Full-profile playback of both
+changes remains to be checked.
 
 2026-11-19 empty-Fatigue freeze report: IMPLEMENTED recovery fix / bounded
 TESTED; full-profile user confirmation PENDING. Presentation now rechecks
@@ -4082,7 +4543,7 @@ No new trade or attribute mechanic.
 OPEN / mechanical scope: native Luck data remains; no global zeroing or crime
 rewrite was implemented. The initial audit overstated a dormant native-shield
 adapter as an active owned mechanic. Cloaks use those IDs for VFX rather than
-native retaliation. Owned tasting only reveals slot1; native ingredient
+native retaliation. Owned tasting reveals and applies slot 1 using the Requiem profile. Native ingredient
 calculation is a passthrough for noncatalogue sources. Theft reporting still
 uses standard crime awareness as documented in [Stealth](DESIGN/STEALTH.md),
 separate from owned observation. Do not claim all native Luck influence removed.
@@ -12019,6 +12480,12 @@ old-save migration. Earlier20 and final9 implementation do not establish native 
 IMPLEMENTED / focused deferred-equipment/current-save/Bound/UI/consumer models,
 syntax and registrations TESTED; native gameplay UNTESTED.
 [Contract](DESIGN/ITEMS.md#robes-replace-cuirass-pauldrons-and-greaves--2026-10-20).
+2026-12-04 · Clothing extension UNTESTED in native gameplay. Try the wise
+woman's and Mabrigash seer's robes over a shirt with pants and over a shirt
+with a skirt. Check that both equip orders are silent and displaced garments
+stay in inventory, including after the robe is removed. The isolated OpenMW
+session could not create its graphics window.
+
 After restart, equip plain, found enchanted and self-enchanted robes through
 inventory/quick keys/scripts: cuirass, both pauldrons and greaves must unequip,
 remaining in inventory. Equipping any one of those armor pieces must remove the
@@ -14739,6 +15206,8 @@ hook runs later and cannot defer that initialization. The fault affects setup
 of the debris catalog. The inventory and actor startup checks completed.
 
 ## Fixed ore placement — accepted; validation notes (2026-10-12)
+
+2026-12-06 copper update: the configured native loader accepts the 25 converted references. Offline mesh contact checks and Lua payout/smelting tests pass. Visual wall contact and physical pickaxe hits on these copper models still need an in-game check.
 
 IMPLEMENTED: 197 veins / 88 dungeons in main Requiem.omwaddon. Native actual-ref
 loader/geometry/contact checks, unchanged-source preservation and rebuild

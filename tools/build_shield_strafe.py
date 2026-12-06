@@ -11,18 +11,24 @@ from scipy.spatial.transform import Rotation
 from bake_furniture_contacts import fit_pose_targets, rig_fk
 from build_armed_crouch import crop
 from build_dive_swim_transition import interpolate
-from build_ground_carry import ARM, BODIES, CHAIN, ROOT, append_frame, bank_for, cycle, foot_phase, strafe_entry
+from build_ground_carry import ARM, BODIES, CHAIN, ROOT, STRAIGHT_GAITS, append_frame, append_standing_turn, bank_for, cycle, foot_phase, strafe_entry
 from build_kimodo_run_animation import CHANGE, align, build
 from build_surface_swim import animation_keys, direction_frame, encode_sequence, local_matrix, matrix_quaternion, read_kf, rotate_joint, sample, tracks
-from shield_spine import SPINE, fit_gait, wrapped
+from shield_spine import SPINE, fit_gait, heading, upright, wrapped
 from standing_dodge_strafe import build as build_dodge, sole_points
 
 SOURCE = ROOT/'docs/assets/shield_strafe_20261130'
 # First support frames in the supplied 30 Hz cycles, zero-based.
 CONTACTS = {'walkleft': (4,20), 'walkright': (17,32), 'runleft': (10,2), 'runright': (8,18)}
 GROUND_SOURCE = ROOT/'docs/assets/shield_ground_20261201'
-GROUND_CONTACTS = {'idle': (), 'walkforward': (9,26), 'walkback': (10,27),
-                   'runforward': (6,17), 'runback': (7,15)}
+
+
+def gait_contacts(bank, group):
+    start, length, audible = cycle(bank, group)
+    if audible:
+        return audible
+    keys = animation_keys(bank)
+    return {side: (keys[group+': '+side+' plant']-start)/length for side in ('left','right')}
 
 
 def footprints(motion, skeleton, side, scale, travel, axis):
@@ -143,14 +149,17 @@ def shield_facing(meshes, rig, body):
     idle_time = animation_keys(standing)['requiemgroundshieldidle: loop start']
     idle = fk({**{n:sample(c,idle_time)[:2] for n,c in standing_channels.items()},**left})
     standing_yaw = chest_heading(idle)
+    standing_pose = {n:sample(standing_channels[n],idle_time) for n in trunk}
+    stance_ribs, _ = fit_gait(standing_pose,idle,bind,.72*standing_yaw)
+    standing_clavicle = sample(standing_channels[ARM[0]],idle_time)
     # The four Guard gestures are authored relative to this shield-facing
     # arm frame. Fit the arm to each gait's shoulder, away from the neck.
     hand = idle['Bip01 L Hand'][:3,:3]
     plate = direction_frame(hand @ SHIELD_FACE,hand @ SHIELD_TOP)
-    upright = direction_frame(np.array([0.,1.,0.]),np.array([0.,0.,1.]))
-    guard_basis = upright @ plate.T @ idle['Bip01 Neck'][:3,:3]
+    front_plate = direction_frame(np.array([0.,1.,0.]),np.array([0.,0.,1.]))
+    guard_basis = front_plate @ plate.T @ idle['Bip01 Neck'][:3,:3]
     ready_arm = idle['Bip01 L Hand'][:3,3] - idle['Bip01 L UpperArm'][:3,3]
-    ready_depth = (upright @ plate.T @ ready_arm)[1]
+    ready_depth = (front_plate @ plate.T @ ready_arm)[1]
     guard_channels = {n:c for n,c in tracks(guard).items() if n.startswith('Bip01 L ')}
     guard_keys = animation_keys(guard)
     # Sample the Guard clock separately from the gait clock. Each arm pose is
@@ -174,10 +183,12 @@ def shield_facing(meshes, rig, body):
 
     stock = ['idle1h','turnleft1h','turnright1h'] + [
         gait+side+'1h' for gait in ('walk','run') for side in ('forward','back','left','right')]
-    sources = [(folder/'requiem_shield_ground.kf',['requiemgroundshield'+g for g in GROUND_CONTACTS]),
+    sources = [(folder/'requiem_shield_ground.kf',['requiemgroundshieldidle']),
+               (folder/'requiem_ground_carry.kf',['requiemgroundshield'+g for g in STRAIGHT_GAITS]),
                (folder/'requiem_shield_strafe.kf',['requiemgroundshield'+g for g in CONTACTS]),
                (meshes/(native+'.kf'),stock),
-               (ROOT/'Animations/xbase_anim/zz_requiem_directional_run.kf',['requiemjogback'])]
+               (ROOT/'Animations/xbase_anim/zz_requiem_directional_run.kf',['requiemjogback']),
+               (folder/'requiem_shield_ground.kf',['requiemgroundshieldturnleft','requiemgroundshieldturnright'])]
     rows, labels, offset = {}, [], 0.
     for path, groups in sources:
         bank = bank_for(path)
@@ -198,31 +209,45 @@ def shield_facing(meshes, rig, body):
             donor_length = donor_end-donor_start
             donor_clip = {n:[(1,k) for k in crop(c,donor_start,donor_end)] for n,c in sword_channels.items()}
             if kind!='idle':
-                _,_,contacts = cycle(bank,group)
+                contacts = gait_contacts(bank,group)
                 donor_feet = {side:(sword_keys[donor+': '+side+' plant']-donor_start)/donor_length
                               for side in ('left','right')}
+            stance_run = gait in ('runforward', 'runback', 'jogback')
+            side_step = gait in CONTACTS
             frames = []
             for t in times:
                 pose = {n:sample(channels[n],t) for n in (*trunk,*ARM[:2])}
+                if stance_run:
+                    pose[ARM[0]] = list(standing_clavicle)
                 phase = (t-plant)/(end-loop)%1 if kind!='idle' else 0
                 pose.update({n:sample(c,carry_start+phase) for n,c in carry_channels.items()})
                 frames.append((pose,fk({n:v[:2] for n,v in pose.items()})))
             longitudinal = 'forward' in group or 'back' in group
-            if longitudinal:
+            if longitudinal and not stance_run:
                 loop_angles = [chest_heading(w) for t,(_,w) in zip(times,frames) if t>=loop]
                 mean_yaw = np.mean(np.unwrap(loop_angles))
             shoulder_frames = []
             for t,(pose,world) in zip(times,frames):
                 chest_yaw = chest_heading(world)
-                if longitudinal:
+                if stance_run or side_step:
+                    wanted = .72*standing_yaw
+                elif longitudinal:
                     wanted = .72*standing_yaw + .25*wrapped(chest_yaw-mean_yaw)
                 else:
                     wanted = .72*chest_yaw
-                ribs, neck = fit_gait(pose,world,bind,wanted)
+                target_ribs = stance_ribs if stance_run else None
+                if side_step:
+                    # Keep the lateral weight transfer. Turn the tilted frame
+                    # about vertical to the actual heading of the shield idle.
+                    moving_ribs = upright(world['Bip01 Spine2'][:3,:3] @ bind['Bip01 Spine2'].T,
+                                          wanted,10,19)
+                    turn = heading(stance_ribs) - heading(moving_ribs)
+                    target_ribs = Rotation.from_euler('z',turn).as_matrix() @ moving_ribs
+                ribs, neck = fit_gait(pose,world,bind,wanted,stance_ribs=target_ribs)
                 # The clavicles are children of the neck in Morrowind. Attach
                 # their line to the rib cage while the head turns independently.
                 shoulder_frame = ribs @ bind['Bip01 Neck']
-                if longitudinal or group=='requiemgroundshieldidle':
+                if longitudinal or side_step or group in ('requiemgroundshieldidle','requiemgroundshieldturnleft','requiemgroundshieldturnright'):
                     across = world['Bip01 R UpperArm'][:3,3] - world['Bip01 L UpperArm'][:3,3]
                     across = shoulder_frame @ world['Bip01 Neck'][:3,:3].T @ across
                     arm_yaw = np.arctan2(across[1],across[0])
@@ -248,8 +273,15 @@ def shield_facing(meshes, rig, body):
                 pivot = neck @ local_matrix(pose[ARM[0]])[:3,:3]
                 # Gravity keeps the arm below the shoulder as the body leans.
                 # Turn its entire swing plane with the ribs on the lateral gait.
-                heading = np.arctan2(ribs[1,0],ribs[0,0])
-                swing = Rotation.from_euler('z',heading) * Rotation.from_euler('y',-5,degrees=True)
+                swing_yaw = np.arctan2(ribs[1,0],ribs[0,0])
+                # The common-body forward run brings the passing thigh
+                # closest to the sword hand at the rear of its swing.
+                clearance = 6.25 if rig == 'xbase_anim' and group == 'requiemgroundshieldrunforward' else 5
+                # The native lateral carriers bring the thigh under the grip
+                # as the chest turns into the shield stance.
+                if rig != 'xbase_animkna':
+                    clearance += {'walkright1h': 6., 'walkleft1h': 2., 'runleft1h': 2.}.get(group, 0.)
+                swing = Rotation.from_euler('z',swing_yaw) * Rotation.from_euler('y',-clearance,degrees=True)
                 upper = swing.as_matrix() @ local_matrix(arm[ARM[1]])[:3,:3]
                 arm[ARM[1]][0] = matrix_quaternion((pivot.T @ upper).ravel())
                 pose.update(arm)
@@ -312,8 +344,7 @@ def shield_bank(meshes, rig, body, *, straight=False):
     ready = {n:sample(ch,keys['idle1h: start']) for n,ch in channels.items()}
     skeleton = json.loads((SOURCE/'skeleton.json').read_text())
     config = (ROOT/'scripts/Requiem/balance_config.lua').read_text()
-    field = 'shieldStraightDistance' if straight else 'shieldStrafeDistance'
-    distances = dict(re.findall(r'(\w+)\s*=\s*([\d.]+)', re.search(field+r'\s*=\s*\{([^}]+)',config)[1]))
+    distances = dict(re.findall(r'(\w+)\s*=\s*([\d.]+)', re.search(r'shieldStrafeDistance\s*=\s*\{([^}]+)',config)[1]))
     bones = body['bones']
     fk = rig_fk(bones)
     standing = fk({n:v[:2] for n,v in ready.items()})
@@ -321,7 +352,7 @@ def shield_bank(meshes, rig, body, *, straight=False):
     rows, labels, offset = {}, [], 0.
     axis = 1 if straight else 0
     directory = GROUND_SOURCE if straight else SOURCE
-    for gait, contacts in (GROUND_CONTACTS if straight else CONTACTS).items():
+    for gait, contacts in ({'idle': ()} if straight else CONTACTS).items():
         name = 'requiemgroundshield'+gait
         with np.load(directory/gait/'motion.npz') as motion:
             last = len(motion['root_positions'])-1
@@ -379,6 +410,11 @@ def shield_bank(meshes, rig, body, *, straight=False):
             stamp = start+duration*frame/last
             labels.extend(((stamp,name+': '+side+' plant'),(stamp,'soundgen: '+side)))
         offset = start+duration+.25
+    if straight:
+        for direction in ('left', 'right'):
+            group = 'requiemgroundshieldturn'+direction
+            length = append_standing_turn(rows, labels, offset, bones, fk, ready, direction, group)
+            offset += length + .25
     return encode_sequence(rows,sorted(labels))
 
 
@@ -387,7 +423,7 @@ if __name__ == '__main__':
     parser.add_argument('meshes',type=Path)
     parser.add_argument('--check',action='store_true')
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--straight',action='store_true',help='build only the stance and straight gait trial')
+    mode.add_argument('--straight',action='store_true',help='build the shield stance and lowered arm')
     mode.add_argument('--guard-facing',action='store_true',help='fit shield Guard to the built ground gaits')
     args = parser.parse_args()
     for rig, body_path in BODIES.items():

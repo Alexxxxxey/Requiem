@@ -284,7 +284,7 @@ local function fixture(options)
     end
     package.loaded['openmw.util']={vector3=vector}
     f.actorUtil=package.loaded['openmw.util']
-    package.loaded['openmw.nearby']={actors={f.player},castRay=function()return {hit=false}end,
+    package.loaded['openmw.nearby']={players={f.player},actors={f.player},castRay=function()return {hit=false}end,
         COLLISION_TYPE={World=1,Door=2,HeightMap=4}}
     f.nearby=package.loaded['openmw.nearby']
     f.addNearbyActor=function(name,kind,position)
@@ -293,7 +293,8 @@ local function fixture(options)
     end
     package.loaded['scripts.Requiem.debug_log']={enabled=function()return false end,print=function()end}
     package.loaded['scripts.Requiem.magic_cost_rules']={getChannelCost=function(_,rate)return rate end}
-    package.loaded['scripts.Requiem.armor_weight']={getEquippedTotals=function()return {rawWeight=0}end}
+    package.loaded['scripts.Requiem.armor_weight']={getEquippedRawWeight=function()return 0 end,
+        getEquippedTotals=function()return {rawWeight=0}end}
     for _,module in ipairs({'scripts.Requiem.illusion_control_rules','scripts.Requiem.illusion_rules',
         'scripts.Requiem.detection_actor','scripts.Requiem.illusion_crime_actor',
         'scripts.Requiem.illusion_sleep_pose','scripts.Requiem.native_knockout'})do package.loaded[module]=nil end

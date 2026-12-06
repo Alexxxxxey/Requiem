@@ -13,33 +13,12 @@ from build_shield_strafe import BODIES as SHIELD_BODIES
 from build_swim_thrust import axis_rotation
 from shield_spine import SPINE, fit_gait, heading
 from build_standing_dodge import BODIES
-from build_surface_swim import animation_keys, encode_sequence, local_matrix, matrix_quaternion, read_kf, sample, tracks, unit
+from build_surface_swim import animation_keys, direction_frame, encode_sequence, local_matrix, matrix_quaternion, read_kf, sample, tracks, unit
 from standing_dodge_strafe import (LEGS, PELVIS, fitted_take, pitch, sample_pose,
                                     sole_points, source_samples)
 
 DONORS = {'standing':'standing', 'walk':'walking', 'forward':'running', 'back':'backward'}
 MARKERS = ('start','apex','land','stop')
-
-
-def jump_heading(pose, axis):
-    # The sheathed hand can swing across the chest or over a shoulder. Keep
-    # the blade outside the torso while that wrist follows its original path.
-    joint = np.eye(4)
-    for bone in CHAIN[:-1]:
-        joint = joint @ local_matrix(pose[bone])
-        if bone=='Bip01 Pelvis':
-            pelvis = joint[:3,3]
-    neck = joint[:3,3]
-    for bone in ARM:
-        joint = joint @ local_matrix(pose[bone])
-    wrist = joint[:3,3]
-    height = np.clip((wrist[2]-pelvis[2])/(neck[2]-pelvis[2]),0,1)
-    outward = unit(wrist[:2]-(pelvis+height*(neck-pelvis))[:2])
-    original = unit(axis[:2])
-    radial = original@outward
-    # Retain the tangential swing. A smooth outward component keeps even
-    # the widest backswing clear without snapping the weapon's bearing.
-    return unit(original+(np.logaddexp(0,5*(.45-radial))/5)*outward)
 
 
 def gait_jump(bank, name, carry, gait, direction, body, tuck, tuck_name='requiemjumpstanding', shield=None):
@@ -195,6 +174,41 @@ def shield_jumps(meshes, rig):
     return compose(clips,.1)
 
 
+def jump_sword_arm(ready):
+    """Recover the elbow hinge from the low guard and follow the captured arm swing."""
+    upper,elbow,wrist = ARM[1:]
+    upper_axis,fore_axis = (unit(ready[n][1]) for n in (elbow,wrist))
+    bent = local_matrix(ready[elbow])[:3,:3]
+    hinge = unit(np.cross(upper_axis,bent @ fore_axis))
+    rest_angle = np.arccos(np.clip(upper_axis @ bent @ fore_axis,-1.,1.))
+    straight = axis_rotation(hinge,-rest_angle) @ bent
+    bend_plane = direction_frame(upper_axis,bent @ fore_axis)
+
+    def fit(pose,name):
+        donor = local_matrix(pose[elbow])[:3,:3]
+        lower_axis = donor @ fore_axis
+        angle = np.arccos(np.clip(upper_axis @ lower_axis,-1.,1.))
+        bend = axis_rotation(hinge,angle) @ straight
+        shoulder = direction_frame(upper_axis,lower_axis) @ bend_plane.T
+        # Open the running elbow around the shoulder-to-hand line. The back
+        # jump brings the hilt across the chest and needs a little pronation.
+        back = name=='requiemjumpback'
+        swivel = 40 if back else 18 if name.startswith('requiemjumpforward') else 0
+        reach = unit(pose[elbow][1]+donor @ pose[wrist][1])
+        shoulder = axis_rotation(reach,np.radians(swivel)) @ shoulder
+        arm = local_matrix(pose[upper])[:3,:3] @ shoulder
+        if swivel:
+            bend = bend @ axis_rotation(fore_axis,np.radians(26 if back else 12))
+            # Give the bare forearm room beside the ribs as the runner tucks.
+            parent = np.eye(3)
+            for bone in (*CHAIN[:-1], ARM[0]):
+                parent = parent @ local_matrix(pose[bone])[:3,:3]
+            outward = axis_rotation(parent.T @ np.array((0.,1.,0.)),np.radians(-9 if back else -11))
+            arm = outward @ arm
+        return matrix_quaternion(arm.ravel()),matrix_quaternion(bend.ravel()),ready[wrist][0]
+    return fit
+
+
 def build(meshes, rig):
     base = ROOT/'Animations/xbase_anim'
     banks = {g:bank_for(base/f'zz_requiem_{filename}_jump.kf') for g,filename in DONORS.items()}
@@ -203,16 +217,18 @@ def build(meshes, rig):
     grip = {n:sample(track,t) for n,track in tracks(stock).items()
             if n.startswith('Bip01 R Finger') or n=='Weapon Bone'}
     carry = bank_for(ROOT/'Animations'/rig/'requiem_ground_carry.kf')
+    idle = animation_keys(carry)['requiemgroundidle: start']
+    fit = jump_sword_arm({n:sample(c,idle) for n,c in tracks(carry).items() if n in ARM})
     body = json.loads((ROOT/'docs/assets'/BODIES[rig]).read_text())
     clips = []
     for group,bank in banks.items():
         name = 'requiemjump'+group
-        clips.append(armed_clip(bank,name,grip,jump_heading))
+        clips.append(armed_clip(bank,name,grip,fit))
         if group in ('walk','forward'):
             for direction in ('left','right'):
                 gait = 'requiemground'+('walk' if group=='walk' else 'run')+direction
                 side = gait_jump(bank,name,carry,gait,direction,body,banks['standing'])
-                clips.append(armed_clip(side,name+direction,grip,jump_heading))
+                clips.append(armed_clip(side,name+direction,grip,fit))
     return compose(clips,.1)
 
 

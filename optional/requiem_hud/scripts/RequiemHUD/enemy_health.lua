@@ -8,7 +8,8 @@ local self=require('openmw.self')
 local types=require('openmw.types')
 local I=require('openmw.interfaces')
 local view=require('scripts.RequiemHUD.hud_view')
-local attackers={}
+-- Discovery keeps pending requests. Only confirmed attackers need a frame update.
+local candidates,attackers={},{}
 local M={}
 local obstacles=util.bitOr(nearby.COLLISION_TYPE.World,nearby.COLLISION_TYPE.Door,nearby.COLLISION_TYPE.HeightMap)
 
@@ -17,15 +18,21 @@ local nextScan,requestId=0,0
 function M.changed(data)
     local actor=data.actor
     if not actor or not actor:isValid() then return end
-    local entry=attackers[actor.id]
+    local id=actor.id
+    local entry=candidates[id]
     if not entry or entry.requestId~=data.requestId then return end
-    entry.attacking=data.attacking
-    entry.expires=core.getRealTime()+1
+    if data.attacking then
+        entry.expires=core.getRealTime()+1
+        attackers[id]=entry
+    elseif attackers[id] then
+        attackers[id]=nil
+        view.enemy(id,nil)
+    end
 end
 
 function M.reset()
     for id in pairs(attackers) do view.enemy(id,nil) end
-    attackers={}
+    candidates,attackers={},{}
     nextScan=0
 end
 
@@ -41,15 +48,20 @@ local function scan(eye,forward,now)
     for _,actor in ipairs(nearby.actors) do
         if actor~=self.object and available(actor) and (actor.position-eye):dot(forward)>0 then
             local id=actor.id
-            local entry=attackers[id] or {actor=actor,checkAt=0}
+            local entry=candidates[id] or {actor=actor,checkAt=0}
             entry.requestId=requestId
             current[id]=entry
             actor:sendEvent('RequiemActorInspectRequest',{
                 requester=self.object,requestId=requestId,combatTargetOnly=true})
         end
     end
-    for id in pairs(attackers) do if not current[id] then view.enemy(id,nil) end end
-    attackers=current
+    for id in pairs(attackers) do
+        if not current[id] then
+            attackers[id]=nil
+            view.enemy(id,nil)
+        end
+    end
+    candidates=current
 end
 
 local function headPosition(entry)
@@ -101,6 +113,7 @@ end
 
 function M.frame(size)
     local now=core.getRealTime()
+    if now<nextScan and not next(attackers) then return end
     local screen=ui.screenSize()
     if screen.x<=0 or screen.y<=0 then return end
     local eye=camera.getPosition()
@@ -109,9 +122,13 @@ function M.frame(size)
     for id,entry in pairs(attackers) do
         local actor=entry.actor
         if not available(actor) then
+            candidates[id]=nil
             attackers[id]=nil
             view.enemy(id,nil)
-        elseif not entry.attacking or now>=entry.expires or not show(entry,size,screen,eye,forward,now) then
+        elseif now>=entry.expires then
+            attackers[id]=nil
+            view.enemy(id,nil)
+        elseif not show(entry,size,screen,eye,forward,now) then
             view.enemy(id,nil)
         end
     end

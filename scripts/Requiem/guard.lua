@@ -293,6 +293,22 @@ local function toolSignature(tool)
     return string.format('%s:%s:%s', tool.kind, itemId, tostring(tool.weaponType or 'none'))
 end
 
+local function unarmedGuardGroup()
+    if self.controls and self.controls.sneak and Actor.isOnGround(self) and not Actor.isSwimming(self)
+        and anim.hasGroup(self, 'requiemguardunarmedcrouch') then
+        return 'requiemguardunarmedcrouch'
+    end
+    -- Turns have no translation. Follow the actual lower-body gait for them too.
+    local lane = anim.BONE_GROUP.LowerBody
+    local gait = lane and anim.getActiveGroup and anim.hasAnimation(self) and anim.getActiveGroup(self, lane)
+    if gait and gait:sub(-2) == 'hh' and (gait:match('^walk') or gait:match('^run') or gait:match('^turn')
+            or gait:match('^requiemground') or gait:match('^requiemjog') or gait:match('^requiemsprint'))
+        and anim.hasGroup(self, 'requiemguardunarmedstride') then
+        return 'requiemguardunarmedstride'
+    end
+    return 'requiemguardunarmed'
+end
+
 local function selectGuardTool()
     if not wardActorRules.isEligible(self) then
         return nil
@@ -383,7 +399,8 @@ local function selectGuardTool()
             conditionRatio = 1.0,
             condition = 1.0,
             maxCondition = 1.0,
-            animation = 'requiemguardunarmed',
+            -- Keep the group that owns the current raise through equipment refreshes.
+            animation = activeTool and activeTool.kind == 'handtohand' and activeTool.animation or unarmedGuardGroup(),
             animationSpeed = 1.0,
             vfxBone = 'Bip01 L Hand',
             blendMask = animationMask(false, false),
@@ -681,8 +698,9 @@ local function updateOutgoingThreats(dt)
     end
 
     outgoingThreatCooldown = math.max(0.0, outgoingThreatCooldown - dt)
-    local sourceType, reach, humanoidHandToHand = outgoingAttackProfile()
     local attacking = self.controls.use ~= self.ATTACK_TYPE.NoAttack
+    if not attacking and not outgoingRangedCharging then return end
+    local sourceType, reach, humanoidHandToHand = outgoingAttackProfile()
 
     if sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged then
         if attacking then
@@ -903,12 +921,17 @@ local function updateShieldWeaponAside(tool)
     end
 end
 
-local function lowerGuard(reason, applyRecovery)
+local function lowerGuard(reason, applyRecovery, skipLowerAnimation)
     if state == STATE_IDLE then
         return
     end
 
-    local lowerGroup = activeTool and (activeTool.animation .. 'lower')
+    local group = activeTool and activeTool.animation
+    if activeTool and activeTool.kind == 'handtohand' then
+        -- The legs can change stance while the hands are raised or still lifting.
+        group = unarmedGuardGroup()
+    end
+    local lowerGroup = group and (group .. 'lower')
     local startPoint = 0
     if state == STATE_RAISING and activeTool and type(anim.getCompletion) == 'function' then
         local ok, completion = pcall(anim.getCompletion, self, activeTool.animation)
@@ -916,7 +939,7 @@ local function lowerGuard(reason, applyRecovery)
     end
     cancelShieldMotion()
     updateShieldWeaponAside(nil)
-    if raisedPriority and raisedBlendMask and anim.hasAnimation(self) and lowerGroup
+    if not skipLowerAnimation and raisedPriority and raisedBlendMask and anim.hasAnimation(self) and lowerGroup
         and anim.hasGroup(self, lowerGroup)
     then
         pcall(I.AnimationController.playBlendedAnimation, lowerGroup, {
@@ -1131,6 +1154,10 @@ local function raiseGuard()
     if not tool then
         return false
     end
+    local movement = I.RequiemMovement
+    if I.RequiemShieldEquipment and I.RequiemShieldEquipment.isTransferring() then return false end
+    if tool.kind == 'shield' and movement and movement.isShieldTransferActive
+        and movement.isShieldTransferActive() then return false end
 
     local group = string.lower(tool.animation)
     if not anim.hasGroup(self, group) then
@@ -1286,8 +1313,8 @@ local function threatSourceName(sourceType)
     return 'MELEE'
 end
 
-local function npcHardCanGuard()
-    if self.type ~= NPC or npcAiCfg.enabled == false or core.isWorldPaused() then
+local function npcHardCanGuard(tool)
+    if not tool or self.type ~= NPC or npcAiCfg.enabled == false or core.isWorldPaused() then
         return false
     end
     local okDead, dead = pcall(Actor.isDead, self)
@@ -1303,11 +1330,11 @@ local function npcHardCanGuard()
     if not Actor.canMove(self) or Actor.getStance(self) ~= Actor.STANCE.Weapon then
         return false
     end
-    return selectGuardTool() ~= nil
+    return true
 end
 
-local function npcCanStartGuard()
-    if not npcHardCanGuard() then
+local function npcCanStartGuard(tool)
+    if not npcHardCanGuard(tool) then
         return false
     end
     return getFatigueRatio() >= (tonumber(npcAiCfg.minimumFatigueRatioToRaise) or 0.08)
@@ -1360,6 +1387,10 @@ local function npcIsFightingAttacker(attacker)
     return false
 end
 
+local function threatInRange(attacker, maxDistance)
+    return not maxDistance or maxDistance <= 0 or distanceSquared(self, attacker) <= maxDistance * maxDistance
+end
+
 local function npcThreatEligible(threat, tool)
     if not threat or not tool or not objectIsValid(threat.attacker) then
         return false
@@ -1382,16 +1413,7 @@ local function npcThreatEligible(threat, tool)
     then
         return false
     end
-    if not attackerInFront(threat.attacker, tool) then
-        return false
-    end
-    local maxDistance = tonumber(threat.maxDistance)
-    if maxDistance and maxDistance > 0.0 then
-        if distanceSquared(self, threat.attacker) > maxDistance * maxDistance then
-            return false
-        end
-    end
-    return true
+    return attackerInFront(threat.attacker, tool)
 end
 
 local function onGuardThreat(data)
@@ -1399,7 +1421,8 @@ local function onGuardThreat(data)
         return
     end
     local attacker = data.attacker
-    if not objectIsValid(attacker) then
+    local maxDistance = tonumber(data.maxDistance)
+    if not objectIsValid(attacker) or not threatInRange(attacker, maxDistance) then
         return
     end
     if not npcIsFightingAttacker(attacker) then
@@ -1410,14 +1433,14 @@ local function onGuardThreat(data)
     local threat = {
         attacker = attacker,
         sourceType = data.sourceType,
-        maxDistance = tonumber(data.maxDistance),
+        maxDistance = maxDistance,
         humanoidHandToHand = data.humanoidHandToHand == true,
         phase = tostring(data.phase or ''),
     }
     if not npcThreatEligible(threat, tool) then
         return
     end
-    if not npcHardCanGuard() then
+    if not npcHardCanGuard(tool) then
         return
     end
 
@@ -1474,7 +1497,7 @@ local function updateNpcGuardAi(dt)
     end
 
     if state ~= STATE_IDLE then
-        if not npcHardCanGuard() then
+        if not npcHardCanGuard(activeTool) then
             lowerGuard('AI can no longer guard', false)
             return
         end
@@ -1494,13 +1517,13 @@ local function updateNpcGuardAi(dt)
     end
 
     local tool = selectGuardTool()
-    if not npcThreatEligible(npcThreat, tool) then
+    if not threatInRange(npcThreat.attacker, npcThreat.maxDistance) or not npcThreatEligible(npcThreat, tool) then
         npcThreat = nil
         npcThreatMemoryRemaining = 0.0
         npcReactionRemaining = nil
         return
     end
-    if not npcCanStartGuard() then
+    if not npcCanStartGuard(tool) then
         return
     end
 
@@ -2263,7 +2286,7 @@ isWardReady = function(source)
         end
         return true
     end
-    if self.type == NPC then return npcHardCanGuard() end
+    if self.type == NPC then return npcHardCanGuard(freshTool) end
     return wardActorRules.isHumanoidCreature(self)
 end
 
@@ -2272,6 +2295,11 @@ return {
     interface = {
         applyToAttack = applyToAttack,
         raiseGuard = raiseGuard,
+        interruptForShieldTransfer = function()
+            lowerGuard('shield transfer', false, true)
+            -- A released button can leave its lowering clip playing in IDLE.
+            if anim.isPlaying(self,'requiemguardshieldlower') then anim.cancel(self,'requiemguardshieldlower') end
+        end,
         lowerGuard = function(reason)
             lowerGuard(reason or 'external', false)
         end,

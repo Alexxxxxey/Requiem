@@ -142,20 +142,29 @@ function M.new(actor)
         if chosen then chosen.magnitude = actual end
         local changed = potionActive ~= potionWasConcealed
         potionWasConcealed = potionActive
-        if actual ~= owned or changed then refreshConcealment() end
+        if actual ~= owned or changed then
+            refreshConcealment()
+            return true
+        end
     end
 
     local function stopPotion()
+        local hadPresentation = potionWasConcealed or potionMagnitude ~= 0 or potionConcealed()
         potionStopping = true
         local priority = I.RequiemPotionPriority
         local ok, removed = true, true
         if priority and type(priority.removeEffect) == 'function' then
             ok, removed = pcall(priority.removeEffect, 'invisibility')
         end
-        local reconciled, err = pcall(reconcileConcealment)
-        if not reconciled then debug.print('[Requiem:MaintainedBuff] POTION_CLEANUP_FAILED | ' .. tostring(err)) end
+        local reconciled, refreshed = true, false
+        if hadPresentation then
+            reconciled, refreshed = pcall(reconcileConcealment)
+            if not reconciled then
+                debug.print('[Requiem:MaintainedBuff] POTION_CLEANUP_FAILED | ' .. tostring(refreshed))
+            end
+            if not reconciled or not refreshed then refreshConcealment() end
+        end
         if ok and removed ~= false and reconciled then potionStopping = false end
-        refreshConcealment()
         return not potionStopping
     end
 
@@ -499,6 +508,13 @@ function M.new(actor)
         if core.isWorldPaused() then return end
         dt = finite(dt) and math.max(0, dt) or 0
         if potionStopping then stopPotion() end
+        if not next(states) and not I.RequiemPotionPriority and potionMagnitude == 0
+            and not potionWasConcealed and not potionStopping then
+            -- NPCs have no potion provider. A queued native marker may still
+            -- arrive after its owner ended, including while dead or disabled.
+            cleanupOrphans()
+            return
+        end
         if cfg.enabled == false or types.Actor.isDead(actor) then
             stop(nil, cfg.enabled == false and 'disabled' or 'death')
             cleanupOrphans()

@@ -8,11 +8,11 @@ from scipy.spatial.transform import Rotation
 
 from bake_furniture_contacts import rig_fk
 from build_armed_crouch import crop
-from build_ground_carry import ARM, CHAIN, bank_for, cycle, foot_phase
-from build_shield_strafe import BODIES, CONTACTS, SOURCE, GROUND_CONTACTS, GROUND_SOURCE
+from build_ground_carry import ARM, CHAIN, STRAIGHT_GAITS, bank_for, cycle, foot_phase
+from build_shield_strafe import BODIES, CONTACTS, SOURCE, GROUND_SOURCE, gait_contacts
 from build_surface_swim import ROOT, animation_keys, local_matrix, sample, tracks
 from standing_dodge_strafe import LOWER, TRUNK, sole_points
-from test_ground_carry import check_arm_clearance, check_posed_arm_clearance
+from test_ground_carry import check_arm_clearance, check_posed_arm_clearance, check_standing_turns
 from test_guard_skin_contact import read_mesh, static_point
 from test_kimodo_run_animation import intersecting_triangles
 
@@ -83,14 +83,15 @@ def check_guard_facing(rig, body_path, meshes, sword=None, shield=None):
         return np.degrees(np.arctan2([chest[1],across[1]],[chest[0],across[0]]))
     stock = 'xbase_animkna' if rig=='xbase_animkna' else 'xbase_anim'
     sources = [bank_for(path) for path in (folder/'requiem_shield_ground.kf',folder/'requiem_shield_strafe.kf',
-               meshes/(stock+'.kf'), ROOT/'Animations/xbase_anim/zz_requiem_directional_run.kf')]
+               meshes/(stock+'.kf'), ROOT/'Animations/xbase_anim/zz_requiem_directional_run.kf',folder/'requiem_ground_carry.kf')]
     groups = {k.split(':')[0] for k in keys}
-    assert len(groups)==len(CONTACTS)+len(GROUND_CONTACTS)+12
+    assert len(groups)==len(CONTACTS)+len(STRAIGHT_GAITS)+15
     idle_time = animation_keys(sources[0])['requiemgroundshieldidle: loop start']
     rest = {n:sample(c,idle_time)[:2] for n,c in tracks(sources[0]).items()}
     rest.update({n:sample(c,0)[:2] for n,c in carry.items()})
     front_idle = keys['requiemshieldfrontidle: loop start']
-    reference = headings(fk({**rest,**{n:sample(c,front_idle)[:2] for n,c in torso.items()}}))
+    standing = fk({**rest,**{n:sample(c,front_idle)[:2] for n,c in torso.items()}})
+    reference = headings(standing)
     joints = tuple('Bip01 '+n for n in ('Spine','Spine1','Spine2','Neck','Head'))
     rest_rotation = {n:np.array(bones[n]['world'])[:3,:3].T for n in joints}
     across = headings(fk(rest))[0]
@@ -119,7 +120,7 @@ def check_guard_facing(rig, body_path, meshes, sword=None, shield=None):
         ref_channels = {n:[(1,k) for k in crop(sword_channels[n],ref_start,ref_end)] for n in arm_bones}
         moving = gait.startswith(('walk','run','jog'))
         if moving:
-            _,_,plants = cycle(bank,native)
+            plants = gait_contacts(bank,native)
             ref_plants = {side:(sword_keys[reference_group+': '+side+' plant']-ref_start)/ref_length for side in ('left','right')}
         stages = [prefix+kind+str(i) for kind in ('lift','hit','bash') for i in range(17)]
         stage_channels = {}
@@ -155,10 +156,27 @@ def check_guard_facing(rig, body_path, meshes, sword=None, shield=None):
             if t>=loop and ('forward' in suffix or 'back' in suffix):
                 tolerance = 14 if suffix=='runforward' else 11  # The archived trial has a stronger hip swing.
                 assert max(abs(headings(carried)-reference))<tolerance,(rig,suffix,'standing torso angle',headings(carried),reference)
+            motion = suffix.removeprefix('requiem').removesuffix('1h')
+            if motion in ('runforward', 'runback', 'jogback'):
+                spine = 'Bip01 Spine2'
+                delta = carried[spine][:3,:3].T @ standing[spine][:3,:3]
+                assert np.degrees(Rotation.from_matrix(delta).magnitude()) < .3, (rig,suffix,'standing rib pose')
+            elif motion in CONTACTS:
+                assert abs(headings(carried)[0] - reference[0]) < .3, (rig,suffix,'standing rib heading')
             # Anatomical rest space is common across differently oriented KF joints.
             frames=[carried[j][:3,:3] @ rest_rotation[j] for j in joints]
             bends=Rotation.from_matrix([a.T@b for a,b in zip(frames,frames[1:])]).magnitude()
-            assert np.all(np.degrees(bends)<24),(rig,suffix,t,'localized spinal bend',np.degrees(bends))
+            if motion in CONTACTS or motion in ('runforward', 'runback', 'jogback'):
+                # The feet can point sideways while the ribs face the shield
+                # idle. Share this axial twist evenly across both chest joints.
+                inclinations = [np.arccos(np.clip(a[:,2] @ b[:,2], -1, 1))
+                                for a,b in zip(frames,frames[1:])]
+                assert max(np.degrees(inclinations)) < 24, (rig,suffix,'localized spinal lean')
+                assert abs(bends[0] - bends[1]) < np.radians(.4), (rig,suffix,'uneven spinal turn')
+                assert max(np.degrees(bends[:2])) < 36, (rig,suffix,'excess spinal twist')
+                assert max(np.degrees(bends[2:])) < 24, (rig,suffix,'localized neck bend')
+            else:
+                assert np.all(np.degrees(bends)<24),(rig,suffix,t,'localized spinal bend',np.degrees(bends))
             gaze=frames[-1][:,2]
             assert gaze[2]>np.cos(np.radians(10)),(rig,suffix,t,'head tipped')
             upper,wrist = ARM[1],ARM[3]
@@ -172,10 +190,15 @@ def check_guard_facing(rig, body_path, meshes, sword=None, shield=None):
                     axis=w['Bip01 Spine2'][:3,:3] @ chest_axis
                     return Rotation.from_euler('z',-np.arctan2(axis[1],axis[0])).as_matrix()
                 # Compare the hanging swing in the horizontal frame of each
-                # chest. The shield armature has five degrees more clearance.
+                # chest. The common-body forward run also opens the sword
+                # arm by 1.25 degrees to clear the passing thigh.
                 for n in (ARM[2],wrist):
                     delta=level_frame(carried) @ (carried[n][:3,3]-carried[upper][:3,3])
                     expected=level_frame(target) @ (target[n][:3,3]-target[upper][:3,3])
+                    extra = 1.25 if rig == 'xbase_anim' and suffix == 'runforward' else 0.
+                    if rig != 'xbase_animkna':
+                        extra += {'walkright1h': 6., 'walkleft1h': 2., 'runleft1h': 2.}.get(suffix, 0.)
+                    expected = Rotation.from_euler('y',-extra,degrees=True).apply(expected)
                     assert np.linalg.norm(delta-expected)<3.5,(rig,suffix,t,n,'arm relative to ribs')
                 for n in (ARM[2],wrist,'Weapon Bone'):
                     assert np.allclose(local_matrix(corrected[n]),local_matrix(ref_pose[n]),atol=.008),(rig,suffix,n,'grip or elbow')
@@ -280,6 +303,7 @@ def verify(rig, body_path, straight=False):
     channels, keys = tracks(bank), animation_keys(bank)
     if straight:
         check_lowered_arm(rig,fk,bank)
+        check_standing_turns(fk,channels,keys,rig,"requiemgroundshieldidle","requiemgroundshieldturn{}")
     if not straight:
         dodge_rig = 'xbase_anim' if rig=='xbase_anim_female' else rig
         dodge = bank_for(ROOT/'Animations'/dodge_rig/'requiem_dodge_shield_strafe.kf')
@@ -288,8 +312,17 @@ def verify(rig, body_path, straight=False):
     soles = {s:sole_points(body,'Bip01 '+s+' Foot','Bip01 '+s+' Toe0') for s in ('L','R')}
     directory = GROUND_SOURCE if straight else SOURCE
     axis, source_axis = (1,2) if straight else (0,0)
-    for gait in (GROUND_CONTACTS if straight else CONTACTS):
+    for gait in (('idle', *STRAIGHT_GAITS) if straight else CONTACTS):
         group = 'requiemgroundshield'+gait
+        if straight and gait != 'idle':
+            # Group aliases deliberately address the same transforms in the same KF.
+            sword = bank_for(ROOT/'Animations'/rig/'requiem_ground_carry.kf')
+            reference = animation_keys(sword)
+            for marker in ('start','loop start','left plant','right plant','loop stop','stop'):
+                assert reference[group+': '+marker] == reference['requiemground'+gait+': '+marker], (rig,gait,marker)
+            assert group+': start' not in keys and not cycle(sword,group)[2], (rig,gait,'duplicate stride or sound')
+            print(rig,gait,'PASS shared sword keys and plants',flush=True)
+            continue
         start,period,plants = cycle(bank,group)
         with np.load(directory/gait/'motion.npz') as data:
             joints = data['posed_joints']

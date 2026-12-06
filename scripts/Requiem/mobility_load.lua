@@ -6,34 +6,43 @@ function M.kind(id)
     if id=='requiem_alt_feather' then return 'feather' end
     if id=='requiem_alt_burden' then return 'burden' end
 end
-function M.instances(actor, kind)
-    local rows={}
-    if not Actor.activeSpells then return rows end
+local function visitEffects(actor, kind, visit)
+    if not Actor.activeSpells then return end
     for _,spell in pairs(Actor.activeSpells(actor)) do
-        if spell.id=='requiem_alt_'..kind then
+        local family=M.kind(spell.id)
+        if family and (not kind or kind==family) then
             for _,effect in pairs(spell.effects) do
                 if effect.id==spell.id..'_mobility' and effect.durationLeft>0 then
-                    rows[#rows+1]={id=spell.activeSpellId, magnitude=math.max(0,effect.magnitudeThisFrame or 0),
-                        remaining=effect.durationLeft}
+                    visit(family, spell.activeSpellId, math.max(0,effect.magnitudeThisFrame or 0), effect.durationLeft)
                 end
             end
         end
     end
+end
+function M.instances(actor, kind)
+    local rows={}
+    visitEffects(actor,kind,function(_,id,magnitude,remaining)
+        rows[#rows+1]={id=id,magnitude=magnitude,remaining=remaining}
+    end)
     return rows
+end
+local function strongest(previous,time,magnitude,remaining)
+    if magnitude>previous or magnitude==previous and remaining>time then return magnitude,remaining end
+    return previous,time
+end
+local function resistedBurden(actor,magnitude)
+    if magnitude>0 then return magnitude*require('scripts.Requiem.elemental_hit_resolver').magicMultiplier(actor) end
+    return magnitude
 end
 function M.strength(actor, kind, raw)
     local magnitude,remaining=0,0
-    for _,row in ipairs(M.instances(actor,kind)) do
-        if row.magnitude>magnitude or (row.magnitude==magnitude and row.remaining>remaining) then
-            magnitude,remaining=row.magnitude,row.remaining
-        end
-    end
+    visitEffects(actor,kind,function(_,id,value,time)
+        magnitude,remaining=strongest(magnitude,remaining,value,time)
+    end)
     -- Custom native IDs have no engine MR mapping. Scale their gameplay view;
     -- native lifetime/absorption/dispel/save remain authoritative. Raw strength
     -- is used only for same-family replacement, never for movement penalties.
-    if kind=='burden' and not raw and magnitude>0 then
-        magnitude=magnitude*require('scripts.Requiem.elemental_hit_resolver').magicMultiplier(actor)
-    end
+    if kind=='burden' and not raw then magnitude=resistedBurden(actor,magnitude) end
     return magnitude,remaining
 end
 -- Native partial resistance, if present, weakens all components coherently.
@@ -51,9 +60,12 @@ function M.resolve(eaw, feather, burden)
         fallMultiplier=component(feather,cfg.feather,'fall') }
 end
 function M.get(actor,eaw)
-    local feather,ft=M.strength(actor,'feather')
-    local burden,bt=M.strength(actor,'burden')
-    local result=M.resolve(eaw or 0,feather,burden)
+    local feather,ft,burden,bt=0,0,0,0
+    visitEffects(actor,nil,function(family,id,magnitude,remaining)
+        if family=='feather' then feather,ft=strongest(feather,ft,magnitude,remaining)
+        else burden,bt=strongest(burden,bt,magnitude,remaining) end
+    end)
+    local result=M.resolve(eaw or 0,feather,resistedBurden(actor,burden))
     result.featherRemaining=ft; result.burdenRemaining=bt
     return result
 end

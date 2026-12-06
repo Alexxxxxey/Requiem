@@ -8,7 +8,21 @@ use Robert’s own body and underwear in first and third person. The V18 frame
 and linen wrap remain available as an optional visual replacer. The separate
 Breton head preview can be enabled alongside stock Robert.
 
+## Blender fitting collection
+
+2026-12-05 · IMPLEMENTED. The [clothing review folder](../assets/character_visuals/clothing_review/) contains one standalone Robert fitting scene per wearable clothing model in the current add-on, plus the Redoran R1 outfit prototype from its GLB. The Russian item name identifies each file. Geometry and skinning come from the worn model. Diffuse and normal maps are packed. These scenes are a review snapshot and should be refreshed when a worn model or its textures change.
+
+## Cloth overlaps and facings
+
+2026-12-05 · DECIDED. Follow the construction in the garment concept. Trace a sewn facing into its shoulder seam, neckline, belt or fastening. Build an edge that changes the silhouette into the panel, with matching positions and skin weights along the sewn line. A shallow enclosed seam can use the cloth colour and tangent-space normal map. Give a free lap a point of attachment, a turned edge and a finished underside wherever the camera can see behind it. Carry the grain and border along the cut. In standing, walking and sitting fittings inspect the seam from an oblique angle, the underside from below and the fabric immediately beneath the free edge.
+
+[Erabenimsun worked example](#erabenimsun-workwear-on-stock-robert).
+
 ## Mixed clothing sets
+
+2026-12-05 · IMPLEMENTED / TESTED offline. The Ashlands, coastal and Grazelands travel trousers share a fitted upper edge. Its cut leaves room between Robert and the shirt, and the waist follows the underlying body during movement. For all three native models the waist had zero triangle intersections with Robert, the Ashlands coat waist or the Zainab light shirt waist in standing, twelve walking samples, thirty-two running samples and one seated pose. The seated Zainab shirt still intersects the trousers lower down over the thighs. Live OpenMW fitting is pending. [Before and after at the waist](../assets/character_visuals/road_outfits/trouser_waist_fit.jpg).
+
+2026-12-05 · IMPLEMENTED. Coastal road trousers and Ashlands travel trousers use the outer Skirt slot and attach their existing Groin mesh to worn part 5. Tops with detachable panels expose their short cut over these trousers. Ordinary trousers still allow the long panels. [Offline fitting on Robert](../assets/character_visuals/mabrigash_tunic/wide_trousers_fit.jpg).
 
 2026-12-02 · DECIDED. Fit every new or revised top and bottom on the active
 body with the existing items that can share its coverage, including clothes
@@ -37,6 +51,37 @@ and all three language addon references are checked by
 `tools/test_clothing_layers.py` and `tools/test_clothing_normal_maps.py`.
 [Same character before and after](../assets/character_visuals/mabrigash_tunic/mixed_skirts_openmw.jpg).
 
+The [three road outfits and their current fittings](#road-outfits-on-robert-after-the-concept-review)
+extend this check to the ten travel items and their camp combinations.
+
+### Camp clothing details from the five concept sheets
+
+2026-12-03 · IMPLEMENTED / TESTED in OpenMW 0.51 on the stock Robert female
+Dunmer. The Zainab vest has double woven binding along the V, diagonal
+closure and both armholes. Both Ahemmusa dresses have a folded linen facing
+running from the corner of the square neck to the opposite waist. On the
+Urshilaku tunic and skirt, each front overlap has a turned free edge. The
+ochre ties hang over the tunic edge, and the round hip clasp carries two
+carved curls. The Mabrigash collar has a two-loop bow at the existing cord
+junction. The folds on the Erabenimsun rust sash narrow toward its hip knot.
+
+2026-12-03 · IMPLEMENTED / TESTED. On both Ahemmusa dresses the diagonal
+fold is part of the linen colour and normal maps. It starts beneath the square
+neck binding and follows the bodice to the belt. The Mabrigash mantle follows
+a smooth curve from the collar across the shoulder, clearing the diagonal braid.
+The editable scenes carry the same linen relief and shoulder geometry.
+[Close-ups in OpenMW, before and after](../assets/character_visuals/ashlander_camp_women_v1/bodice_shoulder_openmw.jpg).
+
+[Concepts and matched in-game details, before and after](../assets/character_visuals/ashlander_camp_women_v1/camp_details_openmw.jpg)
+· [Editable Robert fitting for both Ahemmusa dresses](../assets/character_visuals/ahemmusa_moranar_robert/ahemmusa_camp.blend).
+
+Checked the five tops with the Zainab skirt in a walking pose, the Urshilaku
+skirt in a chair pose and the Erabenimsun trousers in idle. Also checked both
+equip orders and removal on the Zainab vest and Urshilaku skirt. The seated
+skirt still covers parts of the short shirt hems at the hip on both the
+original and revised meshes. The fitting samples individual poses.
+[Fifteen worn combinations](../assets/character_visuals/ashlander_camp_women_v1/camp_details_mixed_openmw.jpg).
+
 ## Normal maps for worn clothing
 
 2026-12-01 · DECIDED / IMPLEMENTED. Each new or reworked Requiem garment ships
@@ -60,8 +105,10 @@ to the worn meshes and checks the normal DDS companions for owned materials.
 
 The [Urshilaku tunic and skirt](#urshilaku-camp-tunic-and-wrap-skirt) add three
 normal atlases for the tunic body, the terracotta yoke and the skirt. The
-[Mabrigash wrap tunic](#mabrigash-wrap-tunic) shares one atlas across its wool,
-binding, sash and clasp. The ten fitting items use 29 textile normal maps.
+[Mabrigash wrap tunic](#mabrigash-wrap-tunic) uses its main atlas for wool,
+binding, sash and clasp. The added collar bow has its own cord map. The five
+camp material directories now contain 37 normal maps, including the six
+added for the latest bindings, carved fastening, cord and gathered sash.
 
 ## Optional ordinary Robert frame replacer, 2026-11-20
 
@@ -1875,6 +1922,76 @@ separate 3D asset for production fit; image generation never replaces that check
 Four full-color versions under `color/` are current for palette; retain the
 initial neutral drawings as shape/reference history, not current armor colors.
 
+## Повседневная и парадная обувь великих домов — 2026-12-06
+
+DECIDED / IMPLEMENTED. Прежние пары Хлаалу, Редорана и Телванни входят в рабочий и повседневный гардероб. Названия «для приёмов», «выходные», «знати» и «торжественные» в записях от 5 декабря обозначают исходные листы. В инвентаре RU и EN эти пары теперь различаются по крою. Идентификаторы прежних вещей сохраняются. Парадная обувь представлена тремя отдельными предметами типа Shoes.
+
+| Дом и предмет | Крой и отделка |
+| --- | --- |
+| Хлаалу, `req_hlaalu_gala_shoes` | Кожа индиго, глубокие боковые вырезы, три сквозных ромба с золотистой окантовкой. Янтарь сидит в ромбовидной оправе у внешнего края. |
+| Редоран, `req_redoran_gala_shoes` | Широкий бордовый мысок, рельефная перемычка, высокий щитковидный язычок с вышивкой и овальной гравированной серебряной застёжкой. |
+| Телванни, `req_tel_gala_shoes` | Удлинённый миндалевидный мысок, тёмный сине-зелёный перед и каштановые боковины. Листовидные накладки сходятся к наружной бронзовой оправе с янтарём. |
+
+Все три пары рассчитаны на ровную стопу Robert. Обе стороны пары крепятся через Left Foot (16). В вырезах видна родная кожа персонажа. Каждая вещь имеет отдельную модель для мира, иконку и сцену Blender со встроенными текстурами. Все три входят в тестовую выдачу одежды для примерки. [Сравнение эскизов и игровых моделей](../assets/character_visuals/great_house_formal_footwear/formal_shoes_comparison.jpg).
+
+TESTED вне движка. На мужском и женском телах Robert проверены обе стопы и щиколотки в 43 позах. Пересечений с обувью не обнаружено. Кант и внутренняя обтачка совпадают по шву. На женской модели проверены четыре сочетания с юбкой и штанами в пяти позах. [Примерка Хлаалу](../assets/character_visuals/great_house_formal_footwear/H_fitting.jpg) · [Примерка Редорана](../assets/character_visuals/great_house_formal_footwear/R_fitting.jpg) · [Примерка Телванни](../assets/character_visuals/great_house_formal_footwear/T_fitting.jpg).
+
+UNTESTED в графическом OpenMW. Осталось оценить блеск кожи и украшений, силу нормалей и вид парадной обуви с одеждой в игровом освещении.
+
+### Парадные туфли Телванни на Robert
+
+IMPLEMENTED. Для `req_tel_gala_shoes` вырез обеих туфель сформирован по поперечным сечениям стопы и щиколотки Robert. У подъёма край внутренней боковины встречается с диагональной каштановой накладкой под углом. У каждой детали своя кромка. Верх, загнутый край и подкладка сходятся на общей линии и наследуют веса стопы и голени у шва. Внутри смоделирована стелька. Каштановая деталь охватывает подъём, два кожаных листа подходят к бронзовой оправе янтаря с наружной стороны. [Сцена Blender](../assets/character_visuals/clothing_review/Парадные_туфли_Телванни.blend) · [Вырез до и после на обеих ногах](../assets/character_visuals/great_house_formal_footwear/Telvanni_gala_fit.jpg) · [Сравнение с концептом](../assets/character_visuals/great_house_formal_footwear/Telvanni_gala_comparison.jpg).
+
+TESTED вне движка. На правой стопе женского Robert в исходной позе измерено кратчайшее расстояние от внутренней кромки до поверхности тела. После изменения кроя максимальное расстояние составило 0,27 единицы модели на наружном борту и 0,26 на внутреннем (по 32 точки на каждом). Обе стороны пары проверены на мужской и женской моделях в 43 позах, включая ходьбу, бег и положение сидя. Пересечений со стопами и щиколотками не обнаружено. На женской модели проверены четыре сочетания с юбкой и штанами в пяти позах. UNTESTED в графическом OpenMW после изменения кроя. [Запуск примерки](../assets/character_visuals/great_house_formal_footwear/Open_Telvanni_Fitting.command).
+
+IMPLEMENTED. Носки обеих туфель укорочены в продольном направлении вместе со стелькой, подошвой, рантом и концами кожаных накладок. В исходной позе край ранта выступает за самый длинный палец Robert на 1,48 единицы модели против прежних 4,10. Замер выполнен по продольной оси стопы. TESTED вне движка на мужском и женском Robert в 43 позах. [Профиль до и после с отметкой пальцев](../assets/character_visuals/great_house_formal_footwear/Telvanni_gala_toe_length.jpg).
+
+IMPLEMENTED. Контуры кожаных деталей повторяют рисунок концепта. Зелёная вставка сужается в острый лист, длинный изогнутый шов поднимается от ранта мыска к янтарю. Кромки выступают над кожей. Мелкое тиснение передано картами цвета, нормалей и блеска. [Концепт, прежняя и новая модель, геометрия без текстур](../assets/character_visuals/great_house_formal_footwear/Telvanni_gala_cut.jpg).
+
+IMPLEMENTED. На наружной стороне обе кромки тёмно-коричневой вставки доходят до ранта. Верхняя накладка на подъёме отделана более светлой каштановой кожей. На внутренней стороне обеих туфель по [согласованному концепту](../../generated_images/exec-f8eb18e3-2fa3-47da-bb5d-d196315bb86c.png) выполнены сизо-голубой кожаный лист и тёмно-ореховая вставка под светлым верхним краем. Лист сходит остриём к ранту. Кромки и шов у мыска имеют собственную геометрию. [Внутренняя сторона модели рядом с концептом](../assets/character_visuals/great_house_formal_footwear/Telvanni_gala_inner.jpg).
+
+IMPLEMENTED. На обеих туфлях сглажены выступы верхнего края над янтарём и над внутренней вставкой. По профилю стопы перемещены верх, подкладка, кромка и пришитые накладки вместе с весами кожи. [Вырез снаружи и изнутри до и после](../assets/character_visuals/great_house_formal_footwear/Telvanni_gala_rim.jpg).
+
+### Парадные туфли Редорана на Robert
+
+IMPLEMENTED. Для `req_redoran_gala_shoes` переделаны колодка, боковины, перемычка и щиток. Мысок удлинён, перемычка отведена к подъёму. Бордовый щиток с двойной серебряной вышивкой опирается на подъём, овальная застёжка стоит у его основания. Переработаны внутренняя сторона у свода и стык с подошвой. Сцена содержит шесть материалов с упакованными картами цвета и нормалей. Игровая пара содержит 64 976 треугольников. [Исходная сцена](../assets/character_visuals/great_house_formal_footwear/Redoran_gala_textured.blend) · [Сравнение с концептом и вид на стопе](../assets/character_visuals/great_house_formal_footwear/Redoran_gala_comparison.jpg).
+
+Для версии до подгонки боковин: TESTED. Для обеих ног женского Robert проверены пересечения с поверхностью стопы и щиколотки в 44 позах. В отдельной сцене OpenMW осмотрены обе туфли спереди, сбоку, сверху и снизу, в стойке с юбкой, в шаге со штанами и сидя. Снимки показывают фактическую игровую модель. Мужская посадка остаётся UNTESTED. [Семь игровых ракурсов](../assets/character_visuals/great_house_formal_footwear/Redoran_gala_OpenMW.jpg) · [Открыть примерку на macOS](../assets/character_visuals/great_house_formal_footwear/Open_Redoran_Fitting.command).
+
+IMPLEMENTED. Края выреза, подкладка и кант на обеих туфлях подогнаны по боковым сечениям женской стопы Robert. Между перемычкой и пяткой кожа заворачивается к стопе от прежнего основания у подошвы. В сечении у середины свода боковой зазор от кожи стопы до наружного края уменьшен с 1,31–1,38 до 0,35 единицы модели. Обе ноги проверены на пересечения в 44 позах вне движка. Посадка новой версии в OpenMW остаётся UNTESTED. [До и после на стопе](../assets/character_visuals/great_house_formal_footwear/Redoran_gala_side_fit.jpg).
+
+IMPLEMENTED. Язычок имеет остроконечную верхушку, выступающие боковые углы и две плетёные серебряные полосы вокруг бордовой вставки. Корень щитка прикрывает овальная застёжка. После сравнения с игровым снимком свободную часть укоротили. После исправления стыка расстояние от центра застёжки до вершины составляет 3,97 единицы модели, наибольшая ширина щитка — 5,91. Основание язычка лежит поверх перемычки. При движении крепление под застёжкой следует за стопой. На каждой ноге в 44 позах проверены пересечения язычка и застёжки с деталями туфли. [Стык до и после](../assets/character_visuals/great_house_formal_footwear/Redoran_gala_tongue_joint.jpg). Изгиб вдоль подъёма и отворот боковых кромок сверены на женской стопе Robert. TESTED вне движка в 44 позах на каждой ноге. Повторный осмотр в OpenMW остаётся UNTESTED. [Язычок крупно рядом с концептом](../assets/character_visuals/great_house_formal_footwear/Redoran_gala_tongue.jpg).
+
+IMPLEMENTED. Под застёжкой лежит отдельная накладка из кожи со ступенчатым передним срезом. Нижний слой перемычки виден в прямоугольных выемках. Скругление и боковая грань среза смоделированы по всему контуру, строчка идёт вдоль края накладки. После боковой примерки максимальный выступ верхней поверхности относительно перемычки уменьшен с 0,365 до 0,146 единицы модели. Глубина ступеней в выкройке уменьшена на 31%, строчка повторяет новый срез. TESTED вне движка на женском Robert в 44 позах на каждой ноге. [Концепт, текстурированная и серая модели](../assets/character_visuals/great_house_formal_footwear/Redoran_gala_stepped_leather.jpg).
+
+### Черновая форма парадных туфель Хлаалу
+
+IMPLEMENTED / TESTED в OpenMW 0.51.0. Предмет `req_hlaalu_gala_shoes` использует текстурированную примерочную пару для надевания и отдельный NIF для мира. Обновлена иконка, к шести материалам подключены карты нормалей и блеска с mip-уровнями. В отдельной игровой сцене на данмерке Robert осмотрены обе стопы, наружная и внутренняя стороны, подошвы снизу, посадка с юбкой, шаг в штанах и поза сидя. Светлое пятно стельки на подошвах отсутствует. [Снимки из OpenMW](../assets/character_visuals/great_house_formal_footwear/Hlaalu_gala_OpenMW.jpg) · [Запуск примерки на macOS](../assets/character_visuals/great_house_formal_footwear/Open_Hlaalu_Fitting.command). Клавиша N переключает семь видов. Для этой примерки сохранена полная сетка Blender (138 644 треугольника на пару). Мужская примерка и замер стоимости отрисовки на группе NPC остаются открытыми.
+
+IMPLEMENTED в [текстурированной примерочной сцене](../assets/character_visuals/great_house_formal_footwear/Hlaalu_gala_textured.blend). Под подушечкой стопы увеличена толщина наружной подошвы. Обе туфли получили развёртку деталей, кожу индиго, тёплую подкладку, золотой кант по перемычке и трём сквозным ромбам, янтарь в оправе и наборный кожаный каблук. В сцену упакованы шесть пар карт цвета и касательных нормалей с каналами шероховатости и металличности. [Пять ракурсов, включая вид снизу и примерку на Robert](../assets/character_visuals/great_house_formal_footwear/Hlaalu_gala_textured_preview.jpg).
+
+TESTED вне движка. На прямом и трёх косых видах снизу стелька скрыта подошвой. Для обеих подошв в 44 позах проверено отсутствие пересечений со стопами и щиколотками женского Robert. В сохранённой сцене проверены развёртки, веса, встроенные изображения и подключения шейдеров. Просмотр именно этого файла в интерфейсе Blender остаётся UNTESTED.
+
+Предыдущая примерка без текстур — [Хлаалу, уточнённая посадка на подъёме](../assets/character_visuals/great_house_formal_footwear/Hlaalu_gala_fitted.blend). IMPLEMENTED в Blender. На обеих ногах перемычка расположена ближе к щиколотке, внутренний край мыска повторяет поперечный профиль стопы Robert. Для верха и оправы перенесены веса ближайших треугольников стопы. TESTED вне движка: в 44 положениях изменённые детали обеих туфель свободны от пересечений со стопами и щиколотками. В исходной позе проверена видимость пальцев под перемычкой с задних и косых верхних ракурсов. [Одинаковые ракурсы до и после](../assets/character_visuals/great_house_formal_footwear/Hlaalu_gala_fitted_comparison.jpg). UNTESTED в OpenMW.
+
+IMPLEMENTED в той же сцене. Передний край перемычки лежит на мыске с нахлёстом. Внутренний конец укорочен и пришит к боковине по общей линии. Рядом с подошвой боковина сглажена. TESTED вне движка: в 44 положениях обеих туфель по всей линии нахлёста сохранён контакт, пересечений изменённых деталей со стопами и щиколотками Robert не обнаружено. При повторной проверке сзади и сверху пальцы скрыты. [Стык с внутренней стороны до и после](../assets/character_visuals/great_house_formal_footwear/Hlaalu_gala_medial_seam.jpg).
+
+IMPLEMENTED в отдельной [сцене Blender](../assets/character_visuals/great_house_formal_footwear/Hlaalu_gala_blockout.blend). По [сравнению исходных моделей](../assets/character_visuals/great_house_formal_footwear/hlaalu_template_comparison.jpg) для новой примерки взяты подошва и низкий каблук парадной пары, стелька подогнана из сандалий Хлаалу. Закрытый мысок, задник и перемычка построены отдельно. На каждой перемычке три сквозных ромба и одна наружная оправа. Этот файл сохраняет первоначальный этап работы над формой.
+
+IMPLEMENTED в черновике. Перемычка пересекает подъём по диагонали. Три сквозных ромба ступенями спускаются к наружной ромбовидной оправе с выпуклой вставкой. Линия выреза задника огибает пятку и плавно опускается к стельке. Изнутри задник заходит вперёд чуть дальше, чем снаружи.
+
+TESTED вне движка. Сетка обеих туфель проверена на пересечения со стопами и щиколотками женского Robert в исходной позе, стойке, шаге, сидя и в восьми фазах бега. [Шесть ракурсов рядом с концептом](../assets/character_visuals/great_house_formal_footwear/Hlaalu_gala_blockout_views.jpg) · [Примерка на Robert](../assets/character_visuals/great_house_formal_footwear/Hlaalu_gala_blockout_fit.jpg). Материалы и нормали кожи и отделки теперь встроены в текстурированную примерочную сцену выше. Мужская посадка обновлённой версии ожидает игровой проверки.
+
+## Great House clothing construction sheets
+
+2026-12-05 · IMPLEMENTED / 2D DRAFT. У каждого из 18 комплектов есть дополнительный лист с видами сбоку и сзади в три четверти и с крупными планами края ткани. Для моделирования сверять с исходным анфасом и спинкой сторону запаха, длину слоёв, число застёжек и орнамент. Изнанка и подгиб, скрытые на исходнике, показаны как рабочий вариант конструкции. Посадка на Robert в движении проверяется для каждой конкретной модели.
+
+| Дом | Одежда горожанок | Одежда знати |
+|---|---|---|
+| Хлаалу | [Три комплекта](../assets/character_visuals/hlaalu_townswomen_v1/README.md#ракурсы-для-моделирования) | [Три комплекта](../assets/character_visuals/hlaalu_noblewomen_v1/README.md#ракурсы-для-моделирования) |
+| Телванни | [Три комплекта](../assets/character_visuals/telvanni_townswomen_v1/README.md#ракурсы-для-моделирования) | [Три комплекта](../assets/character_visuals/telvanni_noblewomen_v1/README.md#ракурсы-для-моделирования) |
+| Редоран | [Три комплекта](../assets/character_visuals/redoran_townswomen_v1/README.md#ракурсы-для-моделирования) | [Три комплекта](../assets/character_visuals/redoran_noblewomen_v1/README.md#ракурсы-для-моделирования) |
+
 ## Hlaalu noblewomen — 2026-11-17
 
 DECIDED scope: extend female Hlaalu clothing exploration to higher-status
@@ -1889,7 +2006,47 @@ civilian silhouettes. Construction/material response/jewelry fit, sitting/
 walking and native fit UNTESTED. No prior art, body/native geometry, NPC wardrobe,
 equipment/item mechanics or installed-game changes.
 
+2026-12-05 · IMPLEMENTED. Повседневные туфли Хлаалу (`req_hlaalu_daily_shoes`) сделаны по листу ХЗ1. Широкий скруглённый мысок разделён продольным швом, от бокового края открытого подъёма к подошве идёт косой шов. Каблук низкий, под ровную стопу Robert. Обе туфли используют Left Foot (16) и сохраняют видимую кожу персонажа в вырезе. Выдача для примерки — `lua rqclothes`. [ХЗ1 и модель](../assets/character_visuals/hlaalu_noblewomen_v1/daily_shoes.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Повседневные_туфли_Хлаалу.blend).
+
+TESTED вне движка. На мужском и женском теле Robert проверены обе стопы и щиколотки в 43 позах. Пересечений с обувью не выявлено, край подкладки совпадает с кантом. На женской модели проверены пять поз с тремя парами штанов и юбкой Х1. [Смешанные комплекты и вид после снятия](../assets/character_visuals/hlaalu_noblewomen_v1/daily_shoes_fitting.jpg). UNTESTED в запущенной игре.
+
+2026-12-05 · IMPLEMENTED. Туфли для приёмов Хлаалу (`req_hlaalu_reception_shoes`) сделаны по листу ХЗ2. У закрытого коричневого переда скруглённый мысок и три коротких шва, которые поднимаются от ранта к краю вставки. Низкий широкий каблук рассчитан на ровную стопу. Вырез открывает кожу самого персонажа. Обе туфли используют привязку Left Foot (16) и веса костей соответствующей ноги, как у сандалий Х1. Модель снятой пары имеет отдельную внутреннюю подкладку. Предмет доступен через `lua rqclothes`. [Сравнение с концептом](../assets/character_visuals/hlaalu_noblewomen_v1/reception_shoes.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Туфли_для_приёмов_Хлаалу.blend).
+
+TESTED вне движка. На мужском и женском теле Robert проверены обе стопы и щиколотки в 43 позах. Внутренняя обтачка стыкуется с кантом во всех этих позах. На женской модели проверены пять поз с тремя парами штанов и юбкой Х1. [Примерки](../assets/character_visuals/hlaalu_noblewomen_v1/reception_shoes_fitting.jpg). UNTESTED в запущенной игре.
+
+2026-12-05 · IMPLEMENTED. Торжественные туфли Хлаалу (`req_hlaalu_ceremony_shoes`) повторяют профиль ХЗ3. На коричневом кожаном переде виден продольный шов. Через подъём проходит отдельная прошитая перемычка, концы которой спускаются на боковины. Низкий каблук подходит для ровной стопы Robert. Обе туфли используют слот Left Foot (16) и сохраняют родную кожу персонажа в вырезе. Выдача для примерки — `lua rqclothes`. [ХЗ3 и модель](../assets/character_visuals/hlaalu_noblewomen_v1/ceremony_shoes.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Торжественные_туфли_Хлаалу.blend).
+
+TESTED вне движка. На мужском и женском теле проверены обе стопы и щиколотки в 43 позах. Периметр перемычки совпадает с передом туфли во всех позах, а верхняя поверхность и строчка остаются снаружи. Кант и внутренняя обтачка движутся вместе. Примерка с юбкой Х1 и тремя парами штанов в пяти позах прошла без пересечений. [Смешанные комплекты и босые стопы](../assets/character_visuals/hlaalu_noblewomen_v1/ceremony_shoes_fitting.jpg). UNTESTED в запущенной игре.
+
 ## Hlaalu ordinary townswomen — 2026-11-17
+
+2026-12-05 · IMPLEMENTED. The Х1 everyday sandals (`req_hlaalu_sandals`) have a broad forefoot strap, a sloping instep strap and a heel sling joined with small, domed brass rivets. The thin leather sole has a separate low heel lift. Both sexes use the same pair. The Shoes record attaches both sandals through Left Foot (16) and leaves Robert’s original toes and insteps visible, with the wearer's race and sex textures. The ground pair and inventory icon show empty sandals. Available with `lua rqclothes`. [Concept and fittings on two races](../assets/character_visuals/hlaalu_everyday/sandals.jpg) · [Packed Blender scene](../assets/character_visuals/clothing_review/Повседневные_сандалии_Хлаалу.blend).
+
+TESTED offline on both feet in 43 poses on each of the male and female Robert references. Skin cleared the sole, straps and rivets. Both ends of each cross strap reached the footbed, and the heel sling stayed joined at both side rivets. Five mixed poses with the Х1 skirt and three pairs of trousers cleared the sandals. Both native meshes, the three localized addon records and the material maps passed their checks. Live equip/remove and daylight appearance remain UNTESTED. [Mixed fittings and barefoot reference](../assets/character_visuals/hlaalu_everyday/sandals_fitting.jpg).
+
+2026-12-05 · IMPLEMENTED. The Х3 dress shoes (`req_hlaalu_dress_shoes`) follow the closed slip-ons in the modest best dress study. They have a centre-seamed dark-brown vamp, a short stitched tongue, a low curved opening and a broad heel under the level Robert foot. The instep shows the wearer's own skin. On Robert 0.3 the Right Foot skin contains both feet and the Left Foot skin is a one-triangle placeholder. The item claims only Left Foot (16). All 18 leather surfaces use that attachment filter and retain their original per-side bone weights. This fit targets the active Robert body. The dropped and inventory-inspection pair has recessed leather insoles. Both sexes use the same shoes. Available with `lua rqclothes`. [Concept and model](../assets/character_visuals/hlaalu_good_dress/dress_shoes.jpg) · [Blender fitting](../assets/character_visuals/clothing_review/Выходные_туфли_Хлаалу.blend).
+
+The tongue is cut in one piece with the vamp. The centre seam and calfskin grain continue to its rounded crown. A narrow rolled edge turns inside onto the leather facing, which shares the edge’s vertex positions and weights. Both shoes passed the facing-to-edge and facing-to-vamp checks in 43 poses. [Tongues before and after](../assets/character_visuals/hlaalu_good_dress/tongue_fit.jpg).
+
+TESTED offline on both feet in 43 poses each on female and male Robert. All shoe surfaces cleared the foot and ankle meshes. The neutral-pose underside test covered both soles, including the arch. Five female mixed fitting poses with the Grazelands, coastal and Erabenimsun trousers and the Х1 skirt found no intersections. The two NIFs passed the OpenMW reader, and the localized Shoes and BODY references were checked in all three addons. Live equipment transitions and daylight material appearance remain UNTESTED. [Mixed fittings and bare-foot removal reference](../assets/character_visuals/hlaalu_good_dress/dress_shoes_fitting.jpg).
+
+2026-12-05 · IMPLEMENTED. The Х2 work shoes (`req_hlaalu_work_shoes`) follow the closed brown lace-up pair on the front and profile sheets. The Grazelands last supplies the starting foot shape. The lower opening, stitched quarters and plain creased vamp follow the Hlaalu design. The low heel and continuous outsole fit the stock level foot. The quarters now follow the ankle on the medial and lateral sides below the bound opening. At bind height 6.5, the right upper spans 4.73 units across a 4.28-unit Robert foot, down from 5.83. Both feet cleared the revised upper and binding in the 43 sampled female and male poses. [Front and three-quarter comparison](../assets/character_visuals/hlaalu_workwear/ankle_fit.jpg). Both sexes use the same shoes. The dropped pair has a recessed lining and supplies the inventory inspection model. The fitting command is `lua rqclothes`. [Concept and model](../assets/character_visuals/hlaalu_workwear/work_shoes.jpg) · [Packed Robert scene](../assets/character_visuals/clothing_review/Рабочие_башмаки_Хлаалу.blend).
+
+TESTED offline on Robert. After a Blender fitting exposed the arch piercing the outsole, the heel block height was reduced from 1.99 to 0.81 native units and the sole brought down beneath the arch. All worn surfaces cleared the complete female and male Dunmer ankle and foot meshes in 43 sampled poses, including 32 run phases. The underside regression test reproduces the former clipping. [Before and after from below and in profile](../assets/character_visuals/hlaalu_workwear/heel_clearance.jpg). The full pair cleared Grazelands, coastal and Erabenimsun trousers and the Х1 skirt in five female fitting poses. Both NIFs passed OpenMW's native reader. Runtime lighting and equip/remove transitions remain UNTESTED. [Mixed fittings](../assets/character_visuals/hlaalu_workwear/work_shoes_fitting.jpg).
+
+2026-12-03 · IMPLEMENTED, first female Robert fitting from Х1. The everyday
+skirt (`req_hlaalu_town_skirt`) uses the ordinary Skirt slot. The slate-blue
+cloth has broad vertical pleats, an overlapping front panel, a brown bound
+hem and a narrow belt with a rectangular buckle. The skirt, trim, leather
+and buckle have their own colour and normal materials. The localized item is
+available for fitting. The shirt and ochre waistcoat remain concept art.
+[Editable skirt on Robert](../assets/character_visuals/hlaalu_everyday/skirt.blend) ·
+[Concept, rest views and sampled animation poses](../assets/character_visuals/hlaalu_everyday/skirt_fitting.jpg).
+
+The pose study combines the worn NIF with the Zainab and Erabenimsun shirts.
+Parts of the belt show through the Zainab shirt in front and the garments
+intersect around the hip in the seated sample. Native mixed-set and material
+checks remain UNTESTED.
 
 Requested scope: Hlaalu clothing in the continuing female Body3 studies. The
 initial batch focuses on ordinary townspeople. IMPLEMENTED / 2D DRAFT: [three
@@ -1917,6 +2074,49 @@ silhouettes. Exact drape/panel/clasp construction, sitting/walking/native fit
 remain UNTESTED. No prior art, body/native geometry, NPC wardrobe/equipment,
 item mechanics or installed-game changes.
 
+2026-12-05 · IMPLEMENTED. Туфли знати Телванни (`req_tel_n1_daily_shoes`) сделаны по повседневному костюму ТЗ1. На передних боковинах две короткие косые строчки. Дугообразная накладка охватывает пятку и соединяется с верхом по всему краю. В глубоком вырезе видна собственная стопа персонажа. Пара использует Left Foot (16) и раздельные веса для обеих ног. Выдача для примерки — `lua rqclothes`. [Концепт и готовая пара](../assets/character_visuals/telvanni_noblewomen_v1/n1_daily_shoes.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Туфли_знати_Телванни.blend).
+
+TESTED вне движка. На мужском и женском теле Robert проверены обе стопы и щиколотки в 43 позах. Пересечений с обувью, разрывов у задника и расхождения обтачки с кантом не обнаружено. На женской модели в пяти позах также проверены юбка Т1 и штаны Грейзленда, побережья и Эрабенимсун. [Примерки](../assets/character_visuals/telvanni_noblewomen_v1/n1_daily_shoes_fitting.jpg) · [Швы и форма](../assets/character_visuals/telvanni_noblewomen_v1/n1_daily_shoes_detail.jpg).
+
+2026-12-05 · IMPLEMENTED. Туфли для приёмов Телванни (`req_tel_n2_reception`) сделаны по переднему и боковому видам ТЗ2. У тёмно-коричневых туфель низкий округлый мысок и отдельная прошитая передняя деталь. Две тонкие дуги на кожаной боковине переданы тиснением в цветовой карте и карте нормалей. В вырезе видна стопа Robert. Пара закреплена через Left Foot (16), у каждой туфли веса своей ноги. Выдача для примерки — `lua rqclothes`. [Сравнение с ТЗ2](../assets/character_visuals/telvanni_noblewomen_v1/n2_reception.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Туфли_для_приёмов_Телванни.blend) · [Швы и форма](../assets/character_visuals/telvanni_noblewomen_v1/n2_reception_detail.jpg).
+
+TESTED вне движка. На мужской и женской моделях Robert в 43 позах проверены обе стопы и щиколотки, а также швы передней накладки и обтачки. Пересечений и расхождения швов не обнаружено. На женской модели проверены пять поз с юбкой Т1 и тремя парами штанов. [Примерки с другими комплектами](../assets/character_visuals/telvanni_noblewomen_v1/n2_reception_fitting.jpg).
+
+2026-12-05 · IMPLEMENTED. Торжественные туфли Телванни (`req_tel_n3_ceremony`) завершают ряд ТЗ1–ТЗ3. Две косые линии, видные на боковом листе ТЗ3, переданы неглубокими складками пришитой кожаной полосы. Отдельно проработаны изогнутый шов у пятки, низкий каблук и скруглённый мысок. В вырезе видна собственная стопа Robert. Обе туфли крепятся через Left Foot (16) с весами соответствующей ноги. Выдача для примерки — `lua rqclothes`. [Сравнение с ТЗ3](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremony.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Торжественные_туфли_Телванни.blend) · [Полоса и швы крупным планом](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremony_detail.jpg).
+
+TESTED вне движка. На мужской и женской моделях Robert в 43 позах проверены обе стопы и щиколотки, посадка полосы на подъёме и стык канта с обтачкой. Пересечений со стопой и расхождения швов не обнаружено. На женской модели проверены пять поз с юбкой Т1 и штанами Грейзленда, побережья и Эрабенимсун. [Примерки и вид после снятия](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremony_fitting.jpg).
+
+### Торжественное платье Телванни ТЗ3
+
+2026-12-06 · IMPLEMENTED для примерки. В основу лёг [концепт ТЗ3, вид спереди и сзади](../assets/character_visuals/telvanni_noblewomen_v1/telvanni_noble_ceremonial.png). Поверх длинного бирюзового платья лежат коричневые полотнища с вышивкой. Диагональный запах держится на трёх боковых застёжках. Драпировка с одного плеча переходит на спину. Для тканей, отделки, кожи и украшений сделаны карты нормалей.
+
+При повторном сравнении с ТЗ3 изменён крой. Три коричневых полотнища с разной линией подола огибают бёдра. Кромки подвёрнуты, тёмная боковая пола закрывает просвет до нижней юбки, а два бирюзовых отворота видны спереди и со спины. Пояс поднимается ко второй застёжке. От плечевой броши драпировка огибает руку и спускается по диагонали спины к правой пройме. Ветви вышивки размещены по крою верхнего полотнища. [Концепт и экспортированная модель в двух ракурсах](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Торжественное_платье_Телванни.blend).
+
+IMPLEMENTED. На груди заложены косые складки от плечевой застёжки, у пояса отдельная сборка соединяет среднюю и нижнюю броши. Узкий вырез воротника открывает тёмную вставку у горла. У трёх светлых кабошонов и оправ настроен блик. Верхнее полотнище получило отдельную развёртку для двух разных ветвей вышивки спереди и сзади. Орнамент, основа парчи и карты нормалей включены в сцену Blender. [Концепт, предыдущий и новый крой крупно](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_details.jpg).
+
+IMPLEMENTED. Лиф и пояс приталены по сечениям женского тела Robert. Ширина платья на уровне талии уменьшена примерно на 14%, ширина рукава в нижней части предплечья примерно на треть. Изогнутый кант проходит по ткани к манжете с двумя узкими рядами отделки. TESTED вне игры. В стойке, шаге и сидя манжеты и пояс свободны от пересечений с телом. [Концепт и сравнение посадки до и после](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_tailoring.jpg).
+
+Предыдущая примерка с креплением у проймы. Со спины накидка сужалась к противоположной пройме. Её конец на лифе удерживала узкая коричневая перемычка с двумя поперечными закрепками. Ширина складок постепенно уменьшается к креплению. Боковые линии лифа и юбки плавнее сходятся к поясу. TESTED вне игры на экспортированной модели. Вся концевая кромка остаётся под перемычкой в стойке, шаге, сидя и с разведёнными руками. [Крепление до и после](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_back_attachment.jpg) · [Крепление в двух позах](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_back_poses.jpg) · [Переход к талии](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_waist.jpg).
+
+IMPLEMENTED. Под грудью лиф прилегает ближе к телу. На задней стороне юбки запас уменьшен от ягодиц до середины бедра с плавным переходом к свободному подолу. TESTED вне игры. В стойке среднее расстояние между видимыми боковыми контурами в отмеченных зонах уменьшилось на 68% спереди и на 46% сзади. Результаты проверки пересечений ткани с телом и обувью совпали с предыдущим кроем в стойке, шаге и сидя. [Профиль до и после с контуром Robert](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_profile.jpg).
+
+IMPLEMENTED. Слева из-под нижней кромки пояса выходит длинный бирюзовый отворот с подкладкой. Парные стёганые накладки с округлым кантом проходят по передней и задней сторонам каждого предплечья. Контур лифа и косые складки поверх груди смягчены. [Изменения кроя в трёх ракурсах](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_construction_fit.jpg) · [Рельеф одного рукава с обеих сторон](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_forearms.jpg).
+
+DECIDED / IMPLEMENTED. По результату примерки восстановлена короткая накидка с провисанием между лопатками. Собранный конец ткани у правой проймы прихвачен небольшой овальной брошью со светлым кабошоном и выпуклым металлическим ободком. Боковой отворот юбки по-прежнему выходит из-под пояса. [Вид со спины до и после](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_back_brooch.jpg).
+
+IMPLEMENTED. По крупным планам плеча на конструктивном листе ТЗ3 выполнена вышивка с разветвлёнными золотистыми стеблями. У передней броши побеги идут вдоль широких складок. На спине ветви поднимаются от нижнего края к плечу. Стебли имеют округлое сечение, тонкие кончики и следуют поверхности и костным весам ткани. По краю проходит узкий кант. [Концепт и примерка вышивки спереди и сзади](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_shawl_embroidery.jpg).
+
+IMPLEMENTED. Накидка огибает верх рукава одной округлой поверхностью. По спине проходят две мягкие складки, нижний край плавно поднимается к правой броши. Вышивка и кант посажены на новую геометрию. TESTED вне игры. На экспортированной модели лицевая поверхность накидки не пересекает рукава и лиф в стойке, шаге, сидя и с разведёнными руками. Форму проверили в заднем ракурсе три четверти с материалами и с однотонным материалом. [Сравнение геометрии до и после](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_shawl_shape.jpg).
+
+TESTED вне игры. В стойке, шаге, сидя и с разведёнными руками брошь закрывает все 35 вершин концевой кромки в задней проекции. В стойке и проверенном шаге полотно накидки не пересекается с телом. Для бокового отворота в четырёх позах ранее проверены выход из-под пояса и видимость средней линии поверх юбки.
+
+IMPLEMENTED. Задние полотнища и бирюзовая нижняя юбка спускаются от бедра с небольшим расширением, ниже колена их кромки близки к вертикали. Форма согласована по всем слоям и канту. TESTED вне игры. На проверенном кадре шага у нижней юбки и внутренней коричневой полы устранены пересечения с правым коленом и щиколоткой. [Вид сбоку до и после](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_skirt_fall.jpg).
+
+IMPLEMENTED. По рисунку ТЗ3 ворот перекроен как короткая стойка с подвёрнутой нижней кромкой. Сзади видны две линии шва, спереди края обрамляют бирюзовую вставку с овальным камнем. TESTED вне игры. В стойке и на 68 кадрах ходьбы, бега, спринта и посадки стойка свободна от пересечений с шеей, верхом груди, головой и волосами примерочной модели. [Концепт и ворот до и после в трёх ракурсах](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_collar.jpg).
+
+Женская модель Robert использует общую категорию Dress. Для примерки через `lua rqclothes` доступны платье `req_tel_n3_gown` и туфли `req_tel_n3_ceremony`. TESTED вне игры, в стойке, шаге и сидя: с торжественными туфлями Телванни и парадной обувью Хлаалу пересечений подола с обувью нет. KNOWN ISSUE: обнаружены пересечения с телом, в частности у пройм, а сидя — у бедра и полотнищ. UNTESTED в OpenMW, создание окна OpenGL завершилось ошибкой. [Примерки с двумя комплектами обуви](../assets/character_visuals/telvanni_noblewomen_v1/n3_ceremonial_gown_fitting.jpg).
+
+
 ## Redoran noblewomen — 2026-11-17
 
 DECIDED scope: extend the female Redoran clothing exploration to higher-status
@@ -1929,6 +2129,18 @@ symbolism and NPC/item assignments remain unapproved. Visual QA covers six
 figures/captions/coverage/flat shoes and related but distinct silhouettes.
 Construction, sitting/walking/native fit remain UNTESTED. No previous art,
 body/native geometry, NPC wardrobe, item mechanics or installed-game changes.
+
+2026-12-05 · IMPLEMENTED. Туфли знати Редорана (`req_redoran_n1_noble_shoes`) сделаны по повседневному костюму РЗ1. На передней кожаной детали продольная строчка доходит до кончика мыска. Поперечные швы по сторонам и косая линия соединения с боковиной читаются в профиль. Низкий каблук рассчитан на обычную постановку стопы Robert, в вырезе видна кожа персонажа. Обе туфли используют Left Foot (16) и веса костей соответствующей ноги. Выдача для примерки — `lua rqclothes`. [РЗ1 и модель](../assets/character_visuals/redoran_noblewomen_v1/n1_noble_shoes.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Туфли_знати_Редорана.blend) · [Швы и форма](../assets/character_visuals/redoran_noblewomen_v1/n1_noble_shoes_detail.jpg).
+
+TESTED вне движка. На двух телах Robert в 43 позах проверены обе стопы и щиколотки, крепление передней детали и соединение канта с внутренней обтачкой. Пересечений и расхождения швов не обнаружено. В пяти позах на женской модели проверены юбка Телванни Т1 и штаны Грейзленда, побережья и Эрабенимсун. [Примерки с другими комплектами](../assets/character_visuals/redoran_noblewomen_v1/n1_noble_shoes_fitting.jpg).
+
+2026-12-05 · IMPLEMENTED. Туфли для приёмов Редорана (`req_redoran_n2_reception`) сделаны по листу РЗ2. Широкая кожаная перемычка огибает подъём, её короткие концы пришиты к боковинам. Закруглённый язычок выкроен вместе с передом. На мыске проходит поперечный шов, а низкий каблук рассчитан на обычную постановку стопы Robert. Обе туфли крепятся через Left Foot (16) с весами своей ноги. Выдача для примерки — `lua rqclothes`. [РЗ2 и готовая пара](../assets/character_visuals/redoran_noblewomen_v1/n2_reception.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Туфли_для_приёмов_Редорана.blend) · [Перемычка и швы](../assets/character_visuals/redoran_noblewomen_v1/n2_reception_detail.jpg).
+
+TESTED вне движка. На мужском и женском теле Robert проверены обе стопы и щиколотки в 43 позах. Периметр перемычки совпадает с верхом, края канта и обтачки сходятся без щели. На женской модели в пяти позах проверены юбка Телванни Т1 и штаны Грейзленда, побережья и Эрабенимсун. [Примерки с другими комплектами](../assets/character_visuals/redoran_noblewomen_v1/n2_reception_fitting.jpg).
+
+2026-12-05 · IMPLEMENTED. Торжественные туфли Редорана (`req_redoran_n3_ceremony`) завершают ряд РЗ1–РЗ3. Широкая передняя деталь соединяется с боковинами по косой двумя рядами строчки. Тонкие дуги на кожаном мыске переданы цветом и картой нормалей. Низкий каблук подходит под обычную постановку стопы Robert. Обе туфли крепятся через Left Foot (16), в вырезе видна кожа персонажа. Для примерки используется `lua rqclothes`. [РЗ3 и готовая пара](../assets/character_visuals/redoran_noblewomen_v1/n3_ceremony.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Торжественные_туфли_Редорана.blend) · [Крупный план мыска и швов](../assets/character_visuals/redoran_noblewomen_v1/n3_ceremony_detail.jpg).
+
+TESTED вне движка. У окончательного варианта мысок плавно скруглён от ранта до подъёма. На мужской и женской моделях Robert в 43 позах проверены обе стопы и щиколотки, а также передний шов и стык канта с обтачкой. Пересечений со стопой и расхождения швов не обнаружено. На женской модели в пяти позах проверены юбка Телванни Т1 и штаны Грейзленда, побережья и Эрабенимсун. [Примерки с другими комплектами](../assets/character_visuals/redoran_noblewomen_v1/n3_ceremony_fitting.jpg).
 
 ## Redoran ordinary townswomen — 2026-11-17
 
@@ -1943,6 +2155,29 @@ closed shoes and civilian silhouettes. Pleat/seam/yoke/apron construction,
 sitting/walking and native fit remain UNTESTED. No existing art, body/native
 geometry, NPC wardrobe/equipment or installed-game changes.
 
+2026-12-03 · IMPLEMENTED / 3D DRAFT. [Р1 editable skinned outfit](../assets/character_visuals/redoran_townswomen_v1/r1/redoran_everyday.glb)
+follows the everyday sheet. The jacket uses the Robert-fitted Grazelands shirt block,
+with a cut-in madder yoke, centre placket, three toggles, cuffs, belt and flared tails.
+The calf-length skirt has front and back pleats and a narrow woven hem stripe.
+Seven materials include embedded colour and tangent-normal maps.
+The [front, back and stride fitting](../assets/character_visuals/redoran_townswomen_v1/r1/redoran_everyday.jpg)
+uses Robert and existing Grazelands shoes for scale. The GLB contains the garments and skeleton.
+Game integration, seated fit and mixed outfits are UNTESTED.
+
+2026-12-05 · IMPLEMENTED. У повседневных ботинок Редорана из Р1 (`req_redoran_everyday_boots`) короткое кожаное голенище с обтачкой, фигурные швы вокруг пятки, округлый мысок и низкий каблук. Обе стороны пары используют слот Left Foot (16) на Robert и веса костей соответствующей ноги. У снятой пары видна внутренняя подкладка. Выдача для примерки — `lua rqclothes`. [Р1 и готовая обувь](../assets/character_visuals/redoran_townswomen_v1/everyday_boots.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Повседневные_ботинки_Редорана.blend).
+
+TESTED вне движка. Посадка на обеих ногах проверена в 43 позах на каждом из двух тел Robert. Стопы и щиколотки не пересекаются с ботинками. Обтачка и кант голенища сохраняют общий край. В пяти женских позах проверены юбка Хлаалу и штаны Грейзленда, побережья и Эрабенимсун. [Примерки с другими комплектами](../assets/character_visuals/redoran_townswomen_v1/everyday_boots_fitting.jpg) · [Жакет и юбка Р1 с собственной обувью](../assets/character_visuals/redoran_townswomen_v1/r1/r1_boots_outfit.jpg). Надевание, снятие и вид кожи при игровом освещении остаются UNTESTED в OpenMW.
+
+2026-12-05 · IMPLEMENTED. Выходные туфли Редорана из Р3 (`req_redoran_dress_shoes`) имеют низкий каблук, открытый подъём и отдельный округлый кожаный мысок с двумя рядами строчки. Косой шов соединяет перед с боковиной, дугообразный шов обводит пятку. В вырезе видна собственная стопа Robert. Обе стороны пары используют Left Foot (16) и веса костей соответствующей ноги. Выдача для примерки — `lua rqclothes`. [Р3 и игровая модель](../assets/character_visuals/redoran_townswomen_v1/dress_shoes.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Выходные_туфли_Редорана.blend).
+
+TESTED вне движка. Посадка на обеих ногах проверена в 43 позах на мужской и женской моделях Robert. Между стопой и обувью не выявлено пересечений. Край мыска совпадает с передом во всех позах, внутренняя обтачка выреза сходится с кантом. Пять женских поз проверены с юбкой Х1 и тремя парами штанов. [Примерки с другими комплектами](../assets/character_visuals/redoran_townswomen_v1/dress_shoes_fitting.jpg). UNTESTED в запущенной игре.
+
+2026-12-05 · IMPLEMENTED. Рабочие ботинки Р2 (`req_redoran_artisan_boots`) завершают тройку обуви с листов Р1–Р3. По боковому виду Р2 сделаны широкий отрезной мысок с одинарной строчкой, фигурные боковые швы и низкий наборный каблук. Скрытый под брюками край короткого голенища выполнен гладким, с внутренней кожаной обтачкой. Обе стороны пары закреплены через Left Foot (16) и используют веса костей своей ноги. Выдача для примерки — `lua rqclothes`. [Р2 и готовая пара](../assets/character_visuals/redoran_townswomen_v1/artisan_boots.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Рабочие_ботинки_Редорана.blend).
+
+TESTED вне движка. На мужском и женском Robert в 43 позах проверены обе стопы и щиколотки. Край отрезного мыска и стык канта с обтачкой сохраняют контакт. В пяти женских позах проверены юбка Х1 и штаны Грейзленда, побережья и Эрабенимсун. [Примерки с другими комплектами](../assets/character_visuals/redoran_townswomen_v1/artisan_boots_fitting.jpg). UNTESTED в игре.
+
+2026-12-05 · IMPLEMENTED / TESTED вне движка. На Р2 боковина плавно переходит в подъём и голенище. Отрезной мысок вшит по локальному разрезу, рант огибает его по ровной линии. На обеих сторонах проверены форма при однотонном освещении, стык швов с текстурой, посадка на двух телах Robert в 43 позах и сочетания с другими комплектами. [Крупный план до и после](../assets/character_visuals/redoran_townswomen_v1/artisan_boots_sides.jpg).
+
 ## Telvanni ordinary townswomen — 2026-11-17
 
 DECIDED scope: female Body3 clothing for ordinary Telvanni townspeople; mage
@@ -1956,6 +2191,27 @@ Visual QA covers six figures/captions/coverage/closed shoes and civilian
 silhouettes. T1 material-caption typo corrected via image_gen; provenance kept.
 Seam/fastener/pocket construction, movement/sitting/native fit remain UNTESTED.
 No existing art, body/native geometry, NPC wardrobe or installed-game changes.
+
+2026-12-03 · IMPLEMENTED / 3D DRAFT. The first T1 fitting is the separate
+calf-length skirt on stock Robert. A curved overlapping front panel carries
+a narrow umber binding over a closed moss-grey shell. Both materials have
+tangent normals. The female fitting item `req_tel_t1_skirt` uses the ordinary
+Skirt worn part and Groin BODY in all three addons. The palette and cut remain
+provisional. [Editable skinned mesh](../assets/character_visuals/telvanni_townswomen_v1/telvanni_t1_skirt.glb)
+· [Offline fitting with the Zainab shirt](../assets/character_visuals/telvanni_townswomen_v1/t1_skirt_fitting.jpg).
+OpenMW mixed-set fitting and worn normal intensity remain UNTESTED.
+
+2026-12-05 · IMPLEMENTED. Повседневные туфли Т1 (`req_tel_t1_shoes`) сделаны по основному и боковому листам Телванни. Продольный шов проходит от мыска через отдельную накладку на подъёме. По бокам накладки проложены две дуги строчки. У туфель низкий наборный каблук, в вырезе видна стопа Robert. Обе стороны пары закреплены в слоте Left Foot (16) и используют веса костей своей ноги. Выдача для примерки — `lua rqclothes`. [Концепт и готовая пара](../assets/character_visuals/telvanni_townswomen_v1/t1_shoes.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Повседневные_туфли_Телванни.blend).
+
+TESTED вне движка. На мужском и женском теле Robert в 43 позах проверены обе стопы, щиколотки, общий шов накладки и стык канта с обтачкой. В пяти женских позах проверены юбка Т1, штаны Грейзленда, побережья и Эрабенимсун. [Примерки](../assets/character_visuals/telvanni_townswomen_v1/t1_shoes_fitting.jpg) · [Боковины с кожей и без текстуры](../assets/character_visuals/telvanni_townswomen_v1/t1_shoes_detail.jpg). Игровая примерка остаётся UNTESTED.
+
+2026-12-05 · IMPLEMENTED. Рабочие башмаки Телванни Т2 (`req_tel_t2_work_shoes`) повторяют округлый мысок с поперечным швом и фигурные накладные боковины с листа ремесленницы. Гладкое голенище с кожаной обтачкой заходит под манжету рабочих штанов Грейзленда. Низкий каблук рассчитан на обычную постановку стопы Robert. Обе стороны пары закреплены в слоте Left Foot (16) и используют веса костей своей ноги. Выдача для примерки — `lua rqclothes`. [Концепт и готовая пара](../assets/character_visuals/telvanni_townswomen_v1/t2_work_shoes.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Рабочие_башмаки_Телванни.blend).
+
+TESTED вне движка. На мужском и женском теле Robert проверены обе стопы и щиколотки в 43 позах. Накладные боковины сохраняют контакт по всему контуру, обтачка сходится с кантом. В пяти женских позах проверены штаны Грейзленда, побережья и Эрабенимсун и юбка Т1. [Примерки](../assets/character_visuals/telvanni_townswomen_v1/t2_work_shoes_fitting.jpg) · [Боковины крупным планом](../assets/character_visuals/telvanni_townswomen_v1/t2_work_shoes_detail.jpg). Игровая примерка остаётся UNTESTED.
+
+2026-12-05 · IMPLEMENTED. Выходные туфли Телванни Т3 (`req_tel_t3_dress_shoes`) завершают тройку городской обуви Т1–Т3. Глубокий вырез открывает подъём собственной стопы персонажа. Верх отделан тонким кожаным кантом, задник пришит по косой, под пяткой низкий наборный каблук. Обе туфли занимают один дополнительный слот Left Foot (16). Для примерки используется `lua rqclothes`. [Сравнение с концептом](../assets/character_visuals/telvanni_townswomen_v1/t3_dress_shoes.jpg) · [Сцена Blender](../assets/character_visuals/clothing_review/Выходные_туфли_Телванни.blend).
+
+TESTED вне движка. На мужской и женской моделях Robert в 43 позах проверены пересечения со стопой и щиколоткой, крепление задника, обтачка и кант. В пяти положениях проверены стыки с юбкой Телванни и тремя парами штанов. [Примерки](../assets/character_visuals/telvanni_townswomen_v1/t3_dress_shoes_fitting.jpg) · [Крупный план с текстурой и без](../assets/character_visuals/telvanni_townswomen_v1/t3_dress_shoes_detail.jpg).
 
 ## Ashlander wise women, Mabrigash and travel clothes — 2026-11-17
 
@@ -1976,6 +2232,511 @@ headgear/goggles, sitting/walking/casting and native fit are UNTESTED. No armor
 models, body/native geometry, NPC wardrobe/equipment or installed-game changes.
 
 The practical М study subsequently became the [Mabrigash wrap tunic](#mabrigash-wrap-tunic).
+
+### Ashlander front closures and collars
+
+2026-12-04 · IMPLEMENTED. The wise woman's teal collar crosses at the throat, with a wider stepped ochre trim on the shoulders. The Erabenimsun shirt has a notched stand collar, a central bow and a patterned placket that reaches the shoulder clear of the bow. The Ashlands coat has a continuous shoulder-to-sash lapel and two bows. On the coastal mantle the front panels overlap below the horn toggle, with the stepped hem visible on both levels.
+
+The four native female meshes and matching Blender fitting scenes carry the revised shapes. Front and three-quarter views, a walking frame and a seated frame were inspected on the Robert rig outside the engine. A fresh OpenMW fitting of these revisions is pending. [Concept, previous mesh and revised mesh](../assets/character_visuals/ashlander_front_details_20261204.jpg).
+
+2026-12-05 · IMPLEMENTED. The two side closures of the Ashlands coat tie across a narrow bound edge on the wearer's left, running from the diagonal lapel down into the sash. Each cord has two sewn-in ends, downward loops and hanging tails. The facing and cords follow the coat's local skin weights. On the Robert rig the four attachment points stayed within 0.046 model units of their cloth anchors across standing, sitting, 12 walking and 32 running samples. The native mesh and packed fitting scene carry the same closure. [Concept, previous closure and revised fitting](../assets/character_visuals/ashlands_road/coat_side_ties.jpg).
+
+2026-12-05 · IMPLEMENTED. The upper end of the Ashlands coat's diagonal facing turns into the collar binding on the wearer's left. The narrower side binding joins it above the top tie. The six vertices across the end of the lapel stayed within 0.121 model units of the collar fold in the bind pose, idle, seated, 12 walking and 32 running samples. [Shoulder from above with and without the headwrap, and in a walking pose](../assets/character_visuals/ashlands_road/coat_shoulder.jpg).
+
+### Wise woman and Mabrigash seer robes
+
+2026-12-05 · DECIDED / IMPLEMENTED. Both robe skirts use a constant-width facing referenced to the visible chest facing. The sew line is offset from the actual free edge in three dimensions. In 62 transverse sections per skirt, measured along the fabric from the hem area to the sash, the wise woman facing is 3.05–3.13 native units wide and the seer facing is 3.08–3.14. Both sewn joins stay closed in 79 offline Robert poses. [Frontal and three-quarter views](../assets/character_visuals/ashlander_ritual_robes/robe_facing_width.jpg).
+
+2026-12-05 · DECIDED / IMPLEMENTED. On both robes the turned facing follows the free edge from the bodice, beneath the sash, down to the woven hem. Its width at the waist follows the bodice facing. The lower facing replaces the corresponding section of the outer skirt panel and uses the upper facing’s fabric, with the grain along the edge. The sewn side shares positions and bone weights with the skirt. The two sides of the sewn join remained coincident in all 79 offline Robert poses. [Front three-quarter comparison and waist details](../assets/character_visuals/ashlander_ritual_robes/robe_facing_continuity.jpg).
+
+2026-12-05 · IMPLEMENTED. The outer panel now follows the dressed Robert hip below the sash on both robes. The eased edge and its underlap follow the same hip contour. The original fitting below checked cloth against cloth. In the revised fitting the skin and underwear tie are fully covered in frame 1, idle, walking, running and ordinary sitting from three oblique angles. The two panels clear each other in 78 of 79 offline skeletal poses. See the [reported view before and after](../assets/character_visuals/ashlander_ritual_robes/robe_hip_clearance.jpg) and the [remaining deep-flexion contact](../KNOWN_ISSUES.md#ashlander-female-role-and-road-clothes--2026-11-17).
+
+2026-12-05 · DECIDED / IMPLEMENTED. Both robe skirts and both Ahemmusa linen dresses carry the bodice overlap through the sash to one free, turned edge at the hem. The underlap extends behind that edge. The opposite hip has a shallow drape and a continuous hem. The green hip wrap covers the upper part of the linen overlap. The patterned borders follow the revised cut. Offline checks on the worn NIFs found no intersections of the exposed lip or outer panel with the underlap at the revised opening in 79 Robert poses per garment. The robe borders met the skirt at the same skinned positions in idle, a walking sample and sitting. [Waist and hem before and after on all four garments](../assets/character_visuals/ashlander_ritual_robes/skirt_wrap_fitting.jpg).
+
+2026-12-05 · IMPLEMENTED. The wool gathers immediately below the sash across the back and flanks of each robe. Ridges of different widths and lengths fade over the upper hips. The folds are shaped in the worn meshes and fitting scenes so they follow the existing skinning and respond to light. In ten sampled Robert poses per robe the sash cleared the underlying skirt, bodice and body at every sampled sash vertex and triangle centre. [Rear silhouettes and waist details](../assets/character_visuals/ashlander_ritual_robes/robe_waist_gathers.jpg).
+
+2026-12-05 · IMPLEMENTED. Both robe foundations use a low-contrast wool weave in the diffuse and normal maps. The charcoal skirt has a revised unwrap. In the rear idle view its area-weighted median stretch ratio fell from 1.42 to 1.14. The teal wool uses fine crossed yarns across the skirt and bodice. [Matched rear views and cloth detail](../assets/character_visuals/ashlander_ritual_robes/robe_wool_before_after.jpg).
+
+2026-12-05 · DECIDED / IMPLEMENTED. The seer’s dark under-robe must read as a finished wrap garment with the plum cape hidden. Its neck opening is fitted to the Robert body. One continuous faced edge runs from the tucked underlap around the nape, crosses at the front V and continues diagonally into the sash. Its turned margins and wool grain follow the length of the strip. This replaces the broad collar base and separate chest strip that relied on the cape to cover their ends. The cape and garment still share their existing robe slot. Compared the base garment from the front, back and above, then restored the cape in the same fitting pose. In 79 sampled poses the lower end remained under the belt and the sampled chest section cleared the bodice. [Base garment with and without the cape](../assets/character_visuals/ashlander_ritual_robes/seer_robe_without_cape.jpg).
+
+2026-12-05 · IMPLEMENTED. The seer’s right cape hem spans the bodice and sleeve in a shallow curve. The cloth and serpent border share their seam and spread the arm movement across the shoulder. The V collar turns under the cape. The visible diagonal facing follows the bodice between the clasped side and the opposite waist, with both ends concealed. Compared the reported front and rear views in fitting frame 1. In 79 sampled Robert poses the cape seam stayed coincident, and the top and bottom ends of the facing stayed behind the cape and sash in front projection. [Frame 1 comparison and original concept](../assets/character_visuals/ashlander_ritual_robes/seer_cape_drape_and_overlap.jpg).
+
+2026-12-05 · IMPLEMENTED. The seer’s plum cape uses a continuous UV layout fitted to the dressed Robert surface in idle. The serpent border follows its measured arc and local width up to the shoulder clasps. Across the front panel the area-weighted median of maximum to minimum UV stretch in idle fell from 4.48 to 1.04 on the cloth and from 3.36 to 1.62 on the patterned border. The existing diffuse and normal maps use the same revised coordinates. Checked corresponding Blender face corners and native NIF UVs. [Original concept, cloth and checker comparison](../assets/character_visuals/ashlander_ritual_robes/seer_cape_weave.jpg).
+
+2026-12-05 · DECIDED / IMPLEMENTED. The wise woman’s diagonal facing continues underneath the ochre stole to the brown sash. The visible edge disappears gradually behind the stole as on the front concept. The earlier mid-chest cut left a visible tip in the first fitting pose. The two rear bodice panels now sit below and inside the teal stand collar. In offline fittings the bodice cleared the back of the stand in 79 sampled poses and the sash concealed the entire bottom edge of the facing in each pose. [Concept and close views with the hidden facing exposed](../assets/character_visuals/ashlander_ritual_robes/wise_lapel_at_waist.jpg).
+
+2026-12-05 · DECIDED / IMPLEMENTED. In profile the shoulder seam runs across the middle of the shoulder from the neck opening through the lower trim. The patterned stole fronts start on that seam. The teal stand collar fits the back of the Robert neck, slopes down at the front and crosses into one diagonal facing. The underlap ends underneath. The cape and its woven hem share a continuous UV layout fitted in idle and one normal map. The dark collar occupies a separate strip in that atlas. The robe's torso, sleeves and skirt use the same scale of warp and weft. The loose sash ends use the woven scale of the belt. The sleeve-to-bodice join clears the visible patch of the Robert chest in the reported side view. Compared all 13 worn shapes and their textures. The four sampled joins at the cape stayed within 0.000002 model units over 79 Robert poses. [Concept and matched shoulder views](../assets/character_visuals/ashlander_ritual_robes/wise_shoulder_collar_and_cloth.jpg) · [Full fitting and fabric details](../assets/character_visuals/ashlander_ritual_robes/wise_robe_textile_fitting.jpg).
+
+2026-12-05 · DECIDED / IMPLEMENTED. The original rear drawing shows one plain ochre cape back. Its upper edge is turned and stitched around the dark stand collar. The two patterned stole fronts terminate at the shoulder seams. This supersedes the earlier taper of their motif around the nape. The lower end of the teal chest facing stops under the front stole where the two meet. Its previous excess reached past the side of the bodice above the sash. In rear views at 145°, 160° and 180° this end is clear of the marked area in idle, T-pose, walking, running and seated samples. The cape seams stayed within 0.00001 model units in 79 Robert pose samples. [Additional costume angles](../assets/character_visuals/ashlander_ritual_travel_women_v1/wise_woman_neck_and_side.png) · [Concept and worn mesh before and after](../assets/character_visuals/ashlander_ritual_robes/wise_back_neck_and_side.jpg).
+
+2026-12-05 · IMPLEMENTED. The dark teal overlap runs diagonally from the throat under the ochre stole. In the frontal Robert idle fitting the angle of its centreline across the upper chest measures 23° from vertical (previously 16°). Its UVs follow the length and width of the fold. Each woven ochre band continues past the former shoulder cut and narrows into the back neckline. The base colour and normal map of each forearm wrap follow the edges of its individual turns. The shoulder joins stayed coincident in 79 sampled poses. [Concept and same-camera comparisons](../assets/character_visuals/ashlander_ritual_robes/wise_shoulder_trim_and_weave.jpg).
+
+2026-12-05 · DECIDED / IMPLEMENTED. The wise woman's ochre bands run fore-and-aft over the sides of the shoulders and descend beside the teal collar, as in the Ш concept. The teal bodice fills the wider opening. The inner edge of each band stays within 0.023 model units of the same lateral position at the shoulder crown and upper chest in idle. The lower fronts retain the single diagonal wrap underneath. The linen forearm wraps have separate left and right cuts, flatter laps with different inclinations, and partial creases where the fabric tucks near the wrist. Their weave and folds are present in both the worn textures and the packed Blender material. Verified coincident shoulder joins and the closure of both wrap meshes in 79 Robert pose samples. [Concept, previous and current shoulder and forearm details](../assets/character_visuals/ashlander_ritual_robes/wise_shoulders_and_wraps.jpg).
+
+2026-12-05 · IMPLEMENTED. The wise woman's ochre mantle and the two stole fronts meet the lower edge of the teal collar at a shared skinned seam. One diagonal wrap edge crosses the chest, with the opposite end tucked at the throat. The unequal stole ends follow the bodice and have a folded underside. Their woven pattern is mapped directly onto the panels. The corresponding NIF and packed Blender scene were checked for matching triangles, UVs and vertex weights. On the female Robert rig the collar, shoulder hem and front-panel seam vertices stayed together in 79 sampled poses. A live OpenMW fitting of this revision is pending. [Concept and matched front, high and profile views](../assets/character_visuals/ashlander_ritual_robes/wise_mantle_refit.jpg).
+
+2026-12-04 · IMPLEMENTED. The upper two oval clasps on the seer's shoulder now slope down toward the viewer's right in front view. The lowest follows the steeper opposing diagonal in the drawing. Each face sits on its own patch of folded cloth. In eight fitting poses and 32 run samples the clasp centres stayed within 0.036 model units of their cloth anchors. [Original drawing and matched model views](../assets/character_visuals/ashlander_ritual_robes/seer_clasp_angles.jpg).
+
+2026-12-04 · IMPLEMENTED. The Mabrigash seer's bodice now continues over both shoulders into full sleeves beneath the asymmetrical cape. The previous cutaway exposed one upper arm from below. The diagonal facing follows the surface and skin weights of the bodice down to the sash, with its sides set into the cloth. The exported bodice has openings at the neckline, wrists and waist. Checked the profile, low view, raised arms and running pose on Robert. The Blender scene and worn NIF carry the same revised geometry. [Before and after, including the bodice with the cape hidden](../assets/character_visuals/ashlander_ritual_robes/seer_bodice_under_mantle.jpg).
+
+2026-12-04 · IMPLEMENTED. The seer's plum shoulder wrap now opens below a dark crossed collar. Two folds gather at the wearer's left shoulder. Three oval brass clasps follow the overlap, with the lowest closer to the centre of the chest. The second flap falls over the outer arm. Geometry and skin weights were checked between the wearable NIF and packed Blender scene. The shared trim edge and attachment of all three clasps were checked on Robert in eight fitting poses and 32 samples of the forward run cycle. The revised neckline awaits a live OpenMW fitting. [Concept and the two versions in the same standing view](../assets/character_visuals/ashlander_ritual_robes/seer_clasp_concept.jpg).
+
+2026-12-04 · IMPLEMENTED. Both robe sashes follow the skirt at their lower edge and the bodice at their upper edge. The knot and the roots of the loose ends follow the cloth at the waist. Previously, a uniform pelvis/spine blend across the band let the bodice cover its upper edge during normal running. On the female Robert rig, checked the exported band against the bodice, skirt and body at every band vertex and triangle centre in 32 phases of the shipped forward run and all eight fitting poses. The minimum clearance across the run samples was 0.53 model units for the wise woman and 0.56 for the seer. Also sampled walking, dress sprint and chair motion. [Waist before and after](../assets/character_visuals/ashlander_ritual_robes/robe_sashes_motion.jpg).
+
+The Mabrigash bodice now follows the Ahemmusa contour at the sides of the bust. The asymmetric plum mantle crosses the upper chest and closes beside the neck with three disc fasteners. The neckline, shoulder cloth and trim were refitted on Robert with lowered and outstretched arms. Both editable scenes carry the revised geometry and skin weights. The latest OpenMW fitting remains pending. [Seer in standing and arms-out poses](../assets/character_visuals/ashlander_ritual_robes/seer_shoulder_fit.jpg).
+
+2026-12-04 · DECIDED / IMPLEMENTED. On the wise woman's robe the two ochre front edges start at the sides of the neck, leaving the teal crossover visible as in the Ш concept. The upper bodice continues under the collar. The shoulder cloth and trim clear the underlying bodice in the marked T-pose region. In 576 vertical samples across the two shoulder patches the lowest clearance rose from −0.225 to +0.312 mesh units. The fitting also covered idle, a walking frame and a seated frame on the Robert rig. The new OpenMW fitting remains pending. [Concept, standing and raised arms before and after](../assets/character_visuals/ashlander_ritual_robes/wise_shoulder_edge.jpg).
+
+2026-12-04 · IMPLEMENTED. The wise woman's bodice had a second outward curve below the bust near each underarm. Isolating the torso in idle exposed the bulge behind the wide sleeve. Both side panels now follow the lateral Ahemmusa contour and blend into the existing waistband and armholes. At the sampled rib level the right half-width measures 8.79 mesh units (formerly 10.27, Ahemmusa 8.71). Sleeve coordinates and skin weights were preserved. [Front view with and without the outer pieces](../assets/character_visuals/ashlander_ritual_robes/wise_bodice_side.jpg). Inspected on the rig in idle, a walking frame and a seated frame. A new OpenMW fitting is pending.
+
+2026-12-04 · IMPLEMENTED. Both robe foundations now follow the worn cross sections of the plain Ahemmusa dress from the upper hips through the bust. The old foundation combined a loose road-tunic bodice with an expanded Ahemmusa skirt. The fit correction tapers out toward the shoulders and below the hips. The sash and the decoration follow the cloth, while the sleeves, collar opening and hem retain their cut. On both meshes, at one plane below the bust in idle, the excess over the dress at the front centre fell from 1.88 to 0.15 mesh units and at the back from 1.43 to 0.08. Front and back measurements refer to base cloth, excluding the sash and mantle. [Matched views and horizontal sections](../assets/character_visuals/ashlander_ritual_robes/robe_bodice_fit.jpg).
+
+Verified on the Robert rig in individual standing, step and seated frames outside the engine. The OpenMW fittings below predate this change. A new fitting with compatible accessories is pending. Since 2026-12-04 both robes remove shirts, pants and skirts. The underlying outfits in the earlier fittings were possible under the previous equipment rule.
+
+2026-12-03 · DECIDED / IMPLEMENTED. The Ш and П studies are wearable native
+robes on the stock Robert female body. Both use the lower panel and leg weights
+of the Ahemmusa dress, with a longer hem and a diagonal wrap fold. The fitted
+road bodice supplies the sleeve block. The wise woman's robe has flared outer
+sleeves, wrapped forearms and an ochre stole. The seer wears an asymmetric
+plum mantle with three disc fasteners and two embroidered front panels.
+Both robes leave the head and neck free of jewelry. TESTED in OpenMW on a
+female Dunmer from the front and in three-quarter view. The revised robes were
+also worn standing, walking and seated over a Zainab shirt, Erabenimsun
+trousers and Grazelands shoes, then removed to check the underlayers.
+[Necklines and hairline before and after](../assets/character_visuals/ashlander_ritual_robes/plain_necklines_openmw.jpg)
+· [Concepts and first fitting with jewelry](../assets/character_visuals/ashlander_ritual_robes/concept_openmw.jpg)
+· [Wise woman fitting](../assets/character_visuals/ashlander_ritual_robes/wise_woman.blend)
+· [Seer fitting](../assets/character_visuals/ashlander_ritual_robes/mabrigash_seer.blend).
+
+**Concept comparison · 2026-12-03.** Reviewed the current robes in OpenMW
+from the front, back and side, including barefoot standing views to match the
+studies. The wise woman's unequal ochre stole ends and the seer's diagonal
+mantle and twin embroidered panels are recognizable. Both skirts hang straighter
+than the studies. In the front view the bodice wrap runs in the opposite
+direction, and the skirt overlap is hard to follow from waist to hem.
+Outstanding edge and trim differences are listed in
+[fitting issues](../KNOWN_ISSUES.md#ashlander-female-role-and-road-clothes--2026-11-17).
+[Wise woman, matched details](../assets/character_visuals/ashlander_ritual_robes/wise_edges_openmw.jpg)
+· [Mabrigash seer, matched details](../assets/character_visuals/ashlander_ritual_robes/seer_edges_openmw.jpg).
+
+`req_ash_wise_robe` and `req_mab_seer_robe` use the Robe slot and the
+ordinary common robe male appearance and base item values. Each robe has a folded ground model with its own mantle and trim.
+Both have RU and EN names and are available through `lua rqclothes`.
+The items carry no enchantment. NPC distribution remains open.
+
+TESTED on a female Dunmer in OpenMW 0.51. Worn samples cover the front, back,
+profile, forward step, chair, sprint and one aimed casting gesture. The fits
+include a Zainab shirt with Erabenimsun trousers and Grazelands shoes, and an
+Urshilaku tunic with the Zainab skirt, coastal boots and a cloth glove. The
+underlayers reappeared on removal. Compared the fabric relief in matched views
+with object normal maps enabled and disabled. Both packed Blender scenes were
+reopened and all three addons passed the worn-record and material checks.
+[Mixed outfits and removal](../assets/character_visuals/ashlander_ritual_robes/mixed_openmw.jpg)
+· [Fabric and trim in OpenMW](../assets/character_visuals/ashlander_ritual_robes/normal_maps_openmw.jpg).
+
+On low cushions the cross-legged pose pulls the hem between the shoes. These
+two robes share the Ahemmusa side-sitting selection on supported female rigs
+and cushion heights. The height-15 seated pose was sampled in OpenMW and the
+equipment selection was checked in the chair-controller test. Full entry and
+rise in these robes remain UNTESTED.
+[Casting, sprint and both cushion poses](../assets/character_visuals/ashlander_ritual_robes/motion_openmw.jpg).
+
+### Grazelands road trousers
+
+2026-12-03 · IMPLEMENTED. The first garment from the
+[Grazelands road study](../assets/character_visuals/ashlander_ritual_travel_women_v1/travel_grazelands.png)
+is a pair of olive-grey wool trousers for stock female Robert. The legs gather
+above narrow ankle bindings. A pieced waist casing sits under the camp shirts,
+and a small darn covers the right knee. The wool, casing and darn each have
+their own diffuse and tangent-space normal map. The model uses the project's
+Erabenimsun/NioLiv trouser fitting for the upper cut.
+
+`req_graz_road_trousers` uses ordinary Pants and the female Groin BODY.
+`lua rqclothes` grants it after character creation. All three addons include
+the item. The equipped mesh, Russian and English names, normal-map mip chains
+and eleven wardrobe IDs passed asset checks. The editable GLB preserves the
+NIF geometry, bone weights and six material images.
+[Model views](../assets/character_visuals/grazelands_road/road_trousers.jpg) ·
+[Editable model](../assets/character_visuals/grazelands_road/road_trousers.glb).
+
+Sampled idle, walking and chair keyframes with all five camp tops on Robert
+in an offline renderer. The low waist clears the pale Zainab shirt in the
+sampled step. In the chair pose, the trouser thighs show through portions of
+the long Mabrigash panels. The later road-outfit fitting below covers the road shoes,
+native lighting and clothing removal.
+[Fifteen pose and top combinations](../assets/character_visuals/grazelands_road/mixed_poses.jpg).
+
+### Grazelands road tunic
+
+2026-12-03 · IMPLEMENTED. The second garment from the Grazelands road study
+is a flax-coloured wrap tunic on stock female Robert. It has long gathered
+sleeves, narrow cuffs, a folded front edge, an ochre sash tied at the hip
+and a stepped woven border. The waist and wrap are fitted over the road
+trousers. The sleeve follows the upper arm and forearm into the wrist.
+The four cloth materials each have their own tangent-space normal map.
+
+`req_graz_road_tunic` is an ordinary Shirt with a female Chest BODY and a
+separate Groin BODY on worn part Skirt. The two camp skirts replace the
+wrap and border while the shirt and sash stay visible. The fitting command
+`lua rqclothes` includes the trousers and tunic in all three addons.
+The [editable GLB](../assets/character_visuals/grazelands_road/road_tunic.glb)
+contains the skinned mesh and packed material maps.
+
+Viewed on Robert with both pairs of trousers, each camp skirt and bare legs
+in samples of idle, walking and chair animations. The fitting renderer applied
+the native part-selection rule for the camp skirts. The later road-outfit fitting below covers native equipment order,
+removal and lighting. Full motion cycles remain UNTESTED.
+[Front, back and stride](../assets/character_visuals/grazelands_road/road_tunic.jpg) ·
+[Mixed outfits](../assets/character_visuals/grazelands_road/tunic_poses.jpg).
+
+### Grazelands road shoes
+
+2026-12-05 · IMPLEMENTED / TESTED offline. The toe and quarter UVs follow the cut of the leather. The shortened heel counter sits outside the quarters and tapers into the welt. The quarters, toe and ankle follow the upper through flexion. The rim and welt use distance along the edge to space the grain and stitches. Four diffuse/normal pairs, both Blender fittings, the GLB and inventory icon match this revision.
+
+The upper, quarters, toe cap and counter on both shoes had zero triangle intersections with each other or the Robert foot and ankle in 43 sampled poses, including stride, sitting and 32 running samples. Five mixed-fitting poses covered both road trousers, the Erabenimsun trousers and the Zainab skirt. The native NIF reader accepted the mesh. UNTESTED in live OpenMW after this revision. [Side and heel comparison](../assets/character_visuals/grazelands_road/road_shoes_leather_details.jpg).
+
+2026-12-03 · IMPLEMENTED. The third wearable piece from the Д1 travel study
+is a pair of low brown leather shoes for stock female Robert. Three crossed
+laces run between the quarters above a separate toe cap. The rolled collar
+meets the lower trouser bindings, and a stitched welt runs above the dark sole.
+The upper, trim, sole, welt and braided laces have five paired diffuse and
+normal maps. The editable GLB includes both shoes, the rig and all ten images.
+
+`req_graz_road_shoes` uses native Shoes with separate right and left Foot
+BODY references in the base, RU and EN addons. The fitting command
+`lua rqclothes` includes the pair. The worn NIF passed OpenMW's native reader.
+An offline fitting covered the road trousers in idle and a seated pose,
+the cropped Erabenimsun trousers in stride and the bare ankles from behind.
+
+[Worn fitting](../assets/character_visuals/grazelands_road/road_shoes_fitting.jpg) ·
+[Blender fitting with the tunic, trousers and shoes on Robert](../assets/character_visuals/grazelands_road/grazelands_road_fitting.blend) ·
+[Editable shoes](../assets/character_visuals/grazelands_road/road_shoes.glb).
+
+2026-12-03 · IMPLEMENTED / TESTED in OpenMW 0.51. The fitting reference for
+the recut was the flat boot in Moranar’s Robert adaptation of NioLiv’s female
+clothing pack (`NL_boots_l_f.nif`). Its foot panel measures 7.33 units across.
+In that revision the Grazelands welt measured 8.76 across and 20.66 long, previously
+10.05 across at the same length. The forefoot follows the outward sweep of
+the Robert foot, the welt projects less at the sides and the collar sits
+closer around the ankle. The worn mesh, GLB, fitting scene and icon share
+the revised shape.
+
+Compared the two cuts on a female Dunmer in standing and walking poses.
+Checked the new shoes with the road trousers in a chair pose, the Erabenimsun
+trousers in stride, the Zainab skirt, and the bare ankle. Both equip orders
+with the road trousers retained the shoes and cuffs. Removing the shoes
+restored both bare feet. These are sampled poses.
+[Matched OpenMW views and equipment checks](../assets/character_visuals/grazelands_road/road_shoes_refit_openmw.jpg).
+
+### Ashlands and coastal road clothes
+
+2026-12-03 · IMPLEMENTED on stock female Robert. The Ashlands outfit has four items and the coastal outfit has three. The Ashlands outfit combines a storm coat, gathered trousers,
+gaitered leather boots and a headwrap with a matching neck scarf.
+The coastal outfit combines trousers, ankle boots and a wrap shirt with a slate-blue
+mantle, folded hood and toggle. Each shirt carries its own pouch, belt
+and replaceable skirt panels. The existing Grazelands fitting supplied the
+trouser and sleeve blocks. The new outerwear, headgear and shoes were fitted to
+Robert. The fittings include inventory icons and packed diffuse and normal maps.
+
+| Outfit | Editable scene | Concept comparison | Native shirt, trousers and boots |
+| --- | --- | --- | --- |
+| Д2 · Ashlands | [Blender](../assets/character_visuals/ashlands_road/ashlands_road_fitting.blend) | [Front and back](../assets/character_visuals/ashlands_road/comparison.jpg) | [OpenMW samples](../assets/character_visuals/ashlands_road/openmw_fitting.jpg) |
+| Д3 · Coast | [Blender](../assets/character_visuals/coastal_road/coastal_road_fitting.blend) | [Front and back](../assets/character_visuals/coastal_road/comparison.jpg) | [OpenMW samples](../assets/character_visuals/coastal_road/openmw_fitting.jpg) |
+
+TESTED. Both packed fitting scenes reopened in Blender 4.5.16 with their Robert
+figure, armature and worn clothing visible. OpenMW 0.51 samples
+covered the shirts, pants and boots standing, in stride and in the chair pose,
+shirt and skirt equip order, upper-layer removal and camp clothing combinations.
+The Zainab skirt replaced the long shirt panels. The panels returned after
+removal. The trousers can show through the front panels during hip flexion.
+
+The Ashlands headwrap belongs to the [Headwear clothing category](ITEMS.md#cloth-headwear)
+and uses the native Helmet slot and the Hair BODY
+part. The actor's neck remains visible. The coastal mantle belongs to the
+shirt. All seven Ashlands and coastal
+items are available from `lua rqclothes` in the base, RU and EN addons. The
+items use stock ground-display models.
+
+### Road outfits on Robert after the concept review
+
+2026-12-03 · DECIDED / IMPLEMENTED. The three travellers wear their cloth
+sashes without bags. The olive Grazelands mantle and the blue coastal mantle
+are part of their shirts. Each covers the shirt and upper sleeves and carries
+a folded hood. The coastal shirt keeps the horn toggle. Both hoods and the
+woven hems move with their supporting cloth. The Ashlands coat keeps its
+sewn repairs, sleeve ties and separate headwrap. The ten road items are
+available from `lua rqclothes` in the base, RU and EN addons.
+
+In the 2026-12-03 standing reference pose, the median distance from the woven hem to the
+outer shirt surface fell from 4.09 to 0.79 model units for Grazelands and
+from 4.47 to 0.80 for Coast. The coastal mantle keeps a longer panel down the
+centre of the back. A triangle intersection check of both mantle panels and
+their woven borders against the linen, facings, wrap and sash found zero
+crossings in the standing pose, twelve walk samples and the chair pose.
+
+The Ashlands trouser cuffs follow the full circumference of each calf. The
+three pairs of footwear use a closer ankle opening. The high Ashlands boots
+have room for their trouser bindings. That revision retained the original toe
+boxes and sole outlines. The height of the boot and the cut of the trousers
+determine how much of a bare shin shows.
+
+TESTED in OpenMW 0.51 on a female Dunmer using Robert 0.3. Checks covered
+bare ankles, the matching trousers, mixed outfits, shirt removal, standing
+and sampled walking and chair poses. The shoe review has eight angles per
+pair, including overhead, both profiles and the underside.
+[Shirt and mantle fitting](../assets/character_visuals/road_outfits/road_layers_contact_openmw.jpg) ·
+[Cuffs and ankle openings before and after](../assets/character_visuals/road_outfits/road_ankles_cuffs_openmw.jpg) ·
+[Footwear from eight angles](../assets/character_visuals/road_outfits/road_footwear_all_angles.jpg).
+
+The Grazelands shoes show the closure over the instep. All three profiles
+retained room over the toes. In those underside views the footprint was broad
+through the middle, especially on the Ashlands and Coast boots. For comparison,
+the fifteenth-century London ankle boot measures 80 mm across the tread,
+28 mm at the waist of the sole and 45 mm at the heel seat. The low leather
+reconstruction photographed by Cadw also shows a distinct junction between
+the rear quarters and the vamp and a thinner sole edge than the game shoes.
+[London Museum, boot 90.302/1](https://www.londonmuseum.org.uk/collections/v/object-32766/boot/) ·
+[Cadw, photograph of a reconstructed turnshoe, p. 2](https://cadw.gov.wales/sites/default/files/2019-05/Shoesandbags.pdf#page=2).
+
+#### Grazelands mantle and lowered hood, 2026-12-04
+
+IMPLEMENTED. The olive mantle has one continuous patterned hem across the
+chest. The hood lining, rounded rim, outer fold and mantle share vertices
+and skin weights along their seams. The front fold follows the chest and the
+rear shoulder has a rounded silhouette. The upper sleeves follow the cloth
+locally where the two meet.
+
+TESTED on female Robert in OpenMW 0.51. The comparison covers four standing
+angles, four phases each of walking, running and sneaking with Erabenimsun
+trousers, a seated pose with the Zainab skirt, and shirt removal. The doubled
+front border and patches breaking through the dark hood lining disappeared
+in these views. A separate mesh check across 38 poses found no
+self-intersections in the shoulder garment and no crossings of the hood,
+lining or rim with the shirt. The lower mantle and hem still intersect the
+shirt in four of twelve running samples and five of twelve sneaking samples.
+[OpenMW comparison before and after](../assets/character_visuals/grazelands_road/hood_seams_openmw.jpg).
+
+#### Road mantles and hood openings, 2026-12-05
+
+IMPLEMENTED on the two existing road shirts. The Grazelands D1 mantle has a continuous hem rising at the front centre, short shoulder wings and a shallow arc across the back. The coastal D3 leaves cross below the horn toggle. The first coastal cut had a broad back panel reaching below the sash. The later short fitting is described below. Each hood turns inwards into a lined pocket, rolls over the rim and falls to a pointed crown. The fabric, lining and stepped hems have matching diffuse and normal maps. The inventory icons and editable fitting assets use the revised shapes.
+
+TESTED offline on female Robert. Neither hood, mantle nor patterned hem intersected its shirt in the standing and seated samples or the twelve phases each of walking, running and sneaking. Separate mixed fittings covered Erabenimsun trousers standing and in stride and the Zainab skirt seated. The NIF test checks the depth of both hood openings and the closed material seams of the olive mantle. The OpenMW NIF reader accepted both models. UNTESTED on a live actor after this refit, including the cloth relief in daylight and removal of the shirt.
+
+[Grazelands D1, concept and native mesh](../assets/character_visuals/grazelands_road/mantle_hood_refit.jpg) · [Coast D3, concept and native mesh](../assets/character_visuals/coastal_road/mantle_hood_refit.jpg) · [Mixed outfits in motion on Robert](../assets/character_visuals/road_mantles_motion.jpg).
+
+#### Grazelands front join and fitted mantle, 2026-12-05
+
+IMPLEMENTED on the D1 travel tunic. The mantle follows the shoulders and upper sleeves of the earlier fitting. Its hem measures 34.6 model units across in the standing pose, down from 42.9. The two folded edges meet below the throat and a short vertical join leads to the raised centre of the patterned hem. Small securing stitches have matching colour and normal detail. The lowered hood has a lined recess, a rolled edge and softer folds narrowing at the front fastening.
+
+TESTED offline on the female Robert skeleton. The hood, lining, rim, mantle and hem cleared the shirt in 38 sampled poses. The mantle also cleared the Erabenimsun trousers standing and in stride and the Zainab skirt seated. The native NIF reader, sewn-edge and hood-depth checks passed. UNTESTED on a live actor after this edit. [Concept, previous fit, corrected fit and fastening detail](../assets/character_visuals/grazelands_road/fitted_mantle_front_join.jpg).
+
+#### Grazelands sleeve fit with outstretched arms, 2026-12-05
+
+IMPLEMENTED. In frame 2 of the fitting scene the linen beneath both upper arms sagged into angular flaps. An earlier sleeve-to-mantle adjustment had altered both the sleeve rest shape and its shoulder weights. Restored the sleeve cut and arm binding locally and adjusted the mantle where it lies over the sleeve. The regression check compares each upper sleeve’s lower edge with the adjacent forearm in the native T-pose.
+
+TESTED offline on Robert. The hood, mantle and woven hem cleared the shirt in all eight keyed fitting poses and the 38 sampled movement and standing/seated poses. Mixed-outfit checks covered Erabenimsun trousers standing and in stride and the Zainab skirt seated. All four saved Blender assets were read back, and the game mesh passed OpenMW’s NIF reader. UNTESTED on a live actor after this edit. [Both sleeves before and after, with and without the mantle](../assets/character_visuals/grazelands_road/tunic_sleeves_t_pose.jpg).
+
+#### Short coastal wrap mantle, 2026-12-05
+
+DECIDED / IMPLEMENTED. The coastal wrap shirt uses the fitted Grazelands mantle as the reference for shoulder width and back length. The blue front leaves overlap under the horn toggle. The rear patterned hem sits above the sash. In the standing fitting the coastal hem spans 34.4 units, compared with 34.6 on the Grazelands tunic. The bottom of the centre back is at 97.8 and 97.7 respectively, up from 77.7 on the former coastal model. The editable fitting scene and inventory icon use the revised cut.
+
+TESTED offline on Robert. The hood, mantle, woven hem and front binding cleared the shirt in 38 standing/seated and locomotion samples and all eight keyed Blender fitting poses. Mixed fittings covered Erabenimsun trousers standing and in stride and the Zainab skirt seated. OpenMW’s NIF reader and the rear-length and hood-pocket checks passed. The lower cloth briefly crosses an adjacent fold in 4 of the 46 samples. The standing game sample and the fitting T-pose are clear. UNTESTED on a live actor after this edit. [Coastal mantle before and after next to the Grazelands length reference](../assets/character_visuals/coastal_road/short_mantle_fit.jpg).
+
+#### Coastal wrap shirt weave, 2026-12-05
+
+IMPLEMENTED. The brown shirt uses its lower wrap panel as the reference for weave scale. The bodice and both sections of each sleeve use the existing tunic colour and normal maps, with the lengthwise grain running down the sleeve. The sleeve circumference spans one texture repeat at the inner seam.
+
+TESTED offline. The median lengthwise UV rate on the forearms and central torso is now 0.031 repeats per model unit, matching the wrap panel. The on-disk Blender UVs match the game mesh at every corner of the bodice and sleeves. OpenMW’s NIF reader accepted the model. UNTESTED on a live actor under game lighting. [Before and after with detail views](../assets/character_visuals/coastal_road/shirt_weave_fit.jpg).
+
+#### Grazelands tunic and Ashlands coat weave, 2026-12-05
+
+IMPLEMENTED. The torso and both sleeves of each garment use the weave scale of its own lower wrap panel. The sleeve circumference spans one repeat at its inner seam. Colour and surface relief follow the same revised UVs.
+
+TESTED offline on Robert. The central bodice, upper sleeves and forearms now share the lower panel’s median lengthwise UV rate, 0.0331 repeats per model unit for the Grazelands tunic and 0.0297 for the Ashlands coat. Previously the central bodice of each used 0.008. The two NIFs differ from their prior versions only in the upper garment UV array. All 93,210 upper-garment UV corners were checked in each of the five Blender files. The Grazelands GLB carries the same UVs. UNTESTED on a live OpenMW actor under outdoor lighting. [Grazelands tunic comparison](../assets/character_visuals/grazelands_road/body_weave_fit.jpg) · [Ashlands coat comparison](../assets/character_visuals/ashlands_road/body_weave_fit.jpg).
+
+#### Rear drape and woven edges of both road mantles, 2026-12-05
+
+IMPLEMENTED. The grazing-land and coastal shirts have a shallower, continuous rear hem between the upper arms. The lower rear courses bridge the shoulder blades. The stepped pattern follows distance along the worn hem. In the standing sample the 90th-to-10th percentile ratio for the physical width of a UV repeat decreased from 2.90 (Grazelands) and 2.36 (Coast) to 1.00 on both. The rear cloth UVs follow the revised cut. The olive front and back centre seam and the coastal overlap retain their placement.
+
+TESTED offline on Robert. On each shirt the mantle and trim cleared the underlying shirt in 46 samples, including the eight fitting poses. Both cleared Erabenimsun trousers standing and in stride and the Zainab skirt seated. The diffuse and normal maps of the hoods, linings, cloth and borders were readable with full mip chains. OpenMW’s NIF reader accepted both shirts. At this stage there was self-contact at the front/arm opening of the olive mantle and in four coastal fitting or seated samples. The subsequent profile revision below addresses the olive mantle. UNTESTED on a live actor under outdoor lighting after the revision. [Rear silhouettes and stepped hems before and after](../assets/character_visuals/road_mantles_rear_hem.jpg).
+
+#### Grazelands mantle in profile, 2026-12-05
+
+IMPLEMENTED. Frame 1 of the road tunic fitting showed the stepped edge folding over itself in front of the upper arm and projecting behind it. The mantle and hem now share a continuous side profile. The lower rear edge falls closer to the back. The revised shoulder weights let the bottom courses follow the arm through the transition to the chest. The woven pattern follows distance along the new hem. The hood and front join retain their construction.
+
+TESTED offline on Robert. The exported NIF showed zero triangle intersections between the mantle/trim and the underlying garment, and zero self-intersections within the mantle and trim together, across all 38 locomotion and standing/seated samples and all eight keyed poses from the Grazelands fitting scene. Mixed fits covered Erabenimsun trousers standing and in stride and the Zainab skirt seated. All four saved Blender assets were read back with the new positions, UVs and weights. The NIF reader, sewn-seam, hood-depth and upper-sleeve checks passed. UNTESTED on a live actor after this edit. [Both side profiles before and after on frame 1, plus the raised-arm pose](../assets/character_visuals/grazelands_road/mantle_side_fit.jpg).
+
+#### Grazelands front hem and cloth grain, 2026-12-05
+
+IMPLEMENTED. The front hem of the olive road mantle follows the chest onto both sleeves with a shallow continuous slope in fitting frame 1. The cloth and stepped ribbon share the revised cut and shoulder weights. Separate UV layouts fit the wool to the dressed surface and space the ornament by distance along the ribbon. The olive cloth and ochre ornament have corresponding tangent-space normal maps.
+
+TESTED offline on the exported Robert model. The two local rises along the front hem dropped from 2.01 and 1.98 model units to 0.00 and 0.02 in frame 1. Median directional texel stretch on the lower cloth dropped from 7.37 to 1.04 and on the ribbon from 12.36 to 1.32 (equal spacing is 1). The cloth and ribbon passed all 46 sampled poses without self-intersections or triangle crossings into the underlying shirt. The mixed standing, walking and seated fittings passed. All four saved Blender assets were read back with the revised geometry, weights, UVs and packed maps. Live OpenMW lighting and movement remain UNTESTED. [Front view and both sleeve close-ups, before and after](../assets/character_visuals/grazelands_road/mantle_front_weave.jpg).
+
+#### Coastal and Ashlands boot leather, 2026-12-05
+
+IMPLEMENTED. The two road boots use leather grain scaled to the physical size of the upper, stitched vamp, heel counter and rear seam. The curved stitch follows the edge of each reinforcement. The flexible lower part of the back seam is embossed into the hide. Both coastal straps follow the shaft and have a continuous stitched edge. The Ashlands wraps use a dedicated woven surface and a narrower return at the opening. The top sits about 2.7 model units lower to fit the Ashlands road trousers. The worn meshes, packed outfit and individual boot scenes, DDS companions and inventory icons carry this revision. [Both pairs before and after](../assets/character_visuals/road_outfits/road_boots_leather_details.jpg).
+
+TESTED offline on Robert. The upper, toe, counter and rear seam on each boot remained clear of one another in all 43 samples, including idle, stride, sitting and 32 running phases. Both coastal straps cleared those panels. Five mixed-fitting poses covered all three road trousers, cropped Erabenimsun trousers and the Zainab skirt. The coastal pair cleared all five outfits. The Ashlands pair cleared its own, the coastal and the cropped Erabenimsun trousers. The remaining Ashlands contacts are listed in [Known Issues](../KNOWN_ISSUES.md#road-boot-mixed-fittings). Both worn NIFs passed the OpenMW reader. The live daylight and removal checks remain UNTESTED for this revision.
+
+#### Ashlands boot wraps over the bare calf and traveller trousers
+
+2026-12-05 · DECIDED / IMPLEMENTED. The Ashlands boot keeps its broad outer wraps. A continuous linen fold runs from the outer collar seam inward to the calf and turns down inside the opening. The traveller trouser hem slips under that return. The revised surface uses the wrap's weave and normal map, with the UV scale set by the cloth length. [Same outer width before and after, bare and with trousers](../assets/character_visuals/ashlands_road/ash_wrap_return.jpg).
+
+TESTED offline on Robert in 43 poses. The exterior surfaces match the original wide boot vertex for vertex, including their weights. The outer seam of the fold stays coincident with the collar throughout. Only the turned-down innermost strip overlaps the matching trouser leg. Both boots clear their own legs. Opposite-leg contacts and mixed garments are tracked in [Known Issues](../KNOWN_ISSUES.md#road-boot-mixed-fittings). Both packed Blender scenes were read back and the worn NIF passed the OpenMW reader. The live fitting remains UNTESTED.
+
+#### Side clearance at the ankle, 2026-12-05
+
+IMPLEMENTED on the three female Robert road pairs. The leather below the Grazelands shoe opening follows the ankle more closely. The coastal and Ashlands boot uppers taper around the ankle bones with extra room for their construction. The sewn overlays follow the revised uppers. The six packed fitting scenes, the Grazelands GLB and the three inventory icons include this fit. [Front and three-quarter views on Robert](../assets/character_visuals/road_outfits/road_ankle_fit.jpg).
+
+| Right upper in the bind pose | Section height | Inside gap, before → after | Outside gap, before → after |
+|---|---:|---:|---:|
+| Grazelands shoes | 7.5 | 0.86 → 0.35 | 0.94 → 0.37 |
+| Coastal boots | 8.5 | 0.85 → 0.45 | 0.95 → 0.46 |
+| Ashlands boots | 8.5 | 0.91 → 0.51 | 0.98 → 0.50 |
+
+Gaps are lateral silhouette measurements against the bare foot and ankle in model units. TESTED offline in 43 poses, including 32 run samples, on both feet. The Grazelands and coastal pairs cleared the body in all sampled poses and all five mixed garments in the five fitting poses. The Ashlands pair cleared its own trousers. Its existing opposite-foot contact and mixed-garment contacts are tracked in [Known Issues](../KNOWN_ISSUES.md#road-boot-mixed-fittings). All three NIFs passed the OpenMW reader. The revised fit remains UNTESTED in live OpenMW.
+
+#### Road footwear refit, 2026-12-04
+
+IMPLEMENTED. The low Grazelands shoes and coastal boots now follow the Robert instep. At bind height 6.5 the right shoe's forward gap dropped from 2.04 to 0.73 model units for Grazelands and from 2.22 to 0.72 for Coast. The low shoe needed extra room at the bottom of the heel cup. The coastal heel and turned cuff fit closer beneath the trouser bindings. Both pairs retain their closures and have grain and flex creases in their leather diffuse and normal maps. The NIFs, icons, packed fitting scenes and Grazelands shoe GLB carry the revised assets.
+
+TESTED offline on Robert. Both upper meshes cleared both feet and ankles in the eight fitting poses, idle, a seated sample and 32 phases of running. Checks with Grazelands and coastal trousers and the Zainab skirt found no garment intersections in five sampled poses including idle, walking and sitting. Both meshes passed OpenMW's native NIF reader. The revised leather still needs a daylight fitting in the engine. [Matched side and three-quarter views](../assets/character_visuals/road_outfits/road_shoe_fit_leather.jpg).
+
+IMPLEMENTED. The tall Ashlands boots follow the Robert heel and instep more closely. At bind height 7.5, the right boot's fore-aft gap to the foot fell from 2.18 to 1.05 model units over the instep and from 1.51 to 0.98 behind the heel. The toe box has local ease over the big toe. The vamp, counter and back seam follow the ankle and foot weights. The upper and stitched overlays have leather grain, flex creases and matching normal maps. The pale upper wraps use the existing cloth. The adjusted region of both boot uppers cleared the foot and ankle meshes in eight fitting poses, a seated sample, idle and 32 run phases outside the engine. A fresh in-engine material and mixed-outfit fitting is pending. [Previous and revised boot with the body contour](../assets/character_visuals/road_outfits/ashlands_boot_fit_leather.jpg).
+
+IMPLEMENTED. All three female road pairs use a narrower heel seat, a waist under
+the arch, a lower toe box and a gently rising toe. The vamp follows the sweep
+of the Robert foot. A stitched heel counter defines the back of each shoe.
+The Ashlands and Coast boots also have a separate vamp, a back seam and a
+turned cuff. The Ashlands cloth has a backing under the crossed wraps.
+The Grazelands laces and rolled collar remain visible.
+
+| Bind-space sole width at Y=4 | Previous | Current | Current width at the ball, Y=11.5 |
+|---|---:|---:|---:|
+| Grazelands | 7.80 | 5.55 | 7.49 |
+| Ashlands | 8.53 | 5.75 | 7.47 |
+| Coast | 8.53 | 5.75 | 7.47 |
+
+TESTED on female Robert in OpenMW. Matched front, rear three-quarter, profile,
+overhead and underside views cover all three pairs. Fittings include bare
+shins, each pair's own trousers, the cropped Erabenimsun trousers in walking
+and seated poses, and removal back to bare feet. An offline intersection check
+found no crossings between either shoe upper below the rim and the ankle/knee
+body meshes in 14 sampled poses. Updated all three packed fitting scenes and
+inventory icons and the Grazelands shoe GLB.
+[Before and after in OpenMW](../assets/character_visuals/road_outfits/road_footwear_refit_openmw.jpg)
+· [Concepts and mixed fittings](../assets/character_visuals/road_outfits/road_footwear_refit_fitting.jpg).
+
+#### Earlier road outfit fittings
+
+The following plates document earlier revisions, including the removed bags.
+The same front and rear angles were captured with normal maps enabled and
+disabled. The folded hoods were also inspected with light from behind.
+[First integrated fitting, front and back](../assets/character_visuals/road_outfits/attached_mantles_openmw.jpg) ·
+[Hood folds and material checks](../assets/character_visuals/road_outfits/attached_hood_materials_openmw.jpg).
+
+2026-12-03 · IMPLEMENTED / TESTED. The side hems of the Grazelands and
+coastal mantles now follow the outer sleeves, with a little ease for arm swing.
+Edge-to-edge width in the same standing fitting pose went from 46.66 to 39.71
+model units for Grazelands and from 46.76 to 40.71 for Coast. The turned edge
+and hood use the revised shoulder surface. Skin weights follow the upper arms
+across the female forward walk. Vertex normals were fitted on the draped cloth
+to keep the shading continuous across the arm and chest weights.
+[Shoulder silhouettes, concept and matched OpenMW views](../assets/character_visuals/road_outfits/shoulder_drape_openmw.jpg).
+
+OpenMW 0.51 checks covered front, back, both sides, the chair pose, mixed sets,
+and twelve sampled phases of the forward walk per shirt. Mesh intersection
+checks on the female walk, idle and chair poses found no contact between the
+lateral woven hems and sleeves in those samples. The mantle and shirt meshes
+still meet near the neckline. Running remains UNTESTED on this revision.
+[Both shoulders during the step](../assets/character_visuals/road_outfits/shoulder_stride_openmw.jpg).
+
+2026-12-03 · IMPLEMENTED / TESTED. Seen from behind, the two broad folds
+on the original mantles read as collars. Both hoods now have a face opening
+with a rounded edge, a recessed woven lining and a centre seam down the crown.
+The short olive hood sits above the mantle border and covers the upper part of
+the satchel strap. The blue hood falls lower between the shoulder blades.
+The shoulder hems retain their fitted shape. The comparison shows the concept,
+the original and revised rear views, the profile and the opening from above
+on the same female Robert model in OpenMW 0.51. At the same light and camera
+angle the opening and folds remained visible with object normal maps disabled.
+Enabling the maps brought out the weave on the lining and rolled edge.
+[Folded hoods on both shirts](../assets/character_visuals/road_outfits/folded_hoods_openmw.jpg).
+
+2026-12-03 · TESTED in OpenMW 0.51. The accessory review compared the
+three original front/rear studies with the current worn meshes on female
+Robert. Eight views per outfit covered the front, back, waist from three
+angles, neckline, a walking frame and a chair pose.
+[Accessory details in the studies and in game](../assets/character_visuals/road_outfits/accessories_concept_openmw.jpg).
+
+| Outfit | Matches the study in the initial accessory review | Differences recorded before the strap and headwrap revision |
+| --- | --- | --- |
+| Grazelands | The strap crosses from the left shoulder to the satchel on the right hip and passes under the hood at the back. | The study also shows a small drawstring pouch at the left sash knot. The worn shirt lacks it. The satchel sits farther out, with a more prominent rectangular buckle and a less distinct stepped border. The strap turns nearly edge-on near the hip in the front view. |
+| Ashlands | A buttoned pouch hangs on the right, and the goggles rest below the rust-coloured neck wrap. | The coat panel cuts across the lower pouch. The lenses look darker and rounder than the small amber ovals in the study, and the bright rims draw more attention. |
+| Coast | The pouch sits on the right, opposite the red sash ends. The short horizontal toggle at the neck reads clearly. | The study has a broader dark pouch with a short fastening tab. The worn pouch has the same body, flap and round stud geometry as the Ashlands one. The tunic panel cuts across its lower corner. |
+
+2026-12-03 · IMPLEMENTED / TESTED. The Grazelands shoulder strap has two
+edges that keep their separation down to the satchel buckles. In the front
+projection of the standing fitting, its narrowest width between heights
+79 and 90 increased from 0.29 to 1.96 model units. Its rear run comes around
+the right hip beneath the arm. The Ashlands and Coast pouches now hang from
+paired leather loops fitted around their respective sashes. The Ashlands pouch
+retains its button. The wider coastal pouch has a short fastening tab.
+[Bag straps before and after in OpenMW](../assets/character_visuals/road_outfits/bag_straps_openmw.jpg).
+
+DECIDED / IMPLEMENTED. The Ashlands road headwrap is cloth throughout.
+Its turned brow edges, crossed bands at the nape and overlapping neck folds
+have a woven normal map. The original drawing includes goggles. The revised
+item omits the lenses, rims, bridge and neck strap. The item ID stayed the same through the later move to the Helmet slot. On the fitted female Dunmer, the ears
+belong to the hair mesh. The wrap covers them and removing it restores the
+hair and ears. Checked front, profile and rear, removal, and the headwrap
+with an Erabenimsun shirt in OpenMW 0.51.
+[Headwrap study and native fitting](../assets/character_visuals/road_outfits/ash_headwrap_openmw.jpg).
+
+2026-12-03 · FIXED / TESTED. In three-quarter and profile views the upper
+edge of the neck wrap cut across the cheek. The rolled edge now sits below
+the jaw and rises towards the nape, where a cloth panel joins the crown to
+the wrap. All six surfaces use the Hair BODY part, leaving Robert's neck
+visible beneath the chin. OpenMW 0.51 checks on female Dunmer head 01 covered
+both cheeks with bare shoulders, the profile, the back, a walking frame, a
+chair pose, the road coat, the Erabenimsun shirt and removal. Mesh intersection
+checks found no contact between any of the six cloth surfaces and the ten
+stock female Dunmer heads in the standing pose, twelve walking
+phases and the chair pose. [Matched views of the jaw before and after](../assets/character_visuals/road_outfits/ash_headwrap_jaw_openmw.jpg).
+
+| Outfit | Details retained from the concept review | Earlier full-outfit fitting |
+| --- | --- | --- |
+| Grazelands | Short olive mantle, folded hood, stitched satchel with strap and keepers, wrist ties, woven sash end and softer linen. The cuffs gather above the refitted lace-up shoes. | [Front, rear and details](../assets/character_visuals/grazelands_road/concept_refit_openmw.jpg) |
+| Ashlands | Closer coat sleeves, wrist ties, stitched repairs on both lower panels, crossed cloth layers at the nape, less saturated sash and narrower boots with creases over the instep. | [Front, rear and details](../assets/character_visuals/ashlands_road/concept_refit_openmw.jpg) |
+| Coast | Closer sleeves, folded sash, a wider woven edge on the mantle, a deeper hood fold between the shoulder blades and a horn toggle secured by loops and sewn tabs. The short boots have a narrower forefoot. | [Front, rear and details](../assets/character_visuals/coastal_road/concept_refit_openmw.jpg) |
+
+The shirt meshes gather where the sash holds the waist and above the wrist
+bindings. Each trouser leg has sloping compression folds above its own cuff
+height. Main drape, turned edges and overlaps are built into the mesh. The
+cloth and trim use tangent-space normal maps for weave, stitching and shallow
+relief. The ten worn road meshes reference 49 distinct diffuse/normal pairs.
+Checked dimensions, full mip chains and decoded normals. Compared the same
+close and full-figure views with automatic object normal maps enabled and
+disabled. All three complete Blender scenes reopened with packed images.
+[Material comparisons](../assets/character_visuals/road_outfits/normal_maps_openmw.jpg).
+
+Native checks included worn front and rear views, a walking frame, side and
+rear chair views, removal of the original separate accessories, both shirt/skirt equip
+orders with both the Zainab and Urshilaku skirts, and restoration of the long
+panels after removal. Each pair of road trousers was worn with the five camp
+tops and all three road tops. Each road top was also worn with Erabenimsun
+trousers. Removing the Ashlands headwrap restores the hair.
+
+The two revised shirts were also worn with a `common_glove_left_01` in both
+equip orders. Removing the shirt left the glove equipped. Removing the glove
+left the mantle in place. Both shirts were sampled standing, walking and
+seated, with a Zainab skirt, Erabenimsun trousers and the Ashlands headwrap.
+[Shirt, glove and mixed outfits](../assets/character_visuals/road_outfits/mantle_equipment_openmw.jpg).
+
+The front panels still contact the
+trousers in deep hip flexion. Full movement cycles remain UNTESTED.
+[Mixed outfits and sampled poses](../assets/character_visuals/road_outfits/mixed_motion_openmw.jpg) ·
+[Cross-camp waist and hem checks](../assets/character_visuals/road_outfits/cross_camp_openmw.jpg).
 
 ## Ahemmusa camp dress fitting — 2026-11-25
 
@@ -2272,6 +3033,8 @@ sitting. Native OpenMW motion is UNTESTED for this fitting.
 
 ### Ahemmusa dress cut from Moranar’s Robert pattern
 
+2026-12-05 · IMPLEMENTED. The plain and hip-wrapped dresses use the [one-sided skirt overlap and hem](#wise-woman-and-mabrigash-seer-robes). The lower linen edge is visible below the green wrap.
+
 2026-11-27 · IMPLEMENTED as a local Blender fitting on the original female
 Robert Body 0.3 Dunmer with both stock underwear pieces. The bodice and skirt
 use the actual body panel of NioLiv’s `NL_long_dress.nif` in Moranar’s
@@ -2566,6 +3329,22 @@ records the high front opening that prompted the recut.
 
 ## Zainab skirt, shirt and wrap tunic
 
+2026-12-05 · IMPLEMENTED. The sleeve heads follow a continuous slope from the neck onto Robert’s shoulders. The forearm-side and torso-side fabric meet in a soft underarm fold in the lowered-arm fitting frame. Several short diagonal folds gather into the sash, with shallower gathers opening below it. The folds are in the shared linen mesh. The red tunic and its panels allow room for that volume. The sleeve UV adjustment retains the existing linen atlas and island boundaries.
+
+TESTED offline on Robert. The final exported shoulders and neckline cleared the body in all twelve sampled bind, standing, stride, seated and fitting poses. Both tops were fitted with the Zainab skirt or trousers, including top removal. Internal underarm contact and the seated hem/trouser contact remain. UNTESTED on a live OpenMW actor after this edit. [Same fitting frame before and after](../assets/character_visuals/zainab_moranar_robert/light_shirt_sleeves_and_gathers.jpg).
+
+2026-12-05 · IMPLEMENTED. The shared linen shirt now clears Robert at the shoulder caps and neck opening. The outer tunic allows room for the corrected linen shoulder. The binding on the neck, cuffs and hem follows the length of each strip and uses a narrow woven diffuse/normal pair. The stitch below the slit uses the same material at the appropriate scale.
+
+TESTED offline on the exported mesh. The upper shoulders and neckline cleared the body in the bind pose, idle, stride, sitting and eight fitting frames. Area with UV stretch above 4:1 across the linen bindings fell from 88.80% to 0.03%. Mixed fittings included the Zainab skirt, trousers and removal of the shirt. Contact persists under the sleeves with arms lowered and between the seated shirt hem and trousers at the thighs. UNTESTED on a live actor after this edit. [Same camera before and after](../assets/character_visuals/zainab_moranar_robert/light_shirt_shoulders.jpg).
+
+2026-12-05 · IMPLEMENTED. The brick-red tunic has a continuous shoulder and bust surface. The neckline and armhole bands share their edges with the body panels. The raised edge along the diagonal wrap has a folded return. New front and back UV islands follow the weave, and the bands are unwrapped lengthwise. Both Blender fittings include the revised topology, weights and packed colour and normal maps.
+
+TESTED offline. On the neckline and armhole band, UV stretch above 4:1 fell from 10.49% of the surface to zero. On the diagonal band it fell from 26.95% to zero. Fittings covered idle, step and seated poses with the Zainab skirt and Erabenimsun trousers, including top removal. The sleeve can still intersect the side of the tunic under a lowered arm. UNTESTED on a live actor after this edit. [Matched front and three-quarter views](../assets/character_visuals/zainab_moranar_robert/tunic_seams_and_weave.jpg).
+
+2026-12-05 · IMPLEMENTED. Both shirts use the same nearly level linen neckline with a narrow center slit and a short reinforcing stitch at its base. The brick-red tunic crosses higher on the chest. Its outer binding runs over the opposite front into the diagonal wrap, and the rim sits lower at the nape.
+
+TESTED offline on Robert in standing, walking and seated samples with the Zainab skirt and Erabenimsun trousers, including removal of the shirt. The shared-shirt geometry and native NIF checks passed. UNTESTED on a live OpenMW actor after the recut. [Concept and matched front close-ups](../assets/character_visuals/zainab_moranar_robert/neckline_comparison.jpg).
+
 2026-11-28 · DECIDED / IMPLEMENTED for the stock female Robert 0.3 body.
 The three ordinary clothing items are a teal skirt, a short-sleeved linen shirt,
 and the same full shirt under a brick-red wrap tunic. Both shirts have the ochre
@@ -2654,6 +3433,10 @@ the skirt in one pose of each movement.
 ## Erabenimsun camp work clothes — 2026-11-25
 
 ### Erabenimsun workwear on stock Robert
+
+2026-12-05 · IMPLEMENTED / TESTED offline. The shirt has two overlapping front panels. A full-width upper front runs from the side of the collar across the chest and tucks beneath the rust sash. The lower front continues underneath. The free edge has a rounded turn and a narrow return of linen on its reverse. The stepped embroidery and running stitch follow the fold on the upper panel. The shirt colour and normal atlases, worn NIF and both Blender scenes contain this construction. In 79 sampled Robert poses, the folded chest edge cleared the lower panel in the exposed chest region, the upper panel cleared the sash, and 168 coincident attachment vertices stayed together. The native OpenMW reader accepted the NIF. Daylight and moving-camera inspection in OpenMW is pending. [Previous cut, revised cut and plain linen](../assets/character_visuals/erabenimsun_moranar_robert/workshirt_wrap_front.jpg).
+
+The front hem has an even-width woven band and a turned lower margin. The rust sash has a shaped short fold over its long end, a finished reverse and a continuous turn at the free edge. [Earlier hem and sash fitting](../assets/character_visuals/erabenimsun_moranar_robert/workshirt_overlap_fit.jpg).
 
 2026-11-28 · IMPLEMENTED. The playable shirt uses the torso and sleeves of
 NioLiv's `NL_coat.nif` in Moranar's conversion. The trousers use
@@ -2786,6 +3569,8 @@ intersections at the lap. [Matched front, side and rear game views](../assets/ch
 
 ### Erabenimsun shirt in profile and T-pose
 
+2026-12-05 · IMPLEMENTED. The work shirt has a low stand collar with a small central notch above the tie. The upper edge rises gradually toward the nape. Its sewn lower edge follows the shirt neckline. TESTED offline on Robert in 79 sampled poses for upper-rim vertex clearance. [Concept and three matched views](../assets/character_visuals/erabenimsun_moranar_robert/workshirt_collar_fit.jpg).
+
 2D DRAFT. The front/rear camp drawing was extended with a left idle profile
 and front/left views of the same T-pose. TESTED the current game shirt
 against the female Dunmer body with V18 linen in those poses. In the T-pose
@@ -2908,3 +3693,14 @@ inspectable; other armor/portraits retained. А1 is historical for the skirt.
 Visual QA compares the three drawn projections only; precise pattern/fold/width
 geometry and native fit/motion remain UNTESTED. No Almalexia design approval or
 3D/game changes.
+
+
+## Иконки и наземные модели одежды
+
+2026-12-06 · IMPLEMENTED. У всех 45 предметов одежды Requiem с собственным кроем, включая дорожный платок в слоте шлема, есть индивидуальная иконка и отдельная статическая модель. В основном, русском и английском дополнениях используются одни и те же ресурсы. Обе версии платья Ахеммуза, одежда лагерей, ритуальные мантии, дорожные комплекты и повседневные юбки Хлаалу и Телванни получили 24 наземные модели. Для 12 вещей вместо стандартных значков сделаны прозрачные иконки 64 × 64 по моделям надетых вещей. [Иконки и наземные модели всех 24 вещей](../assets/character_visuals/clothing_review/clothing_ground_items.jpg).
+
+Ткань сложена с учётом длины и кроя. Используются материалы надетой вещи, включая пояс, вышивку и обтачки. Платок сложен набок, дорожные башмаки и сапоги стоят пустой парой на подошвах. У каждой новой модели есть упрощённая коллизия для выбора предмета, у обуви она повторяет каждую сторону пары. Источник геометрии иконок и моделей — текущие игровые BODY NIF. Сборка записей берёт пути к предметным моделям и иконкам из каталога соответствующей надетой вещи.
+
+TESTED вне игры. Сверены ссылки трёх дополнений, читаемость DDS и альфа-канал, материалы, опора и габариты коллизий новых моделей. Все 45 предметных моделей прочитаны штатным `niftest` OpenMW 0.51.0. Пользователь подтвердил открытие осмотра в игре и показал дефект изнанки дорожной туники Грейзленда. Выбрасывание на разные поверхности и подбор остаются UNTESTED.
+
+2026-12-06 · IMPLEMENTED. При укладке сложенной вещи на опору вся модель сдвигается на высоту нижней точки. Прежнее выравнивание отдельных вершин совмещало слои на уровне пола. При повороте изнанкой к камере это разрывало узор каймы и давало крапинки на стыках ткани и пояса. Исправлены все 21 сложенная тканевая модель. TESTED вне игры на готовых NIF: проверка наложения граней в плоскости опоры воспроизвела дефект на 21 прежней модели и прошла на 21 новой. Сверены ракурсы сверху, снизу и сбоку, модели прочитаны штатным `niftest`. UNTESTED в игровом окне осмотра после исправления. [Туника до и после в двух ракурсах](../assets/character_visuals/clothing_review/ground_tunic_layers.jpg).

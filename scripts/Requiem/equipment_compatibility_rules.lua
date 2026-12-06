@@ -8,6 +8,13 @@ for _, name in ipairs(cfg.robeArmorSlots) do
     assert(not slotSet[slot], 'Duplicate robe armor slot: '..name)
     slots[#slots + 1], slotSet[slot] = slot, true
 end
+local equipmentSlots = types.Actor.EQUIPMENT_SLOT
+local robeConflicts = {equipmentSlots.Shirt, equipmentSlots.Pants, equipmentSlots.Skirt}
+for _, slot in ipairs(slots) do robeConflicts[#robeConflicts + 1] = slot end
+
+function M.robeConflictingSlots()
+    return robeConflicts
+end
 function M.robeReplacesArmor()
     return cfg.robeReplacesArmor == true
 end

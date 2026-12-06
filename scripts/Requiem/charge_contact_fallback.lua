@@ -119,12 +119,19 @@ function M.onFallback(localSelf, data)
     local engineRaw = (minimum + (maximum - minimum) * strength) * nativeStrengthMultiplier(data.attacker)
     if engineRaw <= 0 then return false end
     keep(id) -- Consume before Combat, including an Avoidance result or handler error.
-    local ok, err = pcall(M.observeCombat, localSelf, {
+    local attack = {
         attacker = data.attacker, sourceType = I.Combat.ATTACK_SOURCE_TYPES.Melee,
         weapon = data.weapon, type = kind, strength = strength,
         damage = { health = engineRaw }, successful = true, hitPos = data.hitPos,
         requiemOwnedMelee = true, requiemMeleeMode = data.mode, requiemContactId = id,
-    })
+    }
+    local ok, err
+    if data.attacker.type == Player and localSelf.type == types.Creature and data.weaponMetadata then
+        ok, err = require('scripts.Requiem.equipment_stats').tryMeleeContact(
+            record, data.weaponMetadata, M.observeCombat, localSelf, attack)
+    else
+        ok, err = pcall(M.observeCombat, localSelf, attack)
+    end
     if not ok and log.enabled() then
         log.print('[Requiem:MeleeContact] COMBAT ERROR | contact=' .. id .. ' | ' .. tostring(err))
     end

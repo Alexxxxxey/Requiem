@@ -3,9 +3,14 @@
 local report = print
 local function scenario(swapFirst)
     local self = {id='player'}
+    self.object = self
+    local clock = 0
+    local items = {}
     local function item(id, recordId)
-        return {id=id, recordId=recordId or id, parentContainer=self,
+        local obj = {id=id, recordId=recordId or id, parentContainer=self, count=1,
             isValid=function() return true end}
+        items[#items+1] = obj
+        return obj
     end
     local source = item('source', 'demon longbow')
     local bound, ammo, shield = item('bound'), item('bound-ammo'), item('shield')
@@ -19,6 +24,11 @@ local function scenario(swapFirst)
         if slot then return equipment[slot] end
         local copy={}; for k,v in pairs(equipment) do copy[k]=v end; return copy
     end
+    function Actor.inventory() return {findAll=function(_, recordId)
+        local found = {}
+        for _, obj in ipairs(items) do if obj.recordId == recordId then found[#found+1] = obj end end
+        return found
+    end} end
     function Actor.setEquipment(_, value) queue[#queue+1]=value end
     function Actor.getStance() return stance end
     function Actor.setStance(_, value)
@@ -28,14 +38,14 @@ local function scenario(swapFirst)
         return setmetatable(active, {__index={remove=function() active={} end}})
     end
     local Player={}; self.type=Player
-    local I={}
+    local I={AnimationController={addPlayBlendedAnimationHandler=function() end, addTextKeyHandler=function() end, addAnimationEndedHandler=function() end}}
     package.loaded['openmw.self']=self
     package.loaded['openmw.types']={Actor=Actor, Player=Player,
         Item={itemData=function() return {} end},
-        Weapon={objectIsInstance=function(obj) return obj~=nil end,
+        Weapon={TYPE={},objectIsInstance=function(obj) return obj~=nil end,
             record=function(obj)return {enchant=obj.recordId=='demon longbow' and 'bound longbow_en' or ''}end}}
     package.loaded['openmw.interfaces']=I
-    package.loaded['openmw.core']={sendGlobalEvent=function(name, data)
+    package.loaded['openmw.core']={getSimulationTime=function() return clock end,sendGlobalEvent=function(name, data)
         events[#events+1]={name=name, data=data}
     end}
     package.loaded['openmw.animation']={hasAnimation=function() return false end}
@@ -43,12 +53,16 @@ local function scenario(swapFirst)
 
     local owner=dofile('scripts/Requiem/bound_weapons.lua')
     I.RequiemBoundWeapons=owner.interface
+    package.loaded['scripts.Requiem.security_tool_holster']=nil
+    package.loaded['scripts.Requiem.equipment_stacks']=nil
     local swap=dofile('scripts/Requiem/weapon_swap_sheath.lua')
+    I.RequiemWeaponSwap=swap.interface
     local function flush()
         for _,value in ipairs(queue) do equipment=value end
         queue={}
     end
     local function update(dt)
+        clock=clock+dt
         if swapFirst then swap.engineHandlers.onUpdate(dt) end
         owner.engineHandlers.onUpdate(dt)
         if not swapFirst then swap.engineHandlers.onUpdate(dt) end
@@ -77,16 +91,16 @@ local function scenario(swapFirst)
 
     -- A later manual choice must still use the ordinary sheathe/equip/draw flow.
     equipment[1]=other
-    swap.engineHandlers.onUpdate(.01); flush()
+    update(.01); update(.01)
     assert(equipment[1]==bound and stance==Actor.STANCE.Nothing,
         'accepted binding must become the previous weapon for subsequent swaps')
-    swap.engineHandlers.onUpdate(.01) -- fully sheathed
-    swap.engineHandlers.onUpdate(.01) -- post-unready
-    swap.engineHandlers.onUpdate(.01) -- request new weapon
+    update(.2)
+    assert(equipment[1]==bound and stance==Actor.STANCE.Nothing, 'bound owner interrupted holster')
+    update(.3) -- a rig without an unequip clip uses the shared timed holster
     local event=events[#events]
     assert(event.name=='UseItem' and event.data.object==other)
     equipment[1]=other -- native UseItem completion
-    swap.engineHandlers.onUpdate(.01)
+    update(.01)
     assert(stance==Actor.STANCE.Weapon, 'ordinary replacement must still draw')
     swap.engineHandlers.onUpdate(.01)
 
@@ -95,7 +109,7 @@ local function scenario(swapFirst)
     equipment[1]=lookalike; stance=Actor.STANCE.Weapon
     swap.engineHandlers.onLoad()
     equipment[1]=bound
-    swap.engineHandlers.onUpdate(.01); flush()
+    swap.engineHandlers.onUpdate(.01); flush(); swap.engineHandlers.onUpdate(.01)
     assert(equipment[1]==lookalike and stance==Actor.STANCE.Nothing,
         'the exception must match the bound owner\'s exact source instance')
 
@@ -103,7 +117,7 @@ local function scenario(swapFirst)
     I.RequiemBoundWeapons=nil
     equipment[1]=source; stance=Actor.STANCE.Weapon
     swap.engineHandlers.onLoad(); equipment[1]=other
-    swap.engineHandlers.onUpdate(.01); flush()
+    swap.engineHandlers.onUpdate(.01); flush(); swap.engineHandlers.onUpdate(.01)
     assert(equipment[1]==source and stance==Actor.STANCE.Nothing)
 end
 scenario(false)

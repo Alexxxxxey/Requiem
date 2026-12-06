@@ -13,9 +13,11 @@ local function copy(value)
     for key, entry in pairs(value) do result[key] = copy(entry) end
     return result
 end
+local projectionReads, fullCopies = 0, 0
 package.loaded['openmw.storage'] = {globalSection = function(name)
     local data = assert(sections[name], name)
-    return {get=function(_,key)return data[key]end,getCopy=function(_,key)return copy(data[key])end,
+    return {get=function(_,key)projectionReads=projectionReads+1;return data[key]end,
+        getCopy=function(_,key)fullCopies=fullCopies+1;return copy(data[key])end,
         set=function(_,key,value)data[key]=copy(value)end}
 end}
 local Weapon, Armor = {TYPE = {}}, {TYPE = {}}
@@ -93,6 +95,23 @@ local stats = require('scripts.Requiem.equipment_stats')
 local archetypes = require('scripts.Requiem.weapon_archetypes')
 local directional = require('scripts.Requiem.directional_melee')
 local poison = require('scripts.Requiem.weapon_poison_cache')
+local ordinary = item('instance:ordinary', iron.id)
+stats.getWeaponStats(ordinary) -- one-time static metadata load
+projectionReads, fullCopies = 0, 0
+assert(stats.getWeaponStats(ordinary).recordId == iron.id)
+assert(projectionReads == 3 and fullCopies == 0,
+    'one weapon lookup must resolve instance, coating origin and variant exactly once')
+-- In-place artifact improvements take priority over the record variant. A
+-- revised ledger is visible on the next query and public entry rows are private.
+local entries = sections.RequiemSmithingUpgradeCache.entries
+entries[poisonedTempered.id] = {originalRecordId=iron.id, multiplier=1.5}
+local protected = assert(upgrade.entry(poisonedTempered))
+protected.multiplier = 9
+assert(upgrade.multiplier(poisonedTempered) == 1.5)
+assert(stats.getWeaponStats(poisonedTempered).recordId == iron.id)
+entries[poisonedTempered.id] = nil
+assert(upgrade.multiplier(poisonedTempered) == 1.25)
+assert(stats.getWeaponStats(poisonedTempered).recordId == glass.id and fullCopies == 0)
 local function sameMetadata(base, isolatedItem, isolatedRecord)
     local expected = assert(stats.getWeaponStats(base))
     for _, value in ipairs({isolatedItem, isolatedRecord, isolatedRecord.id}) do

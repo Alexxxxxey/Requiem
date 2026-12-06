@@ -1,3 +1,35 @@
+## Драгоценные камни и порошки — 2026-12-06
+
+IMPLEMENTED. Кузница измельчает 12 обычных камней. Из Morrowind используются алмаз, рубин, изумруд и жемчуг. Из OAAB — аметист, чёрный жемчуг, гранат, сапфир и топаз. Из Tamriel Data — обычные нефрит, оникс и лунный камень. Один камень даёт четыре порции порошка. Этот список заменяет октябрьский набор из 17 видов во всех рецептах, таблицах добычи и тестовой выдаче Requiem.
+
+| Порошок | Свойства по порядку открытия (сила) |
+|---|---|
+| Нефрит | Сопротивление огню (3), увеличение здоровья (2), стойкость (2), восстановление здоровья (1) |
+| Оникс | Сопротивление яду (3), сопротивление магии (2), стойкость (2), поглощение заклинаний (1) |
+| Лунный камень | Восстановление магии (3), регенерация магии (3), сопротивление холоду (2), увеличение магии (2) |
+
+Проверка двухкомпонентных чистых зелий высшего качества для обычных ингредиентов Morrowind и наших порошков при открытых свойствах даёт 10 сочетаний для здоровья, 7 для магии и 14 для запаса сил. Исходные камни классифицируются как ресурсы. Названия новых камней и порошков доступны на русском и английском. Предметы и размещения самих внешних библиотек сохраняются.
+
+## Анимация употребления зелий
+
+IMPLEMENTED. Нативное событие `onConsume` у персонажа запускает жест продолжительностью 2,2 секунды. Персонаж поднимает открытый флакон, наклоняет его у губ и опускает руку. Пять стандартных флаконов открываются для жеста и сохраняют размеры корпуса в мире. Для заменённых и незнакомых моделей показывается модель из записи употреблённого предмета. Скума и оружейные яды исключены. Для еды, выпивки и телваннийского мускуса действуют [отдельные жесты](FOOD_AND_ALCOHOL.md#анимации-еды-выпивки-и-духов). Расход, применение эффекта и звук питья обслуживают существующие системы.
+
+Одна рука воспроизводит собственный KF Requiem. С убранным оружием персонаж пьёт правой рукой, с обнажённым оружием выбор руки учитывает хват. Если заняты обе руки, обычное оружие проходит существующую анимацию убирания и возвращается в боевую стойку, пока в слоте тот же предмет. С занятыми руками и призванным оружием жест пропускается, чтобы сохранить привязку. Текущий жест прекращается при атаке, смене снаряжения или перспективы. Инвентарь и горячие клавиши «Избранного» допускают следующее употребление после завершения жеста. Повторные нажатия пропускаются. При досрочном прерывании оставшееся время жеста отсчитывается по времени симуляции и сохраняется при загрузке. После загрузки временный флакон убирается и восстанавливается стойка для того же убранного оружия.
+
+Пакет содержит клипы первого и третьего лица для гуманоидов и зверорас. Для просмотра собственного жеста в установке с Consuming Animated отключить `Consuming Animated.omwscripts` и перезапустить OpenMW. Если его публичный интерфейс сообщает об активной анимации, Requiem уступает ему показ.
+
+TESTED — модельные Lua-проверки, чтение KF/NIF средствами OpenMW и внеигровая примерка на женском Robert. UNTESTED — воспроизведение в игре. [Предпросмотр движения](../assets/potion_drink/potion-drink.webp).
+
+Проба алхимического ингредиента использует отдельный жест свободной рукой (`rqtasteright` / `rqtasteleft`, 1,76 с). Общий контроллер показывает мировую модель только после подтверждения расхода одной единицы. Расход и открытие первого свойства остаются в системе алхимии. [Пример с комуникой](../assets/potion_drink/ingredient-taste.webp).
+
+## Действие съеденного ингредиента
+
+DECIDED / IMPLEMENTED — 2026-12-06. После расхода порции персонаж получает первое свойство из матрицы Requiem. Первая проба также открывает это свойство. Знание, навык алхимии и качество ингредиента не влияют на силу пробы. Инвентарь и клавиши «Избранного» передают подтверждение в один обработчик.
+
+За основу берётся профиль уценённого зелья или яда. Коэффициент `alchemyMvp.ingredientTasteMultiplier` равен 0,5. У числовых эффектов сохраняется длительность. Например, комуника даёт +5 к максимуму магии на 300 с, рубраш — 5% сопротивления яду на 60 с. Для полуцелой величины используются соседние целые границы OpenMW. У смолы это диапазон 1–2 здоровья/с на 20 с со средним 1,5. У временных свойств без числовой силы вдвое короче длительность, включая 0,5 с паралича до учёта защиты. Мгновенные лекарства снимают соответствующее состояние целиком.
+
+Одинаковые полезные свойства обновляются. Более сильное зелье получает приоритет. Ядовитые свойства применяются к самому персонажу через обычное сопротивление яду и совместимы с излечением от отравы. TESTED — модельные проверки всех первых свойств, очереди применения, повторной пробы и загрузки состояния. UNTESTED — проверка в игре.
+
 ## Unique melee potions — 2026-11-08
 
 DECIDED / IMPLEMENTED; focused LOAD/Combat/compatibility models TESTED / PASS;
@@ -484,10 +516,10 @@ in these twelve families. Each harvest resolves either zero or one ingredient.
 | Heather | 60% |
 | Roobrush | 70% |
 
-The three ordinary pearl-bearing Kollop variants have 65% empty /30% ordinary
-pearl /5% black pearl in the main addon and both language variants. The former
-separate OAAB override is merged without changing its record or probabilities;
-there is no 70%/30% fallback layer. All three addons declare `OAAB_Data.esm` as
+The three pearl-bearing Kollop variants yield at most one pearl. Each shell has a
+65% chance to be empty, 30% to contain a white pearl and 5% to contain a black
+pearl. Starting 2026-12-06, 10% of each colour's finds are flawless. The main,
+RU and EN addons carry the same native list. All three addons declare `OAAB_Data.esm` as
 a master. OAAB Data and Tamriel Data are mandatory for Requiem as a whole.
 Empty shells, unique flora, Black Lichen, ore and generic
 organic supply containers retain their original inventories.
@@ -596,8 +628,7 @@ outputs and those grinding recipes are hidden in the native window.
 
 Stable content IDs use ordinary engine inventory save/load; no generated
 powder cache or old-save migration is needed. Existing current saves load
-these definitions after a full OpenMW restart. The complete gem/powder starter now supplies all seventeen inputs and outputs
-once (see the newer starter section above); consumed test supplies are not refilled. Native check: approach a forge, use Ready Weapon,
+these definitions after a full OpenMW restart. The developer kit supplies ten of each ordinary stone and powder plus one of each flawless stone across the current twelve species. Its receipts preserve spent supplies. Native check: approach a forge, use Ready Weapon,
 choose resource processing, grind a gem, brew/taste/drop a portion, then
 save/load and verify the remaining counts and ingredient tooltip.
 

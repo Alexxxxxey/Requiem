@@ -91,7 +91,11 @@ local function onHit(data)
     -- remove only this transaction's items; the vein state remains unchanged.
     local ok,err=pcall(function()
         if count>0 then
-            rewards[#rewards+1]=prepareReward(data.actor,data.target,materials[material],count)
+            local payoutId=materials[material]
+            if material=='diamond' then
+                payoutId=rules.gemQuality(payoutId,cfg.flawlessDiamondId,cfg,math.random)
+            end
+            rewards[#rewards+1]=prepareReward(data.actor,data.target,payoutId,count)
             local id,amount=rules.bonus(material,cfg,math.random)
             -- OAAB inputs are optional, just as in forge grinding. A missing
             -- selected stone means no bonus; do not reroll or block raw ore.

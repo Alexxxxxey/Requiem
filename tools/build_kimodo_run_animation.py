@@ -57,6 +57,11 @@ def align(before, after):
     return Rotation.from_quat(q/np.linalg.norm(q)).as_matrix()
 
 
+def straight_wrist(rotation, wrist_offset, knuckles):
+    """Continue the forearm through the middle of the closed hand."""
+    return align(rotation @ knuckles, wrist_offset) @ rotation
+
+
 def layout(rotations, bind, bind_rot, bones, root_positions):
     positions = {'Bip01': root_positions.copy()}
     for bone in MAPPING:
@@ -471,6 +476,10 @@ def build(motion, skeleton, rig, vanilla, first=None, last=None, art=None):
             lean = art['neckLeanDegrees']
         elif bone.endswith('Head'):
             lean = art['headLeanDegrees']
+        # A stance can pitch just the spine, preserving planted hips and the
+        # captured world orientations of its arm chains and gaze.
+        if bone in ('Bip01 Spine', 'Bip01 Spine1', 'Bip01 Spine2'):
+            lean = art.get('spineLeanDegrees', lean)
         rotations[bone] = Rotation.from_rotvec(np.radians([-lean, 0, 0])).as_matrix()@rotations[bone]
     yaw_stats = {}
     for side, sign in [('L', -1), ('R', 1)]:

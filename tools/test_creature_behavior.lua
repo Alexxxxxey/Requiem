@@ -46,7 +46,7 @@ actor.type=Creature
 
 -- Load the entire observer, then exercise its real response selection closure.
 package.loaded['openmw.core']={}
-package.loaded['openmw.nearby']={}
+package.loaded['openmw.nearby']={players={}}
 package.loaded['openmw.util']={}
 package.loaded['scripts.Requiem.stealth_noise']={}
 package.loaded['openmw.animation']={}

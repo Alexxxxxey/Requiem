@@ -9,6 +9,7 @@ local function vec(x,y)return setmetatable({x=x,y=y,z=0},vector)end
 local identity=setmetatable({}, {__mul=function(_,v)return v end})
 local actor={position=vec(0,0),rotation={inverse=function()return identity end},cell={id='test'}}
 local periods={idle=1,runforward=22/30,runback=.8,runforward1h=.7,runback1h=.7,runleft=.7,walkforward=1,jump=1,[sprint.group]=16/30}
+periods.runbackbow,periods.requiemjogbackbow=.933333,.8
 local starts={};local ready=true
 for key,p in pairs(dir.profiles)do periods[p.group]=key=='back' and .8 or key:match('^forward') and 25/30 or 22/30;starts[p.group]=7+periods[p.group]*3 end
 local anim={PRIORITY={Default=0,Movement=5},BLEND_MASK={All=15,LowerBody=1},BONE_GROUP={LowerBody=1}}
@@ -74,11 +75,26 @@ for _,initialSide in ipairs({-1,1}) do
  assert(not presenter.isActive() and states.runback,'armed rear diagonal retained sheathed Jog Backward')
  ctx.unarmed=true
 end
-presenter.reset();states={};ctx.unarmed=false;direction(-1,0)
-controller.playBlendedAnimation('runback1h',copy(options))
-states.requiemgroundrunback={time=0,speed=1,priority=6,mask=15}
-step(30)
-assert(presenter.getGroup()==dir.profiles.back.group,'sword entrance masked the backward Jog clock')
+-- Fists take the sword's straight Jog and leave diagonals to ground carry.
+periods.idlehh,periods.runbackhh,periods.runforwardhh=1,.8,.8
+periods.requiemjogbackhh,periods.requiemsprintforwardhh=.8,16/30
+presenter.reset();states={};ctx.unarmed=false;ctx.fists=true
+direction(-1,-1);controller.playBlendedAnimation('runbackhh',copy(options));step(30)
+assert(not presenter.isActive() and states.runbackhh)
+direction(-1,0);step(30);assert(presenter.getGroup()=='requiemjogbackhh')
+direction(-1,1);step(30);assert(not presenter.isActive() and states.runbackhh)
+direction(1,0);ctx.sprint=true;controller.playBlendedAnimation('runforwardhh',copy(options));step(20)
+assert(presenter.isSprinting() and presenter.getGroup()=='requiemsprintforwardhh')
+direction(0,0);ctx.sprint=false;ctx.moving=false;step(1)
+assert(states.idlehh and not states.requiemsprintforwardhh)
+ctx.fists=nil;ctx.moving=true
+for _,gait in ipairs({'requiemgroundrunback','requiemgroundshieldrunback'}) do
+ presenter.reset();states={};ctx.unarmed=false;direction(-1,0)
+ controller.playBlendedAnimation('runback1h',copy(options))
+ states[gait]={time=0,speed=1,priority=6,mask=15}
+ step(30)
+ assert(presenter.getGroup()==dir.profiles.back.group,gait..' masked the backward Jog clock')
+end
 presenter.reset();states={};ctx.unarmed=true
 direction(1,0);ctx.sprint=true;controller.playBlendedAnimation('runforward',copy(options));step(20)
 assert(presenter.isSprinting() and presenter.getGroup()==sprint.group)
@@ -190,7 +206,14 @@ presenter.reset();for _,p in pairs(dir.profiles)do states[p.group]={time=1,speed
 presenter.reset();for _,p in pairs(dir.profiles)do assert(not states[p.group])end
 ctx.unarmed=false
 direction(-1,0);controller.playBlendedAnimation('runbackbow',copy(options));step(20)
-assert(states.runbackbow and not presenter.isActive(),'Jog replaced the bow gait')
+assert(states.requiemjogbackbow and not states[dir.profiles.back.group],'backward Jog lost the bow grip')
+local played=#plays
+step(20)
+assert(#plays==played and states.requiemjogbackbow,'bow Jog restarted on a steady input')
+first=true;step(1)
+assert(not presenter.isActive() and not states.requiemjogbackbow,'third-person bow legs persisted in first person')
+first=false;controller.playBlendedAnimation('runbackbow',copy(options));step(20)
+assert(states.requiemjogbackbow,'lost bow Jog on return to third person')
 direction(1,0);ctx.sprint=true
 controller.playBlendedAnimation('runforwardbow',copy(options));step(20)
 assert(states.runforwardbow and not presenter.isActive(),'Sprint replaced the bow grip')

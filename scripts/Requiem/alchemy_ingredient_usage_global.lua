@@ -12,6 +12,8 @@ local I = require('openmw.interfaces')
 local data = require('scripts.Requiem.alchemy_mvp_data')
 local balance = require('scripts.Requiem.balance_config')
 
+local core = require('openmw.core')
+local catalog = require('scripts.Requiem.potion_catalog')
 local Ingredient = types.Ingredient
 local Player = types.Player
 local cfg = balance.alchemyMvp or {}
@@ -46,7 +48,7 @@ local function register()
         end
 
         local first = row.effects and row.effects[1] or nil
-        if not first then return false end
+        if not first or not core.magic.spells.records[catalog.tasteSpellId(first.key)] then return false end
 
         local consumed, err = consumeOne(item)
         if not consumed then

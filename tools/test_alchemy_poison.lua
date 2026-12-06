@@ -77,4 +77,11 @@ handlers.onUpdate(10)
 spells={source('poison:3',2)}
 handlers.onUpdate();assert(active())
 health.current=0;handlers.onUpdate();assert(not active())
+health.current=100
+handlers.onUpdate(10)
+spells={source('tasted',1)}
+spells[1].id='requiem_taste_paralysis'
+handlers.onUpdate();assert(active())
+spells[1].effects[1].durationLeft=0.51;handlers.onUpdate();assert(active())
+spells[1].effects[1].durationLeft=0.50;handlers.onUpdate();assert(not active())
 print('PASS: three poison effects, four distinct slots, resistance/weakness threshold, native Cure witness,10s protection,expiry,death,current save/load,foreign magical Paralysis preserved')

@@ -18,7 +18,6 @@ local armPriority = {[bones.LeftArm]=movement, [bones.RightArm]=movement}
 local leftPriority = {[bones.LeftArm]=movement}
 local rightPriority = {[bones.RightArm]=movement}
 local strikePriority = {[bones.RightArm]=animation.PRIORITY.Weapon}
-local grip = 'requiemswimcarry'
 local groups = {}
 local restingGroups = {idleswim=true, swimturnleft=true, swimturnright=true}
 for _, speed in ipairs({'walk', 'run'}) do
@@ -152,7 +151,7 @@ function M.new(cfg)
     local function stopLocomotion()
         changingGrip = false
         stopStroke()
-        if holding and animation.hasAnimation(self) then animation.cancel(self, grip) end
+        if holding and animation.hasAnimation(self) then animation.cancel(self, holding) end
         holding = nil
     end
     local function stop()
@@ -160,10 +159,19 @@ function M.new(cfg)
         stopThrust()
         stopLocomotion()
     end
-    local function carryWeapon()
+    local function carryGrip()
         local weapon = Actor.getEquipment(self, Actor.EQUIPMENT_SLOT.CarriedRight)
-        return weapon and types.Weapon.objectIsInstance(weapon)
-            and melee.forWeaponType(types.Weapon.record(weapon).type) ~= nil
+        if not weapon and not Actor.getEquipment(self, Actor.EQUIPMENT_SLOT.CarriedLeft) then
+            return 'requiemswimfistcarry'
+        end
+        local profile = weapon and types.Weapon.objectIsInstance(weapon)
+            and melee.forWeaponType(types.Weapon.record(weapon).type)
+        if profile then
+            if profile.skill=='onehanded' and not Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedLeft) then
+                return 'requiemswimswordcarry'
+            end
+            return 'requiemswimcarry'
+        end
     end
     local function underlyingStroke()
         if source and animation.isPlaying(self, source) then return source end
@@ -196,7 +204,8 @@ function M.new(cfg)
         previousPosition = position
         if thrust and (not animation.isPlaying(self, thrustSource) or not forwardGait()
             or stance ~= Actor.STANCE.Weapon) then stopThrust() end
-        local armed = stance == Actor.STANCE.Weapon and carryWeapon() or false
+        local grip = stance == Actor.STANCE.Weapon and carryGrip()
+        local armed = not not grip
         if stance ~= Actor.STANCE.Nothing and not armed then stopLocomotion(); return end
         local maxDepth = swimDepth(self)
         local wasAtSurface = changingGrip or source and active == 'requiemsurface' .. source
@@ -226,17 +235,18 @@ function M.new(cfg)
             end
             return
         end
+        if holding and holding~=grip then
+            animation.cancel(self, holding)
+            holding=nil
+        end
         if armed then
             if not animation.isPlaying(self, grip) then
                 if not animation.hasGroup(self, grip) then stop(); return end
                 controller.playBlendedAnimation(grip, {priority=rightPriority, blendMask=mask.RightArm,
                     startKey='start', stopKey='stop', forceLoop=true, loops=2147483647, autoDisable=true})
             end
-            holding = animation.isPlaying(self, grip)
+            holding = animation.isPlaying(self, grip) and grip
             if not holding then stop(); return end
-        elseif holding then
-            animation.cancel(self, grip)
-            holding = nil
         end
         if resting or (not atSurface and not forward) then stopStroke(); return end
         local prefix = atSurface and 'requiemsurface' or 'requiemdeep'
@@ -280,7 +290,7 @@ function M.new(cfg)
         cameraTick=function() appliedOffset = 0 end,
         savedLook=function() return lookOffset ~= 0 and self.rotation:getPitch() + lookOffset or nil end,
         resetLook=function() applyLookOffset(0); lookOffset = 0 end,
-        isActive=function() return active ~= nil or holding == true end,
+        isActive=function() return active ~= nil or holding ~= nil end,
     }
 end
 return M

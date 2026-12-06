@@ -20,7 +20,7 @@ types.Weapon.TYPE={ShortBladeOneHand=0,LongBladeOneHand=1,LongBladeTwoHand=2,
     BluntOneHand=3,BluntTwoClose=4,BluntTwoWide=5,SpearTwoWide=6,AxeOneHand=7,AxeTwoHand=8,
     MarksmanThrown=42}
 types.Armor.TYPE={Helmet=0,Cuirass=1}
-types.Clothing.TYPE={Pants=0,Shirt=2,Skirt=7}
+types.Clothing.TYPE={Pants=0,Shirt=2,LGlove=6,Skirt=7}
 local actor = types.Actor
 local pouch = {getAll=function() return items end}
 function pouch:countOf(recordId)
@@ -66,6 +66,7 @@ package.loaded['scripts.Requiem.balance_config']={offhandThrowTest={enabled=true
 package.loaded['scripts.Requiem.ingredient_database']={
     isFood=function(id) return id=='bread' end, isNonAlchemy=function(id) return id=='ore' or id=='bread' end}
 package.loaded['scripts.Requiem.consumable_database']={isBeverage=function(id) return id=='ale' end,isSkooma=function(id)return id=='potion_skooma_01'end}
+package.loaded['scripts.Requiem.item_inspection']={close=function()end}
 local previewActive=false
 package.loaded['scripts.Requiem.inventory_preview']={update=function()previewActive=true end,
     savedCamera=function()return previewActive and {mode=1} or nil end,close=function()previewActive=false end}
@@ -182,6 +183,27 @@ do
         local expected=id=='common_skirt_01' and 'Type_Skirt' or 'Type_Dress'
         assert(locate(id,'apparel').cells.type==expected and locate(id,'all').cells.type==expected)
     end
+    for _,id in ipairs({'req_coast_road_trousers','req_ash_road_trousers'}) do
+        make('Clothing',id,id,{name=id,type=7})
+        assert(locate(id,'apparel').cells.type=='Type_Pants' and locate(id,'all').cells.type=='Type_Pants')
+    end
+    local wrap=make('Armor','req_ash_road_headwrap','headwrap',{name='Ashlands road headwrap',type=0})
+    make('Clothing','ordinary_left_glove','glove',{name='Left glove',type=6})
+    local origins = 'scripts.Requiem.enchanting_item_overrides'
+    local originalModule = package.loaded[origins]
+    package.loaded[origins] = {sourceRecordId=function(_,record)
+        if record.id=='generated:enchanted_wrap' then return 'req_ash_road_headwrap' end
+    end}
+    local enchanted = make('Armor','generated:enchanted_wrap','enchantedWrap',{type=0,name='Enchanted headwrap'})
+    for _,tab in ipairs({'all','apparel'}) do
+        assert(locate('headwrap',tab).cells.type=='Type_Headwear')
+        assert(locate('enchantedWrap',tab).cells.type=='Type_Headwear')
+        assert(locate('glove',tab).cells.type=='Type_LGlove')
+    end
+    local categories = require('scripts.Requiem.clothing_categories')
+    assert(not categories.isArmor(wrap) and not categories.isArmor(enchanted))
+    enchanted.invalid=true
+    package.loaded[origins] = originalModule
 end
 I.Combat={getRequiemWeaponDisplayStats=function(item,actor)
     assert(item.type==types.Weapon and actor==player);return {maxDamage=25}
@@ -258,6 +280,10 @@ assert(spec.actions(locate('s'))[1].run() and events[#events][1]=='select' and e
 local potionRow=locate('p')
 local potion=spec.actions(potionRow)[1]
 assert(potion.run() and events[#events][1]=='UseItem' and events[#events][2].object==drink)
+local sentBeforeBusy=#events
+I.RequiemConsumption={requestUse=function(object) assert(object==drink); return false end}
+assert(not potion.run() and not spec.activate(potionRow) and #events==sentBeforeBusy)
+I.RequiemConsumption=nil
 drink.parentContainer={}
 assert(not spec.activate(potionRow) and not potion.run() and not locate('p'),'Moved item must not be used through a stale row')
 local pin=spec.actions(locate('w'))[2]

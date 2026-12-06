@@ -1,8 +1,12 @@
 """Check that adding the Zainab tunic preserves the complete wearable shirt."""
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
+
 from build_clothing_fitting_records import ADDONS, CLOTHING_DATA, ROOT, ZAINAB
 from build_ingredient_harvest_patch import records
+from build_requiem_cities_side_room import surfaces
 from build_offhand_throw_animation import Reader
 from requiem_body import _native_surface_blocks
 
@@ -27,6 +31,29 @@ def shirt_surface(layout, name):
             properties.append(raw)
     return (blocks[shape['geometry']], blocks[skin['data']],
             [layout['nodes'][i] for i in skin['links']], properties)
+
+
+def test_linen_binding_weave():
+    mesh = ROOT / 'meshes/Requiem/Zainab/blouse.nif'
+    texture = ROOT / 'textures/Requiem/Zainab/linen_edge.dds'
+    with Image.open(texture) as image:
+        pixels = np.array(image.size)
+
+    checked = 0
+    for name, vertices, faces in surfaces(mesh):
+        if ROOT / name.replace('\\', '/') != texture:
+            continue
+        triangles = vertices[faces]
+        edges = triangles[:, 1:, :3] - triangles[:, :1, :3]
+        area = np.linalg.norm(np.cross(edges[:, 0], edges[:, 1]), axis=1)
+        valid = area > 1e-8
+        texels = (triangles[:, 1:, 6:8] - triangles[:, :1, 6:8]) * pixels
+        # The two singular values are texels per world unit along the principal axes.
+        scale = np.linalg.svd(np.linalg.pinv(edges[valid]) @ texels[valid], compute_uv=False)
+        stretched = scale[:, 0] > 4 * scale[:, 1]
+        assert area[valid][stretched].sum() < .01 * area[valid].sum(), name
+        checked += 1
+    assert checked >= 1, 'No linen binding in the standalone Zainab shirt'
 
 
 def test_zainab_clothing():
@@ -61,4 +88,5 @@ def test_zainab_clothing():
 
 if __name__ == '__main__':
     test_zainab_clothing()
-    print('PASS: common Zainab shirt geometry, UVs, skin and materials; three localized items.')
+    test_linen_binding_weave()
+    print('PASS: linen binding weave; common Zainab shirt geometry, UVs, skin and materials; three localized items.')

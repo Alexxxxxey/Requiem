@@ -7,8 +7,12 @@ local cfg=balance.settlementSchedule
 local M,towns={},{}
 local cities
 local ok,engine=pcall(require,'openmw.core')
-if ok and engine.contentFiles and engine.contentFiles.has('Requiem_Cities.omwaddon') then
-    cities=require('scripts.requiem_cities.schedules')
+if ok and engine.contentFiles then
+    if engine.contentFiles.has('Requiem_Cities_Lite.omwaddon') then
+        cities=require('scripts.requiem_cities_lite.schedules')
+    elseif engine.contentFiles.has('Requiem_Cities.omwaddon') then
+        cities=require('scripts.requiem_cities.schedules')
+    end
 end
 
 -- Vanilla bindings retain their numeric indexes. An optional placement names its owning file.

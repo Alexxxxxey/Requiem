@@ -96,7 +96,7 @@ local function activate(id)
     -- entries. Public UseItem is queued; the normal refresh reads its eventual
     -- quantity/equipment result without predicting success or reopening UI.
     local ok, reason = catalog.activate(id)
-    if not ok then
+    if not ok and reason ~= 'consumption' then
         message(reason == 'missing' and 'FavoritesMissing' or reason == 'unsupported'
             and 'FavoritesUnsupported' or 'FavoritesActionFailed')
     end

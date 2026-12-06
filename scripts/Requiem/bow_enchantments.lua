@@ -54,14 +54,13 @@ function M.isMeleeWeapon(item)
     if not item or not item:isValid() or not types.Weapon.objectIsInstance(item) then return false end
     local record=types.Weapon.record(item)
     if not record or not meleeTypes[record.type] then return false end
-    if record.type==types.Weapon.TYPE.BluntTwoWide then
-        local id=string.lower(record.id or item.recordId or '')
-        if craftedField('kinds',id)=='staff' then return false end
-        local original=require('scripts.Requiem.smithing_upgrade_cache').originalRecordId(item)
-        if original and craftedField('kinds',string.lower(original))=='staff' then return false end
-    end
+    if record.type~=types.Weapon.TYPE.BluntTwoWide then return true end
+    local id=string.lower(record.id or item.recordId or '')
+    if craftedField('kinds',id)=='staff' then return false end
+    local original=require('scripts.Requiem.smithing_upgrade_cache').originalRecordId(item)
+    if original and craftedField('kinds',string.lower(original))=='staff' then return false end
     local staff=require('scripts.Requiem.staff_profiles').forItem(item)
-    return not staff or staff.hybridActivation==true or record.type~=types.Weapon.TYPE.BluntTwoWide
+    return not staff or staff.hybridActivation==true
 end
 local staticMelee,staticEnchantments
 local function staticSources()

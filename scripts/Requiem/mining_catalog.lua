@@ -6,6 +6,13 @@ return {
         ['ab_w_flintpickaxe']=true, ['ab_w_toolebonypick']=true,
     },
     veins={
+        ['t_cyr_mine_orechcopp01']='copperOre',
+        ['t_cyr_mine_orechcopp02']='copperOre',
+        ['t_cyr_mine_orechcopp03']='copperOre',
+        ['t_cyr_mine_orechcopp04']='copperOre',
+        ['t_cyr_mine_orechcopp05']='copperOre',
+        ['t_cyr_mine_orechcopp06']='copperOre',
+        ['t_cyr_mine_orechcopp07']='copperOre',
         ['t_cyr_mine_oregcgold02']='goldOre',
         ['t_cyr_mine_oregcgold03']='goldOre',
         ['t_cyr_mine_oregcgold04']='goldOre',

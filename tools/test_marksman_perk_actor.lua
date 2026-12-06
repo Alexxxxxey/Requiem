@@ -10,16 +10,17 @@ local function load(path,modules)
     setfenv(f,setmetatable({require=function(name)return assert(modules[name],name)end},{__index=_G}))
     return f()
 end
+local reads={status=0,skill=0,stance=0,weapon=0,logs=0}
 local Player,NPC={},{}
 local Weapon={TYPE={MarksmanBow=9,MarksmanCrossbow=10,MarksmanThrown=11},
     objectIsInstance=function(item)return item and item.record~=nil end,
-    record=function(item)return item.record end}
+    record=function(item)reads.weapon=reads.weapon+1;return item.record end}
 NPC.objectIsInstance=function(actor)return actor.type==NPC or actor.type==Player end
 NPC.record=function(actor)return {id=actor.id,name=actor.id}end
 NPC.stats={skills={marksman=function(actor)return {base=actor.skill,modified=actor.skill}end}}
 local Actor={EQUIPMENT_SLOT={CarriedRight=1},STANCE={Weapon=1},
     getEquipment=function(actor)return actor.weapon end,
-    getStance=function(actor)return actor.stance or 0 end}
+    getStance=function(actor)reads.stance=reads.stance+1;return actor.stance or 0 end}
 local types={Actor=Actor,Player=Player,NPC=NPC,Weapon=Weapon}
 local events,activeActors={},{}
 local function actor(id,kind,skill)
@@ -31,12 +32,13 @@ local function actor(id,kind,skill)
 end
 local core={sendGlobalEvent=function(name,data)events[#events+1]={name=name,data=data}end}
 local function owner(a)
-    local interfaces={RequiemLeveling={getSkillBase=function()return a.skill end},
-        RequiemPerks={getMarksmanStatus=function()return a.rawStatus end}}
+    local interfaces={RequiemLeveling={getSkillBase=function()reads.skill=reads.skill+1;return a.skill end},
+        RequiemPerks={getMarksmanStatus=function()reads.status=reads.status+1;return a.rawStatus end}}
     return load('scripts/Requiem/marksman_perk_effects.lua',{
         ['openmw.core']=core,['openmw.interfaces']=interfaces,['openmw.self']=a,
         ['openmw.types']=types,['scripts.Requiem.balance_config']=balance,
-        ['scripts.Requiem.debug_log']={print=function()end,enabled=function()return false end},
+        ['scripts.Requiem.debug_log']={print=function(line)reads.logs=reads.logs+1;reads.lastLog=line end,
+            enabled=function()return a.debug==true end},
         ['scripts.Requiem.marksman_weapon_class']={classify=function(item)
             return item.class,item.record.id,'explicit-test-profile'
         end},
@@ -93,6 +95,37 @@ near(st.damageMultiplier,1.44);near(st.rangedFatigueMultiplier,.6)
 near(st.ammoArmorPenetrationMultiplier,2)
 assert(st.quickShot and st.rapidReload and st.powerShot and st.stunningPrecision)
 local before=#events;p.engineHandlers.onUpdate(.1);assert(#events==before,'unchanged status republished')
+
+-- An inactive fighter needs no native stance read. The player bridge still
+-- checks its live framework snapshot at every .1s boundary while holding a sword.
+player.weapon={record={id='sword',type=1}}
+player.debug=true
+reads.status,reads.skill,reads.stance,reads.weapon,reads.logs=0,0,0,0,0
+for _=1,80 do
+    p.engineHandlers.onUpdate(.1)
+    n.engineHandlers.onUpdate(.1)
+end
+assert(reads.status==80 and reads.skill==0 and reads.stance==0,
+    'unchanged bridge repeated its ownership/skill reads or evaluated an inactive stance')
+assert(reads.logs==0,'unchanged marksman diagnostics logged the same state')
+assert(#events==0 and reads.weapon==1,'the same sword record was repeatedly read')
+player.controls.use=1;player.stance=1
+for _=1,60 do p.engineHandlers.onUpdate(1/60) end
+assert(reads.weapon==1 and player.controls.run,'melee consulted the same record or restricted running')
+player.controls.use=0;player.stance=0
+-- Standalone skill fallback and direct reads remain current without waiting for a bridge tick.
+local rawSkill=player.rawStatus.skill
+player.rawStatus.skill=nil;player.skill=77
+assert(p.interface.getStatus().skill==77 and reads.skill==1)
+player.rawStatus.skill=rawSkill;player.skill=100
+player.rawStatus.eagleEye=true
+p.engineHandlers.onUpdate(.1);drain();assert(last(receiver,player).eagleEye)
+player.rawStatus.eagleEye=false
+p.engineHandlers.onUpdate(.1);drain();assert(not last(receiver,player).eagleEye)
+assert(reads.logs==2 and reads.lastLog:find('fatigue=x0.600 (-40.0%)',1,true)
+    and reads.lastLog:find('Eagle=false Focus=false',1,true),'changed diagnostics lost published perk values')
+player.debug=false
+player.weapon=nil
 
 -- Only the central number is authoritative; changing it changes the publication
 -- signature even when framework ownership and all unrelated bonuses stay fixed.

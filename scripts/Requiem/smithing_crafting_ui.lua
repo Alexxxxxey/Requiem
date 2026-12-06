@@ -53,7 +53,7 @@ local professionWindows={smithing=professionWindow('SmithingCraft'),smelting=pro
 local windows=professionWindows.smithing
 
 local materialLabelKeys = {
-    iron='EquipmentMaterialIron', steel='EquipmentMaterialSteel', silver='EquipmentMaterialSilver',
+    copper='SmithingMaterialCopper', iron='EquipmentMaterialIron', steel='EquipmentMaterialSteel', silver='EquipmentMaterialSilver',
     netch='EquipmentMaterialNetch', leather='EquipmentMaterialLeather',
     bear='EquipmentMaterialBearPelt', wolf='EquipmentMaterialWolfPelt',
     snowbear='EquipmentMaterialSnowBearPelt', snowwolf='EquipmentMaterialSnowWolfPelt',
@@ -190,6 +190,15 @@ local function recipeName(recipe)
     return tostring(rec and rec.name or recipe.resultId or '?')
 end
 
+local function recipeListName(recipe)
+    local name = recipeName(recipe)
+    if recipe.flawlessInput then
+        local input = recordInfo(recipe.flawlessInput)
+        return name .. ' (' .. tostring(input and input.name or recipe.flawlessInput) .. ')'
+    end
+    return name
+end
+
 local function materialName(key)
     if key == '__none__' then return L('SmithingCraftNoMaterial') end
     local lkey = materialLabelKeys[key]
@@ -211,7 +220,7 @@ local function availableRecipes()
     table.sort(out, function(a,b)
         local am, bm = tostring(a.material or ''), tostring(b.material or '')
         if am ~= bm then return am < bm end
-        return lower(recipeName(a)) < lower(recipeName(b))
+        return lower(recipeListName(a)) < lower(recipeListName(b))
     end)
     return out
 end
@@ -467,7 +476,7 @@ local function buildLayout()
     end
     table.sort(filtered, function(a,b)
         if a.canCraft ~= b.canCraft then return a.canCraft == true end
-        return lower(recipeName(a.recipe)) < lower(recipeName(b.recipe))
+        return lower(recipeListName(a.recipe)) < lower(recipeListName(b.recipe))
     end)
     displayedRecipes=filtered
     local maxOffset=math.max(0,#filtered-VISIBLE_ROWS)
@@ -483,7 +492,7 @@ local function buildLayout()
         local rec=recordInfo(recipe.resultId)
         rows[#rows+1]=itemPicker.itemRow {
             width=rowWidth,height=58,icon=rec and rec.icon or nil,iconSize=42,
-            title=recipeName(recipe),detail=entry.status,wrapTitle=true,wrapDetail=true,
+            title=recipeListName(recipe),detail=entry.status,wrapTitle=true,wrapDetail=true,
             rightText=(recipe.resultCount or 1)>1 and ('x'..tostring(recipe.resultCount)) or '',rightWidth=32,
             available=entry.canCraft and pendingRecipe==nil,selected=entry.key==selectedKey,
             tooltipKey='craft-result-list|'..entry.key,

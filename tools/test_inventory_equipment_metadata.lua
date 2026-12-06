@@ -52,6 +52,7 @@ local env=setmetatable({
     end},
     l10n=function(key)return key end,
 },{__index=_G})
+package.loaded['openmw.types'] = env.types
 local code=table.concat({
     fragment('local function number(', 'local function getRawPhysicalInventoryWeight('),
     fragment('local function asLayout(', 'local function patchEncumbranceLayout('),

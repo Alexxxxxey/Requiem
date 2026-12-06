@@ -51,5 +51,31 @@
     }
   ],
   "referenceSha256": "ce103d90fda8e202abe05fe88f9fd76a7c204af215e3e06eca61f515195c20a2",
-  "scope": "New female Body3 Hlaalu civilian drawings only. Ordinary everyday shirt/waistcoat/skirt, work shirt/waistcoat/trousers and modest best dress. No existing art/body/native/NPC/equipment/item-type/game/balance/dependency/save changes."
+  "scope": "New female Body3 Hlaalu civilian drawings only. Ordinary everyday shirt/waistcoat/skirt, work shirt/waistcoat/trousers and modest best dress. No existing art/body/native/NPC/equipment/item-type/game/balance/dependency/save changes.",
+  "constructionStudies": {
+    "date": "2026-12-05",
+    "sharedPrompt": "Create ONE landscape technical costume-construction concept plate for a 3D garment modeller based strictly on the single attached FRONT/BACK sheet. Draw fresh angles of exactly that one outfit, same adult figure proportions, color, fabrics, handedness, lengths, fastening count and motif spacing. The reference always wins over brief. Clean light parchment field, detailed muted color, clear fine ink and soft textile shading like the original. Left half: two complete small but legible standing figures, head to sole, true side profile and opposite rear three-quarter, in a relaxed stance with the arm a little clear of the seam. Right half: four LARGE distinct close-up studies as a regular two by two grid: neck and shoulder from HIGH rear oblique showing the collar stand/fold and connection, sleeve END from below/oblique showing the real wrist opening and turned material thickness, the important layered fastening/waist/side construction, and garment BOTTOM from a low oblique angle showing the hem turn-under, pleat return and overlap order. For the last two studies use isolated fabric on invisible support if needed, just enough fabric turned back to read outside/inside; avoid upskirt view of body. Garment on figure should look worn normally in the side views. Preserve asymmetric chirality using the original front/back. Keep details localizable to the full garment; no redesign or extra closures, armor, straps, contrasting linings, unattached strips or unrelated garment pieces. No textual annotations needed, no invented text. This is a working plate, large clean fabric details are the main feature. ",
+    "suffix": " Match original sleeve length exactly, whether short, elbow, forearm or full. Never elongate it for the close-up. Costume ID {id}.",
+    "variants": [
+      {
+        "id": "Х1",
+        "reference": "hlaalu_everyday.png",
+        "output": "hlaalu_everyday_construction.png",
+        "detail": "Follow precisely the pale folded shirt collar under ochre waistcoat, its armhole and lower edge above the hip, real shirt cuff, and the slate skirt pleat with its brown bound edge and overlapping front panel.",
+        "correctionPrompt": "Surgical correction of the first image, a finished technical clothing plate. The second image is the authoritative original garment front/back. Keep the entire first plate, format, side/back figures, shirt collar and cuff details and skirt hem detail. In the lower middle jacket closeup there must be exactly THREE round toggle-and-loop closures total. The first image currently draws four. Remove one entire closure; redistribute three like the original on the sternum, middle and lower ribs; the lowest sits comfortably above the exposed belt buckle. In the side figure keep only three corresponding closures. Retain the single slit pocket, cloth color and bottom opening. Textile and edge contours otherwise identical. Do not mix the layout with the second sheet. No text."
+      },
+      {
+        "id": "Х2",
+        "reference": "hlaalu_workwear.png",
+        "output": "hlaalu_workwear_construction.png",
+        "detail": "Follow pale shirt collar and rolled sleeve cross-section, dark work vest pocket mouth and low edge over trouser waistband, and the loose trouser leg ending over the closed shoe."
+      },
+      {
+        "id": "Х3",
+        "reference": "hlaalu_good_dress.png",
+        "output": "hlaalu_good_dress_construction.png",
+        "detail": "Show the folded collar at nape and shoulder, contrasting pale cuff around wrist, self-striped ochre pleats turning at skirt bottom, and the actual narrow waist tie."
+      }
+    ]
+  }
 }

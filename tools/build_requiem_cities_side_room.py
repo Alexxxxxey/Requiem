@@ -130,20 +130,25 @@ def encode(parts, solid):
     return b''.join(parts)
 
 
-def encode_model(groups, label):
-    records = [None, None, block('NiMaterialProperty', named('Hlaalu') +
+def encode_model(groups, label, *, material="Hlaalu", collision_name="Room collision", two_sided=False):
+    records = [None, None, block('NiMaterialProperty', named(material) +
                                  pack('<H14f', 0, 1,1,1, 1,1,1, 0,0,0, 0,0,0, 0,1))]
+    if two_sided:
+        records.append(block('NiStencilProperty', named('') +
+                             pack('<HBIiIIIII', 0, 0, 4, 0, 0xffffffff, 0, 0, 3, 3)))
     children = []
     collision = groups.pop(None)
     for texture, parts in groups.items():
         i = len(records)
         children.append(i)
-        records.extend((block('NiTriShape', object_data(Path(texture).stem, (2, i+2)) + pack('<ii', i+1, -1)),
+        shape = Path(texture.replace('\\', '/')).stem if two_sided else Path(texture).stem
+        properties = (2, i+2, 3) if two_sided else (2, i+2)
+        records.extend((block('NiTriShape', object_data(shape, properties) + pack('<ii', i+1, -1)),
                         block('NiTriShapeData', encode(parts, False)),
                         block('NiTexturingProperty', named('') + pack('<HIIIiIII6x', 0,2,7,1,i+3,3,2,0) + bytes(24)),
                         block('NiSourceTexture', named('') + pack('<B', 1) + string(texture) + pack('<IIIB', 6,2,3,1))))
     i = len(records)
-    records.extend((block('NiTriShape', object_data('Room collision') + pack('<ii', i+1, -1)),
+    records.extend((block('NiTriShape', object_data(collision_name) + pack('<ii', i+1, -1)),
                     block('NiTriShapeData', encode(collision, True))))
     records[0] = node('NiNode', label, (*children, 1))
     records[1] = node('RootCollisionNode', 'Collision', (i,))

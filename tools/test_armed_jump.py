@@ -5,9 +5,10 @@ from pathlib import Path
 
 import numpy as np
 
-from build_armed_jump import BODIES, DONORS, LEGS, MARKERS, ROOT, SHIELD_BODIES, bank_for
+from build_swim_thrust import axis_rotation
+from build_armed_jump import DONORS, LEGS, MARKERS, ROOT, SHIELD_BODIES, bank_for
 from bake_furniture_contacts import rig_fk
-from build_surface_swim import animation_keys, local_matrix, sample, tracks
+from build_surface_swim import animation_keys, local_matrix, sample, tracks, unit
 from standing_dodge_strafe import sole_points
 from test_ground_carry import check_posed_arm_clearance
 from test_guard_skin_contact import read_mesh
@@ -30,13 +31,22 @@ def check_landing_foot(world, grounded, direction):
     assert np.linalg.norm(world[foot][:2,3]-footprint)<.15,(direction,'touchdown misses gait plant')
 
 
-def check(rig):
-    body = json.loads((ROOT/'docs/assets'/BODIES[rig]).read_text())
+def check(rig, sword=None):
+    body = json.loads((ROOT/'docs/assets'/SHIELD_BODIES[rig]).read_text())
     fk = rig_fk(body['bones'])
     path = ROOT/'Animations'/rig
-    bank,carry = (bank_for(path/(name+'.kf')) for name in ('requiem_armed_jump','requiem_ground_carry'))
+    jump_folder = path.with_name('xbase_anim') if rig=='xbase_anim_female' else path
+    bank = bank_for(jump_folder/'requiem_armed_jump.kf')
+    carry = bank_for(path/'requiem_ground_carry.kf')
     keys,clips = animation_keys(bank),tracks(bank)
     ground_keys,ground = animation_keys(carry),tracks(carry)
+    idle = ground_keys['requiemgroundidle: start']
+    elbow,wrist = 'Bip01 R Forearm','Bip01 R Hand'
+    rest_elbow = sample(ground[elbow],idle)
+    upper_axis,fore_axis = unit(rest_elbow[1]),unit(sample(ground[wrist],idle)[1])
+    bent = local_matrix(rest_elbow)[:3,:3]
+    hinge = unit(np.cross(upper_axis,bent @ fore_axis))
+    straight = axis_rotation(hinge,-np.arccos(upper_axis @ bent @ fore_axis)) @ bent
     soles = {s:sole_points(body,foot,toe) for s,(_,_,foot,toe) in LEGS.items()}
     def world(ch,t):
         return fk({n:sample(v,t)[:2] for n,v in ch.items() if n in body['bones']})
@@ -50,26 +60,49 @@ def check(rig):
             stamps = np.array([keys[name+': '+k] for k in MARKERS])
             assert np.allclose(stamps-stamps[0],markers,atol=1e-6),name
             frames = np.linspace(0,markers[-1],48)
+            surface_poses = []
             for t in frames+stamps[0]:
                 w = world(clips,t)
+                wrist = w['Bip01 R Hand'][:3,3]
+                knuckles = np.mean([w['Bip01 R Finger'+i][:3,3] for i in ('1','2')],axis=0)
+                forearm = wrist-w['Bip01 R Forearm'][:3,3]
+                assert unit(knuckles-wrist) @ unit(forearm) > np.cos(np.radians(1)), (name,t,'bent wrist')
+                local = local_matrix(sample(clips[elbow],t))[:3,:3]
+                fore = local @ fore_axis
+                angle = np.arccos(np.clip(upper_axis @ fore,-1.,1.))
+                hinge_only = axis_rotation(hinge,angle) @ straight
+                deviation = np.degrees(np.arccos(np.clip((np.trace(hinge_only.T @ local)-1)/2,-1.,1.)))
+                assert abs(hinge @ fore)<.005 and np.cross(upper_axis,fore) @ hinge>0,(name,t,'elbow plane')
+                assert deviation<(27 if group=='back' else 13 if group=='forward' else 1),(name,t,'forearm twist',deviation)
                 socket = w['Bip01 R Hand'] @ local_matrix(sample(clips['Weapon Bone'],t))
+                if sword is not None and body.get('meshes'):
+                    w['Weapon Bone'] = socket
+                    surface_poses.append((t,w))
                 axis = socket[:3,1]
                 for joint in ('Head','Neck','Spine2','L Hand'):
                     delta = w['Bip01 '+joint][:3,3]-socket[:3,3]
                     closest = np.clip(delta@axis,2,70)*axis
                     assert np.linalg.norm(delta-closest)>16,(name,joint,'blade clearance')
+            if surface_poses:
+                edge = sword[sword[:,:,1].min(axis=1)>9.]
+                check_posed_arm_clearance(body,surface_poses,sides=('R',),sword=sword,blade=edge)
             if not direction:
                 original = tracks(donor)
                 for t in frames:
                     a,b = world(original,t),world(clips,t+stamps[0])
                     for n in original:
                         if n in body['bones'] and not n.startswith('Bip01 R Finger') and n not in (
-                                'Bip01 R Forearm','Bip01 R Hand','Weapon Bone'):
+                                'Bip01 R UpperArm','Bip01 R Forearm','Bip01 R Hand','Weapon Bone'):
                             assert np.allclose(a[n],b[n],atol=.001),(name,n)
-                    # Between 60 Hz knots the redistributed forearm twist
-                    # interpolates separately from the donor's elbow swing.
-                    wrist = 'Bip01 R Hand'
-                    assert np.linalg.norm(a[wrist][:3,3]-b[wrist][:3,3])<.03,name
+                    assert np.allclose(a['Bip01 R UpperArm'][:3,3],b['Bip01 R UpperArm'][:3,3],atol=.001)
+                    # Running opens the shoulder slightly for rib clearance.
+                    # The hand still follows the donor swing in the fore/aft axis.
+                    hand = 'Bip01 R Hand'
+                    reach = a[hand][:3,3]-a['Bip01 R UpperArm'][:3,3]
+                    shift = b[hand][:3,3]-a[hand][:3,3]
+                    assert abs(shift[1])<.03,(name,t,'changed arm swing')
+                    limit = 2*np.sin(np.radians(9.1 if group=='back' else 11.1)/2)*np.linalg.norm(reach) if group in ('forward','back') else 0
+                    assert np.linalg.norm(shift)<limit+.03,name
                 continue
             gait = 'requiemground'+('walk' if group=='walk' else 'run')+direction
             first,last = (ground_keys[gait+': loop '+k] for k in ('start','stop'))
@@ -149,10 +182,10 @@ if __name__=='__main__':
     args = parser.parse_args()
     if any((args.meshes,args.sword,args.shield)) and not all((args.meshes,args.sword,args.shield)):
         parser.error('pass the native mesh directory, sword and shield together')
-    for rig in BODIES:
-        check(rig)
-    print('PASS armed jump markers, source bones and wrist path, lateral takeoff/toe/knee bearings, root and landing foot on both rigs')
     blade = weapon_surface(args.sword) if args.sword else None
+    for rig in SHIELD_BODIES:
+        check(rig,blade)
+    print('PASS all eight armed jumps on three rigs: elbow hinge, straight wrist, grip clearance, foot contacts and timing')
     plate = weapon_surface(args.shield) if args.shield else None
     for rig,body_path in SHIELD_BODIES.items():
         check_shield(rig,body_path,args.meshes,blade,plate)

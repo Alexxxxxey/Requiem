@@ -13,7 +13,11 @@ end
 function anim.getTextKeyTime(_,key)
  local g,k=key:match('^(.-): (.*)$')
  g=g:gsub('leftarmed$',''):gsub('rightarmed$',''):gsub('armed$','')
+ g=g:gsub('lefthh$',''):gsub('righthh$',''):gsub('hh$','')
  g=g:gsub('leftshield$',''):gsub('rightshield$',''):gsub('walkbackshield$','walk'):gsub('shield$','')
+ g=g:gsub('walkbackdiagonal','walkdiagonal'):gsub('diagonal','')
+ g=g:gsub('leftbow$',''):gsub('rightbow$',''):gsub('walkbackbow$','walk'):gsub('bow$','')
+ if k=='left plant' then return .35 elseif k=='right plant' then return .65 end
  if g==cfg.group and (first or not available)then return nil end
  if g==cfg.impact.light or g==cfg.impact.soft or g==cfg.impact.hard then return k=='start' and 0 or k=='stop' and 1 or -1 end
  return g==cfg.standingGroup and standingMarkers[k] or (g==cfg.group or g==cfg.backwardGroup or g==cfg.walkingGroup) and markers[k] or k=='loop start' and .2 or k=='loop stop' and .8 or -1
@@ -149,28 +153,57 @@ for _,suffix in ipairs({'armed','leftarmed','rightarmed','shield','leftshield','
  assert(not states[name] and states.runleft1h and not jump.isActive())
  states[name]={};jump.reset();assert(not states[name],'restored armed pose survived load reset')
 end
-for _,grip in ipairs({'armed','shield'}) do
+for _,grip in ipairs({'armed','shield','bow','hh'}) do
  for _,foot in ipairs({'left','right'}) do
   for _,walk in ipairs({true,false}) do
    for _,held in ipairs({true,false}) do
     reset(); c.forwardAxis=0;c.sideAxis=foot=='left' and -1 or 1
     c.walking=walk;if walk then c.runGroup=nil end
-    c.armedSuffix=foot..grip;update(true,1);witness();native('jump1h');update(false,8)
-    update(false,6);native((walk and 'walk' or 'run')..foot..'1h')
+    c.bowEquipped=grip=='bow'
+    local gear=c.bowEquipped and 'bow' or grip=='hh' and 'hh' or '1h'
+    local gait=(walk and 'walk' or 'run')..foot..gear
+    c.armedSuffix=foot..grip;update(true,1);witness();native('jump'..gear);update(false,8)
+    update(false,6);native(gait)
     assert(jump.getPhase()=='fall','lateral landing began before contact')
     c.moving=held
+    if not held and c.bowEquipped then c.armedSuffix=nil end
     local nextFoot=update(true,1)
     if held then
      assert(nextFoot==foot and not jump.isActive(),'side stride did not resume on contact')
+     if c.bowEquipped then
+      local last=plays[#plays]
+      assert(last.group==gait and math.abs(last.options.startPoint-(foot=='left' and .25 or .75))<.001)
+     end
     else
      assert(jump.isPlanted() and jump.holdsMovement() and not nextFoot)
      local name=(walk and cfg.walkingGroup or cfg.group)..foot..grip
      assert(plays[#plays].group==name and plays[#plays].options.startKey=='land')
      local saved=jump.saveImpact();jump.reset();jump.loadImpact(saved)
      update(true,1);assert(jump.isPlanted() and states[name],'lost grounded recovery on load')
+     if c.bowEquipped then native('jumpbow','loop stop',4) end
      update(true,1,.25);assert(not jump.isPlanted())
+     assert(not c.bowEquipped or not states.jumpbow,'standing bow jump resurfaced after foot plant')
     end
    end
+  end
+ end
+end
+for _,forward in ipairs({1,-1}) do
+ for _,foot in ipairs({'left','right'}) do
+  for _,walk in ipairs({true,false}) do
+   reset();c.forwardAxis=forward;c.sideAxis=foot=='left' and -1 or 1
+   c.bowEquipped=true;c.walking=walk
+   local base=forward>0 and cfg.group or cfg.backwardGroup
+   if walk then c.runGroup=nil else c.runGroup=base end
+   c.armedSuffix=(walk and forward<0 and 'back' or '')..'diagonal'..foot..'bow'
+   local clip=(walk and cfg.walkingGroup or base)..c.armedSuffix
+   local gait=(walk and 'walk' or 'run')..(forward>0 and 'forward' or 'back')..'bow'
+   update(true,1);witness();native('jumpbow','start',4);update(false,8)
+   assert(jump.getGroup()==clip and states[clip])
+   update(false,6);native(gait);assert(update(true,1)==foot)
+   local nextStep=plays[#plays]
+   assert(nextStep.group==gait and math.abs(nextStep.options.startPoint-(foot=='left' and .25 or .75))<.001)
+   states[clip]={};jump.reset();assert(not states[clip])
   end
  end
 end
@@ -224,15 +257,18 @@ for _,fp in ipairs({false,true}) do
 end
 -- A direction pressed after a stationary armed takeoff waits for the feet
 -- to settle. The native gait must be free to start on the first unlocked tick.
-for _,grip in ipairs({'armed','shield'}) do
+for _,grip in ipairs({'armed','shield','bow','hh'}) do
  for _,fp in ipairs({false,true}) do
   for _,dir in ipairs({'forward','back','left','right'}) do
    reset();first=fp;c.runGroup=nil;c.standing=true;c.moving=false
+   c.bowEquipped=grip=='bow'
+   local gear=c.bowEquipped and 'bow' or grip=='hh' and 'hh' or '1h'
    c.forwardAxis,c.sideAxis=0,0;c.armedSuffix=grip
-   update(true,20);witness();native('jump1h','start',4);update(false,24)
+   update(true,20);witness();native('jump'..gear,'start',4);update(false,24)
    local clip=cfg.standingGroup..grip
    c.standing=false;c.moving=true;c.armedSuffix=dir=='left' and 'left'..grip or grip
-   update(false,45,.1);native('walk'..dir..'1h')
+   if c.bowEquipped and dir=='forward' then c.armedSuffix=nil end
+   update(false,45,.1);native('walk'..dir..gear)
    assert(jump.getGroup()==clip and jump.holdsMovement(),'late input escaped the armed standing jump')
    if dir=='left' then
     local saved=assert(jump.saveJumpDirection());jump.reset();jump.loadJumpDirection(saved)
@@ -247,7 +283,7 @@ for _,grip in ipairs({'armed','shield'}) do
    c.moving=false;update(true,20,saved.duration*.9);assert(jump.holdsMovement())
    update(true,20,saved.duration*.11)
    assert(not jump.isActive() and not jump.holdsMovement() and not states[clip])
-   local gait='walk'..dir..'1h'
+   local gait='walk'..dir..gear
    local o={priority=5,blendMask=15,speed=1,startKey='loop start',stopKey='loop stop'}
    controller.playBlendedAnimation(gait,o)
    assert(not o.skip and states[gait].speed==1)

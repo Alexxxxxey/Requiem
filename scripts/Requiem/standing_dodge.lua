@@ -42,11 +42,15 @@ function M.start(actor, cfg)
     end
     local distance = cfg.distance[name]*width
     local group = 'requiemdodge'..name
-    if name=='forward' or name=='backward' then
-        local Actor = require('openmw.types').Actor
-        if Actor.getStance(actor)==Actor.STANCE.Weapon
-            and require('scripts.Requiem.ground_carry_animation').jumpCarry()=='shield' then
-            group = 'requiemdodgeshield'..name
+    local Actor = require('openmw.types').Actor
+    if Actor.getStance(actor)==Actor.STANCE.Weapon then
+        local carry=require('scripts.Requiem.ground_carry_animation').jumpCarry()
+        if carry=='hh' then
+            group='requiemdodgehh'..name
+        elseif carry=='armed' then
+            group='requiemdodgesword'..name
+        elseif (carry=='shield' or carry=='bow') and (name=='forward' or name=='backward') then
+            group='requiemdodge'..carry..name
         end
     end
     return {
@@ -65,12 +69,16 @@ local function strafeTake(actor, step, anim)
     local lower=anim.getActiveGroup(actor,anim.BONE_GROUP.LowerBody)
     if not lower then return end
     local suffix=step.name
-    if lower=='requiemgroundidle' then
+    if lower=='requiemgroundidle' or lower=='idlehh' and step.group=='requiemdodgehh'..suffix then
         return 'requiemdodgestepcarry'..suffix,'stance'
     end
     local kind
     local walking=lower:find('walk',1,true)~=nil
     local gait=walking and lower:gsub('walk','run',1) or lower
+    if step.group=='requiemdodgehh'..suffix and gait:sub(-2)=='hh' then
+        gait=gait:sub(1,-3)
+        if gait=='run'..suffix then gait='requiemground'..gait end
+    end
     local native='run'..suffix
     if gait=='requiemgroundshieldrun'..suffix then
         kind=walking and 'shieldwalk' or 'shieldrun'

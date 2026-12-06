@@ -1,6 +1,8 @@
 -- Observer-owned tactical locomotion. Input contains copied, confirmed visual
 -- evidence only; this module never reads a target's live position or rotation.
 local M={}
+local interruptGroups={'attack1','attack2','attack3','swimattack1',
+    'hit1','hit2','hit3','knockdown','knockout','spellcast'}
 function M.new(self,nearby,types,util,I,core,cfg,otherOwner,log)
     local animation=require('openmw.animation')
     local report=log or function() end
@@ -49,13 +51,15 @@ function M.new(self,nearby,types,util,I,core,cfg,otherOwner,log)
     end
     local function busyAnimation()
         -- Never interrupt a native bite, hit reaction or knockdown to circle.
-        for _,group in ipairs({'attack1','attack2','attack3','swimattack1',
-            'hit1','hit2','hit3','knockdown','knockout','spellcast'}) do
+        for _,group in ipairs(interruptGroups) do
             if animation.isPlaying(self,group) then
                 return group,group~='attack1' and group~='attack2' and group~='attack3' and group~='swimattack1'
             end
         end
         return false
+    end
+    local function canEvade()
+        return not busyAnimation() and (not attacks or attacks.canEvade())
     end
     local function soloSide()
         local sum=0
@@ -78,8 +82,7 @@ function M.new(self,nearby,types,util,I,core,cfg,otherOwner,log)
         if context.turnMemory and announced then intent(false) end
         if not context.turnMemory and (not announced or heartbeat>=cfg.intentInterval) then intent(true) end
         if evasion then
-            local canStart=not busyAnimation() and (not attacks or attacks.canEvade())
-            local handled,finished=evasion.update(context,dt,canStart)
+            local handled,finished=evasion.update(context,dt,canEvade)
             if handled then
                 if attacks then attacks.cancel('evasion-before-commit') end
                 phase=attacks and 'approach' or 'native';phaseElapsed=0

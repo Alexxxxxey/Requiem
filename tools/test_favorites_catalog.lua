@@ -187,6 +187,11 @@ for _, object in ipairs({potion, food, alcohol, ingredient, armor}) do
     assert(#itemSelections == magicSelections and #spellSelections == spellCount and object.count == count,
         'favorite activation must preserve downstream item-use authority for ' .. object.recordId)
 end
+local beforeBusy=#events
+I.RequiemConsumption={requestUse=function(object) assert(object==food); return false end}
+denied('item:'..food.id,'consumption')
+assert(#events==beforeBusy)
+I.RequiemConsumption=nil
 equipped[armor.id] = true
 local queued = #events
 local removed = #unequips
@@ -363,6 +368,13 @@ assert(not snapshot()[sourceId] and not catalog.saveRestacks(), 'removed source 
 pinned.magicItems[worn.id] = true
 displace(decoy, 1)
 assert(not snapshot()[sourceId], 'a different replacement must not authorize this merge')
+-- A pending weapon holster may last many UI updates before the submitted
+-- replacement takes the hand. Its exact replacement still authorizes the merge.
+I.RequiemWeaponSwap={isPending=function(id) return id==newShirt.id end,
+    confirmsReplacement=function() return false end}
+displace(newShirt, 75)
+assert(snapshot()[sourceId].item==stack,'pending holster expired the favorite restack watch')
+I.RequiemWeaponSwap=nil
 displace(newShirt, 3)
 assert(not snapshot()[sourceId], 'an unrelated later slot change matched an expired request')
 pinned.magicItems[stack.id] = true

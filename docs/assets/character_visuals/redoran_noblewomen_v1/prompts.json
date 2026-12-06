@@ -65,5 +65,30 @@
     "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/redoran_townswomen_v1/redoran_good_dress.png": "c3b8f697dc9f7a6032c04dcb35cb0cacc8349a9267de293d55b027a2db7f5832",
     "/Users/aleksey/Code/Requiem/Requiem/docs/assets/character_visuals/redoran_townswomen_v1/redoran_everyday.png": "ae4548dab3c13ba0e310b6fe0172e26108a255929e3a3f57eeaf2a68966f5d35"
   },
-  "scope": "New female Body3 Redoran noble costume drawings only. Richer fabrics/pleats/finishing and limited jewelry proposed for three occasions, not a canonical rank ladder. No existing art/body/native/NPC/equipment/item-type/game/balance/dependency/save changes."
+  "scope": "New female Body3 Redoran noble costume drawings only. Richer fabrics/pleats/finishing and limited jewelry proposed for three occasions, not a canonical rank ladder. No existing art/body/native/NPC/equipment/item-type/game/balance/dependency/save changes.",
+  "constructionStudies": {
+    "date": "2026-12-05",
+    "sharedPrompt": "Create ONE landscape technical costume-construction concept plate for a 3D garment modeller based strictly on the single attached FRONT/BACK sheet. Draw fresh angles of exactly that one outfit, same adult figure proportions, color, fabrics, handedness, lengths, fastening count and motif spacing. The reference always wins over brief. Clean light parchment field, detailed muted color, clear fine ink and soft textile shading like the original. Left half: two complete small but legible standing figures, head to sole, true side profile and opposite rear three-quarter, in a relaxed stance with the arm a little clear of the seam. Right half: four LARGE distinct close-up studies as a regular two by two grid: neck and shoulder from HIGH rear oblique showing the collar stand/fold and connection, sleeve END from below/oblique showing the real wrist opening and turned material thickness, the important layered fastening/waist/side construction, and garment BOTTOM from a low oblique angle showing the hem turn-under, pleat return and overlap order. For the last two studies use isolated fabric on invisible support if needed, just enough fabric turned back to read outside/inside; avoid upskirt view of body. Garment on figure should look worn normally in the side views. Preserve asymmetric chirality using the original front/back. Keep details localizable to the full garment; no redesign or extra closures, armor, straps, contrasting linings, unattached strips or unrelated garment pieces. No textual annotations needed, no invented text. This is a working plate, large clean fabric details are the main feature. ",
+    "suffix": " Match original sleeve length exactly, whether short, elbow, forearm or full. Never elongate it for the close-up. Costume ID {id}.",
+    "variants": [
+      {
+        "id": "РЗ1",
+        "reference": "redoran_noble_daily.png",
+        "output": "redoran_noble_daily_construction.png",
+        "detail": "Show sewn wine-red shoulder yoke joining fine grey jacket at nape/side, silver fastening, actual finished jacket cuff, jacket lower edge over wine-red skirt and pleated skirt hem reverse."
+      },
+      {
+        "id": "РЗ2",
+        "reference": "redoran_noble_reception.png",
+        "output": "redoran_noble_reception_construction.png",
+        "detail": "Show ivory sewn yoke and front panel in red dress at collar and shoulder, small throat clasp, actual decorative cuff and narrow patterned pomegranate skirt hem with embroidery continuing over pleats."
+      },
+      {
+        "id": "РЗ3",
+        "reference": "redoran_noble_ceremonial.png",
+        "output": "redoran_noble_ceremonial_construction.png",
+        "detail": "Show soft short red mantle at neckline and shoulder over charcoal overgown, sleeve edge and lining, and separate lower edges of charcoal open overgown and red inner dress. Distinguish the floating mantle edge from stitched seam."
+      }
+    ]
+  }
 }

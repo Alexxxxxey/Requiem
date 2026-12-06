@@ -98,12 +98,17 @@ report('PASS: real range/front-arc rejects and diagnostic-only broad bounds are 
 -- independently of nearby enumeration order. The gameplay selection still runs
 -- its existing path for every actor; the recorder's cap changes no admission.
 f = fixture()
+local boundsReads, poseReads = 0, 0
 for _, distance in ipairs({900, 300, 100, 500, 200, 400, 1500}) do
-    local item = f:target('candidate-' .. distance, 0, distance)
+    local item = f:target('candidate-' .. distance, 0, -distance)
     item.recordId = 'candidate-' .. distance
+    local bounds = item.getBoundingBox
+    item.getBoundingBox = function(actor) boundsReads = boundsReads + 1; return bounds(actor) end
+    item.rotation = {getYaw = function() poseReads = poseReads + 1; return 0 end, getPitch = function() return 0 end}
 end
 f:strike('NORMAL'); f:key(); f:flush(); press(f)
 assert(count(f, 'CANDIDATE') == cfg.diagnostics.candidateLimit)
+assert(boundsReads == cfg.diagnostics.candidateLimit and poseReads == cfg.diagnostics.candidateLimit * 2)
 for _, distance in ipairs({100, 200, 300, 400}) do assert(contains(f, 'candidate-' .. distance .. '"')) end
 for _, distance in ipairs({500, 900, 1500}) do assert(not contains(f, 'candidate-' .. distance .. '"')) end
 assert(#f.hits == 0 and #f.queue == 0)

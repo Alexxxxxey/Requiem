@@ -54,7 +54,7 @@ local function expected(case, multiplier)
 end
 local function controller(equipped, bonuses)
     bonuses = bonuses or {}
-    local f = { equipped = equipped, held = false, paused = false, hooks = {}, perkCalls = {},
+    local f = { equipped = equipped, held = false, paused = false, hooks = {}, perkCalls = {}, statsReads = 0,
         textKeys = {}, animationEnded = {} }
     local actor = { ATTACK_TYPE = { NoAttack = 0, Any = 1 },
         controls = { use = 0, run = false, movement = 0, sideMovement = 0 } }
@@ -92,17 +92,20 @@ local function controller(equipped, bonuses)
             end,
             canSprintPowerAttack = function() return bonuses.charge == true end,
         },
-        RequiemMovement = { isDodging = function() return f.dodging end, isSprinting = function() return bonuses.sprint == true end },
+        RequiemMovement = { isWeaponTransferActive=function() return f.transferring end, isDodging = function() return f.dodging end, isSprinting = function() return bonuses.sprint == true end },
         RequiemAttackStamina = { canAffordPowerAttack = function() return bonuses.stamina ~= false end },
     }
     local modules = {
-        ['openmw.animation'] = { isPlaying=function() return true end, cancel=function(_,g) f.cancelled=g end, getTextKeyTime = function(value, key)
-            assert(value == actor); return assert(keyTimes[key:match(': (.*)$')], key)
+        ['openmw.camera'] = {MODE={FirstPerson=1}, getMode=function()return f.firstPerson and 1 or 2 end},
+        ['scripts.Requiem.attack_animation_keys'] = require('scripts.Requiem.attack_animation_keys'),
+        ['openmw.animation'] = { hasAnimation=function()return true end, isPlaying=function() return true end, cancel=function(_,g) f.cancelled=g end, getTextKeyTime = function(value, key)
+            f.markerReads=(f.markerReads or 0)+1;assert(value == actor); return assert(keyTimes[key:match(': (.*)$')], key)
         end },
         ['openmw.core'] = { isWorldPaused = function() return f.paused end },
         ['openmw.interfaces'] = interfaces,
         ['openmw.input'] = { getBooleanActionValue = function(action) assert(action == 'Use'); return f.held end },
-        ['openmw.self'] = actor, ['openmw.types'] = { Actor = Actor, Weapon = Weapon },
+        ['openmw.self'] = actor, ['openmw.types'] = { Actor = Actor, Weapon = Weapon,
+            NPC={record=function()return actor end, isWerewolf=function()return f.werewolf or false end} },
         ['scripts.Requiem.balance_config'] = balance,
         ['scripts.Requiem.melee_handling_rules'] = handling,
         ['scripts.Requiem.physical_attack_gate'] = require('scripts.Requiem.physical_attack_gate'),
@@ -115,7 +118,10 @@ local function controller(equipped, bonuses)
             assert(value == actor and key == 'shortBladeAttackSpeed')
             return bonuses.shortBladeHaste or 0
         end },
-        ['scripts.Requiem.equipment_stats'] = { getWeaponStats = function(value) return value.stats end },
+        ['scripts.Requiem.equipment_stats'] = { getWeaponStats = function(value)
+            f.statsReads = f.statsReads + 1
+            return value.stats
+        end },
         ['scripts.Requiem.weapon_specializations'] = { forWeaponType = function(t)
             return { id = t == 0 and 'shortblade_1h' or 'type:' .. t }
         end },
@@ -154,6 +160,22 @@ local function controller(equipped, bonuses)
 end
 
 local configured = 0
+do
+    local bonuses = {}
+    local f = controller(item(cases[5]), bonuses)
+    f:press(.01)
+    f:frame()
+    assert(f.api.getPowerMovementLockState(true) == nil)
+    assert(f.statsReads == 1 and #f.perkCalls == 1, 'held swing repeated equipment/haste work')
+    f:play('start', 'stop')
+    assert(f.statsReads == 1 and #f.perkCalls == 1, 'unrelated pose resolved an attack phase')
+    bonuses.haste = 30
+    f.equipped = item(cases[1])
+    near(f.api.getPowerMovementLockState().thresholdSeconds, expected(cases[1], 1.3).powerWindup)
+    f:update(.01)
+    assert(f.statsReads == 3 and #f.perkCalls == 3 and f.perkCalls[3] == 'shortblade_1h',
+        'timing must see weapon and effect changes on the next query')
+end
 for _ in pairs(balance.combat.meleeHandling.profiles) do configured = configured + 1 end
 assert(configured == 19 and #cases == 19)
 for _, case in ipairs(cases) do
@@ -191,6 +213,26 @@ for _, case in ipairs(cases) do
 end
 report('PASS: real AttackTempo derives all six phases for 19 managed subtypes; material/enchantment/native speed invariance, +10%, perk and slow composition once, native Power visual follow preserved')
 
+-- Replay the real tempo handler across two complete normal attacks.
+do
+    local f=controller(item(cases[7]))
+    local e=expected(cases[7])
+    local function normalSwing()
+        f:play('chop start','chop max attack')
+        f:normal((e.normalWindup+e.powerWindup)/2)
+        f:play('chop max attack','chop hit')
+        f:play('chop follow start','chop follow stop')
+    end
+    normalSwing()
+    local coldReads=f.markerReads
+    normalSwing()
+    assert(coldReads>0 and f.markerReads==coldReads)
+    f.consumer.engineHandlers.onLoad()
+    normalSwing()
+    assert(f.markerReads==2*coldReads,'reload kept stale attack keys')
+    report(('PASS two native tempo cycles: %d cold marker lookups, 0 on repeat'):format(coldReads))
+end
+
 -- Source-specific haste stays with the released attack subtype through a swap.
 for _, pair in ipairs({ {cases[1], cases[7], 1.1}, {cases[7], cases[1], 1} }) do
     local f=controller(item(pair[1]), {shortBladeHaste=10})
@@ -220,6 +262,40 @@ for weaponType, family in pairs(legacy) do
         near(f:play('chop follow start', 'chop follow stop').speed, .6 / base.normalRecoverySeconds)
     end
 end
+-- Observe the release passed by the real AttackTempo hook to the visual owner.
+-- Hand-to-hand has no weapon record or owned weapon-contact snapshot.
+for _,case in ipairs({{'NORMAL',false,true}, {'POWER',true,true}, {'NORMAL',true,false}}) do
+    local f=controller(nil,{stamina=case[3]})
+    local held=case[2] and f.api.getCurrentPowerThresholdSeconds()+.01 or f.api.getCurrentNormalWindupSeconds()+.01
+    if case[1]=='POWER' then f:power(held) else f:normal(held) end
+    local observed
+    f.modules['openmw.interfaces'].AnimationController.playBlendedAnimation=function() end
+    f.modules['scripts.Requiem.ground_chop_animation']={new=function()
+        return {apply=function(group,_,_,mode) assert(group=='handtohand');observed=mode end}
+    end}
+    f.hooks[1]('handtohand',{startKey='chop max attack',stopKey='chop hit',speed=1})
+    assert(observed==case[1], 'wrong punch presented for admitted release')
+end
+report('PASS AttackTempo supplies Normal, Power and stamina-denied Normal to the fist animation owner')
+
+-- Exercise the committed direction and real Normal/Power admission at release.
+for _,case in ipairs({{1,0,true,true},{1,0,false,true},{.7,.7,false,true},
+                      {-1,0,false,true},{0,0,false,true},{1,0,false,false}}) do
+    local f=controller(item(cases[5]),{stamina=case[4]})
+    f.actor.controls.movement,f.actor.controls.sideMovement=case[1],case[2]
+    f.actor.controls.run=case[3]
+    local held=f.api.getCurrentPowerThresholdSeconds()+.01
+    if case[4] then f:power(held) else f:normal(held) end
+    local forward
+    f.modules['openmw.interfaces'].AnimationController.playBlendedAnimation=function() end
+    f.modules['scripts.Requiem.ground_chop_animation']={new=function()
+        return {apply=function(_,_,_,_,eligible) forward=eligible end}
+    end}
+    f:play('chop max attack','chop hit')
+    assert(forward==(case[4] and case[1]==1 and case[2]==0))
+end
+report('PASS forward lunge admission: walk, run, diagonal, backward, standing and denied Power')
+
 local coarse = controller({ weapon = true, record = { type = 0, speed = 1 }, stats = { speedProfile = 'staff2H' } })
 near(coarse.api.getCurrentPowerThresholdSeconds(), tempo.profiles.staff2H.powerWindupSeconds)
 local unarmed = controller(nil, { haste = 10, slow = .75 })
@@ -304,6 +380,27 @@ assert(moving.api.getCurrentMeleeMode() == nil and not moving.api.isPowerCommitm
 near(moving.api.getPowerMovementLockState().postReleaseRemainingSeconds, 0)
 near(moving.api.getCurrentPowerThresholdSeconds(), heavy.powerWindup)
 report('PASS: managed minimum release, one Power auto-release/latch, mechanical input lock, Sprint gate, release snapshot, moving visual recovery and current-load reset')
+
+-- A held press cannot buy or release an attack while the equip clip owns
+-- the weapon, even if a run lasts longer than the full Power windup.
+for _,running in ipairs({false,true}) do
+    local f=controller(item(chosen))
+    local controls=f.actor.controls
+    controls.run=running
+    controls.movement=running and 1 or 0
+    f.transferring=true
+    f:press(e.powerWindup+1); f:frame()
+    assert(f:play('chop start','chop max attack').skip)
+    f.transferring=false
+    f:press(e.powerWindup+1); f:frame()
+    assert(controls.use==0 and not f.api.getCurrentMeleeMode())
+    assert(not f.api.isPowerCommitmentActive() and not f.api.getPowerMovementLockState().runBurstActive)
+    assert(controls.run==running and controls.movement==(running and 1 or 0))
+    f.held=false; f:frame()
+    assert(not f:play('chop start','chop max attack').skip)
+    f:power(e.powerWindup+1e-6)
+end
+report('PASS: draw consumes held attack through release, preserves run and allows the next Power')
 
 local jumper=controller(item(chosen))
 jumper.airborne=true;jumper:press(.2);jumper:frame()

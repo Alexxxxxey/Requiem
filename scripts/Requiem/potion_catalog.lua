@@ -330,6 +330,10 @@ function M.drinkPayloadRecordId(effectKey, tierKey)
     return 'requiem_drink_' .. string.lower(effectKey) .. '_' .. tierKey
 end
 
+function M.tasteSpellId(effectKey)
+    return 'requiem_taste_' .. string.lower(effectKey)
+end
+
 -- Fixed cures have one record and one appearance/value at every brewing cap.
 -- Standard is the retained bottle template, not an additional crafting gate.
 function M.isFixed(effectKey)

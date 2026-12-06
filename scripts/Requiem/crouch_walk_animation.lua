@@ -9,7 +9,7 @@ local turnData = require('scripts.Requiem.source_turn_data')
 
 local directions = {idlesneak='idle', sneakforward='forward', sneakback='back',
     sneakright='right', sneakleft='left'}
-for _, suffix in ipairs({'1h','2c','2w','bow'}) do
+for _, suffix in ipairs({'1h','2c','2w','bow','hh'}) do
     for _, direction in ipairs({'forward','back','right','left'}) do
         directions['sneak'..direction..suffix] = direction
     end
@@ -26,19 +26,22 @@ local function loopOptions(source, idle, phase, speed)
     return opts
 end
 
-local function phase(name, idle)
+local function phase(name, idle, stamp)
+    if not name then return 0 end
     local a = anim.getTextKeyTime(self, name .. (idle and ': start' or ': loop start'))
     local b = anim.getTextKeyTime(self, name .. (idle and ': stop' or ': loop stop'))
-    local t = anim.getCurrentTime(self, name)
+    local t = stamp or anim.getCurrentTime(self, name)
     if a and b and t and a >= 0 and b > a and t >= a then return ((t-a)/(b-a)) % 1 end
     return 0
 end
 
 local M = {}
-function M.new(cfg, threshold, sprintRequested, selectGait)
+function M.new(cfg, threshold, sprintRequested, selectGait, crouchTransferActive)
     local controller = I.AnimationController
     local sources = {}
+    local lastStrideTime, transferStride, nativeSneakDirection
     local active, base
+    local awaitingStandingIdle = false
     local activeOffset = 0
     local startFromIdle = false
     local lastYaw, lastCell
@@ -66,6 +69,9 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
     controller.addPlayBlendedAnimationHandler(function(name, options)
         if (directions[name] or name=='idle' or name:match('^walkforward') or name:match('^runforward')) and not options.skip and camera.getMode() ~= camera.MODE.FirstPerson then
             sources[name] = options
+            -- OpenMW can request idlesneak underneath an active stride in
+            -- the very same update as sneakforward at the end of unequip.
+            if directions[name] and name~='idlesneak' then nativeSneakDirection=directions[name] end
         end
         if full and not options.skip and camera.getMode()~=camera.MODE.FirstPerson
             and fullMode()==full.mode and anim.isPlaying(self,full.group)
@@ -83,6 +89,8 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
     end)
 
     local function stop(resume)
+        awaitingStandingIdle = false
+        lastStrideTime,transferStride=nil,nil
         if not active then return end
         local old, oldBase = active, base
         active, base = nil, nil
@@ -172,13 +180,13 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
     local function sourceTurn(dt,lower,free,paused)
         local settings=cfg.sourceTurn
         local mode=fullMode()
-        local eligible=mode=='standing' and (lower=='idle' or lower=='turnleft' or lower=='turnright')
+        local eligible=mode=='standing' and (lower=='idle' or lower=='requiemlowfatigue' or lower=='turnleft' or lower=='turnright')
             or mode=='kneeling' and (lower=='idlesneak' or lower=='requiemcrouchidle'
                 or lower==cfg.turn.left or lower==cfg.turn.right)
             or mode=='walking' and lower and lower:match('^walkforward')
             or mode=='running' and lower and lower:match('^runforward')
             or (mode=='sneakWalking' or mode=='sneakRunning')
-                and (lower=='sneakforward' or active and lower==active and base=='sneakforward')
+                and (directions[lower]=='forward' or active and lower==active and directions[base]=='forward')
             or full and lower==full.group
         if not settings or not settings.enabled or not free or not mode or self.controls.jump
             or not eligible or not dt or dt<=0 or dt>cfg.fastTurn.windowSeconds then
@@ -291,13 +299,13 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
             for k,v in pairs(data)do borrowed[k]=v end
             local offset=self.controls.run and cfg.runPhaseOffset.forward or 0
             borrowed.loopPeriod=turnData[mode][side].loopPeriod
-            borrowed.entryPhase=(phase(lower,false)+(lower=='sneakforward' and offset or 0))%1
+            borrowed.entryPhase=(phase(lower,false)+(directions[lower]=='forward' and offset or 0))%1
             borrowed.phaseOffset=offset
             borrowed.borrowedSource=sourceMode
             data=borrowed
         elseif data.variants then
             local progress=phase(lower,false)
-            if lower=='sneakforward' and self.controls.run then progress=(progress+cfg.runPhaseOffset.forward)%1 end
+            if directions[lower]=='forward' and self.controls.run then progress=(progress+cfg.runPhaseOffset.forward)%1 end
             local distance=math.huge
             for _,variant in ipairs(data.variants) do
                 local gap=math.abs((progress-variant.entryPhase+.5)%1-.5)
@@ -328,7 +336,7 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
         local idle=sneak and 'idlesneak' or 'idle'
         local eligible=lower==idle or rapidGroup and lower==rapidGroup
             or sneak and active and lower==active and base=='idlesneak'
-            or not sneak and (lower=='turnleft' or lower=='turnright')
+            or not sneak and (lower=='requiemlowfatigue' or lower=='turnleft' or lower=='turnright')
         if not settings or not settings.enabled or not eligible or not dt or dt<=0 or dt>settings.windowSeconds then
             resetRapid()
             return false
@@ -425,9 +433,26 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
         else lastTravel=nil end
         local side, forward = c.sideMovement, c.movement
         local moving = side*side + forward*forward > threshold*threshold
+        if not moving or not c.sneak then nativeSneakDirection=nil end
         local lower = anim.getActiveGroup(self, anim.BONE_GROUP.LowerBody)
+        -- Input can change one update before native idlesneak is replaced.
+        -- Keep the visible kneel through that update so standing idle blends
+        -- directly from it. Never wait on movement, a new action or a missing idle.
+        if not c.sneak and not moving and not paused and not c.jump
+            and active and lower == active and base == 'idlesneak'
+            and camera.getMode() ~= camera.MODE.FirstPerson and Actor.canMove(self)
+            and Actor.isOnGround(self) and not Actor.isSwimming(self)
+            and not awaitingStandingIdle and anim.isPlaying(self, 'idlesneak') then
+            awaitingStandingIdle = true
+            return
+        end
+        awaitingStandingIdle = false
+        local stance = Actor.getStance(self)
+        local weaponStance = stance == Actor.STANCE.Weapon
+        local item = weaponStance and Actor.getEquipment(self, Actor.EQUIPMENT_SLOT.CarriedRight)
+        local fists = weaponStance and not item
         local free=not paused and camera.getMode()~=camera.MODE.FirstPerson and Actor.canMove(self)
-            and Actor.isOnGround(self) and not Actor.isSwimming(self) and Actor.getStance(self)==Actor.STANCE.Nothing
+            and Actor.isOnGround(self) and not Actor.isSwimming(self) and stance==Actor.STANCE.Nothing
         if pausedRecovery and not paused then
             local pending=pausedRecovery;pausedRecovery=nil
             if free and moving and c.sneak and not c.jump and pending.cell==(self.cell and self.cell.id) then
@@ -451,10 +476,8 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
             return
         end
         local resume = moving and base or 'idlesneak'
-        local stance = Actor.getStance(self)
-        local item = stance == Actor.STANCE.Weapon and Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedRight)
         local armed = item and Weapon.objectIsInstance(item)
-        if paused or (stance ~= Actor.STANCE.Nothing and not armed) or (armed and c.jump) then
+        if paused or (stance ~= Actor.STANCE.Nothing and not armed and not fists) or (weaponStance and c.jump) then
             startFromIdle = false
             resetTurn()
             stop(resume)
@@ -463,6 +486,35 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
         lower = anim.getActiveGroup(self, anim.BONE_GROUP.LowerBody)
         local native = active and lower == active and base or lower
         local direction = directions[native]
+        -- Equip can evict both the native stride and our outgoing loop.
+        -- OpenMW can also leave idlesneak on the legs when equip finishes.
+        local covered=lower=='weapononehand' or lower and (lower:match('^rqcrouchbelt')
+            or lower:match('^rqcrouchdraw') or lower:match('^rqcrouchsheath'))
+        local transfer=(covered or direction or not lower) and crouchTransferActive and crouchTransferActive()
+        local finishing=transferStride and moving and lower~=active and (direction or covered)
+        local following=transfer or finishing
+        transferStride=moving and (transfer or finishing and (covered or lower=='idlesneak'))
+        if following then
+            if not moving then
+                native,direction='idlesneak','idle'
+            else
+                local lateral=side>0 and 'right' or 'left'
+                if math.abs(side)>threshold and (math.abs(forward)<=threshold or direction==lateral) then
+                    direction=lateral
+                else
+                    direction=forward>0 and 'forward' or 'back'
+                end
+                -- Sheathing permits OpenMW to turn toward lateral travel. Its
+                -- native forward/back request selects the counter-rotated strafe.
+                local carrier=direction
+                if not armed and math.abs(forward)<=threshold and math.abs(side)>threshold
+                    and (nativeSneakDirection=='forward' or nativeSneakDirection=='back') then
+                    carrier=nativeSneakDirection
+                end
+                native='sneak'..carrier
+            end
+            if active and anim.isPlaying(self,active) then lower=active end
+        end
         if not direction then
             resetTurn()
             stop()
@@ -470,7 +522,7 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
         end
         -- A native Sneak gait can own the legs without its start having
         -- reached our handler. Adopt its live phase with normal movement priority.
-        if direction ~= 'idle' and lower == native and not sources[native] then
+        if direction ~= 'idle' and (lower == native or following) and not sources[native] then
             sources[native] = {priority=anim.PRIORITY.Movement, blendMask=anim.BLEND_MASK.All}
         end
         if moving and direction=='idle' then
@@ -484,10 +536,10 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
             native,direction='idlesneak','idle'
         end
         local suffix = direction
-        if not armed and (native=='sneakforward' or native=='sneakback') and math.abs(forward) <= threshold
+        if not armed and not fists and (directions[native]=='forward' or directions[native]=='back') and math.abs(forward) <= threshold
             and math.abs(side) > threshold then
             direction = side > 0 and 'right' or 'left'
-            suffix = direction .. native:sub(6)
+            suffix = direction .. directions[native]
         end
         local lateral = math.abs(forward) <= threshold and (direction == 'left' or direction == 'right')
         local rearRun = c.run and direction == 'back' and forward < -threshold and math.abs(side) <= threshold
@@ -499,14 +551,16 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
         local velocity = (running and cfg.runVelocity or cfg.nativeVelocity)[direction]
         local offset = running and cfg.runPhaseOffset[direction] or 0
         local speed = velocity and math.max(0, Actor.getCurrentSpeed(self))/velocity or 1
-        local equipment = ''
+        local equipment = fists and 'hh' or ''
         if armed and Weapon.record(item).type==Weapon.TYPE.MarksmanBow then
             equipment='bow'
         elseif armed then
             local offHand=Actor.getEquipment(self,Actor.EQUIPMENT_SLOT.CarriedLeft)
             local shield=offHand and types.Armor and types.Armor.objectIsInstance(offHand)
                 and types.Armor.record(offHand).type==types.Armor.TYPE.Shield
-            equipment=shield and 'armedshield' or 'armed'
+            local kind=Weapon.record(item).type
+            local sword=kind and (kind==Weapon.TYPE.LongBladeOneHand or kind==Weapon.TYPE.ShortBladeOneHand)
+            equipment=shield and 'armedshield' or not offHand and sword and 'sword' or 'armed'
         end
         local turning=false
         if direction=='idle' then
@@ -515,20 +569,28 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
             resetTurn()
         end
         group = group..equipment
-        if active == group and lower == active then
+        if active == group and lower == active and anim.isPlaying(self,active) then
+            if moving then lastStrideTime=anim.getCurrentTime(self,active) end
             if velocity or turning then anim.setSpeed(self, active, speed) end
             return
         end
         if not anim.hasGroup(self, group) then stop(resume); return end
         -- Keep the same supporting foot when Run is toggled mid-step.
-        local previousOffset = lower == active and activeOffset or 0
-        local progress = direction=='idle' and 0 or (phase(lower, lower == 'idlesneak') - previousOffset + offset) % 1
+        local phaseSource, phaseOffset, stamp = lower, lower==active and activeOffset or 0
+        if active and (following or active==group and moving) then
+            if anim.isPlaying(self,active) then
+                phaseSource,phaseOffset=active,activeOffset
+            elseif lastStrideTime then
+                phaseSource,phaseOffset,stamp=active,activeOffset,lastStrideTime
+            end
+        end
+        local progress = direction=='idle' and 0 or (phase(phaseSource,phaseSource=='idlesneak',stamp)-phaseOffset+offset)%1
         -- Keep the outgoing pose available while native blending gathers
         -- transforms. Cancel it only after the incoming clip is accepted.
         local outgoing=active
         if not outgoing or not anim.isPlaying(self,outgoing) then stop();outgoing=nil end
         local options = loopOptions(sources[native] or {}, false, progress, speed)
-        if armed then
+        if armed or fists then
             -- Crossbows can submit only the leg lane. Carry the free arm and
             -- grip on the same clock; weapon actions and blocking stay above it.
             options.priority, options.blendMask = anim.PRIORITY.Movement, anim.BLEND_MASK.All
@@ -550,6 +612,7 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
         if not options.skip and anim.isPlaying(self, group) then
             if outgoing and outgoing~=group then anim.cancel(self,outgoing) end
             active, base, activeOffset = group, native, offset
+            lastStrideTime=moving and anim.getCurrentTime(self,active) or nil
         else
             -- Public handlers may veto the new clip. Recover the captured
             -- native gait rather than retaining a stale owned pose.
@@ -558,6 +621,7 @@ function M.new(cfg, threshold, sprintRequested, selectGait)
     end
 
     return {update=update,
+        activeGait=function() return active end,
         ownsGroup=function(group) return group ~= nil and group == active end,
         turnSpeedScale=function()
             if not full or full.mode=='standing' or full.mode=='kneeling' then return 1 end

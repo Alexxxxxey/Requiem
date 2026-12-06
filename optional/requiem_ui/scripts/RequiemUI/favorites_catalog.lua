@@ -40,17 +40,11 @@ end
 local potionIcon=require('scripts.Requiem.potion_icon')
 local spellIcon=require('scripts.Requiem.magic_icons').spell
 
-local function stackCounts(recordId)
-    local counts = {}
-    for _, item in ipairs(Actor.inventory(self):findAll(recordId)) do
-        counts[item.id] = item.count
-    end
-    return counts
-end
+local stacks = require('scripts.Requiem.equipment_stacks')
 
 local function watchUnequip(entry, slot, replacement)
     local item = entry.item
-    local before = stackCounts(item.recordId)
+    local before = stacks.counts(item.recordId)
     for id in pairs(before) do
         if id ~= item.id and before[item.id] then
             -- UseItem may miss the current finalized event batch, then takes
@@ -75,35 +69,22 @@ local function watchDisplacedFavorites(entries, replacement)
     end
 end
 
-local function mergedInto(check, id, after)
-    -- Native restack zeros the worn instance in the same container and adds
-    -- its entire count to one existing stack. Reject drops, newly created
-    -- copies, other disappearances and any competing inventory changes.
-    if after[id] then return nil end
-    local target
-    for other, count in pairs(check.before) do
-        if other ~= id and after[other] ~= count then
-            if target or after[other] ~= count + check.before[id] then return nil end
-            target = other
-        end
-    end
-    for other in pairs(after) do
-        if not check.before[other] then return nil end
-    end
-    return target
-end
-
 local function finishRestack(check, id, update)
     if not check.item:isValid() or check.item.parentContainer ~= self.object then return true end
     if check.item.count > 0 then
+        local swap = I.RequiemWeaponSwap
+        if check.replacement and swap and swap.isPending(check.replacement)
+            and Actor.hasEquipped(self, check.item) then return false end
         if update then check.updatesLeft = check.updatesLeft - 1 end
         return check.updatesLeft <= 0 or not Actor.hasEquipped(self, check.item)
     end
     if check.replacement then
         local equipped = Actor.getEquipment(self, check.slot)
-        if not equipped or equipped.id ~= check.replacement then return true end
+        local swap = I.RequiemWeaponSwap
+        if not equipped or (equipped.id ~= check.replacement
+            and not (swap and swap.confirmsReplacement(check.replacement, equipped))) then return true end
     end
-    local target = mergedInto(check, id, stackCounts(check.recordId))
+    local target = stacks.mergedInto(check.before, id, stacks.counts(check.recordId))
     restacks[id] = nil
     if target and not restacks[target] then
         local favorites, pinned = adapters()
@@ -264,6 +245,11 @@ local function activateItem(entry, entries)
         if type(Actor.setSelectedEnchantedItem) ~= 'function' then return false, 'unsupported' end
         Actor.setSelectedEnchantedItem(self, item)
     else
+        if I.RequiemConsumption then
+            local used = I.RequiemConsumption.requestUse(item)
+            if used == false then return false, 'consumption' end
+            if used then return true end
+        end
         -- Preserve public item-use hooks for Requiem potions, poison, food,
         -- equipment and books. Do not reproduce any of their gameplay here.
         core.sendGlobalEvent('UseItem', {object = item, actor = self.object})

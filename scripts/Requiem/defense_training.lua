@@ -9,11 +9,11 @@
 -- switch. Block owns shield technique; carrying a heavy shield in robes should
 -- not make ordinary locomotion an Armor build.
 
+local clothingCategories = require('scripts.Requiem.clothing_categories')
 local types = require('openmw.types')
 local armorWeightModel = require('scripts.Requiem.armor_weight')
 
 local Actor = types.Actor
-local Armor = types.Armor
 local NPC = types.NPC
 
 local M = {}
@@ -49,7 +49,7 @@ function M.getProfile(actor)
         if slot ~= Actor.EQUIPMENT_SLOT.CarriedLeft
             and item
             and not seen[item]
-            and Armor.objectIsInstance(item)
+            and clothingCategories.isArmor(item)
         then
             seen[item] = true
             local skillId = armorWeightModel.getArmorSkillId(item)

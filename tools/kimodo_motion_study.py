@@ -103,7 +103,8 @@ def main():
         # Resolve on CPU before moving public model/constraints to MPS.
         from kimodo.constraints import load_constraints_lst
         model.float()
-        constraint_lst=load_constraints_lst(str(args.constraints),model.skeleton,dtype=torch.float32)
+        # Passing dtype here would also cast frame and joint indices to floats.
+        constraint_lst = load_constraints_lst(str(args.constraints), model.skeleton)
         constraint_bytes=args.constraints.read_bytes()
         (out/'constraints.json').write_bytes(constraint_bytes)
         receipt['constraints_sha256']=hashlib.sha256(constraint_bytes).hexdigest()
@@ -114,7 +115,7 @@ def main():
         model.device = torch.device(args.device)
         for constraint in constraint_lst:
             constraint.skeleton.float()
-            constraint.to(device=model.device,dtype=torch.float32)
+            constraint.to(device=model.device)
     receipt['load_seconds'] = round(time.monotonic()-started-receipt['encoding_seconds'], 3)
     frames = round(args.duration*model.fps)
     seed_everything(args.seed)

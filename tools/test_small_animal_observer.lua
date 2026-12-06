@@ -106,7 +106,7 @@ local function fixture(recordId,distance,actorKind)
         function self:getBoundingBox()return {center=vec(0,0,20),halfSize=vec(20,20,20)}end
     end
     f.interfaces=I
-    local nearby={actors={self,player,f.npc},
+    local nearby={players={player},actors={self,player,f.npc},
         NAVIGATOR_FLAGS={Walk=1,Swim=2,OpenDoor=4,UsePathgrid=8},FIND_PATH_STATUS={Success=1},
         COLLISION_TYPE={World=1,HeightMap=2,Door=4},
         findPath=function(from,to)

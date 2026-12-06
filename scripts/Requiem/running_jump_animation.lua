@@ -31,6 +31,7 @@ function M.new(cfg, inputThreshold, readRange)
     local previousSample, velocity
     local surfaceGroup, armedGroup
     local groundSample, descent, impact
+    local bowContact
     local groundDirection, jumpDirection
     local dispatching, previousFirst = false, false
 
@@ -52,6 +53,21 @@ function M.new(cfg, inputThreshold, readRange)
         if diveCfg then anim.cancel(self,diveCfg.group) end
         if surfaceGroup then anim.cancel(self,surfaceGroup);surfaceGroup=nil end
     end
+    -- OpenMW can request the lateral gait just before or just after ground
+    -- contact. Enter its loop on the foot that landed in the jump clip.
+    local function alignBowStep(name, options)
+        if not bowContact then return end
+        local foot=bowContact.foot
+        local gait=bowContact.gait
+        if name~='walk'..gait..'bow' and name~='run'..gait..'bow' then return end
+        bowContact=nil
+        local a=anim.getTextKeyTime(self,name..': loop start')
+        local b=anim.getTextKeyTime(self,name..': loop stop')
+        local plant=anim.getTextKeyTime(self,name..': '..foot..' plant')
+        if a and b and plant and a>=0 and b>a and plant>=a and plant<=b then
+            options.startKey,options.startPoint='loop start',(plant-a)/(b-a)
+        end
+    end
     local function resumeMovement(resume)
         if resume and not firstPerson() then
             local options = copy(resume.options)
@@ -59,6 +75,7 @@ function M.new(cfg, inputThreshold, readRange)
             options.startKey, options.stopKey = 'loop start', 'loop stop'
             options.startPoint, options.forceLoop = 0, true
             options.loops, options.autoDisable = 2147483647, true
+            alignBowStep(resume.group,options)
             play(resume.group, options)
         end
     end
@@ -73,10 +90,18 @@ function M.new(cfg, inputThreshold, readRange)
     local function clearImpact(restore)
         if not impact then return end
         local resume=impact.resume
+        -- Native Jump stays alive through flight. Its longer grounded tail
+        -- can become visible once the fitted bow recovery has finished.
+        local bowLanding=restore and impact.fromJump and impact.group:match('bow$')
+            and context.bowEquipped and context.ground and not firstPerson()
         anim.cancel(self,impact.group)
         impact=nil
         local lane=anim.getActiveGroup(self,anim.BONE_GROUP.LowerBody)
-        if restore and resume and context.moving and not firstPerson() and (not lane or lane=='idle' or lane=='jump') then
+        if bowLanding and lane=='jumpbow' then
+            anim.cancel(self,'jumpbow')
+            lane=anim.getActiveGroup(self,anim.BONE_GROUP.LowerBody)
+        end
+        if restore and resume and context.moving and not firstPerson() and (not lane or lane=='idle' or lane=='jump' or bowLanding and lane=='idlebow') then
             resumeMovement(resume)
         end
     end
@@ -195,7 +220,8 @@ function M.new(cfg, inputThreshold, readRange)
             local lane=anim.getActiveGroup(self,anim.BONE_GROUP.LowerBody)
             if lane and lane~='idle' and not isRunJump(lane) and lane~=cfg.standingGroup and lane~=cfg.walkingGroup and not lane:match('^jump')
                 and not lane:match('^run') and not lane:match('^walk')
-                and lane~='requiemsprintforward' and lane~='requiemsprintforwarddress' then return end
+                and lane~='requiemsprintforward' and lane~='requiemsprintforwarddress'
+                and lane~='requiemsprintforwardhh' and lane~='requiemsprintforwarddresshh' then return end
         end
         -- A running takeoff carries horizontal inertia until the interpolated
         -- actor actually reaches its support. Start the plant at that height.
@@ -421,6 +447,7 @@ function M.new(cfg, inputThreshold, readRange)
                 (flight.kind~='body' or isRunJump(flight.bodyGroup)) then landing() end
             -- Keep the native Jump alive: CharacterController queries it.
         elseif name:match('^run') or name:match('^walk') then
+            if not firstPerson() then alignBowStep(name,options) end
             if flight then
                 if flight.kind~='body' then
                     if not firstPerson() and diveAtSwimmableFloor() then options.skip=true;return false end
@@ -459,6 +486,8 @@ function M.new(cfg, inputThreshold, readRange)
         update = function(nextContext, dt)
             context=nextContext
             if context.paused then previousSample,velocity=nil,nil;suspendImpact();return end
+            if bowContact and (not context.bowEquipped or not context.ground or not context.moving
+                or context.blocked or firstPerson() or context.time>bowContact.expires) then bowContact=nil end
             local landedJump, landingFoot
             if context.blocked or context.swimming then
                 groundDirection,jumpDirection=nil,nil
@@ -471,7 +500,7 @@ function M.new(cfg, inputThreshold, readRange)
                     groundDirection.standing,groundDirection.walking=context.standing,context.walking
                     local suffix=context.armedSuffix or ''
                     groundDirection.landingFoot=(context.runGroup or context.walking)
-                        and (suffix:match('^(left)') or suffix:match('^(right)')) or nil
+                        and (suffix:match('(left)%a+$') or suffix:match('(right)%a+$')) or nil
                     groundDirection.runZ=(context.runGroup and context.landAllowed or groundDirection.landingFoot) and context.z or nil
                     if groundDirection.runZ then
                         -- Camera-relative movement can rotate the actor axes in flight.
@@ -488,7 +517,7 @@ function M.new(cfg, inputThreshold, readRange)
                     groundDirection.side=context.moving and context.sideAxis or 0
                 end
                 if jumpDirection then
-                    if not context.landAllowed and not (jumpDirection.landingFoot and context.armedSuffix) then
+                    if not context.landAllowed and not (jumpDirection.landingFoot and (context.armedSuffix or context.bowEquipped)) then
                         jumpDirection.runZ,jumpDirection.runAction,jumpDirection.releasedMovement=nil,nil,nil
                     end
                     if (jumpDirection.runZ or jumpDirection.landingClip) and jumpDirection.airborne
@@ -517,7 +546,7 @@ function M.new(cfg, inputThreshold, readRange)
                 return
             end
             updateImpact(math.max(0,dt),landedJump)
-            if landedJump and landedJump.landingClip and not impact and context.armedSuffix then
+            if landedJump and landedJump.landingClip and not impact and (context.armedSuffix or context.bowEquipped) then
                 -- A standing takeoff always finishes on planted feet. A held
                 -- lateral launch can hand off directly to its leading foot.
                 if not landedJump.landingFoot or not context.moving or landedJump.releasedMovement then
@@ -527,6 +556,13 @@ function M.new(cfg, inputThreshold, readRange)
                     beginImpact(landedJump.landingClip,cfg.impact.lightSeconds,settleZ,true)
                 else
                     landingFoot=landedJump.landingFoot
+                    if context.bowEquipped and not firstPerson() then
+                        local gait=landingFoot
+                        if landedJump.landingClip:find('diagonal',1,true) then
+                            gait=landedJump.forward>0 and 'forward' or 'back'
+                        end
+                        bowContact={foot=landingFoot,gait=gait,expires=context.time+cfg.witnessWindowSeconds}
+                    end
                     finish(true)
                 end
             end
@@ -623,7 +659,7 @@ function M.new(cfg, inputThreshold, readRange)
             finish(false)
             -- A restored engine animation can predate this Lua instance.
             for _,base in ipairs({group,cfg.backwardGroup,cfg.standingGroup,cfg.walkingGroup}) do
-                for _,grip in ipairs({'armed','shield'}) do
+                for _,grip in ipairs({'armed','shield','hh'}) do
                     anim.cancel(self,base..grip)
                     if base==group or base==cfg.walkingGroup then
                         anim.cancel(self,base..'left'..grip)
@@ -632,9 +668,22 @@ function M.new(cfg, inputThreshold, readRange)
                 end
             end
             anim.cancel(self,cfg.walkingGroup..'backshield')
+            for _,base in ipairs({group,cfg.walkingGroup}) do
+                anim.cancel(self,base..'leftbow')
+                anim.cancel(self,base..'rightbow')
+            end
+            anim.cancel(self,cfg.walkingGroup..'backbow')
+            anim.cancel(self,cfg.backwardGroup..'bow')
+            anim.cancel(self,cfg.standingGroup..'bow')
+            for _,side in ipairs({'left','right'}) do
+                for _,base in ipairs({group,cfg.backwardGroup,cfg.walkingGroup,cfg.walkingGroup..'back'}) do
+                    anim.cancel(self,base..'diagonal'..side..'bow')
+                end
+            end
             if diveCfg then
                 for _,name in ipairs(swimGroups) do anim.cancel(self,diveCfg.swimTransitionPrefix..name) end
             end
+            bowContact=nil
             context,native,previousFirst=nil,nil,false
             previousSample,velocity=nil,nil
         end,

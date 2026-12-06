@@ -59,6 +59,7 @@ smelt(M.steelIngot, {
 }, 7)
 smelt(M.dwarvenIngot, {{ id = M.dwemerScrap, count = 1 }}, 8)
 smelt(M.dwarvenIngot, {{ id = M.dwemerCog,   count = 1 }}, 8, 5, 8)
+smelt(M.copperIngot, {{ id = M.copperOre, count = 2 }}, 10)
 -- Raw Glass is intentionally a direct crafting material and is not smelted.
 -- Share the native catalog's enabled gem recipes and configured batch yield.
 for index, recipe in ipairs(require('scripts.Requiem.crafting_recipe_catalog').smelting) do

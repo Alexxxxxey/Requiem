@@ -1,4 +1,5 @@
 -- Read the same item, skill and charge owners as the crafting/equipment views.
+local clothingCategories = require('scripts.Requiem.clothing_categories')
 local core = require('openmw.core')
 local types = require('openmw.types')
 local self = require('openmw.self')
@@ -82,7 +83,7 @@ local function describe(item, category)
     local total = carried and I.RequiemTheft and I.RequiemTheft.getStolenCount(item.recordId) or 0
     if total > 0 then lines[#lines+1] = T('StolenCount', {count=total}) end
     local effectiveWeight
-    if carried and types.Armor.objectIsInstance(item) and types.Actor.hasEquipped(self, item) then
+    if carried and clothingCategories.isArmor(item) and types.Actor.hasEquipped(self, item) then
         local armor = require('scripts.Requiem.armor_weight').getItemBreakdown(self, item, false)
         effectiveWeight = armor.effectiveWeight
     end

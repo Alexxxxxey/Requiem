@@ -82,9 +82,9 @@ local function allowed(menuNavigation)
     return true
 end
 
-local function castingAllowed()
+local function hasCastingPermissions()
     local chargenProgress = require('scripts.Requiem.chargen_progress')
-    if not allowed() or not chargenProgress.isGameplayReady() then return false end
+    if not chargenProgress.isGameplayReady() then return false end
     -- The committed paper-stage profile unlocks gameplay. Native Magic access
     -- remains separate: the engine exposes that window at the ring lesson.
     local Player=require('openmw.types').Player
@@ -126,18 +126,14 @@ local function rawPhysical(read)
     return ok and value == true
 end
 
-local function absorbBlocked()
-    local gameplayPermitted=allowed()
-    local castingPermitted=(next(castingActions) or next(castingPhysical)) and castingAllowed() or false
+-- Called after a permission check failed. If ordinary gameplay is still
+-- available, only casting keys need the release latch.
+local function absorbBlocked(gameplayPermitted)
     for key in pairs(actions) do
-        local admitted=gameplayPermitted
-        if castingActions[key] then admitted=castingPermitted end
-        if not admitted and rawAction(key) then blockedUntilRelease[key] = true end
+        if (not gameplayPermitted or castingActions[key]) and rawAction(key) then blockedUntilRelease[key] = true end
     end
     for key, read in pairs(physical) do
-        local admitted=gameplayPermitted
-        if castingPhysical[key] then admitted=castingPermitted end
-        if not admitted and rawPhysical(read) then blockedUntilRelease[key] = true end
+        if (not gameplayPermitted or castingPhysical[key]) and rawPhysical(read) then blockedUntilRelease[key] = true end
     end
 end
 
@@ -145,7 +141,7 @@ function M.allowed()
     local shared = bridge()
     if shared then return shared.isGameplayInputAllowed() end
     local permitted = allowed()
-    if not permitted then absorbBlocked() end
+    if not permitted then absorbBlocked(false) end
     return permitted
 end
 
@@ -154,8 +150,9 @@ function M.blocked() return not M.allowed() end
 function M.castingAllowed()
     local shared=bridge()
     if shared then return shared.isCastingInputAllowed() end
-    local permitted=castingAllowed()
-    if not permitted then absorbBlocked() end
+    local gameplayPermitted=allowed()
+    local permitted=gameplayPermitted and hasCastingPermissions()
+    if not permitted then absorbBlocked(gameplayPermitted) end
     return permitted
 end
 
@@ -192,14 +189,15 @@ end
 
 -- Called every frame by the existing PLAYER input bridge, including paused
 -- frames. onUpdate-only consumers must also absorb keys pressed in a menu.
-function M.sample()
+function M.sample(sampledActions)
     if bridge() then return end
     local permitted = allowed()
-    local castingPermitted=(next(castingActions) or next(castingPhysical)) and castingAllowed() or false
+    local castingPermitted=permitted and (next(castingActions) or next(castingPhysical)) and hasCastingPermissions() or false
     for key in pairs(actions) do
         local admitted=permitted
         if castingActions[key] then admitted=castingPermitted end
-        filtered(key, rawAction(key), admitted)
+        local pressed=filtered(key, rawAction(key), admitted)
+        if sampledActions then sampledActions[key]=pressed end
     end
     for key, read in pairs(physical) do
         local admitted=permitted

@@ -116,6 +116,7 @@ end
 local M = {}
 local resolvedEntryCache = {}
 local unknownLogged = {}
+local meleeContactEntry
 
 local function lower(value)
     return string.lower(tostring(value or ''))
@@ -246,6 +247,9 @@ local function resolveEntryById(recordId, depth)
         return cached ~= false and cached or nil
     end
 
+    if meleeContactEntry and recordId == meleeContactEntry.recordId then
+        return meleeContactEntry.entry
+    end
     loadMetadata()
     local catalogEntry = rawCatalogEntry(recordId)
     local staticEntry = rawStaticClassificationEntry(recordId)
@@ -507,8 +511,8 @@ local function clothingSourceRecord(value, record)
     return nil
 end
 
-local function entryFor(value,record)
-    local id=recordIdOf(value)
+local function entryFor(value,record,id)
+    id=id or recordIdOf(value)
     local entry=resolveEntryById(id)
     if entry or not id:match('^generated:') then return entry end
     if not reqtificator or not next(reqtificator.items or {}) then return nil end
@@ -534,8 +538,8 @@ function M.isTemperingExcludedWeapon(value)
         or record.type==Weapon.TYPE.Arrow or record.type==Weapon.TYPE.Bolt)
 end
 
-local function entryWithTemperingPolicy(value,record)
-    local entry=entryFor(value,record)
+local function entryWithTemperingPolicy(value,record,id)
+    local entry=entryFor(value,record,id)
     record=record or weaponRecord(value)
     if not record or (record.type~=Weapon.TYPE.MarksmanThrown
         and record.type~=Weapon.TYPE.Arrow and record.type~=Weapon.TYPE.Bolt) then return entry end
@@ -612,17 +616,11 @@ local MATERIAL_DISPLAY = {
 -- v0.57b+: no material inference from record ID/name exists at runtime.
 -- Known records resolve through equipment_catalog.lua + generated static classification + curated overrides.
 -- A future/unlisted mod record receives the conservative Basic (Iron-like) tier.
-local function materialKey(value, record, rangedEntry)
-    local boundArmorState = boundEquipment.armorState(value)
-    if boundArmorState then return 'bound', true end
-    local boundState = boundEquipment.weaponState(value)
+local function materialFor(boundState, entry, rangedEntry)
     if boundState then return 'bound', true end
-    local id = recordIdOf(value)
-    local entry = entryFor(value,record)
     if entry and entry.material then
         return lower(entry.material),not (entry.reqtificatorGenerated and entry.materialState=='unknown')
     end
-    if rangedEntry==nil then rangedEntry=rangedOriginEntry(id,record or weaponRecord(value)) end
     if rangedEntry and rangedEntry.material then return lower(rangedEntry.material), true end
     return equipmentDatabase().defaultMaterial or 'basic', false
 end
@@ -646,7 +644,12 @@ function M.smithingPolicy(value)
 end
 
 function M.materialKey(value)
-    return materialKey(value)
+    local bound = boundEquipment.armorState(value) or boundEquipment.weaponState(value)
+    if bound then return 'bound', true end
+    local id = recordIdOf(value)
+    local entry = entryFor(value,nil,id)
+    local ranged = not (entry and entry.material) and rangedOriginEntry(id,weaponRecord(value))
+    return materialFor(nil,entry,ranged)
 end
 
 function M.materialDisplayName(key)
@@ -655,9 +658,13 @@ function M.materialDisplayName(key)
 end
 
 function M.getArmorSkillOverride(value)
+    local id = recordIdOf(value)
+    if require('scripts.Requiem.clothing_categories').forId(id) == 'Headwear' then
+        return 'unarmored'
+    end
     local boundState = boundEquipment.armorState(value)
     if boundState then return 'mediumarmor' end
-    local entry = entryFor(value)
+    local entry = entryFor(value,nil,id)
     if not entry or not entry.class then return nil end
     return CLASS_TO_SKILL[lower(entry.class)]
 end
@@ -706,11 +713,11 @@ function M.getWeaponStats(value)
     local rec = weaponRecord(value)
     if not rec then return nil end
     local id = recordIdOf(value)
+    local entry = entryWithTemperingPolicy(value,rec,id)
     if id == '' then id = lower(rec.id) end
-    local entry = entryWithTemperingPolicy(value,rec)
     local boundState = boundEquipment.weaponState(value)
     local rangedEntry=not entry and not boundState and rangedOriginEntry(id,rec) or nil
-    local material, explicitMaterial = materialKey(value,rec,rangedEntry or false)
+    local material, explicitMaterial = materialFor(boundState,entry,rangedEntry)
     local handlingProfile=(boundState and boundState.handlingProfile) or (entry and entry.handlingProfile)
     if not handlingProfile and not entry and not boundState then
         local original=handlingOriginId(id)
@@ -751,14 +758,46 @@ function M.getWeaponStats(value)
     }
 end
 
+-- Reach has already resolved this exact weapon. Only authored, ordinary,
+-- unenchanted weapons can lend their static row to the victim's current hit.
+local function ordinaryContactRow(record, row)
+    return record and type(record.id) == 'string' and (not record.enchant or record.enchant == '')
+        and not lower(record.id):match('^generated:') and type(row) == 'table'
+        and row.kind == 'weapon' and row.craftable == true and row.supported == true
+        and not row.artifact and not row.reqtificatorGenerated
+end
+
+function M.meleeContactSnapshot(stats, nativeId)
+    if stats and not stats.boundWeapon and stats.record and stats.record.id == nativeId
+        and stats.recordId == lower(nativeId) and ordinaryContactRow(stats.record, stats.entry)
+        and resolvedEntryCache[stats.recordId] == stats.entry then
+        return {recordId = stats.recordId, entry = stats.entry}
+    end
+end
+
+-- The validated contact owns this row only during synchronous Combat.onHit.
+-- Nested or failed handlers restore the outer scope. No resolver cache or
+-- dynamic instance state travels between actors or survives the contact.
+function M.tryMeleeContact(record, snapshot, handler, ...)
+    local previous = meleeContactEntry
+    meleeContactEntry = nil
+    if type(snapshot) == 'table' and snapshot.recordId == lower(record.id)
+        and ordinaryContactRow(record, snapshot.entry) then
+        meleeContactEntry = snapshot
+    end
+    local ok, result = pcall(handler, ...)
+    meleeContactEntry = previous
+    return ok, result
+end
+
 function M.getArmorStats(value)
     local rec = armorRecord(value)
     if not rec then return nil end
     local id = recordIdOf(value)
+    local entry = entryFor(value,rec,id)
     if id == '' then id = lower(rec.id) end
-    local entry = entryFor(value,rec)
     local boundState = boundEquipment.armorState(value)
-    local material, explicitMaterial = materialKey(value)
+    local material, explicitMaterial = materialFor(boundState,entry)
     return {
         record = rec,
         recordId = id,

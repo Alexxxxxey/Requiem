@@ -40,6 +40,24 @@ local heldGetters={'isGuardPressed','isCustomPressed','isRunPressed','isDodgePre
 local edgeGetters={'isGuardJustPressed','isCustomJustPressed','isRunJustPressed','isDodgeJustPressed'}
 local function setHeld(value)for _,key in ipairs(keys)do actions[key]=value end end
 local function frame()bridge.engineHandlers.onFrame()end
+do
+    local menuReads,keyReads=0,0
+    input.registerCastingAction(common.quickCastActionKey)
+    local rawInput=package.loaded['openmw.input']
+    local readKey,getMode=rawInput.getBooleanActionValue,interfaces.UI.getMode
+    local movementKeys={}
+    for _,key in ipairs(keys)do movementKeys[key]=true end
+    rawInput.getBooleanActionValue=function(key)
+        if movementKeys[key] then keyReads=keyReads+1 end
+        return readKey(key)
+    end
+    interfaces.UI.getMode=function()menuReads=menuReads+1;return getMode()end
+    for _=1,60 do frame() end
+    report(('Movement input over 60 idle frames: %d UI mode reads, %d movement key reads'):format(menuReads,keyReads))
+    assert(menuReads==60 and keyReads==240,'each frame samples movement and menu state once')
+    interfaces.UI.getMode=getMode
+    rawInput.getBooleanActionValue=readKey
+end
 local function expect(value)
     for index,key in ipairs(keys)do
         assert(bridge.interface[heldGetters[index]]()==value,'wrong held state for '..key)

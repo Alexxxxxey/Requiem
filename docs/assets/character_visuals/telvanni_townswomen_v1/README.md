@@ -37,3 +37,13 @@ preserved in provenance. Exact seam/fastener/pocket construction, cloth ease
 and sitting/walking/native fit remain UNTESTED. No existing body/underwear/armor
 or Ashlander/prisoner art, native models, NPC wardrobes, equipment distribution,
 installed game, balance, dependency or save changes.
+
+## Ракурсы для моделирования
+
+| Комплект | Дополнительные ракурсы | Детали для моделирования |
+|---|---|---|
+| [Т1 · анфас и спинка](telvanni_everyday.png) | [Профиль и детали](telvanni_everyday_construction.png) | Криволинейный борт куртки, край укороченного рукава и закрытый нижний слой юбки под запахом. |
+| [Т2 · анфас и спинка](telvanni_artisan.png) | [Профиль и детали](telvanni_artisan_construction.png) | Смещённая застёжка рубахи, подкат рукава, закруглённый край фартука над брюками. |
+| [Т3 · анфас и спинка](telvanni_good_dress.png) | [Профиль и детали](telvanni_good_dress_construction.png) | Стык жилета с рукавом платья, нижние края жилета и перекрытие лепестковых полотнищ юбки. |
+
+Исходный лист задаёт силуэт, положение застёжек и рисунок отделки. На дополнительных листах показан предлагаемый способ завернуть кромку и соединить слои в местах, скрытых на исходнике.

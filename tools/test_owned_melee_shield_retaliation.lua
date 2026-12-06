@@ -32,8 +32,8 @@ Creature.record=function(a)assert(a.type==Creature);creatureSkillReads=creatureS
 local baseDifficulty,baseArmor=0,0
 local Combat={ATTACK_SOURCE_TYPES={Melee='melee',Ranged='ranged',Magic='magic'}}
 local I={Combat=Combat}
-local paused=false
-local core={isWorldPaused=function()return paused end,
+local paused,pauseReads=false,0
+local core={isWorldPaused=function()pauseReads=pauseReads+1;return paused end,
     getGMST=function(key)assert(key=='fElementalShieldMult');return .1 end}
 package.loaded['openmw.core']=core;package.loaded['openmw.types']=types;package.loaded['openmw.interfaces']=I
 package.loaded['scripts.Requiem.bow_enchantments']={source=function()end,meleeSource=function()end}
@@ -61,6 +61,8 @@ local function newOwner()
     setfenv(load,setmetatable({math=modelMath},{__index=_G}));return load()
 end
 local victimOwner,owner=newOwner(),newOwner()
+for _=1,60 do victimOwner.update(defender,1/60) end
+assert(pauseReads==0,'idle contact owner queried the engine')
 local function attack(extra)
     local a={attacker=player,sourceType='melee',successful=true,requiemOwnedMelee=true,
         requiemContactId='owned-melee:player:1',damage={health=0}}

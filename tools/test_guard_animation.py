@@ -71,11 +71,11 @@ def check_support_closure(bones,time,source_frame,rig,family):
 for rig in RIGS:
     blocks=read_kf((ROOT/'Animations'/rig/'requiem_guard.kf').read_bytes())
     keys, bones=animation_keys(blocks), tracks(blocks)
-    assert len(keys)==36, (rig,len(keys))
+    assert len(keys)==44, (rig,len(keys))
     assert not any(part in name for name in bones for part in ('Camera','Weapon','Shield','Spine','Head','Pelvis','Parry'))
     assert all(any(part in name for part in ('Clavicle','UpperArm','Forearm','Hand','Finger')) for name in bones)
     groups={name.split(':')[0] for name in keys}
-    assert len(groups)==16
+    assert len(groups)==20
     for name,(rotation,position,scaling) in bones.items():
         assert len(position[1])==1 and not scaling[1]
         assert all(abs(dot(q,q)-1)<1e-5 for _,q,_ in rotation[1])
@@ -88,7 +88,8 @@ for rig in RIGS:
         if not rig.endswith('.1st'):
             hand=bones['Bip01 '+side+' Hand'];along=unit(hand[1][1][0][1])
             held=keys['requiemguardunarmed: stop']
-            times=[held]+[t for t,q,_ in hand[0][1] if any(keys[group+': start']<=t<=keys[group+': stop'] for group in ('requiemguardunarmed','requiemguardunarmedlower'))]
+            times=[held]+[t for t,q,_ in hand[0][1] if any(keys[group+': start']<=t<=keys[group+': stop'] for group in ('requiemguardunarmedstride','requiemguardunarmedstridelower',
+                              'requiemguardunarmedcrouch','requiemguardunarmedcrouchlower'))]
             for time in times:
                 direction=turn(boundary_value(hand[0],time,None),(1,0,0))
                 assert dot(unit(direction),along)>.999999,(rig,side,'bent TP unarmed wrist',time)
@@ -116,15 +117,23 @@ for rig in RIGS:
         assert turn(fingers[prefix+'0'][1],(1,0,0))[2]*(1 if side=='L' else -1)>.5,(rig,side,'thumb base splays away from the curled fingers')
         assert turn(q,(1,0,0))[2]*(1 if side=='L' else -1)>.8,(rig,side,'thumb does not cross the curled digits')
         assert abs(turn(q,(1,0,0))[1])<.2,(rig,side,'thumb tip projects away from the closed fingers')
-    for family in FAMILIES:
+    for family in (*FAMILIES, 'unarmedstride', 'unarmedcrouch'):
         group='requiemguard'+family
         start,stop=(keys[group+': '+key]for key in ('start','stop'))
         lower_start,lower_stop=(keys[group+'lower: '+key]for key in ('start','stop'))
-        assert abs(stop-start-RAISE_SECONDS[family])<1e-5
+        assert abs(stop-start-RAISE_SECONDS['unarmed' if family.startswith('unarmed') else family])<1e-5
         assert abs(lower_stop-lower_start-LOWER_SECONDS)<1e-5
         for rotation,_,_ in bones.values():
             assert abs(dot(boundary_value(rotation,start,None),boundary_value(rotation,lower_stop,None)))>.99999
             assert abs(dot(boundary_value(rotation,stop,None),boundary_value(rotation,lower_start,None)))>.99999
+    for rotation, _, _ in bones.values():
+        for key in ('start', 'stop'):
+            if key == 'start' and not rig.endswith('.1st'):
+                continue
+            standing = boundary_value(rotation, keys['requiemguardunarmed: '+key], None)
+            for suffix in ('stride', 'crouch'):
+                other = boundary_value(rotation, keys['requiemguardunarmed'+suffix+': '+key], None)
+                assert abs(dot(standing, other)) > .99999, (rig, key, suffix)
     if args.meshes:
         data=(args.meshes/RIGS[rig]).read_bytes()
         assert hashlib.sha256(data).hexdigest()==SOURCES[RIGS[rig]]
@@ -151,12 +160,16 @@ for rig in RIGS:
             parent_p,parent_q=source_frame('Bip01 Neck')
             one_hand = family in ('sword','supported')
             grip_track,grip_time = native,source_time
-            if one_hand and not rig.endswith('.1st'):
+            if (one_hand or family == 'unarmed') and not rig.endswith('.1st'):
                 carry=read_kf((ROOT/'Animations'/rig/'requiem_ground_carry.kf').read_bytes())
                 grip_track,grip_time=tracks(carry),animation_keys(carry)['requiemgroundidle: loop start']
-                parent_q=(1,0,0,0)
+                parent_p,parent_q=(0,0,0),(1,0,0,0)
                 for n in ('Bip01','Bip01 Pelvis','Bip01 Spine','Bip01 Spine1','Bip01 Spine2','Bip01 Neck'):
-                    parent_q=mul(parent_q,boundary_value(grip_track[n][0],grip_time,None))
+                    rotation,position,_=grip_track[n]
+                    parent_p=add(parent_p,turn(parent_q,boundary_value(position,grip_time,None)))
+                    parent_q=mul(parent_q,boundary_value(rotation,grip_time,None))
+                if family == 'unarmed':
+                    head=add(parent_p,turn(parent_q,boundary_value(grip_track['Bip01 Head'][1],grip_time,None)))
             held=keys['requiemguard'+family+': stop'];owned={}
             for side in ('L','R'):
                 p,q=parent_p,parent_q
@@ -173,6 +186,10 @@ for rig in RIGS:
                     assert normal[1]<-inward and fingers[2]>up,(rig,side,'fist does not face the actor',normal,fingers)
                     assert elbow[2]<shoulder[2]-2 and elbow[2]<wrist[2]-10,(rig,side,'raised elbow',shoulder,elbow,wrist)
                     if not rig.endswith('.1st'):
+                        # The lead wrist covers the center, the rear protects its own side.
+                        relative=sub(wrist,head)
+                        assert relative[1] > 8 and -16 < relative[2] < 2, (rig,side,relative)
+                        assert (-16 < relative[0] < -4 if side=='L' else -3 < relative[0] < 7), (rig,side,relative)
                         left=owned['Bip01 L UpperArm'][0];right=owned['Bip01 R UpperArm'][0]
                         across=sub(right,left);width=math.hypot(across[0],across[1]);across=(across[0]/width,across[1]/width,0)
                         center=tuple((a+b)*.5 for a,b in zip(left,right))

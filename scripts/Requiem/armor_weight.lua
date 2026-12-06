@@ -5,6 +5,7 @@
 -- reduce equipped weight. Only explicit Requiem perk/effect multipliers may do so.
 -- The skill value is retained in breakdowns for diagnostics and perk requirements.
 
+local clothingCategories = require('scripts.Requiem.clothing_categories')
 local I = require('openmw.interfaces')
 local types = require('openmw.types')
 local balance = require('scripts.Requiem.balance_config')
@@ -98,7 +99,7 @@ local function explicitArmorWeightMultiplier(actor, skillId, item)
             local ok, mult = pcall(perks.armorWeightMultiplier, skillModel.canonical(skillId) or skillId)
             if ok then
                 mult = math.max(0.0, number(mult, 1.0))
-                if item and Armor.objectIsInstance(item) then
+                if item and clothingCategories.isArmor(item) then
                     local okRec, rec = pcall(Armor.record, item)
                     if okRec and rec and rec.type == Armor.TYPE.Shield and type(perks.shieldWeightMultiplier) == 'function' then
                         local okShield, shieldMult = pcall(perks.shieldWeightMultiplier)
@@ -211,28 +212,40 @@ local function getPreviewBreakdown(actor, itemOrRecordId)
     }
 end
 
-local function getEquippedTotals(actor)
+local function equippedWeights(actor,rawOnly)
     local ok, equipment = pcall(Actor.getEquipment, actor)
     if not ok or type(equipment) ~= 'table' then
-        return {
-            rawWeight = 0.0,
-            effectiveWeight = 0.0,
-            reduction = 0.0,
-        }
+        return 0.0,0.0
     end
 
     local raw = 0.0
     local effective = 0.0
     local seen = {}
     for _, item in pairs(equipment) do
-        if item and not seen[item] and Armor.objectIsInstance(item) then
+        if item and not seen[item] and clothingCategories.isArmor(item) then
             seen[item] = true
-            local b = getItemBreakdown(actor, item, false)
-            raw = raw + b.rawWeight
-            effective = effective + b.effectiveWeight
+            -- The slot traversal already establishes that this piece is worn.
+            -- Raw skill is only reported in detailed breakdowns. Only player
+            -- perks can currently reduce equipped weight.
+            local weight = getRawWeight(item)
+            local multiplier = 1.0
+            if not rawOnly and weight > 0 and actor.type == types.Player then
+                multiplier = explicitArmorWeightMultiplier(actor, getArmorSkillId(item), item)
+            end
+            raw = raw + weight
+            effective = effective + weight * multiplier
         end
     end
+    return raw,effective
+end
 
+local function getEquippedRawWeight(actor)
+    local raw = equippedWeights(actor,true)
+    return raw
+end
+
+local function getEquippedTotals(actor)
+    local raw,effective = equippedWeights(actor,false)
     return {
         rawWeight = raw,
         effectiveWeight = effective,
@@ -295,7 +308,7 @@ local function getEquippedClassTotals(actor)
 
     local seen = {}
     for _, item in pairs(equipment) do
-        if item and not seen[item] and Armor.objectIsInstance(item) then
+        if item and not seen[item] and clothingCategories.isArmor(item) then
             seen[item] = true
             local b = getItemBreakdown(actor, item, false)
             local class = b.skillId
@@ -319,6 +332,7 @@ return {
     getItemBreakdown = getItemBreakdown,
     getPreviewBreakdown = getPreviewBreakdown,
     getEquippedTotals = getEquippedTotals,
+    getEquippedRawWeight = getEquippedRawWeight,
     getInventoryTotals = getInventoryTotals,
     getEquippedClassTotals = getEquippedClassTotals,
 }

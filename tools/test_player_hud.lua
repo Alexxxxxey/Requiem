@@ -328,7 +328,17 @@ for id,pigment in pairs({health='902f28',fatigue='587145',magicka='3d6190'})do
     assert(rows[5].props.size.y==2 and rows[5].props.alpha==.88)
     assert(rows[6].props.text=='25 / 100','Resource meters keep their existing figures')
     view.meter(screen,id,true,25,100);assert(updates==0,'The resource meter cache must stay unchanged')
+    view.meter(screen,id,true,20,100)
+    assert(updates==1 and node.layout.content==rows and rows[6].props.text=='20 / 100')
+    assert(rows[4].props.size.x==math.floor((w-10)*.2+.5) and rows[4].props.size.x==rows[5].props.size.x)
+    view.meter(screen,id,true,0,100)
+    assert(#node.layout.content==4 and node.layout.content[4].props.text=='0 / 100')
+    view.meter(screen,id,true,20,100)
+    assert(#node.layout.content==6 and node.layout.content[6].props.text=='20 / 100')
+    view.meter(vec(1600,900),id,true,20,100)
+    assert(node.layout.props.size.x~=w and node.layout.content[4].props.size.x==math.floor((node.layout.props.size.x-10)*.2+.5))
     view.meter(screen,id,false,25,100)
+    updates=0
 end
 view.effects(screen,{hp,summons,flight,heldFlight})
 local parts=node.layout.content

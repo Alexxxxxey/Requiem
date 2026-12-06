@@ -25,8 +25,8 @@ function M.sourceRecordId(value)
         if not ok then return nil end
         id=result
     end
-    local origins=section:getCopy('origins') or {}
-    return origins[string.lower(tostring(id or ''))]
+    local origins=(section.get or section.getCopy)(section,'origins')
+    return origins and origins[string.lower(tostring(id or ''))]
 end
 function M.effectNames(entry, L)
     local catalog = require('scripts.Requiem.alchemy_mvp_effects')

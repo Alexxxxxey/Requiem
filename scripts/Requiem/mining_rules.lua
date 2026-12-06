@@ -23,6 +23,10 @@ function M.advance(hits,cfg)
     local count=nextHits>hits and nextHits%cfg.hitsPerYield==0 and cfg.orePerYield or 0
     return nextHits,count,nextHits>=cfg.hitsToExhaust
 end
+function M.gemQuality(ordinaryId,flawlessId,cfg,random)
+    if random()*100 < cfg.bonuses.flawlessPercent then return flawlessId end
+    return ordinaryId
+end
 function M.bonus(material,cfg,random)
     local bonus=cfg.bonuses
     local row=bonus and bonus.enabled and bonus.byMaterial[material]
@@ -33,7 +37,9 @@ function M.bonus(material,cfg,random)
     local pick=random()*total
     for _,item in ipairs(row.items) do
         pick=pick-item.weight
-        if pick<0 then return item.id,item.count end
+        if pick<0 then
+            return M.gemQuality(item.id,item.flawlessId,cfg,random),item.count
+        end
     end
 end
 return M

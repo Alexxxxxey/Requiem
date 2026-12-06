@@ -52,7 +52,7 @@ for id,row in pairs(data.ingredients) do
     end
 end
 for _ in pairs(changedIds) do changedCount=changedCount+1 end
-assert(ingredientCount==96 and changedCount==11)
+assert(ingredientCount==91 and changedCount==11)
 local heart=data.get('ingred_daedras_heart_01')
 assert(heart.effects[2].key=='fortifyHealth' and heart.effects[2].potency==2)
 assert(heart.effects[3].key=='impactResistance' and heart.effects[3].potency==3)
@@ -111,7 +111,7 @@ local priceCount=0;for id,count in pairs(priceWrites) do assert(approvedValues[i
 assert(priceCount==3)
 backing.ingred_black_lichen_01=nil;loader();assert(backing.ingred_black_lichen_01==nil,'missing native record is not synthesized')
 -- Normal LOAD marker replacement must inherit the new price without changing
--- native names, visuals, script or weight of any of the96 recipe ingredients.
+-- native names, visuals, script or weight of any of the91 recipe ingredients.
 resetIngredients();original=copy(backing);classify.enabled=originalCatalog;tooltip.enabled=true;loader()
 for id,record in pairs(backing) do
     assert(record.value==(approvedValues[id] or original[id].value),id..' inherited price')
@@ -123,7 +123,7 @@ tooltip.enabled=originalTooltip
 -- Actual canonical potion LOAD and brewing functions, not a parallel pair rule.
 dofile('scripts/Requiem/potion_catalog_content.lua').engineHandlers.onContentFilesLoaded()
 local globalSource=read('scripts/Requiem/alchemy_mvp_global.lua')
-local grouping=assert(globalSource:match('(local function unlocked.-)\nlocal function potionForGroups'))
+local grouping=assert(globalSource:match('(local function overallIngredientTier.-)\nlocal function potionForGroups'))
 local brewing=assert(globalSource:match('(local function potionForGroups.-)\nlocal function copyCache'))
 local generated=0
 local env={cfg=cfg,data=data,quality=quality,effectCatalog=effects,potionCatalog=potions,potionRules=pricing,
@@ -133,11 +133,13 @@ local env={cfg=cfg,data=data,quality=quality,effectCatalog=effects,potionCatalog
     end}},world={createRecord=function(draft)
         generated=generated+1;draft.id='Generated:rebalance:'..generated;records[draft.id]=draft;return draft
     end}}
-local groups,overall,make=compiled(grouping..'\n'..brewing..'\nreturn ingredientGroups,overallIngredientTier,potionForGroups',env)
+local overall,make=compiled(grouping..'\n'..brewing..'\nreturn overallIngredientTier,potionForGroups',env)
 local beforeData={get=function(id) return baseline[id] end,qualityForPotencies=data.qualityForPotencies}
 local function recipe(ids,kind,old,skill)
-    env.data=old and beforeData or data
-    local found=groups(ids,skill or 75,kind or 'potion')
+    package.loaded['scripts.Requiem.alchemy_mvp_data'] = old and beforeData or data
+    local found = pricing.ingredientGroups(ids, skill or 75)
+    package.loaded['scripts.Requiem.alchemy_mvp_data'] = data
+    if #found > 0 and kind then assert(effects.resultKind(found) == kind) end
     return found,#found>0 and overall(found) or nil
 end
 local transitions={
@@ -156,8 +158,8 @@ for id,row in pairs(data.ingredients) do
     if (row.source=='Morrowind' or row.source=='Requiem') and not id:find('cursed',1,true)
         and not id:find('uniq',1,true) and id~='poison_goop00' then ordinary[#ordinary+1]=id end
 end
-table.sort(ordinary);assert(#ordinary==69)
-local targets={restoreHealth={native=6,all=10,price=100},restoreMagicka={native=3,all=7,price=85},restoreStamina={native=5,all=17,price=85}}
+table.sort(ordinary);assert(#ordinary==64)
+local targets={restoreHealth={native=6,all=10,price=100},restoreMagicka={native=3,all=7,price=85},restoreStamina={native=5,all=14,price=85}}
 local nativePairs={}
 for key,target in pairs(targets) do
     local nativeCount,all=0,0;nativePairs[key]={}
@@ -196,6 +198,6 @@ local _,rubyTrap=recipe({'requiem_gem_powder_ruby','ingred_ghoul_heart_01'});ass
 local ashScamp,ashTier=recipe({'ingred_ash_salts_01','ingred_scamp_skin_01'})
 assert(#ashScamp==1 and ashTier=='exclusive' and ashScamp[1].key=='restoreStamina')
 local locked=recipe({'ingred_ghoul_heart_01','ingred_resin_01'},'potion',false,50);assert(#locked==0)
-report('PASS ingredient rebalance:15 accepted slots/11 ordinary records,96 distinct four-property matrices and unchanged ordinary-heart positive slots/cursed variant')
+report('PASS ingredient rebalance:15 accepted slots/11 ordinary records,91 distinct four-property matrices and unchanged ordinary-heart positive slots/cursed variant')
 report('PASS ingredient rebalance:actual LOAD changes only3 values, preserves native fields and price inheritance through inert markers; missing records skipped')
-report('PASS ingredient rebalance:actual brewing before/after, native Exclusive Health6/Magicka3/Stamina5 and powder totals10/7/17, canonical prices/lifetimes and weak-link/skill gates')
+report('PASS ingredient rebalance:actual brewing before/after, native Exclusive Health6/Magicka3/Stamina5 and powder totals10/7/14, canonical prices/lifetimes and weak-link/skill gates')

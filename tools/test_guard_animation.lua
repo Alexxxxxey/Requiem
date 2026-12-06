@@ -22,6 +22,33 @@ do
     assert(not f.api.getShieldMotion() and f.api.isReady(),'Dodge should interrupt only the bash')
 end
 
+-- Exercise the ordinary held input, including a Guard already up at stow.
+do
+    local f=fixture('player')
+    f.self.equipment[2]=f.shield('shield')
+    local transfer=true
+    f.I.RequiemMovement={isShieldTransferActive=function() return transfer end}
+    local tick=f.guard.engineHandlers.onUpdate
+    f.held=true; tick(0)
+    assert(f.api.getState()=='IDLE' and not f.api.raiseGuard())
+    f.held=false; transfer=false; tick(0)
+    assert(#f.plays==0,'tap during transfer queued a raise')
+    transfer=true; f.held=true; tick(0)
+    transfer=false; tick(0)
+    assert(f.api.getState()=='RAISING')
+    f.key('requiemguardshield','stop')
+    assert(f.api.isReady() and f.api.playShieldBash())
+    transfer=true; f.api.interruptForShieldTransfer(); tick(0)
+    assert(f.api.getState()=='IDLE' and not f.api.getShieldMotion())
+    assert(not f.playing.requiemguardshieldlower and not f.playing.requiemguardshield)
+    f.stance=0; transfer=false; tick(0)
+    assert(f.api.getState()=='IDLE','held key raised the sheathed shield')
+    f.stance=1; tick(0); f.held=false; tick(0)
+    assert(f.playing.requiemguardshieldlower)
+    f.api.interruptForShieldTransfer()
+    assert(not f.playing.requiemguardshieldlower,'lower overlapped the new transfer')
+end
+
 -- A visible gait-fitted left arm must not advance, replace or reopen Guard.
 do
     local f=fixture('player')

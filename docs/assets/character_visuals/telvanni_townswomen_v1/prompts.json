@@ -58,5 +58,30 @@
     }
   ],
   "referenceSha256": "ce103d90fda8e202abe05fe88f9fd76a7c204af215e3e06eca61f515195c20a2",
-  "scope": "New female Body3 civilian garment drawings only, not mage robes. Ordinary everyday, craft/work and modest best-dress proposals. No old art/body/native/NPC/equipment/game/balance/dependency/save changes."
+  "scope": "New female Body3 civilian garment drawings only, not mage robes. Ordinary everyday, craft/work and modest best-dress proposals. No old art/body/native/NPC/equipment/game/balance/dependency/save changes.",
+  "constructionStudies": {
+    "date": "2026-12-05",
+    "sharedPrompt": "Create ONE landscape technical costume-construction concept plate for a 3D garment modeller based strictly on the single attached FRONT/BACK sheet. Draw fresh angles of exactly that one outfit, same adult figure proportions, color, fabrics, handedness, lengths, fastening count and motif spacing. The reference always wins over brief. Clean light parchment field, detailed muted color, clear fine ink and soft textile shading like the original. Left half: two complete small but legible standing figures, head to sole, true side profile and opposite rear three-quarter, in a relaxed stance with the arm a little clear of the seam. Right half: four LARGE distinct close-up studies as a regular two by two grid: neck and shoulder from HIGH rear oblique showing the collar stand/fold and connection, sleeve END from below/oblique showing the real wrist opening and turned material thickness, the important layered fastening/waist/side construction, and garment BOTTOM from a low oblique angle showing the hem turn-under, pleat return and overlap order. For the last two studies use isolated fabric on invisible support if needed, just enough fabric turned back to read outside/inside; avoid upskirt view of body. Garment on figure should look worn normally in the side views. Preserve asymmetric chirality using the original front/back. Keep details localizable to the full garment; no redesign or extra closures, armor, straps, contrasting linings, unattached strips or unrelated garment pieces. No textual annotations needed, no invented text. This is a working plate, large clean fabric details are the main feature. ",
+    "suffix": " Match original sleeve length exactly, whether short, elbow, forearm or full. Never elongate it for the close-up. Costume ID {id}.",
+    "variants": [
+      {
+        "id": "Т1",
+        "reference": "telvanni_everyday.png",
+        "output": "telvanni_everyday_construction.png",
+        "detail": "Show the clay-brown curved jacket edge from nape past the offset closure, actual sleeve end, rounded jacket tails above the skirt, and the narrow binding on the moss-grey skirt overlap with continuous backing underneath."
+      },
+      {
+        "id": "Т2",
+        "reference": "telvanni_artisan.png",
+        "output": "telvanni_artisan_construction.png",
+        "detail": "Show offset neckline continuing into the pale shirt closure, rolled cuff opening, and the rounded apron bound hem over the trousers with its pocket and side/rear fastening as on source."
+      },
+      {
+        "id": "Т3",
+        "reference": "telvanni_good_dress.png",
+        "output": "telvanni_good_dress_construction.png",
+        "detail": "Show the short umber garment at neckline and shoulder above blue-green cloth, actual sleeve edge at wrist, and precisely trace the overlapping petal-like panels down to the patterned skirt hem."
+      }
+    ]
+  }
 }

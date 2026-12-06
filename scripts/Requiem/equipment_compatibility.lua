@@ -1,5 +1,5 @@
 -- Morrowind Requiem v0.90c
--- Shared PLAYER/NPC equipment compatibility: robes/body armor and shields/
+-- Shared PLAYER/NPC equipment compatibility: garment layers, body armor and shields/
 -- two-handed weapons replace each other. A shield needs no right-hand weapon.
 -- Reconcile all equip paths (inventory, quick keys, scripts, NPC equipment).
 
@@ -21,13 +21,11 @@ local Armor = types.Armor
 local Weapon = types.Weapon
 local self = require('openmw.self')
 local isPlayer = types.Player.objectIsInstance(self)
-local ui = isPlayer and require('openmw.ui') or nil
 
 local cfg = (((balance.combat or {}).equipmentCompatibility) or {})
 local daedraCfg = ((balance.creatures or {}).humanoidEquipment or {})
 local curseCfg = daedraCfg.curse or {}
 local TAG = '[Requiem:EquipmentCompatibility]'
-local l10n = core.l10n('Requiem')
 
 local TWO_HANDED = {}
 for _, name in ipairs({'LongBladeTwoHand', 'BluntTwoClose', 'BluntTwoWide',
@@ -157,8 +155,8 @@ local function robeSnapshot(equipment)
     local snapshot = {}
     local robeSlot = Actor.EQUIPMENT_SLOT.Robe
     if equipmentRules.isRobe(equipment[robeSlot]) then snapshot[robeSlot] = itemId(equipment[robeSlot]) end
-    for _, slot in ipairs(equipmentRules.robeArmorSlots()) do
-        if equipment[slot] and Armor.objectIsInstance(equipment[slot]) then
+    for _, slot in ipairs(equipmentRules.robeConflictingSlots()) do
+        if equipment[slot] and (not equipmentRules.isRobeArmorSlot(slot) or Armor.objectIsInstance(equipment[slot])) then
             snapshot[slot] = itemId(equipment[slot])
         end
     end
@@ -170,7 +168,7 @@ end
 -- outer garment. Retain the winner until the engine applies the change.
 local function resolveLayers(equipment, snapshot, previous, outerSlot, layerSlots, winner, outerName, layerName)
     local outer = snapshot[outerSlot]
-    if not outer then return nil, false end
+    if not outer then return nil end
     local hasLayers, newLayer = false, false
     for _, slot in ipairs(layerSlots) do
         if snapshot[slot] then
@@ -178,7 +176,7 @@ local function resolveLayers(equipment, snapshot, previous, outerSlot, layerSlot
             if previous and snapshot[slot] ~= previous[slot] then newLayer = true end
         end
     end
-    if not hasLayers then return nil, false end
+    if not hasLayers then return nil end
     local newOuter = previous and outer ~= previous[outerSlot]
     if newOuter then winner = outerName
     elseif newLayer then winner = layerName end
@@ -189,7 +187,7 @@ local function resolveLayers(equipment, snapshot, previous, outerSlot, layerSlot
             if snapshot[slot] then equipment[slot] = nil end
         end
     end
-    return winner, newOuter or newLayer
+    return winner
 end
 
 local function reconcile(dt)
@@ -203,7 +201,7 @@ local function reconcile(dt)
     for slot, item in pairs(actual) do equipment[slot] = item end
     observedEquipment = {}
     for slot, item in pairs(actual) do observedEquipment[slot] = item end
-    local changed, notice = false, nil
+    local changed = false
     local displacedWeapon = nil
     for id in pairs(requestedUnequips) do
         local found = false
@@ -243,30 +241,35 @@ local function reconcile(dt)
         initialized = false
     end
 
+    -- Observe the skirt before robe cleanup so a newer clothing choice can
+    -- supersede the queued full-map write on the next update.
     local skirt = equipment[slots.Skirt]
+    local skirtLayers, skirtSnapshot
     if skirt then
-        local layers = clothingCategories[skirt.recordId] == 'Dress' and dressLayerSlots or skirtLayerSlots
-        local snapshot = {[slots.Skirt] = itemId(skirt)}
-        for _, slot in ipairs(layers) do snapshot[slot] = itemId(equipment[slot]) end
-        skirtWinner = resolveLayers(equipment, snapshot, previousSkirtEquipment, slots.Skirt,
-            layers, skirtWinner, 'skirt', 'clothing')
-        changed = changed or skirtWinner ~= nil
-        previousSkirtEquipment = snapshot
-    else
-        previousSkirtEquipment, skirtWinner = nil, nil
+        skirtLayers = clothingCategories[skirt.recordId] == 'Dress' and dressLayerSlots or skirtLayerSlots
+        skirtSnapshot = {[slots.Skirt] = itemId(skirt)}
+        for _, slot in ipairs(skirtLayers) do skirtSnapshot[slot] = itemId(equipment[slot]) end
     end
 
     if equipmentRules.robeReplacesArmor() then
         local snapshot = robeSnapshot(equipment)
-        local notify
-        robeWinner, notify = resolveLayers(equipment, snapshot, previousRobeEquipment, slots.Robe,
-            equipmentRules.robeArmorSlots(), robeWinner, 'robe', 'armor')
+        robeWinner = resolveLayers(equipment, snapshot, previousRobeEquipment, slots.Robe,
+            equipmentRules.robeConflictingSlots(), robeWinner, 'robe', 'layers')
         changed = changed or robeWinner ~= nil
-        if notify then notice = 'RobeReplacesBodyArmor' end
         previousRobeEquipment = snapshot
     else
         previousRobeEquipment, robeWinner = nil, nil
     end
+
+    if equipment[slots.Skirt] then
+        skirtSnapshot[slots.Robe] = itemId(equipment[slots.Robe])
+        skirtWinner = resolveLayers(equipment, skirtSnapshot, previousSkirtEquipment, slots.Skirt,
+            skirtLayers, skirtWinner, 'skirt', 'clothing')
+        changed = changed or skirtWinner ~= nil
+    else
+        skirtWinner = nil
+    end
+    previousSkirtEquipment = skirtSnapshot
 
     -- A manual unequip may already resolve the conflict while an older full-map
     -- request is still queued. Supersede it so it cannot re-equip that item.
@@ -298,9 +301,6 @@ local function reconcile(dt)
         end
         requestedUnequips = {}
         pendingEquipment, pendingElapsed = equipment, 0.0
-        if isPlayer and not repeated and notice and cfg.showRejectedEquipMessage ~= false then
-            pcall(ui.showMessage, l10n(notice))
-        end
     elseif requiemDebugEnabled() then
         print(string.format('%s FAILED | error=%s', TAG, tostring(err)))
     end
@@ -396,7 +396,7 @@ return {
                 local id = data and data.selectedTools and data.selectedTools[kind]
                 if isPlayer and type(id) == 'string' then selectedTools[kind] = string.lower(id) end
             end
-            robeWinner = data and (data.robeWinner == 'robe' or data.robeWinner == 'armor') and data.robeWinner or nil
+            robeWinner = data and (data.robeWinner == 'robe' or data.robeWinner == 'layers') and data.robeWinner or nil
             shieldWeaponWinner = data and (data.shieldWeaponWinner == 'shield' or data.shieldWeaponWinner == 'weapon')
                 and data.shieldWeaponWinner or nil
             rightCurse.recordId, rightCurse.cursed = nil, false

@@ -105,7 +105,7 @@ local infoByAttack={}
 local profiles={[0]={skill='shortblade',subtype='shortblade'},[2]={skill='twohanded',subtype='greatsword'}}
 local explicit={attackDamageMultiplier=function()return 1 end,powerAttackDamageMultiplier=function()return 1 end,
  runningMeleeDamageMultiplier=function()return 1 end}
-local env=setmetatable({self=victim,I=I,types=types,Weapon=Weapon,Player=types.Player,
+local env=setmetatable({self=victim,I=I,types=types,Actor=Actor,Weapon=Weapon,Player=types.Player,
  rescuedAttacks={},glancingAttacks={},MELEE_DAMAGE_PROFILES={[0]={name='short'},[2]={name='twohanded'}},
  WEAPON_PROFILES=profiles,attackModeCfg=balance.combat.attackModes,
  damageInfoByAttack=infoByAttack,DEBUG_LOGGING=false,CONVERTED_CONTACT_SKILL_EVENT='Requiem_ConvertedContactSkillUse',

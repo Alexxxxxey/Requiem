@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ADDON = 'Requiem_OrePlacement.omwaddon'
 COAL = 'requiem_coal_vein'
 COAL_MODEL = 'i\\Contain_rock_Apy_09.NIF'
-MATERIALS = {'Железо': 'ironOre', 'Уголь': 'coal', 'Серебро': 'silverOre',
+MATERIALS = {'Медь': 'copperOre', 'Железо': 'ironOre', 'Уголь': 'coal', 'Серебро': 'silverOre',
              'Золото': 'goldOre', 'Орихалк': 'orichalcumOre', 'Стекло': 'rawGlass', 'Эбонит': 'rawEbony'}
 GUARDED_MATERIALS = {'goldOre', 'orichalcumOre', 'rawGlass', 'rawEbony'}
 CELL_HEADER_TAGS = {'NAME', 'DATA', 'INTV', 'WHGT', 'AMBI', 'RGNN', 'NAM5'}
@@ -142,7 +142,13 @@ def read_sources(paths, encoding, owned_refs=None):
                     definitions.pop(rid, None)
                     owners.pop(rid, None)
                 else:
-                    definitions[rid] = (kind, values, path.name)
+                    source = path.name
+                    prior = definitions.get(rid)
+                    if (kind == 'CONT' and re.fullmatch(r't_cyr_mine_orechcopp0[1-7]', rid)
+                            and source == 'Requiem_RU.omwaddon' and prior and prior[2] == 'Tamriel_Data.esm'
+                            and len(fields) == len(values) and dict(prior[1], FNAM=values.get('FNAM')) == values):
+                        source = prior[2]
+                    definitions[rid] = (kind, values, source)
                     if kind in {'NPC_', 'FACT'}:
                         owners[rid] = (kind, path.name)
             if kind == 'CELL':
@@ -415,7 +421,9 @@ def build_merged(base, document, plans, metadata, raw_materials, sources, append
     touched_cells = set()
     new_fields = defaultdict(list)
     for row in rows:
-        new_fields[row['cellId']].extend(row['fields'])
+        previous = owned.get(row['nativeRefNumber'])
+        if not previous or previous['cellId'] != row['cellId']:
+            new_fields[row['cellId']].extend(row['fields'])
     output_records = []
     preserved_records = []
     preserved_refs = []
@@ -444,6 +452,16 @@ def build_merged(base, document, plans, metadata, raw_materials, sources, append
                 if old['cellId'] != cid or old['recordId'] != rid or block[0][0] != 'FRMR' or index in seen_owned:
                     raise ValueError('Previous owned placement changed outside its authored sidecar')
                 seen_owned.add(index)
+                replacement = wanted.get(index)
+                if replacement and replacement['cellId'] == cid:
+                    # Keep placements in their original order among unrelated references.
+                    if [(t, v) for t, v in block if t != 'NAM0'] == replacement['fields']:
+                        keep.extend(block)
+                    else:
+                        keep.extend(replacement['fields'])
+                        keep.extend((t, v) for t, v in block if t == 'NAM0')
+                        removed = True
+                    continue
                 removed = True
                 # A temp-reference marker belongs to following references.
                 keep.extend((t, v) for t, v in block if t == 'NAM0')
@@ -489,7 +507,8 @@ def build_merged(base, document, plans, metadata, raw_materials, sources, append
         {k: r[k] for k in ('id', 'dungeon', 'cellId', 'recordId', 'nativeRefNumber', 'material')} for r in rows]}
     report = {'schemaVersion': 1, 'addon': 'Requiem.omwaddon', 'mode': 'merged-main',
               'sha256': hashlib.sha256(output).hexdigest(), 'masters': masters,
-              'dungeons': len(plans), 'veins': len(rows), 'cells': len(touched_cells),
+              'dungeons': len(plans), 'veins': len(rows), 'cells': len({r['cellId'] for r in rows}),
+              'changedCells': len(touched_cells),
               'perDungeon': dict(sorted(Counter(r['dungeon'] for r in rows).items())),
               'perMaterial': dict(sorted(Counter(r['material'] for r in rows).items())),
               'sourceHashes': sources.hashes, 'references': sidecar['references'],

@@ -144,8 +144,8 @@ def grade(terrain, source):
     return result, [(tag,updates.get(tag,val)) for tag,val in source]
 
 
-def native_header(paths, count):
-    meta = struct.pack('<fI32s256sI', 1.3, 0, b'Requiem', b'Requiem Cities - Balmora', count)
+def native_header(paths, count, description=b'Requiem Cities - Balmora'):
+    meta = struct.pack('<fI32s256sI', 1.3, 0, b'Requiem', description, count)
     fields = [('HEDR', meta)]
     for path in paths:
         fields.extend([('MAST', cstring(path.name)), ('DATA', struct.pack('<Q', path.stat().st_size))])
@@ -325,6 +325,11 @@ def layout(defs, terrain):
     return exterior, interior
 
 
+def cottage_header():
+    return [('NAME',cstring(HOME)),('DATA',struct.pack('<Iii',1,0,0)),
+            ('AMBI',struct.pack('<4B4B4Bf',83,77,67,0,119,99,76,0,42,39,36,0,1.0))]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config',type=Path,default=Path.home()/'Library/Preferences/openmw/openmw.cfg')
@@ -347,8 +352,7 @@ def main():
                         if r.get('NAME')==cstring(fighters.SHELL_BASE))
     outside.extend(outfitter.exterior(exterior_refs,defs))
     outside.extend(plates.exterior(exterior_refs,defs))
-    room = [('NAME',cstring(HOME)),('DATA',struct.pack('<Iii',1,0,0)),
-            ('AMBI',struct.pack('<4B4B4Bf',83,77,67,0,119,99,76,0,42,39,36,0,1.0))]
+    room = cottage_header()
     tavern_street=lucky.exterior(paths[0])
     for kind,fields,_ in records(paths[0]):
         if kind!='CELL':continue

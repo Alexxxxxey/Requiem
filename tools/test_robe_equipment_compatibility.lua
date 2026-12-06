@@ -68,6 +68,7 @@ local function merge(a, b)
     for slot, value in pairs(b) do result[slot] = value end
     return result
 end
+local expectedRobeSlots = merge(expectedArmorSlots, {Shirt=true, Pants=true, Skirt=true})
 local function harness(player)
     local h = {equipment={}, queued={}, requests={}, uses={}, messages={}, curseReads=0, hits=0, healthReads=0,
         failSet=false, failGet=false, paused=false, health={current=1000}}
@@ -199,6 +200,60 @@ end
 
 clothingCategories.test_future_dress = nil
 
+-- Equip a robe over each valid outfit, then pick each conflicting garment
+-- while wearing it. A native save can fall between the choice and application.
+for _, player in ipairs({true, false}) do
+    for _, bottom in ipairs({'Pants', 'Skirt'}) do
+        local h = harness(player)
+        h.equipment = merge(fullArmor(), accessories())
+        h.equipment.Pants = nil
+        h.equipment[bottom] = item('bottom', 'clothing')
+        local before = copy(h.equipment)
+        h.update()
+        local wearing = robe('ritual robe', 'req_ash_wise_robe')
+        h.equipment.Robe = wearing
+        h.update()
+        assert(#h.requests == 1)
+        h.settle()
+        assert(h.equipment.Robe == wearing)
+        assert(#h.messages == 0, 'equipping a robe displayed a slot message')
+        for slot in pairs(expectedRobeSlots) do assert(h.equipment[slot] == nil, slot) end
+        assertUnchanged(before, h.equipment, expectedRobeSlots)
+        h.equipment.Robe = nil
+        h.update(); h.settle()
+        assert(h.equipment.Shirt == nil and h.equipment[bottom] == nil)
+    end
+    for _, slot in ipairs({'Shirt', 'Pants', 'Skirt', 'Dress'}) do
+        local h = harness(player)
+        h.equipment.Robe = robe('seer', 'req_mab_seer_robe')
+        h.update()
+        local chosen = item('new garment', 'clothing', slot == 'Dress' and 'req_ahem_robert_wrap' or slot)
+        local nativeSlot = slot == 'Dress' and 'Skirt' or slot
+        h.equipment[nativeSlot] = chosen
+        h.update()
+        local saved = h.owner.engineHandlers.onSave()
+        h.queued = {}; h.owner.engineHandlers.onLoad(saved)
+        h.update(); h.settle()
+        assert(h.equipment[nativeSlot] == chosen and h.equipment.Robe == nil, slot)
+        assert(#h.messages == 0, 'replacing a robe displayed a slot message')
+    end
+end
+
+-- Pants selected while the robe's removal of a skirt is still queued win
+-- against both. A compatible shirt from the earlier outfit survives.
+do
+    local h = harness()
+    local shirt = item('camp shirt', 'clothing')
+    h.equipment = {Shirt=shirt, Skirt=item('camp skirt', 'clothing')}
+    h.update()
+    h.equipment.Robe = robe()
+    h.update()
+    local pants = item('work pants', 'clothing')
+    h.equipment.Pants = pants
+    h.update(); h.settle()
+    assert(same(h.equipment, {Pants=pants, Shirt=shirt}))
+end
+
 -- The existing paused-update path used by chargen removes the exact footwear
 -- instance while composing ordinary robe compatibility in the same native map.
 do
@@ -214,7 +269,7 @@ do
 end
 
 -- Every source CLOT robe, including a plain or future generated enchanted
--- instance, uses the same slot rule; equipment outside the four slots survives.
+-- instance, uses the same slot rule; equipment outside the conflicting slots survives.
 for _, recordId in ipairs({'common_robe_01','flameguard robe','generated:player-enchanted-robe'}) do
     local h=harness()
     h.equipment=merge(fullArmor(), accessories())
@@ -229,7 +284,7 @@ for _, recordId in ipairs({'common_robe_01','flameguard robe','generated:player-
     h.settle()
     assert(h.equipment.Robe==wearing)
     assertNoBodyArmor(h.equipment)
-    assertUnchanged(preserved,h.equipment,expectedArmorSlots)
+    assertUnchanged(preserved,h.equipment,expectedRobeSlots)
     local count=#h.requests
     for _=1,10 do h.update() end
     assert(#h.requests==count, 'compatible equipment caused a no-op write')
@@ -249,8 +304,7 @@ for slot in pairs(expectedArmorSlots) do
     assertUnchanged(before,h.equipment,{Robe=true})
 end
 
--- Conversely equipping a robe after armor removes all four slots, with no
--- change to weapon, shield, ammunition, helmet, boots, gloves or ordinary clothes.
+-- Conversely equipping a robe after armor removes all four armor slots and conflicting clothes.
 do
     local h=harness()
     h.equipment=merge(fullArmor(),accessories());h.update()
@@ -259,7 +313,7 @@ do
     h.update();h.settle()
     assertNoBodyArmor(h.equipment)
     assert(h.equipment.Robe==before.Robe)
-    assertUnchanged(before,h.equipment,expectedArmorSlots)
+    assertUnchanged(before,h.equipment,expectedRobeSlots)
 end
 
 -- Item-instance identity matters: two copies sharing one record are distinct
@@ -329,7 +383,7 @@ do
     h.equipment=accessories();h.equipment.Robe=robe('saved robe');h.update()
     h.equipment.Greaves=item('chosen greaves');h.update()
     local saved=h.owner.engineHandlers.onSave()
-    assert(saved.robeWinner=='armor', 'current save lost pending armor preference')
+    assert(saved.robeWinner=='layers', 'current save lost pending armor preference')
     h.queued={}
     h.owner.engineHandlers.onLoad(saved)
     h.equipment=accessories();h.equipment.Robe=robe('loaded robe')
@@ -395,15 +449,14 @@ do
     local before=copy(h.equipment)
     h.update(1);h.settle()
     assertNoBodyArmor(h.equipment)
-    local removed=copy(expectedArmorSlots);removed.CarriedRight=true
+    local removed=copy(expectedRobeSlots);removed.CarriedRight=true
     assertUnchanged(before,h.equipment,removed)
     assert(h.equipment.CarriedRight==nil and h.equipment.CarriedLeft==before.CarriedLeft)
     assert(h.curseReads==0 and h.healthReads==0 and h.hits==0, 'NPC entered the player-only curse owner')
     assert(#h.messages==0, 'NPC generated player UI feedback')
 end
 
--- Shield and robe conflicts compose into one deferred equipment write. The
--- shield has no feedback; an independent robe notice is still permitted.
+-- Shield and robe conflicts compose into one silent deferred equipment write.
 do
     local h=harness()
     h.equipment=merge(fullArmor(),accessories());h.equipment.CarriedLeft=nil
@@ -411,10 +464,9 @@ do
     h.equipment.CarriedLeft=item('attempted shield','armor')
     h.equipment.Robe=robe('player robe');h.update();h.update();h.update()
     assert(#h.requests==1, 'shield and robe conflict emitted separate/repeated writes')
-    for _,message in ipairs(h.messages) do assert(message=='RobeReplacesBodyArmor') end
     h.settle();assertNoBodyArmor(h.equipment)
     assert(h.equipment.CarriedLeft and h.equipment.CarriedRight==nil and h.equipment.Robe~=nil)
-    assert(#h.messages<=1)
+    assert(#h.messages==0)
 end
 
 -- Disabling only the robe rule leaves its conflicts untouched and does not

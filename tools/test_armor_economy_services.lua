@@ -36,11 +36,12 @@ local variants={['generated:tempered']={originalRecordId='lords_cuirass_unique',
 package.loaded['openmw.types']={Armor=Armor,Weapon=Weapon}
 package.loaded['openmw.core']={l10n=function()return function(k)return k end end,
     magic={enchantments={records={}}}}
-package.loaded['openmw.storage']={globalSection=function(name)return{
-    get=function()return{}end,
-    getCopy=function(_,key)
+package.loaded['openmw.storage']={globalSection=function(name)
+    local function get(_,key)
         return name=='RequiemSmithingUpgradeCache'and key=='variants'and variants or{}
-    end}end}
+    end
+    return {get=get,getCopy=get}
+end}
 package.loaded[prefix..'debug_log']={print=function()end,enabled=function()return false end}
 local module=prefix..'equipment_armor_economy_balance'
 local function build(values)

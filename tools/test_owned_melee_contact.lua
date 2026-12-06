@@ -102,7 +102,11 @@ local function fixture(bonuses)
     actor.body={halfSize=vector(10,10,40),offset=vector(0,0,40)}
     function actor:getBoundingBox()error('first-person player has no full visual body bounds')end
     function actor:isValid()return self.valid~=false end
-    local cell={isInSameSpace=function(value,object)return object.cell==value end}
+    f.spaceChecks,f.angleReads=0,0
+    local cell={isInSameSpace=function(value,object)
+        f.spaceChecks=f.spaceChecks+1
+        return object.cell==value
+    end}
     actor.cell=cell
     types.Actor.objectIsInstance=function(value)return value and value.actor==true end
     types.Actor.isDead=function(value)return value.dead==true end
@@ -112,6 +116,7 @@ local function fixture(bonuses)
     end
     types.Actor.stats.attributes={strength=function()return{modified=30}end}
     modules['openmw.core'].getGMST=function(name)
+        if name=='fCombatAngleZ' then f.angleReads=f.angleReads+1 end
         return assert(({fCombatDistance=100,fCombatAngleZ=60,fDamageStrengthBase=.5,fDamageStrengthMult=1})[name],name)
     end
     modules['openmw.core'].magic={enchantments={records={}},ENCHANTMENT_TYPE={CastOnStrike=1,CastOnUse=2,ConstantEffect=3}}
@@ -248,6 +253,56 @@ near(change.hits[1].attack.damage.health,105)
 assert(change.hits[1].attack.type=='Slash'and change.hits[1].attack.requiemMeleeMode=='POWER')
 report('PASS: actual release/Hit/queued Combat selects late approach, rejects retreat and acquires changed target; exact item/direction/Normal-Power, interpolation, Hit receipt/dedup')
 
+-- Only a validated player-to-creature hit lends its already resolved weapon
+-- row to the victim. Model the equipment API at both ends of the event.
+do
+    local f = fixture()
+    local types = f.modules['openmw.types']
+    types.Creature = {}
+    local target = f:target('hound', 0, 40)
+    target.type = types.Creature
+    local weapon = f.equipped
+    local entry = {kind = 'weapon', supported = true, craftable = true, material = 'iron'}
+    weapon.stats.entry = entry
+    local equipment = f.modules['scripts.Requiem.equipment_stats']
+    local snapshots, scopes = 0, 0
+    function equipment.meleeContactSnapshot(stats, id)
+        assert(stats == weapon.stats and stats.entry == entry and id == weapon.recordId)
+        snapshots = snapshots + 1
+        return {recordId = id, entry = entry}
+    end
+    function equipment.tryMeleeContact(record, metadata, callback, victim, attack)
+        assert(record == weapon.record and metadata.recordId == record.id)
+        assert(metadata.entry.material == 'iron' and victim == target and attack.weapon == weapon)
+        scopes = scopes + 1
+        return pcall(callback, victim, attack)
+    end
+    f:strike('NORMAL')
+    f:key()
+    local receipt = assert(f.queue[1]).data
+    assert(snapshots == 1 and receipt.weaponMetadata.recordId == weapon.recordId and scopes == 0)
+    local id = receipt.weaponId
+    receipt.weaponId = 'different-weapon'
+    assert(not target.adapter.onFallback(target, receipt))
+    assert(scopes == 0 and #f.hits == 0, 'invalid weapon identity reached combat metadata scope')
+    receipt.weaponId = id
+    f:flush()
+    assert(scopes == 1 and #f.hits == 1 and f.hits[1].target == target)
+    near(f.hits[1].attack.damage.health, 70)
+    assert(not target.adapter.onFallback(target, receipt) and scopes == 1 and #f.hits == 1)
+
+    -- The same armed player hitting an NPC still gets a normal physical hit.
+    local npc = fixture()
+    npc.equipped.stats.entry = entry
+    npc:target('guard', 0, 40)
+    npc:strike('NORMAL')
+    npc:key()
+    assert(npc.queue[1].data.weaponMetadata == nil)
+    npc:flush()
+    assert(#npc.hits == 1)
+end
+report('PASS: validated player-to-creature Hit transports the resolved weapon row once; wrong identity and duplicate receipts never enter its scope; NPC contact keeps ordinary damage')
+
 local exterior=fixture()
 local large=exterior:target('large-native-body',0,110)
 large.body={halfSize=vector(10,80,20),offset=vector(0,0,20)}
@@ -255,6 +310,24 @@ exterior:strike('NORMAL');exterior:key();exterior:flush()
 assert(#exterior.hits==1,'short weapon used exterior navmesh radius instead of the actual nearby actor surface')
 assert(exterior.navBoundsQueries==0,'contact read navigator defaults as physical dimensions')
 report('PASS: short weapon reaches the real large exterior body surface without consulting shared pathfinding bounds')
+
+-- Diagnostic capture observes all candidates at Hit, including actors outside
+-- its reporting radius. Physics still owns the nearest admitted surface.
+for _,diagnostic in ipairs({true,false}) do
+    cfg.diagnostics.enabled=diagnostic
+    local crowd=fixture()
+    for i=1,29 do crowd:target('far-'..i,0,1200+i*50) end
+    local nearTarget=crowd:target('near',0,40)
+    crowd:strike('NORMAL')
+    crowd:contactFrame(.01) -- the earlier strike snapshot has its own pose
+    crowd.spaceChecks,crowd.angleReads=0,0
+    crowd:key();crowd:flush()
+    assert(#crowd.hits==1 and crowd.hits[1].target==nearTarget)
+    near(crowd.hits[1].attack.hitPos.y,30)
+    -- Thirty selection reads, then the sender and victim each validate the receipt.
+    assert(crowd.spaceChecks==32 and crowd.angleReads==1,
+        ('Hit repeated candidate validation or pitch settings: %d space, %d GMST'):format(crowd.spaceChecks,crowd.angleReads))
+end
 
 -- Native animation release can precede the onUpdate button-up observation.
 -- A later weapon/timing change cannot reclassify that already released Normal.

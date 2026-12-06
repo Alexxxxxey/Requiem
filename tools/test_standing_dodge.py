@@ -25,7 +25,7 @@ def check(rig, filename, meshes):
         return read_kf((base/name/'requiem_dodge.kf').read_bytes())
     parsed, view = load(rig), load(rig+'.1st')
     keys, channels = animation_keys(parsed), tracks(parsed)
-    assert animation_keys(view) == keys
+    assert animation_keys(view) == {k:v for k,v in keys.items() if not k.startswith('requiemdodgesword')}
     assert all(n.startswith(('Bip01 R ','Bip01 L ')) for n in tracks(view))
     rows = {n:[ch[1] for ch in values] for n,values in channels.items()}
     for name,(axis,sign) in AXES.items():
@@ -40,6 +40,11 @@ def check(rig, filename, meshes):
         group = 'requiemdodge'+name
         a, b = keys[group+': start'], keys[group+': stop']
         assert abs((b-a)-(len(hips)-1)/skeleton['fps'])<1e-6
+        armed = keys['requiemdodgesword'+name+': start']
+        for t in np.linspace(a,b,13):
+            hand = local_matrix(sample(channels['Bip01 R Hand'],armed+t-a))
+            knuckles = np.mean([sample(channels['Bip01 R Finger'+i],armed+t-a)[1] for i in ('1','2')],axis=0)
+            assert np.dot(hand[:3,:3]@knuckles,hand[:3,3])>.999*np.linalg.norm(knuckles)*np.linalg.norm(hand[:3,3])
         times = np.linspace(a,b,len(hips))
         world = [fk({n:sample(ch,t)[:2] for n,ch in channels.items()}) for t in times]
         root = np.array([frame['Bip01'][:3,3] for frame in world])
@@ -119,6 +124,35 @@ def check_shield(rig, filename):
             plant = peak+next(i for i,h in enumerate(floor[peak:]) if h<=.03)
             assert floor.min()>-.03 and floor.max()>5 and plant==directional_config('runResumeFrame')[name]
         print(f'{rig} {name}: minimum left lead {min_gap:.1f} units, maximum stance deviation {max_turn:.1f}°')
+
+
+def check_bow(rig, filename):
+    from build_bow_animation import Clip, SOCKET
+    folder = ROOT/'Animations'/rig
+    fk = rig_fk(json.loads((ROOT/'docs/assets'/filename).read_text())['bones'])
+    steps = read_kf((folder/'requiem_dodge_bow.kf').read_bytes())
+    donor = read_kf((folder/'requiem_dodge_shield_straight.kf').read_bytes())
+    idle = Clip(read_kf((folder/'requiem_bow.kf').read_bytes()), 'idlebow').pose(0)
+    for direction in ('forward', 'backward'):
+        step = Clip(steps, 'requiemdodgebow'+direction)
+        source = Clip(donor, 'requiemdodgeshield'+direction)
+        duration = step.end - step.start
+        assert abs(duration - (source.end-source.start)) < .00001
+        minimum = float('inf')
+        for t in np.linspace(0, duration, round(120*duration)+1):
+            pose = step.pose(t)
+            world = fk({n:v[:2] for n,v in pose.items()})
+            left_lead = min(world['Bip01 L '+part][1,3]-world['Bip01 R '+part][1,3]
+                            for part in ('Calf','Foot','Toe0'))
+            assert left_lead > 8, (rig,direction,t,left_lead)
+            minimum = min(minimum,left_lead)
+            support = fk({n:v[:2] for n,v in source.pose(t).items()})
+            for side in ('L', 'R'):
+                for part in ('Foot','Toe0'):
+                    joint = 'Bip01 '+side+' '+part
+                    np.testing.assert_allclose(world[joint][:3,3],support[joint][:3,3],atol=.04)
+            np.testing.assert_allclose(local_matrix(pose[SOCKET]),local_matrix(idle[SOCKET]),atol=.0002)
+        print(f'{rig} {direction}: bow Dodge, minimum left lead {minimum:.1f} units')
 
 
 def check_view_lead(view, meshes, times):
@@ -227,11 +261,13 @@ def check_strafe(rig, filename, meshes):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('meshes',type=Path,nargs='?',help='stock KFs for the native armed runs')
-    parser.add_argument('--shield',action='store_true',help='check straight sword-and-shield steps')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--bow',action='store_true',help='check straight bow steps')
+    mode.add_argument('--shield',action='store_true',help='check straight sword-and-shield steps')
     args = parser.parse_args()
-    if args.shield:
+    if args.shield or args.bow:
         for rig,filename in SHIELD_BODIES.items():
-            check_shield(rig,filename)
+            (check_bow if args.bow else check_shield)(rig,filename)
         raise SystemExit(0)
     for rig, filename in BODIES.items():
         check(rig, filename, args.meshes)

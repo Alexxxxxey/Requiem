@@ -11,7 +11,7 @@ from build_shield_strafe import BODIES
 from build_ground_carry import bank_for
 from build_surface_swim import CHAIN, ROOT, animation_keys, local_matrix, sample, tracks
 from test_guard_skin_contact import read_mesh
-from test_shield_strafe import check_forearm_in_brace
+from test_shield_strafe import check_forearm_in_brace, check_forearm_surface, weapon_surface
 from test_sleep_variants import sampler
 
 
@@ -19,11 +19,12 @@ def angle(a,b):
     return np.degrees(Rotation.from_matrix(a.T@b).magnitude())
 
 
-def check(meshes,rig):
+def check(meshes,rig, crouch_only=False, shield=None):
     family='xbase_animkna' if rig=='xbase_animkna' else 'xbase_anim'
     folder=ROOT/'Animations'/family
     shared=ROOT/'Animations/xbase_anim'
-    bones=json.loads((ROOT/'docs/assets'/BODIES[rig]).read_text())['bones']
+    body=json.loads((ROOT/'docs/assets'/BODIES[rig]).read_text())
+    bones=body['bones']
     fk=rig_fk(bones)
     bind={n:np.array(bones[n]['world'])[:3,:3].T for n in CHAIN}
     sources={'actions':[(meshes/(family+'.kf'),['weapononehand','jump1h',*(f'hit{i}' for i in range(1,6))]),
@@ -32,12 +33,24 @@ def check(meshes,rig):
                         (shared/'requiemsprintforwarddress.kf',['requiemsprintforwarddress']),
                         (shared/'zz_requiem_light_landing.kf',['rqlandlight']),
                         (shared/'zz_requiem_crouch_walk.kf',['rqlandsoft','rqlandhard','requiemsprintstop'])],
-             'crouch':[(shared/'requiem_crouch_armed.kf',None)],
+             'crouch':[(shared/'requiem_crouch_sword.kf',None)],
              'dodge':[(folder/'requiem_dodge.kf',None)],
              'dodge_strafe':[(folder/'requiem_dodge_shield_strafe.kf',None)]}
     for kind,files in sources.items():
+        if crouch_only and kind!='crouch': continue
         dest,dk,pose=sampler((folder/('requiem_shield_'+kind+'.kf')).read_bytes())
         crouch=kind=='crouch'
+        if crouch:
+            carry=bank_for(folder/'requiem_shield_carry.kf')
+            rest=animation_keys(carry)['requiemshieldcarryidle: start']
+            grip={n:local_matrix(sample(c,rest)) for n,c in tracks(carry).items()
+                  if n.startswith('Bip01 L Finger') or n in ('Bip01 L Hand','Bip01 L Forearm')}
+            if shield is not None:
+                nodes,*_=read_mesh(meshes/(rig.removeprefix('x')+'.nif'))
+                transform=next(v for name,v in nodes.values() if name=='Shield Bone')
+                mount=np.eye(4)
+                mount[:3,3]=transform[:3]
+                mount[:3,:3]=np.reshape(transform[3:12],(3,3))*transform[12]
         if not crouch:
             assert set(dest)==set(CHAIN[3:])
             assert all(key.endswith((': start',': stop')) for key in dk)
@@ -49,7 +62,7 @@ def check(meshes,rig):
             base,sk,source=sampler(path.read_bytes())
             if groups is None: groups=[k.split(':')[0] for k in sk if k.endswith(': start')]
             for group in groups:
-                label=group+'shield' if crouch else 'requiemshieldalign'+group
+                label=group.removesuffix('sword')+'armedshield' if crouch else 'requiemshieldalign'+group
                 start=sk[group+(': equip start' if group=='weapononehand' else ': start')]
                 end=sk[group+(': unequip stop' if group=='weapononehand' else ': stop')]
                 offset=dk[label+': start']-start
@@ -61,9 +74,11 @@ def check(meshes,rig):
                             assert abs(dk[key.replace(group+':',label+':',1)]-offset-t)<.00015,(rig,key)
                 # Body markers include all weapon windows and all 72 side-dodge entrances.
                 stamps={t for k,t in sk.items() if k.startswith(group+':') and start<=t<=end}
-                stamps.update(np.linspace(start,end,round((end-start)*12)+2))
+                stamps.update(np.linspace(start,end,round((end-start)*(60 if crouch else 12))+2))
                 observed=(*CHAIN,'Bip01 L Thigh','Bip01 R Thigh','Bip01 L Calf','Bip01 R Calf','Bip01 L Foot','Bip01 R Foot',
                           'Bip01 R Clavicle','Bip01 R UpperArm','Bip01 R Forearm','Bip01 R Hand')
+                if crouch:
+                    observed+=('Weapon Bone','Bip01 L Clavicle','Bip01 L UpperArm',*grip)
                 for t in stamps:
                     donor={n:(source(n,0,t),source(n,1,t)) for n in observed if n in base}
                     patch={n:(pose(n,0,t+offset),pose(n,1,t+offset)) for n in observed if n in dest}
@@ -78,6 +93,14 @@ def check(meshes,rig):
                     for n in CHAIN[3:]:
                         assert np.allclose(patch[n][1],donor[n][1],atol=.025),(rig,group,n,'anchor')
                     if crouch:
+                        for n,reference in grip.items():
+                            assert np.allclose(local_matrix((*patch[n],1.)),reference,atol=.0002),(rig,label,t,n)
+                        blade=adjusted['Bip01 R Hand'] @ local_matrix((*patch['Weapon Bone'],1.))
+                        assert blade[1,1]>.8 and abs(blade[0,1])<.24,(rig,label,t,'reversed blade')
+                        if shield is not None:
+                            check_forearm_in_brace(adjusted,mount)
+                            if body.get('meshes'):
+                                check_forearm_surface(body,adjusted,mount,shield)
                         for n in ('Bip01 L Foot','Bip01 R Foot'):
                             assert np.allclose(adjusted[n],original[n],atol=.04),(rig,group,n,t,'foot',np.max(np.abs(adjusted[n]-original[n])))
                     wrist='Bip01 R Hand'
@@ -135,9 +158,12 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('meshes',type=Path)
     parser.add_argument('--view-skeletons',type=Path,help='also verify the native first-person NIF attachments and armed KF')
+    parser.add_argument('--crouch-only',action='store_true',help='check only the Sneak gait bank')
+    parser.add_argument('--shield',type=Path,help='check the Sneak forearm against an actual shield mesh')
     args=parser.parse_args()
+    shield=weapon_surface(args.shield) if args.shield else None
     for rig in BODIES:
-        check(args.meshes,rig)
+        check(args.meshes,rig,args.crouch_only,shield)
     if args.view_skeletons:
         for rig in ('xbase_anim.1st','xbase_animkna.1st'):
             check_view(args.view_skeletons,rig)

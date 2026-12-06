@@ -130,7 +130,7 @@ local function fixture(distance,recordId)
         local time=(-dot-math.sqrt(discriminant))/length
         if time>=0 and time<=1 then return time,from+d*time end
     end
-    local nearby={actors={f.actor,f.player,f.npc},
+    local nearby={players={f.player},actors={f.actor,f.player,f.npc},
         NAVIGATOR_FLAGS={Walk=1,Swim=2,OpenDoor=4,UsePathgrid=8},FIND_PATH_STATUS={Success=1},
         COLLISION_TYPE={World=1,HeightMap=2,Door=4},
         findPath=function(from,to)f.paths[#f.paths+1]={from=from,to=to};return 1,{from,to}end,
@@ -192,7 +192,9 @@ local function fixture(distance,recordId)
             local phase=type(message)=='string' and message:match('FLIGHT_PHASE | (%w+)')
             if phase then f.phases[phase]=true end
         end}
-    package.loaded['scripts.Requiem.stealth_noise']={}
+    package.loaded['scripts.Requiem.stealth_noise']={movementRate=function(hearing,proximity,mode,emission,occlusion)
+        return hearing*proximity*mode*emission*occlusion
+    end}
     local helper=dofile('scripts/Requiem/small_animal_behavior.lua')
     package.loaded['scripts.Requiem.small_animal_behavior']={new=function(...)
         f.constructed=(f.constructed or 0)+1

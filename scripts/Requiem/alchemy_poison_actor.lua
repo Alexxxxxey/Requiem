@@ -141,8 +141,16 @@ local function collectSources(spells, resistance)
         if id then
             local duration
             for _, effect in pairs(spell.effects or {}) do
-                if effect.id == markerId and (tonumber(effect.durationLeft) or 0) > 0 then
-                    duration = math.max(duration or 0, tonumber(effect.duration) or 0)
+                if effect.id == markerId then
+                    local cutoff = 0
+                    if spell.id == 'requiem_taste_paralysis' then
+                        local scale = require('scripts.Requiem.balance_config').alchemyMvp.ingredientTasteMultiplier
+                        local seconds = config().profiles.paralysis.durations[1] * scale
+                        cutoff = math.ceil(seconds) - seconds
+                    end
+                    if (tonumber(effect.durationLeft) or 0) > cutoff then
+                        duration = math.max(duration or 0, tonumber(effect.duration) or 0)
+                    end
                 end
             end
             if duration then

@@ -8,8 +8,11 @@ local function between(source,first,last)
  return source:sub(a,b-1)
 end
 local source=read('scripts/Requiem/combat.lua')
+local training=between(source,'local function awardDefensiveTrainingFromHit(','local function startCustomKnockdown(')
 local start=between(source,'local function startCustomKnockdown(','local function queueImpactOutcome(')
 local prepare=between(source,'local function queueImpactOutcome(','local function isNativeHitRecoveryGroup(')
+local registrations=between(source,'I.Combat.addOnHitHandler(function(attack)\n    if self.type == NPC and attack.successful',
+ '-- Registered after prepareImpactResponse')
 local animation=between(source,'local function isNativeHitRecoveryGroup(','local function updateImpactResponse(')
 local update=between(source,'local function updateImpactResponse(','local function onBullRushImpact(')
 local charges=between(source,'local function onBullRushImpact(','local function saveImpactResponse(')
@@ -86,7 +89,12 @@ local function scenario()
  local prelude='local customKnockdownTimer,scriptedAlcoholFallTimer,pendingImpactTtl=0,0,0\n'
   ..'local physicalControl=reactionState.new(impactCfg,isPlaying)\n'
   ..'local pendingImpactOutcome,pendingBullRushImpact,scriptedAlcoholFallGroup\n'
- local load=assert(loadstring(prelude..start..prepare..animation..update..charges..saveLoad..[==[
+ local handlers={}
+ I.Combat.addOnHitHandler=function(handler) table.insert(handlers,1,handler) end
+ function s.contact(attack)
+  for _,handler in ipairs(handlers) do handler(attack) end
+ end
+ local load=assert(loadstring(prelude..training..start..prepare..animation..update..charges..saveLoad..registrations..[==[
  return {prepare=prepareImpactResponse,tick=updateImpactResponse,save=saveImpactResponse,load=loadImpactResponse,
  start=startCustomKnockdown,animate=modifyImpactAnimation,bull=onBullRushImpact,shield=onShieldChargeImpact,
  backfire=onBullRushBackfire,pending=function()return pendingImpactOutcome end,
@@ -108,6 +116,44 @@ local function scenario()
   local a=s.attack(mode,options,info);s.api.prepare(a);return a
  end
  return s
+end
+
+-- Run the registered handlers in OpenMW order. Consecutive hits have their
+-- own prediction; Guard, XP caps and Impact-disabled training retain theirs.
+do
+ local s=scenario()
+ s.victim.player=true;s.victim.type=Player
+ local predictions,marksmanReads,awards=0,0,{}
+ s.env.defenseSkillTrainingCfg={minimumHealthDamage=1,healthDamageCap=50,xpPerHealthDamage=.01}
+ s.env.defenseTraining={getProfile=function() return {skillId='evasion'} end}
+ s.env.predictFinalPhysicalHealthDamage=function(attack)
+  predictions=predictions+1
+  return attack.damage.health*.5
+ end
+ s.env.getMarksmanActorSnapshot=function() marksmanReads=marksmanReads+1 end
+ I.RequiemLeveling={addSkillUseXp=function(skill,xp,reason)
+  assert(skill=='evasion' and reason=='physical-hit')
+  awards[#awards+1]=xp
+  return true,xp,'Other',1
+ end}
+ I.RequiemGuard.applyToAttack=function(attack) attack.damage.health=math.max(0,attack.damage.health-4) end
+ for i=1,17 do
+  s.contact(s.attack('NORMAL',{damage={health=4+2*i}}))
+  near(awards[i],.01*i)
+ end
+ assert(predictions==17 and marksmanReads==0,'melee group contacts repeated damage or marksman lookups')
+ s.contact(s.attack('NORMAL',{damage={health=4}}))
+ assert(predictions==18 and #awards==17,'Guard-blocked contact granted XP or repeated prediction')
+ s.victim.health.current=1
+ s.contact(s.attack('NORMAL',{damage={health=204}}))
+ near(awards[18],.50)
+ s.victim.health.current=1000;s.victim.fatigue.current=-1
+ s.contact(s.attack('NORMAL',{damage={health=6}}))
+ assert(predictions==20);near(awards[19],.01)
+ s.env.impactCfg=setmetatable({replaceNativePhysicalHitResponse=false},{__index=balance.combat.impact})
+ s.contact(s.attack('NORMAL',{damage={health=10}}))
+ assert(predictions==21);near(awards[20],.05)
+ I.RequiemLeveling=nil
 end
 
 -- Identical force gives the same result without any random draw. Ordinary

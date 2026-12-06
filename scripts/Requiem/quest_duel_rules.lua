@@ -54,7 +54,11 @@ function M.equipmentReason(actor,equipment)
     if type(equipment)~='table' then return 'equipment' end
     for slot,item in pairs(equipment) do
         if slot==types.Actor.EQUIPMENT_SLOT.CarriedRight or slot==types.Actor.EQUIPMENT_SLOT.CarriedLeft then return 'weapon' end
-        if types.Armor.objectIsInstance(item) then return 'armor' end
+        if types.Armor.objectIsInstance(item) then
+            if require('scripts.Requiem.clothing_categories').forId(item.recordId) ~= 'Headwear' then return 'armor' end
+            local record = types.Armor.record(item)
+            if record.enchant and record.enchant ~= '' then return 'enchanted' end
+        end
         if types.Weapon.objectIsInstance(item) and slot~=types.Actor.EQUIPMENT_SLOT.Ammunition then return 'weapon' end
         if types.Clothing and types.Clothing.objectIsInstance(item) then
             local record=types.Clothing.record(item)

@@ -11,7 +11,11 @@ local player,actors,drawn={},{},{}
 local function actor(id,x,title)
     local a={id=id,title=title,enabled=true,cell={},position=vec(x,20,0),hp=60,
         scale=1,weaponLift=15,bodyHeight=40}
-    function a:isValid()return true end
+    a.validityReads=0
+    function a:isValid()
+        self.validityReads=self.validityReads+1
+        return true
+    end
     function a:getBoundingBox()
         return {center=self.position+vec(self.weaponLift,0,0),halfSize=vec(5,5,self.bodyHeight+self.weaponLift)}
     end
@@ -75,6 +79,30 @@ c.position=vec(200,20,0);frame(.50);assert(drawn.three)
 frame(1.6);assert(not next(drawn),'expired combat replies must hide plates')
 hud.reset();reply(c,true);frame(1.61);assert(not next(drawn))
 print('PASS concurrent attacker health, identity, projection/scale, obstruction, target change, death, expiry and reset')
+
+-- A crowded view still polls combat targets on the normal discovery clock.
+-- Between scans, neutral and pending actors require no native validity reads.
+hud.reset()
+local crowd={}
+for i=1,20 do crowd[i]=actor('crowd'..i,200+i,'Resident') end
+frame(2)
+for i,resident in ipairs(crowd) do
+    if i<20 then reply(resident,i<=3) end
+    resident.validityReads=0
+end
+for i=1,12 do frame(2+i/60) end
+for i,resident in ipairs(crowd) do
+    assert(resident.validityReads==(i<=3 and 12 or 0),'neutral frame polling '..i)
+end
+frame(2.31)
+reply(crowd[20],true)
+frame(2.32)
+assert(drawn.crowd20,'newly confirmed attacker must appear on the next frame')
+reply(crowd[1],false)
+assert(not drawn.crowd1,'former attacker must lose its bar')
+hud.reset()
+assert(not next(drawn))
+print('PASS crowded HUD scans, pending and neutral actors, promotion and removal')
 
 -- Inspect the actual widget tree, including the renderer's update cache.
 local ui=package.loaded['openmw.ui']

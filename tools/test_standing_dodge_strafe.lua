@@ -77,14 +77,14 @@ local actor={rotation={getYaw=function() return 0 end},cell={id='test'},controls
 for _,dir in ipairs({'forward','backward','left','right'}) do
     actor.controls.movement=dir=='forward' and 1 or dir=='backward' and -1 or 0
     actor.controls.sideMovement=dir=='right' and 1 or dir=='left' and -1 or 0
-    for _,state in ipairs({{1,'shield'},{1,'armed'},{1,false},{0,'shield'}}) do
+    for _,state in ipairs({{1,'shield'},{1,'bow'},{1,'armed'},{1,'hh'},{1,false},{0,'shield'},{0,'bow'}}) do
         stance,grip=unpack(state)
         local step=dodge.start(actor,cfg)
-        local shield=stance==1 and grip=='shield' and actor.controls.movement~=0
-        local group=(shield and 'requiemdodgeshield' or 'requiemdodge')..dir
+        local fitted=stance==1 and (grip=='shield' or grip=='bow') and actor.controls.movement~=0
+        local group=(fitted and 'requiemdodge'..grip or stance==1 and grip=='armed' and 'requiemdodgesword' or stance==1 and grip=='hh' and 'requiemdodgehh' or 'requiemdodge')..dir
         assert(step.group==group and step.distance==cfg.distance[dir])
         assert(step.runResumeTime==cfg.runResumeFrame[dir]/curves.fps)
-        if shield then
+        if fitted then
             mode,plays=3,{}
             dodge.show(actor,step,0)
             mode=1

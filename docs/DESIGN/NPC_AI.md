@@ -47,6 +47,10 @@ available clip for the measured height. The selected group stays in the
 saved seat fit. Heights 15 and 30 each have all 33 support offsets. Other
 heights and rigs use the existing cushion pose.
 
+2026-12-03 · The two [Ashlander ritual robes](CHARACTER_VISUALS.md#wise-woman-and-mabrigash-seer-robes)
+use the same skirt cut and now select the same side-sitting group when worn
+in the Robe slot. The controller checks those two item IDs at reservation.
+
 The offline source is a 222-frame Kimodo SOMA-RP v1.2 take from full-body
 pose constraints. Its Robert curves include foot placement, hip transfer and
 hand clearance fitted to each height. Rebuild with
@@ -3551,6 +3555,15 @@ slow/vision/Calm/Fear consumer suites pass. Native records still pass generator
 verification; no addon, registration, dependency or asset change.
 [Game checks](../KNOWN_ISSUES.md#controlled-nix-hound-attacks--2026-10-15).
 
+2026-12-04 IMPLEMENTED. The hound checks its own interrupting animations when
+it makes a decision about a newly observed windup and on every update of an
+active dodge. TESTED in the Lua model with three hounds observing every 0.20 s
+at 60 updates per second. During one second of idle stance and one second of
+an already rejected windup, evasion called `animation.isPlaying` zero times
+in each interval, down from 1800 each. The first decision still made 30 calls
+across the three hounds. A new hit reaction interrupted a pending dodge on
+the next update. See [outdoor frame times](../audits/OUTDOOR_COMBAT_PERFORMANCE.md).
+
 ## 2026-10-15 — Native running contact verified; backsteps remain a proposal
 
 Native log checkpoint01:57–01:58: ordinary fixture Speed55/nativeWalk167.2;
@@ -4029,6 +4042,8 @@ with pre-task balance too; that suite is not counted as passing. Check terrain,
 visibility and non-immediate hostility in the real starting exterior.
 
 ## 2026-10-14 — Nix-Hound predator profile and shared attack cadence
+
+2026-12-04 IMPLEMENTED. When a predator has sight of an armed target, the observer recognizes Requiem carry poses and uses the native weapon clock underlying the four owned one-handed attack clips. Valid timings are reused for the observed actor's recognized animation bank. Reactions still require a seen windup and the existing range, facing, stamina and cooldown checks. [Native group combat measurements](../audits/OUTDOOR_COMBAT_PERFORMANCE.md).
 
 DECIDED / IMPLEMENTED / focused models and native addon parsing TESTED /
 actual OpenMW combat UNTESTED. Start animal balancing with the two official

@@ -14,6 +14,7 @@ local Actor = types.Actor
 local pins = {}
 local readBooks = {}
 local preview = require('scripts.Requiem.inventory_preview')
+local inspection = require('scripts.Requiem.item_inspection')
 local host, view
 
 local carried = carriedItem.visible
@@ -93,6 +94,11 @@ local function use(item)
     elseif scroll(item) then
         Actor.setSelectedEnchantedItem(self,item)
     else
+        local consumption = I.RequiemConsumption
+        if consumption then
+            local used = consumption.requestUse(item)
+            if used ~= nil then return used end
+        end
         if opensItemWindow(item) then host.close() end
         core.sendGlobalEvent('UseItem', {object=item, actor=self.object})
     end
@@ -183,20 +189,24 @@ end
 
 return {
     interfaceName='RequiemInventoryWindow',
-    interface={version=2, open=host.open, close=host.close, isOpen=host.isOpen,
+    interface={version=3,
+        beginInspection=inspection.open, endInspection=inspection.close,
+        updateInspection=inspection.update,
+        open=host.open, close=host.close, isOpen=host.isOpen,
         getPinned=function() return copyMarks(pins) end,
         isBookRead=function(recordId) return readBooks[recordId]==true end},
-    eventHandlers={RequiemInventoryDropFailed=dropMessage, UiModeChanged=onUiModeChanged},
+    eventHandlers={RequiemInspectionFailed=inspection.failed, RequiemInventoryDropFailed=dropMessage, UiModeChanged=onUiModeChanged},
     engineHandlers={
         onFrame=host.onFrame, onMouseWheel=host.onMouseWheel, onKeyPress=host.onKeyPress, onKeyRelease=host.onKeyRelease,
         onInit=function() host.reset(); pins={}; readBooks={} end,
         onLoad=function(data)
+            inspection.close()
             host.reset()
             preview.close(data and data.camera)
             pins=copyMarks(data and data.pins)
             readBooks=copyMarks(data and data.readBooks)
         end,
         onSave=function() return {pins=copyMarks(pins),readBooks=copyMarks(readBooks),camera=preview.savedCamera()} end,
-        onInactive=host.reset,
+        onInactive=function() inspection.close();host.reset() end,
     },
 }

@@ -72,6 +72,8 @@ local function fixture(kind)
     Actor.getEquipment = function(a, slot) return slot and a.equipment[slot] or a.equipment end
     Actor.getStance = function() return Actor.STANCE.Weapon end
     Actor.canMove = function() return true end
+    Actor.isOnGround = function() return not f.airborne end
+    Actor.isSwimming = function() return false end
     Actor.isDead = function(a) return a.health.current<=0 end
     Actor.stats = {dynamic={health=function(a) return a.health end,
         fatigue=function(a) return a.fatigue end}, attributes={}}
@@ -105,7 +107,7 @@ local function fixture(kind)
         sound={playSoundFile3d=function()f.sounds=f.sounds+1 end}}
     package.loaded['openmw.nearby'] = {actors={}}
     package.loaded['openmw.input'] = {getBooleanActionValue=function() return f.held end}
-    package.loaded['openmw.animation'] = {BONE_GROUP={LeftArm=1, RightArm=2, Torso=3},
+    package.loaded['openmw.animation'] = {BONE_GROUP={LeftArm=1, RightArm=2, Torso=3, LowerBody=4},
         PRIORITY={Block=1}, BLEND_MASK={LeftArm=1, RightArm=2, Torso=4},
         hasGroup=function() return true end, hasAnimation=function() return true end,
         hasBone=function()return true end,addVfx=function()f.sparks=f.sparks+1 end}
@@ -119,6 +121,7 @@ local function fixture(kind)
     package.loaded['scripts.Requiem.gameplay_input'] = nil
     package.loaded['scripts.Requiem.chargen_progress'] = nil
     f.guard = require('scripts.Requiem.guard')
+    f.textKey = textKey
     f.api, f.self, f.attacker, f.I = f.guard.interface, self, attacker, I
     f.fatigue, f.W, f.actor = self.fatigue, W, actor
     function f.weapon(id, weaponType, weight)
@@ -140,6 +143,46 @@ local function fixture(kind)
         assert((f.api.getPerfectWindowRemaining()==0)==(ordinary==true))
     end
     return f
+end
+
+-- A crouch change during a lift must not change its READY event owner.
+-- On release, the same held pose can return directly to either low stance.
+for _, startSneaking in ipairs({true, false}) do
+    local f = fixture('player')
+    f.self.controls.sneak = startSneaking
+    local lift = startSneaking and 'requiemguardunarmedcrouch' or 'requiemguardunarmed'
+    assert(f.api.raiseGuard() and f.plays[#f.plays].name == lift)
+    f.self.controls.sneak = not startSneaking
+    f.guard.engineHandlers.onUpdate(.01)
+    f.textKey(lift, 'stop')
+    assert(f.api.isReady())
+    f.api.lowerGuard()
+    local lower = startSneaking and 'requiemguardunarmedlower' or 'requiemguardunarmedcrouchlower'
+    assert(f.plays[#f.plays].name == lower)
+end
+
+do
+    local f = fixture('player')
+    f.self.controls.sneak = true
+    f.airborne = true
+    assert(f.api.raiseGuard() and f.plays[#f.plays].name == 'requiemguardunarmed')
+    f.airborne = false
+    f.api.lowerGuard()
+    assert(f.plays[#f.plays].name == 'requiemguardunarmedcrouchlower')
+end
+
+for _, gait in ipairs({'walkforwardhh', 'runrighthh', 'turnlefthh', 'requiemjogbackhh',
+                      'requiemgroundrunbacklefthh', 'requiemsprintforwarddresshh'}) do
+    local f = fixture('player')
+    local current = gait
+    package.loaded['openmw.animation'].getActiveGroup = function(_, lane)
+        return lane == 4 and current or 'requiemguardunarmedstride'
+    end
+    f.ready(false)
+    assert(f.plays[1].name == 'requiemguardunarmedstride')
+    current = 'idlehh'
+    f.api.lowerGuard()
+    assert(f.plays[#f.plays].name == 'requiemguardunarmedlower')
 end
 
 near(cfg.absorption.handtohand.base, 1)

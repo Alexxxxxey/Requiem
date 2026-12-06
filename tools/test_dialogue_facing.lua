@@ -42,7 +42,7 @@ local function npc(o)
     o.I={AI=AI,RequiemIllusionControl={isControlled=function() return o.controlled==true end}}
     package.loaded['openmw.interfaces']=o.I;package.loaded['openmw.self']=o
     package.loaded['openmw.types']=types;package.loaded['openmw.core']=core
-    package.loaded['openmw.nearby']={actors={player,a,b}}
+    package.loaded['openmw.nearby']={players={player},actors={player,a,b}}
     package.loaded['openmw.util']={}
     package.loaded['scripts.Requiem.stealth_noise']={}
     o.script=dofile('scripts/Requiem/stealth_observer.lua')

@@ -1,6 +1,6 @@
 -- Run the actual optional GLOBAL authority. Runtime ids and FormIds differ in OpenMW.
-local root = 'optional/requiem_cities/scripts/requiem_cities/'
-local plugin = 'Requiem_Cities.omwaddon'
+local root = 'optional/requiem_cities_lite/scripts/requiem_cities_lite/'
+local plugin = 'Requiem_Cities_Lite.omwaddon'
 local cfg = require('scripts.Requiem.balance_config').packGuar
 local sim, sold, activation = 1, 0
 local messages, orders, transfers, installed = {}, {}, {}, false

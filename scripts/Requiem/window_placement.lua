@@ -15,6 +15,11 @@ local function number(n)
     if type(n) == 'number' and n == n and math.abs(n) < math.huge then return n end
 end
 
+local function savedSize(key)
+    local saved = positions:getCopy(key)
+    if type(saved) == 'table' then return number(saved.width), number(saved.height) end
+end
+
 local function viewport()
     local i = ui.layers and ui.layers.indexOf and ui.layers.indexOf('Windows')
     local layer = i and ui.layers[i]
@@ -169,4 +174,4 @@ local function new(key, getElement, isActive)
     return {size=size, origin=origin, apply=apply, attach=attach, finish=finish}
 end
 
-return {new=new,viewport=viewport,fitSmallLayout=fitSmallLayout}
+return {new=new,savedSize=savedSize,viewport=viewport,fitSmallLayout=fitSmallLayout}

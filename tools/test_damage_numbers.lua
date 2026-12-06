@@ -138,3 +138,43 @@ assert(created[6].layout.props.visible and
     created[6].layout.props.relativePosition.x==.5,
     'third-person player number must follow projected actor head')
 print('PASS actual player/NPC Health loss and gain, projection, aggregation, cap changes, HUD cleanup and distance filter')
+
+playerScript.engineHandlers.onLoad()
+local calibrations,points=0,0
+local fraction=.5
+camera.worldToViewportVector=function(pos)
+    if pos.y==1024 then
+        calibrations=calibrations+1
+        if fraction==nil then error('camera unavailable') end
+        return projectionPixels and vec(960,540,1024) or vec(.5,.5,1024)
+    end
+    points=points+1
+    return projectionPixels and vec(1920*fraction,540,100) or vec(fraction,.5,100)
+end
+local before=#created
+for _=1,4 do playerScript.eventHandlers.RequiemDamageNumberDisplay({target=actor,amount=1}) end
+local function tick()
+    playerScript.engineHandlers.onUpdate(.05)
+end
+local function expectLabels(visible,updates)
+    for i=before+1,#created do
+        assert(created[i].layout.props.visible==visible and created[i].updates==updates)
+        if visible then assert(created[i].layout.props.relativePosition.x==fraction) end
+    end
+end
+tick();expectLabels(true,1)
+assert(calibrations==1 and points==4)
+fraction=-.25
+tick();expectLabels(false,2)
+tick();expectLabels(false,2)
+fraction=nil
+tick();expectLabels(false,2)
+assert(calibrations==4 and points==12,'failed calibration is retried next update')
+projectionPixels=true;fraction=.75
+tick();expectLabels(true,3)
+playerScript.engineHandlers.onLoad()
+cameraMode=camera.MODE.FirstPerson
+playerScript.eventHandlers.RequiemDamageNumberDisplay({target=player,amount=1,selfTarget=true})
+tick()
+assert(calibrations==5 and points==16,'first-person self labels need no world projection')
+print('PASS one calibration per world-label update, hide once, camera failure recovery and current projection')

@@ -8,17 +8,17 @@
 
 | Подземелье | Руда | Жил | Команда перемещения | Карта |
 |---|---|---:|---|---|
-| Abaesen-Pulu Egg Mine | Железо | 2 | `coc "Abaesen-Pulu Egg Mine"` | [Открыть](../assets/ore_placement/abaesen_pulu_egg_mine.png) |
+| Abaesen-Pulu Egg Mine | Медь | 2 | `coc "Abaesen-Pulu Egg Mine"` | [Открыть](../assets/ore_placement/abaesen_pulu_egg_mine.png) |
 | Abebaal Egg Mine | Железо | 2 | `coc "Abebaal Egg Mine"` | [Открыть](../assets/ore_placement/abebaal_egg_mine.png) |
 | Abinabi | Железо | 2 | `coc "Abinabi"` | [Открыть](../assets/ore_placement/abinabi.png) |
 | Adanumuran | Железо | 3 | `coc "Adanumuran"` | [Открыть](../assets/ore_placement/adanumuran.png) |
 | Addamasartus | Железо | 3 | `coc "Addamasartus"` | [Открыть](../assets/ore_placement/addamasartus.png) |
-| Ahanibi-Malmus Egg Mine | Уголь | 2 | `coc "Ahanibi-Malmus Egg Mine"` | [Открыть](../assets/ore_placement/ahanibi_malmus_egg_mine.png) |
+| Ahanibi-Malmus Egg Mine | Медь | 2 | `coc "Ahanibi-Malmus Egg Mine"` | [Открыть](../assets/ore_placement/ahanibi_malmus_egg_mine.png) |
 | Aharnabi | Орихалк | 2 | `coc "Aharnabi"` | [Открыть](../assets/ore_placement/aharnabi.png) |
 | Aharunartus | Уголь | 3 | `coc "Aharunartus"` | [Открыть](../assets/ore_placement/aharunartus.png) |
 | Ahinipalit | Серебро | 2 | `coc "Ahinipalit"` | [Открыть](../assets/ore_placement/ahinipalit.png) |
 | Ainat | Железо | 3 | `coc "Ainat"` | [Открыть](../assets/ore_placement/ainat.png) |
-| Akimaes-Ilanipu Egg Mine | Железо | 2 | `coc "Akimaes-Ilanipu Egg Mine"` | [Открыть](../assets/ore_placement/akimaes_ilanipu_egg_mine.png) |
+| Akimaes-Ilanipu Egg Mine | Медь | 2 | `coc "Akimaes-Ilanipu Egg Mine"` | [Открыть](../assets/ore_placement/akimaes_ilanipu_egg_mine.png) |
 | Ansi | Серебро | 2 | `coc "Ansi"` | [Открыть](../assets/ore_placement/ansi.png) |
 | Ashanammu | Уголь | 3 | `coc "Ashanammu"` | [Открыть](../assets/ore_placement/ashanammu.png) |
 | Ashimanu Egg Mine | Железо | 2 | `coc "Ashimanu Egg Mine"` | [Открыть](../assets/ore_placement/ashimanu_egg_mine_queen_s_lair.png) |
@@ -27,8 +27,8 @@
 | Ashirbadon | Стекло | 2 | `coc "Ashirbadon"` | [Открыть](../assets/ore_placement/ashirbadon.png) |
 | Assemanu, Shrine | Орихалк | 2 | `coc "Assemanu, Shrine"` | [Открыть](../assets/ore_placement/assemanu_shrine.png) |
 | Assu | Стекло | 2 | `coc "Assu"` | [Открыть](../assets/ore_placement/assu.png) |
-| Assumanu | Серебро | 2 | `coc "Assumanu"` | [Открыть](../assets/ore_placement/assumanu.png) |
-| Band Egg Mine | Уголь | 2 | `coc "Band Egg Mine"` | [Открыть](../assets/ore_placement/band_egg_mine.png) |
+| Assumanu | Медь | 2 | `coc "Assumanu"` | [Открыть](../assets/ore_placement/assumanu.png) |
+| Band Egg Mine | Медь | 2 | `coc "Band Egg Mine"` | [Открыть](../assets/ore_placement/band_egg_mine.png) |
 | Bensamsi | Уголь | 2 | `coc "Bensamsi"` | [Открыть](../assets/ore_placement/bensamsi.png) |
 | Beshara | Серебро | 3 | `coc "Beshara"` | [Открыть](../assets/ore_placement/beshara.png) |
 | Eretammus-Sennammu Egg Mine | Железо | 2 | `coc "Eretammus-Sennammu Egg Mine"` | [Открыть](../assets/ore_placement/eretammus_sennammu_egg_mine.png) |
@@ -36,10 +36,10 @@
 | Habinbaes | Серебро | 2 | `coc "Habinbaes"` | [Открыть](../assets/ore_placement/habinbaes.png) |
 | Hairat-Vassamsi Egg Mine | Уголь | 2 | `coc "Hairat-Vassamsi Egg Mine"` | [Открыть](../assets/ore_placement/hairat_vassamsi_egg_mine.png) |
 | Hassour, Shrine | Орихалк | 2 | `coc "Hassour, Shrine"` | [Открыть](../assets/ore_placement/hassour_shrine.png) |
-| Hawia Egg Mine | Железо | 2 | `coc "Hawia Egg Mine"` | [Открыть](../assets/ore_placement/hawia_egg_mine.png) |
-| Hinnabi | Серебро | 3 | `coc "Hinnabi"` | [Открыть](../assets/ore_placement/hinnabi.png) |
+| Hawia Egg Mine | Медь | 2 | `coc "Hawia Egg Mine"` | [Открыть](../assets/ore_placement/hawia_egg_mine.png) |
+| Hinnabi | Медь | 3 | `coc "Hinnabi"` | [Открыть](../assets/ore_placement/hinnabi.png) |
 | Ibar-Dad | Орихалк | 2 | `coc "Ibar-Dad"` | [Открыть](../assets/ore_placement/ibar_dad.png) |
-| Inanius Egg Mine | Железо | 2 | `coc "Inanius Egg Mine"` | [Открыть](../assets/ore_placement/inanius_egg_mine.png) |
+| Inanius Egg Mine | Медь | 2 | `coc "Inanius Egg Mine"` | [Открыть](../assets/ore_placement/inanius_egg_mine.png) |
 | Kogoruhn, Bleeding Heart | Эбонит | 2 | `coc "Kogoruhn, Bleeding Heart"` | [Открыть](../assets/ore_placement/kogoruhn_bleeding_heart.png) |
 | Kora-Dur | Стекло | 2 | `coc "Kora-Dur"` | [Открыть](../assets/ore_placement/kora_dur.png) |
 | Kudanat | Орихалк | 3 | `coc "Kudanat"` | [Открыть](../assets/ore_placement/kudanat.png) |
@@ -53,7 +53,7 @@
 | Maran-Adon | Железо | 2 | `coc "Maran-Adon"` | [Открыть](../assets/ore_placement/maran_adon.png) |
 | Masseranit | Серебро | 2 | `coc "Masseranit"` | [Открыть](../assets/ore_placement/masseranit.png) |
 | Mat | Железо | 2 | `coc "Mat"` | [Открыть](../assets/ore_placement/mat.png) |
-| Matus-Akin Egg Mine | Железо | 2 | `coc "Matus-Akin Egg Mine"` | [Открыть](../assets/ore_placement/matus_akin_egg_mine.png) |
+| Matus-Akin Egg Mine | Медь | 2 | `coc "Matus-Akin Egg Mine"` | [Открыть](../assets/ore_placement/matus_akin_egg_mine.png) |
 | Minabi, Bandit Lair | Серебро | 3 | `coc "Minabi, Bandit Lair"` | [Открыть](../assets/ore_placement/minabi_bandit_lair.png) |
 | Nallit | Золото | 2 | `coc "Nallit"` | [Открыть](../assets/ore_placement/nallit.png) |
 | Nammu | Орихалк | 2 | `coc "Nammu"` | [Открыть](../assets/ore_placement/nammu.png) |
@@ -64,7 +64,7 @@
 | Odirnamat | Орихалк | 2 | `coc "Odirnamat"` | [Открыть](../assets/ore_placement/odirnamat.png) |
 | Palansour | Уголь | 2 | `coc "Palansour"` | [Открыть](../assets/ore_placement/palansour.png) |
 | Panat | Железо | 2 | `coc "Panat"` | [Открыть](../assets/ore_placement/panat.png) |
-| Panud Egg Mine | Железо | 2 | `coc "Panud Egg Mine"` | [Открыть](../assets/ore_placement/panud_egg_mine.png) |
+| Panud Egg Mine | Медь | 2 | `coc "Panud Egg Mine"` | [Открыть](../assets/ore_placement/panud_egg_mine.png) |
 | Pinsun | Серебро | 3 | `coc "Pinsun"` | [Открыть](../assets/ore_placement/pinsun.png) |
 | Piran | Уголь | 2 | `coc "Piran"` | [Открыть](../assets/ore_placement/piran.png) |
 | Pulk | Серебро | 3 | `coc "Pulk"` | [Открыть](../assets/ore_placement/pulk.png) |
@@ -80,9 +80,9 @@
 | Shulk Egg Mine | Железо | 4 | `coc "Shulk Egg Mine"` | [Открыть](../assets/ore_placement/shulk_egg_mine.png) |
 | Shurinbaal | Серебро | 2 | `coc "Shurinbaal"` | [Открыть](../assets/ore_placement/shurinbaal.png) |
 | Shushan | Серебро | 2 | `coc "Shushan"` | [Открыть](../assets/ore_placement/shushan.png) |
-| Shushishi | Серебро | 2 | `coc "Shushishi"` | [Открыть](../assets/ore_placement/shushishi.png) |
+| Shushishi | Медь | 2 | `coc "Shushishi"` | [Открыть](../assets/ore_placement/shushishi.png) |
 | Sinamusa Egg Mine | Железо | 2 | `coc "Sinamusa Egg Mine"` | [Открыть](../assets/ore_placement/sinamusa_egg_mine.png) |
-| Sinarralit Egg Mine | Уголь | 2 | `coc "Sinarralit Egg Mine"` | [Открыть](../assets/ore_placement/sinarralit_egg_mine.png) |
+| Sinarralit Egg Mine | Медь | 2 | `coc "Sinarralit Egg Mine"` | [Открыть](../assets/ore_placement/sinarralit_egg_mine.png) |
 | Sinsibadon | Железо | 2 | `coc "Sinsibadon"` | [Открыть](../assets/ore_placement/sinsibadon.png) |
 | Subdun, Shrine | Орихалк | 2 | `coc "Subdun, Shrine"` | [Открыть](../assets/ore_placement/subdun_shrine.png) |
 | Sur Egg Mine | Уголь | 2 | `coc "Sur Egg Mine"` | [Открыть](../assets/ore_placement/sur_egg_mine.png) |

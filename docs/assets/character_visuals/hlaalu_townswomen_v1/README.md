@@ -33,3 +33,17 @@ silhouettes and coherent sandals/closed shoes. Exact collar/waistcoat/pocket/
 pleat construction, cloth ease, sitting/walking and native fit remain UNTESTED.
 No existing artwork, body/armor/native models, NPC wardrobes, equipment or item
 mechanics, installed game, balance/config, dependencies or saves changed.
+
+## Ракурсы для моделирования
+
+| Комплект | Дополнительные ракурсы | Детали для моделирования |
+|---|---|---|
+| [Х1 · анфас и спинка](hlaalu_everyday.png) | [Профиль и детали](hlaalu_everyday_construction.png) | Отлёт воротника рубашки над жилетом, короткий рукав и окантованный нахлёст серо-синей юбки. |
+| [Х2 · анфас и спинка](hlaalu_workwear.png) | [Профиль и детали](hlaalu_workwear_construction.png) | Подкат рукава, край борта и карман рабочего жилета, низ брюк у башмака. |
+| [Х3 · анфас и спинка](hlaalu_good_dress.png) | [Профиль и детали](hlaalu_good_dress_construction.png) | Отложной воротник, светлый отворот рукава, пояс-завязка и подгибка полосатой юбки. |
+
+Исходный лист задаёт силуэт, положение застёжек и рисунок отделки. На дополнительных листах показан предлагаемый способ завернуть кромку и соединить слои в местах, скрытых на исходнике.
+
+Рабочие башмаки Х2 доступны для примерки. [Сравнение с концептом](../hlaalu_workwear/work_shoes.jpg) · [Посадка со штанами и юбкой](../hlaalu_workwear/work_shoes_fitting.jpg) · [Сцена Blender](../clothing_review/Рабочие_башмаки_Хлаалу.blend).
+
+Выходные туфли Х3 доступны для примерки. [Сравнение с концептом](../hlaalu_good_dress/dress_shoes.jpg) · [Посадка в движении](../hlaalu_good_dress/dress_shoes_fitting.jpg) · [Сцена Blender](../clothing_review/Выходные_туфли_Хлаалу.blend).

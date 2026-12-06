@@ -6,6 +6,7 @@ local mastered,heavy=false,false
 local snapshots={}
 package.loaded['scripts.Requiem.debug_log']={enabled=function() return false end,print=function() end}
 package.loaded['scripts.Requiem.armor_class']={getSkillId=function() return 'heavyarmor' end}
+package.loaded['scripts.Requiem.armor_weight']={getRawWeight=function(item) return item.weight or 0 end}
 package.loaded['openmw.core']={getGameTime=function() return 43200 end,sendGlobalEvent=function(event,data)
     assert(event=='RequiemPlayerStealthProfileUpdate');snapshots[#snapshots+1]=data
 end}
@@ -70,4 +71,30 @@ assert(line.value().string=='115' and line.value().color=='positive')
 stat.modifier=0;stat.damage=stat.damage+20;player.engineHandlers.onUpdate(cfg.stealthProfileRefreshSeconds)
 assert(line.value().string=='80' and line.value().color=='damaged')
 assert(make('alchemy').value().string=='0','unrelated native skill row untouched')
+
+-- A light piece or shield can change movement noise without changing the
+-- heavy-armor gate. Exercise the normal publication path for those changes.
+local types=package.loaded['openmw.types']
+local weight=require('scripts.Requiem.armor_weight')
+local armorClass=require('scripts.Requiem.armor_class')
+local lightPiece={type='Armor',part='cuirass',skill='lightarmor',weight=6}
+local shield={type='Armor',part='shield',skill='heavyarmor',weight=8}
+local equipment={lightPiece,lightPiece,shield,{type='Clothing',weight=5}}
+local weightReads=0
+weight.getRawWeight=function(item) weightReads=weightReads+1;return item.weight end
+armorClass.getSkillId=function(item) return item.skill end
+types.Actor.getEquipment=function() return equipment end
+types.Armor.record=function(item) return {type=item.part} end
+local before=#snapshots
+player.engineHandlers.onUpdate(cfg.stealthProfileRefreshSeconds)
+assert(#snapshots==before+1 and snapshots[#snapshots].wornArmorWeight==14 and weightReads==2)
+assert(not snapshots[#snapshots].heavyArmorWorn,'shield counts for hearing independently of the heavy-armor gate')
+player.engineHandlers.onUpdate(cfg.stealthProfileRefreshSeconds)
+assert(#snapshots==before+1,'unchanged clothing must not add another broadcast')
+shield.weight=8.00001
+player.engineHandlers.onUpdate(cfg.stealthProfileRefreshSeconds)
+assert(#snapshots==before+2 and snapshots[#snapshots].wornArmorWeight==6+shield.weight)
+equipment={}
+player.engineHandlers.onUpdate(cfg.stealthProfileRefreshSeconds)
+assert(#snapshots==before+3 and snapshots[#snapshots].wornArmorWeight==0)
 rawPrint('PASS: actual stealth PLAYER profile/update/mastery/armor/config/load and Stats Window source-skill row')

@@ -1408,7 +1408,26 @@ unsupported-row fallback are tracked in the [compatibility contract](COMPATIBILI
 
 # User Interface
 
+## Осмотр модели предмета — 2026-12-05
+
+DECIDED / IMPLEMENTED. В личном инвентаре, торговле, карманной краже, сундуке, при обыске тела и обмене со спутником клавиша C открывает осмотр выбранного предмета. Колесо в обоих направлениях прокручивает список или описание под указателем. В парном окне выбор принадлежит активной стороне. Таблицы и их команды скрываются. Центр экрана занимает модель из поля `model` записи предмета, включая наземные модели одежды. Перетаскивание с зажатой ЛКМ вращает предмет по горизонтали и вертикали. Повторное нажатие C возвращает к текущей категории, стороне и строке, если предмет ещё доступен.
+
+Оружие отображает штатный рендерер лежащего предмета OpenMW. Временный экземпляр наследует тип, модель и зачарование выбранного оружия. Ось вращения проходит через середину границ наземной модели в нейтральной позе. Осмотр измеряет уже размещённую копию один раз и удерживает эту точку в центре экрана при повороте. Подбор копии заблокирован. После закрытия или загрузки сохранения экземпляр удаляется. Стопка в инвентаре или товар в мире остаётся на месте.
+
+Внизу экрана общая панель подсказок инвентаря показывает вращение с зажатой ЛКМ и клавишу C для возврата. Клавиши выделены рамками, подписи действий имеют светлый цвет и тень.
+
+За предметом остаётся текущая игровая сцена. Личный инвентарь сохраняет выбранный ракурс персонажа, парные окна — вид собеседника или окружения. Временная модель вращается перед камерой вокруг собственного центра с учётом смещения проекции инвентаря. Инвентари, экипировка и предложение торговли сохраняются. Количество и подтверждение сделки продолжают принимать ввод в своих диалогах. [Статус проверки](../KNOWN_ISSUES.md#item-inspection).
+
 ## Side-by-side inventories — 2026-11-01
+
+2026-12-05 · DECIDED / IMPLEMENTED. Barter, pickpocketing, chests, corpses
+and companion sharing open with the personal Inventory panel's saved width
+per side and its height. With no saved size they use the personal defaults.
+Both sides narrow equally to fit the screen and leave room below for commands.
+An explicit corner resize still sets the size for that exchange window.
+The selected item from either side appears in the lower left card, with the
+same list split, card padding and reading height as personal Inventory.
+[Verification](../KNOWN_ISSUES.md#exchange-window-size).
 
 2026-11-08 IMPLEMENTED: the shared catalog displays Telvanni Bug Musk's type
 as «Духи» / Perfume in personal and exchange inventories, while retaining its

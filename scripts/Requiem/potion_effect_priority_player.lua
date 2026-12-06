@@ -68,9 +68,14 @@ local function effectDefinition(key)
     return effectCatalog.get(key)
 end
 local function canonicalRecordId(key, tier)
+    if tier == 'ingredient' then return potionCatalog.tasteSpellId(key) end
     if key == MUSK_KEY then return musk.recordId end
     if key == DRUG_KEY then return drug.recordId end
     return potionCatalog.recordId(key, tier)
+end
+local function priorityRank(tier)
+    if tier == 'ingredient' then return 0 end
+    return quality.index(tier)
 end
 local function supportedEffect(key)
     return key == MUSK_KEY or key == DRUG_KEY or effectCatalog.isSupported(key)
@@ -274,7 +279,9 @@ end
 
 local function applyCanonicalEffect(activeSpells, effectKey, tierKey, displayName)
     local recordId = canonicalRecordId(effectKey, tierKey)
-    local record = recordId and potionRecord(recordId) or nil
+    local record
+    if tierKey == 'ingredient' then record = core.magic.spells.records[recordId]
+    else record = recordId and potionRecord(recordId) end
     local effect = record and record.effects and record.effects[1] or nil
     if not record or not effect then return false, 'canonical_record_missing' end
 
@@ -393,17 +400,17 @@ local function applyPendingAdverse(activeSpells)
 end
 
 local function resolveCandidate(activeSpells, effectKey, tierKey, displayName)
-    local incoming = quality.index(tierKey)
+    local incoming = priorityRank(tierKey)
     local current = managed[effectKey]
     if current then
         if current.retiring then
             local previous = deferredCandidates[effectKey]
-            if not previous or incoming >= quality.index(previous.tierKey) then
+            if not previous or incoming >= priorityRank(previous.tierKey) then
                 deferredCandidates[effectKey] = {tierKey=tierKey, name=displayName}
             end
             return true
         end
-        local currentIndex = quality.index(current.tierKey)
+        local currentIndex = priorityRank(current.tierKey)
         if incoming < currentIndex then
             if cfg.debugLogging ~= false then
                 if requiemDebugEnabled() then print(string.format('%sIGNORE WEAKER | effect=%s | incoming=%s | active=%s',
@@ -458,7 +465,7 @@ local function normalizeNewPotionEffects()
                     if info.special or cfg.enabled ~= false then
                         for _, effectKey in ipairs(info.parts) do
                             local previous = candidates[effectKey]
-                            if not previous or quality.index(info.tierKey) >= quality.index(previous.tierKey) then
+                            if not previous or quality.index(info.tierKey) >= priorityRank(previous.tierKey) then
                                 candidates[effectKey] = { tierKey = info.tierKey, name = info.name }
                             end
                         end
@@ -479,6 +486,25 @@ local function normalizeNewPotionEffects()
         resolveCandidate(activeSpells, effectKey, candidate.tierKey, candidate.name)
     end
     applyPendingAdverse(activeSpells)
+end
+
+local function onIngredientTasted(event)
+    local row = require('scripts.Requiem.alchemy_mvp_data').get(event.recordId)
+    local key = row and row.effects[1] and row.effects[1].key
+    if not key then return end
+    local id = potionCatalog.tasteSpellId(key)
+    local record = core.magic.spells.records[id]
+    local name = types.Ingredient.record(event.recordId).name
+    local active = Actor.activeSpells(self)
+    if cfg.enabled ~= false and not effectCatalog.isPoison(key) and record.effects[1].duration > 0 then
+        normalizeNewPotionEffects()
+        resolveCandidate(active, key, 'ingredient', name)
+    else
+        local indices = {}
+        for i = 1, #record.effects do indices[i] = i - 1 end
+        active:add({id=id, effects=indices, name=name, stackable=false,
+            ignoreResistances=not effectCatalog.isPoison(key), ignoreSpellAbsorption=true, ignoreReflect=true})
+    end
 end
 
 local function reconcileDrug()
@@ -553,7 +579,7 @@ local function onLoad(data)
     if type(data.deferredCandidates) == 'table' then
         for key, candidate in pairs(data.deferredCandidates) do
             if supportedEffect(key) and type(candidate) == 'table'
-                and staticTierByRecordId[lower(canonicalRecordId(key, candidate.tierKey))] then
+                and (candidate.tierKey == 'ingredient' or staticTierByRecordId[lower(canonicalRecordId(key, candidate.tierKey))]) then
                 deferredCandidates[key] = {tierKey=candidate.tierKey, name=tostring(candidate.name or '')}
             end
         end
@@ -562,7 +588,7 @@ local function onLoad(data)
         if supportedEffect(effectKey) and type(state) == 'table' then
             local activeId = tostring(state.activeSpellId or '')
             local tierKey = lower(state.tierKey)
-            local validTier = false
+            local validTier = tierKey == 'ingredient'
             for _, key in ipairs(quality.tiers or {}) do
                 if key == tierKey then validTier = true break end
             end
@@ -633,6 +659,7 @@ return {
             return removeManagedEffect(Actor.activeSpells(self), effectKey)
         end,
     },
+    eventHandlers = {RequiemAlchemyIngredientTasted=onIngredientTasted},
     engineHandlers = {
         onUpdate = onUpdate,
         onSave = onSave,

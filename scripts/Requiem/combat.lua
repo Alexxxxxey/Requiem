@@ -376,7 +376,7 @@ local currentAttack = nil
 local damageInfoByAttack = setmetatable({}, { __mode = 'k' })
 local rescuedAttacks = setmetatable({}, { __mode = 'k' })
 local glancingAttacks = setmetatable({}, { __mode = 'k' })
-local equipmentRuntime = {}
+local equipmentRuntime = {isArmor=require('scripts.Requiem.clothing_categories').isArmor}
 
 -- Canonical armor class hook. Known DB entries may explicitly override the
 -- Light/Medium/Heavy skill; unknown records preserve the previous Combat
@@ -621,7 +621,7 @@ local function getBaseSkillAdjustedArmorRating(itemOrRecordId, actor)
     -- Armor record ID here. Supporting all three also lets Requiem Crafting
     -- preview the exact full-condition AR of an item before it exists.
     local record = resolveArmorRecord(itemOrRecordId)
-    if not record then
+    if not record or require('scripts.Requiem.clothing_categories').forId(record.id) == 'Headwear' then
         return 0.0
     end
 
@@ -718,6 +718,8 @@ local function getRequiemArmorDisplayStats(itemOrRecordId, actor)
 
     local okInstance, isInstance = pcall(Armor.objectIsInstance, itemOrRecordId)
     isInstance = okInstance and isInstance == true
+
+    if require('scripts.Requiem.clothing_categories').forId(record.id) == 'Headwear' then return nil end
 
     -- OpenMW 0.51/API 129 only guarantees Combat armor helpers for live item
     -- objects. Crafting previews have a record ID but no object yet, so resolve
@@ -868,7 +870,7 @@ local function getArmorRating(actor,includeBreakdown)
 
     for _, entry in ipairs(ARMOR_RATING_SLOTS) do
         local item = equipment[entry.slot]
-        if item then
+        if anyArmor and item then
             local okArmor, isArmor = pcall(Armor.objectIsInstance, item)
             if okArmor and isArmor then
                 local contribution =
@@ -2919,7 +2921,7 @@ local function hasAnyEquippedArmor(actor)
 
     for _, item in pairs(equipment) do
         if item then
-            local okArmor, isArmor = pcall(Armor.objectIsInstance, item)
+            local okArmor, isArmor = pcall(equipmentRuntime.isArmor, item)
             if okArmor and isArmor then
                 return true
             end
@@ -4194,7 +4196,7 @@ local function predictFinalPhysicalHealthDamage(attack)
     return math.max(rawDamage * (1.0 - finalDR) * (1.0 - specialDR), 1.0)
 end
 
-local function awardDefensiveTrainingFromHit(attack)
+local function awardDefensiveTrainingFromHit(attack, finalHealthDamage)
     if self.type ~= Player
         or defenseSkillTrainingCfg.enabled == false
         or not attack
@@ -4206,7 +4208,8 @@ local function awardDefensiveTrainingFromHit(attack)
         return
     end
 
-    local finalHealthDamage = predictFinalPhysicalHealthDamage(attack)
+    -- If Impact is disabled or skipped, training still resolves independently.
+    finalHealthDamage = finalHealthDamage or predictFinalPhysicalHealthDamage(attack)
     local minimum = math.max(0.0, tonumber(defenseSkillTrainingCfg.minimumHealthDamage) or 1.0)
     if finalHealthDamage + 1e-9 < minimum then return end
 
@@ -4344,19 +4347,19 @@ local function prepareImpactResponse(attack)
         -- always-on hit-recovery. If the Fatigue hit itself crosses below zero,
         -- the character controller will choose its knockout state instead.
         queueImpactOutcome('NONE')
-        return
+        return finalHealthDamage
     end
 
     -- Lethal blows transition to death; physical control is irrelevant.
     if finalHealthDamage >= currentHealth then
         queueImpactOutcome('NONE')
-        return
+        return finalHealthDamage
     end
 
     local fatigue = Actor.stats.dynamic.fatigue(self)
     if fatigue and (tonumber(fatigue.current) or 0.0) < 0.0 then
         -- Preserve genuine exhaustion/Hand-to-Hand knockout behavior.
-        return
+        return finalHealthDamage
     end
 
     local animalImpact=require('scripts.Requiem.animal_combat').impact(attack)
@@ -4373,8 +4376,8 @@ local function prepareImpactResponse(attack)
     local force = staggerData.force
     local marksmanCfg = ((balance.perks or {}).marksman or {})
     local powerShotCfg = marksmanCfg.powerShot or {}
-    local attackerMarksman = getMarksmanActorSnapshot(attack.attacker)
     local ranged = attack.sourceType == I.Combat.ATTACK_SOURCE_TYPES.Ranged
+    local attackerMarksman = ranged and getMarksmanActorSnapshot(attack.attacker)
     local powerShot = ranged and type(attackerMarksman)=='table' and attackerMarksman.powerShot==true
         and staggerData.sizeFactor <= math.max(0,tonumber(powerShotCfg.maximumTargetBodySizeFactor) or 2)
     if powerShot then force=force*math.max(0,tonumber(powerShotCfg.impactForceMultiplier) or 1) end
@@ -4448,6 +4451,7 @@ local function prepareImpactResponse(attack)
             tostring(knockdownSource),tonumber(knockdownForce) or 0,impactCfg.knockdownThreshold,
             tostring(knockdownAllowed),fatigueRatio*100,tostring(exhausted),tostring(canReact),outcome))
     end
+    return finalHealthDamage
 end
 
 local function isNativeHitRecoveryGroup(groupName)
@@ -4694,10 +4698,12 @@ I.Combat.addOnHitHandler(function(attack)
         require('scripts.Requiem.ranged_crime_hit').contact(attack)
     end
 end)
--- Registered before prepareImpactResponse so OpenMW's reverse handler order
--- makes this the final read-only observer after Guard and damage normalization.
-I.Combat.addOnHitHandler(awardDefensiveTrainingFromHit)
-I.Combat.addOnHitHandler(prepareImpactResponse)
+-- Guard mutates this contact's damage first. Impact and defensive training
+-- then use the same post-Guard armor prediction. Native armor is applied later.
+I.Combat.addOnHitHandler(function(attack)
+    local finalHealthDamage = prepareImpactResponse(attack)
+    awardDefensiveTrainingFromHit(attack, finalHealthDamage)
+end)
 -- Registered after prepareImpactResponse and before the normalizers in source
 -- because OpenMW executes later registrations first: melee normalization runs,
 -- then Cleave/Stunning special logic, then Guard/Impact.
@@ -4796,6 +4802,13 @@ local interface = auxUtil.shallowCopy(I.Combat)
 -- Read-only readiness for the existing creature movement/attack controller.
 interface.isRequiemCreatureAttackReady = equipmentRuntime.animalAttacks.isNativeAttackReady
 
+-- Keep the engine's hit location roll. A cloth-covered head takes the
+-- uncovered hit path (including skill use) and cannot lose armor condition.
+interface.pickRandomArmor = function(actor)
+    local item = baseCombat.pickRandomArmor(actor)
+    if item and require('scripts.Requiem.clothing_categories').forId(item.recordId) == 'Headwear' then return nil end
+    return item
+end
 -- Database class override is authoritative for known armor. Unknown armor is
 -- delegated to the previous Combat implementation/OpenMW.
 interface.getArmorSkill = equipmentRuntime.getArmorSkill

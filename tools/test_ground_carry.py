@@ -9,7 +9,7 @@ import numpy as np
 from bake_furniture_contacts import rig_fk
 from standing_dodge_strafe import sole_points
 from build_ground_carry import ARM, BODIES, CHAIN, DIRECTIONS, ROOT, bank_for, cycle
-from one_handed_draw import ONE_HAND_SHEATH, SHEATH_BONES
+from one_handed_draw import BELT_LOOP, ONE_HAND_SHEATH, SHEATH_BONES
 from build_dive_swim_transition import interpolate
 from build_surface_swim import animation_keys, local_matrix, matrix_quaternion, sample, tracks, unit
 from test_female_locomotion_pack import check_skin
@@ -121,24 +121,29 @@ def check_stance(bank, native, rig):
         blade = (wrist @ mount)[:3,1]
         shoulders = unit((world[ARM[1]][:3,3]-world['Bip01 L UpperArm'][:3,3])[:2])
         assert 32<math.degrees(math.atan2(shoulders[1],shoulders[0]))<41, (rig,'idle shoulder lead')
-        assert blade[:2]@shoulders>.25 and -.65<blade[2]<-.3 and world[ARM[1]][2,3]-wrist[2,3]>30, (rig,'low carry')
+        assert blade[:2]@shoulders>.25 and .04<blade[2]<.17 and world[ARM[1]][2,3]-wrist[2,3]>30, (rig,'low carry')
     assert np.linalg.norm(wrists[0]-wrists[-1])<.02 and .15<np.ptp(wrists,axis=0).max()<1, (rig,'idle breathing')
 
 
-def check_standing_turns(fk,channels,keys,rig):
+def check_standing_turns(fk,channels,keys,rig, idle_group="requiemgroundidle", turn_group="requiemgroundturn{}"):
+    sword_only = idle_group == "requiemgroundidle"
     def at(t):
         world = fk({n:sample(ch,t)[:2] for n,ch in channels.items()})
-        world['Weapon Bone'] = world['Bip01 R Hand']@local_matrix(sample(channels['Weapon Bone'],t))
+        if sword_only:
+            world['Weapon Bone'] = world['Bip01 R Hand']@local_matrix(sample(channels['Weapon Bone'],t))
         return world
-    idle = at(keys['requiemgroundidle: start'])
+    idle = at(keys[idle_group+': start'])
     phases = np.linspace(0.,1.,81)
     poses = {}
     for direction,sign,first in (('right',-1,'R'),('left',1,'L')):
-        group = 'requiemgroundturn'+direction
+        group = turn_group.format(direction)
         a,b = (keys[group+': loop '+k] for k in ('start','stop'))
         assert abs((b-a)*180-60)<.001
         for key in ('start','loop start','loop stop','stop'):
-            assert keys[group+': '+key]==keys['requiemcarryturn'+direction+': '+key]
+            marker = a if key.endswith('start') else b
+            assert keys[group+': '+key] == marker
+            if sword_only:
+                assert keys['requiemcarryturn'+direction+': '+key] == marker
         poses[direction] = [at(a+p*(b-a)) for p in phases]
         for w in (poses[direction][0],poses[direction][-1]):
             for n in idle:
@@ -160,10 +165,12 @@ def check_standing_turns(fk,channels,keys,rig):
                         assert abs(w[n][2,3]-idle[n][2,3])<.02
                     elif p in (.25,.75):
                         assert 4<w[n][2,3]-idle[n][2,3]<5, (rig,group,side,'swing')
+            if not sword_only:
+                continue
             assert w['Bip01 R Foot'][1,3]>w['Bip01 L Foot'][1,3], (rig,group,'right foot lead')
             blade = w['Weapon Bone'][:3,1]
             across = unit((w[ARM[1]][:3,3]-w['Bip01 L UpperArm'][:3,3])[:2])
-            assert blade[:2]@across>.20 and -.70<blade[2]<-.25, (rig,group,'low weapon')
+            assert blade[:2]@across>.20 and 0.<blade[2]<.24, (rig,group,'low weapon')
     for right,left in zip(poses['right'],reversed(poses['left'])):
         for n in right:
             assert np.allclose(right[n],left[n],atol=.003), (rig,n,'reversal')
@@ -444,6 +451,13 @@ def check(meshes, rig):
                     world = fk({n:sample(ch,t)[:2] for n,ch in arm.items()})
                     across = world['Bip01 R UpperArm'][:3,3]-world['Bip01 L UpperArm'][:3,3]
                     if straight:
+                        if straight_run and direction == 'forward':
+                            neck = world['Bip01 Head'][:3,3] - world['Bip01 Neck'][:3,3]
+                            tilt = math.degrees(math.atan2(neck[0], neck[2]))
+                            assert abs(tilt) < (11 if beast else 7), (rig, name, 'neck tilt', tilt)
+                            assert abs(across[2]) < 2., (rig, name, 'uneven shoulders')
+                        else:
+                            assert world[ARM[1]][2,3]-world['Bip01 Neck'][2,3]<-3.1,(rig,name,'raised shoulder')
                         shoulder_headings.append(math.degrees(math.atan2(across[1], across[0])))
                 if lateral or straight:
                     forward = unit(np.cross((0.,0.,1.),across))
@@ -453,8 +467,8 @@ def check(meshes, rig):
                 upper_angles.append(math.degrees(math.atan2(forward @ upper_vector, -upper_vector[2])))
                 wrist_reach.append(forward @ (wrist[:3,3] - upper_world[:3,3]))
                 elbow_angles.append(math.degrees(math.acos(np.clip(upper_axis @ local_fore, -1., 1.))))
-                knuckle = unit(sample(arm['Bip01 R Finger1'], t)[1])
-                assert fore_axis @ hand[:3,:3] @ knuckle > math.cos(math.radians(23)), (rig,name,'folded wrist')
+                knuckle = unit(np.mean([sample(arm['Bip01 R Finger'+i],t)[1] for i in ('1','2')],axis=0))
+                assert fore_axis @ hand[:3,:3] @ knuckle > math.cos(math.radians(1)), (rig,name,'folded wrist')
                 delta = matrix_quaternion((hand[:3,:3] @ neutral_hand.T).ravel())
                 roll = 2*math.atan2(abs(delta[1:] @ fore_axis), abs(delta[0]))
                 assert math.degrees(roll) < 1, (rig,name,'twisted wrist')
@@ -469,7 +483,7 @@ def check(meshes, rig):
                 if straight_run: blade_pitch.append(pitch)
                 # With a softer elbow, the hanging wrist sits slightly higher at reversal.
                 drop = upper_world[2,3]-wrist[2,3]
-                assert -58<pitch<-5 and drop>26.5,(rig,name,'raised arm or weapon',pitch,drop)
+                assert -16<pitch<29 and drop>26.5,(rig,name,'raised arm or weapon',pitch,drop)
                 # The wrist is free of any target-facing correction as the
                 # shoulder swings. The native closed grip travels with it.
                 base_hand=local_matrix(sample(arm[ARM[-1]],start))
@@ -555,19 +569,52 @@ def check_draw(meshes, rig, sword=None):
         w['sheath'] = w['Bip01 Pelvis'] @ local_matrix(pose[SHEATH_BONES[0]])
         return w
 
+    # The native detach must happen when both meshes occupy the same socket.
+    unequip,seated,finish = [cues['weapononehand: unequip '+k] for k in ('start','detach','stop')]
+    for file,name in [('requiem_sword_sheath','requiemswordsheath'),('requiem_crouch_sheath','rqcrouchsheath')]:
+        bank = bank_for(folder/(file+'.kf'))
+        marks,returns = animation_keys(bank),tracks(bank)
+        assert np.allclose([marks[name+': '+k] for k in ('start','seated','stop')],
+                           [0,seated-unequip,finish-unequip],atol=1.e-5)
+        for elapsed in np.unique(np.r_[np.linspace(0,finish-unequip,65),seated-unequip]):
+            returning = {n:sample(c,elapsed) for n,c in returns.items()}
+            if file=='requiem_sword_sheath':
+                draw_time = np.interp(elapsed,[0,seated-unequip,finish-unequip],[duration,attach-start,0])
+                for n,ch in channels.items():
+                    assert np.allclose(local_matrix(returning[n]),local_matrix(sample(ch,draw_time)),atol=.0002),(rig,n,elapsed)
+            if elapsed==seated-unequip:
+                w=fk({n:v[:2] for n,v in returning.items()})
+                held=w[ARM[-1]] @ local_matrix(returning['Weapon Bone'])
+                mounted=w['Bip01 Pelvis'] @ local_matrix(returning[SHEATH_BONES[0]])
+                assert np.allclose(held,mounted,atol=.045),(rig,name,'detach jumps at the hip',held-mounted)
+
     first, last = world(0), world(duration)
+    shoulder_at_rest = first[ARM[1]][2,3]-first['Bip01 Neck'][2,3]
     # Sample the packed KF more densely than its 120 Hz authored keys.
     grab = attach-start
-    times = np.unique(np.r_[np.linspace(0,duration,169),grab])
+    mount_keys = [row[0] for row in channels[SHEATH_BONES[0]][1][1]]
+    times = np.unique(np.r_[np.linspace(0,duration,169),mount_keys,grab])
     frames, side_travel, heights = [], [], []
     def angle(rotation):
         return np.degrees(np.arccos(np.clip((np.trace(rotation)-1.)/2.,-1.,1.)))
 
     previous_wrist = None
+    equipped = local_matrix(sample(channels['Weapon Bone'],duration))
+    finger_tracks = {n:c for n,c in channels.items() if n.startswith('Bip01 R Finger')}
+    tip = float(np.max(sword[:,:,1])) if sword is not None else 59.86
+    # Upper rim of the visible steel casing, in socket coordinates.
+    sheath_mouth = 9.17
+    cleared = False
+    pull_angles = []
+    belt = ONE_HAND_SHEATH[:3,3]+ONE_HAND_SHEATH[:3,:3]@BELT_LOOP
     bind = fk({})
     neutral = bind[ARM[-2]][:3,:3].T @ bind[ARM[-1]][:3,:3]
     for t in times:
         w = world(t)
+        sheath = np.linalg.inv(w['Bip01 Pelvis'])@w['sheath']
+        assert np.linalg.norm(sheath[:3,3]+sheath[:3,:3]@BELT_LOOP-belt)<.03,(rig,t,'sheath leaves belt')
+        spine = w['Bip01 Neck'][:3,3]-w['Bip01 Spine'][:3,3]
+        assert unit(spine)[2]>math.cos(math.radians(13)),(rig,t,'excessive torso lean')
         assert np.allclose(first['Bip01'][:2,3],w['Bip01'][:2,3],atol=.001)
         foot,ref = ('Bip01 L Foot',first) if t<grab else ('Bip01 R Foot',last)
         assert np.allclose(w[foot],ref[foot],atol=.035),(rig,t,foot)
@@ -576,6 +623,13 @@ def check_draw(meshes, rig, sword=None):
             bend = knee-hip-(ankle-hip)*((knee[2]-hip[2])/(ankle[2]-hip[2]))
             assert bend[:2]@unit((toe-ankle)[:2])>=-.02,(rig,t,side,'reversed knee')
         upper,fore,hand = [w[n] for n in ARM[1:]]
+        shoulder_height = upper[2,3]-w['Bip01 Neck'][2,3]
+        assert -4.<shoulder_height-shoulder_at_rest<1.6,(rig,t,'shoulder rises or sinks')
+        if abs(t-grab)<1e-6:
+            upper_axis = unit(fore[:3,3]-upper[:3,3])
+            fore_axis = unit(hand[:3,3]-fore[:3,3])
+            assert -upper_axis[2]>math.cos(math.radians(24)),(rig,t,'upper arm flares at the hilt')
+            assert abs(fore_axis[2])<math.sin(math.radians(15)),(rig,t,'forearm slopes at the hilt')
         local = fore[:3,:3].T @ hand[:3,:3]
         assert angle(neutral.T@local)<56,(rig,t,'wrist flexion')
         if previous_wrist is not None:
@@ -583,18 +637,47 @@ def check_draw(meshes, rig, sword=None):
         previous_wrist = local
         palm = w['Bip01 R Finger1'][:3,3]-hand[:3,3]
         assert unit(palm)@unit(hand[:3,3]-fore[:3,3])>math.cos(math.radians(53)),(rig,t,'folded palm')
-        assert hand[2,3]<upper[2,3]-7 and fore[2,3]<upper[2,3],(rig,t,'raised arm')
+        knuckles = (w['Bip01 R Finger1'][:3,3]+w['Bip01 R Finger2'][:3,3])/2.
+        extension = unit(knuckles-hand[:3,3])@unit(hand[:3,3]-fore[:3,3])
+        bend_limit = 20 if t>=grab else 35
+        assert extension>math.cos(math.radians(bend_limit)),(rig,t,'wrist breaks forearm line')
+        if grab-.04<=t<=grab+.018:
+            index, middle = (w['Bip01 R Finger'+i][:3,3] for i in ('1','2'))
+            palm_normal = unit(np.cross(index-middle,knuckles-hand[:3,3]))
+            toward_waist = unit((w['Bip01 Pelvis'][:3,3]-hand[:3,3])[:2])
+            assert palm_normal[:2]@toward_waist>.5,(rig,t,'palm faces away from belt')
+        if grab-.008<=t<=grab+.010:
+            socket = w['Weapon Bone']
+            for digit in ('1','2'):
+                joint = 'Bip01 R Finger'+digit
+                pad = w[joint+'1'][:3,3]
+                distance = np.linalg.norm(np.cross(pad-socket[:3,3],socket[:3,1]))
+                assert distance<3.1,(rig,t,joint,'loose grip')
+                assert abs((pad-w[joint][:3,3])@socket[:3,1])<1.6,(rig,t,joint,'finger along hilt')
+        # The elbow leads out and up while the knuckles stay below the shoulder.
+        assert hand[2,3]<upper[2,3]-1 and fore[2,3]<upper[2,3]+10,(rig,t,'raised arm')
         if t>=grab:
             side_travel.append(hand[0,3])
             heights.append(hand[2,3])
         relative = np.linalg.inv(w['sheath']) @ w['Weapon Bone']
         if abs(t-grab)<1e-6:
             assert np.allclose(relative,np.eye(4),atol=.002),(rig,'attachment jump',relative)
-        if grab<=t<=grab+.138:
+        if t>=grab:
+            assert np.allclose(local_matrix(sample(channels['Weapon Bone'],t)),equipped,atol=1e-5),(rig,t,'hilt slides in fist')
+            for n,c in finger_tracks.items():
+                assert np.allclose(local_matrix(sample(c,t)),local_matrix(sample(c,duration)),atol=1e-5),(rig,t,n,'regrip')
+        if t>=grab and not cleared:
             assert np.linalg.norm(relative[[0,2],3])<.7 and angle(relative[:3,:3])<1.6,(rig,t,'missed sheath')
+            pull_angles.append(np.degrees(np.arccos(np.clip(extension,-1.,1.))))
+            cleared = sheath_mouth-relative[1,3]>=tip
+            if cleared:
+                delta = fore[:3,3]-upper[:3,3]
+                assert delta[0]>8 and delta[2]>1,(rig,t,'elbow fails to lead the draw')
         if t<grab:
             w['Weapon Bone'] = w['sheath']
         frames.append((t,w))
+    assert cleared,(rig,'blade tip never clears sheath')
+    assert sum(abs(np.diff(pull_angles)))<abs(pull_angles[-1]-pull_angles[0])+6.,(rig,'reversing wrist during extraction')
     assert max(side_travel)-side_travel[0]>2*(max(heights)-heights[0]),(rig,'upward draw')
     if body.get('meshes'):
         # The steel grip and guard may touch the grasping fingers. Test the
@@ -617,7 +700,105 @@ def check_draw(meshes, rig, sword=None):
             expected = local_matrix(sample(channels[n],duration*i/100))
             for t in (a+.01,b-.02):
                 assert np.allclose(local_matrix(sample(belt_tracks[n],t)),expected,atol=1e-4),(rig,i,n)
-    print(f'PASS {rig} {group}: sheath transfer, blade clearance, wrist, both knees and direct idle handoff')
+    seated_pose = {n:sample(c,seated-unequip) for n,c in tracks(bank_for(folder/'requiem_crouch_sheath.kf')).items()}
+    crouch = bank_for(folder/'requiem_crouch_sheath_stride.kf')
+    crouch_legs = tracks(crouch)
+    offsets = animation_keys(crouch)
+    for file,group_name,offset in [('zz_requiem_crouch_walk','requiemcrouchrunleft',0.),
+                                   ('requiemcrouchforwarddress','requiemcrouchforwarddress',offsets['rqcrouchbeltdress: start'])]:
+        gait = bank_for(ROOT/'Animations/xbase_anim'/(file+'.kf'))
+        times,gait_ch = animation_keys(gait),tracks(gait)
+        for t in np.linspace(times[group_name+': start'],times[group_name+': stop'],61):
+            gait_world = fk({n:sample(c,t)[:2] for n,c in gait_ch.items()})
+            legs = {n:sample(c,t+offset)[:2] for n,c in crouch_legs.items() if n not in SHEATH_BONES}
+            feet_world = fk(legs)
+            for n in ('Bip01 L Foot','Bip01 R Foot'):
+                assert np.linalg.norm(gait_world[n][:3,3]-feet_world[n][:3,3])<.10,(rig,group_name,'foot moved',n,t)
+                assert np.allclose(gait_world[n][:3,:3],feet_world[n][:3,:3],atol=.003),(rig,group_name,'foot rotated',n,t)
+            w = fk({**{n:v[:2] for n,v in seated_pose.items()},**legs})
+            held = w[ARM[-1]] @ local_matrix(seated_pose['Weapon Bone'])
+            belt = w['Bip01 Pelvis'] @ local_matrix(seated_pose[SHEATH_BONES[0]])
+            assert np.allclose(held,belt,atol=.045),(rig,group_name,'moving detach',t)
+    print(f'PASS {rig} {group}: inward palm, sheath transfer, blade clearance, wrist, both knees, idle handoff and standing/crouched sheath transfer')
+
+
+def check_crouch_stow_stride(rig):
+    folder = ROOT/'Animations'/rig
+    gait_bank = bank_for(ROOT/'Animations/xbase_anim/zz_requiem_crouch_walk.kf')
+    gait_times,gait_root = animation_keys(gait_bank),tracks(gait_bank)['Bip01']
+    bank = bank_for(folder/'requiem_crouch_sheath_stride.kf')
+    belt_times,root = animation_keys(bank),tracks(bank)['Bip01']
+    # Root displacement is read at absolute KF time even when the visible
+    # limbs repeat. Check every belt slice on both the X and Y travel axes.
+    t,xyz,_ = zip(*root[1][1])
+    xyz = np.asarray(xyz)
+    slices = np.array([belt_times[f'rqcrouchbelt{i}: start'] for i in range(101)])
+    for speed in ('','run'):
+        for carrier in ('right','rightforward','rightback','left','leftforward','leftback'):
+            group = 'requiemcrouch'+speed+carrier
+            a,b = [gait_times[group+': loop '+k] for k in ('start','stop')]
+            samples = np.linspace(a+.001,b-.001,13)
+            expected = [sample(gait_root,u)[1] for u in samples]
+            stamps = slices[:,None]+samples
+            for axis,values in enumerate(np.array(expected).T):
+                got = np.interp(stamps,t,xyz[:,axis])
+                assert np.max(abs(got-values))<.06,(rig,group,axis,'missing absolute travel')
+            # At the opening the body still faces forward. At seating and
+            # through the handoff the legs counter the native carrier's yaw.
+            side = 'right' if carrier.startswith('right') else 'left'
+            first = sample(gait_root,gait_times['requiemcrouch'+speed+side+': loop start'])[0]
+            full = sample(gait_root,samples[4])[0]
+            for i,angle in [(100,first),(50,full),(0,full)]:
+                got = sample(root,slices[i]+samples[4])[0]
+                assert abs(unit(got)@unit(angle))>.99999,(rig,group,i,'wrong heading')
+    sheath = bank_for(folder/'requiem_crouch_sheath.kf')
+    keys,ch = animation_keys(sheath),tracks(sheath)
+    plain = 'rqcrouchsheath'
+    for suffix,sign in [('right',-1),('left',1)]:
+        group = plain+suffix
+        for marker in ('start','seated','stop'):
+            u,v = keys[plain+': '+marker],keys[group+': '+marker]
+            assert abs((v-keys[group+': start'])-(u-keys[plain+': start']))<1e-5
+            parent = np.eye(4)
+            for n in CHAIN:
+                reference = local_matrix(sample(ch[n],u))
+                turned = local_matrix(sample(ch[n],v))
+                if n in ('Bip01 Spine1','Bip01 Head'):
+                    delta = parent[:3,:3] @ turned[:3,:3] @ reference[:3,:3].T @ parent[:3,:3].T
+                    yaw = np.degrees(np.arctan2(delta[1,0],delta[0,0]))
+                    assert abs(yaw-(0 if marker=='start' else sign*45))<.02,(rig,group,n,yaw)
+                parent = parent @ reference
+    print(f'PASS {rig}: lateral stow travel in all 101 belt slices, foot heading, torso and head at seating')
+
+
+def check_crouch_draw(meshes, rig):
+    from one_handed_draw import crouch_idle, lower_body_bone
+
+    folder = ROOT/'Animations'/rig
+    stock = 'xbase_animkna' if rig=='xbase_animkna' else 'xbase_anim'
+    cues = animation_keys(bank_for(meshes/(stock+'.kf')))
+    attach = cues['weapononehand: equip attach']-cues['weapononehand: equip start']
+    duration = cues['weapononehand: equip stop']-cues['weapononehand: equip start']
+    draw = bank_for(folder/'requiem_crouch_draw.kf')
+    channels,keys = tracks(draw),animation_keys(draw)
+    relaxed = crouch_idle('')
+    fk = rig_fk(json.loads((ROOT/'docs/assets'/BODIES[rig]).read_text())['bones'])
+    for group,grip in [('rqcrouchdraw','sword'),('rqcrouchdrawarmed','armed')]:
+        start,contact,end = [keys[group+': '+k] for k in ('start','attach','stop')]
+        assert np.allclose([contact-start,end-start],[attach,duration],atol=1.e-5),(rig,group)
+        for t,target in [(start,relaxed),(end,crouch_idle(grip))]:
+            for n in target.keys() & channels.keys():
+                assert np.allclose(local_matrix(sample(channels[n],t)),local_matrix(target[n]),atol=.0002),(rig,group,t,n)
+        for t in np.linspace(start,end,65):
+            for n in relaxed.keys() & channels.keys():
+                if lower_body_bone(n):
+                    assert np.allclose(local_matrix(sample(channels[n],t)),local_matrix(relaxed[n]),atol=.0002),(rig,t,n)
+        pose = {n:sample(c,contact) for n,c in channels.items()}
+        world = fk({n:v[:2] for n,v in pose.items()})
+        held = world[ARM[-1]] @ local_matrix(pose['Weapon Bone'])
+        mounted = world['Bip01 Pelvis'] @ local_matrix(pose[SHEATH_BONES[0]])
+        assert np.allclose(held,mounted,atol=.002),(rig,group,'hilt jumps at attach')
+    print(f'PASS {rig}: both crouch draw handoffs, knee pose and native attachment')
 
 
 if __name__ == '__main__':
@@ -633,5 +814,7 @@ if __name__ == '__main__':
     for rig in ('xbase_anim','xbase_anim_female','xbase_animkna'):
         if args.draw:
             check_draw(args.meshes,rig,sword)
+            check_crouch_draw(args.meshes,rig)
+            check_crouch_stow_stride(rig)
         else:
             check(args.meshes,rig)

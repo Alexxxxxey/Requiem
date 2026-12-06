@@ -10,6 +10,7 @@ import build_resource_prices as patch
 
 
 MATERIALS = {
+    'copperOre': 't_ingmine_orecopper_01', 'copperIngot': 'rq_ingot_copper_01',
     'ironOre': 't_ingmine_oreiron_01', 'coal': 't_ingmine_coal_01',
     'silverOre': 't_ingmine_oresilver_01', 'goldOre': 't_ingmine_oregold_01',
     'orichalcumOre': 't_ingmine_oreorichalcum_01',
@@ -136,7 +137,7 @@ class ResourcePriceTests(unittest.TestCase):
         targets = patch.read_balance(self.root)
         expected = set(MATERIALS.values()) | {rid for group in VARIANTS.values() for rid in group}
         self.assertEqual(set(targets), expected)
-        self.assertEqual(len(targets), 22)
+        self.assertEqual(len(targets), 24)
         for key, rid in MATERIALS.items():
             self.assertEqual(targets[rid]['value'], VALUES[key])
             self.assertEqual(targets[rid]['kind'], b'MISC' if key.endswith('Ingot') else b'INGR')
@@ -157,8 +158,8 @@ class ResourcePriceTests(unittest.TestCase):
         self.assertEqual(set(actual), set(targets))
         for rid, target in targets.items():
             self.assertEqual(patch.record_value(actual[rid]), target['value'])
-        self.assertEqual(report['newOverrides'], 9)
-        self.assertEqual(report['existingTargets'], 13)
+        self.assertEqual(report['newOverrides'], 10)
+        self.assertEqual(report['existingTargets'], 14)
 
     def test_header_count_master_prefix_and_existing_cell_indices_are_preserved(self):
         original = list(patch.records(self.main))

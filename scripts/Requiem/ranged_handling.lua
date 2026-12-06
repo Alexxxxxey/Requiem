@@ -24,6 +24,17 @@ local cfg = (balance.combat or {}).rangedHandling or {}
 local marksmanCfg = ((balance.perks or {}).marksman or {})
 local npcAttack
 local swimMelee = self.type == types.NPC and require('scripts.Requiem.swim_melee').new()
+local npcKeyReader
+local function npcKeyTime(group, key)
+    if not npcKeyReader then
+        npcKeyReader = require('scripts.Requiem.attack_animation_keys')(
+            require('openmw.animation'), nil, types.NPC, self)
+    end
+    return npcKeyReader(group, key)
+end
+local function clearNpcKeys()
+    npcKeyReader = nil
+end
 if self.type==types.NPC and ((balance.combat.meleeContact or {}).npc or {}).enabled==true then
     npcAttack=require('scripts.Requiem.npc_melee_attack')
 end
@@ -147,12 +158,8 @@ local function npcMeleePhaseSpeed(group, options, item, record, startKey, stopKe
 
     -- Query the installed clip lazily. Missing keys keep the native route;
     -- no invented animation lengths and no extra controller or saved clock.
-    local animation=require('openmw.animation')
-    local ok, first, last=pcall(function()
-        return animation.getTextKeyTime(self,group..': '..startKey),
-            animation.getTextKeyTime(self,group..': '..stopKey)
-    end)
-    if not ok or type(first)~='number' or type(last)~='number' or first<0 or last<=first then return false end
+    local first, last=npcKeyTime(group,startKey),npcKeyTime(group,stopKey)
+    if not first or not last or last<=first then return false end
     local stats=require('scripts.Requiem.equipment_stats').getWeaponStats(item)
     local profile=stats and stats.handlingProfile
         and require('scripts.Requiem.melee_handling_rules').tempoProfile(stats.handlingProfile)
@@ -200,7 +207,7 @@ local function modifyAnimation(groupName, options)
         startKey, stopKey, waterAttack = swimMelee.apply(groupName, options, startKey, stopKey, Actor.isSwimming(self))
     end
     if npcAttack then
-        if npcAttack.play(groupName,options,item,record,startKey,stopKey,nativeFirst,waterAttack) then return end
+        if npcAttack.play(groupName,options,item,record,startKey,stopKey,nativeFirst,waterAttack,npcKeyTime) then return end
         startKey=lower(optionValue(options,'startKey','startkey',''))
         stopKey=lower(optionValue(options,'stopKey','stopkey',''))
     end
@@ -230,6 +237,19 @@ local function modifyAnimation(groupName, options)
         if not options.skip then options.speed = number(options.speed, 1) * cfg.bowEquipSpeedMultiplier end
         return
     end
+    local isRanged = record.type == Weapon.TYPE.MarksmanBow
+        or record.type == Weapon.TYPE.MarksmanCrossbow
+        or record.type == Weapon.TYPE.MarksmanThrown
+    if isRanged then
+        if not startKey:find('shoot', 1, true) and not stopKey:find('shoot', 1, true) then return end
+    else
+        if self.type == Player then return end
+        local meleePhase = lower(groupName):gsub('^swim',''):match('^attack[123]$')
+            or startKey:find('attack', 1, true) or stopKey:find('attack', 1, true)
+            or startKey:find(' hit', 1, true) or stopKey:find(' hit', 1, true)
+            or startKey:find('follow start', 1, true) or stopKey:find('follow stop', 1, true)
+        if not meleePhase then return end
+    end
     local bonuses=pure.get(self, 'attackSpeedPercent', 'attackSlowMultiplier', 'bowDrawSpeedPercent') or {}
     local slowMultiplier=bonuses.attackSlowMultiplier or 1
     local weaponSpeedPercent = math.max(0.0, number(bonuses.attackSpeedPercent, 0.0))
@@ -241,22 +261,12 @@ local function modifyAnimation(groupName, options)
         1.0 + weaponSpeedPercent / 100.0)
         * slowMultiplier
 
-    local isRanged = record.type == Weapon.TYPE.MarksmanBow
-        or record.type == Weapon.TYPE.MarksmanCrossbow
-        or record.type == Weapon.TYPE.MarksmanThrown
-
     if not isRanged then
         -- Player melee timing is owned by attack_tempo.lua. Normalize supported
         -- NPC sections without the player-input state machine; other native
         -- actor sections retain their existing bonus/slow multiplier.
-        if self.type == Player then return end
         if npcMeleePhaseSpeed(groupName,options,item,record,startKey,stopKey,racialMultiplier) then return end
         if math.abs(racialMultiplier - 1.0) <= 0.0001 then return end
-        local meleePhase = lower(groupName):gsub('^swim',''):match('^attack[123]$')
-            or startKey:find('attack', 1, true) or stopKey:find('attack', 1, true)
-            or startKey:find(' hit', 1, true) or stopKey:find(' hit', 1, true)
-            or startKey:find('follow start', 1, true) or stopKey:find('follow stop', 1, true)
-        if not meleePhase then return end
         options.speed = math.max(0.05, number(options.speed, 1.0) * racialMultiplier)
         if cfg.debugLogging == true then
             if requiemDebugEnabled() then print(string.format(
@@ -265,10 +275,6 @@ local function modifyAnimation(groupName, options)
                 tostring(startKey), tostring(stopKey), racialMultiplier
             )) end
         end
-        return
-    end
-
-    if not startKey:find('shoot', 1, true) and not stopKey:find('shoot', 1, true) then
         return
     end
 
@@ -297,11 +303,12 @@ end
 
 if npcAttack then
     npcAttack.resume=modifyAnimation
-    I.AnimationController.addAnimationEndedHandler(npcAttack.ended)
+    I.AnimationController.addAnimationEndedHandler(function(group,info) npcAttack.ended(group,info,npcKeyTime) end)
     I.AnimationController.addTextKeyHandler('',npcAttack.hit)
     return {interfaceName='RequiemNpcMelee',interface={version=1,getMeleeStrikeState=npcAttack.getMeleeStrikeState},
         engineHandlers={onUpdate=npcAttack.update,onSave=npcAttack.save,
-            onLoad=function(data) swimMelee.reset(); npcAttack.load(data) end,
-            onInactive=function() swimMelee.reset(); npcAttack.cancel() end}}
+            onLoad=function(data) clearNpcKeys(); swimMelee.reset(); npcAttack.load(data) end,
+            onInactive=function() clearNpcKeys(); swimMelee.reset(); npcAttack.cancel() end}}
 end
+if swimMelee then return {engineHandlers={onLoad=clearNpcKeys,onInactive=clearNpcKeys}} end
 return {}

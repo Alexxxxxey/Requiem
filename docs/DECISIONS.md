@@ -1,3 +1,15 @@
+## 2026-12-04 — Robes replace shirts, pants and skirts — DECIDED
+
+Equipping any native robe removes the shirt, pants and skirt (including a
+dress), in addition to the existing body armor exclusions. Choosing a
+conflicting garment afterwards removes the robe. Displaced items stay in the
+inventory until equipped again. The same rules apply to the player and NPCs.
+[Equipment rules](DESIGN/ITEMS.md#robes-replace-cuirass-pauldrons-and-greaves--2026-10-20).
+
+## 2026-12-06 — Обычные и безупречные драгоценные камни
+
+Для 12 выбранных видов приняты две отдельные модели и иконки. Обычный камень сохраняет прежний ID. У безупречного собственный ID, а при измельчении получается тот же порошок. Кольца отложены. Стартовые настройки для проверки в игре — 10% безупречных среди найденных камней каждого вида и двойная базовая цена. [Кузница](DESIGN/CRAFTING.md#ювелирные-камни--2026-12-06).
+
 ## 2026-12-02 — Skirts and pants replace each other — DECIDED
 
 Equipping any skirt takes off pants and equipping pants takes off the skirt.
@@ -2669,10 +2681,11 @@ class/sign/seal permissions and both languages/PC-gamepad branches.
 the clothing currently under rework: `lua rqclothes` or `lua requiemclothes`.
 After character creation each request adds one of each fitting item. It has
 its own global event and does not enable the cumulative developer kit.
-As of 2026-12-01 the kit contains ten items fitted to stock female Robert. It
+As of 2026-12-03 the kit contains twelve items fitted to stock female Robert. It
 includes the two Ahemmusa dresses, the Erabenimsun work shirt and trousers,
 three Zainab items, the separate Urshilaku wrap tunic and skirt, and the
-Mabrigash wrap tunic. The Zainab skirt pairs with either the light shirt or the same complete
+Mabrigash wrap tunic. The Grazelands road trousers and long-sleeved wrap tunic complete the current list.
+The Zainab skirt pairs with either the light shirt or the same complete
 shirt with a wrap tunic over it. Both tops occupy the ordinary Shirt slot.
 The Erabenimsun patterns are NioLiv's coat and tights adapted by Moranar.
 

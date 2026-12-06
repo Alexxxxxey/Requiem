@@ -194,6 +194,10 @@ def check_carry(rig, native, markers, surface, deep):
     for name, track in held.items():
         for time in (.25, .5, .75, 1):
             assert np.allclose(local_matrix(sample(track, time)), fixed[name]), (rig, name)
+    sword = keys['requiemswimswordcarry: start']
+    hand = local_matrix(sample(held[arm[-1]],sword))
+    knuckles = np.mean([sample(held['Bip01 R Finger'+i],sword)[1] for i in ('1','2')],axis=0)
+    assert np.dot(hand[:3,:3]@knuckles,hand[:3,3])>.999*np.linalg.norm(knuckles)*np.linalg.norm(hand[:3,3])
     for name in ['Bip01 R Hand', 'Weapon Bone', *fingers]:
         stock = local_matrix(sample(native[name], markers['idle1h: start']))
         assert np.allclose(fixed[name], stock, atol=1e-5), (rig, name)

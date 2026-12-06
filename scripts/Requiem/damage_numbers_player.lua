@@ -62,9 +62,7 @@ end
 -- OpenMW 0.51 worldToViewportVector can be in backing pixels on macOS.
 -- Calibrate from the centre ray, as the existing Detect HUD does, rather than
 -- assuming the projection already uses 0..1 coordinates.
-local function normalizedViewport(point)
-    local screen = camera.worldToViewportVector(point)
-    if not screen then return nil end
+local function viewportDimensions()
     local center = camera.getPosition()
         + camera.viewportToWorldVector(util.vector2(.5,.5)):normalize() * 1024
     local probe = camera.worldToViewportVector(center)
@@ -79,7 +77,7 @@ local function normalizedViewport(point)
         print(string.format('[Requiem:DamageNumbers] PROJECTION | center=%.1f,%.1f | full=%.1f,%.1f',
             probe.x,probe.y,fullX,fullY))
     end
-    return util.vector3(screen.x/fullX,screen.y/fullY,screen.z)
+    return fullX,fullY
 end
 
 local function onDamage(data)
@@ -113,14 +111,17 @@ local function onUpdate(dt)
     if core.isWorldPaused() then return end
     local health,maximum=samplePlayer()
     sampler.update(health,maximum,dt,false)
+    if #entries==0 then return end
     local firstPerson=false
     if camera.getMode and camera.MODE then
         local ok,mode=pcall(camera.getMode)
         firstPerson=ok and mode==camera.MODE.FirstPerson
     end
+    local fullX,fullY
+    local elapsed=math.max(0,tonumber(dt) or 0)
     for i=#entries,1,-1 do
         local entry=entries[i]
-        entry.age=entry.age+math.max(0,tonumber(dt) or 0)
+        entry.age=entry.age+elapsed
         if entry.age >= cfg.lifetimeSeconds then
             destroy(entry);table.remove(entries,i)
         else
@@ -131,20 +132,31 @@ local function onUpdate(dt)
                 onScreen=true
             else
                 if valid(entry.target) then entry.lastPosition=entry.target.position end
-                local point=entry.lastPosition+util.vector3(0,0,entry.height)
-                local ok,projected=pcall(normalizedViewport,point)
-                screen=ok and projected or nil
+                -- Camera, viewport and projection mode are shared by all
+                -- world-space labels in this update. Retry next frame on failure.
+                if fullX==nil then
+                    local ok,x,y=pcall(viewportDimensions)
+                    fullX,fullY=ok and x or false,y
+                end
+                if fullX then
+                    local point=entry.lastPosition+util.vector3(0,0,entry.height)
+                    local ok,p=pcall(camera.worldToViewportVector,point)
+                    if ok and p then screen=util.vector3(p.x/fullX,p.y/fullY,p.z) end
+                end
                 onScreen=screen and screen.z>0 and screen.x>=0 and screen.x<=1
                     and screen.y>=0 and screen.y<=1
             end
             local props=entry.element.layout.props
-            props.visible=onScreen or false
             if onScreen then
+                props.visible=true
                 props.relativePosition=util.vector2(screen.x,screen.y)
                 props.position=util.vector2(0,-entry.age*cfg.risePixelsPerSecond)
                 props.alpha=math.max(0,1-entry.age/cfg.lifetimeSeconds)
+                entry.element:update()
+            elseif props.visible then
+                props.visible=false
+                entry.element:update()
             end
-            entry.element:update()
             if cfg.debugLogging and diagnostics<12 then
                 diagnostics=diagnostics+1
                 print(string.format('[Requiem:DamageNumbers] HUD_FRAME | visible=%s | viewport=%s | projectionOK=%s',

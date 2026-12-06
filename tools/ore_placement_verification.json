@@ -11925,5 +11925,42 @@
     "geometryNotRerunForPriceOnlyChange": true,
     "geometryEvidenceStillAppliesToUnchangedCellReferences": true,
     "verification": "resource_price_verification.json"
+  },
+  "copperConversion": {
+    "date": "2026-12-06",
+    "scope": "Supersedes prior placement snapshots above for the 25 copper replacements. Older engine test results describe the earlier models.",
+    "beforeAddonSha256": "f7b36ff09a8ccd880fc378bee43f64dabf7fffe4f17ddd3478a5e223efb43cc4",
+    "testedAddonSha256": "b1d3e81bc14b6e85a4d6cf210255f170068c8f89c8fb2cbd6d8eb94ce4ee6429",
+    "authoredProductionSha256": "ed2a8bf14179a0e8a118f993dbb5b8db241758261eb2374d99bb5298f6eb7ad2",
+    "dungeons": 88,
+    "veins": 197,
+    "copperByDungeon": {
+      "Abaesen-Pulu Egg Mine": 2,
+      "Panud Egg Mine": 2,
+      "Sinarralit Egg Mine": 2,
+      "Hinnabi": 3,
+      "Assumanu": 2,
+      "Ahanibi-Malmus Egg Mine": 2,
+      "Akimaes-Ilanipu Egg Mine": 2,
+      "Band Egg Mine": 2,
+      "Hawia Egg Mine": 2,
+      "Inanius Egg Mine": 2,
+      "Matus-Akin Egg Mine": 2,
+      "Shushishi": 2
+    },
+    "converted": {
+      "iron": 12,
+      "coal": 6,
+      "silver": 7
+    },
+    "otherReferencesUnchanged": 172,
+    "meshContactChecks": {
+      "method": "Offline central ray against the native copper triangles, relative to the authored wall plane",
+      "checked": 25,
+      "min": 21.56,
+      "max": 26.92
+    },
+    "configuredEsmtoolLoadcells": "PASS",
+    "physicalPlayerHits": "UNTESTED"
   }
 }

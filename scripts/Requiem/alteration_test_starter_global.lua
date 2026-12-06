@@ -441,18 +441,30 @@ local function onUpdate(dt)
 end
 
 local fittingClothes = {
+    'req_hlaalu_town_skirt', 'req_hlaalu_work_shoes', 'req_hlaalu_dress_shoes',
+    'req_tel_t1_shoes', 'req_tel_t2_work_shoes', 'req_tel_t3_dress_shoes',
+    'req_tel_n1_daily_shoes', 'req_tel_n2_reception', 'req_tel_n3_ceremony',
+    'req_tel_n3_gown',
+    'req_redoran_everyday_boots', 'req_redoran_artisan_boots', 'req_redoran_dress_shoes',
+    'req_redoran_n1_noble_shoes', 'req_redoran_n2_reception', 'req_redoran_n3_ceremony',
+    'req_hlaalu_gala_shoes', 'req_redoran_gala_shoes', 'req_tel_gala_shoes',
+    'req_hlaalu_sandals', 'req_hlaalu_daily_shoes', 'req_hlaalu_reception_shoes', 'req_hlaalu_ceremony_shoes',
     'req_ahem_robert_wrap', 'req_ahem_robert_linen',
     'req_erab_work_shirt', 'req_erab_work_pants',
     'req_zainab_camp_skirt', 'req_zainab_linen_shirt', 'req_zainab_wrap_tunic',
     'req_ursh_wrap_tunic', 'req_ursh_wrap_skirt',
     'req_mab_wrap_tunic',
+    'req_ash_wise_robe', 'req_mab_seer_robe',
+    'req_graz_road_trousers', 'req_graz_road_tunic', 'req_graz_road_shoes',
+    'req_ash_road_coat', 'req_ash_road_trousers', 'req_ash_road_boots', 'req_ash_road_headwrap',
+    'req_coast_road_tunic', 'req_coast_road_trousers', 'req_coast_road_boots',
 }
 
 local function grantFittingClothes(data)
     local actor = type(data) == 'table' and data.actor
     if actor ~= world.players[1] or not valid(actor) or not Player.isCharGenFinished(actor) then return end
     for _, id in ipairs(fittingClothes) do
-        if not types.Clothing.records[id] then
+        if not (types.Clothing.records[id] or types.Armor.records[id]) then
             actor:sendEvent('RequiemClothingTestResult', {missing=id})
             return
         end

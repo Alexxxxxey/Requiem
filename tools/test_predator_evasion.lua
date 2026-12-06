@@ -89,7 +89,7 @@ local function scenario(parent,rid)
         end
         local handled,finished
         if parent then s.action.update(dt);handled=s.action.isOwned()
-        else handled,finished=s.action.update(s.context,dt,canStart~=false) end
+        else handled,finished=s.action.update(s.context,dt,function()return canStart~=false end) end
         assert(s.a.controls.sideMovement==nil or s.a.controls.sideMovement==0,'hound never strafes')
         assert(s.a.controls.jump~=true,'no invented jump clip')
         return handled,finished
@@ -100,6 +100,36 @@ end
 
 local defaults=balance.creatures.predatorTactics.evasion
 near(defaults.chance,.55);near(defaults.reactionSeconds,.12);near(defaults.cooldownSeconds,3);near(defaults.fatigueCost,12)
+-- The range gate keeps unrelated flank/bite scans out of this API count. Observe
+-- every 12 frames, just as a 0.2s sight interval does at 60 updates per second.
+do
+    local idleChecks,decisionChecks,heldChecks=0,0,0
+    for _=1,3 do
+        local hound=scenario(true)
+        hound.a.position=v(0,hound.cfg.maxFlankDistance+10)
+        local checks=0
+        local isPlaying=hound.anim.isPlaying
+        hound.anim.isPlaying=function(...)
+            checks=checks+1
+            return isPlaying(...)
+        end
+        hound.group='requiemcarryidle'
+        for frame=1,60 do hound.tick(1/60,frame%12==1) end
+        idleChecks=idleChecks+checks
+        checks=0
+        hound.group='weapononehand'
+        hound.tick(1/60)
+        assert(hound.count('reason=range')==1)
+        decisionChecks=decisionChecks+checks
+        checks=0
+        for frame=1,60 do hound.tick(1/60,frame%12==1) end
+        heldChecks=heldChecks+checks
+        assert(hound.count('reason=range')==1,'one decision for the same windup')
+    end
+    print(('Three hounds, animation.isPlaying calls: idle %d / new windup %d / held windup %d')
+        :format(idleChecks,decisionChecks,heldChecks))
+    assert(idleChecks==0 and decisionChecks==30 and heldChecks==0)
+end
 -- Delayed decision, one Fatigue charge, angular side goal, faster facing without side controls.
 local s=scenario();assert(s.reads==0,'do not query animation during script initialization')
 assert(s.tick(.01));near(s.a.fatigue.current,200);assert(#s.paths==0 and s.a.controls.movement==0)
@@ -123,6 +153,85 @@ for _,setup in ipairs({function(x)x.poseTime=.7 end,function(x)x.poseTime=-1 end
 end
 for _,kind in ipairs({2,3,4,5,6})do s=scenario();s.weapon.record.type=kind;assert(not s.tick(.05) and s.rolls==0)end
 for _,direction in ipairs({'chop','slash','thrust'})do s=scenario();s.poseDirection=direction;assert(s.tick(.01))end
+-- Three observers watching the same player. Check the real evasion decision
+-- and ensure a late native clock under the owned visual cannot fake a windup.
+do
+    local actors={scenario(),scenario(),scenario()}
+    local playerType={}
+    local visible={id='player',type=playerType}
+    local appearance={race='dunmer',model='',isMale=false}
+    local thirdPerson=true
+    local function prepare(x)
+        x.target=visible
+        x.context.target=visible
+        x.types.Player=playerType
+        x.types.NPC={objectIsInstance=function(t)return t.type==playerType end,
+            record=function()return appearance end,isWerewolf=function()return x.transformed or false end}
+        x.anim.hasBone=function(_,bone)assert(bone=='RqShieldInTransit');return thirdPerson end
+        x.nativeTime=.2
+        x.anim.getCurrentTime=function(_,g)
+            if g=='weapononehand' then return x.nativeTime end
+            return .2
+        end
+        x.lookups=0
+        x.anim.getTextKeyTime=function(_,key)
+            x.lookups=x.lookups+1
+            if key=='weapononehand: chop start' then return 0 end
+            if key=='weapononehand: chop max attack' then return .6 end
+            if key=='weapononehand: slash start' then return 1 end
+            if key=='weapononehand: thrust start' then return 2 end
+            if key=='foreign_attack: slash start' then return .1 end
+            if key=='foreign_attack: slash max attack' then return .3 end
+            return -1
+        end
+    end
+    local totalReads=0
+    for _,x in ipairs(actors) do
+        prepare(x)
+        x.group='requiemcarryidle'
+        for i=1,5 do assert(not x.tick(.2)) end
+        assert(x.lookups==0 and x.rolls==0)
+        x.group='requiemgroundchopright'
+        x.launch()
+        near(x.a.fatigue.current,188)
+        assert(x.lookups==2 and x.rolls==1)
+        totalReads=totalReads+x.lookups
+    end
+    assert(totalReads==6)
+    for _,x in ipairs(actors) do
+        x.group='requiemshieldchopleft'
+        for i=1,5 do x.action.observe(x.context) end
+        assert(x.lookups==2)
+        x.nativeTime=-1
+        x.action.observe(x.context)
+        assert(x.lookups==2)
+    end
+    local x=actors[1]
+    x.nativeTime=.2
+    for _,change in ipairs({
+        function()appearance.model='replacer.nif' end,
+        function()x.transformed=true end,
+        function()x.target={id='other',type=playerType};x.context.target=x.target end,
+        function()x.action.recover(x.action.save()) end,
+        function()thirdPerson=false end,
+        function()thirdPerson=true end,
+    }) do
+        local before=x.lookups
+        change();x.action.observe(x.context)
+        assert(x.lookups==before+2,'reused obsolete visible bank')
+    end
+    local foreign=scenario()
+    prepare(foreign)
+    foreign.group='foreign_attack'
+    foreign.launch()
+    assert(foreign.rolls==1 and foreign.count('EVADE_START')==1)
+    local recovery=scenario()
+    prepare(recovery)
+    recovery.group='requiemshieldchopright';recovery.nativeTime=.9
+    for i=1,5 do assert(not recovery.tick(.2)) end
+    assert(recovery.rolls==0)
+    print('PASS three observers: 0 marker reads for 15 carry samples, 6 cold reads and 0 repeat reads for three evasions')
+end
 -- Real observer cadence: sample the visible pose every0.20s, update locomotion every frame.
 s=scenario();s.tick(.01)
 for _=1,3 do s.tick(.05,false)end
@@ -184,6 +293,8 @@ for _,phase in ipairs({'delay','arc','recover'})do
 end
 
 -- Actual parent: preempt only unsettled acquisition, then counterattack on one lease.
+s=scenario(true);assert(s.tick(.01));s.playing.hit2=true;s.tick(.01,false)
+assert(s.count('EVADE_CANCEL | reason=committed-or-reaction')==1,'a new hit reaction interrupts a pending dodge on its first frame')
 s=scenario(true);s.poseTime=.7;s.tick(.01);assert(#s.played==0 and not s.a.ai)
 s.poseTime=.2;s.tick(.01);assert(s.count('evasion-before-commit')==1)
 s.tick(.13);s.move=true;s.poseTime=.7

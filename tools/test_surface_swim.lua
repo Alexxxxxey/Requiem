@@ -9,13 +9,13 @@ local arms, grip, vetoArm, item, companionIdle
 local active, plays, available, veto, rate = nil, 0, true, false, .75
 local height = {male=1, female=.95}
 local record = {race='model', isMale=true}
-local actor = {STANCE={Nothing=0,Weapon=1,Spell=2}, EQUIPMENT_SLOT={CarriedRight=16},
-    getEquipment=function() return item end, canMove=function() return mobile end,
+local actor = {STANCE={Nothing=0,Weapon=1,Spell=2}, EQUIPMENT_SLOT={CarriedRight=16,CarriedLeft=17},
+    getEquipment=function(_,slot) if slot==16 then return item end end, canMove=function() return mobile end,
     isSwimming=function() return swimming end, getStance=function() return stance end}
 player.rotation = {getPitch=function() return math.rad(pitch) end}
 package.loaded['openmw.self'] = player
 package.loaded['openmw.core'] = {getGMST=function() return .9 end, isWorldPaused=function() return false end}
-package.loaded['scripts.Requiem.weapon_specializations'] = {forWeaponType=function(kind) return kind=='melee' and {} or nil end}
+package.loaded['scripts.Requiem.weapon_specializations'] = {forWeaponType=function(kind) return kind=='melee' and {} or kind=='sword' and {skill='onehanded'} or nil end}
 package.loaded['openmw.types'] = {Actor=actor, Weapon={objectIsInstance=function(it) return it.weapon end,
     record=function(it) return it end}, NPC={
     record=function() return record end, races={records={model={height=height}}}}}
@@ -65,7 +65,7 @@ local function play(name, options)
         if not vetoThrust then thrust,thrustOptions=name,options end
         return
     end
-    if name=='requiemswimcarry' then
+    if name=='requiemswimcarry' or name=='requiemswimswordcarry' or name=='requiemswimfistcarry' then
         assert(options.blendMask==8 and options.priority[4]==5 and not options.priority[3] and options.forceLoop)
         grip=name; return
     end
@@ -114,9 +114,11 @@ pitch=-65; expect(true)
 player.position.z=-23; expect(true)
 prefix='requiemsurface'; player.position.z=-20; expect(true)
 firstPerson=true; expect(false); firstPerson=false; expect(true)
-stance=1; expect(false); stance=0; expect(true)
+stance=1; expect(true); assert(grip=='requiemswimfistcarry' and arms.mask==4); stance=0; expect(true)
 -- Drawing and sheathing in the middle of a stroke preserves its native phase.
 item={weapon=true,type='melee'}; stance=1; expect(true); assert(grip and arms.mask==4)
+item.type='sword'; expect(true); assert(grip=='requiemswimswordcarry')
+item.type='melee'; expect(true); assert(grip=='requiemswimcarry')
 companionIdle=true; native='swimwalkright'; expect(true); assert(grip and arms.mask==4)
 companionIdle=false
 right='weapontwohand'; expect(true); assert(anim.getActiveGroup(nil,4)==right); right=nil

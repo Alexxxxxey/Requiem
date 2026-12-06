@@ -15,8 +15,9 @@ def cues(bank, first, last):
             for line in lines.splitlines() if line.lower().startswith(('soundgen:', 'sound:'))]
 
 
-def check_group(name, donor, armed, grip):
-    exported = name+'armed'
+def check_group(name, donor, armed, grip, suffix):
+    exported = name+suffix
+    fitted = ARM[1:] if suffix=='sword' else ARM[2:]
     old, new = animation_keys(donor), animation_keys(armed)
     start, end = (old[name+': '+k] for k in ('start','stop'))
     a, b = (new[exported+': '+k] for k in ('start','stop'))
@@ -38,7 +39,7 @@ def check_group(name, donor, armed, grip):
         for n in old_pose:
             if n in grip:
                 assert np.allclose(local_matrix(pose[n]),local_matrix(grip[n]),atol=.0001), (name,n,'grip')
-            elif n not in ARM[2:]:
+            elif n not in fitted:
                 assert np.allclose(local_matrix(pose[n]),local_matrix(old_pose[n]),atol=.00012), (name,n,'gait')
             else:
                 assert np.allclose(pose[n][1],old_pose[n][1],atol=.0001), (name,n,'arm length')
@@ -48,11 +49,19 @@ def check_group(name, donor, armed, grip):
                 m = m @ local_matrix(p[n])
             return m
         wrist = hand(pose,'R')
-        assert np.linalg.norm(wrist[:3,3]-hand(old_pose,'R')[:3,3])<.09, (name,'wrist path')
+        knuckles = np.mean([pose['Bip01 R Finger'+i][1] for i in ('1','2')],axis=0)
+        palm = local_matrix(pose[ARM[-1]])[:3,:3] @ unit(knuckles)
+        assert palm @ unit(pose[ARM[-1]][1]) > np.cos(np.radians(1)), (name,t,'bent wrist')
         blade = unit((wrist @ local_matrix(pose['Weapon Bone']))[:3,1])
+        if suffix=='sword':
+            bend = unit(pose[ARM[2]][1]) @ local_matrix(pose[ARM[2]])[:3,:3] @ unit(pose[ARM[3]][1])
+            assert 17 < np.degrees(np.arccos(bend)) < 34, (exported,t,'elbow flexion')
+            assert blade[1]>.82 and abs(blade[0])<.22, (exported,t,'sideways blade')
+        else:
+            assert np.linalg.norm(wrist[:3,3]-hand(old_pose,'R')[:3,3])<.09, (name,'wrist path')
         worst_pitch = max(worst_pitch,abs(np.degrees(np.arcsin(blade[2]))))
         min_separation = min(min_separation,np.linalg.norm(wrist[:3,3]-hand(pose,'L')[:3,3]))
-    assert worst_pitch<8.5 and min_separation>10, (name,worst_pitch,min_separation)
+    assert worst_pitch<(32 if suffix=='sword' else 8.5) and min_separation>10, (name,worst_pitch,min_separation)
     print(name,'blade pitch <= %.1f deg, hands >= %.1f units apart'%(worst_pitch,min_separation))
 
 
@@ -63,8 +72,9 @@ if __name__=='__main__':
     stock=bank_for(args.meshes/'xbase_anim.kf')
     t=animation_keys(stock)['idle1h: start']
     grip={n:sample(ch,t) for n,ch in tracks(stock).items() if n=='Weapon Bone' or n.startswith('Bip01 R Finger')}
-    armed=bank_for(FOLDER/'requiem_crouch_armed.kf')
     base=bank_for(FOLDER/'zz_requiem_crouch_walk.kf')
-    for suffix in GAITS:
-        check_group('requiemcrouch'+suffix,base,armed,grip)
-    check_group('requiemcrouchforwarddress',bank_for(FOLDER/'requiemcrouchforwarddress.kf'),armed,grip)
+    for suffix in ('armed','sword'):
+        armed=bank_for(FOLDER/('requiem_crouch_'+suffix+'.kf'))
+        for gait in GAITS:
+            check_group('requiemcrouch'+gait,base,armed,grip,suffix)
+        check_group('requiemcrouchforwarddress',bank_for(FOLDER/'requiemcrouchforwarddress.kf'),armed,grip,suffix)

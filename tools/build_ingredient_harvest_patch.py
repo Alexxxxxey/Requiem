@@ -131,6 +131,7 @@ for key, value in pairs(cfg.plantChances) do
 end
 emit('pearl.ordinary', cfg.pearls.ordinaryChance)
 emit('pearl.black', cfg.pearls.blackChance)
+emit('flawlessPercent', config.crafting.gemstoneQuality.flawlessPercent)
 out:close()
 """ % (json.dumps(str(root / 'scripts/Requiem/balance_config.lua')), json.dumps(str(output))))
         executable = shutil.which('luajit')
@@ -142,7 +143,7 @@ out:close()
         for line in output.read_text().splitlines():
             key, value = line.split('\t')
             values[key] = float(value)
-    expected = {'maxCount', 'pearl.ordinary', 'pearl.black'} | {f'plant.{key}' for key in FAMILIES}
+    expected = {'maxCount', 'flawlessPercent', 'pearl.ordinary', 'pearl.black'} | {f'plant.{key}' for key in FAMILIES}
     if set(values) != expected:
         raise ValueError('Harvest balance family keys differ from the approved catalog')
     integer(values['maxCount'], 'maxCount', 1, 1)
@@ -306,9 +307,15 @@ def require_oaab(header):
 
 def pearl_record(values):
     ordinary, black = values['pearl.ordinary'], values['pearl.black']
-    positive = [value for value in (ordinary, black) if value > 0]
-    divisor = reduce(math.gcd, positive) if positive else 1
-    entries = [PEARL] * (ordinary // divisor) + [BLACK_PEARL] * (black // divisor)
+    flawless = values['flawlessPercent']
+    weights = {
+        PEARL: ordinary * (100 - flawless),
+        'requiem_gem_pearl_flawless': ordinary * flawless,
+        BLACK_PEARL: black * (100 - flawless),
+        'requiem_gem_blackpearl_flawless': black * flawless,
+    }
+    divisor = reduce(math.gcd, weights.values()) or 1
+    entries = [rid for rid, weight in weights.items() for _ in range(weight // divisor)]
     return list_record(PEARL_LIST, 100 - ordinary - black, entries)
 
 

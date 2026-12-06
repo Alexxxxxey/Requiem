@@ -18,7 +18,7 @@ local lastSignature = nil
 local function commitmentState()
     local tempo = I.RequiemAttackTempo
     if not tempo or type(tempo.getPowerMovementLockState) ~= 'function' then return nil end
-    local ok, state = pcall(tempo.getPowerMovementLockState)
+    local ok, state = pcall(tempo.getPowerMovementLockState, true)
     if not ok or type(state) ~= 'table' then return nil end
     return state
 end
@@ -39,6 +39,11 @@ local function enforceCommitment()
             controls.sideMovement = 0.0
             controls.run = false
             controls.yawChange = 0.0
+        elseif state.forwardLungeSpeed ~= nil then
+            controls.movement = state.forwardLungeSpeed > 0 and 1 or 0
+            controls.sideMovement = 0
+            controls.run = false
+            if cfg.lockYawDuringMovingCommitment ~= false then controls.yawChange = 0 end
         elseif state.runBurstActive == true then
             controls.movement = 1.0
             controls.sideMovement = 0.0

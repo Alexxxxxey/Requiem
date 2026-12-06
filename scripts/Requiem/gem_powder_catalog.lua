@@ -1,4 +1,4 @@
--- Requiem gem powders: four ordinary Morrowind gems and thirteen OAAB gems.
+-- Requiem gem powders: four Morrowind, five OAAB and three Tamriel Data gems.
 -- Stable ingredient identities shared by grinding content and the alchemy matrix.
 -- source/inputValue describe the original gemstone; powders belong to Requiem.
 local M = {}
@@ -49,17 +49,6 @@ M.powders = {
         },
     },
     {
-        key = 'amber', inputId = 'ab_ingmine_amber_01',
-        resultId = 'requiem_gem_powder_amber', nameKey = 'GemPowderAmber',
-        source = 'OAAB Data', inputValue = 75,
-        effects = {
-            { key = 'fortifyHealth', slot = 1, potency = 2 },
-            { key = 'healthRegeneration', slot = 2, potency = 2 },
-            { key = 'resistShock', slot = 3, potency = 1 },
-            { key = 'lingeringDamageHealth', slot = 4, potency = 1 },
-        },
-    },
-    {
         key = 'amethyst', inputId = 'ab_ingmine_amethyst_01',
         resultId = 'requiem_gem_powder_amethyst', nameKey = 'GemPowderAmethyst',
         source = 'OAAB Data', inputValue = 200,
@@ -82,9 +71,9 @@ M.powders = {
         },
     },
     {
-        key = 'blacktourmaline', inputId = 'ab_ingmine_blacktourmaline_01',
-        resultId = 'requiem_gem_powder_blacktourmaline', nameKey = 'GemPowderBlacktourmaline',
-        source = 'OAAB Data', inputValue = 125,
+        key = 'onyx', inputId = 't_ingmine_onyx_01',
+        resultId = 'requiem_gem_powder_onyx', nameKey = 'GemPowderOnyx',
+        source = 'Tamriel Data', inputValue = 100,
         effects = {
             { key = 'resistPoison', slot = 1, potency = 3 },
             { key = 'resistMagic', slot = 2, potency = 2 },
@@ -93,9 +82,9 @@ M.powders = {
         },
     },
     {
-        key = 'bluediamond', inputId = 'ab_ingmine_bluediamond',
-        resultId = 'requiem_gem_powder_bluediamond', nameKey = 'GemPowderBluediamond',
-        source = 'OAAB Data', inputValue = 300,
+        key = 'moonstone', inputId = 't_ingmine_moonstone_01',
+        resultId = 'requiem_gem_powder_moonstone', nameKey = 'GemPowderMoonstone',
+        source = 'Tamriel Data', inputValue = 200,
         effects = {
             { key = 'restoreMagicka', slot = 1, potency = 3 },
             { key = 'magickaRegeneration', slot = 2, potency = 3 },
@@ -104,9 +93,9 @@ M.powders = {
         },
     },
     {
-        key = 'firejade', inputId = 'ab_ingmine_firejade_01',
-        resultId = 'requiem_gem_powder_firejade', nameKey = 'GemPowderFirejade',
-        source = 'OAAB Data', inputValue = 150,
+        key = 'jade', inputId = 't_ingmine_jade_01',
+        resultId = 'requiem_gem_powder_jade', nameKey = 'GemPowderJade',
+        source = 'Tamriel Data', inputValue = 100,
         effects = {
             { key = 'resistFire', slot = 1, potency = 3 },
             { key = 'fortifyHealth', slot = 2, potency = 2 },
@@ -123,39 +112,6 @@ M.powders = {
             { key = 'meleeDamage', slot = 2, potency = 2 },
             { key = 'restoreStamina', slot = 3, potency = 2 },
             { key = 'lingeringDamageHealth', slot = 4, potency = 1 },
-        },
-    },
-    {
-        key = 'goldpearl', inputId = 'ab_ingmine_goldpearl_01',
-        resultId = 'requiem_gem_powder_goldpearl', nameKey = 'GemPowderGoldpearl',
-        source = 'OAAB Data', inputValue = 200,
-        effects = {
-            { key = 'healthRegeneration', slot = 1, potency = 3 },
-            { key = 'fortifyHealth', slot = 2, potency = 3 },
-            { key = 'waterBreathing', slot = 3, potency = 2 },
-            { key = 'resistMagic', slot = 4, potency = 1 },
-        },
-    },
-    {
-        key = 'peridot', inputId = 'ab_ingmine_peridot_01',
-        resultId = 'requiem_gem_powder_peridot', nameKey = 'GemPowderPeridot',
-        source = 'OAAB Data', inputValue = 150,
-        effects = {
-            { key = 'marksmanDamage', slot = 1, potency = 3 },
-            { key = 'movementSpeed', slot = 2, potency = 2 },
-            { key = 'restoreStamina', slot = 3, potency = 2 },
-            { key = 'resistPoison', slot = 4, potency = 1 },
-        },
-    },
-    {
-        key = 'reddiamond', inputId = 'ab_ingmine_reddiamond',
-        resultId = 'requiem_gem_powder_reddiamond', nameKey = 'GemPowderReddiamond',
-        source = 'OAAB Data', inputValue = 300,
-        effects = {
-            { key = 'meleeDamage', slot = 1, potency = 3 },
-            { key = 'impactResistance', slot = 2, potency = 3 },
-            { key = 'fortifyHealth', slot = 3, potency = 2 },
-            { key = 'fortifyStamina', slot = 4, potency = 2 },
         },
     },
     {
@@ -180,17 +136,12 @@ M.powders = {
             { key = 'lockpickingPrecision', slot = 4, potency = 1 },
         },
     },
-    {
-        key = 'tourmaline', inputId = 'ab_ingmine_tourmaline_01',
-        resultId = 'requiem_gem_powder_tourmaline', nameKey = 'GemPowderTourmaline',
-        source = 'OAAB Data', inputValue = 125,
-        effects = {
-            { key = 'resistPoison', slot = 1, potency = 2 },
-            { key = 'resistShock', slot = 2, potency = 2 },
-            { key = 'impactResistance', slot = 3, potency = 2 },
-            { key = 'staminaRegeneration', slot = 4, potency = 2 },
-        },
-    },
 }
+
+for _, gem in ipairs(M.powders) do
+    gem.flawlessId = 'requiem_gem_' .. gem.key .. '_flawless'
+    gem.inputNameKey = gem.nameKey:gsub('^GemPowder', 'Gem')
+    gem.flawlessNameKey = gem.nameKey:gsub('^GemPowder', 'GemFlawless')
+end
 
 return M

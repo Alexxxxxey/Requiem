@@ -50,14 +50,19 @@ local itemWorldSummary = {descriptionRecipients={
 
 -- Mining finds use the same input identities as forge grinding; no duplicate
 -- gemstone registry or extra content records. Numeric weights/counts live here.
+local gemstoneQuality = { flawlessPercent = 10, flawlessValueMultiplier = 2 }
 local miningGemInputs = {}
 for _,gem in ipairs(require('scripts.Requiem.gem_powder_catalog').powders) do
-    miningGemInputs[gem.key] = gem.inputId
+    miningGemInputs[gem.key] = gem
 end
 local function miningGem(key,weight)
-    return {id=assert(miningGemInputs[key], 'Unknown mining gemstone: '..key),
+    local gem = assert(miningGemInputs[key], 'Unknown mining gemstone: '..key)
+    return {id=gem.inputId, flawlessId=gem.flawlessId,
         weight=weight,count=1}
 end
+
+local commonMetalGemFinds = {chance=0.01,items={miningGem('garnet',50),
+    miningGem('onyx',30),miningGem('jade',20)}}
 
 local EMPOWERED_MAGICKA_MULTIPLIER = 1.5 -- shared normal/empowered casting cost
 local restorationHealing = { -- TEST / NOT FINAL; ordinary healing is living-only.
@@ -6301,6 +6306,7 @@ local config = {
     -- RequiemCrafting package is retired; all recipe/station/cost tuning lives
     -- in this same developer-facing balance file.
     mining = {
+        flawlessDiamondId = miningGemInputs.diamond.flawlessId,
         enabled = true,
         hitsPerYield = 2, orePerYield = 1, hitsToExhaust = 12,
         -- Exhaustion is permanent; no timer or native refill resets our state.
@@ -6314,33 +6320,34 @@ local config = {
         -- TEST / NOT FINAL. Roll once per successful ore payout, not each swing.
         -- Six payouts per vein give ~5.9/11.4/16.7/21.7/26.5% chance of a find.
         -- One find is one stone; six independent rolls, no refill or bonus reroll on load.
-        bonuses = {enabled = true, byMaterial = {
-            ironOre = {chance=0.01,items={miningGem('garnet',50),
-                miningGem('blacktourmaline',30),miningGem('tourmaline',20)}},
-            coal = {chance=0.01,items={miningGem('amber',100)}},
+        bonuses = {enabled = true, flawlessPercent = gemstoneQuality.flawlessPercent, byMaterial = {
+            ironOre = commonMetalGemFinds,
+            copperOre = commonMetalGemFinds,
+            coal = {chance=0.01,items={miningGem('onyx',100)}},
             silverOre = {chance=0.02,items={miningGem('amethyst',30),
                 miningGem('sapphire',30),miningGem('topaz',25),miningGem('emerald',15)}},
             goldOre = {chance=0.03,items={miningGem('emerald',20),
                 miningGem('sapphire',25),miningGem('topaz',25),miningGem('ruby',20),miningGem('diamond',10)}},
-            orichalcumOre = {chance=0.03,items={miningGem('peridot',40),
-                miningGem('topaz',25),miningGem('tourmaline',25),miningGem('ruby',10)}},
+            orichalcumOre = {chance=0.03,items={miningGem('jade',40),
+                miningGem('topaz',25),miningGem('onyx',25),miningGem('ruby',10)}},
             rawGlass = {chance=0.04,items={miningGem('emerald',25),
-                miningGem('sapphire',25),miningGem('firejade',25),miningGem('ruby',20),miningGem('bluediamond',5)}},
+                miningGem('sapphire',25),miningGem('jade',25),miningGem('ruby',20),miningGem('moonstone',5)}},
             rawEbony = {chance=0.05,items={miningGem('amethyst',30),
-                miningGem('diamond',25),miningGem('ruby',25),miningGem('reddiamond',10),miningGem('bluediamond',10)}},
+                miningGem('diamond',25),miningGem('ruby',25),miningGem('onyx',10),miningGem('moonstone',10)}},
             adamantiumOre = {chance=0.05,items={miningGem('diamond',35),
-                miningGem('reddiamond',25),miningGem('bluediamond',25),miningGem('firejade',15)}},
+                miningGem('ruby',25),miningGem('moonstone',25),miningGem('jade',15)}},
             -- Diamond veins already pay diamonds; pearls remain shell finds.
         }},
     },
     crafting = {
+        gemstoneQuality = gemstoneQuality,
         -- Approved base gold values; tools/build_resource_prices.py writes the
         -- narrow native main-addon overrides. Registry variants share a value.
         resourceValues = {
-            ironOre = 2, coal = 5, silverOre = 25, goldOre = 100,
+            ironOre = 2, copperOre = 5, coal = 5, silverOre = 25, goldOre = 100,
             orichalcumOre = 20, adamantiumOre = 50, rawEbony = 60,
             rawGlass = 100, rawStalhrim = 200,
-            ironIngot = 7, steelIngot = 20, silverIngot = 50, goldIngot = 200,
+            ironIngot = 7, copperIngot = 10, steelIngot = 20, silverIngot = 50, goldIngot = 200,
             orichalcumIngot = 45, adamantiumIngot = 125, ebonyIngot = 150,
             dwarvenIngot = 30,
         },
@@ -8696,7 +8703,7 @@ local config = {
             },
         },
         conjuration = {
-            boundWeaponEquip = { confirmationTimeoutSeconds=1.0, stanceGuardSeconds=0.35, retrySeconds=0.05 },
+            boundWeaponEquip = { confirmationTimeoutSeconds=1.0, stanceGuardSeconds=0.35, retrySeconds=0.05, dismissTimeoutSeconds=1.5 },
             statusRecordRetrySeconds = 1.0, -- UI-only dynamic timer request timeout
             -- Explicit first-pass economy. Mastery applies the multiplier from
             -- perks.conjuration.masteryCostMultiplier to the matching rank.
@@ -8836,6 +8843,7 @@ local config = {
         -- represented by an owned non-negative Speed stat adapter that is
         -- applied once on activation and refreshed only when source inputs
         -- actually change.
+        resourceGestures = { healthFraction = 0.10, magickaFraction = 0.10, fatigueFraction = 0.10, pollSeconds = 0.25 },
         movementControlScaleMin = 0.05,
         movementControlScaleMax = 3.00,
         -- Small epsilon used only for PLAYER raw-control ownership recovery. NPC
@@ -8990,12 +8998,10 @@ local config = {
         -- Lateral ground travel per one-handed animation cycle, in world units.
         crossoverRunLeftDistance = 182,
         crossoverRunRightDistance = 152,
-        -- Playback rate of the native equip segment and its fitted third-person pose.
-        oneHandedDrawSpeed = .70,
-        -- Presentation trial for straight running with a shield; Walk and strafe are independent.
-        shieldStraightRunEnabled = false,
-        -- World units per captured stride. Cadence follows ground speed.
-        shieldStraightDistance = {walkforward=130, walkback=113, runforward=228, runback=184},
+        -- Playback rate of the fitted third-person draw and return to the sheath.
+        oneHandedDrawSpeed = .315,
+        shieldDrawSpeed = .18,
+        -- World units per lateral shield stride.
         shieldStrafeDistance = {walkleft=111, walkright=109, runleft=182, runright=187},
         -- TEST: supplied Jog backward and settled +/-45 degree diagonal cycles.
         -- Presentation only; speed/backward penalty, controls and payment unchanged.
@@ -9094,6 +9100,9 @@ local config = {
         },
         sprintFatigueMultiplier = 2.00,
         sprintMinimumFatigue = 0.10,
+        -- A held Sprint may resume after exhaustion once small regeneration
+        -- pulses have accumulated. A fresh press uses the ordinary minimum.
+        sprintResumeFatigue = 2.0,
 
         -- v0.63g: active Dodge is an explicit ability, never a raw Athletics bonus.
         -- It is temporarily developer-unlocked until the Evasion/Light Armor perk
@@ -9330,7 +9339,6 @@ local config = {
         -- the other side; a shield can also be worn with an empty right hand.
         equipmentCompatibility = {
             shieldReplacesTwoHandedWeapon = true,
-            showRejectedEquipMessage = true,
             robeReplacesArmor = true,
             robeArmorSlots = {'Cuirass', 'LeftPauldron', 'RightPauldron', 'Greaves'},
             reconcileRetrySeconds = 0.10,
@@ -9340,13 +9348,10 @@ local config = {
         -- the new one instead of teleporting models in the hand.
         weaponSwapPresentation = {
             enabled = true,
-            -- z80zg: native-state-driven swap, matching the working reference mod.
-            -- Once the old weapon is fully sheathed, begin drawing the new one
-            -- immediately; retries continue until OpenMW confirms Weapon stance.
+            -- Extra delay after the real holster and native replacement.
             transitionDelay = 0.00,
             animationSpeed = 1.00,
             drawRetryInterval = 0.15,
-            equipFallbackSeconds = 0.50,
             maxPhaseSeconds = 4.00,
             debug = true,
         },
@@ -9762,6 +9767,7 @@ local config = {
         -- toward a fast decisive strike and a slower/heavier recovery.
         -- Forward travel of an upright one-handed opening cut (world units).
         -- Rebuild the ground cut KFs after changing the distance.
+        forwardPowerLungeDistance = 28.0, -- world units over the one-handed strike
         standingAttackStepDistance = 16.0,
         standingAttackStepSettleSeconds = 0.10, -- limit correction after the foot plants
         attackTempo = {
@@ -11331,6 +11337,7 @@ local config = {
     },
 
     alchemyMvp = {
+        ingredientTasteMultiplier = 0.5,
         maxPotionEffects = 3,
         -- Native base values; common plants, costly hearts/salts and potion prices stay unchanged.
         ingredientValueOverrides = {
@@ -11535,7 +11542,7 @@ local config = {
 
         -- All grindable gems and their powder outputs; shared craft receipts
         -- prevent overlap with the four ordinary gems in the base-game kit.
-        gemPowderTestBootstrap = { enabled = true, gemCount = 10, powderCount = 10 },
+        gemPowderTestBootstrap = { enabled = true, gemCount = 10, powderCount = 10, flawlessCount = 1 },
 
         -- Craft-test stock: all usable laboratory APPA and every INGR in Morrowind.esm.
         -- Skooma pipes are APPA but are not usable Requiem laboratory tools.

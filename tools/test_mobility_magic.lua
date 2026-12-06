@@ -156,6 +156,29 @@ local snapshot=movement.engineHandlers.onSave()
 movement.engineHandlers.onLoad(snapshot);movement.engineHandlers.onUpdate(1)
 near(movement.interface.getBreakdown().mobilityLoad,76)
 spells[target]={};movement.engineHandlers.onUpdate(1);near(movement.interface.getBreakdown().mobilityLoad,60)
+-- A stationary NPC keeps its sampled adapter but still sees fresh mobility
+-- magic on the normal four polls per second, even with no diagnostics.
+do
+ local core=package.loaded['openmw.core']
+ local pure=package.loaded['scripts.Requiem.pure_bonuses']
+ local getGMST,getSpells,getBonus=core.getGMST,Actor.activeSpells,pure.get
+ local getWalk,getRun,controls=Actor.getWalkSpeed,Actor.getRunSpeed,target.controls
+ target.controls={movement=0,sideMovement=0,run=false}
+ local gmsts,spellLists,bonusReads,nativeSpeeds=0,0,0,0
+ core.getGMST=function(...)gmsts=gmsts+1;return getGMST(...)end
+ Actor.activeSpells=function(...)spellLists=spellLists+1;return getSpells(...)end
+ pure.get=function(actor,...)
+    if select('#',...)==3 then bonusReads=bonusReads+1 end
+    return getBonus(actor,...)
+ end
+ Actor.getWalkSpeed=function(...)nativeSpeeds=nativeSpeeds+1;return getWalk(...)end
+ Actor.getRunSpeed=function(...)nativeSpeeds=nativeSpeeds+1;return getRun(...)end
+ for i=1,4 do movement.engineHandlers.onUpdate(.25) end
+ assert(gmsts==0 and spellLists==4 and bonusReads==4 and nativeSpeeds==0,
+    ('steady NPC polls: GMST=%d activeSpells=%d bonuses=%d nativeSpeeds=%d'):format(gmsts,spellLists,bonusReads,nativeSpeeds))
+ core.getGMST,Actor.activeSpells,pure.get=getGMST,getSpells,getBonus
+ Actor.getWalkSpeed,Actor.getRunSpeed,target.controls=getWalk,getRun,controls
+end
 movement.engineHandlers.onInactive();near(speed.damage,0);near(speed.modifier,0)
 report('PASS: whole movement NPC adapter consumes Mobility Load, preserves reported EAW, applies land/swim caps and Fatigue, save/load and cleanup')
 -- Creature baseline is untouched; reuse the adapter only for mobility load.

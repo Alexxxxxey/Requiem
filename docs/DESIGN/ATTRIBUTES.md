@@ -567,7 +567,7 @@ standard crime awareness still uses attributes, as already documented in
 [Stealth](STEALTH.md). The initial audit wrongly presented dormant native
 elemental-shield retaliation as an active owned feature. Cloaks use those
 effect IDs for presentation; the old retaliation adapter concerns actual native/
-foreign shields. Owned ingredient tasting only reveals slot1; the native
+foreign shields. Owned ingredient tasting reveals and applies slot 1 using the Requiem profile. The native
 ingredient formula is a passthrough for sources outside the owned catalogue,
 not the owned brewing or tasting mechanic.
 

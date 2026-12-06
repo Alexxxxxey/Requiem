@@ -10,30 +10,29 @@ local catalog = require('scripts.Requiem.loadout_table')
 local placement = require('scripts.Requiem.window_placement')
 local v2 = util.vector2
 
-return function(o)
+local M={gap=14}
+
+function M.build(o)
     local scale=math.min(1,o.width/660,o.height/360)
     local w,h=o.width/scale,o.height/scale
-    local compact=w<870 or h<475
-    local pad,gap=compact and 6 or 12,compact and 6 or 14
+    local gap=M.gap
     local paneW=math.floor((w-gap)/2)
+    local compact=paneW<460 or h<320
+    local pad,spacing=compact and 7 or 14,compact and 6 or 12
     local inner=paneW-2*pad
-    local titleH=compact and 25 or 34
-    local captionH=compact and 20 or 26
-    local tabY=pad+titleH+captionH
-    local tabH=compact and 26 or 32
-    local top=tabY+tabH+4
+    local titleH=compact and 25 or 36
+    local captionH=compact and 16 or 34
+    local tabY,tabH=45,compact and 26 or 35
+    local top=tabY+tabH+(compact and 4 or 8)
     local rowH,iconSize,rowFont=catalog.inventoryMetrics(compact)
-    local headH=compact and 22 or 26
+    local headH=compact and 21 or 28
     local commandStart=o.bottomHints and 2 or 1
     local commandH=#o.commands>=commandStart and (compact and 29 or 34) or 0
-    local statsH=inner<555 and 34 or 26
-    local footerH=math.max(statsH,commandH+((o.offer~='' or o.status~='') and 24 or 0))
-    -- Reserve reading space even with a full list. Hovering a different item
-    -- must not move the rows underneath the pointer.
-    local available=h-top-footerH-2*pad
-    local itemH=math.min(math.max(1,available-headH-3*rowH),
-        picker.readingHeight(available,headH+3*rowH,compact and 64 or 86,math.max(260,math.floor(available*.45))))
-    local listH=available-itemH
+    local stackedStats=paneW<560
+    local statsH=stackedStats and 33 or 24
+    local available=h-top-pad-statsH
+    local itemH=catalog.detailHeight(available,headH+3*rowH+spacing,compact)
+    local listH=available-itemH-spacing
     local page=math.max(1,math.floor((listH-headH)/rowH))
     local nodes,grips={},{}
     for i,side in ipairs(o.sides) do
@@ -41,18 +40,23 @@ return function(o)
         local active=i==o.focus
         local body={}
         local closeW=o.bottomHints and 0 or (compact and 64 or 84)
-        local title=o.text(prefix..'.title',side.label,pad,pad,inner-(i==2 and closeW or 0),titleH,
-            compact and 17 or 21,active and picker.accentColor or picker.selectedTextColor)
+        local labelX=compact and pad or paneW*(i==1 and .40 or .65)
+        local labelY=compact and 27 or 4
+        local titleW=compact and inner or labelX-pad
+        local title=o.text(prefix..'.title',side.label,pad,compact and 2 or 6,titleW-(i==2 and closeW or 0),titleH,
+            compact and 19 or 23,active and picker.accentColor or picker.selectedTextColor)
         body[#body+1]=title
         grips[i]=title
         if i==2 and not o.bottomHints then o.button(body,'close',o.closeCaption,paneW-pad-closeW,pad,closeW,titleH,o.close) end
 
         local section=side.tabs[side.category]
-        local label=o.text(prefix..'.category',section.label,pad,pad+titleH,inner,captionH,
-            compact and 13 or 15,picker.accentColor)
+        local labelW=paneW-pad-labelX
+        if i==1 then labelW=math.floor(labelW*.54) end
+        local label=o.text(prefix..'.category',section.label,labelX,labelY,labelW,captionH,
+            compact and 12 or 15,picker.accentColor)
         if i==1 then
-            label.props.size=v2(inner*.52,captionH)
-            local context=o.text('exchangeTitle',o.title,pad+inner*.52,pad+titleH,inner*.48,captionH,compact and 12 or 14)
+            local x=labelX+labelW
+            local context=o.text('exchangeTitle',o.title,x,labelY,paneW-pad-x,captionH,compact and 12 or 14)
             context.props.textAlignH=ui.ALIGNMENT.End
             body[#body+1]=context
         end
@@ -100,13 +104,14 @@ return function(o)
         list.events={mouseMove=async:callback(function() if o.current() then o.point(i) end;return false end)}
         body[#body+1]=list
 
-        local y=top+listH+4
+        local y=top+listH+spacing
         if i==1 then
+            local card={}
             if o.row then
-                local nameH=compact and 21 or 28
-                o.selectedItem(body,pad,y,inner,h-pad-statsH-y-4,nameH,compact and 14 or 17)
+                o.selectedItem(card,10,4,inner-20,math.max(1,itemH-8),compact and 19 or 28,compact and 14 or 18)
             end
-            body[#body+1]=o.footer(pad,h-pad-statsH,inner,statsH,inner<555)
+            body[#body+1]=o.panel('description',pad,y,inner,itemH,card)
+            body[#body+1]=o.footer(pad,h-2-statsH,inner,statsH,stackedStats)
         else
             local actionH=math.min(32,math.floor((itemH-4)/math.max(1,math.ceil(#o.actions/2))))
             for j,action in ipairs(o.bottomHints and {} or o.actions) do
@@ -143,3 +148,5 @@ return function(o)
     local root={name=o.name,type=ui.TYPE.Widget,layer='Windows',props={size=v2(o.width,o.height)},content=ui.content(nodes)}
     return root,grips,page
 end
+
+return M

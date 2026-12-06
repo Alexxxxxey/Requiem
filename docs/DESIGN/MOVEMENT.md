@@ -4,6 +4,71 @@ During a player jump, the physical attack button becomes available again
 after landing and releasing any press held in the air.
 [Airborne weapon input](COMBAT.md#airborne-weapon-input-and-alternating-one-hand-chops--2026-11-29).
 
+## Стойка при низком запасе сил
+
+IMPLEMENTED · 2026-12-06. Когда запас сил ниже 10% текущего максимума, персонаж в третьем лице на земле с убранным оружием за секунду сгибает колени, отводит таз назад и опирается ладонями на бёдра чуть выше коленей. Вдох длится 0,9 с, выдох — 1,5 с. На первом шаге руки и ноги освобождаются, наклон и дыхание на ходу задаёт корпус. Ранение и нехватка магии сохраняют старшинство. Порог задаётся в `movement.resourceGestures.fatigueFraction`.
+
+На трёх скелетах бедренные кости отходят от `Bip01 Spine`. Сначала наклоняется таз, затем рассчитывается сгиб коленей с закреплёнными лодыжками и ориентацией подошв, в конце подгоняются кисти. TESTED офлайн на экспортированных KF: положение и ориентация обеих стоп от входа до выхода, удержание кистей и движение плеч на дыхании. На мужской и женской моделях Robert проверен зазор между кожей кистей и бёдер на всём удержании. UNTESTED в игровом окне после исправления. [Стойка спереди и сбоку](../assets/low_fatigue_20261206/braced.webp).
+
+## Поза при критическом здоровье
+
+DECIDED / IMPLEMENTED · 2026-12-06. Когда у персонажа меньше 10% от текущего максимума здоровья и стойка `Nothing`, он сгибается и прижимает левую ладонь к животу. Ладонь остаётся на животе весь дыхательный цикл. При восстановлении до 10% во время удержания персонаж заканчивает текущий выдох и плавно выпрямляется. Если лечение пришлось на подъём руки, она сразу меняет направление. Поза доступна в третьем лице у игрока и NPC на земле во время обычной стойки, поворота, шага и бега. При развороте на месте в обе стороны клип ранения продолжает вести левую руку, корпус и голову с текущей фазы дыхания. Таз, ноги и свободная правая рука выполняют разворот. Боевые и магические стойки прерывают жест. Если оба ресурса критически низкие, общий контроллер завершает жест у виска и показывает ранение. После лечения при всё ещё низкой магии возвращается рука у виска. После загрузки позу определяют текущие ресурсы.
+
+Исходная поза взята из четырёхсекундного дубля Kimodo-SOMA-RP-v1.2 (seed 42). Левый локоть задаёт направление предплечья к противоположному бедру. Разворот ладони распределён через предплечье, кисть продолжает его линию. За 1,1 с вдоха грудная клетка раскрывается и плечи поднимаются, за 1,7 с выдоха корпус снова сгибается. В конце выдоха направление от таза к основанию шеи на человеческом скелете наклонено примерно на 16° вперёд. Для жеста у виска это около 3°. Порог здоровья задаётся в `movement.resourceGestures.healthFraction`.
+
+TESTED офлайн. Проверены три KF, опора стоп, удержание, обратный переход, контакт кисти с животом на мужской и женской моделях Robert. Проверки Lua покрывают порог с модификатором максимума, приоритет ранения и восстановление после прерываний. Для разворотов на 180° влево и вправо проверено совмещение KF на женском скелете. Lua-тест покрывает начало ранения во время поворота и непрерывность при смене направления. Старая поза видна на игровом снимке. UNTESTED в OpenMW для обновлённого запястья и дыхания. [Анимация на Robert](../assets/low_health_20261206/abdomen-hold.webp).
+
+## Жест при нехватке магии
+
+DECIDED / IMPLEMENTED · 2026-12-06. Когда у персонажа меньше 10% от текущего максимума магии и стойка `Nothing`, он слегка наклоняет корпус, опускает голову и касается правого виска. При восстановлении до 10% персонаж начинает опускать руку. Максимум учитывает модификатор. Пятсекундный клип Kimodo `requiemlowmagicka` применяется у игрока в третьем лице и у NPC с подходящим скелетом. Он занимает корпус и правую руку поверх обычной стойки, шага, бега или поворота. Ноги и левая рука продолжают текущее движение.
+
+Правая рука один раз поднимается к виску за две секунды и остаётся у головы всё время, пока магия ниже порога. Метки цикла ограничивают только удержание. После восстановления магии рука плавно опускается. Если магия пересекает порог во время подъёма или опускания, движение меняет направление из текущей позы. Оружейная и магическая стойки сразу прерывают жест. После загрузки показ определяется текущими магией и стойкой. Порог задаётся в `movement.resourceGestures.magickaFraction`.
+
+TESTED офлайн. Для всех трёх KF проверены опора и положение пальцев у виска на всём участке удержания. Lua-тест проверяет удержание дольше полного клипа, начало опускания ровно на пороге, смену направления в обе стороны и приоритет боевой стойки. UNTESTED в игровом окне. [Анимация на Robert](../assets/low_magicka_20261206/temple-touch.webp) · [Исходный дубль Kimodo](../assets/low_magicka_20261206/kimodo.bvh).
+
+## Стойка на месте с кулаками
+
+IMPLEMENTED, 2026-12-06. Стойка с пустыми руками использует опору, поворот
+корпуса, дыхание и левую руку из одноручной стойки без щита. Правый локоть
+ближе к боку и согнут примерно на 36°, кисть немного впереди бедра. Обе кисти
+сжаты в кулак. Цикл длится 2,67 с. Блок стоя поднимает руки из этой позы и
+возвращает их обратно. [Стойка, бег вперёд и в сторону](../assets/boxing_idle_20261205/free-right-arm.webp).
+
+IMPLEMENTED, 2026-12-06. Когда игрок готовит пустые руки от третьего лица,
+отрезок `handtohand: equip start → equip stop` отсчитывает штатное время
+готовности к удару с нулевой маской костей. Сразу видна выбранная стойка
+`idlehh` или текущий шаг с кулаками. Lua-тест проверяет маску и параметры
+воспроизведения стоя, на шаге, в беге и в приседе.
+
+TESTED офлайн. Для трёх скелетов проверены сгиб правого локтя, положение кулака и стык с блоком. UNTESTED в графическом OpenMW. Пересборка — `python3 tools/build_boxing_idle.py EXTRACTED_MESHES`.
+
+<a id="шаг-и-бег-с-поднятыми-кулаками"></a>
+
+## Шаг и бег в рукопашной стойке
+
+IMPLEMENTED, 2026-12-06. В боевой стойке с пустыми руками движения от третьего
+лица повторяют анимации одноручного меча со свободной левой рукой. Для шага,
+бега, поворотов и приседа сохраняются исходные шаги и движение корпуса. Обе кисти сжаты.
+При прямом и обычном боковом движении работает собственный цикл OpenMW
+для кулаков. На диагонали и при альтернативном приставном шаге контроллер
+меча накладывает две синхронные дорожки для корпуса с левой рукой и для
+правой руки. Движок продолжает отсчитывать исходный шаг и его звуки. На шаге, беге и спринте правая рука повторяет свободный мах левой через половину цикла. Плоскость маха следует повороту плеч. В приседе локтю оставлен запас для поднятого колена. Сохраняются варианты для платья.
+
+Прыжки с места, с шага и разбега используют варианты одноручного оружия.
+На отскоках с места и из бокового движения совпадают выбор опорной ноги и
+фаза шага. При плавании с пустыми руками используется одноручный гребок
+с поправкой положения пустой правой руки. В блоке руками по-прежнему
+управляет рукопашная защита. Начало подъёма блока в приседе приподнято,
+чтобы предплечье проходило выше бедра на беге назад.
+
+TESTED офлайн. Для трёх скелетов сверена 71 группа на каждом, длительности,
+звуки шагов и позы в 41 точке каждого клипа. Отдельно проверены переходы
+блока на моделях Robert и выбор анимаций в Lua. UNTESTED в графическом
+OpenMW. [Стойка и бег с новой правой рукой](../assets/boxing_idle_20261205/free-right-arm.webp).
+
+Пересборка — `python3 tools/build_fist_gaits.py EXTRACTED_MESHES`.
+Проверка с исходным прыжком — `python3 tools/test_fist_gaits.py --meshes EXTRACTED_MESHES`.
+
 ## One-handed sprint carry — 2026-12-02
 
 DECIDED / IMPLEMENTED. In third-person forward Sprint the drawn one-handed
@@ -124,7 +189,16 @@ local positions. A relaxed lateral crossover also clears the tower shield.
 
 Armed Sneak selects 12 shield-specific variants. They retain the low hip
 position and original foot contacts while distributing the lean along the
-spine. During sword actions, jumps, landings, Sprint, hit reactions and
+spine. The left arm uses the ordinary lowered shield carry, with the fingers
+closed around the grip and the forearm inside the strap. The arm swing follows
+the crouched gait's left footfall. The right arm uses the one-handed crouched
+sword pose through the whole stride. TESTED in OpenMW 0.51 on a bare-shouldered
+male Dunmer with a steel longsword and shield, walking and running on four axes
+and four diagonals. [Shield grip](../assets/armed_sneak_20261130/shield-crouch-grip.jpg) ·
+[Eight directions](../assets/armed_sneak_20261130/shield-crouch-directions.jpg) ·
+[Sword grip from the side](../assets/armed_sneak_20261130/shield-crouch-sword.jpg).
+
+During sword actions, jumps, landings, Sprint, hit reactions and
 Dodges, a silent third-person torso clip follows the current action time,
 including held frames and jumps between follow-throughs. During Sprint the carry above supplies the arms. Other actions use their
 original arms. The source action owns contact, movement and sounds.
@@ -163,31 +237,40 @@ ground cycle, including the native backward run and Requiem jog.
 [Current shield facing during a sidestep](../assets/shield_ground_20261201/facing.webp).
 [Standing, walking and running through Guard in OpenMW](../assets/shield_ground_20261201/shoulders.webp).
 
-## Straight walk and trial run with a shield
+<a id="straight-walk-and-trial-run-with-a-shield"></a>
 
-DECIDED / IMPLEMENTED. In third person, a player with a drawn one-handed
-melee weapon and an equipped shield uses the relaxed `idle (4)` stance from
-Sword and Shield Pack. Straight forward and backward Walk each use their
-own capture. The existing ground carry owner fits the two footfalls
-to the actor's current speed and matches the supporting leg when moving
-between a straight stride and a strafe. Both forward walking diagonals use
-the forward capture and both rear walking diagonals use the backward capture.
-OpenMW turns the stride to the direction of travel. Adding or releasing the
-side key during the same forward or backward step keeps its phase. A pure
-sidestep uses its lateral capture. Guard can raise the left arm during the stride.
+## Shared straight sword, shield and bow strides — 2026-12-03
 
-| Motion | Source FBX suffix | Cycle at 30 Hz | Travel in game units |
-|---|---|---:|---:|
-| Standing | idle (4) | 75 intervals | 0 |
-| Walk forward | walk | 33 | 130 |
-| Walk backward | walk (2) | 38 | 113 |
-| Run forward | run | 21 | 228 |
-| Run backward | run (2) | 16 | 184 |
+DECIDED / IMPLEMENTED. In third person, forward and backward Walk and Run
+use the legs of a character carrying a one-handed weapon with a free left
+hand. On each skeleton the shield groups name the same entrance, loop and
+two foot plants in the sword KF. The native movement clock supplies speed
+and footsteps. The bow bake takes the same leg trajectories and root travel
+into its bow groups and emits one sound per plant. All three loadouts enter
+the backward run on the native clock and switch to Jog on the same foot phase.
 
-The author rejected the two straight Run captures after in-game review.
-`movement.shieldStraightRunEnabled = false` restores the previous forward
-and backward runs. The stance, straight Walk and four shield strafes remain
-enabled, with the shield arm following the carry and Guard poses above.
+Forward Run, backward Run and the backward Jog carry the rib cage at the
+turn and inclination sampled from the relaxed shield idle on the same rig.
+The two chest joints share the turn above the moving hips. At a lateral walk
+or run the chest and shoulders use the standing heading while the torso leans
+over the supporting foot. The lowered shield and Guard use the same shoulder
+frame. [Standing and all four running directions from behind](../assets/shield_ground_20261201/standing-run-facing.gif).
+
+The lowered shield and Guard follow the shoulders on this gait clock. The
+bow keeps its own standing grip and shoulder angle. Shield idle still uses
+`idle (4)` from Sword and Shield Pack. Shield walking diagonals follow the
+engine-selected forward or backward step. Pure strafes retain their lateral
+captures and distance-based cadence. Sprint and crouch have their own groups.
+
+TESTED in OpenMW 0.51 on the common player body with a steel longsword,
+the same weapon with a steel shield, and a steel longbow. Each loadout walked
+and ran forward and backward under player movement controls. All three
+third-person rigs passed the stride, grip and shield Guard checks. At 101
+samples per clip, the largest difference between the sword and bow hip, knee,
+ankle or toe joint positions was 0.021 game units.
+[Side-by-side playback](../assets/shield_ground_20261201/shared-straight-footwork.webp).
+
+The December 1 shield Walk/Run capture trial is archived below.
 
 TESTED in isolated OpenMW 0.51 with a steel longsword and steel shield on
 male and female Dunmer and a male Argonian. The five clips played through
@@ -248,13 +331,71 @@ forward sneak, and switching from first person back to third person while
 holding Guard. The dagger also retained its stance and lateral walk. The
 shield case retained its separate stance. [In-game sidestep](../assets/ground_carry_20261128/guard-footwork.webp).
 
+## Diagonal bow movement — 2026-12-03
+
+DECIDED / IMPLEMENTED. The four diagonal jumps each have a walk and a run
+take. The last grounded direction selects both the longitudinal and lateral
+shield donors. Their start, apex, contact and recovery poses are matched by
+phase. The tuck uses both donors and the final plant comes from the foot on
+the side of travel. Holding the diagonal resumes the forward or backward gait
+at that foot's plant. Releasing it plays the short grounded recovery.
+
+During diagonal Run with the bow drawn, a torso-only clip follows the current
+forward, backward or backward Jog clock. It spreads the turn between the waist,
+ribs and neck. The head keeps its bearing and the arms follow the rib cage.
+The posture yields when an action takes the arms or the character jumps.
+
+TESTED in OpenMW 0.51 on a female Dunmer with a steel longbow. All eight
+takeoffs, landings and returns to diagonal locomotion were recorded from the
+front. Offline checks on three body rigs cover the timing, distinct knee tuck,
+landing foot, bow clearance and distribution of the torso turn. Across 65 samples of forward Run on
+the female rig, the peak twist from pelvis to lower ribs on the left diagonal
+fell from 102.5° to 21.1° with OpenMW's settled 45° leg turn applied.
+[Jump comparison](../assets/bow_20261202/diagonal-bow-jumps.webp) ·
+[Waist during Run](../assets/bow_20261202/diagonal-run-waist.jpg).
+
+## Standing bow jump — 2026-12-03
+
+IMPLEMENTED / TESTED. A third-person player jumping in place with a drawn bow
+takes off from the standing bow stance. Both knees tuck, with a slightly
+higher rear foot. Both ankles return to the idle footprints at contact and
+the legs absorb the landing. The shared jump controller follows the actual
+ascent, descent and touchdown on the shield standing jump's phase markers.
+Input held after takeoff resumes movement once the feet have settled.
+
+OpenMW 0.51 playback on a female Dunmer covered a stationary jump with Run
+released and held, and a forward input during flight. Three exported body
+rigs passed the footprint, tuck, grip and knee clearance checks.
+[Standing jumps before and after](../assets/bow_20261202/standing-bow-hop.webp).
+
+## Backward and sideways bow jumps — 2026-12-03
+
+DECIDED / IMPLEMENTED. With a drawn bow, a third-person player jumping
+straight backward, left or right uses the matching shield leg
+motion at the takeoff speed. Six bow clips retain the shield take's start,
+apex, contact and recovery timing. The upper body carries the bow in the
+left hand using the standing bow pose. The last grounded input chooses the
+clip and native physics determines when the feet touch down. A held side
+step resumes at its landing foot's plant. Releasing it plays the planted
+end of the same jump. First person uses the native bow arms.
+
+TESTED in OpenMW 0.51 on the common player body with a steel longbow. All
+six takeoffs returned to the matching gait after touchdown. Rear diagonals,
+releasing the lateral input in flight, switching to first person and back in
+flight, and a forward walking jump were also exercised. Offline checks on
+all three body banks compare both feet in world space with the shield take
+and check that the bow clears the legs throughout the jump.
+[Six jumps before and after](../assets/bow_20261202/directional-jumps.webp).
+
 ## One-handed jumps and running footwork — 2026-11-30
 
 DECIDED / IMPLEMENTED. In third person a drawn one-handed melee weapon and
 an empty left hand use the sheathed jump from a standstill, a walk or a run.
 Forward and rearward running diagonals use their respective forward and
-backward takes. The right hand grips the weapon through the same wrist path.
-Forearm and wrist rotation keep the blade outside the chest and face.
+backward takes. The armed elbow bends in the plane of the grounded low
+guard. The wrist stays straight as the arm swings. During running jumps the
+upper arm opens to clear the ribs and the forearm keeps a small, fixed roll.
+[Three jumps at half speed](../assets/armed_jump_20261130/sword-elbow.webp).
 Pure left and right jumps use the corresponding armed walk or run as the
 takeoff stance. The hips, knees and toes keep that stance's facing as the
 legs tuck. The foot on the destination side makes the first landing contact.
@@ -320,6 +461,11 @@ A diagonal uses its actual heading and the closest of the four clips. Equal
 components select the forward or backward clip. Walking and running use
 the same timing at 1×. The ordinary forward and backward steps keep the
 right foot, knee and weapon hand ahead through takeoff, flight and landing.
+
+With a drawn bow, the forward and backward third-person steps lead with the left
+leg throughout. They use the shield step’s lower-body motion and timing and
+the bow idle’s grip and upper-body stance on each rig.
+[Forward and backward bow steps](../assets/standing_dodge_20261130/bow-left-lead.gif).
 
 DECIDED / IMPLEMENTED — 2026-12-02. With a drawn one-handed melee weapon
 and an equipped shield, the two straight third-person steps lead with the left
@@ -400,13 +546,30 @@ the movement key and keeping it held on female humanoid and Argonian runs.
 The exported common and beast tracks also match the source pose at each
 sampled entry. [Both transitions in OpenMW](../assets/standing_dodge_20261130/strafe-to-dodge.webp).
 
+<a id="crouched-bow-travel"></a>
+
+## Crouched bow travel — 2026-12-03
+
+DECIDED / IMPLEMENTED. Third-person Sneak Walk and Run with a drawn bow
+use the corresponding sheathed Sneak cycles, including their head, torso,
+both arm swings, footfalls and entrances. This includes the slow forward
+dress stride. The bow stays attached to the left hand with closed fingers.
+The ordinary moving-shot spine split is preserved when exporting the shared
+stride. Diagonal input uses the same forward/backward carriers as before.
+A bow-specific arm pose during travel is deferred. TESTED in OpenMW 0.51 on
+a bare-shouldered female Dunmer with a steel longbow at both speeds in eight
+directions. [Four cardinal views at each speed](../assets/bow_20261202/sneak-unarmed-base.jpg).
+
 ## Armed Sneak walk and run — 2026-11-30
 
 DECIDED / IMPLEMENTED. In third person the player uses the existing sheathed
-Sneak walk and fast Sneak run with a drawn weapon. The feet, torso, free arm
-and weapon-hand path follow the source gait. The right fingers close around
-the grip and the forearm and wrist share the rotation that keeps a long
-weapon close to horizontal. Two-handed melee weapons travel in the right hand.
+Sneak walk and fast Sneak run with a drawn weapon. The feet, torso and free
+arm follow the source gait. With a one-handed blade and an empty left hand,
+the right arm uses the low guard. In the kneeling idle the elbow flexes 23°,
+the wrist stays straight, and the blade points 9° outward from forward.
+During a stride the hand clears the advancing knee; the blade lifts most on
+the leftward run. [Shirtless rear and side views](../assets/armed_sneak_20261130/sword-crouch.jpg).
+Two-handed melee weapons travel in the right hand.
 The one-knee idle, short stationary turning steps and the existing forward
 dress stride have matching grips. Diagonals follow the engine's forward or
 backward gait selection. Timing, footfalls and travel speed follow the
@@ -425,7 +588,11 @@ stride. [In-game comparison](../assets/armed_sneak_20261130/carry.webp).
 
 DECIDED / IMPLEMENTED. When the player stops on land with a drawn one-handed
 melee weapon and an empty left hand, the right hand settles beside the thigh.
-The grip matches the walk and the weapon points forward, close to horizontal.
+The wrist follows the line from elbow to knuckles. The blade points forward
+with its tip 5–7° above horizontal through the idle breathing cycle.
+The same wrist alignment applies to turns, walking, running, sprinting,
+sneaking, jumping, standing dodges and the one-handed swimming carry.
+[In-game stance comparison](../assets/ground_carry_20261128/one-hand-grip-comparison.jpg).
 The 2026-11-30 stance takes its ankle spacing and knee flexion from the last
 source frame before the right foot lands in the rightward Run. The ankles
 are about 26 game units apart laterally, with the right 18 ahead of the left.
@@ -456,23 +623,193 @@ and through the lateral entrances.
 IMPLEMENTED / TESTED in OpenMW 0.51. When the standing player draws a
 one-handed melee weapon in third person with an empty off hand, the right
 foot steps forward during the reach. Both knees bend toward the toes.
-The fingers close around the sheathed grip before OpenMW transfers the
-weapon to the hand. At that instant the belt and hand sockets coincide in
-position and orientation. The hand draws outward under the shoulder, then
-settles beside the thigh in the first pose of the one-handed idle.
+The right palm turns toward the waist and the fingers close as they reach
+the hilt. The scabbard pivots at a fixed suspension point on the hip. The left hand stays near the casing. At attachment the hilt transfers
+to the same grip used in the one-handed idle. It stays fixed in the closed
+hand for the entire pull and recovery. At contact the right shoulder is relaxed,
+the upper arm hangs alongside the ribs and the forearm reaches almost horizontally
+across the waist. The elbow then leads outward and upward. The shoulder stays
+close to its resting height. Once the hand grasps the hilt, wrist bend stays
+below 20° and eases to zero as the blade settles beside the thigh.
+[Current draw at half speed](../assets/ground_carry_20261128/one-hand-grip-draw.webp).
+The grounded lower spine retains
+the foot placement as the sword settles into the existing guard beside the thigh.
 
-`movement.oneHandedDrawSpeed` scales native equip playback to 0.70.
-At normal action speed OpenMW attaches the weapon to the hand at 0.29 s and the draw
-ends at 0.67 s. During movement the arms follow the equip clock. The belt
+`movement.oneHandedDrawSpeed` scales native equip playback to 0.315.
+At normal action speed OpenMW attaches the weapon to the hand at 0.63 s and the draw
+ends at 1.48 s. During movement the arms follow the equip clock. The belt
 follows the same extraction while the legs retain the current gait phase.
+Both draw KF banks use a zero-duration entry blend so the moving belt and
+the hilt reach each sampled pose together.
+
+In Sneak the same native equip clock drives a draw from the hip. The player
+stays on one knee at rest and can start or stop a crouched step during the
+pull. Drawing during an established stride keeps the outgoing supporting-foot
+phase even if the native equip request removes the lower-body clip. The legs
+continue on the Sneak gait clock through direction changes and recover into
+armed Sneak when equip ends. The hilt meets the belt socket at attachment. The hand settles into
+the blade or other one-handed crouch grip according to the equipped weapon.
+[Stationary and stepping draws, shirtless in OpenMW](../assets/armed_sneak_20261130/one-hand-draw.webp).
 
 OpenMW checks covered a steel longsword and iron dagger, a shield and first
 person. Walking checks included forward and sideways movement, changing
 direction, starting and stopping during the draw. Export checks on the male, female and
 beast rigs cover both knees, wrist flexion, lateral travel, the grip transfer
 and the final idle pose. Blade clearance was checked against the bare humanoid
-meshes. [In-game playback](../assets/ground_carry_20261128/one-hand-draw.webp)
-and [adjacent frames at attachment](../assets/ground_carry_20261128/one-hand-draw-contact.jpg).
+meshes. The inward grip was checked on the shirtless player from the front
+and back. The asset check also measures the palm direction at the belt and
+the finger positions around the hilt. Earlier shoulder and scabbard reviews include
+[in-game playback](../assets/ground_carry_20261128/one-hand-draw.webp),
+[grip pose before and after at frame 19](../assets/ground_carry_20261128/one-hand-draw-shoulder.jpg),
+[slow replay with the shoulders visible](../assets/ground_carry_20261128/one-hand-draw-slow.gif),
+[all 49 wrist frames](../assets/ground_carry_20261128/one-hand-draw-wrist-frames.jpg)
+and [the same full-extension frame before and after](../assets/ground_carry_20261128/one-hand-draw-posture.jpg).
+
+### Returning a one-handed weapon to its sheath
+
+IMPLEMENTED / TESTED in OpenMW 0.51. In third person, with an empty off hand,
+the player guides the weapon from the low guard back along the draw path. The
+left hand guides the casing at the hip. The native unequip clock transfers the
+model when the hilt is seated, about 0.85 s into the 1.48 s action. The fingers
+then release. Sneaking uses a separate upper-body pose fitted to the kneeling
+stance. While walking, the feet follow the current stride even if the player
+starts or stops partway through the action. [Standing and crouched playback](../assets/armed_sneak_20261130/sword-sheathing.webp).
+
+When sheathing during a sideways Sneak step, the feet keep their stride phase
+through the change to the unarmed gait. If OpenMW turns the player toward
+travel, the hips, torso and head ease into the matching sheathed strafe.
+With movement driven by animation, each sheath position also carries the
+stride's root displacement. Checked in OpenMW 0.51 at both Sneak speeds
+while holding right. [Rightward step before and after](../assets/armed_sneak_20261130/rightward-stow.webp).
+
+### Right-hip axe and mace
+
+DECIDED / IMPLEMENTED. The third-person player carries one-handed axes on the
+front of the right hip with the head at belt height. The blade extends forward
+and inward across the hip. From the front, the butt of the haft angles
+slightly away from the thigh and ends above the knee on the iron model. The right hand
+grasps the haft below the axe head and slides towards the wield grip on the lift. One-handed
+maces hang head down and the hand takes the raised handle. Stowing reverses
+the grip change. Both use the ground transfer owner's native attachment clock,
+gait masks and sequential shield timing. The equipment change also restores
+the other shared carry socket. Daggers retain their current transfer.
+
+The axe anchor now sits five pelvis units further back and two further inward.
+The favorite and equipped meshes use the same transform. During the weapon
+phase the hand reaches the haft below the blade before the shoulders settle into the armed
+stance. Standing shoulder rotation on the female draw peaked around 83° in the
+previous export and now finishes around 38° without overshooting. All 36 axe
+transfers passed the exported handoff and shoulder checks across the three rigs.
+This revision has been reviewed on the Robert female mesh. In-game belt clearance
+with clothing and larger axe heads still needs visual confirmation.
+[Torso comparison before the hand was lowered](../assets/ground_carry_20261128/axe-hip-transfer-comparison.gif).
+
+The belt grip sits nine mesh units lower along the haft than in the torso comparison.
+The right shoulder follows the reaching hand when the lower grip requires more
+extension. [Previous and revised hand contact on the iron axe](../assets/ground_carry_20261128/axe-haft-grip.png).
+
+At belt contact the right elbow travels slightly behind the hip and the palm
+tilts around the grasp on the haft. The standing female draw measures about
+51° between the forearm and palm, down from 82°. The tilt eases out during
+the lift and returns on stow. [Side view at contact, before and after](../assets/ground_carry_20261128/axe-wrist-contact.png).
+
+The mace hangs nearly vertical against the right hip, with its head tilted 9°
+back from vertical. The right hand takes the raised grip, draws it back and out
+past the thigh, and brings the head forward in a low arc. Stowing follows the
+arc back to the belt. The reference recording shows the draw. The favorite
+uses the same belt socket orientation and position as the equipped mace.
+[Previous and revised iron mace draw and stow](../assets/ground_carry_20261128/mace-hip-transfer-comparison.gif).
+
+The previous placement was TESTED in OpenMW with the iron war axe and iron mace on a bare-shouldered
+male Dunmer, standing and kneeling. Both completed a forward crouch-run
+draw and stow with the iron shield. The exported hand and belt transforms
+were checked at all 72 native handoffs across the male, female and beast
+banks. Female and beast silhouettes, larger weapon models and side-running
+clearance are UNTESTED in game.
+[Previous axe placement in OpenMW, front and three-quarter views](../assets/ground_carry_20261128/axe-belt-front.jpg).
+[Earlier axe and mace comparison](../assets/ground_carry_20261128/right-hip-axe-mace.jpg).
+
+### Independent shield equipment and favorite carry
+
+In third person, changing only the shield while the weapon stance stays active
+plays the shield phase on the left arm. Taking, stowing and replacing a shield
+use the existing shield timing. The committed equipment slots remain authoritative.
+A removed shield is visible until it reaches the back. A replacement stows the
+previous shield before drawing the new one. Changing stance, view or right-hand
+equipment interrupts the independent transfer. Grounded standing and kneeling
+have their own clips; walking and running keep control of the legs.
+During a standing shield-only change, the left arm performs the transfer while
+the grounded combat stance continues to pose the feet, torso and weapon hand.
+The Lua regression covers taking, swapping, stowing and the final hand reset.
+Visual confirmation of the standing pose is pending.
+
+Favorite weapons and shields in the player's inventory use independent cosmetic
+attachments. Each family shows one representative; an equipped member takes
+precedence. Inventory and enchanted-item pins share the existing restack identity
+when the Favorites interface is available. The cosmetic model uses the installed
+sheathed mesh if present. First person hides the body display. The player retains
+the original item's inventory count, slot state and combat properties.
+
+TESTED in OpenMW on a male Dunmer: two pinned swords, a mace and a shield with
+empty slots; equipping and removing a shield with a drawn sword; replacing the
+iron shield with a steel shield. Automated checks also cover unpinning, losing a
+stack, reversing a transfer, kneeling, view changes and state reconstruction.
+[Empty hands, equipped shield and shield stowed with sword drawn](../assets/shield_ground_20261201/favorites-and-shield.jpg).
+
+### One-handed weapon and shield transfer
+
+DECIDED / IMPLEMENTED. The third-person player draws the weapon from the hip
+while the shield stays on the back. After the sword hand settles, the left
+hand takes the shield around the left side. Stowing reverses those actions.
+Both directions follow the native equipment clock. The sword uses the same
+tempo as the empty-offhand transfer on both sides of native attach/detach
+(`movement.oneHandedDrawSpeed = .315`). Only the additional shield phase,
+including the handoff pause, uses `movement.shieldDrawSpeed = .18`. At normal
+speed the sword occupies about 1.48 s and the shield adds about 0.78 s.
+
+Both shield attachments trace the visible plate through the complete clip,
+including its first and last samples. After a completed transfer a short
+release holds the outgoing arm pose while resetting the hidden attachment.
+The ground carry prepares the receiving shield stance underneath the draw.
+An interrupted transfer uses the existing socket reset.
+
+The transfer keeps the left arm until the mount reset finishes. Starting it
+releases an existing shield Guard, including its gait pose or lowering clip.
+A held Guard input is sampled again after drawing. Releasing it during the
+transfer discards the tap. Stowing ends with the shield on the back even if
+Guard stays held. OpenMW 0.51 tests covered a tap during draw and stow,
+holding through draw and stowing from READY, with a steel longsword and iron
+shield. Standing and kneeling both reached Guard only after the mount reset.
+[Guard after drawing and shield after stowing](../assets/shield_ground_20261201/shield-block-transfer.jpg).
+
+A physical attack pressed during the third-person one-handed draw requires
+a fresh press after the transfer. With a shield this includes the shield
+pickup and mount reset. Attack Tempo and Combat Stamina consume the same
+transfer state before starting their clocks, so the press cannot spend attack
+Fatigue or trigger the forward burst of a running Power attack. OpenMW 0.51
+confirmed all four combinations of standing/forward Run and steel longsword
+with/without iron shield. Only the fresh hold after drawing started a Power
+attack and incurred its cost.
+
+Standing, walking, running, kneeling and crouched travel share the sequence.
+In motion the arms follow the equipment clock and the sheath follows the
+blade portion of that clock. The legs continue on the gait phase. Lateral
+shield strides use their own displacement, and crouched lateral stow uses
+the existing turn compensation. Jumping hands the body to the jump animation.
+
+TESTED in OpenMW 0.51 with a steel longsword, iron shield and bare shoulders.
+In the final slowed standing run the draw passed directly into its release and
+shield stance; sheathing passed directly into its release and idle.
+[Slowed in-game sequence](../assets/shield_ground_20261201/shield-transfer-handoff-openmw.webp).
+The run covered both directions at rest, movement starting and stopping,
+running, kneeling, crouched lateral travel and a jump interrupting a transfer.
+Timed in OpenMW standing and kneeling. The empty-offhand transfer took
+1.48 s, the shielded sword phase 1.47–1.50 s, and the complete shielded
+transfer 2.26–2.28 s at the sampled frame rate.
+Exported tests on the male, female and beast rigs cover both sockets, the
+fixed grip, the order of the motions and the seven clips on each rig.
+[In-game frames](../assets/shield_ground_20261201/shield-transfer-openmw.jpg) ·
+[Front and rear model playback](../assets/shield_ground_20261201/shield-transfer-preview.webp).
 
 ### Standing one-handed turns
 
@@ -485,8 +822,8 @@ the lifted foot's arc. Native heading and camera input remain immediate.
 
 The ground carry owner follows the native armed turn group and its speed.
 The animation adds no planar travel. When the turn stops, the ordinary
-one-handed guard resumes. Walking, attacking, using a shield, and switching
-to first person keep their existing poses. Footstep sounds use the stock
+one-handed guard resumes. Walking, attacking and switching to first person keep their existing poses.
+Equipping a shield selects the shield turn described below. Footstep sounds use the stock
 turn markers; the extra short steps have no individual sound cues.
 
 TESTED in OpenMW 0.51 on both humanoid rigs and the Argonian rig. Tests
@@ -495,6 +832,26 @@ a shield, a claymore and a first-person switch. The exported cycles were
 also checked for world-space foot contact and continuity on reversal.
 [Both directions in OpenMW](../assets/ground_carry_20261128/one-handed-turn.webp).
 
+### Повороты на месте со щитом и луком
+
+DECIDED / IMPLEMENTED, 2026-12-05. В третьем лице поворот с обнажённым
+одноручным оружием и щитом начинается из стойки со щитом, с луком — из
+конечной позы извлечения лука. За два коротких шага персонаж поворачивается
+на 60°. Первой переступает нога со стороны поворота. Опорная стопа остаётся
+на земле, а корпус сохраняет разворот своей стойки.
+
+У игрока со щитом общий обработчик поворотов следует за направлением и
+скоростью OpenMW. При смене направления он продолжает движение с той же
+поднятой стопы. Блок использует отдельную анимацию левой руки на текущей
+фазе шага. Для лука используются штатные группы `turnleftbow` и
+`turnrightbow`, со звуками приземления каждой стопы.
+
+TESTED офлайн на трёх скелетах. Проверены начало и конец цикла, положение
+стопы и носка в опоре, хват и траектории в обе стороны. Проверки щита
+охватывают также подъём, отдачу и удар из блока, у лука проверены натяжение
+тетивы и расстояние до ног. UNTESTED в графическом OpenMW.
+[Превью игровых анимаций на модели Robert](../assets/ground_carry_20261128/shield-bow-turns.gif).
+
 ## One-handed ground walk and run — 2026-11-28
 
 DECIDED / IMPLEMENTED. In third person the player uses the sheathed ground
@@ -502,8 +859,11 @@ gait with drawn one-handed melee equipment and an empty left hand. The right
 arm swings from the shoulder in time with the stride. The elbow follows the
 change of direction with a slight delay, and the closed hand passes the hip
 on each swing. At a run the swing is wider and the elbow bends further.
-The point hangs obliquely down and turns with the hand. The free arm
+The point swings with the forearm while the wrist stays straight. The right
+shoulder on forward and backward strides stays within the height range of
+the two side runs, measured relative to the neck. The free arm
 follows the corresponding sheathed gait.
+[Shirtless walk and run in OpenMW](../assets/ground_carry_20261128/one-hand-grip-and-shoulder.webp).
 [Side view of the walk and run in OpenMW](../assets/ground_carry_20261128/free-arm.webp).
 
 Forward travel uses the existing forward gait. On the diagonals the fit
@@ -527,6 +887,12 @@ melee equipment and a free left hand, the chest carries the right shoulder
 ahead throughout the stride. The original November fit used 15°. The current
 stance and longitudinal gaits share the lateral-run heading described above. Both chest joints share the rotation. The
 head keeps the runner's gaze and the feet keep their original contacts.
+
+During forward Run with a free left hand the neck keeps a quarter of its
+previous lateral swing. The two shoulders retain their fore-and-aft lead
+with 35% of the earlier height difference. On the female rig the neck angle
+in rear view now ranges from 3° to 6° across the loop, previously 12–24°.
+[Previous forward run, revised forward run and rightward run](../assets/ground_carry_20261128/forward-run-shoulders.gif).
 
 The shoulder rhythm for longitudinal Run comes from the existing Kimodo
 running take, aligned to the actual left and right foot contacts. The small
@@ -920,13 +1286,13 @@ passed the ground/air/landing check.
 
 | Action with weapons put away | Presentation in the active humanoid profile |
 | --- | --- |
-| Standing still or turning slowly in place | A drawn one-handed melee weapon with an empty left hand uses the low guard and alternating turning steps. Sheathed turning keeps its native small turn and Requiem quick-turn thresholds. |
+| Standing still or turning slowly in place | Drawn one-handed melee weapons and bows use alternating steps fitted to the equipped stance, including the shield stance. Sheathed turning keeps its native small turn and Requiem quick-turn thresholds. |
 | Ground Walk | Forward, sideways and forward-diagonal input select the forward gait. Male forward Walk is deliberately stock, female forward Walk is Requiem. Straight/rear-diagonal backward Walk uses the fitted backward gait for both. |
 | Ground Run | Straight forward, forward diagonals and pure sideways use the rotated Requiem Slow Run. Straight backward and both rear diagonals share Jog Backward. Steering between these three directions keeps the same stride. |
 | Jump and fall | Standing, walking and all eight running jump directions have Requiem poses. Pure sideways Run shares the forward jump. Unconfirmed ledge falls use the native airborne pose. The landing is selected independently. |
 | Sneak | Separate Requiem idle, slow and fast gaits. A stationary jump request while Sneak remained held did not leave the ground in the probe. |
 | Swimming | Both speeds and all four directions have a head-up surface variant. Forward travel uses the captured breaststroke at both depths. Other underwater directions, floating idle and turns use native Swim. Drawn melee weapons use a right-hand carry in each case. The cliff dive and its entry into Swim are Requiem. |
-| Raised fists | Native unarmed ready stance, Walk/Run, standing jump and punch played in the probe. Requiem owns active unarmed Guard. This is a separate stance from sheathed travel. |
+| Raised fists | The earlier probe recorded native ready stance, Walk/Run, standing jump and punch. The current [unarmed combat gaits](#шаг-и-бег-в-рукопашной-стойке) replace ground travel. Requiem owns active unarmed Guard. |
 
 Resource/routing audit of the configured data paths also found native hit
 reactions, knockdown/knockout, deaths, storm/ambient idles and the native
@@ -936,6 +1302,21 @@ actions such as casting and Guard. The locomotion clips above target the
 third-person body. Special idles, injury/death and levitation were audited
 by resource and routing. Beast bodies and full-profile save replay were not
 part of the native tests.
+
+## Standing up from Sneak
+
+DECIDED / IMPLEMENTED — 2026-12-03. A stationary third-person rise uses the
+kneeling entry's `settleBlendSeconds` (0.45 s, sineInOut). OpenMW reads the
+rule from the destination KF. The crouch builder therefore writes scoped
+rules beside the retail common/beast standing banks and the Requiem bow,
+one-handed carry and shield standing banks. The female rig inherits the
+ordinary standing idle from the common bank.
+
+If the Sneak control clears while native `idlesneak` still plays under our
+kneel, the presenter allows one update for the engine to select standing idle.
+Movement, jumping, pausing and first-person view skip that wait. Lua handoff
+and KF rule coverage passed automated checks. Visual timing in OpenMW is
+UNTESTED.
 
 ## Sneak gait routing, reversal threshold and idle blends — 2026-11-24
 
@@ -2289,6 +2670,12 @@ ordinary clock, with Fast absent while depleted. Refilled Sprint still plays
 Fast. The first simple zero-only native run did not reproduce the full-profile
 freeze, so exact user-profile reproduction/acceptance remains PENDING.
 [Evidence and limits](../assets/mixamo_fast_run_20261119/empty_fatigue_fix/validation.json).
+
+2026-12-04. Holding the custom Sprint or enabled Run binding across exhaustion
+keeps ordinary Run active until 2 Fatigue recovers (or the reduced maximum).
+Releasing the binding clears the retry threshold. The final payment clears the
+Sprint state and acceleration tail together. Equipped Run yields its animation
+only while the Sprint pose is actually playing.
 
 ## Fast Run Sprint source trial — 2026-11-19
 

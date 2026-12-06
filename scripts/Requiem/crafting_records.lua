@@ -18,6 +18,7 @@ return {
 
         -- Requiem ingots integrated into Requiem.omwaddon in v0.65
         ironIngot       = "RQ_ingot_iron_01",
+        copperIngot     = "RQ_ingot_copper_01",
         steelIngot      = "RQ_ingot_steel_01",
         silverIngot     = "RQ_ingot_silver_01",
         goldIngot       = "RQ_ingot_gold_01",

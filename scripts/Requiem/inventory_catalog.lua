@@ -36,7 +36,7 @@ local function typeName(item,record,kind)
         local profile = require('scripts.Requiem.directional_melee').profileKey(record)
         return profile and T('Type_'..profile) or T(kind)
     elseif kind=='apparel' then
-        local category = item.type == types.Clothing and clothingCategories[item.recordId]
+        local category = clothingCategories.forId(item.recordId)
         if category then return T('Type_'..category) end
         return apparelTypes[item.type][record.type] or T(item.type==types.Armor and 'Armor' or 'Clothing')
     elseif kind=='potions' and item.recordId=='potion_t_bug_musk_01' then
@@ -60,7 +60,7 @@ local function cellsFor(item, record, kind, tab, wornByPlayer, count)
         value=equipmentStats.getRequiemValue(item) or value
     end
     local stackWeight=weight and weight*count
-    if wornByPlayer and types.Armor.objectIsInstance(item) then
+    if wornByPlayer and clothingCategories.isArmor(item) then
         local effective=require('scripts.Requiem.armor_weight').getItemBreakdown(self,item,false).effectiveWeight
         if effective then
             -- Only the worn piece in a stack gets the armor perk's weight reduction.
@@ -78,7 +78,7 @@ local function cellsFor(item, record, kind, tab, wornByPlayer, count)
             local ok,stats=pcall(combat.getRequiemWeaponDisplayStats,item,self)
             if ok then cells.damage=require('scripts.Requiem.inventory_compact_stats').damageValue(stats) end
             labels.damage=cells.damage and string.format('%.0f',cells.damage)
-        elseif types.Armor.objectIsInstance(item) and combat and combat.getRequiemArmorDisplayStats then
+        elseif clothingCategories.isArmor(item) and combat and combat.getRequiemArmorDisplayStats then
             local ok,stats=pcall(combat.getRequiemArmorDisplayStats,item,self)
             if ok and stats then cells.armor=stats.armorRating end
             labels.armor=tableFields.numberText(cells.armor)

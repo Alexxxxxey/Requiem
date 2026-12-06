@@ -3971,9 +3971,23 @@ No starter grant, script registration, save schema, old-save migration or new
 equipment rule. Full restart required.
 [Native checks](../KNOWN_ISSUES.md#second-ten-caster-robes--native-validation-2026-10-20).
 
+## Cloth headwear
+
+2026-12-05 · DECIDED / IMPLEMENTED. The Ashlands road headwrap is the first
+item in the Headwear / Головной убор clothing category. Personal and exchange
+inventories read the same authored subtype registry as dresses. The headwrap
+uses a zero-rated native Helmet and the Hair body part. It replaces another
+helmet in either equip order and leaves both glove slots free. Requiem treats
+the fabric as unarmored for combat, Evasion, Mage Armor, armor weight and
+casting costs. Enchantments follow head-slot compatibility, and a crafted
+copy retains Headwear through its registered origin. Weight 2, value 4 and
+native enchantment points 20 carry over from the original item. The same
+Hair mesh supplies both native sex references. Native record and Lua
+classification checks passed. In-game fitting after the slot change is pending.
+
 ## Dresses — 2026-11-28
 
-DECIDED / IMPLEMENTED. The two Ahemmusa garments have their own Dress / Платье
+DECIDED / IMPLEMENTED. The two Ahemmusa dresses and the Telvanni ceremonial gown share the Dress / Платье
 subtype in Requiem's personal and exchange inventories. Their native skirt
 attachment preserves the cut on stock Robert. For every item classified as Dress, putting it on replaces a
 shirt, pants, skirt, or robe. Choosing any of those garments afterwards takes
@@ -3998,6 +4012,8 @@ passed 20 equip steps in OpenMW 0.51, including base-game clothing, both
 camp skirts, work pants, the Mabrigash tunic and both dresses. The deferred
 PLAYER/NPC tests cover a pending replacement across save/load.
 
+2026-12-05 · DECIDED / IMPLEMENTED. Wide trousers occupy the native Skirt slot and retain the Pants label in Requiem inventories. The first two are the Coastal road trousers and Ashlands travel trousers. Register future wide pairs as Pants in the authored clothing categories and rebuild the clothing records. Existing skirt/pants and dress replacement rules apply. Armor layering is deferred. [Fitted examples](../assets/character_visuals/mabrigash_tunic/wide_trousers_fit.jpg).
+
 ## Robes replace cuirass, pauldrons and greaves — 2026-10-20
 
 DECIDED / IMPLEMENTED / focused equipment/Bound/save/tooltip/consumer models,
@@ -4008,15 +4024,23 @@ found enchanted, player-created and external-mod robes without editing their
 records. It supersedes unrestricted layering from the earlier robe pass; its
 effect magnitudes were unchanged by the equipment rule itself. The second-ten
 caster batch is implemented separately above.
-Helmet, boots, gauntlets/gloves, shield, weapons/ammunition, shirt/pants, belt
+Helmet, boots, gauntlets/gloves, shield, weapons/ammunition, belt
 and jewelry retain their existing rules. The later
 [shield/two-handed replacement](#shield-and-two-handed-weapon-replacement--2026-11-05)
 supersedes the former player-only shield prerequisite. No armor rating is added
 by wearing a plain robe; unequipped items stay in inventory.
 
+2026-12-04 · DECIDED / IMPLEMENTED. The same robe rule now also removes a
+shirt, pants and a skirt, including a Dress in the native Skirt slot. Equipping
+any of these after the robe takes the robe off. The compatibility owner
+resolves clothing and armor together, leaving displaced pieces in inventory.
+TESTED in PLAYER/NPC Lua models, including rapid swaps and current save/load.
+Native gameplay for this extension is UNTESTED.
+
 Extend the existing `equipment_compatibility.lua` owner to PLAYER,NPC, with
 shared native clothing/slot predicates in `equipment_compatibility_rules.lua`.
-Only the PLAYER context imports the UI for rejection messages. Actor startup
+Robe and clothing swaps are silent in both equip orders. Slot information is
+available in the robe tooltip. Actor startup
 TESTED in OpenMW 0.51 with Arrille's equipment interface available after load.
 Newly equipped robe removes the four armor pieces; newly equipped armor in any
 of those slots removes the robe. Track actual instance IDs, not record IDs.

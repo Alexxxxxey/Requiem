@@ -5,7 +5,7 @@ local element, mode, keyboard, visible, pressed = nil, nil, nil, {}, {}
 local window = {Inventory='Inventory',Magic='Magic',Map='Map',Stats='Stats'}
 local permissions = {Inventory='Inventory'}
 local keys = {}
-for _, name in ipairs({'E','R','H','Enter','NP_Enter','Escape','UpArrow','DownArrow','LeftArrow','RightArrow','W','A','S','D',
+for _, name in ipairs({'C','E','R','H','Enter','NP_Enter','Escape','UpArrow','DownArrow','LeftArrow','RightArrow','W','A','S','D',
         'Home','End','PageUp','PageDown','Space','Backspace'}) do
     keys[name] = name
 end
@@ -778,6 +778,46 @@ do
         present=function(row,category)
             if category=='all' or category==row.category or (category=='favorites' and row.marked) then return row end
         end}
+    -- Measure the actual personal window with the user's resized panel. Both
+    -- pair halves fit at this viewport, so their geometry should match exactly.
+    savedPositions.RequiemInventory={width=884,height=954}
+    size.x,size.y=1960,1117
+    local personal=viewModule.new{name='RequiemInventory',characterPreview=true,inventoryRows=true,
+        title='Inventory',tabs={tabs[1]},columns=function()return columnSpecs end,
+        rows=function()return {catalogue[2]} end,actions=function()return {} end,
+        footer=function()return totals end,close=function()end}
+    local inspected,inspectionOwner
+    local services=package.loaded['openmw.interfaces']
+    services.RequiemInventoryWindow={
+        beginInspection=function(owner,item)
+            assert(not inspected and item)
+            inspected,inspectionOwner=item,owner
+            return true
+        end,
+        endInspection=function(owner)
+            assert(owner==inspectionOwner)
+            inspected,inspectionOwner=nil,nil
+        end,
+        updateInspection=function(owner) return owner==inspectionOwner end,
+    }
+    catalogue[2].item={count=1}
+    personal.show()
+    personal.onMouseWheel(1)
+    assert(not inspected)
+    personal.onKeyPress{code=keys.C}
+    assert(inspected==catalogue[2].item and personal.isOpen() and not personal.bounds())
+    assert(element.layout.props.visible==false and not hintWidget('close'))
+    personal.onKeyPress{code=keys.C}
+    assert(personal.isInspecting(),'held C immediately closed the inspection')
+    personal.onMouseWheel(-1)
+    assert(personal.isInspecting())
+    personal.onFrame()
+    personal.onKeyPress{code=keys.C}
+    assert(not inspected and widget('selection').props.text==catalogue[2].name)
+    catalogue[2].item=nil
+    local personalList,personalCard=box('list'),box('description')
+    local personalDoc=box('detailViewport',personalCard)
+    personal.hide()
     picker.sectionTabs=function(opts)
         local isLeft=opts.name=='pane.left.tabs'
         assert(#opts.tabs==(isLeft and 9 or 8) and opts.showAll and opts.icons)
@@ -814,6 +854,25 @@ do
     local function insideSide(side,name) return find(widget('pane.'..side),name) end
     local function row(side,n) return assert(insideSide(side,'row.'..n)) end
     local function chooseTab(side,id) widget('pane.'..side..'.tabs').select(id) end
+    exchange.show()
+    for _,side in ipairs({'left','right'}) do
+        local pane=widget('pane.'..side).props.size
+        assert(pane.x==884 and pane.y==954,'both inventories must inherit the personal size')
+        local list=box('pane.'..side..'.list')
+        assert(list.y==personalList.y and list.b==personalList.b)
+    end
+    local card=box('description')
+    local doc=box('detailViewport',card)
+    assert(card.x==personalCard.x and card.r==personalCard.r and card.y==personalCard.y and card.b==personalCard.b)
+    assert(doc.y==personalDoc.y and doc.b==personalDoc.b)
+    exchange.hide()
+    savedPositions.RequiemInventory={width=730,height=910}
+    exchange.show()
+    assert(widget('pane.left').props.size.x==730 and widget('pane.right').props.size.y==910,
+        'reopening must pick up the latest personal size')
+    exchange.hide()
+    savedPositions.RequiemInventory=nil
+    calls=0
     size.x,size.y=1060,680
     pressed[keys.R]=true
     exchange.show()
@@ -837,6 +896,30 @@ do
     assert(not find(element.layout,'offerAction2'),'ineligible haggling must leave no control')
     local cachedCalls=calls
     local stale=widget('action1').events.mouseRelease
+    for _,side in ipairs({'left','right'}) do
+        local chosen=stocks[side][3]
+        chosen.item={count=1}
+        row(side,'03').events.mouseMove()
+        exchange.onMouseWheel(-1)
+        assert(not insideSide(side,'row.01'))
+        exchange.onMouseWheel(1)
+        assert(not inspected and insideSide(side,'row.01') and widget('selection').props.text==chosen.name)
+        exchange.onKeyPress{code=keys.C}
+        assert(inspected==chosen.item and inspectionOwner=='Exchange')
+        assert(element.layout.props.visible==false and not hintWidget('offerAction1'))
+        local before=#confirmed
+        exchange.onKeyPress{code=keys.E}
+        exchange.onKeyPress{code=keys.R}
+        exchange.onMouseWheel(2)
+        exchange.onMouseWheel(-1)
+        exchange.onFrame()
+        assert(inspected==chosen.item and #confirmed==before and submitted==0)
+        exchange.onKeyPress{code=keys.C}
+        assert(not inspected and widget('selection').props.text==chosen.name)
+        exchange.onFrame()
+        chosen.item=nil
+    end
+    cachedCalls=calls
     row('left','03').events.mouseMove()
     assert(widget('selection').props.text=='left03' and not find(element.layout,'action1'))
     press('Enter');stale{button=1};assert(#confirmed==0)
@@ -955,7 +1038,7 @@ do
     assert(badge.position.x+badge.size.x<=find(markedRow,'cell.name').props.position.x)
     markedRow.events.mouseMove()
     local detailMark
-    for _,child in ipairs(widget('pane.left').content) do
+    for _,child in ipairs(widget('description').content) do
         if child.name=='poisonMark' then detailMark=child.props end
     end
     local detailBlade=widget('detailIcon').props
@@ -991,7 +1074,7 @@ do
     assert(last.position.x+last.size.x>29)
     local docIcon=widget('detailIcon')
     local detailBadges={}
-    for _,child in ipairs(widget('pane.left').content) do
+    for _,child in ipairs(widget('description').content) do
         if child.name and child.name:match('^potionEffect') then detailBadges[#detailBadges+1]=child end
     end
     assert(#detailBadges==3 and detailBadges[1].props.resource==stack.effectIcons[1])
@@ -1097,7 +1180,9 @@ do
             local list=box('pane.'..side..'.list',pane)
             assert(inside(list,pane) and separate(box('pane.'..side..'.tabs',pane),list))
         end
-        local desc,foot=box('detailViewport',left),box('inventoryFooter',left)
+        local card=box('description',left)
+        local desc,foot=box('detailViewport',card),box('inventoryFooter',left)
+        assert(inside(desc,card))
         assert(inside(foot,left) and separate(desc,foot) and separate(desc,box('pane.left.list',left)))
         assert(not find(element.layout,'offerAction1') and not find(element.layout,'action1'))
         assert(hintWidget('offerAction1') and hintWidget('action1'))

@@ -29,7 +29,7 @@ local function reset(oaab, td)
     backing = {ingred_bonemeal_01=clone(bone)}
     if td then backing.t_ingfood_flour_01=clone(flour) end
     for _, row in ipairs(catalog.powders) do
-        if oaab or row.source=='Morrowind' then
+        if row.source=='Morrowind' or (row.source=='OAAB Data' and oaab) or (row.source=='Tamriel Data' and td) then
             backing[row.inputId]={id=row.inputId,value=row.inputValue,effects={{id='fortifyfatigue'}}}
         end
     end
@@ -44,9 +44,19 @@ package.loaded['scripts.Requiem.debug_log'] = {enabled=function() return false e
 local loader = dofile('scripts/Requiem/gem_powder_content.lua').engineHandlers.onContentFilesLoaded
 reset(true,true)
 loader()
-assert(writes==17)
+assert(writes==36) -- 12 stable inputs, flawless variants and powders
 for _, row in ipairs(catalog.powders) do
     local record=assert(backing[row.resultId])
+    local fine = assert(backing[row.flawlessId])
+    local stem = 'Requiem/gems/' .. row.key
+    assert(fine.name=='L:'..row.flawlessNameKey and fine.value==2*row.inputValue)
+    assert(fine.icon=='icons/'..stem..'_flawless.png' and fine.model=='meshes/'..stem..'_flawless.nif')
+    assert(backing[row.inputId].icon=='icons/'..stem..'_regular.png')
+    assert(backing[row.inputId].model=='meshes/'..stem..'_regular.nif')
+    if row.inputNameKey then
+        local input = assert(backing[row.inputId])
+        assert(input.name=='L:'..row.inputNameKey and input.value==row.inputValue)
+    end
     assert(record.name=='L:'..row.nameKey and record.weight==cfg.portionWeight)
     assert(record.model=='meshes/Requiem/gem_powder_'..row.key..'.nif')
     assert(record.icon=='icons/Requiem/gem_powder_'..row.key..'.png')
@@ -56,11 +66,12 @@ end
 assert(backing.ingred_bonemeal_01.name==bone.name and #bone.effects==4)
 assert(backing.t_ingfood_flour_01.name==flour.name and #flour.effects==2)
 -- Re-registering stable content IDs does not create inventory objects/variants.
-loader(); assert(writes==34)
+loader(); assert(writes==72)
 local classify = dofile('scripts/Requiem/ingredient_effect_suppression.lua').engineHandlers.onContentFilesLoaded
 classify()
 for _, row in ipairs(catalog.powders) do
     local record=assert(backing[row.resultId])
+    assert(#backing[row.flawlessId].effects==0)
     assert(#record.effects==1 and record.effects[1].id=='requiem_alchemy_native_marker')
     assert(record.name=='L:'..row.nameKey and record.model=='meshes/Requiem/gem_powder_'..row.key..'.nif')
     assert(record.icon=='icons/Requiem/gem_powder_'..row.key..'.png')
@@ -75,9 +86,10 @@ loader(); assert(backing.requiem_gem_powder_ruby.value==50)
 local original=cfg.yield;cfg.yield=8
 loader();assert(backing.requiem_gem_powder_ruby.value==25)
 cfg.yield=original
--- Missing optional OAAB inputs omit only their powders. Own visual paths do
--- not read source TD records; distribution retains the documented TD dependency.
-reset(false,false);loader();assert(writes==4)
+-- A missing dependency input skips its pair. The other source still works.
+reset(true,false);loader();assert(writes==27 and not backing.requiem_gem_powder_jade)
+reset(false,true);loader();assert(writes==21 and backing.requiem_gem_powder_jade and not backing.requiem_gem_powder_garnet)
+reset(false,false);loader();assert(writes==12)
 for _, row in ipairs(catalog.powders) do
     local record=backing[row.resultId]
     if row.source=='Morrowind' then
@@ -85,5 +97,5 @@ for _, row in ipairs(catalog.powders) do
             and record.icon=='icons/Requiem/gem_powder_'..row.key..'.png')
     else assert(record==nil) end
 end
-cfg.enabled=false;reset(true,true);loader();assert(writes==0);cfg.enabled=true
-report('PASS:17stable LOAD ingredients, distinct owned model/icon references, current gold/no grinding profit, missing optional gems, inert native arrays and no source mutation')
+cfg.enabled=false;reset(true,true);loader();assert(writes==24);cfg.enabled=true
+report('PASS:12 stable LOAD ingredients, distinct owned model/icon references, current gold/no grinding profit, missing optional gems, inert native arrays and no source mutation')

@@ -15,6 +15,12 @@ local Item = types.Item
 local catalog = require('scripts.Requiem.spell_catalog')
 local equipCfg = require('scripts.Requiem.balance_config').magic.conjuration.boundWeaponEquip
 
+local controller = I.AnimationController
+local animation = controller and controller.addPlayBlendedAnimationHandler and require('openmw.animation')
+local dismissSuffix = {weapononehand='one', weapononehand1='one', weapontwohand='two',
+    weapontwowide='wide', bowandarrow='bow'}
+local recovery
+
 local TAG = '[Requiem:BoundWeapons]'
 local SLOT = Actor.EQUIPMENT_SLOT
 
@@ -87,8 +93,14 @@ local function removeActiveMarker(activeSpellId)
     end
 end
 
+local function stopRecovery()
+    if recovery and animation.hasAnimation(self) then animation.cancel(self, recovery) end
+    recovery = nil
+end
+
 local function requestCleanup(reason, removeMarker)
     if not current then return end
+    if reason ~= 'sheathed' then stopRecovery() end
     if removeMarker then removeActiveMarker(current.activeSpellId) end
     if current.restoreEquipment and not current.equipmentDisplaced
         and reason ~= 'switched' and reason ~= 'equipment-displaced' then
@@ -120,8 +132,65 @@ local function requestCleanup(reason, removeMarker)
     weaponStanceGuard = 0
 end
 
+-- The native group still sends its real equipment keys. Match its detach to the
+-- side sweep so the engine hides the held mesh on exactly the opening hand.
+local function onTransfer(group, options)
+    if options.skip then return end
+    if (dismissSuffix[group] or group == 'crossbow' or group == 'throwweapon' or group == 'spellcast'
+        or group == 'handtohand') and options.startKey == 'equip start' then
+        stopRecovery()
+        if current then current.dismissNative, current.dismissWait = nil, nil end
+        return
+    end
+    local suffix = dismissSuffix[group]
+    if not suffix or options.startKey ~= 'unequip start' or options.stopKey ~= 'unequip stop'
+        or not current or current.equipRemaining or weaponStanceGuard > 0
+        or current.equipmentDisplaced or not current.item
+        or Actor.getEquipment(self, SLOT.CarriedRight) ~= current.item then return end
+    local clip = 'rqbounddismiss'..suffix
+    if not animation.hasGroup(self, clip) then return end
+    local first = animation.getTextKeyTime(self, group..': unequip start')
+    local detach = animation.getTextKeyTime(self, group..': unequip detach')
+    local start = animation.getTextKeyTime(self, clip..': start')
+    local release = animation.getTextKeyTime(self, clip..': release')
+    if not first or first < 0 or not detach or detach <= first or not start or start < 0
+        or not release or release <= start then return end
+    stopRecovery()
+    local speed = options.speed or 1
+    local mask = animation.BLEND_MASK.RightArm
+    if suffix ~= 'one' then mask = mask + animation.BLEND_MASK.LeftArm end
+    options.speed = speed * (detach-first)/(release-start)
+    options.blendMask = mask
+    controller.playBlendedAnimation(clip, {priority=animation.PRIORITY.Block, blendMask=mask,
+        speed=speed, loops=0, autoDisable=true})
+    recovery = clip
+    current.dismissNative, current.dismissWait = group, 0
+end
+
+local function onTransferKey(group, key)
+    if not current or not current.dismissNative then return end
+    local nativeDetach = current.dismissNative == group and key == 'unequip detach'
+    local handRelease = recovery == group and key == 'release'
+    if not nativeDetach and not handRelease then return end
+    local swap = I.RequiemWeaponSwap
+    if swap and swap.isSwitchingFrom(current.item) then
+        -- The swap transaction still needs the old instance in the slot to
+        -- validate the queued selection. Its commit releases our item and ammo.
+        current.switchingWeapon = true
+        if swap.boundWeaponReleased then swap.boundWeaponReleased(current.item, current.dismissNative) end
+        return
+    end
+    requestCleanup('sheathed', true)
+end
+
+if animation then
+    controller.addPlayBlendedAnimationHandler(onTransfer)
+    controller.addTextKeyHandler('', onTransferKey)
+end
+
 local function requestCreate(meta, activeSpell, itemProfile)
     if current then requestCleanup('switched', true) end
+    stopRecovery()
     serial = serial + 1
     local token = string.format('rqbw:%s:%d', tostring(self.id), serial)
     local traits = {
@@ -257,6 +326,8 @@ local function onUpdate(dt)
     if not initialized then return end
     local step = math.max(0.0, tonumber(dt) or 0.0)
 
+    if recovery and not animation.isPlaying(self, recovery) then recovery = nil end
+
     if current and current.equipmentDisplaced then
         local equipment = Actor.getEquipment(self)
         local equipped = equipment[SLOT.CarriedRight]
@@ -285,6 +356,21 @@ local function onUpdate(dt)
     -- The generated enchantment uses a huge charge pool.  v0.96z81hm already
     -- made per-frame itemData writes unnecessary, so do not even read itemData
     -- here; that old no-op was still allocating/crossing the engine boundary.
+
+    -- A manual switch holsters the bound model before replacing it. Keep
+    -- the normal spell expiry, and release its ammunition after the handoff.
+    local swap = I.RequiemWeaponSwap
+    if current and current.item and swap and swap.isSwitchingFrom(current.item) then
+        current.switchingWeapon = true
+        if not activeById(current.activeSpellId) then requestCleanup('duration-expired',false) end
+        return
+    elseif current and current.switchingWeapon then
+        current.switchingWeapon = nil
+        if Actor.getEquipment(self, SLOT.CarriedRight) ~= current.item then
+            requestCleanup('sheathed',true)
+            return
+        end
+    end
 
     if current and current.item and (current.equipRemaining or weaponStanceGuard > 0) then
         if not activeById(current.activeSpellId) then requestCleanup('duration-expired',false);return end
@@ -321,12 +407,24 @@ local function onUpdate(dt)
 
     lifecycleElapsed = lifecycleElapsed + step
     if lifecycleElapsed < LIFECYCLE_CHECK_INTERVAL then return end
+    local elapsed = lifecycleElapsed
     lifecycleElapsed = 0.0
 
     if current and current.item then
         local okStance, stance = pcall(Actor.getStance, self)
         if okStance and stance ~= Actor.STANCE.Weapon then
-            requestCleanup('sheathed', true)
+            -- Stance may change before the native controller begins the clip.
+            -- After interruption/load a missing detach must never strand a summon.
+            local wait = animation and animation.hasAnimation(self)
+                and current.spellId ~= 'requiem_conj_bound_heavy_crossbow'
+                and Actor.getEquipment(self, SLOT.CarriedRight) == current.item
+                and animation.hasGroup(self, 'rqbounddismissone')
+            current.dismissWait = (current.dismissWait or 0) + elapsed
+            if not wait or current.dismissWait >= equipCfg.dismissTimeoutSeconds then
+                requestCleanup('sheathed', true)
+            end
+        elseif okStance then
+            current.dismissWait = nil
         end
     end
 end
@@ -382,6 +480,7 @@ return {
     interfaceName = 'RequiemBoundWeapons',
     interface = {
         isBoundWeapon = isCurrentBoundWeapon,
+        isDismissing = function() return recovery ~= nil end,
         prepareEquipmentDisplacement = prepareEquipmentDisplacement,
         isEnchantmentReplacement = function(item, source)
             return isCurrentBoundWeapon(item) and current.restoreEquipment ~= nil

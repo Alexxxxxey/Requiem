@@ -26,29 +26,24 @@ local expected = {
     ruby = {'ingred_ruby_01',200,'restoreHealth:3,restoreStamina:3,meleeDamage:2,resistFire:2'},
     emerald = {'ingred_emerald_01',150,'staminaRegeneration:3,waterBreathing:3,restoreStamina:2,resistPoison:2'},
     pearl = {'ingred_pearl_01',100,'waterBreathing:2,resistPoison:2,restoreHealth:1,magickaRegeneration:1'},
-    amber = {'ab_ingmine_amber_01',75,'fortifyHealth:2,healthRegeneration:2,resistShock:1,lingeringDamageHealth:1'},
     amethyst = {'ab_ingmine_amethyst_01',200,'magickaRegeneration:3,spellCostReduction:3,resistMagic:2,fortifyMagicka:2'},
     blackpearl = {'ab_ingmine_blackpearl_01',300,'spellAbsorption:3,invisibility:3,waterBreathing:2,lingeringDamageHealth:2'},
-    blacktourmaline = {'ab_ingmine_blacktourmaline_01',125,'resistPoison:3,resistMagic:2,impactResistance:2,spellAbsorption:1'},
-    bluediamond = {'ab_ingmine_bluediamond',300,'restoreMagicka:3,magickaRegeneration:3,resistFrost:2,fortifyMagicka:2'},
-    firejade = {'ab_ingmine_firejade_01',150,'resistFire:3,fortifyHealth:2,impactResistance:2,restoreHealth:1'},
+    onyx = {'t_ingmine_onyx_01',100,'resistPoison:3,resistMagic:2,impactResistance:2,spellAbsorption:1'},
+    moonstone = {'t_ingmine_moonstone_01',200,'restoreMagicka:3,magickaRegeneration:3,resistFrost:2,fortifyMagicka:2'},
+    jade = {'t_ingmine_jade_01',100,'resistFire:3,fortifyHealth:2,impactResistance:2,restoreHealth:1'},
     garnet = {'ab_ingmine_garnet_01',125,'fortifyStamina:3,meleeDamage:2,restoreStamina:2,lingeringDamageHealth:1'},
-    goldpearl = {'ab_ingmine_goldpearl_01',200,'healthRegeneration:3,fortifyHealth:3,waterBreathing:2,resistMagic:1'},
-    peridot = {'ab_ingmine_peridot_01',150,'marksmanDamage:3,movementSpeed:2,restoreStamina:2,resistPoison:1'},
-    reddiamond = {'ab_ingmine_reddiamond',300,'meleeDamage:3,impactResistance:3,fortifyHealth:2,fortifyStamina:2'},
     sapphire = {'ab_ingmine_sapphire_01',150,'resistFrost:3,restoreMagicka:2,magickaRegeneration:2,waterBreathing:1'},
     topaz = {'ab_ingmine_topaz_01',125,'resistShock:3,block:2,carryWeight:2,lockpickingPrecision:1'},
-    tourmaline = {'ab_ingmine_tourmaline_01',125,'resistPoison:2,resistShock:2,impactResistance:2,staminaRegeneration:2'},
 }
-assert(#powders == 17 and db.catalog.counts.requiem == 25 and db.catalog.counts.total == 950)
-local seen, sourceCounts, powderIds = {}, { Morrowind = 0, ['OAAB Data'] = 0 }, {}
+assert(#powders == 12 and db.catalog.counts.requiem == 32 and db.catalog.counts.total == 957)
+local seen, sourceCounts, powderIds = {}, { Morrowind = 0, ['OAAB Data'] = 0, ['Tamriel Data'] = 0 }, {}
 for _, powder in ipairs(powders) do
     local spec = assert(expected[powder.key], 'unapproved powder '..tostring(powder.key))
     assert(not seen[powder.key]); seen[powder.key] = true
     assert(powder.inputId == spec[1] and powder.inputValue == spec[2])
     assert(powder.resultId == 'requiem_gem_powder_'..powder.key)
     assert(powder.nameKey == 'GemPowder'..powder.key:sub(1,1):upper()..powder.key:sub(2))
-    local source = powder.inputId:sub(1,3) == 'ab_' and 'OAAB Data' or 'Morrowind'
+    local source = assert(db.sourceInfo(powder.inputId)).source
     assert(powder.source == source); sourceCounts[source] = sourceCounts[source] + 1
     local row = assert(data.get(powder.resultId:upper()))
     assert(row.source == 'Requiem' and row.fallbackName == powder.nameKey and #row.effects == 4)
@@ -64,12 +59,14 @@ for _, powder in ipairs(powders) do
     assert(db.sourceInfo(powder.resultId).sourceGroup == 'requiem')
     assert(db.isGemstone(powder.inputId) and db.isMiscRouted(powder.inputId))
     assert(not db.isAlchemyIngredient(powder.inputId) and not data.get(powder.inputId))
+    assert(db.isGemstone(powder.flawlessId) and db.isMiscRouted(powder.flawlessId))
+    assert(not db.isAlchemyIngredient(powder.flawlessId))
     powderIds[powder.key] = powder.resultId
 end
 for key in pairs(expected) do assert(seen[key], 'missing powder '..key) end
-assert(sourceCounts.Morrowind == 4 and sourceCounts['OAAB Data'] == 13)
+assert(sourceCounts.Morrowind == 4 and sourceCounts['OAAB Data'] == 5 and sourceCounts['Tamriel Data'] == 3)
 local ingredientCount = 0; for _ in pairs(data.ingredients) do ingredientCount = ingredientCount + 1 end
-assert(ingredientCount == 96)
+assert(ingredientCount == 91)
 
 local records, apparatus, events, magicRecords = {}, {}, {}, {}
 local serial, generated = 0, 0
@@ -80,7 +77,7 @@ end
 for key, def in pairs(effects.effects) do
     magicRecords[def.magicEffectId] = {name=key,icon='effect-icon:'..key}
 end
-local core = {l10n=function() return L end,magic={effects={records=magicRecords}}}
+local core = {l10n=function() return L end,magic={effects={records=magicRecords},spells={records={}}}}
 local types = {Actor={},Player={},NPC={stats={skills={}}},Apparatus={},Ingredient={},Potion={records=records}}
 types.Player.objectIsInstance = function(a) return a and a.isPlayer == true end
 types.Actor.inventory = function(a) return a.inv end
@@ -113,9 +110,10 @@ package.loaded['openmw.core'] = core
 package.loaded['openmw.types'] = types
 package.loaded['openmw.world'] = world
 package.loaded['openmw.interfaces'] = interfaces
-package.loaded['openmw.content'] = {RANGE={Self=0},magicEffects={records={}},potions={records=records}}
+package.loaded['openmw.content'] = {RANGE={Self=0},magicEffects={records=magicRecords},potions={records=records},spells={TYPE={Spell=0},records=core.magic.spells.records}}
 package.loaded['scripts.Requiem.debug_log'] = {enabled=function() return false end,print=function() end}
 dofile('scripts/Requiem/potion_catalog_content.lua').engineHandlers.onContentFilesLoaded()
+dofile('scripts/Requiem/ingredient_taste_content.lua').engineHandlers.onContentFilesLoaded()
 local actor = {isPlayer=true,recordId='player',skill={base=75,modified=75}}
 actor.inv = {actor=actor,objects={}}
 function actor.inv:countOf(id)
@@ -146,6 +144,7 @@ local filtering = assert(playerSource:match('(local function knownEffectFilters%
 local api = compiled(knowledgeSource..'\n'..filtering..
     '\nreturn {slots=ingredientEffectSlots,learn=learnSlot,known=knownIngredientEffects,copy=copyKnowledge,filters=knownEffectFilters,filter=filterInventoryRows}',
     {cfg=cfg,knowledge=knowledge,data=data,effectCatalog=effects,core=core,L=L,
+        magicIcons=require('scripts.Requiem.magic_icons'),
         lower=function(value) return value:lower() end,texture=function(path) return path end})
 assert(cfg.allEffectsKnownForMvp == false)
 local tasting
@@ -216,7 +215,7 @@ perk('exclusive')
 single(powderIds.ruby,'ingred_resin_01','restoreHealth','exclusive')
 single(powderIds.emerald,'ingred_resin_01','staminaRegeneration','exclusive')
 single(powderIds.diamond,'ingred_kresh_fiber_01','lockpickingPrecision','exclusive')
-single(powderIds.bluediamond,'ingred_void_salts_01','restoreMagicka','exclusive')
+single(powderIds.moonstone,'ingred_void_salts_01','restoreMagicka','exclusive')
 actor.skill.modified=25
 local locked=request(powderIds.amethyst,'ingred_bittergreen_petals_01')
 assert(not locked.ok and locked.reason=='no_common_effect')
@@ -234,17 +233,17 @@ local saved, beforeGenerated=global.engineHandlers.onSave(),generated
 global=dofile('scripts/Requiem/alchemy_mvp_global.lua'); global.engineHandlers.onLoad(saved); perk('exclusive')
 local repeated=request(powderIds.diamond,'ingred_comberry_01')
 assert(repeated.ok and repeated.potionId==mixed.potionId and generated==beforeGenerated)
-local automaticPoison=request(powderIds.amber,powderIds.blackpearl)
+local automaticPoison=request(powderIds.garnet,powderIds.blackpearl)
 assert(automaticPoison.ok and #automaticPoison.effectKeys==1 and automaticPoison.effectKeys[1]=='lingeringDamageHealth',
     'A harmful-only recipe becomes a poison without selecting a brewing mode')
 actor.skill.modified=50
-local poisonLocked=request(powderIds.amber,powderIds.blackpearl,'poison')
+local poisonLocked=request(powderIds.garnet,powderIds.blackpearl,'poison')
 assert(not poisonLocked.ok and poisonLocked.reason=='no_common_effect')
 actor.skill.modified=75
-local poison=request(powderIds.amber,powderIds.blackpearl,'poison')
+local poison=request(powderIds.garnet,powderIds.blackpearl,'poison')
 assert(poison.ok and poison.tierKey=='cheap' and #poison.effectKeys==1 and poison.effectKeys[1]=='lingeringDamageHealth')
 local rawCraft=request('ingred_ruby_01','ingred_resin_01')
-assert(not rawCraft.ok and rawCraft.reason=='unsupported_ingredient:ingred_ruby_01')
-report('PASS: 17 accepted powder matrices/68 slots, 4 base +13 OAAB inputs, Requiem provenance, actual ingredient filter and original gem resource routing')
+assert(not rawCraft.ok and rawCraft.reason=='invalid_ingredients')
+report('PASS: 12 accepted powder matrices/48 slots, 4 base +5 OAAB +3 TD inputs, Requiem provenance, actual ingredient filter and original gem resource routing')
 report('PASS: actual tasting/PLAYER discovery, hidden effect filtering, knowledge copies and raw gemstone use preservation')
 report('PASS: actual powder brewing, exclusive singles, weakest shared effect, skill/perk/tool caps, automatic potion/poison classification and current mixture cache reload')

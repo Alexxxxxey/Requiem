@@ -175,10 +175,13 @@ print('PASS current chair step resumes its fitted ray after rechecking the saved
 -- clips for the ordinary female rig and some cushion heights.
 local worn,male,beast,hasClip
 local actorType=package.loaded['openmw.types'].Actor
-actorType.EQUIPMENT_SLOT={Skirt=8}
+actorType.EQUIPMENT_SLOT={Skirt=8,Robe=9}
 actorType.getEquipment=function(_,slot)
-    assert(slot==actorType.EQUIPMENT_SLOT.Skirt)
-    return worn and {recordId=worn}
+    assert(slot==actorType.EQUIPMENT_SLOT.Skirt or slot==actorType.EQUIPMENT_SLOT.Robe)
+    local isRobe=worn and (worn:match('_robe$') or worn=='common_robe_04')
+    if worn and slot==(isRobe and actorType.EQUIPMENT_SLOT.Robe or actorType.EQUIPMENT_SLOT.Skirt) then
+        return {recordId=worn}
+    end
 end
 NPC.record=function()return {race='test',isMale=male} end
 NPC.races={records={test={}}}
@@ -189,6 +192,10 @@ end
 for _,case in ipairs({
     {'cushion','req_ahem_robert_linen',false,false,true,true},
     {'cushion','req_ahem_robert_wrap',false,false,true,true},
+    {'cushion','req_ash_wise_robe',false,false,true,true},
+    {'cushion','req_mab_seer_robe',false,false,true,true},
+    {'cushion','common_robe_04',false,false,true,false},
+    {'cushion','req_mab_seer_robe',true,false,true,false},
     {'cushion','common_skirt_01',false,false,true,false},
     {'cushion',false,false,false,true,false},
     {'cushion','req_ahem_robert_wrap',true,false,true,false},

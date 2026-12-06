@@ -16,29 +16,26 @@ local pairsOracle = {
     {'ingred_ruby_01','requiem_gem_powder_ruby'},
     {'ingred_emerald_01','requiem_gem_powder_emerald'},
     {'ingred_pearl_01','requiem_gem_powder_pearl'},
-    {'ab_ingmine_amber_01','requiem_gem_powder_amber'},
     {'ab_ingmine_amethyst_01','requiem_gem_powder_amethyst'},
     {'ab_ingmine_blackpearl_01','requiem_gem_powder_blackpearl'},
-    {'ab_ingmine_blacktourmaline_01','requiem_gem_powder_blacktourmaline'},
-    {'ab_ingmine_bluediamond','requiem_gem_powder_bluediamond'},
-    {'ab_ingmine_firejade_01','requiem_gem_powder_firejade'},
+    {'t_ingmine_onyx_01','requiem_gem_powder_onyx'},
+    {'t_ingmine_moonstone_01','requiem_gem_powder_moonstone'},
+    {'t_ingmine_jade_01','requiem_gem_powder_jade'},
     {'ab_ingmine_garnet_01','requiem_gem_powder_garnet'},
-    {'ab_ingmine_goldpearl_01','requiem_gem_powder_goldpearl'},
-    {'ab_ingmine_peridot_01','requiem_gem_powder_peridot'},
-    {'ab_ingmine_reddiamond','requiem_gem_powder_reddiamond'},
     {'ab_ingmine_sapphire_01','requiem_gem_powder_sapphire'},
     {'ab_ingmine_topaz_01','requiem_gem_powder_topaz'},
-    {'ab_ingmine_tourmaline_01','requiem_gem_powder_tourmaline'},
 }
 local pairByInput, gemIds, baseStock, fullStock, positiveStock = {}, {}, {}, {}, {}
 for _,pair in ipairs(pairsOracle) do
     assert(not gemIds[pair[1]] and not gemIds[pair[2]])
     pairByInput[pair[1]]=pair[2]; gemIds[pair[1]]=10; gemIds[pair[2]]=10
 end
-assert(#catalog.powders==17)
+assert(#catalog.powders==12)
 local seen={}
 for _,row in ipairs(catalog.powders) do
     assert(pairByInput[row.inputId]==row.resultId and not seen[row.inputId])
+    assert(row.flawlessId=="requiem_gem_"..row.key.."_flawless")
+    gemIds[row.flawlessId]=1
     seen[row.inputId]=true
 end
 for id in pairs(pairByInput) do assert(seen[id]) end
@@ -55,8 +52,8 @@ for key in pairs(potionCatalog.lines) do
 end
 local function size(map) local n=0; for _ in pairs(map) do n=n+1 end; return n end
 local function total(map) local n=0; for _,count in pairs(map) do n=n+count end; return n end
-assert(size(gemIds)==34 and total(gemIds)==340)
-assert(size(baseStock)==115 and size(fullStock)==145 and total(fullStock)==1290 and size(positiveStock)==138)
+assert(size(gemIds)==36 and total(gemIds)==252)
+assert(size(baseStock)==115 and size(fullStock)==147 and total(fullStock)==1202 and size(positiveStock)==138)
 
 local inventory={counts={}}
 function inventory:countOf(id) return self.counts[id] or 0 end
@@ -119,13 +116,13 @@ end
 flags(true,false,false); reset()
 local helper=reload()
 helper.setup(player); helper.setup(player)
-assert(created()==34 and #queue==34 and next(inventory.counts)==nil)
+assert(created()==36 and #queue==36 and next(inventory.counts)==nil)
 checkLedger(helper.save(),gemIds)
-helper=reload(helper.save()); helper.setup(player); assert(created()==34)
+helper=reload(helper.save()); helper.setup(player); assert(created()==36)
 flush(); checkStock(gemIds)
 for id in pairs(gemIds) do inventory.counts[id]=0 end
 helper=reload(helper.save()); helper.setup(player)
-assert(created()==34 and next(queue)==nil)
+assert(created()==36 and next(queue)==nil)
 for id in pairs(gemIds) do assert(inventory:countOf(id)==0) end
 local snapshot=helper.save(); snapshot.craftingProvisioned[pairsOracle[1][1]]=nil
 assert(helper.save().craftingProvisioned[pairsOracle[1][1]],'saved receipts are independent copies')
@@ -133,47 +130,47 @@ assert(helper.save().craftingProvisioned[pairsOracle[1][1]],'saved receipts are 
 -- The combined kit has only one owner for each base gem, even before moves run.
 flags(true,true,false); reset(); helper=reload()
 helper.setup(player); helper.setup(player)
-assert(created()==145 and #queue==145)
+assert(created()==147 and #queue==147)
 for _,pair in ipairs(pairsOracle) do assert(creations[pair[1]]==1 and creations[pair[2]]==1) end
 checkLedger(helper.save(),fullStock)
-helper=reload(helper.save()); helper.setup(player); assert(created()==145)
+helper=reload(helper.save()); helper.setup(player); assert(created()==147)
 flush(); checkStock(fullStock)
 for id in pairs(fullStock) do inventory.counts[id]=0 end
-helper=reload(helper.save()); helper.setup(player); assert(created()==145)
+helper=reload(helper.save()); helper.setup(player); assert(created()==147)
 for id in pairs(fullStock) do assert(inventory:countOf(id)==0) end
 
--- Existing current craft receipts own spent base gems; only the30 new IDs grant.
+-- Existing current craft receipts own spent base gems; only the 32 new IDs grant.
 flags(false,true,false); reset(); helper=reload(); helper.setup(player); flush()
 local previous=helper.save(); checkLedger(previous,baseStock)
 for _,pair in ipairs(pairsOracle) do if baseStock[pair[1]] then inventory.counts[pair[1]]=0 end end
 local before=created(); helper=reload(previous); kit.enabled=true
-helper.setup(player); helper.setup(player); assert(created()==before+30 and #queue==30)
+helper.setup(player); helper.setup(player); assert(created()==before+32 and #queue==32)
 checkLedger(helper.save(),fullStock); flush()
 for id,n in pairs(fullStock) do
     local spent=baseStock[id] and pairByInput[id]
     assert(inventory:countOf(id)==(spent and 0 or n),'existing spent base gem refilled '..id)
 end
-helper=reload(helper.save()); helper.setup(player); assert(created()==before+30)
+helper=reload(helper.save()); helper.setup(player); assert(created()==before+32)
 
 -- Existing excess is retained; a first grant fills only the current deficit.
 flags(true,false,false); reset(); helper=reload()
 inventory.counts[pairsOracle[5][1]]=13; inventory.counts[pairsOracle[5][2]]=7
 helper.setup(player); flush()
-assert(created()==33 and inventory:countOf(pairsOracle[5][1])==13 and inventory:countOf(pairsOracle[5][2])==10)
+assert(created()==35 and inventory:countOf(pairsOracle[5][1])==13 and inventory:countOf(pairsOracle[5][2])==10)
 checkLedger(helper.save(),gemIds)
 
--- Missing optional OAAB removes26 IDs, leaving the115 base plus4 powder IDs.
+-- Missing external gems removes 24 IDs, leaving the base kit plus eight powder/quality IDs.
 flags(true,true,false); reset(); helper=reload()
 local baseOnly={}; for id,n in pairs(baseStock) do baseOnly[id]=n end
 for index,pair in ipairs(pairsOracle) do
     if index>4 then native[pair[1]]=nil; native[pair[2]]=nil
-    else baseOnly[pair[2]]=10 end
+    else baseOnly[pair[2]]=10; baseOnly[catalog.powders[index].flawlessId]=1 end
 end
 helper.setup(player); helper.setup(player)
-assert(created()==119 and total(baseOnly)==1030)
+assert(created()==123 and total(baseOnly)==1034)
 checkLedger(helper.save(),baseOnly); flush(); checkStock(baseOnly)
 local absentState=helper.save(); available(); helper=reload(absentState)
-helper.setup(player); helper.setup(player); assert(created()==145)
+helper.setup(player); helper.setup(player); assert(created()==147)
 flush(); checkStock(fullStock); checkLedger(helper.save(),fullStock)
 
 -- Each half of an unavailable pair can return nil or throw; neither half is
@@ -182,11 +179,11 @@ for _,missingId in ipairs(pairsOracle[5]) do
     for _,mode in ipairs({'nil','error'}) do
         flags(true,false,false); reset(); helper=reload()
         if mode=='nil' then native[missingId]=nil else recordErrors[missingId]=true end
-        assert(pcall(helper.setup,player)); assert(created()==32)
+        assert(pcall(helper.setup,player)); assert(created()==33)
         local state=helper.save()
         assert(not state.craftingProvisioned[pairsOracle[5][1]] and not state.craftingProvisioned[pairsOracle[5][2]])
         helper=reload(state); available(); helper.setup(player); helper.setup(player)
-        assert(created()==34 and creations[pairsOracle[5][1]]==1 and creations[pairsOracle[5][2]]==1)
+        assert(created()==36 and creations[pairsOracle[5][1]]==1 and creations[pairsOracle[5][2]]==1)
         flush(); checkStock(gemIds); checkLedger(helper.save(),gemIds)
     end
 end
@@ -202,7 +199,7 @@ for _,id in ipairs(pairsOracle[5]) do
             and size(partial.craftingProvisioned)==created())
         helper=reload(partial); failedId=nil; failureMode=nil
         helper.setup(player); helper.setup(player)
-        assert(created()==34)
+        assert(created()==36)
         for gemId in pairs(gemIds) do assert(creations[gemId]==1) end
         flush(); checkStock(gemIds); checkLedger(helper.save(),gemIds)
     end
@@ -213,8 +210,8 @@ flags(false,true,false); helper.setup(player); assert(created()==115)
 flags(true,false,false); reset(); helper=reload(); cfg.enabled=false; helper.setup(player); assert(created()==0)
 cfg.enabled=true; player.valid=false; helper.setup(player); assert(created()==0)
 player.valid=true; helper.setup(nil); assert(created()==0)
-helper.setup(player); assert(created()==34)
-helper.newGame(); reset(); helper.setup(player); assert(created()==34)
+helper.setup(player); assert(created()==36)
+helper.newGame(); reset(); helper.setup(player); assert(created()==36)
 
 -- Actual parent keeps char-gen/paused/delay gating and serializes the same helper.
 flags(true,true,true); reset(); helper=reload()
@@ -239,19 +236,19 @@ starter.engineHandlers.onNewGame(); starter.eventHandlers.RequiemDeveloperTestGr
 starter.engineHandlers.onUpdate(100); assert(created()==0)
 paused=false; starter.engineHandlers.onUpdate(1); assert(created()==0)
 chargen=true; starter.engineHandlers.onUpdate(.19); assert(created()==0)
-starter.engineHandlers.onUpdate(.02); assert(created()==283 and #queue==283)
+starter.engineHandlers.onUpdate(.02); assert(created()==285 and #queue==285)
 local parentSave=starter.engineHandlers.onSave()
 checkLedger(parentSave.potionCatalogTest,fullStock)
 assert(size(parentSave.potionCatalogTest.provisioned)==138)
 starter.engineHandlers.onLoad(parentSave); starter.eventHandlers.RequiemDeveloperTestGrant({actor=player}); starter.engineHandlers.onUpdate(1)
-assert(created()==283); flush(); checkStock(fullStock); checkStock(positiveStock)
+assert(created()==285); flush(); checkStock(fullStock); checkStock(positiveStock)
 for id in pairs(gemIds) do inventory.counts[id]=0 end
 starter.engineHandlers.onLoad(starter.engineHandlers.onSave())
-starter.eventHandlers.RequiemDeveloperTestGrant({actor=player}); starter.engineHandlers.onUpdate(1); assert(created()==283)
+starter.eventHandlers.RequiemDeveloperTestGrant({actor=player}); starter.engineHandlers.onUpdate(1); assert(created()==285)
 for id in pairs(gemIds) do assert(inventory:countOf(id)==0) end
 starter.engineHandlers.onNewGame(); reset()
 starter.eventHandlers.RequiemDeveloperTestGrant({actor=player}); starter.engineHandlers.onUpdate(1)
-assert(created()==283); flush(); checkStock(fullStock); checkStock(positiveStock)
-report('PASS gem starter: exact17 inputs/17 outputs ×10, shared145 craft receipts/1290 objects, four base overlaps deduplicated before deferred moves')
+assert(created()==285); flush(); checkStock(fullStock); checkStock(positiveStock)
+report('PASS gem starter: 12 ordinary and 12 powders ×10, 12 flawless ×1, shared 147 craft receipts/1202 objects, four base overlaps deduplicated before deferred moves')
 report('PASS gem starter: current save/load, existing spent base receipts, no refill, deficits/excess, partial queued retry and optional OAAB/pair availability')
 report('PASS gem starter: independent enable flags, current two-field ledger, new game and actual cumulative char-gen/pause/delay lifecycle with138 positive bottles')

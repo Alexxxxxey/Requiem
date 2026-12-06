@@ -11,7 +11,7 @@ from build_casting_animation import RIGS, SOURCES, arm_pose, bone_parent, refere
 from build_guard_animation import fist_finger_rotation, qmix
 from build_bed_animation import add, aim, axis, dot, encode_sequence, inverse, mul, scale, sub, turn, unit
 
-ROOT = Path(__file__).resolve().parents[1]/'optional/requiem_cities'
+ROOT = Path(__file__).resolve().parents[1]/'optional/requiem_cities_lite'
 GROUP = 'rqcitywhistle'
 
 
@@ -191,7 +191,7 @@ if __name__ == '__main__':
     parser.add_argument('meshes',type=Path)
     parser.add_argument('--check',action='store_true')
     args = parser.parse_args()
-    assets = {ROOT/'Sound/RequiemCities/guar_whistle.wav':whistle()}
+    assets = {ROOT/'Sound/RequiemCitiesLite/guar_whistle.wav':whistle()}
     for rig, filename in RIGS.items():
         data = (args.meshes/filename).read_bytes()
         assert hashlib.sha256(data).hexdigest() == SOURCES[filename], filename

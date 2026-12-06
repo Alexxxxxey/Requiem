@@ -22,6 +22,8 @@ local function fixture()
     A.getStance=function()return 1 end;A.STANCE={Weapon=1}
     T.Weapon.TYPE.MarksmanThrown=11
     T.NPC.objectIsInstance=function(v)return v.type==T.NPC end
+    T.NPC.record=function(v)return v end
+    T.NPC.isWerewolf=function()return f.werewolf==true end
     T.NPC.stats={skills={}}
     m['scripts.Requiem.native_knockout']={isActive=function()return false end}
     m['scripts.Requiem.armor_weight']={}
@@ -81,6 +83,31 @@ local function fixture()
     return f
 end
 
+do
+    local f=fixture()
+    local function swing()
+        f:release(.2)
+        f:play('chop small follow start','chop small follow stop')
+        f:ended('chop medium follow start','chop medium follow stop',1.8)
+    end
+    swing()
+    assert(f.markerReads==7,'contact and phase speed should share the seven distinct installed keys')
+    swing()
+    assert(f.markerReads==7,'another swing with the same rig must reuse all markers')
+    for _,field in ipairs({'race','isMale','model'}) do
+        local before=f.markerReads
+        f.actor[field]=field=='isMale' or field..'-changed'
+        swing();assert(f.markerReads==before+7,'stale NPC animation bank after '..field)
+    end
+    f.werewolf=true
+    swing();assert(f.markerReads==35,'transformed NPC reused the previous bank')
+    f.consumer.engineHandlers.onInactive()
+    swing();assert(f.markerReads==42,'inactive NPC retained the old bank')
+    f.consumer.engineHandlers.onLoad(f.consumer.engineHandlers.onSave())
+    swing();assert(f.markerReads==49,'loaded NPC retained the old bank')
+end
+report('PASS: NPC contact and tempo reuse seven distinct native keys across attacks and refresh after rig, form, inactive and load changes')
+
 for _,direction in ipairs({'chop','slash','thrust'})do
     for _,power in ipairs({false,true})do
         local f=fixture();f:enemy('target',0,40)
@@ -121,6 +148,33 @@ end
 local modified=fixture();modified.reduction=25;modified.alcohol=1.5;modified.fatigue.current=10.5*.75*1.5
 assert(modified:release(1).mode=='POWER');modified:hit();near(modified.fatigue.current,0)
 report('PASS: full Power affordability including racial/alcohol factors, exact boundary and permanent downgrade; zero Fatigue allows ordinary fallback')
+
+-- After Follow or interruption a previous swing must consume no updates,
+-- gear/ownership queries or repeated cancellation calls in a crowd.
+for _,interrupted in ipairs({false,true}) do
+    local f=fixture(); f:enemy('opponent',0,40); f:release(.8)
+    if interrupted then
+        f:ended('chop max attack','chop hit',1.1,.25)
+    else
+        f:hit()
+        local opt=f:play('chop small follow start','chop small follow stop')
+        f:ended(opt.startKey,opt.stopKey,2,1)
+    end
+    local gearReads, cancelCalls = 0, 0
+    local actor=f.modules['openmw.types'].Actor
+    local gear=actor.getEquipment
+    actor.getEquipment=function(...) gearReads=gearReads+1; return gear(...) end
+    local stamina=f.modules['openmw.interfaces'].RequiemAttackStamina
+    local cancel=stamina.cancelNpcMelee
+    stamina.cancelNpcMelee=function(...) cancelCalls=cancelCalls+1; return cancel(...) end
+    for frame=1,60 do
+        f.consumer.engineHandlers.onUpdate(.016)
+        f.stamina.engineHandlers.onUpdate(.016)
+        f:key('sound left','runforward')
+    end
+    assert(gearReads==0 and cancelCalls==0 and not f.api.getMeleeStrikeState())
+    assert(f:release(.2).serial==2)
+end
 
 local approach=fixture();local target=approach:enemy('late',0,150)
 approach:release(.2,.75);target.position=vector(0,40,0);approach:hit();assert(#approach.hits==1)

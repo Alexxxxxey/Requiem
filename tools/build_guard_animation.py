@@ -111,12 +111,12 @@ def ease(t):
     return t*t*(3-2*t)
 
 
-def guard_ease(t):
+def guard_ease(t, ramp=.2):
     # A short eased acceleration/deceleration keeps large protective turns
     # smooth without speeding up their middle beyond the existing raise time.
-    t=max(0,min(1,t));ramp=.2;speed=1/(1-ramp)
+    t=max(0,min(1,t));speed=1/(1-ramp)
     if t>1-ramp:
-        return 1-guard_ease(1-t)
+        return 1-guard_ease(1-t, ramp)
     if t<ramp:
         return speed*(t/2-ramp*math.sin(math.pi*t/ramp)/(2*math.pi))
     return speed*(t-ramp/2)
@@ -401,7 +401,50 @@ def targets(family, reference, idle_world, shield_world, first_person, weapon_ax
     return result
 
 
-def build(source, first_person, unarmed_source=None, carry_source=None):
+def unarmed_guard_paths(source, carry_source, rig, rest, arms):
+    from build_boxing_idle import raised_boxing_guard
+    from build_dive_swim_transition import sample
+    from build_fist_gaits import ANIMATIONS, source as gait_source
+
+    carry = read_kf(carry_source)
+    channels = tracks(carry)
+    start = animation_keys(carry)['requiemgroundidle: loop start']
+    standing = {n: sample(track, start) for n, track in channels.items() if n.startswith('Bip01')}
+    high = raised_boxing_guard(source, rig, rest, standing)
+    high.update({n: fist_finger_rotation(rest, n, n.split()[1]) for n in arms if 'Finger' in n})
+    _, world = native_pose(channels, start, list(rest), rest)
+    swing_axes = {}
+    for side, sign in [('L', 1), ('R', -1)]:
+        clavicle = world['Bip01 ' + side + ' Clavicle'][1]
+        swing_axes['Bip01 ' + side + ' UpperArm'] = turn(inverse(clavicle), (0, sign, 0))
+
+    def transition(low, rest_phase=0.):
+        rotations = {n: high[n] if 'Finger' in n else low[n][0] for n in arms}
+        if rest_phase:
+            for hand in ('Bip01 L Hand', 'Bip01 R Hand'):
+                rotations[hand] = high[hand]
+
+        def at(progress):
+            phase = rest_phase + (1 - rest_phase) * progress
+            pose = {n: slerp(rotations[n], high[n], phase) for n in arms}
+            # Open the elbows slightly as the fists pass the hips.
+            swing = 14 * math.sin(math.pi * phase)
+            for arm, direction in swing_axes.items():
+                pose[arm] = mul(axis(direction, swing), pose[arm])
+            return pose
+        return at
+
+    gait_keys, gait_tracks, _ = gait_source(ANIMATIONS / rig / 'requiem_fist_gaits.kf')
+    moving = {}
+    # Start farther into the lift where the moving thighs can reach the forearms.
+    for suffix, gait, phase in [('stride', 'walkforwardhh', .2), ('crouch', 'requiemcrouchidlehh', .78)]:
+        stamp = gait_keys[gait + ': start']
+        moving[suffix] = transition({n: sample(gait_tracks[n], stamp) for n in arms}, phase)
+    _, fists, _ = gait_source(ANIMATIONS / rig / 'requiem_boxing_idle.kf')
+    return transition({n: sample(fists[n], 0.) for n in arms}), moving
+
+
+def build(source, first_person, unarmed_source=None, carry_source=None, boxing_rig=None):
     rest, reference, _ = reference_pose(source)
     native, keys = tracks(read_kf(source)), animation_keys(read_kf(source))
     default_native,default_keys=native,keys
@@ -412,8 +455,12 @@ def build(source, first_person, unarmed_source=None, carry_source=None):
     rows, text_keys = {n: [[], [], []] for n in arms}, []
     _, shield_world = native_pose(native, keys['shield: block hit'], names, rest)
     profiles = {}
+    boxing_path = None
     one_hand_path = None
     for family in FAMILIES:
+        if family == 'unarmed' and boxing_rig:
+            boxing_path, moving_paths = unarmed_guard_paths(source, carry_source, boxing_rig, rest, arms)
+            continue
         if family in ('sword','supported') and one_hand_path is not None:
             continue
         native,keys=(tracks(unarmed_blocks),animation_keys(unarmed_blocks)) if family=='unarmed' and unarmed_blocks else (default_native,default_keys)
@@ -570,7 +617,11 @@ def build(source, first_person, unarmed_source=None, carry_source=None):
     for family in FAMILIES:
         duration = RAISE_SECONDS[family]
         curve=ease if family=='shield' else guard_ease
-        if family in ('sword','supported'):
+        if family == 'unarmed' and boxing_path:
+            # Ease the ends of the unarmed lift and release.
+            curve = lambda t: guard_ease(t, ramp=.15)
+            path = boxing_path
+        elif family in ('sword','supported'):
             path = one_hand_path
         else:
             idle,final,_ = profiles[family]
@@ -611,6 +662,21 @@ def build(source, first_person, unarmed_source=None, carry_source=None):
     clip('requiemguardshieldbash', BASH_SECONDS, lambda t: shield_motion(t,True),
          ((0,'start'),(TIMING['shieldBashWindupSeconds'],'windup'),
           (TIMING['shieldBashHitSeconds'],'hit'),(TIMING['shieldBashRecoverySeconds'],'recovery'),(BASH_SECONDS,'stop')))
+    if boxing_path:
+        duration = RAISE_SECONDS['unarmed']
+        for suffix, from_rest in moving_paths.items():
+            group = 'requiemguardunarmed' + suffix
+            clip(group, duration,
+                 lambda t: from_rest(guard_ease(t/duration, ramp=.15)),
+                 ((0, 'start'), (duration, 'stop')))
+            clip(group+'lower', LOWER_SECONDS,
+                 lambda t: from_rest(1-guard_ease(t/LOWER_SECONDS, ramp=.15)),
+                 ((0, 'start'), (LOWER_SECONDS, 'stop')))
+    elif first_person:
+        # Keep the existing first-person arm tracks on camera changes mid-block.
+        aliases = [(t, key.replace('unarmed', 'unarmed'+suffix)) for t, key in text_keys
+                   if key.startswith('requiemguardunarmed') for suffix in ('stride', 'crouch')]
+        text_keys = sorted(text_keys + aliases, key=lambda event: event[0])
     return encode_sequence(rows, text_keys)
 
 
@@ -628,7 +694,8 @@ def main():
             unarmed_source=(args.meshes/BEAST_FP_FILE).read_bytes()
             assert hashlib.sha256(unarmed_source).hexdigest()==BEAST_FP_SHA256,BEAST_FP_FILE
         fp = rig.endswith('.1st')
-        data = build(source,fp,unarmed_source,None if fp else (output/'requiem_ground_carry.kf').read_bytes())
+        data = build(source,fp,unarmed_source,None if fp else (output/'requiem_ground_carry.kf').read_bytes(),
+                     boxing_rig=None if fp else rig)
         kf, blend = output/'requiem_guard.kf', output/'requiem_guard.yaml'
         if args.check:
             assert kf.read_bytes() == data, kf

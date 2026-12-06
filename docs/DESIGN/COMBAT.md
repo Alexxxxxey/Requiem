@@ -1,5 +1,83 @@
 # Combat
 
+## Выпад с одноручным оружием
+
+DECIDED / IMPLEMENTED · 2026-12-06. Когда игрок на земле завершает подготовку силовой атаки при движении прямо вперёд шагом или бегом, во время удара он делает один выпад. Без щита вперёд выходит правая нога, со щитом — левая. С факелом заменяется только движение ног, руки продолжают штатную анимацию. Задняя стопа служит опорой до попадания, затем подтягивается при восстановлении. Спринтовая атака Charge сохраняет отдельное движение.
+
+В клипе ноги и таз следуют за текущей длительностью удара оружия до штатной метки Hit. Физическое перемещение рассчитано на 28 игровых единиц за эту фазу и использует обычную коллизию игрока в обеих камерах. Повторный вызов той же фазы не запускает второй шаг.
+
+TESTED офлайн. На общем, женском и зверином скелетах измерены опора обеих стоп и продвижение по экспортированным ключам. Проверены выбор по направлению и допуску силовой атаки, синхронизация фаз и возврат управления. Воспроизведение в игре — UNTESTED. [Замедленное сравнение на Robert](../assets/ground_chops_20261129/forward-power-lunge.webp).
+
+## Удары кулаками
+
+DECIDED / IMPLEMENTED · 2026-12-06. На земле игрок с обеими пустыми руками начинает серию правой. Следующее нажатие во время возврата продолжает серию левой, затем стороны чередуются. После полного возврата в стойку новый удар снова начинается правой. Правило общее для трёх направлений ввода и обеих камер. У короткого удара компактная подготовка. В пике силового замаха линия плеч в третьем лице разворачивается примерно на 44° от компактной позы обычного удара. Правый и левый удары разворачивают корпус в противоположные стороны. Дополнительный поворот распределён между двумя костями позвоночника и приходится на силовую фазу. При нехватке запаса сил проигрывается обычный удар из достигнутой позы.
+
+Исходные движения рук получены из Kimodo-SOMA-RP-v1.2, 30 кадров/с, seed 42, 80 шагов. В `tools/animation_assets/fist_attacks/arms.npz` записаны плечо, локоть и запястье обеих рук в координатах для ретаргетинга. Левая атака использует кадры 5–12 исходного дубля, правая — 14–21, нумерация с нуля. `tools/build_fist_attacks.py` подгоняет обе дуги к скелетам Morrowind и связывает их с рукопашной стойкой. Три клипа для третьего лица управляют руками и верхней частью корпуса, два для первого лица — руками. Ноги продолжают текущую стойку или шаг.
+
+Серия использует существующую очередь ввода одноручных атак. AttackTempo передаёт обычный или силовой режим в момент отпускания. Рука достигает крайней точки на штатной метке попадания `handtohand`. Расчёт урона, досягаемость, расход запаса сил и длительности фаз задают существующие рукопашные механики.
+
+При подходе к попаданию бьющая рука разгибается до 175° в локте. Цель для запястья вычисляется по длине обеих костей каждого скелета. Вход в кулачную анимацию сглаживается за 25 мс, а совпадающие позы между её фазами соединяются напрямую. [Обе руки на кадре контакта, вид сбоку](../assets/boxing_idle_20261205/fist-contact-side.png).
+
+TESTED офлайн. На пяти скелетах измерен угол локтя перед контактом, на каждой метке контакта и в начале возврата. Сверены стыки подготовки, попадания и возврата. При ударе правой свободная левая рука держит согнутую позу относительно поворачивающегося корпуса. При подготовке удара левой локоть обходит рёбра. На мужской и женской моделях Robert проверены треугольники обоих предплечий, запястий и кистей против корпуса с шагом в 1/48 секунды шкалы KF во всех игровых сегментах. [Левое предплечье до и после в одном кадре](../assets/boxing_idle_20261205/fist-forearm-clearance.png). Lua-тесты покрывают выбор руки, раннее нажатие, сброс серии и обычный удар при нехватке запаса сил. UNTESTED в игровом окне. [Условия игровой проверки](../KNOWN_ISSUES.md#2026-12-06--кулачная-серия-в-openmw).
+
+[Сравнение обычной и силовой серии на модели Robert, вдвое медленнее игрового темпа](../assets/boxing_idle_20261205/fist-attacks.webp).
+
+<a id="outdoor-combat-budget"></a>
+
+## Производительность уличного боя — 2026-12-04
+
+DECIDED. Цель для текущей машины разработки — укладываться в 16,67 мс на кадр на улице, включая удары персонажа в бою с несколькими противниками. При проверке фиксируются вид камеры, разрешение, место и состав боя. Отдельно измеряются доля кадров сверх бюджета и максимальное время кадра.
+
+IMPLEMENTED. Обработчики бойцов освобождают состояние завершённой или прерванной атаки. Пустые циклы боя, движения, обнаружения и отображения полос здоровья пропускают работу с экипировкой и неподходящими целями. TESTED в OpenMW 0.51 в Пелагиаде с тремя никс-гончими и отдельно с тремя вооружёнными стражниками. KNOWN ISSUE — целевой минимум 60 FPS на исходной дальности 20 ячеек не достигнут. [Измерения и условия проверки](../audits/OUTDOOR_COMBAT_PERFORMANCE.md).
+
+IMPLEMENTED / TESTED в моделях Lua. Уклонение хищника проверяет занятость при новом замахе. Обработчик контакта использует один снимок позы атакующего и один проход проверки доступности целей для выбора жертвы и отчёта F8. Лучи к физическим поверхностям остаются на момент попадания. Реакция на удар и защитный опыт используют один прогноз урона после блока. Обработчики ввода, шума экипировки и боевых полос также пропускают повторные чтения. [Проверка игровых кадров и разбор времени обработчиков](../audits/OUTDOOR_COMBAT_PERFORMANCE.md#combat-second-pass).
+
+IMPLEMENTED. Для обычного незачарованного оружия при подтверждённом попадании игрока по существу обработчик цели может использовать запись оружия, уже найденную при проверке досягаемости. Область действия ограничена текущим синхронным ударом и точным идентификатором оружия. Броня, реакция, опыт и урон по-прежнему рассчитываются у цели. Особые предметы и контакты без подходящей записи проходят общий расчёт. Обработчик перков стрелка сократил повторные запросы навыка, стойки и записи экипированного оружия. [Изолированное сравнение при одной геометрии](../audits/OUTDOOR_COMBAT_PERFORMANCE.md#controlled-sword-hits).
+
+<a id="attack-frame-cost"></a>
+
+## Нагрузка при удержании атаки — 2026-12-04
+
+IMPLEMENTED. Нажатие атаки проверяет источники невидимости и при промахе.
+Пока кнопка удерживается, повторное снятие требуется при новом источнике
+невидимости или после неудачной попытки очистки. У видимого персонажа
+удержание больше не вызывает принудительную рассылку профиля скрытности.
+
+Обработчик подготовки удара за один вызов получает профиль оружия и бонусы
+скорости один раз для обоих порогов. Последующие обновления по-прежнему
+видят смену оружия и эффектов. Опрос блокировки движения пропускает расчёт
+порогов. В одноручной атаке известная фаза удара исключает поиск маркеров
+извлечения и убирания оружия. Маркеры возврата используются повторно в рамках
+текущей серии ударов и выбранного вида камеры.
+
+TESTED в Lua с моделируемым вводом. За нажатие и 60 кадров удержания у видимого
+персонажа с 16 посторонними активными заклинаниями число обходов списка для
+снятия невидимости сократилось с 61 до 1, принудительных публикаций профиля
+с 61 до 0. За 10 кадров подготовки удара длинным мечом число запросов профиля
+оружия сократилось с 70 до 10. Последующая игровая проверка включает восемь коротких атак в доме Джунал-лея и два наружных боя. [Результаты](../audits/OUTDOOR_COMBAT_PERFORMANCE.md).
+
+<a id="drawn-weapon-switch"></a>
+
+## Смена оружия в руке — 2026-12-03
+
+DECIDED / IMPLEMENTED. Если оружие обнажено, персонаж сначала полностью
+убирает его в ножны или за спину. Затем OpenMW экипирует выбранный предмет
+и начинает его извлечение. При выборе с уже убранным оружием сохраняется
+обычная стойка. Превращение зачарованного оружия в его призванную форму
+сохраняет отдельное правило материализации в руке.
+
+Инвентарь и избранное используют общий обработчик `ItemUsage`. Пока старое
+оружие убирается, следующий выбор заменяет предыдущий. При прямой записи
+в `CarriedRight` контроллер видит изменение на следующем обновлении,
+восстанавливает доступный прежний экземпляр и ждёт окончания его анимации.
+Ключ `unequip stop` и часы исходной группы учитывают темп меча и лука.
+При объединении предметов в стопку выбор переносится только при подтверждённом
+изменении количества. Отклонённая движком экипировка не повторяется принудительно.
+
+TESTED в моделях Lua для смены через запрос и прямую запись слота, повторного
+выбора, разделения и объединения стопок, сохранения во время перехода и
+призванного лука. Визуальная проверка этой редакции в OpenMW — UNTESTED.
+
 <a id="left-hand-bow-animations--2026-12-01"></a>
 
 ## Left-hand bow animations — 2026-12-02
@@ -10,11 +88,38 @@ the string with the right. Standing equip uses all 28 frames of
 handler scales playback of the native 0.467 s equip segment by 14/27. The left hand meets the
 worn grip at the equip-attach key. The last FBX pose supplies the standing idle
 and the return from a shot. The view rig fits the same arm motion into the camera.
-Walking and running use the corresponding Requiem shield gaits.
-The hand closes around the actual bow socket and the empty hand relaxes.
-Turns, jump and crouch use the shield variants. A crouched archer carries the
-bow outside the raised knee. The view rig lifts the resting grip into frame.
-The player keeps the bow's running cycle during backward Run and forward Sprint.
+Putting the bow away uses the fitted equip motion in reverse. The native
+`unequip detach` key moves the bow to the back at 19/30 s, when the palm reaches
+the worn grip. The remaining 8/30 s lower the empty hand into unarmed idle.
+This 0.90 s section is baked after the shot in all five banks.
+In third person, forward and backward Walk and Run use the sword-only legs, root travel and
+footfalls from the shared one-handed ground bank. Sideways movement, turns,
+jumps use the shield gait's lower body and timing. Crouched travel follows the shield's footprints and contact timing. Backward, lateral
+and all four diagonal jumps have separate walking and running takes.
+[Takeoff and landing](MOVEMENT.md#backward-and-sideways-bow-jumps--2026-12-03).
+
+The standing bow pose sets the chest rotation, left arm and grip during upright travel.
+During diagonal Run, the waist and ribs share the turn toward travel and
+the bow follows the shoulder. [Diagonal bow movement](MOVEMENT.md#diagonal-bow-movement--2026-12-03).
+Small rotations follow the stride around that
+pose, with a wider swing on the free right arm. In third-person Sneak the
+left hand carries the grip in front of the ribs. Both bow tips stay ahead
+of the torso as the lifted knee passes beneath it. The elbow keeps a bend
+in idle, turning, walking and running. The view rig uses its own standing grip.
+TESTED on a female Dunmer with a steel longbow in OpenMW 0.51. The grip was checked against the chest centreline on all three body rigs.
+[Front and overhead comparison](../assets/bow_20261202/sneak-bow-in-front.jpg).
+During crouched travel the ribs follow the shield stride’s lean and weight shift. The legs bend under the archer while the bow stays ahead of the knees. [Sneak walk and run](MOVEMENT.md#crouched-bow-travel).
+
+Backward Run starts on the native bow group, then the directional movement
+owner selects `requiemjogbackbow` on the same foot phase as the sword Jog.
+Both groups use the bow stance and moving-shot spine basis. Forward Sprint
+keeps the existing native bow run.
+
+TESTED in OpenMW 0.51 on the common player body in both views: forward walk
+and run, lateral run, backward walk, crouched walk and jump. Across the three
+third-person rigs, 65 samples per standing walk/run clip placed the chest
+within 3° and the bow within 4.1° of standing idle. That review preceded the December 3 change to straight footwork.
+[Movement before and after](../assets/bow_20261202/standing-carry-in-motion.webp).
 
 The shot uses the Mixamo captures `Standing Draw Arrow`,
 `Standing Aim Idle 01` and `Standing Aim Recoil`. Their arm paths fit each rig's own limb lengths.
@@ -39,7 +144,9 @@ asset checks. In the three third-person banks the maximum sampled distance
 between the feather reference and the midpoint of the thumb and index pads was under
 0.7 game units (160 samples per rig). Revised pickup on female and beast bodies
 and other bow/arrow models awaits visual review.
-OpenMW 0.51 playback reached standing idle in 0.90 s in both player views.
+OpenMW 0.51 playback reached bow idle after equip and unarmed idle after
+holstering in 0.90 s in both player views.
+[Holstering before and after](../assets/bow_20261202/standing-stow-tempo.webp) ·
 [Equip tempo comparison](../assets/bow_20261202/standing-equip-tempo.webp) ·
 [Earlier equip and right-hand pickup](../assets/bow_20261202/equip-and-quiver.webp).
 
@@ -736,6 +843,20 @@ Fully restart OpenMW to reload the KFs.
 | [Original N'Garde sword](../assets/guard/ngarde_reference_sword_tp.jpg) / [original supported hand](../assets/guard/ngarde_reference_supported_fp.jpg) | Read-only N'Garde1.4.3 reference; superseded by own set |
 
 ## Closed unarmed Guard fingers — 2026-11-05
+
+2026-12-06 DECIDED / IMPLEMENTED. В третьем лице блок с пустыми руками
+использует положение локтей и кистей из первого кадра `Boxing.fbx`.
+В одноручной стойке впереди правое плечо, поэтому поза зеркальна относительно
+записи. Запястья привязаны к положению головы при сборке клипа, кулаки слегка
+подняты до подбородка. При подъёме из стойки руки огибают бёдра. Варианты
+для шага и приседа используют свои начальные положения с запасом для коленей.
+Переходы занимают только дорожки рук. Подъём длится 0,18 с, опускание 0,24 с.
+[Подъём, удержание и опускание](../assets/boxing_idle_20261205/boxing-block.webp).
+
+TESTED офлайн. Для трёх скелетов проверены положение кистей относительно
+головы, совпадение поз на границах подъёма и опускания и чтение KF в OpenMW.
+На обеих моделях Robert проверены пересечения рук с ногами на выборке фаз
+шага, поворотов и приседа. UNTESTED в игровом окне.
 
 DECIDED / IMPLEMENTED. Unarmed Guard uses inward palms, lowered elbows and
 closed fingers on five rigs. Screenshot148 then exposes the rear upper arm
@@ -1924,6 +2045,8 @@ windup, Normal fallback appearance, Charge, interruption and save/load remain
 pending. No ZIP or commit.
 
 ## 2026-10-17 — Ordinary-run Power attack forward burst
+
+2026-12-06: grounded forward one-handed cuts now use the [single lunge](#выпад-с-одноручным-оружием) for both Walk and Run.
 
 DECIDED / IMPLEMENTED / scoped automated checks TESTED / native gameplay UNTESTED.
 User requests only an added short forward ground burst for a Power attack begun

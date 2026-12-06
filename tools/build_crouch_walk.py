@@ -112,6 +112,31 @@ def blending_rules():
     return gait_blending_rules()+TURN_BLENDING_RULES.removeprefix('blending_rules:\n')
 
 
+def write_standing_blends():
+    """OpenMW looks up a blend in the incoming idle's KF sidecar."""
+    art = json.loads((ROOT/'tools/animation_assets/crouch_kneeling_trial.json').read_text())
+    duration = art['settleBlendSeconds']
+    native = ('idle', 'idle1h', 'idle2c', 'idle2w', 'idlehh', 'idlecrossbow', 'idlespell')
+    sources = ('requiemcrouch*', 'requiemkneelturn*', 'idlesneak')
+    banks = {ROOT/'meshes'/name: native for name in ('xbase_anim.yaml', 'xbase_animkna.yaml')}
+    # The female retail bank inherits ordinary idle from the common KF.
+    for rig in ('xbase_anim', 'xbase_anim_female', 'xbase_animkna'):
+        folder = ROOT/'Animations'/rig
+        banks[folder/'requiem_bow.yaml'] = ('idlebow',)
+        banks[folder/'requiem_ground_carry.yaml'] = ('requiemgroundidle', 'requiemcarryidle')
+        banks[folder/'requiem_shield_ground.yaml'] = ('requiemgroundshieldidle',)
+        banks[folder/'requiem_shield_front.yaml'] = ('requiemshieldfrontidle*',)
+    begin = '  # Begin generated Sneak exit rules\n'
+    end = '  # End generated Sneak exit rules\n'
+    for path, targets in banks.items():
+        rules = ''.join(f'  - from: "{source}"\n    to: "{target}"\n'
+                        f'    easing: sineInOut\n    duration: {duration}\n'
+                        for source in sources for target in targets)
+        content = path.read_text() if path.exists() else 'blending_rules:\n'
+        before, found, rest = content.partition(begin)
+        after = rest.split(end, 1)[1] if found else ''
+        path.write_text(before.rstrip()+'\n'+begin+rules+end+after)
+
 
 
 def contact_phases(motion, names):
@@ -562,6 +587,7 @@ def build_bank(vanilla):
     result = compose(clips, .1)
     OUTPUT.write_bytes(result)
     OUTPUT.with_suffix('.yaml').write_text(blending_rules())
+    write_standing_blends()
     (SOURCE / 'build.json').write_text(json.dumps(dict(clips=summary,
         source_turns=turn_metadata,
         sha256=hashlib.sha256(result).hexdigest()), indent=2)+'\n')

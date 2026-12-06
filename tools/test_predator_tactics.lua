@@ -285,6 +285,7 @@ t.release()
 local observerActor=actor('observer','nix-hound',v(0,1000))
 target.type=types.Player
 types.Player.objectIsInstance=function(obj) return obj==target end
+nearby.players={target}
 nearby.actors={observerActor,target}
 local fight={base=0,modified=0}
 types.Actor.stats={ai={fight=function() return fight end}}

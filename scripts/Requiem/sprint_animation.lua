@@ -30,12 +30,22 @@ function M.new(cfg, directional, selectGait)
     local pivotGroup, pivotCell, lastYaw, turnPosition
     local entryYaw, rearmYaw, steadyTime
     local yawSamples, yawTime, turnAngle, turnDistance = {}, 0, 0, 0
-    local idleSources = {}
+    local idleSources, fistIdleSources = {}, {}
     local previousPosition, previousCell, observedForward, observedSide
 
     -- Bow gaits include the grip and the upper-body basis used by moving shots.
     local bowGait = {runbackbow=true, runforwardbow=true}
+    local bowJog = 'requiemjogbackbow'
+    local function gaitFor(profile, native)
+        if native=='runbackbow' and directional and profile==directional.profiles.back then return bowJog end
+        local gait = selectGait and selectGait(profile.group) or profile.group
+        if context and context.fists and (profile==cfg or directional and profile==directional.profiles.back) then
+            return gait..'hh'
+        end
+        return gait
+    end
     local function nativeMatches(name, profile)
+        if name=='runbackbow' then return profile and directional and profile==directional.profiles.back end
         return name and not bowGait[name] and name:match('^'..(profile and profile.nativePrefix or 'runforward')) ~= nil
     end
 
@@ -239,8 +249,10 @@ function M.new(cfg, directional, selectGait)
         if not hadOwn and not beginBrake then return end
         refreshThirdPerson=true
         if camera.getMode()==camera.MODE.FirstPerson then return end
-        local idle=idleSources[false]
-        local name=idle and idle.group or 'idle'
+        local fists = context and context.fists
+        local idle = (fists and fistIdleSources or idleSources)[false]
+        local name = fists and 'idlehh' or 'idle'
+        if fists and anim.isPlaying(self,name) then return end
         if not anim.hasGroup(self,name) then return end
         -- Native idle is the low-priority background. Higher weapon, hit,
         -- jump, death and casting lanes remain authoritative.
@@ -262,7 +274,9 @@ function M.new(cfg, directional, selectGait)
 
     local function start(nativeGroup, nativeOptions)
         if pivotGroup or not context or suspended or not moving() or not wanted or camera.getMode() == camera.MODE.FirstPerson
-            or not nativeMatches(nativeGroup,wanted) or not anim.hasGroup(self, wantedGroup) then return false end
+            or not nativeMatches(nativeGroup,wanted) then return false end
+        wantedGroup = gaitFor(wanted,nativeGroup)
+        if not anim.hasGroup(self,wantedGroup) then return false end
         local previousActive = active
         local basePhase = active and anim.isPlaying(self,group)
             and (phase(group)-activeProfile.phaseOffset) or phase(nativeGroup)
@@ -304,8 +318,9 @@ function M.new(cfg, directional, selectGait)
             if start(name, options) then options.skip = true; return false end
         elseif name:match('^idle') then
             -- Swim/sneak/weather idles are not a standing recovery pose.
-            if name=='idle' then
-                idleSources[camera.getMode()==camera.MODE.FirstPerson]={group=name,options=copy(options)}
+            if name=='idle' or name=='idlehh' then
+                local cache = name=='idlehh' and fistIdleSources or idleSources
+                cache[camera.getMode()==camera.MODE.FirstPerson]={group=name,options=copy(options)}
             end
             -- Native refresh can submit companion Idle while still running.
             -- It must not discard the only live custom movement loop.
@@ -427,7 +442,7 @@ function M.new(cfg, directional, selectGait)
                 previousPosition, previousCell = position, cell
             end
             wanted = target(dt)
-            wantedGroup = wanted and (selectGait and selectGait(wanted.group) or wanted.group)
+            wantedGroup = wanted and gaitFor(wanted,source and source.group)
             local eligible = context.forward or directional and directional.enabled and context.directionEligible
             local firstPerson = camera.getMode() == camera.MODE.FirstPerson
             if previousFirstPerson == true and not firstPerson then refreshThirdPerson = true end
@@ -491,8 +506,10 @@ function M.new(cfg, directional, selectGait)
             end
             -- The sword carry can already own the legs during the native Run
             -- entrance. Its underlying footstep clock still drives the handoff.
-            if source and (source.group=='runback1h' or source.group=='runforward1h')
-                and lower and lower:match('^requiemground'..source.group:sub(1,-3))
+            if source and (source.group=='runback1h' or source.group=='runforward1h'
+                or source.group=='runbackhh' or source.group=='runforwardhh')
+                and lower and (lower:match('^requiemground'..source.group:sub(1,-3))
+                    or lower=='requiemgroundshield'..source.group:sub(1,-3))
                 and anim.isPlaying(self,source.group) then
                 lower=source.group
             end
@@ -528,12 +545,16 @@ function M.new(cfg, directional, selectGait)
                 end
             end
             if anim.isPlaying(self,cfg.group) then anim.cancel(self,cfg.group) end
+            for _,fistGroup in ipairs({'requiemjogbackhh','requiemsprintforwardhh','requiemsprintforwarddresshh'}) do
+                if anim.isPlaying(self,fistGroup) then anim.cancel(self,fistGroup) end
+            end
+            if anim.isPlaying(self,bowJog) then anim.cancel(self,bowJog) end
             if selectGait then
                 local outfitGroup = selectGait(cfg.group)
                 if anim.isPlaying(self, outfitGroup) then anim.cancel(self, outfitGroup) end
             end
             context, source = nil, nil
-            viewSources,idleSources = {},{}
+            viewSources,idleSources,fistIdleSources = {},{},{}
             previousFirstPerson, refreshThirdPerson, lastNativePhase = nil, false, nil
             group, activeProfile, wanted = cfg.group, cfg, nil
             clearDirection()

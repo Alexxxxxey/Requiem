@@ -34,3 +34,13 @@ Exact drape/seam/panel/clasp construction, hair-pin placement, material response
 sitting/walking clearance and native fit remain UNTESTED. No prior costume art,
 body/armor/native models, NPC wardrobes, equipment/item mechanics, installed
 game, balance/config, dependencies or save behavior changed.
+
+## Ракурсы для моделирования
+
+| Комплект | Дополнительные ракурсы | Детали для моделирования |
+|---|---|---|
+| [ТЗ1 · анфас и спинка](telvanni_noble_daily.png) | [Профиль и детали](telvanni_noble_daily_construction.png) | Край зелёной куртки у горловины, смещённая застёжка и закруглённые полы над коричневой юбкой. |
+| [ТЗ2 · анфас и спинка](telvanni_noble_reception.png) | [Профиль и детали](telvanni_noble_reception_construction.png) | Выход драпировки к плечу, её крепление сбоку и изнанка коричневого полотнища поверх сливового. |
+| [ТЗ3 · анфас и спинка](telvanni_noble_ceremonial.png) | [Профиль и детали](telvanni_noble_ceremonial_construction.png) | Переход драпировки через плечо и спинку, вложенные медно-коричневые полотнища поверх бирюзового платья. |
+
+Исходный лист задаёт силуэт, положение застёжек и рисунок отделки. На дополнительных листах показан предлагаемый способ завернуть кромку и соединить слои в местах, скрытых на исходнике.

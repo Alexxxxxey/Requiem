@@ -9,52 +9,52 @@ blending_rules:
     to: "*"
     easing: linear
     duration: 0
-  - from: "requiemgroundrunforwardleft"
-    to: "requiemgroundrunleft"
+  - from: "requiemgroundrunforwardleft*"
+    to: "requiemgroundrunleft*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundrunleft"
-    to: "requiemgroundrunforwardleft"
+  - from: "requiemgroundrunleft*"
+    to: "requiemgroundrunforwardleft*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundrunbackleft"
-    to: "requiemgroundrunleft"
+  - from: "requiemgroundrunbackleft*"
+    to: "requiemgroundrunleft*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundrunleft"
-    to: "requiemgroundrunbackleft"
+  - from: "requiemgroundrunleft*"
+    to: "requiemgroundrunbackleft*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundjogbackleft"
-    to: "requiemgroundrunleft"
+  - from: "requiemgroundjogbackleft*"
+    to: "requiemgroundrunleft*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundrunleft"
-    to: "requiemgroundjogbackleft"
+  - from: "requiemgroundrunleft*"
+    to: "requiemgroundjogbackleft*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundrunforwardright"
-    to: "requiemgroundrunright"
+  - from: "requiemgroundrunforwardright*"
+    to: "requiemgroundrunright*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundrunright"
-    to: "requiemgroundrunforwardright"
+  - from: "requiemgroundrunright*"
+    to: "requiemgroundrunforwardright*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundrunbackright"
-    to: "requiemgroundrunright"
+  - from: "requiemgroundrunbackright*"
+    to: "requiemgroundrunright*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundrunright"
-    to: "requiemgroundrunbackright"
+  - from: "requiemgroundrunright*"
+    to: "requiemgroundrunbackright*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundjogbackright"
-    to: "requiemgroundrunright"
+  - from: "requiemgroundjogbackright*"
+    to: "requiemgroundrunright*"
     easing: sineInOut
     duration: 0.24
-  - from: "requiemgroundrunright"
-    to: "requiemgroundjogbackright"
+  - from: "requiemgroundrunright*"
+    to: "requiemgroundjogbackright*"
     easing: sineInOut
     duration: 0.24
   - from: "*"
@@ -73,3 +73,29 @@ blending_rules:
     to: "*"
     easing: sineInOut
     duration: 0.12
+  # Begin generated Sneak exit rules
+  - from: "requiemcrouch*"
+    to: "requiemgroundidle"
+    easing: sineInOut
+    duration: 0.45
+  - from: "requiemcrouch*"
+    to: "requiemcarryidle"
+    easing: sineInOut
+    duration: 0.45
+  - from: "requiemkneelturn*"
+    to: "requiemgroundidle"
+    easing: sineInOut
+    duration: 0.45
+  - from: "requiemkneelturn*"
+    to: "requiemcarryidle"
+    easing: sineInOut
+    duration: 0.45
+  - from: "idlesneak"
+    to: "requiemgroundidle"
+    easing: sineInOut
+    duration: 0.45
+  - from: "idlesneak"
+    to: "requiemcarryidle"
+    easing: sineInOut
+    duration: 0.45
+  # End generated Sneak exit rules

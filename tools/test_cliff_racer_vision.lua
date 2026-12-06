@@ -49,7 +49,7 @@ package.loaded['openmw.core']={getSimulationTime=function()return 0 end,sendGlob
  isWorldPaused=function()return false end}
 package.loaded['openmw.self']=self
 package.loaded['openmw.types']=ty
-package.loaded['openmw.nearby']={actors={self,player}}
+package.loaded['openmw.nearby']={players={player},actors={self,player}}
 package.loaded['openmw.util']={vector3=v}
 package.loaded['openmw.interfaces']={}
 local observer=dofile('scripts/Requiem/stealth_observer.lua')

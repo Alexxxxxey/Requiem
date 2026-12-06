@@ -20,6 +20,12 @@ function M.inventoryMetrics(compact)
     return 40,32,16
 end
 
+function M.detailHeight(available, listMinimum, compact, actionSpace)
+    local preferred=math.max(240,math.floor(available*.32))
+    local reading=picker.readingHeight(available,listMinimum,compact and 80 or 120,preferred)
+    return math.min(math.max(actionSpace or 0,reading),math.max(1,available-listMinimum))
+end
+
 local letters = {}
 local upper = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'
 local lower = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'

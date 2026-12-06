@@ -26,7 +26,11 @@ three third-person holster sockets. Checks cover the equip donor, holstered
 grip, quiver angle and moving feather contact.
 The asset test compares world-space shield foot and hand paths, the native
 shot clock and string contact, the blended upper/lower-body aim, short-frame
-rotation changes and bow clearance near the legs in crouch.
+rotation changes and bow clearance near the legs in crouch. For backward and
+sideways jumps it compares both feet and the phase markers with each shield
+donor and checks steel longbow clearance against the raised legs. Diagonal jump
+checks compare takeoff timing, tuck and landing with both donors. Diagonal run
+checks sample the torso correction on the forward, backward and Jog clocks.
 
 ```sh
 python3 tools/build_bow_animation.py "$SWIM_SOURCE_DIR" --check
@@ -61,6 +65,8 @@ apex in each packed common-body clip. Pass the stock KFs to include the native a
 python3 tools/build_standing_dodge.py --check "$SWIM_SOURCE_DIR"
 python3 tools/test_standing_dodge.py "$SWIM_SOURCE_DIR"
 python3 tools/build_standing_dodge.py --shield --check "$SWIM_SOURCE_DIR"
+python3 tools/build_standing_dodge.py --bow --check "$SWIM_SOURCE_DIR"
+python3 tools/test_standing_dodge.py --bow
 python3 tools/test_standing_dodge.py --shield
 python3 tools/check_project.py --test tools/test_standing_dodge_strafe.lua tools/test_mystic_dodge.lua
 ```
@@ -96,13 +102,12 @@ when the shield strides, their configured distances or the base Dodge change.
 Check with the same command plus `--check`, then run
 `python3 tools/test_shield_strafe.py`.
 
-The shield stance, forward/backward Walk, archived trial runs and lowered
-shield arm use the same builder with `--straight`. The five 30 Hz captures are in
-`docs/assets/shield_ground_20261201/` and use the shield strafe skeleton.
-Run `python3 tools/build_shield_strafe.py "$SWIM_SOURCE_DIR" --straight --check`
-and `python3 tools/test_shield_strafe.py --straight`. This also checks the
-three left-arm-only carry loops on each rig. The project uses its previous
-straight runs with `movement.shieldStraightRunEnabled = false`.
+Build the one-handed ground carry before the shield facing and bow banks.
+The five straight shield groups share the one-handed KF's keyframes and
+plant markers. The shield stance and lowered arm use the shield builder
+with `--straight`. Run `tools/test_shield_strafe.py --straight` to check all five aliases, the idle and the three arm-only carry loops.
+After rebuilding the shield facing, rebuild the bow to carry those legs
+under its fitted stance.
 
 After changing the shield gaits, lowered carry, one-handed ground carry or Guard pose, build the matching upper-body
 clips with `python3 tools/build_shield_strafe.py "$SWIM_SOURCE_DIR" --guard-facing`.
@@ -988,7 +993,11 @@ weight hashes, package versions and observed timings are preserved in the
 [trial receipt](assets/kimodo_running_trial_20261118/receipt.json) and
 [environment](assets/kimodo_running_trial_20261118/environment.txt).
 
-The existing local setup can generate another sample without network access:
+On Apple Silicon, run `tools/Install-Kimodo.command` in macOS Terminal to
+restore the environment under `~/Code/kimodo-runtime`. The installer logs to
+`install.log` there and runs two generation checks: a constrained stance
+transition (`boxing-test`) and a text-conditioned motion (`low-health-test`).
+The original temporary environment was removed. Its historical command was:
 
 ```sh
 KIMODO_TRIAL=/private/tmp/requiem-kimodo-mac-20261118
@@ -3305,7 +3314,18 @@ python3 tools/test_guard_animation.py --meshes /path/to/extracted/meshes
 
 The builder reads baked clip timing from `combat.guard.animation`; rebuild after
 changing it. For one-handed Guard it also reads the corresponding third-person
-`requiem_ground_carry.kf`. Build the ground carry before Guard. Shield gait samples use their own approved
+`requiem_ground_carry.kf`. After rebuilding a one-hand locomotion donor, rebuild the third-person
+empty-hand assets in dependency order. The gait builder uses the standing
+fists and fits the right arm to the free-arm swing. Guard reads the resulting
+idle and gaits for its raise and release transitions.
+
+```sh
+python3 tools/build_boxing_idle.py /path/to/extracted/meshes
+python3 tools/build_fist_gaits.py /path/to/extracted/meshes
+python3 tools/build_guard_animation.py /path/to/extracted/meshes
+```
+
+Shield gait samples use their own approved
 arm reference under `docs/assets/shield_ground_20261201/sword_arm_reference`.
 After changing a shield gesture, rebuild the shield gait samples with `tools/build_shield_strafe.py --guard-facing`
 and the same extracted meshes directory. The one-hand check follows the grip
@@ -5137,9 +5157,8 @@ Lua gameplay test run or ZIP is needed for these text-only changes.
 
 For a wardrobe fitting after character creation, open the ordinary console,
 enter `lua rqclothes` (also `lua requiemclothes`) and close the console.
-Each use grants ten garments, including two Ahemmusa dresses, the Erabenimsun
-shirt and trousers, the Zainab skirt and two tops, the Urshilaku tunic and
-skirt, and the Mabrigash wrap tunic.
+Each use grants the camp wardrobe, the wise woman's and Mabrigash seer's robes, and all ten pieces from the Grazelands,
+Ashlands and coastal travel outfits. The Grazelands and coastal mantles are built into their shirts.
 The clothing list is
 `fittingClothes` in `scripts/Requiem/alteration_test_starter_global.lua`.
 The shared player hook sends a dedicated grant event and leaves the cumulative
@@ -7672,6 +7691,41 @@ and mean Lua cost, not only the single largest frame. The local 2026-10-16 tunin
 uses supported `[Lua] gc steps per frame = 1000`; other installations keep their
 own choice. GC0 does not disable all automatic collection; GC5000 was rejected
 for higher sustained cost. No script-side collector or dependency patch exists.
+
+### Outdoor combat frame times
+
+Run the four-phase benchmark from the repository root in a graphical OpenMW
+session with an exterior save. Use the same save and graphics settings for both
+builds, and leave the keyboard and mouse idle during each run. The runner
+loads a temporary copy of the save with the active mod list. Give each run a
+new output directory outside the live OpenMW profile and user data.
+
+```sh
+python3 tools/benchmark_outdoor_combat.py --save "$EXTERIOR_SAVE" --output /tmp/requiem-combat-before
+```
+
+After warmup, the fixture samples eight seconds each of standing idle, repeated
+one-handed swings without a shield, combat with three opponents, and swings
+during that combat. The default `--opponents hounds` spawns three nix-hounds.
+Use `--opponents guards` for two Imperial guards with Imperial broadswords and
+a third with a steel spear. The fixture requests their weapons once before
+combat. Every two seconds it logs the weapon each guard actually holds.
+Both crowd phases must confirm all three expected right hands for a valid
+comparison. See `guard_right_hands` and `guard_loadout_confirmed` in
+`summary.json` if native AI changes a weapon. Both JSON reports record the
+selected opponents. The runner checks for player animation Hit keys in both
+swing phases and at least two enemies reporting a combat target in each crowd
+phase. `summary.json` reports FPS, median, p95, p99 and maximum frame time,
+and the count over the 60 FPS budget per phase. `run.json` records the inputs.
+
+For an existing native trace, select the desired interval using OSG
+`Reference time` in seconds. The start is inclusive and the end exclusive.
+The analyzer writes JSON to stdout with frame and available engine timer
+statistics. GPU time requires a GPU timer in the trace.
+
+```sh
+python3 tools/analyze_osg_frames.py /tmp/requiem-combat-before/osg-frames.txt --start "$START_S" --end "$END_S"
+```
 
 ## Creature bases and native combat cadence
 

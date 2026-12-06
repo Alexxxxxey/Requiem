@@ -957,9 +957,11 @@ local M = {
 -- Manufactured powders have their own Requiem provenance, independent of the
 -- source mod that supplies the gemstone and its existing resource classification.
 for _, powder in ipairs(require('scripts.Requiem.gem_powder_catalog').powders) do
-    M.items[powder.resultId] = { source = 'Requiem', sourceGroup = 'requiem' }
-    M.counts.requiem = M.counts.requiem + 1
-    M.counts.total = M.counts.total + 1
+    for _, id in ipairs({powder.resultId, powder.flawlessId}) do
+        M.items[id] = { source = 'Requiem', sourceGroup = 'requiem' }
+        M.counts.requiem = M.counts.requiem + 1
+        M.counts.total = M.counts.total + 1
+    end
 end
 
 return M

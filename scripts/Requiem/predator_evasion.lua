@@ -1,6 +1,17 @@
 -- A sub-action of the existing predator tactic and its shared navigation lease.
 -- observe() is called only with confirmed sight: read the visible weapon pose
 -- there, never target transforms/input or weapon state during frozen memory.
+-- These exported third-person carry tracks own the visible hand at rest or
+-- in motion. They have no weapon windup keys. Leave other mod groups open.
+local carryPose={requiemgroundshieldidle=true,requiemshieldfrontidle=true,requiemshieldfrontidle1h=true}
+for gait in ('idle turnleft turnright walkforward walkforwardleft walkforwardright walkback walkbackleft walkbackright '
+        ..'walkleft walkright walkstrafeleft walkstraferight runforward runforwardleft runforwardright '
+        ..'runback runbackleft runbackright runleft runright runstrafeleft runstraferight jogback jogbackleft jogbackright'):gmatch('%S+') do
+    carryPose['requiemcarry'..gait]=true
+    carryPose['requiemground'..gait]=true
+end
+local groundCut={requiemgroundchopright=true,requiemgroundchopleft=true,
+    requiemshieldchopright=true,requiemshieldchopleft=true}
 local M={}
 function M.new(self,types,util,core,animation,cfg,runner,log,random)
     local Actor,Weapon=types.Actor,types.Weapon
@@ -17,6 +28,31 @@ function M.new(self,types,util,core,animation,cfg,runner,log,random)
     local poseError=false
     local function copy(p) return util.vector3(p.x,p.y,p.z) end
     local function planar(p) return util.vector3(p.x,p.y,0) end
+    local bank
+    local function observedBank(target)
+        -- NPC records describe the humanoid animation model. On the player
+        -- the shield transfer socket positively identifies our third-person
+        -- rig; an unrecognized view/rig continues to read the live API.
+        if not types.NPC or not types.NPC.objectIsInstance(target)
+            or target.type==types.Player and (not animation.hasBone or not animation.hasBone(target,'RqShieldInTransit')) then
+            bank=nil
+            return
+        end
+        local record=types.NPC.record(target)
+        if not record then bank=nil;return end
+        local transformed=types.NPC.isWerewolf(target)
+        if not bank or target~=bank.target or record.race~=bank.race or record.isMale~=bank.male
+            or record.model~=bank.model or transformed~=bank.werewolf then
+            bank={target=target,race=record.race,male=record.isMale,model=record.model,werewolf=transformed,times={}}
+        end
+        return bank.times
+    end
+    local function marker(target,name,times)
+        if times and times[name]~=nil then return times[name] end
+        local time=animation.getTextKeyTime(target,name)
+        if times and time and time>=0 then times[name]=time end
+        return time
+    end
     local function pose(target)
         if Actor.getStance(target)~=Actor.STANCE.Weapon then return nil end
         local item=Actor.getEquipment(target,Actor.EQUIPMENT_SLOT.CarriedRight)
@@ -28,14 +64,19 @@ function M.new(self,types,util,core,animation,cfg,runner,log,random)
         local group=animation.getActiveGroup(target,animation.BONE_GROUP.RightArm)
         if not group or group=='' then return nil end
         group=group:lower()
+        if carryPose[group] then return nil end
+        -- The four owned cuts are silent visual overlays on the native hit
+        -- clock. During a return pose the engine may already have stopped it.
+        if groundCut[group] then group='weapononehand' end
         local time=animation.getCurrentTime(target,group)
         if not time or time<0 then return nil end
+        local times=observedBank(target)
         for _,direction in ipairs({'chop','slash','thrust'}) do
             local prefix=group..': '..direction
-            local first=animation.getTextKeyTime(target,prefix..' start')
-            local last=animation.getTextKeyTime(target,prefix..' max attack')
-            if first and last and first>=0 and last>first and time>=first and time<=last then
-                return group..':'..direction,time,record
+            local first=marker(target,prefix..' start',times)
+            if first and first>=0 and time>=first then
+                local last=marker(target,prefix..' max attack',times)
+                if last and last>first and time<=last then return group..':'..direction,time,record end
             end
         end
     end
@@ -63,7 +104,7 @@ function M.new(self,types,util,core,animation,cfg,runner,log,random)
         return goal
     end
     local function observe(context)
-        if not context then cue=nil;return end
+        if not context then cue=nil;bank=nil;return end
         observedAt=core.getSimulationTime()
         local ok,key,time,record=pcall(pose,context.target)
         if not ok then
@@ -86,7 +127,7 @@ function M.new(self,types,util,core,animation,cfg,runner,log,random)
         if dt<=0 then return state~=nil end
         local now=core.getSimulationTime()
         if state then
-            if not canStart then cancel('committed-or-reaction');return false,true end
+            if not canStart() then cancel('committed-or-reaction');return false,true end
             state.elapsed=state.elapsed+dt
             if state.phase=='delay' then
                 if context.turnMemory or now-observedAt>cfg.maxSightAge or not cue or cue.serial~=state.serial then
@@ -140,7 +181,7 @@ function M.new(self,types,util,core,animation,cfg,runner,log,random)
         consumed=cue.serial -- One decision per observed windup, including rejection.
         local function skip(reason) report('EVADE_SKIP | cue='..cue.serial..' | reason='..reason);return false end
         if cfg.flight and cue.context.target~=context.target then return skip('target') end
-        if not canStart then return skip('committed-or-busy') end
+        if not canStart() then return skip('committed-or-busy') end
         if now<readyAt then return skip('cooldown') end
         local reason=threatReason(context)
         if reason then return skip(reason) end
@@ -167,7 +208,7 @@ function M.new(self,types,util,core,animation,cfg,runner,log,random)
         save=function() return {remaining=math.max(0,readyAt-core.getSimulationTime()),counter=counter,
             consumed=consumed,key=lastKey,time=lastTime,target=lastTarget} end,
         recover=function(data)
-            cancel('load');cue=nil;observedAt=-math.huge
+            cancel('load');cue=nil;bank=nil;observedAt=-math.huge
             data=type(data)=='table' and data or {}
             readyAt=core.getSimulationTime()+math.max(0,tonumber(data.remaining) or 0)
             counter=tonumber(data.counter) or 0;consumed=tonumber(data.consumed) or 0
